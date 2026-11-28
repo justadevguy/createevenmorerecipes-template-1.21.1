@@ -1,0 +1,13 @@
+{
+  "itemGroup.createevenmorerecipes": "Example Mod Tab",
+  "block.createevenmorerecipes.example_block": "Example Block",
+  "item.createevenmorerecipes.example_item": "Example Item",
+
+  "createevenmorerecipes.configuration.title": "Create: Even More Recipes! Configs",
+  "createevenmorerecipes.configuration.section.createevenmorerecipes.common.toml": "Create: Even More Recipes! Configs",
+  "createevenmorerecipes.configuration.section.createevenmorerecipes.common.toml.title": "Create: Even More Recipes! Configs",
+  "createevenmorerecipes.configuration.items": "Item List",
+  "createevenmorerecipes.configuration.logDirtBlock": "Log Dirt Block",
+  "createevenmorerecipes.configuration.magicNumberIntroduction": "Magic Number Text",
+  "createevenmorerecipes.configuration.magicNumber": "Magic Number"
+}
