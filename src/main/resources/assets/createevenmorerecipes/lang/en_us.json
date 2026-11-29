@@ -1,7 +1,5 @@
 {
-  "itemGroup.createevenmorerecipes": "Example Mod Tab",
-  "block.createevenmorerecipes.example_block": "Example Block",
-  "item.createevenmorerecipes.example_item": "Example Item",
+  "block.createevenmorerecipes.colorful_block": "Colorful Block",
 
   "createevenmorerecipes.configuration.title": "Create: Even More Recipes! Configs",
   "createevenmorerecipes.configuration.section.createevenmorerecipes.common.toml": "Create: Even More Recipes! Configs",

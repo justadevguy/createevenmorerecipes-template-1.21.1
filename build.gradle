@@ -28,6 +28,24 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        // Create, Ponder, Flywheel
+        name = 'Create'
+        url = 'https://maven.createmod.net'
+        content { includeGroup 'com.simibubi.create'; includeGroup 'net.createmod.ponder'; includeGroup 'dev.engine-room.flywheel' }
+    }
+    maven {
+        // Registrate (transitive dependency of Create)
+        name = 'Registrate'
+        url = 'https://mvn.devos.one/snapshots'
+        content { includeGroup 'com.tterrag.registrate' }
+    }
+    maven {
+        // JEI
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
+    }
 }
 
 base {
@@ -116,6 +134,15 @@ configurations {
 }
 
 dependencies {
+    // Create (required). Pulls in Ponder, Flywheel and Registrate transitively,
+    // so they're on the compile classpath and present in runClient/runServer.
+    implementation "com.simibubi.create:create-${minecraft_version}:${create_version}"
+
+    // JEI (required). Compile against the API, run with the full mod.
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -151,6 +178,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            create_version_range   : create_version_range,
+            jei_version_range      : jei_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
