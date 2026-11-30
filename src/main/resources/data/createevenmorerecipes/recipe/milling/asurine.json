@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "create:asurine"
+    }
+  ],
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "create:zinc_nugget"
+    }
+  ]
+}

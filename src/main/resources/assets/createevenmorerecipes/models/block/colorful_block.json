@@ -1,14 +1,15 @@
 {
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
+	"parent": "block/block",
 	"textures": {
-		"1": "createevenmorerecipes:block/colorful_block_side",
-		"2": "createevenmorerecipes:block/lights_0",
-		"3": "createevenmorerecipes:block/lights_1",
-		"4": "createevenmorerecipes:block/lights_2",
-		"5": "createevenmorerecipes:block/lights_3",
-		"6": "createevenmorerecipes:block/colorful_block_top",
-		"particle": "createevenmorerecipes:block/colorful_block_top"
+		"1": "createevenmorerecipes:block/colorful_block/colorful_block_side",
+		"2": "createevenmorerecipes:block/colorful_block/lights_0",
+		"3": "createevenmorerecipes:block/colorful_block/lights_1",
+		"4": "createevenmorerecipes:block/colorful_block/lights_2",
+		"5": "createevenmorerecipes:block/colorful_block/lights_3",
+		"6": "createevenmorerecipes:block/colorful_block/colorful_block_top",
+		"particle": "createevenmorerecipes:block/colorful_block/colorful_block_top"
 	},
 	"elements": [
 		{
@@ -32,8 +33,7 @@
 				"east": {"uv": [0, 0, 4, 4], "texture": "#5"},
 				"south": {"uv": [0, 0, 4, 4], "texture": "#5"},
 				"west": {"uv": [0, 0, 4, 4], "texture": "#5"},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#5"},
-				"down": {"uv": [0, 0, 4, 4], "texture": "#missing"}
+				"up": {"uv": [0, 0, 4, 4], "texture": "#5"}
 			}
 		},
 		{
@@ -45,8 +45,7 @@
 				"east": {"uv": [0, 0, 4, 4], "texture": "#2"},
 				"south": {"uv": [0, 0, 4, 4], "texture": "#2"},
 				"west": {"uv": [0, 0, 4, 4], "texture": "#2"},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#2"},
-				"down": {"uv": [0, 0, 4, 4], "texture": "#missing"}
+				"up": {"uv": [0, 0, 4, 4], "texture": "#2"}
 			}
 		},
 		{
@@ -58,8 +57,7 @@
 				"east": {"uv": [0, 0, 4, 4], "texture": "#3"},
 				"south": {"uv": [0, 0, 4, 4], "texture": "#3"},
 				"west": {"uv": [0, 0, 4, 4], "texture": "#3"},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#3"},
-				"down": {"uv": [0, 0, 4, 4], "texture": "#missing"}
+				"up": {"uv": [0, 0, 4, 4], "texture": "#3"}
 			}
 		},
 		{
@@ -71,8 +69,7 @@
 				"east": {"uv": [0, 0, 4, 4], "texture": "#4"},
 				"south": {"uv": [0, 0, 4, 4], "texture": "#4"},
 				"west": {"uv": [0, 0, 4, 4], "texture": "#4"},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#4"},
-				"down": {"uv": [0, 0, 4, 4], "texture": "#missing"}
+				"up": {"uv": [0, 0, 4, 4], "texture": "#4"}
 			}
 		}
 	]

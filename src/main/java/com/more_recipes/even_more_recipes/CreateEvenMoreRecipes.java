@@ -12,8 +12,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
@@ -30,6 +30,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.level.block.SoundType;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(CreateEvenMoreRecipes.MODID)
@@ -46,9 +47,35 @@ public class CreateEvenMoreRecipes {
     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "createevenmorerecipes" namespace
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    public static final DeferredBlock<Block> COLORFUL_BLOCK = BLOCKS.registerSimpleBlock("colorful_block");
+    public static final DeferredBlock<ColorfulBlock> COLORFUL_BLOCK = BLOCKS.registerBlock(
+        "colorful_block",
+        ColorfulBlock::new,
+        BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(2.0f, 6.0f)
+                .sound(SoundType.METAL)   // import net.minecraft.world.level.block.SoundType
+                .noOcclusion()            // don't hide neighbouring faces
+                .requiresCorrectToolForDrops());
 
     public static final DeferredItem<BlockItem> COLORFUL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(COLORFUL_BLOCK);
+
+    // TransparentBlock is the class vanilla glass uses: light passes through without dimming,
+    // sunlight reaches the ground below, and touching faces between two of these are hidden.
+    public static final DeferredBlock<TransparentBlock> TRANSPARENT_FLOOR = BLOCKS.registerBlock(
+        "transparent_floor",
+        TransparentBlock::new,
+        BlockBehaviour.Properties.of()
+                .mapColor(MapColor.NONE)
+                .strength(1.0f, 6.0f)
+                .sound(SoundType.GLASS)
+                .noOcclusion()            // don't hide neighbouring faces
+                .isSuffocating((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos) -> false)
+                .isRedstoneConductor((state, level, pos) -> false)
+                .requiresCorrectToolForDrops());
+
+    public static final DeferredItem<BlockItem> TRANSPARENT_FLOOR_ITEM = ITEMS.registerSimpleBlockItem(TRANSPARENT_FLOOR);
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -68,7 +95,7 @@ public class CreateEvenMoreRecipes {
         NeoForge.EVENT_BUS.register(this);
 
         // Register the item to a creative tab
-        // modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -88,13 +115,14 @@ public class CreateEvenMoreRecipes {
     }
 
     // Add the example block item to the building blocks tab
-    /*
+    
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(EXAMPLE_BLOCK_ITEM);
+            event.accept(COLORFUL_BLOCK_ITEM);
+            event.accept(TRANSPARENT_FLOOR_ITEM);
         }
     }
-    */
+    
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
