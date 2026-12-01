@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:seeds/wheat"
+    },
+    {
+      "tag": "c:seeds/wheat"
+    },
+    {
+      "tag": "c:seeds/wheat"
+    },
+    {
+      "tag": "c:seeds/wheat"
+    },
+    {
+      "tag": "c:seeds/wheat"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:short_grass"
+    }
+  ]
+}
