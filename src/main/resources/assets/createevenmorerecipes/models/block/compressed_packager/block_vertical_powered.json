@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/packager/block_vertical_powered",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_packager/frame",
+    "1": "createevenmorerecipes:block/compressed_packager/details",
+    "particle": "createevenmorerecipes:block/compressed_packager/particle",
+    "5": "createevenmorerecipes:block/compressed_packager/vertical_powered"
+  }
+}

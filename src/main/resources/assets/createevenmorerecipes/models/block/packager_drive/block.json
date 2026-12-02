@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/fan_extension/block",
+  "textures": {
+    "casing": "create:block/copper_casing",
+    "front": "create:block/copper_casing",
+    "opening": "create:block/gearbox",
+    "particle": "create:block/copper_casing"
+  }
+}

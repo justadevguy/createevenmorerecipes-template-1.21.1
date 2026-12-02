@@ -16,6 +16,9 @@
     "createevenmorerecipes:compressed_fluid_valve",
     "createevenmorerecipes:extreme_blaze_burner",
     "createevenmorerecipes:compressed_spout",
-    "createevenmorerecipes:compressed_item_drain"
+    "createevenmorerecipes:compressed_item_drain",
+    "createevenmorerecipes:compressed_frogport",
+    "createevenmorerecipes:compressed_packager",
+    "createevenmorerecipes:packager_drive"
   ]
 }

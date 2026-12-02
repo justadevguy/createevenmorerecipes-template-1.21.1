@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:factory_gauge"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:gold_sheet_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:advanced_factory_gauge",
+    "count": 1
+  }
+}

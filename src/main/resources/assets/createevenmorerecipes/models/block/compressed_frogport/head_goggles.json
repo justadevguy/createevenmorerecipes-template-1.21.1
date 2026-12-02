@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/package_frogport/head_goggles",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_frogport/port2",
+    "1": "createevenmorerecipes:block/compressed_frogport/port",
+    "2": "create:block/froggles",
+    "particle": "createevenmorerecipes:block/compressed_frogport/port2"
+  }
+}

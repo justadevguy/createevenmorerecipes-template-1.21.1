@@ -36,5 +36,9 @@
   "createevenmorerecipes.recipe.fan_melting": "Bulk Melting",
   "createevenmorerecipes.recipe.fan_melting.fan": "Fan behind Superheated Blaze Burner",
   "createevenmorerecipes.recipe.fan_fluxing": "Bulk Fluxing",
-  "createevenmorerecipes.recipe.fan_fluxing.fan": "Fan behind Ultra-heated Blaze Burner"
+  "createevenmorerecipes.recipe.fan_fluxing.fan": "Fan behind Ultra-heated Blaze Burner",
+  "block.createevenmorerecipes.compressed_frogport": "Compressed Frogport",
+  "block.createevenmorerecipes.compressed_packager": "Compressed Packager",
+  "block.createevenmorerecipes.packager_drive": "Packager Drive",
+  "item.createevenmorerecipes.advanced_factory_gauge": "Advanced Factory Gauge"
 }
