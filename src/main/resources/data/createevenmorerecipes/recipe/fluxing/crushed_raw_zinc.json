@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:zinc_ingot"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:zinc_ingot"
+    },
+    {
+      "chance": 0.3,
+      "count": 2,
+      "id": "create:zinc_ingot"
+    }
+  ]
+}

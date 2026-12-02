@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "minecraft:netherrack"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:magma_block"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:magma_block"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:magma_block"
+    }
+  ]
+}

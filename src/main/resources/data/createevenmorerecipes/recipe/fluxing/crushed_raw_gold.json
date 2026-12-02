@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_ingot"
+    },
+    {
+      "chance": 0.75,
+      "id": "minecraft:gold_ingot"
+    },
+    {
+      "chance": 0.3,
+      "count": 2,
+      "id": "minecraft:gold_ingot"
+    }
+  ]
+}

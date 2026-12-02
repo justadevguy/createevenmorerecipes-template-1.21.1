@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "minecraft:ancient_debris"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:netherite_scrap"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:netherite_scrap"
+    }
+  ]
+}

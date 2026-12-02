@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
+import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
@@ -318,6 +320,9 @@ public class CreateEvenMoreRecipes {
         BLOCK_ENTITY_TYPES.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
+        // Bulk Melting / Bulk Fluxing: recipe types and Encased Fan processing types
+        BulkRecipeTypes.register(modEventBus);
+        BulkFanTypes.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
