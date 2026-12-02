@@ -4,6 +4,7 @@
   "package": "com.more_recipes.even_more_recipes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BoilerDataMixin",
     "AirCurrentMixin",
     "FanProcessingMixin",
     "FluidTankBlockEntityAccessor",
@@ -12,7 +13,9 @@
     "SteamEngineBlockEntityMixin"
   ],
   "client": [
-    "client.FluidTankModelAccessor"
+    "client.FluidTankModelAccessor",
+    "client.SteamEngineRendererMixin",
+    "client.SteamEngineVisualMixin"
   ],
   "injectors": {
     "defaultRequire": 1

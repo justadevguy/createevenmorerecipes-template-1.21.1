@@ -12,5 +12,6 @@
   "createevenmorerecipes.configuration.magicNumberIntroduction": "Magic Number Text",
   "createevenmorerecipes.configuration.magicNumber": "Magic Number",
   "block.createevenmorerecipes.copper_sheet_block": "Block of Copper Sheet",
-  "block.createevenmorerecipes.compressed_fluid_tank": "Compressed Fluid Tank"
+  "block.createevenmorerecipes.compressed_fluid_tank": "Compressed Fluid Tank",
+  "block.createevenmorerecipes.compressed_steam_engine": "Compressed Steam Engine"
 }

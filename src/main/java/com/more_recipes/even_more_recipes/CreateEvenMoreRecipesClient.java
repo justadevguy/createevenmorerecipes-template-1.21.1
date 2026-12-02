@@ -1,9 +1,12 @@
 package com.more_recipes.even_more_recipes;
 
+import com.more_recipes.even_more_recipes.compressed_engine.CompressedEnginePartials;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionRenderer;
 import com.more_recipes.even_more_recipes.mixin.client.FluidTankModelAccessor;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.fluids.tank.FluidTankRenderer;
+import com.simibubi.create.content.kinetics.steamEngine.SteamEngineRenderer;
+import com.simibubi.create.content.kinetics.steamEngine.SteamEngineVisual;
 import com.simibubi.create.foundation.block.connected.AllCTTypes;
 import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
 import com.simibubi.create.foundation.block.connected.CTModel;
@@ -49,6 +52,9 @@ public class CreateEvenMoreRecipesClient {
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
 
+        // The engine's recoloured moving parts have to be known before models load.
+        CompressedEnginePartials.init();
+
         // Create's tank model: joins textures across a multiblock tank and hides inner faces.
         CreateClient.MODEL_SWAPPER.getCustomBlockModels().register(
                 CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK.getId(),
@@ -61,6 +67,8 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), FanExtensionRenderer::new);
         // Draws the fluid inside the tank.
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK_BE.get(), FluidTankRenderer::new);
+        // Engine piston and linkage when Flywheel is off (SteamEngineRendererMixin picks the recoloured parts).
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE_BE.get(), SteamEngineRenderer::new);
     }
 
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,
@@ -68,6 +76,11 @@ public class CreateEvenMoreRecipesClient {
     private static void registerVisuals(FMLClientSetupEvent event) {
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
                 .factory(FanExtensionRenderer.visual())
+                .skipVanillaRender(be -> true)
+                .apply();
+        // Engine piston and linkage (SteamEngineVisualMixin picks the recoloured parts).
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE_BE.get())
+                .factory(SteamEngineVisual::new)
                 .skipVanillaRender(be -> true)
                 .apply();
     }
