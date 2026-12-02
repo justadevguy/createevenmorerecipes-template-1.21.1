@@ -12,6 +12,8 @@
   "createevenmorerecipes.configuration.magicNumberIntroduction": "Magic Number Text",
   "createevenmorerecipes.configuration.magicNumber": "Magic Number",
   "block.createevenmorerecipes.copper_sheet_block": "Block of Copper Sheet",
+  "block.createevenmorerecipes.iron_sheet_block": "Block of Iron Sheet",
+  "block.createevenmorerecipes.gold_sheet_block": "Block of Gold Sheet",
   "block.createevenmorerecipes.compressed_fluid_tank": "Compressed Fluid Tank",
   "block.createevenmorerecipes.compressed_steam_engine": "Compressed Steam Engine",
   "block.createevenmorerecipes.compressed_fluid_pipe": "Compressed Fluid Pipe",
@@ -37,5 +39,10 @@
   "block.createevenmorerecipes.compressed_crushing_wheel": "Compressed Crushing Wheel",
   "block.createevenmorerecipes.compressed_crushing_wheel_controller": "Compressed Crushing Wheel Controller",
   "block.createevenmorerecipes.compressed_water_wheel": "Compressed Water Wheel",
-  "block.createevenmorerecipes.compressed_windmill_bearing": "Compressed Windmill Bearing"
+  "block.createevenmorerecipes.compressed_windmill_bearing": "Compressed Windmill Bearing",
+  "item.createevenmorerecipes.ultra_glue": "Ultra Glue",
+  "createevenmorerecipes.recipe.fan_melting": "Bulk Melting",
+  "createevenmorerecipes.recipe.fan_melting.fan": "Fan behind Superheated Blaze Burner",
+  "createevenmorerecipes.recipe.fan_fluxing": "Bulk Fluxing",
+  "createevenmorerecipes.recipe.fan_fluxing.fan": "Fan behind Ultra-heated Blaze Burner"
 }

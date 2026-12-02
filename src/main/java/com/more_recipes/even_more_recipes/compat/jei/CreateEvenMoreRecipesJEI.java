@@ -6,10 +6,15 @@ import java.util.List;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
+import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
+import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
+import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.IModPlugin;
@@ -43,18 +48,42 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         return ID;
     }
 
+    /** Each page's title lang key is createevenmorerecipes.recipe.<page name>. */
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         categories.clear();
-        // Title lang key: createevenmorerecipes.recipe.fan_sweetening
+
         categories.add(new CreateRecipeCategory.Builder<SweeteningRecipe>(SweeteningRecipe.class)
             .addTypedRecipes(Sweetening.TYPE_INFO)
-            .catalystStack(CreateEvenMoreRecipesJEI::sweeteningFan)
+            .catalystStack(() -> namedFan("fan_sweetening"))
             .catalyst(() -> Items.SUGAR_CANE)
             .doubleItemIcon(AllItems.PROPELLER.get(), Items.SUGAR_CANE)
             .emptyBackground(178, 72)
-            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "fan_sweetening"),
-                FanSweeteningCategory::new));
+            .build(id("fan_sweetening"), FanSweeteningCategory::new));
+
+        categories.add(new CreateRecipeCategory.Builder<MeltingRecipe>(MeltingRecipe.class)
+            .addTypedRecipes(BulkRecipeTypes.MELTING)
+            .catalystStack(() -> namedFan("fan_melting"))
+            .catalyst(AllBlocks.BLAZE_BURNER::get)
+            .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .doubleItemIcon(AllItems.PROPELLER.get(), AllBlocks.BLAZE_BURNER.get())
+            .emptyBackground(178, 72)
+            .build(id("fan_melting"), info -> new FanBurnerCategory<>(info,
+                AllBlocks.BLAZE_BURNER::getDefaultState,
+                AllPartialModels.BLAZE_SUPER,
+                AllPartialModels.BLAZE_BURNER_SUPER_RODS_2)));
+
+        categories.add(new CreateRecipeCategory.Builder<FluxingRecipe>(FluxingRecipe.class)
+            .addTypedRecipes(BulkRecipeTypes.FLUXING)
+            .catalystStack(() -> namedFan("fan_fluxing"))
+            .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .doubleItemIcon(AllItems.PROPELLER.get(), CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get())
+            .emptyBackground(178, 72)
+            .build(id("fan_fluxing"), info -> new FanBurnerCategory<>(info,
+                () -> CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().defaultBlockState(),
+                UltraBurnerPartials.BLAZE,
+                UltraBurnerPartials.RODS_LARGE)));
+
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
 
@@ -86,10 +115,17 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .ifPresent(type -> registration.addRecipeCatalysts(type, catalyst));
     }
 
-    /** An Encased Fan renamed "Bulk Sweetening", the way Create labels its fan catalysts. */
-    private static ItemStack sweeteningFan() {
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, path);
+    }
+
+    /**
+     * An Encased Fan renamed to say what goes in front of it (lang key createevenmorerecipes.recipe.<page>.fan),
+     * the way Create labels its fan catalysts ("Fan behind Lava").
+     */
+    private static ItemStack namedFan(String page) {
         ItemStack stack = AllBlocks.ENCASED_FAN.asStack();
-        stack.set(DataComponents.CUSTOM_NAME, Component.translatable("createevenmorerecipes.recipe.fan_sweetening.fan")
+        stack.set(DataComponents.CUSTOM_NAME, Component.translatable(CreateEvenMoreRecipes.MODID + ".recipe." + page + ".fan")
             .withStyle(style -> style.withItalic(false)));
         return stack;
     }

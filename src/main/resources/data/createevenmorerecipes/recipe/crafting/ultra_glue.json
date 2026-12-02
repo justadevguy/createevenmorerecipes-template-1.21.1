@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:slime_block"
+    },
+    "N": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "item": "createevenmorerecipes:iron_sheet_block"
+    }
+  },
+  "pattern": [
+    "AS",
+    "NA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ultra_glue"
+  }
+}

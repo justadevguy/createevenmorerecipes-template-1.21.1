@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "minecraft:end_stone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:purpur_block"
+    }
+  ]
+}

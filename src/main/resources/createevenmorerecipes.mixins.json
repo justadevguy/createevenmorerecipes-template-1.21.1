@@ -4,6 +4,7 @@
   "package": "com.more_recipes.even_more_recipes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractChassisBlockMixin",
     "AirCurrentMixin",
     "BeltDeployerCallbacksMixin",
     "BoilerDataMixin",
@@ -20,7 +21,8 @@
     "PumpBlockEntityMixin",
     "PumpBlockMixin",
     "PumpFluidTransferBehaviourMixin",
-    "SteamEngineBlockEntityMixin"
+    "SteamEngineBlockEntityMixin",
+    "SuperGlueHandlerMixin"
   ],
   "client": [
     "client.BlazeBurnerRendererMixin",

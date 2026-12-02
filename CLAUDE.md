@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, and a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), plus the Extreme Blaze Burner. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
 
 ## Commands
 
@@ -56,6 +56,8 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
   - Compressed Crushing Wheels place their own invisible controller block, `compressed_crushing_wheel_controller`.
   - `CompressedArmPoints` registers Mechanical Arm interaction types for our blocks, because Create's types match its own blocks by name.
   - Recoloured moving parts are partials in `CompressedKineticPartials`, drawn by our own renderer/visual copies. The Deployer and Windmill Bearing use Create's renderers, so their moving parts keep Create's colours.
+- **Bulk Melting / Bulk Fluxing** (`bulk_processing/`): two Encased Fan processing types registered in Create's `CreateRegistries.FAN_PROCESSING_TYPE` (no mixin). For each air-current block Create uses the highest-priority valid type: Melting (110) is valid on `#createevenmorerecipes:fan_processing_catalysts/melting` at `HEAT_LEVEL = SEETHING`, Fluxing (120) on `.../fluxing` when `ULTRA` is set. Both sit above Create's Blasting (100), which superheated burners used to trigger, so each falls back: Fluxing → Melting → Blasting when an item has no recipe of its own type. Recipe types `createevenmorerecipes:melting` / `:fluxing` (`BulkRecipeTypes`, an `IRecipeTypeInfo` like Create's `AllRecipeTypes`) use Create's standard processing JSON. JEI pages are `compat/jei/FanBurnerCategory`.
+- **Ultra Glue**: a plain `SuperGlueItem` registered with 20x Create's durability (99). Create's glue code mostly tests `instanceof SuperGlueItem`, so it works unchanged. The two places that test `AllItems.SUPER_GLUE.isIn` (off-hand glue on block place, sticky chassis sides) are widened by `SuperGlueHandlerMixin` and `AbstractChassisBlockMixin`. Schematic requirements still name Super Glue.
 - **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
 ### Rendering gotchas
@@ -66,7 +68,7 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
 
 ## Data / assets
 
-- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (`crafting/`, `compacting/`, `mixing/`, `milling/`, `pressing/`, `splashing/`, `sweetening/`). `guide/create_recipe_guide.md` documents Create 6 recipe JSON (singular `recipe/` folder; results use `"id"`). `guide/adding_blocks.md` walks through adding a block (models, blockstates, loot, tool tags, render types, connected textures).
+- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (`crafting/`, `compacting/`, `mixing/`, `milling/`, `pressing/`, `splashing/`, and our own `sweetening/`, `melting/`, `fluxing/`). `guide/create_recipe_guide.md` documents Create 6 recipe JSON (singular `recipe/` folder; results use `"id"`). `guide/adding_blocks.md` walks through adding a block (models, blockstates, loot, tool tags, render types, connected textures).
 - Every block needs a blockstate, models, a loot table, a lang entry, and an entry in `data/minecraft/tags/block/mineable/*.json`.
 - The `colorful_block` and `transparent_floor` blocks, `Config`, and the example log lines are leftovers from the MDK/tutorial template.
 - `guide/` is also where in-game screenshots get dropped for debugging. They aren't meant to be committed. `guide/refrences.md` is notes from a different mod.
