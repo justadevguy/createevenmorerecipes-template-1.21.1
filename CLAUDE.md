@@ -1,0 +1,58 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, and a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine) plus the Extreme Blaze Burner. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
+
+## Commands
+
+```bash
+./gradlew build            # compile + jar -> build/libs/createevenmorerecipes-<mod_version>.jar (what CI runs)
+./gradlew compileJava      # quick compile check
+./gradlew runClient        # dev client; logs at DEBUG, mixin application is visible ("Mixing X from createevenmorerecipes.mixins.json")
+./gradlew runServer
+./gradlew --refresh-dependencies   # if IDE libraries go missing
+```
+
+`--offline` works once dependencies are cached. There are no unit tests, no game tests, and no linter. The `data` (datagen) run is configured but unused: all JSON assets/data are hand-written. Verify changes by building, then launching the client and grepping the log for `/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`. The `minecraft:placeable` tag error comes from TaCZ and is expected.
+
+Version lives in `gradle.properties` (`mod_version`), as do dependency versions and the ranges expanded into `neoforge.mods.toml` (`create_version_range` is capped at `[6.0.10,6.1)` because the mixins target Create internals).
+
+## Architecture
+
+**Registration** is plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: blocks, items, block entity types, creative tab entries (Create's base tab). Things Create does through Registrate `onRegister` hooks must be done by hand in `commonSetup` inside `enqueueWork`: `BlockStressValues.IMPACTS/CAPACITIES/RPM`, `BoilerHeater.REGISTRY`, `MountedFluidStorageType.REGISTRY`, `MovementBehaviour.REGISTRY`, `DisplaySource.BY_BLOCK`, `EncasingRegistry.addVariant`. Capabilities are registered via `RegisterCapabilitiesEvent`.
+
+**Client** (`CreateEvenMoreRecipesClient.java`, `@Mod(dist = CLIENT)`):
+- Block entity renderers in `EntityRenderersEvent.RegisterRenderers`.
+- Flywheel visuals via `SimpleBlockEntityVisualizer` in `FMLClientSetupEvent`. Kinetic renderers return early when Flywheel is active, so moving parts need a visual.
+- Baked-model wrappers (connected textures, pipe attachments, tank CT model) through `CreateClient.MODEL_SWAPPER.getCustomBlockModels()`. Multiple functions registered for one block are chained.
+- `PartialModel`s and sprite shifts are created in static holders (`*Partials.init()`) called from the client constructor, because they must exist before models/atlases load.
+
+**Pattern for extending Create blocks**: subclass Create's block, give it **its own `BlockEntityType`** (often reusing Create's BE class, e.g. `FluidPipeBlockEntity`, `SmartFluidPipeBlockEntity`). The distinct type is what keeps behaviour separate: Create's `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, and mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where they are overridable. Where they aren't, use a mixin.
+
+**Mixins** (`createevenmorerecipes.mixins.json`; `mixin/` common, `mixin/client/` client-only) use MixinExtras (`@WrapOperation`, `@WrapMethod`, `@ModifyReturnValue`, `@ModifyExpressionValue`, `@Local`) with `remap = false`. `defaultRequire` is 1, so a wrong target crashes on class load. Verify descriptors with `javap -c -p` against the Create jar in `~/.gradle/caches/modules-2/files-2.1/com.simibubi.create/`; a sources jar is cached next to it. Don't put helper classes in the mixin package (Mixin refuses to load them). Inner-class targets use `@Mixin(targets = "...Outer$Inner")`; to read a protected superclass field, the mixin can extend the target's superclass.
+
+### Cross-file systems
+
+- **Fan Extension** (`fan_extension/`): `AirCurrentMixin` sets a static boost (`FanBoost`) at the start of `AirCurrent.tick` and clears it at the end. `FanProcessingMixin` repeats `FanProcessing.applyProcessing` up to that many times. Stress scales with the RPM tier via `calculateStressApplied` + `updateStressFor` on speed change.
+- **Compressed tank / boiler** (`compressed_tank/`):
+  - `FluidTankBlockEntityMixin` multiplies Create's static `getCapacityMultiplier()` at each call site when `this` is a compressed tank.
+  - The same mixin marks the tank's `BoilerData` via the `CompressedBoiler` interface (implemented by `BoilerDataMixin`). That flag drives 10x water per level, counting only Compressed Steam Engines, and counting only Ultra-heated Extreme Blaze Burners as heat.
+  - `SteamEngineBlockEntityMixin` pairs engines and tanks strictly.
+- **Compressed pipe network** (`compressed_pipes/`): `CompressedFluidBlock` is a marker interface. `PipeNetworkSeparationMixin` hooks `canHaveFlowToward` on all five Create `FluidTransportBehaviour` implementations so compressed and normal pipe-network blocks never connect (fluid containers still connect to both). `FluidPipeBlockMixin` handles pipe shapes and rims. The pump's 10x pressure comes from `PumpBlockEntityMixin` + `PumpFluidTransferBehaviourMixin`.
+- **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
+
+### Rendering gotchas
+
+- Textures with transparent pixels need `"render_type": "minecraft:cutout"` (or `cutout_mipped`) in the block model JSON, or the gaps render black.
+- A baked-model wrapper that merges several models must only return each sub-model's quads for render layers that model declares. Plain models return their quads for any layer, so see-through parts get drawn again in the solid layer as black. `CompressedPipeAttachmentModel.getQuads` shows the fix.
+- Most compressed models are child JSONs that `parent` Create's model and override its texture keys (`#0`, `#1`, ...). Textures are recoloured placeholders of Create's.
+
+## Data / assets
+
+- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (`crafting/`, `compacting/`, `mixing/`, `milling/`, `pressing/`, `splashing/`). `guide/create_recipe_guide.md` documents Create 6 recipe JSON (singular `recipe/` folder; results use `"id"`). `guide/adding_blocks.md` walks through adding a block (models, blockstates, loot, tool tags, render types, connected textures).
+- Every block needs a blockstate, models, a loot table, a lang entry, and an entry in `data/minecraft/tags/block/mineable/*.json`.
+- The `colorful_block` and `transparent_floor` blocks, `Config`, and the example log lines are leftovers from the MDK/tutorial template.
+- `guide/` is also where in-game screenshots get dropped for debugging. They aren't meant to be committed. `guide/refrences.md` is notes from a different mod.
