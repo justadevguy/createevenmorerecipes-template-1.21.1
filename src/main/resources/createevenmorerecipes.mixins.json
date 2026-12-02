@@ -18,6 +18,8 @@
     "SteamEngineBlockEntityMixin"
   ],
   "client": [
+    "client.BlazeBurnerRendererMixin",
+    "client.BlazeBurnerVisualMixin",
     "client.FluidTankModelAccessor",
     "client.FluidValveRendererMixin",
     "client.FluidValveVisualMixin",

@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlock;
 import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlockEntity;
+import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
+import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
 import com.simibubi.create.AllCreativeModeTabs;
@@ -22,6 +24,7 @@ import com.simibubi.create.AllDisplaySources;
 import com.simibubi.create.AllMountedStorageTypes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
+import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
@@ -245,6 +248,23 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new FluidValveBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), pos, state),
                     COMPRESSED_FLUID_VALVE.get()).build(null));
 
+    // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
+    public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
+        "extreme_blaze_burner",
+        ExtremeBlazeBurnerBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
+                .mapColor(MapColor.COLOR_RED)
+                .lightLevel(state -> 15)
+                .requiresCorrectToolForDrops());
+
+    public static final DeferredItem<BlockItem> EXTREME_BLAZE_BURNER_ITEM = ITEMS.registerSimpleBlockItem(EXTREME_BLAZE_BURNER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtremeBlazeBurnerBlockEntity>> EXTREME_BLAZE_BURNER_BE =
+        BLOCK_ENTITY_TYPES.register("extreme_blaze_burner",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new ExtremeBlazeBurnerBlockEntity(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), pos, state),
+                    EXTREME_BLAZE_BURNER.get()).build(null));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -309,6 +329,10 @@ public class CreateEvenMoreRecipes {
             BlockStressValues.IMPACTS.register(COMPRESSED_FLUID_VALVE.get(),
                 () -> BlockStressValues.getImpact(AllBlocks.FLUID_VALVE.get()));
 
+            // Boiler heat like Create's burner (Heated 1, Superheated 2). Compressed boilers only count
+            // Ultra-heated ones (see BoilerDataMixin).
+            BoilerHeater.REGISTRY.register(EXTREME_BLAZE_BURNER.get(), BoilerHeater.BLAZE_BURNER);
+
             // Tooltip info: like Create's engine, up to 64 RPM.
             BlockStressValues.RPM.register(COMPRESSED_STEAM_ENGINE.get(), new BlockStressValues.GeneratedRpm(64, true));
         });
@@ -334,6 +358,7 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_PUMP_ITEM);
             event.accept(COMPRESSED_SMART_FLUID_PIPE_ITEM);
             event.accept(COMPRESSED_FLUID_VALVE_ITEM);
+            event.accept(EXTREME_BLAZE_BURNER_ITEM);
         }
     }
     

@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.compressed_engine.CompressedEnginePart
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipeAttachmentModel;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipePartials;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPumpRenderer;
+import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionRenderer;
 import com.more_recipes.even_more_recipes.mixin.client.FluidTankModelAccessor;
 import com.simibubi.create.CreateClient;
@@ -16,6 +17,8 @@ import com.simibubi.create.content.fluids.pipes.valve.FluidValveVisual;
 import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
 import com.simibubi.create.content.fluids.tank.FluidTankRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.simibubi.create.content.processing.burner.BlazeBurnerRenderer;
+import com.simibubi.create.content.processing.burner.BlazeBurnerVisual;
 import com.simibubi.create.content.kinetics.steamEngine.SteamEngineRenderer;
 import com.simibubi.create.content.kinetics.steamEngine.SteamEngineVisual;
 import com.simibubi.create.foundation.block.connected.AllCTTypes;
@@ -71,6 +74,7 @@ public class CreateEvenMoreRecipesClient {
         // The engine's recoloured moving parts have to be known before models load.
         CompressedEnginePartials.init();
         CompressedPipePartials.init();
+        UltraBurnerPartials.init();
 
         // Pipe-network blocks: add the recoloured rims, drains and junction bulges (Create's PipeAttachmentModel).
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
@@ -105,6 +109,8 @@ public class CreateEvenMoreRecipesClient {
         // (FluidValveRendererMixin picks the recoloured pointer).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), FluidValveRenderer::new);
+        // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
     }
 
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,
@@ -133,6 +139,12 @@ public class CreateEvenMoreRecipesClient {
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get())
                 .factory(FluidValveVisual::new)
                 .skipVanillaRender(be -> false)
+                .apply();
+
+        // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())
+                .factory(BlazeBurnerVisual::new)
+                .skipVanillaRender(be -> true)
                 .apply();
 
         // Encased pipe casings join with neighbouring casings, except on sides where a pipe comes out.

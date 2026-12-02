@@ -11,9 +11,13 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
 import com.more_recipes.even_more_recipes.compressed_tank.CompressedBoiler;
+import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
+import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.BoilerData;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -62,6 +66,21 @@ public abstract class BoilerDataMixin implements CompressedBoiler {
         if (createevenmorerecipes$compressed)
             return attached.getBlock() instanceof CompressedSteamEngineBlock;
         return original.call(steamEngine, attached);
+    }
+
+    /**
+     * Heat under a compressed boiler: only Ultra-heated Extreme Blaze Burners count (2 levels each, like a
+     * superheated burner under a normal boiler). Any other heat source there is only passive heat.
+     */
+    @WrapOperation(method = "updateTemperature",
+        at = @At(value = "INVOKE",
+            target = "Lcom/simibubi/create/api/boiler/BoilerHeater;findHeat(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)F"),
+        remap = false)
+    private float createevenmorerecipes$compressedHeat(Level level, BlockPos pos, BlockState state, Operation<Float> original) {
+        float heat = original.call(level, pos, state);
+        if (createevenmorerecipes$compressed && heat > 0 && !ExtremeBlazeBurnerBlock.isUltra(state))
+            return BoilerHeater.PASSIVE_HEAT;
+        return heat;
     }
 
     /** The tooltip works out total stress from the engine's capacity; use the compressed engine's. */

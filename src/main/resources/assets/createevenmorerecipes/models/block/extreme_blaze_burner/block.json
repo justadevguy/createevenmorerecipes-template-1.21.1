@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/blaze_burner/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/extreme_blaze_burner/brazier",
+    "particle": "createevenmorerecipes:block/extreme_blaze_burner/dark_metal_block"
+  }
+}
