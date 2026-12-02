@@ -1,1 +1,9 @@
-{ "values": ["createevenmorerecipes:colorful_block", "createevenmorerecipes:transparent_floor", "createevenmorerecipes:fan_extension"] }
+{
+  "values": [
+    "createevenmorerecipes:colorful_block",
+    "createevenmorerecipes:transparent_floor",
+    "createevenmorerecipes:fan_extension",
+    "createevenmorerecipes:copper_sheet_block",
+    "createevenmorerecipes:compressed_fluid_tank"
+  ]
+}

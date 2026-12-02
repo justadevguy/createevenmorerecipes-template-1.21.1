@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:copper_sheet_block"
+  }
+}

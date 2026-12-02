@@ -3,9 +3,18 @@ package com.more_recipes.even_more_recipes;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlock;
+import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
 import com.simibubi.create.AllCreativeModeTabs;
+import com.simibubi.create.AllDisplaySources;
+import com.simibubi.create.AllMountedStorageTypes;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
+import com.simibubi.create.content.fluids.tank.FluidTankItem;
+import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +36,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -101,11 +111,39 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new FanExtensionBlockEntity(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), pos, state),
                     FAN_EXTENSION.get()).build(null));
 
+    // Block of Copper Sheet: storage block for 9 Copper Sheets, used to craft the Compressed Fluid Tank.
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> COPPER_SHEET_BLOCK = BLOCKS.registerSimpleBlock(
+        "copper_sheet_block",
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
+
+    public static final DeferredItem<BlockItem> COPPER_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(COPPER_SHEET_BLOCK);
+
+    // Compressed Fluid Tank: a Create Fluid Tank holding 10x as much per block.
+    // Same properties Create gives its own tank.
+    public static final DeferredBlock<CompressedFluidTankBlock> COMPRESSED_FLUID_TANK = BLOCKS.registerBlock(
+        "compressed_fluid_tank",
+        CompressedFluidTankBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+                .noOcclusion()
+                .isRedstoneConductor((state, level, pos) -> true));
+
+    // FluidTankItem places a whole layer at once when you stack onto a wide tank.
+    public static final DeferredItem<FluidTankItem> COMPRESSED_FLUID_TANK_ITEM = ITEMS.registerItem(
+        "compressed_fluid_tank",
+        properties -> new FluidTankItem(COMPRESSED_FLUID_TANK.get(), properties));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedFluidTankBlockEntity>> COMPRESSED_FLUID_TANK_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_fluid_tank",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedFluidTankBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK_BE.get(), pos, state),
+                    COMPRESSED_FLUID_TANK.get()).build(null));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerCapabilities);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
@@ -139,6 +177,21 @@ public class CreateEvenMoreRecipes {
         LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
 
         Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
+
+        // Hook the Compressed Fluid Tank into the same Create systems as its own tank
+        // (Create does this through Registrate, which we don't use).
+        event.enqueueWork(() -> {
+            // Keeps the fluid when the tank is moved on a contraption.
+            MountedFluidStorageType.REGISTRY.register(COMPRESSED_FLUID_TANK.get(), AllMountedStorageTypes.FLUID_TANK.get());
+            // Animates the fluid level on moving contraptions.
+            MovementBehaviour.REGISTRY.register(COMPRESSED_FLUID_TANK.get(), new FluidTankMovementBehavior());
+            // Display Links can show boiler status.
+            DisplaySource.BY_BLOCK.add(COMPRESSED_FLUID_TANK.get(), AllDisplaySources.BOILER.get());
+        });
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        CompressedFluidTankBlockEntity.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -150,6 +203,8 @@ public class CreateEvenMoreRecipes {
         }
         if (event.getTabKey() == AllCreativeModeTabs.BASE_CREATIVE_TAB.getKey()) {
             event.accept(FAN_EXTENSION_ITEM);
+            event.accept(COPPER_SHEET_BLOCK_ITEM);
+            event.accept(COMPRESSED_FLUID_TANK_ITEM);
         }
     }
     

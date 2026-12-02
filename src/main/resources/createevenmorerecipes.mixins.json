@@ -5,7 +5,14 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AirCurrentMixin",
-    "FanProcessingMixin"
+    "FanProcessingMixin",
+    "FluidTankBlockEntityAccessor",
+    "FluidTankBlockEntityMixin",
+    "FluidTankItemMixin",
+    "SteamEngineBlockEntityMixin"
+  ],
+  "client": [
+    "client.FluidTankModelAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
