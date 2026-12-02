@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/item_drain",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_item_drain/item_drain_side",
+    "1": "createevenmorerecipes:block/compressed_item_drain/item_drain_top",
+    "3": "createevenmorerecipes:block/compressed_fluid_pipe/pump",
+    "4": "createevenmorerecipes:block/compressed_fluid_pipe/copper_underside",
+    "particle": "createevenmorerecipes:block/compressed_item_drain/item_drain_side"
+  }
+}

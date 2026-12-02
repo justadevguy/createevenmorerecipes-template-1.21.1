@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/spout/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_spout/spout",
+    "3": "createevenmorerecipes:block/compressed_fluid_pipe/encased_pipe",
+    "particle": "createevenmorerecipes:block/compressed_fluid_pipe/copper_underside"
+  }
+}

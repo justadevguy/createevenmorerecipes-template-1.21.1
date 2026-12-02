@@ -47,7 +47,8 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
   - Recipes have the type `createevenmorerecipes:sweetening` (`SweeteningRecipe`, a `StandardProcessingRecipe` with `Sweetening.TYPE_INFO`). A failed `chance` roll destroys the input, as in Create.
   - The Swiftness potion recipes use NeoForge's `neoforge:components` ingredient and an output with `components`.
   - `affectEntity` reads `FanBoost.current()` (valid inside `AirCurrent.tick`). It gives Speed II at `FanExtensionBlockEntity.MAX_TIER`, otherwise Speed I, and feeds animals every 40 ticks.
-- **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds categories with Create's `CreateRecipeCategory.Builder`. The title lang key is `createevenmorerecipes.recipe.<id>`.
+- **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories.
+- **Compressed Spout / Item Drain** (`compressed_spout/`, `compressed_drain/`): subclass Create's block entities. `addBehaviours` (which runs inside the super constructor, so fields it sets must have no initialiser) raises the capacity of Create's `SmartFluidTankBehaviour` and, for the drain, swaps in a `DirectBeltInputBehaviour` that accepts a whole stack. Whole-stack processing overrides `whenItemHeld` / `continueProcessing`, calling Create's per-item `FillingBySpout` / `GenericItemEmptying` in a loop. `compat/jei/` adds them as catalysts to Create's JEI categories.
 - **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
 ### Rendering gotchas

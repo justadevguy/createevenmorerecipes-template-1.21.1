@@ -4,12 +4,15 @@ import com.more_recipes.even_more_recipes.compressed_engine.CompressedEnginePart
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipeAttachmentModel;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipePartials;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPumpRenderer;
+import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpoutPartials;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionRenderer;
 import com.more_recipes.even_more_recipes.mixin.client.FluidTankModelAccessor;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.content.fluids.drain.ItemDrainRenderer;
 import com.simibubi.create.content.fluids.pipes.EncasedPipeBlock;
+import com.simibubi.create.content.fluids.spout.SpoutRenderer;
 import com.simibubi.create.content.fluids.pipes.GlassPipeVisual;
 import com.simibubi.create.content.fluids.pipes.TransparentStraightPipeRenderer;
 import com.simibubi.create.content.fluids.pipes.valve.FluidValveRenderer;
@@ -75,6 +78,7 @@ public class CreateEvenMoreRecipesClient {
         CompressedEnginePartials.init();
         CompressedPipePartials.init();
         UltraBurnerPartials.init();
+        CompressedSpoutPartials.init();
 
         // Pipe-network blocks: add the recoloured rims, drains and junction bulges (Create's PipeAttachmentModel).
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
@@ -111,6 +115,9 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), FluidValveRenderer::new);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
+        // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_SPOUT_BE.get(), SpoutRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN_BE.get(), ItemDrainRenderer::new);
     }
 
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,

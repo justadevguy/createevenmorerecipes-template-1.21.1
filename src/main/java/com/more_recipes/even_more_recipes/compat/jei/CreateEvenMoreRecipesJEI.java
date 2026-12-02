@@ -23,8 +23,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 
-/** JEI pages for this mod's recipe types, built with Create's own category helpers. */
+/**
+ * JEI pages for this mod's recipe types (built with Create's own category helpers), and our machines
+ * listed on Create's JEI pages for the recipes they also handle.
+ */
 @JeiPlugin
 @ParametersAreNonnullByDefault
 public class CreateEvenMoreRecipesJEI implements IModPlugin {
@@ -62,6 +66,15 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         categories.forEach(c -> c.registerCatalysts(registration));
+        addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
+        addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
+    }
+
+    /** Create's JEI categories are named create:<name>; skipped if Create ever renames one. */
+    private static void addCatalyst(IRecipeCatalystRegistration registration, String createCategory, ItemLike catalyst) {
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("create", createCategory))
+            .ifPresent(type -> registration.addRecipeCatalysts(type, catalyst));
     }
 
     /** An Encased Fan renamed "Bulk Sweetening", the way Create labels its fan catalysts. */
