@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_press/head",
+  "textures": {
+    "mechanical_press_head": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_head",
+    "mechanical_press_pole": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_pole"
+  }
+}

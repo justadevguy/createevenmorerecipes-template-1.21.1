@@ -1,0 +1,49 @@
+package com.more_recipes.even_more_recipes.compressed_kinetics;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.simibubi.create.api.registry.CreateRegistries;
+import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Lets the Mechanical Arm use the compressed machines. Create's arm point types match its own blocks by name, so we
+ * register copies of them that match ours.
+ */
+public final class CompressedArmPoints {
+
+    private static final DeferredRegister<ArmInteractionPointType> TYPES =
+        DeferredRegister.create(CreateRegistries.ARM_INTERACTION_POINT_TYPE, CreateEvenMoreRecipes.MODID);
+
+    static {
+        TYPES.register("compressed_millstone", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());
+            }
+        });
+        TYPES.register("compressed_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
+            }
+        });
+        TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_CONTROLLER.get());
+            }
+        });
+    }
+
+    public static void register(IEventBus modEventBus) {
+        TYPES.register(modEventBus);
+    }
+
+    private CompressedArmPoints() {}
+}

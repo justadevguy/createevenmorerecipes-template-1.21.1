@@ -5,7 +5,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AirCurrentMixin",
+    "BeltDeployerCallbacksMixin",
     "BoilerDataMixin",
+    "ContraptionMixin",
+    "CrushingWheelControllerBlockEntityMixin",
+    "DeployerBlockEntityAccessor",
     "FanProcessingMixin",
     "FluidPipeBlockMixin",
     "FluidTankBlockEntityAccessor",

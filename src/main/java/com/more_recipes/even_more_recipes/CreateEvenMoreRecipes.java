@@ -5,6 +5,22 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedArmPoints;
+import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelControllerBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelControllerBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.waterwheel.CompressedWaterWheelBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.windmill.CompressedWindmillBearingBlock;
+import com.simibubi.create.content.contraptions.bearing.WindmillBearingBlockEntity;
+import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.mixer.CompressedMixerBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.mixer.CompressedMixerBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.millstone.CompressedMillstoneBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.millstone.CompressedMillstoneBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedEncasedPipeBlock;
@@ -28,7 +44,11 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDisplaySources;
 import com.simibubi.create.AllMountedStorageTypes;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
+import com.simibubi.create.content.kinetics.deployer.DeployerMovementBehaviour;
+import com.simibubi.create.content.kinetics.deployer.DeployerMovingInteraction;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
 import com.simibubi.create.api.stress.BlockStressValues;
@@ -56,6 +76,7 @@ import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -316,6 +337,126 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new CompressedItemDrainBlockEntity(CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN_BE.get(), pos, state),
                     COMPRESSED_ITEM_DRAIN.get()).build(null));
 
+    // Compressed kinetic machines: a tier above Create's, faster and working on whole stacks, for 8x the stress.
+    public static final DeferredBlock<CompressedMillstoneBlock> COMPRESSED_MILLSTONE = BLOCKS.registerBlock(
+        "compressed_millstone",
+        CompressedMillstoneBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(MapColor.METAL));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_MILLSTONE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_MILLSTONE);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedMillstoneBlockEntity>> COMPRESSED_MILLSTONE_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_millstone",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedMillstoneBlockEntity(CreateEvenMoreRecipes.COMPRESSED_MILLSTONE_BE.get(), pos, state),
+                    COMPRESSED_MILLSTONE.get()).build(null));
+
+    public static final DeferredBlock<CompressedPressBlock> COMPRESSED_PRESS = BLOCKS.registerBlock(
+        "compressed_mechanical_press",
+        CompressedPressBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().mapColor(MapColor.PODZOL));
+
+    // Placed above a belt, depot or basin, it leaves the one-block gap the press needs.
+    public static final DeferredItem<AssemblyOperatorBlockItem> COMPRESSED_PRESS_ITEM = ITEMS.registerItem(
+        "compressed_mechanical_press",
+        props -> new AssemblyOperatorBlockItem(COMPRESSED_PRESS.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedPressBlockEntity>> COMPRESSED_PRESS_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_mechanical_press",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedPressBlockEntity(CreateEvenMoreRecipes.COMPRESSED_PRESS_BE.get(), pos, state),
+                    COMPRESSED_PRESS.get()).build(null));
+
+    public static final DeferredBlock<CompressedMixerBlock> COMPRESSED_MIXER = BLOCKS.registerBlock(
+        "compressed_mechanical_mixer",
+        CompressedMixerBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().mapColor(MapColor.STONE));
+
+    public static final DeferredItem<AssemblyOperatorBlockItem> COMPRESSED_MIXER_ITEM = ITEMS.registerItem(
+        "compressed_mechanical_mixer",
+        props -> new AssemblyOperatorBlockItem(COMPRESSED_MIXER.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedMixerBlockEntity>> COMPRESSED_MIXER_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_mechanical_mixer",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedMixerBlockEntity(CreateEvenMoreRecipes.COMPRESSED_MIXER_BE.get(), pos, state),
+                    COMPRESSED_MIXER.get()).build(null));
+
+    public static final DeferredBlock<CompressedDeployerBlock> COMPRESSED_DEPLOYER = BLOCKS.registerBlock(
+        "compressed_deployer",
+        CompressedDeployerBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(MapColor.PODZOL));
+
+    public static final DeferredItem<AssemblyOperatorBlockItem> COMPRESSED_DEPLOYER_ITEM = ITEMS.registerItem(
+        "compressed_deployer",
+        props -> new AssemblyOperatorBlockItem(COMPRESSED_DEPLOYER.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedDeployerBlockEntity>> COMPRESSED_DEPLOYER_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_deployer",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedDeployerBlockEntity(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER_BE.get(), pos, state),
+                    COMPRESSED_DEPLOYER.get()).build(null));
+
+    public static final DeferredBlock<CompressedCrushingWheelBlock> COMPRESSED_CRUSHING_WHEEL = BLOCKS.registerBlock(
+        "compressed_crushing_wheel",
+        CompressedCrushingWheelBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().mapColor(MapColor.METAL));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_CRUSHING_WHEEL_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_CRUSHING_WHEEL);
+
+    // The wheels' own BE is Create's (fixControllers calls our block's updateControllers).
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrushingWheelBlockEntity>> COMPRESSED_CRUSHING_WHEEL_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_crushing_wheel",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CrushingWheelBlockEntity(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_BE.get(), pos, state),
+                    COMPRESSED_CRUSHING_WHEEL.get()).build(null));
+
+    // Invisible block placed between two wheels, which does the crushing (no item; same properties as Create's).
+    public static final DeferredBlock<CompressedCrushingWheelControllerBlock> COMPRESSED_CRUSHING_WHEEL_CONTROLLER = BLOCKS.registerBlock(
+        "compressed_crushing_wheel_controller",
+        CompressedCrushingWheelControllerBlock::new,
+        BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .noOcclusion()
+                .noLootTable()
+                .air()
+                .noCollission()
+                .pushReaction(PushReaction.BLOCK));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedCrushingWheelControllerBlockEntity>> COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_crushing_wheel_controller",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedCrushingWheelControllerBlockEntity(
+                        CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE.get(), pos, state),
+                    COMPRESSED_CRUSHING_WHEEL_CONTROLLER.get()).build(null));
+
+    // Compressed generators: same speed as Create's, 4x the stress capacity.
+    public static final DeferredBlock<CompressedWaterWheelBlock> COMPRESSED_WATER_WHEEL = BLOCKS.registerBlock(
+        "compressed_water_wheel",
+        CompressedWaterWheelBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().mapColor(MapColor.DIRT));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_WATER_WHEEL_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_WATER_WHEEL);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterWheelBlockEntity>> COMPRESSED_WATER_WHEEL_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_water_wheel",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new WaterWheelBlockEntity(CreateEvenMoreRecipes.COMPRESSED_WATER_WHEEL_BE.get(), pos, state),
+                    COMPRESSED_WATER_WHEEL.get()).build(null));
+
+    public static final DeferredBlock<CompressedWindmillBearingBlock> COMPRESSED_WINDMILL_BEARING = BLOCKS.registerBlock(
+        "compressed_windmill_bearing",
+        CompressedWindmillBearingBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(MapColor.PODZOL));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_WINDMILL_BEARING_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_WINDMILL_BEARING);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindmillBearingBlockEntity>> COMPRESSED_WINDMILL_BEARING_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_windmill_bearing",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new WindmillBearingBlockEntity(CreateEvenMoreRecipes.COMPRESSED_WINDMILL_BEARING_BE.get(), pos, state),
+                    COMPRESSED_WINDMILL_BEARING.get()).build(null));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -333,6 +474,8 @@ public class CreateEvenMoreRecipes {
         CREATIVE_MODE_TABS.register(modEventBus);
         // Bulk Sweetening: recipe type, serializer and the fan processing type
         Sweetening.register(modEventBus);
+        // Mechanical Arm support for the compressed machines
+        CompressedArmPoints.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -386,6 +529,28 @@ public class CreateEvenMoreRecipes {
             // Ultra-heated ones (see BoilerDataMixin).
             BoilerHeater.REGISTRY.register(EXTREME_BLAZE_BURNER.get(), BoilerHeater.BLAZE_BURNER);
 
+            // Compressed machines: 8x the stress of Create's (follows Create's stress config).
+            BlockStressValues.IMPACTS.register(COMPRESSED_MILLSTONE.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.MILLSTONE.get()) * CompressedMillstoneBlock.STRESS_MULTIPLIER);
+            BlockStressValues.IMPACTS.register(COMPRESSED_PRESS.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get()) * CompressedPressBlock.STRESS_MULTIPLIER);
+            BlockStressValues.IMPACTS.register(COMPRESSED_MIXER.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.MECHANICAL_MIXER.get()) * CompressedMixerBlock.STRESS_MULTIPLIER);
+            BlockStressValues.IMPACTS.register(COMPRESSED_DEPLOYER.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.DEPLOYER.get()) * CompressedDeployerBlock.STRESS_MULTIPLIER);
+            BlockStressValues.IMPACTS.register(COMPRESSED_CRUSHING_WHEEL.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get()) * CompressedCrushingWheelBlock.STRESS_MULTIPLIER);
+            // Compressed generators: 4x Create's capacity; same speeds as Create's for the tooltip.
+            BlockStressValues.CAPACITIES.register(COMPRESSED_WATER_WHEEL.get(),
+                () -> BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()) * CompressedWaterWheelBlock.CAPACITY_MULTIPLIER);
+            BlockStressValues.RPM.register(COMPRESSED_WATER_WHEEL.get(), new BlockStressValues.GeneratedRpm(8, false));
+            BlockStressValues.CAPACITIES.register(COMPRESSED_WINDMILL_BEARING.get(),
+                () -> BlockStressValues.getCapacity(AllBlocks.WINDMILL_BEARING.get()) * CompressedWindmillBearingBlock.CAPACITY_MULTIPLIER);
+            BlockStressValues.RPM.register(COMPRESSED_WINDMILL_BEARING.get(), new BlockStressValues.GeneratedRpm(16, true));
+            // The Compressed Deployer still works on contraptions (as a normal-speed deployer).
+            MovementBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovementBehaviour());
+            MovingInteractionBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovingInteraction());
+
             // Tooltip info: like Create's engine, up to 64 RPM.
             BlockStressValues.RPM.register(COMPRESSED_STEAM_ENGINE.get(), new BlockStressValues.GeneratedRpm(64, true));
 
@@ -403,6 +568,9 @@ public class CreateEvenMoreRecipes {
         CompressedFluidTankBlockEntity.registerCapabilities(event);
         CompressedSpoutBlockEntity.registerCapabilities(event, COMPRESSED_SPOUT_BE.get());
         CompressedItemDrainBlockEntity.registerCapabilities(event, COMPRESSED_ITEM_DRAIN_BE.get());
+        CompressedMillstoneBlockEntity.registerCapabilities(event, COMPRESSED_MILLSTONE_BE.get());
+        CompressedDeployerBlockEntity.registerCapabilities(event, COMPRESSED_DEPLOYER_BE.get());
+        CompressedCrushingWheelControllerBlockEntity.registerCapabilities(event, COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE.get());
     }
 
     // Add the example block item to the building blocks tab
@@ -423,6 +591,13 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_FLUID_VALVE_ITEM);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);
+            event.accept(COMPRESSED_MILLSTONE_ITEM);
+            event.accept(COMPRESSED_PRESS_ITEM);
+            event.accept(COMPRESSED_MIXER_ITEM);
+            event.accept(COMPRESSED_DEPLOYER_ITEM);
+            event.accept(COMPRESSED_CRUSHING_WHEEL_ITEM);
+            event.accept(COMPRESSED_WATER_WHEEL_ITEM);
+            event.accept(COMPRESSED_WINDMILL_BEARING_ITEM);
             event.accept(EXTREME_BLAZE_BURNER_ITEM);
             event.accept(CANDIED_APPLE);
             event.accept(SUGARED_BERRIES);

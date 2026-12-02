@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_mixer/head",
+  "textures": {
+    "6": "createevenmorerecipes:block/compressed_kinetics/mixer_head"
+  },
+  "render_type": "minecraft:cutout"
+}

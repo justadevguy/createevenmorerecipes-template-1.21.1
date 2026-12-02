@@ -14,6 +14,13 @@
     "createevenmorerecipes:compressed_fluid_valve",
     "createevenmorerecipes:extreme_blaze_burner",
     "createevenmorerecipes:compressed_spout",
-    "createevenmorerecipes:compressed_item_drain"
+    "createevenmorerecipes:compressed_item_drain",
+    "createevenmorerecipes:compressed_millstone",
+    "createevenmorerecipes:compressed_mechanical_press",
+    "createevenmorerecipes:compressed_mechanical_mixer",
+    "createevenmorerecipes:compressed_deployer",
+    "createevenmorerecipes:compressed_crushing_wheel",
+    "createevenmorerecipes:compressed_water_wheel",
+    "createevenmorerecipes:compressed_windmill_bearing"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/windmill_bearing",
+  "textures": {
+    "back": "createevenmorerecipes:block/compressed_kinetics/gearbox",
+    "side": "createevenmorerecipes:block/compressed_kinetics/windmill_bearing_side"
+  }
+}

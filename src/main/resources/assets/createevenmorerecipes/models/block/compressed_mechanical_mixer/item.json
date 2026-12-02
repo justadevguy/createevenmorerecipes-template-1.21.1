@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/mechanical_mixer/item",
+  "textures": {
+    "4": "createevenmorerecipes:block/compressed_kinetics/mixer_base_side",
+    "6": "createevenmorerecipes:block/compressed_kinetics/mixer_head",
+    "7": "createevenmorerecipes:block/compressed_kinetics/waterwheel_metal",
+    "11": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_top",
+    "particle": "createevenmorerecipes:block/compressed_kinetics/mixer_base_side",
+    "1_2": "createevenmorerecipes:block/compressed_kinetics/cogwheel",
+    "mechanical_press_pole": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_pole"
+  }
+}

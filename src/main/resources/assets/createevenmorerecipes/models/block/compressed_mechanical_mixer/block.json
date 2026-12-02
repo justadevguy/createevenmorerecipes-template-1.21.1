@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_mixer/block",
+  "textures": {
+    "4": "createevenmorerecipes:block/compressed_kinetics/mixer_base_side",
+    "11": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_top",
+    "particle": "createevenmorerecipes:block/compressed_kinetics/mixer_base_side"
+  }
+}

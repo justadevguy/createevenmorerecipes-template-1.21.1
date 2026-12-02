@@ -29,5 +29,13 @@
   "item.createevenmorerecipes.candied_melon": "Candied Melon",
   "item.createevenmorerecipes.sweet_cocoa": "Sweet Cocoa",
   "createevenmorerecipes.recipe.fan_sweetening": "Bulk Sweetening",
-  "createevenmorerecipes.recipe.fan_sweetening.fan": "Fan behind Sugar Cane"
+  "createevenmorerecipes.recipe.fan_sweetening.fan": "Fan behind Sugar Cane",
+  "block.createevenmorerecipes.compressed_millstone": "Compressed Millstone",
+  "block.createevenmorerecipes.compressed_mechanical_press": "Compressed Mechanical Press",
+  "block.createevenmorerecipes.compressed_mechanical_mixer": "Compressed Mechanical Mixer",
+  "block.createevenmorerecipes.compressed_deployer": "Compressed Deployer",
+  "block.createevenmorerecipes.compressed_crushing_wheel": "Compressed Crushing Wheel",
+  "block.createevenmorerecipes.compressed_crushing_wheel_controller": "Compressed Crushing Wheel Controller",
+  "block.createevenmorerecipes.compressed_water_wheel": "Compressed Water Wheel",
+  "block.createevenmorerecipes.compressed_windmill_bearing": "Compressed Windmill Bearing"
 }

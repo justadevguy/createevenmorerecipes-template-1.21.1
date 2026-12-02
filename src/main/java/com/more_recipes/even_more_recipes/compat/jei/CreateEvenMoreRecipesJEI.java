@@ -68,6 +68,15 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.forEach(c -> c.registerCatalysts(registration));
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
+        addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());
+        addCatalyst(registration, "pressing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
+        addCatalyst(registration, "packing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
+        addCatalyst(registration, "automatic_packing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
+        addCatalyst(registration, "mixing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
+        addCatalyst(registration, "automatic_shapeless", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
+        addCatalyst(registration, "automatic_brewing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
+        addCatalyst(registration, "deploying", CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
+        addCatalyst(registration, "crushing", CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get());
     }
 
     /** Create's JEI categories are named create:<name>; skipped if Create ever renames one. */

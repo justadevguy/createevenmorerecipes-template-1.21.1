@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/millstone/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_kinetics/gearbox",
+    "4": "createevenmorerecipes:block/compressed_kinetics/crushing_wheel_plates",
+    "5": "createevenmorerecipes:block/compressed_kinetics/millstone",
+    "particle": "createevenmorerecipes:block/compressed_kinetics/palettes/stone_types/cap/andesite_cut_cap"
+  }
+}

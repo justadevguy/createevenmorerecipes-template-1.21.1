@@ -1,6 +1,11 @@
 {
   "values": [
     "createevenmorerecipes:transparent_floor",
-    "createevenmorerecipes:compressed_encased_fluid_pipe"
+    "createevenmorerecipes:compressed_encased_fluid_pipe",
+    "createevenmorerecipes:compressed_mechanical_press",
+    "createevenmorerecipes:compressed_mechanical_mixer",
+    "createevenmorerecipes:compressed_deployer",
+    "createevenmorerecipes:compressed_water_wheel",
+    "createevenmorerecipes:compressed_windmill_bearing"
   ]
 }

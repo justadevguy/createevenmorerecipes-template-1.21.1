@@ -1,6 +1,19 @@
 package com.more_recipes.even_more_recipes;
 
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedEnginePartials;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedKineticPartials;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMillstoneRenderer;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMixerRenderer;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMixerVisual;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedWaterWheelRenderer;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedWaterWheelVisual;
+import com.simibubi.create.content.contraptions.bearing.BearingRenderer;
+import com.simibubi.create.content.contraptions.bearing.BearingVisual;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
+import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
+import com.simibubi.create.content.kinetics.deployer.DeployerVisual;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedPressRenderer;
+import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedPressVisual;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipeAttachmentModel;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipePartials;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPumpRenderer;
@@ -79,6 +92,7 @@ public class CreateEvenMoreRecipesClient {
         CompressedPipePartials.init();
         UltraBurnerPartials.init();
         CompressedSpoutPartials.init();
+        CompressedKineticPartials.init();
 
         // Pipe-network blocks: add the recoloured rims, drains and junction bulges (Create's PipeAttachmentModel).
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
@@ -118,6 +132,17 @@ public class CreateEvenMoreRecipesClient {
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_SPOUT_BE.get(), SpoutRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN_BE.get(), ItemDrainRenderer::new);
+        // Compressed machines' moving parts when Flywheel is off.
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_MILLSTONE_BE.get(), CompressedMillstoneRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PRESS_BE.get(), CompressedPressRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_MIXER_BE.get(), CompressedMixerRenderer::new);
+        // Deployer: Create's renderer (its pole and hand keep Create's colours); it also draws the held item.
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER_BE.get(), DeployerRenderer::new);
+        // The whole wheel spins: Create's renderer draws the block's own (recoloured) model.
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_BE.get(), KineticBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_WATER_WHEEL_BE.get(), CompressedWaterWheelRenderer::new);
+        // Windmill bearing: Create's renderer (its wooden top keeps Create's colours).
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_WINDMILL_BEARING_BE.get(), BearingRenderer::new);
     }
 
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,
@@ -152,6 +177,37 @@ public class CreateEvenMoreRecipesClient {
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())
                 .factory(BlazeBurnerVisual::new)
                 .skipVanillaRender(be -> true)
+                .apply();
+
+        // Compressed machines: millstone cog, press shaft and head.
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_MILLSTONE_BE.get())
+                .factory(SingleAxisRotatingVisual.of(CompressedKineticPartials.MILLSTONE_COG))
+                .skipVanillaRender(be -> false)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_PRESS_BE.get())
+                .factory(CompressedPressVisual::new)
+                .skipVanillaRender(be -> true)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_MIXER_BE.get())
+                .factory(CompressedMixerVisual::new)
+                .skipVanillaRender(be -> true)
+                .apply();
+        // The deployer's renderer still draws the held item, so it must keep running.
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER_BE.get())
+                .factory(DeployerVisual::new)
+                .skipVanillaRender(be -> false)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_BE.get())
+                .factory(SingleAxisRotatingVisual.of(CompressedKineticPartials.CRUSHING_WHEEL))
+                .skipVanillaRender(be -> false)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_WATER_WHEEL_BE.get())
+                .factory(CompressedWaterWheelVisual::new)
+                .skipVanillaRender(be -> false)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_WINDMILL_BEARING_BE.get())
+                .factory(BearingVisual::new)
+                .skipVanillaRender(be -> false)
                 .apply();
 
         // Encased pipe casings join with neighbouring casings, except on sides where a pipe comes out.

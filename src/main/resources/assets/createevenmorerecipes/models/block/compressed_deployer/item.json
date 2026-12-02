@@ -1,0 +1,14 @@
+{
+  "parent": "create:block/deployer/item",
+  "textures": {
+    "6": "createevenmorerecipes:block/compressed_kinetics/piston_bottom",
+    "7": "createevenmorerecipes:block/compressed_kinetics/piston_inner",
+    "10": "createevenmorerecipes:block/compressed_kinetics/andesite_casing_piston",
+    "18": "createevenmorerecipes:block/compressed_kinetics/deployer",
+    "gearbox_top": "createevenmorerecipes:block/compressed_kinetics/gearbox_top",
+    "gearbox": "createevenmorerecipes:block/compressed_kinetics/gearbox",
+    "andesite_casing_short": "createevenmorerecipes:block/compressed_kinetics/andesite_casing_short",
+    "mechanical_press_pole": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_pole",
+    "mechanical_press_head": "createevenmorerecipes:block/compressed_kinetics/mechanical_press_head"
+  }
+}
