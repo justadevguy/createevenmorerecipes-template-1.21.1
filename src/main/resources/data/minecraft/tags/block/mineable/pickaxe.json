@@ -5,6 +5,10 @@
     "createevenmorerecipes:fan_extension",
     "createevenmorerecipes:copper_sheet_block",
     "createevenmorerecipes:compressed_fluid_tank",
-    "createevenmorerecipes:compressed_steam_engine"
+    "createevenmorerecipes:compressed_steam_engine",
+    "createevenmorerecipes:compressed_fluid_pipe",
+    "createevenmorerecipes:compressed_encased_fluid_pipe",
+    "createevenmorerecipes:compressed_glass_fluid_pipe",
+    "createevenmorerecipes:compressed_mechanical_pump"
   ]
 }

@@ -4,12 +4,17 @@
   "package": "com.more_recipes.even_more_recipes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BoilerDataMixin",
     "AirCurrentMixin",
+    "BoilerDataMixin",
     "FanProcessingMixin",
+    "FluidPipeBlockMixin",
     "FluidTankBlockEntityAccessor",
     "FluidTankBlockEntityMixin",
     "FluidTankItemMixin",
+    "PipeNetworkSeparationMixin",
+    "PumpBlockEntityMixin",
+    "PumpBlockMixin",
+    "PumpFluidTransferBehaviourMixin",
     "SteamEngineBlockEntityMixin"
   ],
   "client": [

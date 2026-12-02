@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/lu_y",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_fluid_pipe/pipes_connected",
+    "particle": "createevenmorerecipes:block/compressed_fluid_pipe/pipes"
+  }
+}

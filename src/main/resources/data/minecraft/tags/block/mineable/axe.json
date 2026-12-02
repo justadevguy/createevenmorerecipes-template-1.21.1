@@ -1,1 +1,6 @@
-{ "values": ["createevenmorerecipes:transparent_floor"] }
+{
+  "values": [
+    "createevenmorerecipes:transparent_floor",
+    "createevenmorerecipes:compressed_encased_fluid_pipe"
+  ]
+}
