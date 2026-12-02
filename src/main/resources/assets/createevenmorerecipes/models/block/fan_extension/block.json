@@ -1,0 +1,68 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "casing": "create:block/brass_casing",
+    "front": "create:block/fan_casing",
+    "opening": "create:block/brass_gearbox",
+    "particle": "create:block/brass_casing"
+  },
+  "elements": [
+    {
+      "name": "Body (north side touches the fan)",
+      "from": [0, 0, 0],
+      "to": [16, 16, 15],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#front", "cullface": "north"},
+        "east":  {"uv": [1, 0, 16, 16], "texture": "#casing", "cullface": "east"},
+        "west":  {"uv": [0, 0, 15, 16], "texture": "#casing", "cullface": "west"},
+        "up":    {"uv": [0, 0, 16, 15], "texture": "#casing", "cullface": "up"},
+        "down":  {"uv": [0, 1, 16, 16], "texture": "#casing", "cullface": "down"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#opening"}
+      }
+    },
+    {
+      "name": "Back frame top",
+      "from": [0, 14, 15],
+      "to": [16, 16, 16],
+      "faces": {
+        "south": {"uv": [0, 0, 16, 2], "texture": "#casing", "cullface": "south"},
+        "east":  {"uv": [0, 0, 1, 2], "texture": "#casing", "cullface": "east"},
+        "west":  {"uv": [15, 0, 16, 2], "texture": "#casing", "cullface": "west"},
+        "up":    {"uv": [0, 15, 16, 16], "texture": "#casing", "cullface": "up"},
+        "down":  {"uv": [0, 0, 16, 1], "texture": "#casing"}
+      }
+    },
+    {
+      "name": "Back frame bottom",
+      "from": [0, 0, 15],
+      "to": [16, 2, 16],
+      "faces": {
+        "south": {"uv": [0, 14, 16, 16], "texture": "#casing", "cullface": "south"},
+        "east":  {"uv": [0, 14, 1, 16], "texture": "#casing", "cullface": "east"},
+        "west":  {"uv": [15, 14, 16, 16], "texture": "#casing", "cullface": "west"},
+        "up":    {"uv": [0, 0, 16, 1], "texture": "#casing"},
+        "down":  {"uv": [0, 0, 16, 1], "texture": "#casing", "cullface": "down"}
+      }
+    },
+    {
+      "name": "Back frame west",
+      "from": [0, 2, 15],
+      "to": [2, 14, 16],
+      "faces": {
+        "south": {"uv": [14, 2, 16, 14], "texture": "#casing", "cullface": "south"},
+        "west":  {"uv": [15, 2, 16, 14], "texture": "#casing", "cullface": "west"},
+        "east":  {"uv": [0, 2, 1, 14], "texture": "#casing"}
+      }
+    },
+    {
+      "name": "Back frame east",
+      "from": [14, 2, 15],
+      "to": [16, 14, 16],
+      "faces": {
+        "south": {"uv": [0, 2, 2, 14], "texture": "#casing", "cullface": "south"},
+        "east":  {"uv": [0, 2, 1, 14], "texture": "#casing", "cullface": "east"},
+        "west":  {"uv": [15, 2, 16, 14], "texture": "#casing"}
+      }
+    }
+  ]
+}

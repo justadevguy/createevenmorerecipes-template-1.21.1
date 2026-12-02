@@ -3,6 +3,9 @@ package com.more_recipes.even_more_recipes;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
+import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
+import com.simibubi.create.AllCreativeModeTabs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -14,6 +17,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
@@ -76,6 +80,27 @@ public class CreateEvenMoreRecipes {
 
     public static final DeferredItem<BlockItem> TRANSPARENT_FLOOR_ITEM = ITEMS.registerSimpleBlockItem(TRANSPARENT_FLOOR);
 
+    // Block entities hold per-block data and logic (here: Create's rotation/stress state).
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+
+    // Encased Fan Extension: a kinetic block that speeds up the Encased Fan it is placed against.
+    public static final DeferredBlock<FanExtensionBlock> FAN_EXTENSION = BLOCKS.registerBlock(
+        "fan_extension",
+        FanExtensionBlock::new,
+        BlockBehaviour.Properties.of()
+                .mapColor(MapColor.TERRACOTTA_BROWN)
+                .strength(1.5f, 6.0f)
+                .sound(SoundType.METAL)
+                .noOcclusion());              // the back face is recessed around the shaft
+
+    public static final DeferredItem<BlockItem> FAN_EXTENSION_ITEM = ITEMS.registerSimpleBlockItem(FAN_EXTENSION);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FanExtensionBlockEntity>> FAN_EXTENSION_BE =
+        BLOCK_ENTITY_TYPES.register("fan_extension",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new FanExtensionBlockEntity(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), pos, state),
+                    FAN_EXTENSION.get()).build(null));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -86,6 +111,8 @@ public class CreateEvenMoreRecipes {
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ITEMS.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so block entities get registered
+        BLOCK_ENTITY_TYPES.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
@@ -120,6 +147,9 @@ public class CreateEvenMoreRecipes {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(COLORFUL_BLOCK_ITEM);
             event.accept(TRANSPARENT_FLOOR_ITEM);
+        }
+        if (event.getTabKey() == AllCreativeModeTabs.BASE_CREATIVE_TAB.getKey()) {
+            event.accept(FAN_EXTENSION_ITEM);
         }
     }
     

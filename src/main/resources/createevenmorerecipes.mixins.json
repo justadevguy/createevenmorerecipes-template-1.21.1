@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.more_recipes.even_more_recipes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AirCurrentMixin",
+    "FanProcessingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

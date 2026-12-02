@@ -1,7 +1,9 @@
 {
   "block.createevenmorerecipes.colorful_block": "Colorful Block",
   "block.createevenmorerecipes.transparent_floor": "Transparent Floor",
-
+  "block.createevenmorerecipes.fan_extension": "Encased Fan Extension",
+  "tooltip.createevenmorerecipes.fan_extension.speedup": "Fan processing speed: %sx",
+  "tooltip.createevenmorerecipes.fan_extension.not_attached": "Not attached to the side of an Encased Fan",
   "createevenmorerecipes.configuration.title": "Create: Even More Recipes! Configs",
   "createevenmorerecipes.configuration.section.createevenmorerecipes.common.toml": "Create: Even More Recipes! Configs",
   "createevenmorerecipes.configuration.section.createevenmorerecipes.common.toml.title": "Create: Even More Recipes! Configs",
