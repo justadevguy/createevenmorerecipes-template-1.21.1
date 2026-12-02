@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:sweetening",
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.65,
+      "id": "createevenmorerecipes:sweet_cocoa"
+    }
+  ]
+}

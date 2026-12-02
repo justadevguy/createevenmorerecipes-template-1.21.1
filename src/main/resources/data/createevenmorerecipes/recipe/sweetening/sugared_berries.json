@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:sweetening",
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.65,
+      "id": "createevenmorerecipes:sugared_berries"
+    }
+  ]
+}

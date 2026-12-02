@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:sweetening",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:splash_potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:awkward"
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.65,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:swiftness"
+        }
+      },
+      "id": "minecraft:splash_potion"
+    }
+  ]
+}

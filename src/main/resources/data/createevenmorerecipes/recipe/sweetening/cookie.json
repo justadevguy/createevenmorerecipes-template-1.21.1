@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:sweetening",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.65,
+      "id": "minecraft:cookie"
+    }
+  ]
+}
