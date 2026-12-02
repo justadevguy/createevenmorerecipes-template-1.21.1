@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:sweetening",
+  "ingredients": [
+    {
+      "item": "minecraft:pumpkin"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.35,
+      "id": "minecraft:pumpkin_pie"
+    }
+  ]
+}

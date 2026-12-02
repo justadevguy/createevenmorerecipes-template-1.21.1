@@ -18,6 +18,7 @@ import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
+import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDisplaySources;
@@ -267,6 +268,18 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new ExtremeBlazeBurnerBlockEntity(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), pos, state),
                     EXTREME_BLAZE_BURNER.get()).build(null));
 
+    // Bulk Sweetening foods (made by an Encased Fan blowing through sugar cane; see sweetening/).
+    public static final DeferredItem<Item> CANDIED_APPLE = ITEMS.registerSimpleItem("candied_apple",
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).build()));
+    public static final DeferredItem<Item> SUGARED_BERRIES = ITEMS.registerSimpleItem("sugared_berries",
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build()));
+    public static final DeferredItem<Item> SUGARED_GLOW_BERRIES = ITEMS.registerSimpleItem("sugared_glow_berries",
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build()));
+    public static final DeferredItem<Item> CANDIED_MELON = ITEMS.registerSimpleItem("candied_melon",
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build()));
+    public static final DeferredItem<Item> SWEET_COCOA = ITEMS.registerSimpleItem("sweet_cocoa",
+        new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).fast().build()));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -282,6 +295,8 @@ public class CreateEvenMoreRecipes {
         BLOCK_ENTITY_TYPES.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
+        // Bulk Sweetening: recipe type, serializer and the fan processing type
+        Sweetening.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -369,6 +384,11 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_SMART_FLUID_PIPE_ITEM);
             event.accept(COMPRESSED_FLUID_VALVE_ITEM);
             event.accept(EXTREME_BLAZE_BURNER_ITEM);
+            event.accept(CANDIED_APPLE);
+            event.accept(SUGARED_BERRIES);
+            event.accept(SUGARED_GLOW_BERRIES);
+            event.accept(CANDIED_MELON);
+            event.accept(SWEET_COCOA);
         }
     }
     

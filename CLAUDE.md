@@ -42,6 +42,12 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
   - The same mixin marks the tank's `BoilerData` via the `CompressedBoiler` interface (implemented by `BoilerDataMixin`). That flag drives 10x water per level, counting only Compressed Steam Engines, and counting only Ultra-heated Extreme Blaze Burners as heat.
   - `SteamEngineBlockEntityMixin` pairs engines and tanks strictly.
 - **Compressed pipe network** (`compressed_pipes/`): `CompressedFluidBlock` is a marker interface. `PipeNetworkSeparationMixin` hooks `canHaveFlowToward` on all five Create `FluidTransportBehaviour` implementations so compressed and normal pipe-network blocks never connect (fluid containers still connect to both). `FluidPipeBlockMixin` handles pipe shapes and rims. The pump's 10x pressure comes from `PumpBlockEntityMixin` + `PumpFluidTransferBehaviourMixin`.
+- **Bulk Sweetening** (`sweetening/`): a fifth fan processing type, registered through a `DeferredRegister` on Create's `CreateRegistries.FAN_PROCESSING_TYPE` (no mixins).
+  - The catalyst is the block tag `createevenmorerecipes:fan_processing_catalysts/sweetening`, which contains only sugar cane.
+  - Recipes have the type `createevenmorerecipes:sweetening` (`SweeteningRecipe`, a `StandardProcessingRecipe` with `Sweetening.TYPE_INFO`). A failed `chance` roll destroys the input, as in Create.
+  - The Swiftness potion recipes use NeoForge's `neoforge:components` ingredient and an output with `components`.
+  - `affectEntity` reads `FanBoost.current()` (valid inside `AirCurrent.tick`). It gives Speed II at `FanExtensionBlockEntity.MAX_TIER`, otherwise Speed I, and feeds animals every 40 ticks.
+- **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds categories with Create's `CreateRecipeCategory.Builder`. The title lang key is `createevenmorerecipes.recipe.<id>`.
 - **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
 ### Rendering gotchas
@@ -52,7 +58,7 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
 
 ## Data / assets
 
-- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (`crafting/`, `compacting/`, `mixing/`, `milling/`, `pressing/`, `splashing/`). `guide/create_recipe_guide.md` documents Create 6 recipe JSON (singular `recipe/` folder; results use `"id"`). `guide/adding_blocks.md` walks through adding a block (models, blockstates, loot, tool tags, render types, connected textures).
+- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (`crafting/`, `compacting/`, `mixing/`, `milling/`, `pressing/`, `splashing/`, `sweetening/`). `guide/create_recipe_guide.md` documents Create 6 recipe JSON (singular `recipe/` folder; results use `"id"`). `guide/adding_blocks.md` walks through adding a block (models, blockstates, loot, tool tags, render types, connected textures).
 - Every block needs a blockstate, models, a loot table, a lang entry, and an entry in `data/minecraft/tags/block/mineable/*.json`.
 - The `colorful_block` and `transparent_floor` blocks, `Config`, and the example log lines are leftovers from the MDK/tutorial template.
 - `guide/` is also where in-game screenshots get dropped for debugging. They aren't meant to be committed. `guide/refrences.md` is notes from a different mod.

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:sweetening",
+  "ingredients": [
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.65,
+      "id": "createevenmorerecipes:sugared_glow_berries"
+    }
+  ]
+}

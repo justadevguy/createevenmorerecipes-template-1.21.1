@@ -1,0 +1,74 @@
+package com.more_recipes.even_more_recipes.compat.jei;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.sweetening.Sweetening;
+import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
+
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** JEI pages for this mod's recipe types, built with Create's own category helpers. */
+@JeiPlugin
+@ParametersAreNonnullByDefault
+public class CreateEvenMoreRecipesJEI implements IModPlugin {
+
+    private static final ResourceLocation ID =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "jei_plugin");
+
+    private final List<CreateRecipeCategory<?>> categories = new ArrayList<>();
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return ID;
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        categories.clear();
+        // Title lang key: createevenmorerecipes.recipe.fan_sweetening
+        categories.add(new CreateRecipeCategory.Builder<SweeteningRecipe>(SweeteningRecipe.class)
+            .addTypedRecipes(Sweetening.TYPE_INFO)
+            .catalystStack(CreateEvenMoreRecipesJEI::sweeteningFan)
+            .catalyst(() -> Items.SUGAR_CANE)
+            .doubleItemIcon(AllItems.PROPELLER.get(), Items.SUGAR_CANE)
+            .emptyBackground(178, 72)
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "fan_sweetening"),
+                FanSweeteningCategory::new));
+        registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        categories.forEach(c -> c.registerRecipes(registration));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        categories.forEach(c -> c.registerCatalysts(registration));
+    }
+
+    /** An Encased Fan renamed "Bulk Sweetening", the way Create labels its fan catalysts. */
+    private static ItemStack sweeteningFan() {
+        ItemStack stack = AllBlocks.ENCASED_FAN.asStack();
+        stack.set(DataComponents.CUSTOM_NAME, Component.translatable("createevenmorerecipes.recipe.fan_sweetening.fan")
+            .withStyle(style -> style.withItalic(false)));
+        return stack;
+    }
+}

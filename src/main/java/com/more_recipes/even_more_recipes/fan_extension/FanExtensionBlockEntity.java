@@ -17,6 +17,9 @@ public class FanExtensionBlockEntity extends KineticBlockEntity {
         super(type, pos, state);
     }
 
+    /** The top speed tier (256 RPM). Bulk Sweetening gives Speed II at this tier. */
+    public static final int MAX_TIER = 6;
+
     /**
      * Speed tier for a given RPM. It is both the fan processing speed-up and the stress cost per RPM:
      * below 128 RPM = 2x, 128 to 255 RPM = 4x, 256 RPM = 6x.
@@ -24,7 +27,7 @@ public class FanExtensionBlockEntity extends KineticBlockEntity {
     public static int tierFor(float rpm) {
         float speed = Math.abs(rpm);
         if (speed >= 256)
-            return 6;
+            return MAX_TIER;
         if (speed >= 128)
             return 4;
         return 2;
