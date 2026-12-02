@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
+import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedEncasedPipeBlock;
@@ -12,6 +14,8 @@ import com.more_recipes.even_more_recipes.compressed_pipes.CompressedSmartFluidP
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedGlassFluidPipeBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_spout.CompressedSpoutBlock;
+import com.more_recipes.even_more_recipes.compressed_spout.CompressedSpoutBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlock;
 import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlockEntity;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
@@ -34,6 +38,7 @@ import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlockEntity;
 import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankItem;
 import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
+import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 
@@ -267,6 +272,37 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new ExtremeBlazeBurnerBlockEntity(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), pos, state),
                     EXTREME_BLAZE_BURNER.get()).build(null));
 
+    // Compressed Spout: 10,000 mB tank, fills a whole stack per cycle.
+    public static final DeferredBlock<CompressedSpoutBlock> COMPRESSED_SPOUT = BLOCKS.registerBlock(
+        "compressed_spout",
+        CompressedSpoutBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion());
+
+    // Like Create's spout item: placed above a belt or depot, it leaves the one-block gap the spout needs.
+    public static final DeferredItem<AssemblyOperatorBlockItem> COMPRESSED_SPOUT_ITEM = ITEMS.registerItem(
+        "compressed_spout",
+        props -> new AssemblyOperatorBlockItem(COMPRESSED_SPOUT.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedSpoutBlockEntity>> COMPRESSED_SPOUT_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_spout",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedSpoutBlockEntity(CreateEvenMoreRecipes.COMPRESSED_SPOUT_BE.get(), pos, state),
+                    COMPRESSED_SPOUT.get()).build(null));
+
+    // Compressed Item Drain: 16,000 mB tank, empties a whole stack per cycle.
+    public static final DeferredBlock<CompressedItemDrainBlock> COMPRESSED_ITEM_DRAIN = BLOCKS.registerBlock(
+        "compressed_item_drain",
+        CompressedItemDrainBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion());
+
+    public static final DeferredItem<BlockItem> COMPRESSED_ITEM_DRAIN_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_ITEM_DRAIN);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedItemDrainBlockEntity>> COMPRESSED_ITEM_DRAIN_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_item_drain",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedItemDrainBlockEntity(CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN_BE.get(), pos, state),
+                    COMPRESSED_ITEM_DRAIN.get()).build(null));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -350,6 +386,8 @@ public class CreateEvenMoreRecipes {
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         CompressedFluidTankBlockEntity.registerCapabilities(event);
+        CompressedSpoutBlockEntity.registerCapabilities(event, COMPRESSED_SPOUT_BE.get());
+        CompressedItemDrainBlockEntity.registerCapabilities(event, COMPRESSED_ITEM_DRAIN_BE.get());
     }
 
     // Add the example block item to the building blocks tab
@@ -368,6 +406,8 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_PUMP_ITEM);
             event.accept(COMPRESSED_SMART_FLUID_PIPE_ITEM);
             event.accept(COMPRESSED_FLUID_VALVE_ITEM);
+            event.accept(COMPRESSED_SPOUT_ITEM);
+            event.accept(COMPRESSED_ITEM_DRAIN_ITEM);
             event.accept(EXTREME_BLAZE_BURNER_ITEM);
         }
     }

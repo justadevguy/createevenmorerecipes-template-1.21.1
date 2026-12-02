@@ -11,6 +11,7 @@
     "FluidTankBlockEntityAccessor",
     "FluidTankBlockEntityMixin",
     "FluidTankItemMixin",
+    "ItemDrainBlockEntityAccessor",
     "PipeNetworkSeparationMixin",
     "PumpBlockEntityMixin",
     "PumpBlockMixin",
@@ -23,6 +24,7 @@
     "client.FluidTankModelAccessor",
     "client.FluidValveRendererMixin",
     "client.FluidValveVisualMixin",
+    "client.SpoutRendererMixin",
     "client.SteamEngineRendererMixin",
     "client.SteamEngineVisualMixin"
   ],

@@ -20,5 +20,7 @@
   "block.createevenmorerecipes.compressed_mechanical_pump": "Compressed Mechanical Pump",
   "block.createevenmorerecipes.compressed_smart_fluid_pipe": "Compressed Smart Fluid Pipe",
   "block.createevenmorerecipes.compressed_fluid_valve": "Compressed Fluid Valve",
-  "block.createevenmorerecipes.extreme_blaze_burner": "Extreme Blaze Burner"
+  "block.createevenmorerecipes.extreme_blaze_burner": "Extreme Blaze Burner",
+  "block.createevenmorerecipes.compressed_spout": "Compressed Spout",
+  "block.createevenmorerecipes.compressed_item_drain": "Compressed Item Drain"
 }
