@@ -23,6 +23,9 @@
     "createevenmorerecipes:compressed_deployer",
     "createevenmorerecipes:compressed_crushing_wheel",
     "createevenmorerecipes:compressed_water_wheel",
-    "createevenmorerecipes:compressed_windmill_bearing"
+    "createevenmorerecipes:compressed_windmill_bearing",
+    "createevenmorerecipes:compressed_frogport",
+    "createevenmorerecipes:compressed_packager",
+    "createevenmorerecipes:packager_drive"
   ]
 }

@@ -23,6 +23,15 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.millstone.Compress
 import com.more_recipes.even_more_recipes.compressed_kinetics.millstone.CompressedMillstoneBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlock;
 import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlockEntity;
+import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.advanced_gauge.AdvancedFactoryGaugeItem;
+import com.more_recipes.even_more_recipes.advanced_gauge.AdvancedGaugeLootModifier;
+import com.more_recipes.even_more_recipes.compressed_packager.CompressedPackagerBlock;
+import com.more_recipes.even_more_recipes.compressed_packager.CompressedPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_packager.PackagerDriveBlock;
+import com.more_recipes.even_more_recipes.compressed_packager.PackagerDriveBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogportBlock;
+import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogportBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedEncasedPipeBlock;
@@ -62,6 +71,7 @@ import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlockEntity;
 import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankItem;
 import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
+import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
@@ -88,6 +98,8 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -483,6 +495,71 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new WindmillBearingBlockEntity(CreateEvenMoreRecipes.COMPRESSED_WINDMILL_BEARING_BE.get(), pos, state),
                     COMPRESSED_WINDMILL_BEARING.get()).build(null));
 
+    // Compressed Frogport: Create's frogport with a 16-block reach (see compressed_frogport/).
+    public static final DeferredBlock<CompressedFrogportBlock> COMPRESSED_FROGPORT = BLOCKS.registerBlock(
+        "compressed_frogport",
+        CompressedFrogportBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
+                .noOcclusion()
+                .mapColor(MapColor.TERRACOTTA_BLUE)
+                .sound(SoundType.NETHERITE_BLOCK));
+
+    // PackagePortItem asks the client for the target picked on a chain conveyor once the block is placed.
+    public static final DeferredItem<PackagePortItem> COMPRESSED_FROGPORT_ITEM = ITEMS.registerItem(
+        "compressed_frogport",
+        props -> new PackagePortItem(COMPRESSED_FROGPORT.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedFrogportBlockEntity>> COMPRESSED_FROGPORT_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_frogport",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedFrogportBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_BE.get(), pos, state),
+                    COMPRESSED_FROGPORT.get()).build(null));
+
+    // Compressed Packager: Create's packager, sped up by a Packager Drive next to it (see compressed_packager/).
+    public static final DeferredBlock<CompressedPackagerBlock> COMPRESSED_PACKAGER = BLOCKS.registerBlock(
+        "compressed_packager",
+        CompressedPackagerBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
+                .noOcclusion()
+                .isRedstoneConductor((state, level, pos) -> false)
+                .mapColor(MapColor.TERRACOTTA_BLUE)
+                .sound(SoundType.NETHERITE_BLOCK));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_PACKAGER_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_PACKAGER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedPackagerBlockEntity>> COMPRESSED_PACKAGER_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_packager",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CompressedPackagerBlockEntity(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), pos, state),
+                    COMPRESSED_PACKAGER.get()).build(null));
+
+    // Packager Drive: takes rotation (8 SU per RPM) and speeds up the Compressed Packager it faces.
+    public static final DeferredBlock<PackagerDriveBlock> PACKAGER_DRIVE = BLOCKS.registerBlock(
+        "packager_drive",
+        PackagerDriveBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion());
+
+    public static final DeferredItem<BlockItem> PACKAGER_DRIVE_ITEM = ITEMS.registerSimpleBlockItem(PACKAGER_DRIVE);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PackagerDriveBlockEntity>> PACKAGER_DRIVE_BE =
+        BLOCK_ENTITY_TYPES.register("packager_drive",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new PackagerDriveBlockEntity(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), pos, state),
+                    PACKAGER_DRIVE.get()).build(null));
+
+    // Advanced Factory Gauge: places a panel on Create's own gauge block, flagged as advanced (see advanced_gauge/).
+    public static final DeferredItem<AdvancedFactoryGaugeItem> ADVANCED_FACTORY_GAUGE = ITEMS.registerItem(
+        "advanced_factory_gauge",
+        props -> new AdvancedFactoryGaugeItem(AllBlocks.FACTORY_GAUGE.get(), props));
+
+    // Breaking a gauge block whose panels are all advanced drops Advanced Factory Gauges (see AdvancedGaugeLootModifier).
+    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
+        DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
+
+    static {
+        LOOT_MODIFIERS.register("advanced_factory_gauge", () -> AdvancedGaugeLootModifier.CODEC);
+    }
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateEvenMoreRecipes(IEventBus modEventBus, ModContainer modContainer) {
@@ -498,6 +575,7 @@ public class CreateEvenMoreRecipes {
         BLOCK_ENTITY_TYPES.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
+        LOOT_MODIFIERS.register(modEventBus);
         // Bulk Sweetening: recipe type, serializer and the fan processing type
         Sweetening.register(modEventBus);
         // Bulk Melting / Bulk Fluxing: recipe types and Encased Fan processing types
@@ -579,6 +657,8 @@ public class CreateEvenMoreRecipes {
             // The Compressed Deployer still works on contraptions (as a normal-speed deployer).
             MovementBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovementBehaviour());
             MovingInteractionBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovingInteraction());
+            // Packager Drive stress: 8 SU per RPM.
+            BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
 
             // Tooltip info: like Create's engine, up to 64 RPM.
             BlockStressValues.RPM.register(COMPRESSED_STEAM_ENGINE.get(), new BlockStressValues.GeneratedRpm(64, true));
@@ -600,6 +680,8 @@ public class CreateEvenMoreRecipes {
         CompressedMillstoneBlockEntity.registerCapabilities(event, COMPRESSED_MILLSTONE_BE.get());
         CompressedDeployerBlockEntity.registerCapabilities(event, COMPRESSED_DEPLOYER_BE.get());
         CompressedCrushingWheelControllerBlockEntity.registerCapabilities(event, COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE.get());
+        CompressedFrogportBlockEntity.registerCapabilities(event, COMPRESSED_FROGPORT_BE.get());
+        CompressedPackagerBlockEntity.registerCapabilities(event, COMPRESSED_PACKAGER_BE.get());
     }
 
     // Add the example block item to the building blocks tab
@@ -631,6 +713,10 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_WATER_WHEEL_ITEM);
             event.accept(COMPRESSED_WINDMILL_BEARING_ITEM);
             event.accept(EXTREME_BLAZE_BURNER_ITEM);
+            event.accept(COMPRESSED_PACKAGER_ITEM);
+            event.accept(PACKAGER_DRIVE_ITEM);
+            event.accept(ADVANCED_FACTORY_GAUGE);
+            event.accept(COMPRESSED_FROGPORT_ITEM);
             event.accept(CANDIED_APPLE);
             event.accept(SUGARED_BERRIES);
             event.accept(SUGARED_GLOW_BERRIES);

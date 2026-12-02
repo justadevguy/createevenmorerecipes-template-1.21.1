@@ -1,0 +1,9 @@
+{
+  "type": "createevenmorerecipes:advanced_factory_gauge",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "create:blocks/factory_gauge"
+    }
+  ]
+}

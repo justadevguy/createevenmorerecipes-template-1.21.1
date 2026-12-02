@@ -14,12 +14,18 @@ import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
 import com.simibubi.create.content.kinetics.deployer.DeployerVisual;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedPressRenderer;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedPressVisual;
+import com.more_recipes.even_more_recipes.advanced_gauge.client.AdvancedGaugePartials;
+import com.more_recipes.even_more_recipes.compressed_frogport.client.CompressedFrogportPartials;
+import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
+import com.simibubi.create.content.logistics.packager.PackagerRenderer;
+import com.simibubi.create.content.logistics.packager.PackagerVisual;
+import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipeAttachmentModel;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipePartials;
 import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPumpRenderer;
 import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpoutPartials;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
-import com.more_recipes.even_more_recipes.fan_extension.FanExtensionRenderer;
+import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
 import com.more_recipes.even_more_recipes.mixin.client.FluidTankModelAccessor;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
@@ -93,6 +99,8 @@ public class CreateEvenMoreRecipesClient {
         UltraBurnerPartials.init();
         CompressedSpoutPartials.init();
         CompressedKineticPartials.init();
+        CompressedFrogportPartials.init();
+        AdvancedGaugePartials.init();
 
         // Pipe-network blocks: add the recoloured rims, drains and junction bulges (Create's PipeAttachmentModel).
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
@@ -115,7 +123,10 @@ public class CreateEvenMoreRecipesClient {
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), FanExtensionRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), BackShaftRenderer::new);
+        // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Draws the fluid inside the tank.
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK_BE.get(), FluidTankRenderer::new);
         // Engine piston and linkage when Flywheel is off (SteamEngineRendererMixin picks the recoloured parts).
@@ -143,14 +154,26 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_WATER_WHEEL_BE.get(), CompressedWaterWheelRenderer::new);
         // Windmill bearing: Create's renderer (its wooden top keeps Create's colours).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_WINDMILL_BEARING_BE.get(), BearingRenderer::new);
+        // Frog, tongue and package (FrogportRendererMixin picks the recoloured parts); also the address nameplate,
+        // which it draws even with Flywheel on.
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_BE.get(), FrogportRenderer::new);
     }
 
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,
     // because Create's renderer stops drawing whenever Flywheel is active.
     private static void registerVisuals(FMLClientSetupEvent event) {
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
-                .factory(FanExtensionRenderer.visual())
+                .factory(BackShaftRenderer.visual())
                 .skipVanillaRender(be -> true)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get())
+                .factory(BackShaftRenderer.visual())
+                .skipVanillaRender(be -> true)
+                .apply();
+        // Packager hatch and tray. Like Create, keep the vanilla renderer on: it draws the package inside.
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get())
+                .factory(PackagerVisual::new)
+                .skipVanillaRender(be -> false)
                 .apply();
         // Engine piston and linkage (SteamEngineVisualMixin picks the recoloured parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE_BE.get())
@@ -209,6 +232,12 @@ public class CreateEvenMoreRecipesClient {
                 .factory(BearingVisual::new)
                 .skipVanillaRender(be -> false)
                 .apply();
+        // Frog, tongue and package (FrogportVisualMixin picks the recoloured parts). Like Create, keep the
+        // vanilla renderer on: it draws the address nameplate.
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_BE.get())
+                .factory(FrogportVisual::new)
+                .skipVanillaRender(be -> false)
+                .apply();
 
         // Encased pipe casings join with neighbouring casings, except on sides where a pipe comes out.
         event.enqueueWork(() -> CreateClient.CASING_CONNECTIVITY.make(
@@ -227,7 +256,6 @@ public class CreateEvenMoreRecipesClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
-        CreateEvenMoreRecipes.LOGGER.info("HELLO FROM CLIENT SETUP");
-        CreateEvenMoreRecipes.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        CreateEvenMoreRecipes.LOGGER.info("HELLO FROM CLIENT SETUP");        CreateEvenMoreRecipes.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
 }

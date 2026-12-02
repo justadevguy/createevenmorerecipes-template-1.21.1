@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), Create 6 logistics add-ons (Compressed Packager + Packager Drive, Compressed Frogport, Advanced Factory Gauge), plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
 
 ## Commands
 
@@ -58,6 +58,24 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
   - Recoloured moving parts are partials in `CompressedKineticPartials`, drawn by our own renderer/visual copies. The Deployer and Windmill Bearing use Create's renderers, so their moving parts keep Create's colours.
 - **Bulk Melting / Bulk Fluxing** (`bulk_processing/`): two Encased Fan processing types registered in Create's `CreateRegistries.FAN_PROCESSING_TYPE` (no mixin). For each air-current block Create uses the highest-priority valid type: Melting (110) is valid on `#createevenmorerecipes:fan_processing_catalysts/melting` at `HEAT_LEVEL = SEETHING`, Fluxing (120) on `.../fluxing` when `ULTRA` is set. Both sit above Create's Blasting (100), which superheated burners used to trigger, so each falls back: Fluxing → Melting → Blasting when an item has no recipe of its own type. Recipe types `createevenmorerecipes:melting` / `:fluxing` (`BulkRecipeTypes`, an `IRecipeTypeInfo` like Create's `AllRecipeTypes`) use Create's standard processing JSON. JEI pages are `compat/jei/FanBurnerCategory`.
 - **Ultra Glue**: a plain `SuperGlueItem` registered with 20x Create's durability (99). Create's glue code mostly tests `instanceof SuperGlueItem`, so it works unchanged. The two places that test `AllItems.SUPER_GLUE.isIn` (off-hand glue on block place, sticky chassis sides) are widened by `SuperGlueHandlerMixin` and `AbstractChassisBlockMixin`. Schematic requirements still name Super Glue.
+- **Logistics: shared pattern.** Create identifies its logistics blocks and items with Registrate checks such as `AllBlocks.PACKAGER.has(state)`, `AllBlocks.PACKAGE_FROGPORT.isIn(stack)` and `AllBlockEntityTypes.PACKAGE_FROGPORT.is(be)`. Our versions are subclasses with their own types, so each such check is widened by a `@WrapOperation`. The helpers are `CompressedPackager.isPackager`, `CompressedFrogport.isFrogportItem` and `AdvancedFactoryGauge.isGaugeItem`; they compare the entry, so one wrap can cover a method that checks several entries. `PackagerBlockMixin` passes clicks with our items through to placement, as Create does for its own logistics items.
+- **Compressed Packager / Packager Drive** (`compressed_packager/`):
+  - The Compressed Packager is a `PackagerBlockEntity` subclass, so Create's links, gauges and frogports work with it unchanged.
+  - It can't be kinetic (Java has single inheritance), so a separate Packager Drive does that job. The Drive is a `DirectionalKineticBlock` with FACING pointing at the packager, a stress impact of 8 SU/RPM, and the shaft rendered by `util/BackShaftRenderer` (shared with the Fan Extension).
+  - Speed: after Create's tick, the packager counts `animationTicks` down `1 + |RPM|/32` times per tick, never below 1. Create's own final step stays the one that finishes the package and wakes the frogports.
+  - Mixins cover the remaining `AllBlocks.PACKAGER` checks: gauge restocker detection, the relocation hint, mechanical arm points, and the tray model.
+- **Compressed Frogport** (`compressed_frogport/`): a `FrogportBlockEntity` subclass with a reach of 16. Create's reach is the `packagePortRange` server config, read by `PackagePortPlacementPacket` (server) and `PackagePortTargetSelectionHandler.validateDiff` (client preview, which checks the held item or the placed block). Recoloured partials are swapped in by the renderer and visual mixins.
+- **Advanced Factory Gauge** (`advanced_gauge/`):
+  - It is not a separate block. The item (a `FactoryPanelBlockItem` subclass that stays out of `Item.BY_BLOCK`, or Create's `FACTORY_GAUGE.isIn`/`asStack` would resolve to it) places Create's gauge block. The new panel's `FactoryPanelBehaviour` is flagged through the `AdvancedPanel` interface (`FactoryPanelBehaviourMixin`, saved as `Advanced` in the panel NBT).
+  - Placement marking: Create adds panels in `setPlacedBy`, `useItemOn` and `getStateForPlacement`. `AdvancedFactoryGauge.placing` wraps all three and marks panels that became active.
+  - Limits when advanced:
+    - 18 inputs (server `addConnection`, client `checkForIssues`).
+    - 48-block links (client `FactoryPanelConnectionHandler`; `FactoryPanelConnectionPacket.maxRange` raised).
+    - 20-tick request interval.
+  - Drops:
+    - Single-panel removal is handled by lambdas in `FactoryPanelBlock`, targeted by their compiled names.
+    - On a full block break, `FactoryPanelBlockEntity.destroy` pops the right mix of gauges, and the global loot modifier `AdvancedGaugeLootModifier` (on `create:blocks/factory_gauge`) handles the panel the loot table drops.
+  - Rendering: inputs 10–18 go in a second grid drawn left of the screen (`FactoryPanelScreenMixin` targets the `inputX`/`inputY` locals by name; Create's jar has local variable tables). Advanced panels use purple partials, chosen through an extra `ModelProperty` in `FactoryPanelModelMixin`.
 - **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
 ### Rendering gotchas
