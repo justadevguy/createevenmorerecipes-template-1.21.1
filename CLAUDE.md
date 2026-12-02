@@ -22,7 +22,7 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
 
 ## Architecture
 
-**Registration** is plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: blocks, items, block entity types, creative tab entries (Create's base tab). Things Create does through Registrate `onRegister` hooks must be done by hand in `commonSetup` inside `enqueueWork`: `BlockStressValues.IMPACTS/CAPACITIES/RPM`, `BoilerHeater.REGISTRY`, `MountedFluidStorageType.REGISTRY`, `MovementBehaviour.REGISTRY`, `DisplaySource.BY_BLOCK`, `EncasingRegistry.addVariant`. Capabilities are registered via `RegisterCapabilitiesEvent`.
+**Registration** is plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: blocks, items, block entity types, creative tab entries (Create's base tab). Things Create does through Registrate `onRegister` hooks must be done by hand in `commonSetup` inside `enqueueWork`: `BlockStressValues.IMPACTS/CAPACITIES/RPM`, `BoilerHeater.REGISTRY`, `MountedFluidStorageType.REGISTRY`, `MovementBehaviour.REGISTRY`, `DisplaySource.BY_BLOCK`, `EncasingRegistry.addVariant`, and `TooltipModifier.REGISTRY` (Create's kinetic stats item tooltip). Capabilities are registered via `RegisterCapabilitiesEvent`.
 
 **Client** (`CreateEvenMoreRecipesClient.java`, `@Mod(dist = CLIENT)`):
 - Block entity renderers in `EntityRenderersEvent.RegisterRenderers`.

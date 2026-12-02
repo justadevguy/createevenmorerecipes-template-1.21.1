@@ -34,6 +34,8 @@ import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlockEntity;
 import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankItem;
 import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -335,6 +337,14 @@ public class CreateEvenMoreRecipes {
 
             // Tooltip info: like Create's engine, up to 64 RPM.
             BlockStressValues.RPM.register(COMPRESSED_STEAM_ENGINE.get(), new BlockStressValues.GeneratedRpm(64, true));
+
+            // Create's "Kinetic Stress Capacity / Impact" item tooltip (Create adds it to its own items through
+            // Registrate). Shows the values registered above, e.g. the compressed engine's capacity.
+            for (DeferredHolder<Item, ? extends Item> entry : ITEMS.getEntries()) {
+                KineticStats stats = KineticStats.create(entry.get());
+                if (stats != null)
+                    TooltipModifier.REGISTRY.register(entry.get(), stats);
+            }
         });
     }
 
