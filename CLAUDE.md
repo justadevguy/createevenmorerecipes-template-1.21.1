@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, and a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine) plus the Extreme Blaze Burner. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, and a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine) plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
 
 ## Commands
 
@@ -49,6 +49,7 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
   - `affectEntity` reads `FanBoost.current()` (valid inside `AirCurrent.tick`). It gives Speed II at `FanExtensionBlockEntity.MAX_TIER`, otherwise Speed I, and feeds animals every 40 ticks.
 - **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories.
 - **Compressed Spout / Item Drain** (`compressed_spout/`, `compressed_drain/`): subclass Create's block entities. `addBehaviours` (which runs inside the super constructor, so fields it sets must have no initialiser) raises the capacity of Create's `SmartFluidTankBehaviour` and, for the drain, swaps in a `DirectBeltInputBehaviour` that accepts a whole stack. Whole-stack processing overrides `whenItemHeld` / `continueProcessing`, calling Create's per-item `FillingBySpout` / `GenericItemEmptying` in a loop. `compat/jei/` adds them as catalysts to Create's JEI categories.
+- **Ultra Glue**: a plain `SuperGlueItem` registered with 20x Create's durability (99). Create's glue code mostly tests `instanceof SuperGlueItem`, so it works unchanged. The two places that test `AllItems.SUPER_GLUE.isIn` (off-hand glue on block place, sticky chassis sides) are widened by `SuperGlueHandlerMixin` and `AbstractChassisBlockMixin`. Schematic requirements still name Super Glue.
 - **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
 ### Rendering gotchas

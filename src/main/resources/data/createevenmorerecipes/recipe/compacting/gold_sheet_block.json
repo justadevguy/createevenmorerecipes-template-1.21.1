@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_sheet_block"
+    }
+  ]
+}

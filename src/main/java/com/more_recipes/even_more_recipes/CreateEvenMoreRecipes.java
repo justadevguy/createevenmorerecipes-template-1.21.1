@@ -32,6 +32,7 @@ import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.contraptions.glue.SuperGlueItem;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
 import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlockEntity;
@@ -144,6 +145,29 @@ public class CreateEvenMoreRecipes {
         BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
 
     public static final DeferredItem<BlockItem> COPPER_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(COPPER_SHEET_BLOCK);
+
+    // Blocks of Iron / Gold Sheet: storage blocks for 9 Iron / Golden Sheets (the iron one goes into Ultra Glue).
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> IRON_SHEET_BLOCK = BLOCKS.registerSimpleBlock(
+        "iron_sheet_block",
+        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+
+    public static final DeferredItem<BlockItem> IRON_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(IRON_SHEET_BLOCK);
+
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> GOLD_SHEET_BLOCK = BLOCKS.registerSimpleBlock(
+        "gold_sheet_block",
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK));
+
+    public static final DeferredItem<BlockItem> GOLD_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(GOLD_SHEET_BLOCK);
+
+    // Ultra Glue: Create's Super Glue (durability 99) with 20x the durability. Create's glue code checks
+    // "instanceof SuperGlueItem" (plus AllItems.SUPER_GLUE in two places, see SuperGlueHandlerMixin /
+    // AbstractChassisBlockMixin), so it works everywhere Super Glue does.
+    public static final int ULTRA_GLUE_DURABILITY = 99 * 20;
+
+    public static final DeferredItem<SuperGlueItem> ULTRA_GLUE = ITEMS.registerItem(
+        "ultra_glue",
+        SuperGlueItem::new,
+        new Item.Properties().stacksTo(1).durability(ULTRA_GLUE_DURABILITY));
 
     // Compressed Fluid Tank: a Create Fluid Tank holding 10x as much per block.
     // Same properties Create gives its own tank.
@@ -415,6 +439,9 @@ public class CreateEvenMoreRecipes {
         if (event.getTabKey() == AllCreativeModeTabs.BASE_CREATIVE_TAB.getKey()) {
             event.accept(FAN_EXTENSION_ITEM);
             event.accept(COPPER_SHEET_BLOCK_ITEM);
+            event.accept(IRON_SHEET_BLOCK_ITEM);
+            event.accept(GOLD_SHEET_BLOCK_ITEM);
+            event.accept(ULTRA_GLUE);
             event.accept(COMPRESSED_FLUID_TANK_ITEM);
             event.accept(COMPRESSED_STEAM_ENGINE_ITEM);
             event.accept(COMPRESSED_FLUID_PIPE_ITEM);
