@@ -11,7 +11,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
-/** Recoloured copies of the extra pipe pieces Create draws on top of pipe blocks, plus the pump cog. */
+/** Recoloured copies of the extra pipe pieces Create draws on top of pipe blocks, plus the pump cog and valve pointer. */
 public final class CompressedPipePartials {
 
     /** Rims, drains and connectors at the ends of pipes, one per type per side (like AllPartialModels.PIPE_ATTACHMENTS). */
@@ -19,6 +19,7 @@ public final class CompressedPipePartials {
     /** The bulge drawn where 3+ pipes meet. */
     public static final PartialModel CASING = partial("compressed_fluid_pipe/casing");
     public static final PartialModel PUMP_COG = partial("compressed_mechanical_pump/cog");
+    public static final PartialModel VALVE_POINTER = partial("compressed_fluid_valve/pointer");
 
     static {
         for (ComponentPartials type : ComponentPartials.values()) {

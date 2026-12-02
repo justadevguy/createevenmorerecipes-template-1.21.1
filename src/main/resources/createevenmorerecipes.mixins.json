@@ -19,6 +19,8 @@
   ],
   "client": [
     "client.FluidTankModelAccessor",
+    "client.FluidValveRendererMixin",
+    "client.FluidValveVisualMixin",
     "client.SteamEngineRendererMixin",
     "client.SteamEngineVisualMixin"
   ],

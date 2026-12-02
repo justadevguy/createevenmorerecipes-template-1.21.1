@@ -17,5 +17,7 @@
   "block.createevenmorerecipes.compressed_fluid_pipe": "Compressed Fluid Pipe",
   "block.createevenmorerecipes.compressed_encased_fluid_pipe": "Encased Compressed Fluid Pipe",
   "block.createevenmorerecipes.compressed_glass_fluid_pipe": "Compressed Glass Fluid Pipe",
-  "block.createevenmorerecipes.compressed_mechanical_pump": "Compressed Mechanical Pump"
+  "block.createevenmorerecipes.compressed_mechanical_pump": "Compressed Mechanical Pump",
+  "block.createevenmorerecipes.compressed_smart_fluid_pipe": "Compressed Smart Fluid Pipe",
+  "block.createevenmorerecipes.compressed_fluid_valve": "Compressed Fluid Valve"
 }

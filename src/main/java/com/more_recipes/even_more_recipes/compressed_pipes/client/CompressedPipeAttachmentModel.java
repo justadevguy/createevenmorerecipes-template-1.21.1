@@ -70,23 +70,40 @@ public class CompressedPipeAttachmentModel extends BakedModelWrapperWithData {
         return ChunkRenderTypeSet.union(sets);
     }
 
+    /**
+     * The block's own model and the added pieces can use different render layers (e.g. the valve and glass pipe
+     * are cutout so their windows are see-through; rims are solid). Plain models return their quads for any
+     * layer they're asked about, so only take each one's quads in its own layer, or see-through pixels get
+     * drawn again in the solid layer as black.
+     */
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource rand, ModelData data, RenderType renderType) {
-        List<BakedQuad> quads = super.getQuads(state, side, rand, data, renderType);
+        List<BakedQuad> quads = new ArrayList<>();
+        if (inLayer(originalModel, state, rand, data, renderType))
+            quads.addAll(super.getQuads(state, side, rand, data, renderType));
         PipeModelData pipeData = data.get(PIPE_PROPERTY);
         if (pipeData == null)
             return quads;
 
-        quads = new ArrayList<>(quads);
         if (pipeData.bracket != null)
-            quads.addAll(pipeData.bracket.getQuads(state, side, rand, data, renderType));
+            addQuads(quads, pipeData.bracket, state, side, rand, data, renderType);
         for (Direction d : Direction.values())
             for (ComponentPartials partial : pipeData.attachments[d.get3DDataValue()].partials)
-                quads.addAll(CompressedPipePartials.ATTACHMENTS.get(partial).get(d).get()
-                    .getQuads(state, side, rand, data, renderType));
+                addQuads(quads, CompressedPipePartials.ATTACHMENTS.get(partial).get(d).get(), state, side, rand, data, renderType);
         if (pipeData.encased)
-            quads.addAll(CompressedPipePartials.CASING.get().getQuads(state, side, rand, data, renderType));
+            addQuads(quads, CompressedPipePartials.CASING.get(), state, side, rand, data, renderType);
         return quads;
+    }
+
+    private static void addQuads(List<BakedQuad> quads, BakedModel model, BlockState state, Direction side,
+                                 RandomSource rand, ModelData data, RenderType renderType) {
+        if (inLayer(model, state, rand, data, renderType))
+            quads.addAll(model.getQuads(state, side, rand, data, renderType));
+    }
+
+    /** True if the model draws in this render layer (a null layer means "all of them", e.g. for breaking particles). */
+    private static boolean inLayer(BakedModel model, BlockState state, RandomSource rand, ModelData data, RenderType renderType) {
+        return renderType == null || model.getRenderTypes(state, rand, data).contains(renderType);
     }
 
     @Override

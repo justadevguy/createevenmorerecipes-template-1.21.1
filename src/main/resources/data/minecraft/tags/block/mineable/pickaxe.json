@@ -9,6 +9,8 @@
     "createevenmorerecipes:compressed_fluid_pipe",
     "createevenmorerecipes:compressed_encased_fluid_pipe",
     "createevenmorerecipes:compressed_glass_fluid_pipe",
-    "createevenmorerecipes:compressed_mechanical_pump"
+    "createevenmorerecipes:compressed_mechanical_pump",
+    "createevenmorerecipes:compressed_smart_fluid_pipe",
+    "createevenmorerecipes:compressed_fluid_valve"
   ]
 }

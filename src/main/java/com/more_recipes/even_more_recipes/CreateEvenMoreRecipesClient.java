@@ -11,6 +11,9 @@ import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.fluids.pipes.EncasedPipeBlock;
 import com.simibubi.create.content.fluids.pipes.GlassPipeVisual;
 import com.simibubi.create.content.fluids.pipes.TransparentStraightPipeRenderer;
+import com.simibubi.create.content.fluids.pipes.valve.FluidValveRenderer;
+import com.simibubi.create.content.fluids.pipes.valve.FluidValveVisual;
+import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
 import com.simibubi.create.content.fluids.tank.FluidTankRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.kinetics.steamEngine.SteamEngineRenderer;
@@ -74,6 +77,8 @@ public class CreateEvenMoreRecipesClient {
         models.register(CreateEvenMoreRecipes.COMPRESSED_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
         models.register(CreateEvenMoreRecipes.COMPRESSED_GLASS_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
         models.register(CreateEvenMoreRecipes.COMPRESSED_PUMP.getId(), CompressedPipeAttachmentModel::new);
+        models.register(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
+        models.register(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE.getId(), CompressedPipeAttachmentModel::new);
         // Encased pipe: casing textures join up with neighbouring casings, then the pipe attachments.
         models.register(CreateEvenMoreRecipes.COMPRESSED_ENCASED_FLUID_PIPE.getId(),
                 model -> new CTModel(model, new EncasedCTBehaviour(COMPRESSED_COPPER_CASING)));
@@ -96,6 +101,10 @@ public class CreateEvenMoreRecipesClient {
         // Fluid inside glass pipes, and the pump cog when Flywheel is off.
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_GLASS_FLUID_PIPE_BE.get(), TransparentStraightPipeRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PUMP_BE.get(), CompressedPumpRenderer::new);
+        // Smart pipe filter slot, and the valve's shaft and pointer when Flywheel is off
+        // (FluidValveRendererMixin picks the recoloured pointer).
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE_BE.get(), SmartBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), FluidValveRenderer::new);
     }
 
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,
@@ -118,6 +127,11 @@ public class CreateEvenMoreRecipesClient {
         // Spinning pump cog.
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_PUMP_BE.get())
                 .factory(SingleAxisRotatingVisual.ofZ(CompressedPipePartials.PUMP_COG))
+                .skipVanillaRender(be -> false)
+                .apply();
+        // Valve shaft and pointer (FluidValveVisualMixin picks the recoloured pointer).
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get())
+                .factory(FluidValveVisual::new)
                 .skipVanillaRender(be -> false)
                 .apply();
 

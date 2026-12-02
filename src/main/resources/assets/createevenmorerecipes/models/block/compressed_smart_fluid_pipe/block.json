@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/smart_fluid_pipe/block",
+  "textures": {
+    "2": "createevenmorerecipes:block/compressed_fluid_pipe/smart_pipe_1",
+    "3": "createevenmorerecipes:block/compressed_fluid_pipe/smart_pipe_2",
+    "4": "createevenmorerecipes:block/compressed_fluid_pipe/pipes",
+    "5": "createevenmorerecipes:block/compressed_fluid_pipe/smart_pipe_3",
+    "particle": "createevenmorerecipes:block/compressed_fluid_pipe/pipes"
+  }
+}

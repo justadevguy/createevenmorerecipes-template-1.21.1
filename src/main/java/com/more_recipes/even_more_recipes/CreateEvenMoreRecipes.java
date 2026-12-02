@@ -7,6 +7,8 @@ import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngin
 import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedEncasedPipeBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedFluidPipeBlock;
+import com.more_recipes.even_more_recipes.compressed_pipes.CompressedFluidValveBlock;
+import com.more_recipes.even_more_recipes.compressed_pipes.CompressedSmartFluidPipeBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedGlassFluidPipeBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlock;
 import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlockEntity;
@@ -24,6 +26,8 @@ import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
+import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlockEntity;
+import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlockEntity;
 import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankItem;
 import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
@@ -190,6 +194,20 @@ public class CreateEvenMoreRecipes {
 
     public static final DeferredItem<BlockItem> COMPRESSED_PUMP_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_PUMP);
 
+    public static final DeferredBlock<CompressedSmartFluidPipeBlock> COMPRESSED_SMART_FLUID_PIPE = BLOCKS.registerBlock(
+        "compressed_smart_fluid_pipe",
+        CompressedSmartFluidPipeBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(MapColor.TERRACOTTA_YELLOW));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_SMART_FLUID_PIPE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_SMART_FLUID_PIPE);
+
+    public static final DeferredBlock<CompressedFluidValveBlock> COMPRESSED_FLUID_VALVE = BLOCKS.registerBlock(
+        "compressed_fluid_valve",
+        CompressedFluidValveBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_FLUID_VALVE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_FLUID_VALVE);
+
     // Pipes reuse Create's block entity classes; their own types keep them apart from Create's blocks.
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> COMPRESSED_FLUID_PIPE_BE =
         BLOCK_ENTITY_TYPES.register("compressed_fluid_pipe",
@@ -214,6 +232,18 @@ public class CreateEvenMoreRecipes {
             () -> BlockEntityType.Builder.of(
                     (pos, state) -> new CompressedPumpBlockEntity(CreateEvenMoreRecipes.COMPRESSED_PUMP_BE.get(), pos, state),
                     COMPRESSED_PUMP.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmartFluidPipeBlockEntity>> COMPRESSED_SMART_FLUID_PIPE_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_smart_fluid_pipe",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new SmartFluidPipeBlockEntity(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE_BE.get(), pos, state),
+                    COMPRESSED_SMART_FLUID_PIPE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidValveBlockEntity>> COMPRESSED_FLUID_VALVE_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_fluid_valve",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new FluidValveBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), pos, state),
+                    COMPRESSED_FLUID_VALVE.get()).build(null));
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
@@ -275,6 +305,10 @@ public class CreateEvenMoreRecipes {
             BlockStressValues.IMPACTS.register(COMPRESSED_PUMP.get(),
                 () -> BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get()) * CompressedPumpBlock.STRESS_MULTIPLIER);
 
+            // Valve stress: same as Create's valve (follows Create's stress config).
+            BlockStressValues.IMPACTS.register(COMPRESSED_FLUID_VALVE.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.FLUID_VALVE.get()));
+
             // Tooltip info: like Create's engine, up to 64 RPM.
             BlockStressValues.RPM.register(COMPRESSED_STEAM_ENGINE.get(), new BlockStressValues.GeneratedRpm(64, true));
         });
@@ -298,6 +332,8 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_STEAM_ENGINE_ITEM);
             event.accept(COMPRESSED_FLUID_PIPE_ITEM);
             event.accept(COMPRESSED_PUMP_ITEM);
+            event.accept(COMPRESSED_SMART_FLUID_PIPE_ITEM);
+            event.accept(COMPRESSED_FLUID_VALVE_ITEM);
         }
     }
     
