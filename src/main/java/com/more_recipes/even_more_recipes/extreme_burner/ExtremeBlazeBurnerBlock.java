@@ -25,7 +25,7 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * Extreme Blaze Burner: a Blaze Burner that is always at least Heated. Normal fuel makes it Superheated, and a
- * Blaze Cake makes it Ultra-heated (purple flames), the only heat a Compressed Fluid Tank boiler runs on.
+ * Blaze Cake makes it Ultra-heated (purple flames), the only heat a compressed-tier tank's boiler runs on.
  *
  * Create's heat levels stop at Superheated, so Ultra is an extra block state flag: Create's machines see an
  * Ultra-heated burner as Superheated.

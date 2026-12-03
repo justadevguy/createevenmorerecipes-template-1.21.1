@@ -1,8 +1,12 @@
 package com.more_recipes.even_more_recipes;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
@@ -32,19 +36,8 @@ import com.more_recipes.even_more_recipes.compressed_packager.PackagerDriveBlock
 import com.more_recipes.even_more_recipes.compressed_packager.PackagerDriveBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogportBlock;
 import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogportBlockEntity;
-import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
-import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlockEntity;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedEncasedPipeBlock;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedFluidPipeBlock;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedFluidValveBlock;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedSmartFluidPipeBlock;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedGlassFluidPipeBlock;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlock;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedPumpBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_spout.CompressedSpoutBlock;
 import com.more_recipes.even_more_recipes.compressed_spout.CompressedSpoutBlockEntity;
-import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlock;
-import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlockEntity;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
@@ -52,25 +45,14 @@ import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllDisplaySources;
-import com.simibubi.create.AllMountedStorageTypes;
-import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.content.kinetics.deployer.DeployerMovementBehaviour;
 import com.simibubi.create.content.kinetics.deployer.DeployerMovingInteraction;
 import com.simibubi.create.api.boiler.BoilerHeater;
-import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.contraptions.glue.SuperGlueItem;
-import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
-import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
-import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlockEntity;
-import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlockEntity;
-import com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity;
-import com.simibubi.create.content.fluids.tank.FluidTankItem;
-import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
 import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
@@ -79,7 +61,6 @@ import com.simibubi.create.foundation.item.TooltipModifier;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -91,7 +72,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -205,116 +185,11 @@ public class CreateEvenMoreRecipes {
         SuperGlueItem::new,
         new Item.Properties().stacksTo(1).durability(ULTRA_GLUE_DURABILITY));
 
-    // Compressed Fluid Tank: a Create Fluid Tank holding 10x as much per block.
-    // Same properties Create gives its own tank.
-    public static final DeferredBlock<CompressedFluidTankBlock> COMPRESSED_FLUID_TANK = BLOCKS.registerBlock(
-        "compressed_fluid_tank",
-        CompressedFluidTankBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
-                .noOcclusion()
-                .isRedstoneConductor((state, level, pos) -> true));
-
-    // FluidTankItem places a whole layer at once when you stack onto a wide tank.
-    public static final DeferredItem<FluidTankItem> COMPRESSED_FLUID_TANK_ITEM = ITEMS.registerItem(
-        "compressed_fluid_tank",
-        properties -> new FluidTankItem(COMPRESSED_FLUID_TANK.get(), properties));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedFluidTankBlockEntity>> COMPRESSED_FLUID_TANK_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_fluid_tank",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new CompressedFluidTankBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK_BE.get(), pos, state),
-                    COMPRESSED_FLUID_TANK.get()).build(null));
-
-    // Compressed Steam Engine: runs on a Compressed Fluid Tank and gives 5x a normal engine's stress capacity.
-    public static final DeferredBlock<CompressedSteamEngineBlock> COMPRESSED_STEAM_ENGINE = BLOCKS.registerBlock(
-        "compressed_steam_engine",
-        CompressedSteamEngineBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
-
-    public static final DeferredItem<BlockItem> COMPRESSED_STEAM_ENGINE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_STEAM_ENGINE);
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedSteamEngineBlockEntity>> COMPRESSED_STEAM_ENGINE_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_steam_engine",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new CompressedSteamEngineBlockEntity(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE_BE.get(), pos, state),
-                    COMPRESSED_STEAM_ENGINE.get()).build(null));
-
-    // Compressed pipe network: only connects to other compressed pipe-network blocks (and to any fluid container).
-    public static final DeferredBlock<CompressedFluidPipeBlock> COMPRESSED_FLUID_PIPE = BLOCKS.registerBlock(
-        "compressed_fluid_pipe",
-        CompressedFluidPipeBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).forceSolidOff());
-
-    public static final DeferredItem<BlockItem> COMPRESSED_FLUID_PIPE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_FLUID_PIPE);
-
-    // Made in-world from a Compressed Fluid Pipe (copper casing / wrench), so no items; they drop the pipe.
-    public static final DeferredBlock<CompressedEncasedPipeBlock> COMPRESSED_ENCASED_FLUID_PIPE = BLOCKS.registerBlock(
-        "compressed_encased_fluid_pipe",
-        CompressedEncasedPipeBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
-
-    public static final DeferredBlock<CompressedGlassFluidPipeBlock> COMPRESSED_GLASS_FLUID_PIPE = BLOCKS.registerBlock(
-        "compressed_glass_fluid_pipe",
-        CompressedGlassFluidPipeBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion());
-
-    public static final DeferredBlock<CompressedPumpBlock> COMPRESSED_PUMP = BLOCKS.registerBlock(
-        "compressed_mechanical_pump",
-        CompressedPumpBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(MapColor.STONE));
-
-    public static final DeferredItem<BlockItem> COMPRESSED_PUMP_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_PUMP);
-
-    public static final DeferredBlock<CompressedSmartFluidPipeBlock> COMPRESSED_SMART_FLUID_PIPE = BLOCKS.registerBlock(
-        "compressed_smart_fluid_pipe",
-        CompressedSmartFluidPipeBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(MapColor.TERRACOTTA_YELLOW));
-
-    public static final DeferredItem<BlockItem> COMPRESSED_SMART_FLUID_PIPE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_SMART_FLUID_PIPE);
-
-    public static final DeferredBlock<CompressedFluidValveBlock> COMPRESSED_FLUID_VALVE = BLOCKS.registerBlock(
-        "compressed_fluid_valve",
-        CompressedFluidValveBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
-
-    public static final DeferredItem<BlockItem> COMPRESSED_FLUID_VALVE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_FLUID_VALVE);
-
-    // Pipes reuse Create's block entity classes; their own types keep them apart from Create's blocks.
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> COMPRESSED_FLUID_PIPE_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_fluid_pipe",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new FluidPipeBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FLUID_PIPE_BE.get(), pos, state),
-                    COMPRESSED_FLUID_PIPE.get()).build(null));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> COMPRESSED_ENCASED_FLUID_PIPE_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_encased_fluid_pipe",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new FluidPipeBlockEntity(CreateEvenMoreRecipes.COMPRESSED_ENCASED_FLUID_PIPE_BE.get(), pos, state),
-                    COMPRESSED_ENCASED_FLUID_PIPE.get()).build(null));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StraightPipeBlockEntity>> COMPRESSED_GLASS_FLUID_PIPE_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_glass_fluid_pipe",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new StraightPipeBlockEntity(CreateEvenMoreRecipes.COMPRESSED_GLASS_FLUID_PIPE_BE.get(), pos, state),
-                    COMPRESSED_GLASS_FLUID_PIPE.get()).build(null));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedPumpBlockEntity>> COMPRESSED_PUMP_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_mechanical_pump",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new CompressedPumpBlockEntity(CreateEvenMoreRecipes.COMPRESSED_PUMP_BE.get(), pos, state),
-                    COMPRESSED_PUMP.get()).build(null));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmartFluidPipeBlockEntity>> COMPRESSED_SMART_FLUID_PIPE_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_smart_fluid_pipe",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new SmartFluidPipeBlockEntity(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE_BE.get(), pos, state),
-                    COMPRESSED_SMART_FLUID_PIPE.get()).build(null));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidValveBlockEntity>> COMPRESSED_FLUID_VALVE_BE =
-        BLOCK_ENTITY_TYPES.register("compressed_fluid_valve",
-            () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new FluidValveBlockEntity(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), pos, state),
-                    COMPRESSED_FLUID_VALVE.get()).build(null));
+    // Iron, Compressed and Compressed Iron versions of Create's fluid blocks (tank, steam engine, pipes, pump,
+    // smart pipe, valve). Each tier is its own pipe network; compressed tiers hold, pump and generate more.
+    public static final FluidSet IRON_FLUIDS = new FluidSet(FluidTier.IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_FLUIDS = new FluidSet(FluidTier.COMPRESSED, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_IRON_FLUIDS = new FluidSet(FluidTier.COMPRESSED_IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -617,29 +492,11 @@ public class CreateEvenMoreRecipes {
 
         Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
 
-        // Hook the Compressed Fluid Tank into the same Create systems as its own tank
-        // (Create does this through Registrate, which we don't use).
+        // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
-            // Keeps the fluid when the tank is moved on a contraption.
-            MountedFluidStorageType.REGISTRY.register(COMPRESSED_FLUID_TANK.get(), AllMountedStorageTypes.FLUID_TANK.get());
-            // Animates the fluid level on moving contraptions.
-            MovementBehaviour.REGISTRY.register(COMPRESSED_FLUID_TANK.get(), new FluidTankMovementBehavior());
-            // Display Links can show boiler status.
-            DisplaySource.BY_BLOCK.add(COMPRESSED_FLUID_TANK.get(), AllDisplaySources.BOILER.get());
-
-            // Engine output: the powered shaft multiplies this by the boiler's efficiency.
-            // Follows Create's steam engine stress config, times 5.
-            BlockStressValues.CAPACITIES.register(COMPRESSED_STEAM_ENGINE.get(),
-                () -> BlockStressValues.getCapacity(AllBlocks.STEAM_ENGINE.get()) * CompressedSteamEngineBlock.CAPACITY_MULTIPLIER);
-            // Copper casing on a Compressed Fluid Pipe makes the encased version.
-            EncasingRegistry.addVariant(COMPRESSED_FLUID_PIPE.get(), COMPRESSED_ENCASED_FLUID_PIPE.get());
-            // Pump stress: 8x Create's pump (follows Create's stress config).
-            BlockStressValues.IMPACTS.register(COMPRESSED_PUMP.get(),
-                () -> BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get()) * CompressedPumpBlock.STRESS_MULTIPLIER);
-
-            // Valve stress: same as Create's valve (follows Create's stress config).
-            BlockStressValues.IMPACTS.register(COMPRESSED_FLUID_VALVE.get(),
-                () -> BlockStressValues.getImpact(AllBlocks.FLUID_VALVE.get()));
+            // Tiered fluid blocks: contraption storage, Display Links, stress values, encasing.
+            for (FluidSet set : FluidSet.all())
+                set.commonSetup();
 
             // Boiler heat like Create's burner (Heated 1, Superheated 2). Compressed boilers only count
             // Ultra-heated ones (see BoilerDataMixin).
@@ -669,9 +526,6 @@ public class CreateEvenMoreRecipes {
             // Packager Drive stress: 8 SU per RPM.
             BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
 
-            // Tooltip info: like Create's engine, up to 64 RPM.
-            BlockStressValues.RPM.register(COMPRESSED_STEAM_ENGINE.get(), new BlockStressValues.GeneratedRpm(64, true));
-
             // Create's "Kinetic Stress Capacity / Impact" item tooltip (Create adds it to its own items through
             // Registrate). Shows the values registered above, e.g. the compressed engine's capacity.
             for (DeferredHolder<Item, ? extends Item> entry : ITEMS.getEntries()) {
@@ -683,7 +537,8 @@ public class CreateEvenMoreRecipes {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        CompressedFluidTankBlockEntity.registerCapabilities(event);
+        for (FluidSet set : FluidSet.all())
+            set.registerCapabilities(event);
         CompressedSpoutBlockEntity.registerCapabilities(event, COMPRESSED_SPOUT_BE.get());
         CompressedItemDrainBlockEntity.registerCapabilities(event, COMPRESSED_ITEM_DRAIN_BE.get());
         CompressedMillstoneBlockEntity.registerCapabilities(event, COMPRESSED_MILLSTONE_BE.get());
@@ -706,12 +561,8 @@ public class CreateEvenMoreRecipes {
             event.accept(IRON_SHEET_BLOCK_ITEM);
             event.accept(GOLD_SHEET_BLOCK_ITEM);
             event.accept(ULTRA_GLUE);
-            event.accept(COMPRESSED_FLUID_TANK_ITEM);
-            event.accept(COMPRESSED_STEAM_ENGINE_ITEM);
-            event.accept(COMPRESSED_FLUID_PIPE_ITEM);
-            event.accept(COMPRESSED_PUMP_ITEM);
-            event.accept(COMPRESSED_SMART_FLUID_PIPE_ITEM);
-            event.accept(COMPRESSED_FLUID_VALVE_ITEM);
+            for (FluidSet set : List.of(IRON_FLUIDS, COMPRESSED_FLUIDS, COMPRESSED_IRON_FLUIDS))
+                set.items().forEach(event::accept);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);
             event.accept(COMPRESSED_MILLSTONE_ITEM);

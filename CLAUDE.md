@@ -7,7 +7,7 @@ When creating/modifying/adding files, make a new git worktree and tell the user 
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), Create 6 logistics add-ons (Compressed Packager + Packager Drive, Compressed Frogport, Advanced Factory Gauge), plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, Iron, Compressed and Compressed Iron fluid sets (tank, pipes, pump, smart pipe, valve, steam engine; the compressed ones hold, pump and generate more), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), Create 6 logistics add-ons (Compressed Packager + Packager Drive, Compressed Frogport, Advanced Factory Gauge), plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
 
 ## Commands
 
@@ -40,11 +40,12 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
 ### Cross-file systems
 
 - **Fan Extension** (`fan_extension/`): `AirCurrentMixin` sets a static boost (`FanBoost`) at the start of `AirCurrent.tick` and clears it at the end. `FanProcessingMixin` repeats `FanProcessing.applyProcessing` up to that many times. Stress scales with the RPM tier via `calculateStressApplied` + `updateStressFor` on speed change.
-- **Compressed tank / boiler** (`compressed_tank/`):
-  - `FluidTankBlockEntityMixin` multiplies Create's static `getCapacityMultiplier()` at each call site when `this` is a compressed tank.
-  - The same mixin marks the tank's `BoilerData` via the `CompressedBoiler` interface (implemented by `BoilerDataMixin`). That flag drives 10x water per level, counting only Compressed Steam Engines, and counting only Ultra-heated Extreme Blaze Burners as heat.
-  - `SteamEngineBlockEntityMixin` pairs engines and tanks strictly.
-- **Compressed pipe network** (`compressed_pipes/`): `CompressedFluidBlock` is a marker interface. `PipeNetworkSeparationMixin` hooks `canHaveFlowToward` on all five Create `FluidTransportBehaviour` implementations so compressed and normal pipe-network blocks never connect (fluid containers still connect to both). `FluidPipeBlockMixin` handles pipe shapes and rims. The pump's 10x pressure comes from `PumpBlockEntityMixin` + `PumpFluidTransferBehaviourMixin`.
+- **Tiered fluid sets** (`tiered_fluids/`): Iron, Compressed and Compressed Iron versions of Create's tank, steam engine, pipe (plus encased and glass), pump, smart pipe and valve.
+  - `FluidTier` holds each tier's id prefix (`iron_`, `compressed_`, `compressed_iron_`) and numbers. Iron only changes the material and has Create's numbers. The compressed tiers have 10x tank capacity, 10x pump pressure for 8x stress, and 5x engine output for 10x boiler water. Create's own blocks have no tier (`null`).
+  - `FluidSet` registers one tier's blocks, items and block entity types (ids are prefix + Create's name; the existing `compressed_*` ids are unchanged). It also does that tier's common setup (stress values, contraption storage, Display Links, encasing) and capabilities. The block classes (`Tiered*Block`) take their tier as a constructor argument and find their siblings through `FluidSet.of(tier)`.
+  - Pipe networks: `TieredFluidBlock.isOtherNetwork` keeps the four networks (Create's, Iron, Compressed, Compressed Iron) apart. `PipeNetworkSeparationMixin` hooks `canHaveFlowToward` on all five Create `FluidTransportBehaviour` implementations, and `FluidPipeBlockMixin` / `PumpBlockMixin` handle pipe shapes, rims and pump placement. Fluid containers still connect to every network. Pump pressure: `PumpBlockEntityMixin` + `PumpFluidTransferBehaviourMixin`.
+  - Tanks and boilers: `FluidTankBlockEntityMixin` scales Create's static `getCapacityMultiplier()` at each call site by the tank's tier. A tank's tier comes from its block entity type, because Create's constructor asks for the capacity before subclass fields exist. The same mixin stores the tier on the tank's `BoilerData` through `TieredBoiler` (implemented by `BoilerDataMixin`). A tiered boiler counts only engines of its own tier. A compressed boiler also needs 10x water per level and only counts Ultra-heated Extreme Blaze Burners as heat. `SteamEngineBlockEntityMixin` only runs an engine on a tank of its own tier.
+  - Client (`tiered_fluids/client/`): `TieredFluidsClient` registers the model swaps, renderers, visuals and connected textures of every set. `TieredFluidPartials` holds each tier's recoloured partials (pipe rims/drains, pump cog, valve pointer, engine parts), and the valve and engine render mixins pick them by tier. Assets live under `block/<prefix><create name>/`. The iron textures are recolours: Iron from Create's copper textures, Compressed Iron from the Compressed ones.
 - **Bulk Sweetening** (`sweetening/`): a fifth fan processing type, registered through a `DeferredRegister` on Create's `CreateRegistries.FAN_PROCESSING_TYPE` (no mixins).
   - The catalyst is the block tag `createevenmorerecipes:fan_processing_catalysts/sweetening`, which contains only sugar cane.
   - Recipes have the type `createevenmorerecipes:sweetening` (`SweeteningRecipe`, a `StandardProcessingRecipe` with `Sweetening.TYPE_INFO`). A failed `chance` roll destroys the input, as in Create.
@@ -85,7 +86,7 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
 ### Rendering gotchas
 
 - Textures with transparent pixels need `"render_type": "minecraft:cutout"` (or `cutout_mipped`) in the block model JSON, or the gaps render black.
-- A baked-model wrapper that merges several models must only return each sub-model's quads for render layers that model declares. Plain models return their quads for any layer, so see-through parts get drawn again in the solid layer as black. `CompressedPipeAttachmentModel.getQuads` shows the fix.
+- A baked-model wrapper that merges several models must only return each sub-model's quads for render layers that model declares. Plain models return their quads for any layer, so see-through parts get drawn again in the solid layer as black. `TieredPipeAttachmentModel.getQuads` shows the fix.
 - Most compressed models are child JSONs that `parent` Create's model and override its texture keys (`#0`, `#1`, ...). Textures are recoloured placeholders of Create's.
 
 ## Data / assets

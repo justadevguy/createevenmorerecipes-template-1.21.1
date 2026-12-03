@@ -5,7 +5,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedFluidBlock;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
+import com.more_recipes.even_more_recipes.tiered_fluids.TieredFluidBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
 
 import net.minecraft.core.BlockPos;
@@ -13,7 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** When placed, a pump turns to line up with nearby pipes; only consider pipes of its own kind. */
+/** When placed, a pump turns to line up with nearby pipes; only consider pipes of its own tier. */
 @Mixin(PumpBlock.class)
 public abstract class PumpBlockMixin {
 
@@ -24,8 +25,8 @@ public abstract class PumpBlockMixin {
     private boolean createevenmorerecipes$alignWithSameKind(BlockAndTintGetter world, BlockPos neighbourPos,
                                                             BlockState neighbour, Direction direction,
                                                             Operation<Boolean> original) {
-        boolean selfCompressed = (Object) this instanceof CompressedFluidBlock;
+        FluidTier self = (Object) this instanceof TieredFluidBlock tiered ? tiered.tier() : null;
         return original.call(world, neighbourPos, neighbour, direction)
-            && !CompressedFluidBlock.isOtherNetwork(selfCompressed, world, neighbourPos, neighbour);
+            && !TieredFluidBlock.isOtherNetwork(self, world, neighbourPos, neighbour);
     }
 }

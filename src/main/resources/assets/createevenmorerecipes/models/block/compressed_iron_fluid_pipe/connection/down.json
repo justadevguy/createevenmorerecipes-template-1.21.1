@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/connection/down",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_iron_fluid_pipe/pipes",
+    "particle": "createevenmorerecipes:block/compressed_iron_fluid_pipe/pipes"
+  }
+}

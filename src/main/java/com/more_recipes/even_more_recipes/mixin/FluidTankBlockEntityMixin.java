@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.more_recipes.even_more_recipes.compressed_tank.CompressedFluidTankBlockEntity;
-import com.more_recipes.even_more_recipes.compressed_tank.CompressedBoiler;
+import com.more_recipes.even_more_recipes.tiered_fluids.TieredBoiler;
+import com.more_recipes.even_more_recipes.tiered_fluids.TieredFluidTankBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Create works out tank capacity from one static setting, getCapacityMultiplier() (buckets per block).
- * Every place a tank uses it, we multiply it by 10 when the tank is a Compressed Fluid Tank.
+ * Every place a tank uses it, we scale it by the tank's tier (10x for the compressed tiers).
  */
 @Mixin(FluidTankBlockEntity.class)
 public abstract class FluidTankBlockEntityMixin {
@@ -29,16 +29,16 @@ public abstract class FluidTankBlockEntityMixin {
         remap = false)
     private int createevenmorerecipes$compressedCapacity(Operation<Integer> original) {
         int capacity = original.call();
-        if ((Object) this instanceof CompressedFluidTankBlockEntity)
-            return CompressedFluidTankBlockEntity.scaleCapacity(capacity);
+        if ((Object) this instanceof TieredFluidTankBlockEntity tank)
+            return tank.tier().scaleTankCapacity(capacity);
         return capacity;
     }
 
-    /** Marks a compressed tank's boiler so it needs 10x water and runs Compressed Steam Engines. */
+    /** Marks a tiered tank's boiler with its tier: it runs only engines of that tier (and compressed ones need 10x water). */
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
-    private void createevenmorerecipes$markCompressedBoiler(BlockEntityType<?> type, BlockPos pos, BlockState state,
+    private void createevenmorerecipes$markTieredBoiler(BlockEntityType<?> type, BlockPos pos, BlockState state,
                                                            CallbackInfo ci) {
-        if ((Object) this instanceof CompressedFluidTankBlockEntity tank)
-            ((CompressedBoiler) tank.boiler).createevenmorerecipes$setCompressed(true);
+        if ((Object) this instanceof TieredFluidTankBlockEntity tank)
+            ((TieredBoiler) tank.boiler).createevenmorerecipes$setTier(tank.tier());
     }
 }

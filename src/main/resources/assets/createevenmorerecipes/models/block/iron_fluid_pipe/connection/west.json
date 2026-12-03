@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/connection/west",
+  "textures": {
+    "0": "createevenmorerecipes:block/iron_fluid_pipe/pipes",
+    "particle": "createevenmorerecipes:block/iron_fluid_pipe/pipes"
+  }
+}

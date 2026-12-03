@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/steam_engine/shaft_connector",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_iron_steam_engine/cam_linkage"
+  }
+}

@@ -4,7 +4,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.more_recipes.even_more_recipes.compressed_pipes.CompressedFluidBlock;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
+import com.more_recipes.even_more_recipes.tiered_fluids.TieredFluidBlock;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.minecraft.core.BlockPos;
@@ -13,9 +14,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Keeps compressed and normal pipe networks apart. Every pipe-network block (pipe, glass/encased pipe, pump,
+ * Keeps the pipe networks of different tiers (Create's, Iron, Compressed, Compressed Iron) apart. Every pipe-network block (pipe, glass/encased pipe, pump,
  * smart pipe, valve) answers "can fluid flow out of this side?" through canHaveFlowToward. Create uses that
- * answer for pump pressure, flow, and rims, so saying "no" towards a pipe-network block of the other kind
+ * answer for pump pressure, flow, and rims, so saying "no" towards a pipe-network block of another tier
  * disconnects the two everywhere.
  */
 @Mixin(targets = {
@@ -38,7 +39,7 @@ public abstract class PipeNetworkSeparationMixin {
         BlockPos neighbourPos = self.getPos().relative(direction);
         if (!level.isLoaded(neighbourPos))
             return true;
-        return !CompressedFluidBlock.isOtherNetwork(CompressedFluidBlock.isCompressed(state), level, neighbourPos,
+        return !TieredFluidBlock.isOtherNetwork(FluidTier.of(state), level, neighbourPos,
             level.getBlockState(neighbourPos));
     }
 }

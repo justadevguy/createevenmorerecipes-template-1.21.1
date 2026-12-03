@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:iron_fluid_pipe"
+    },
+    "S": {
+      "item": "createevenmorerecipes:iron_sheet_block"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:compressed_iron_fluid_pipe"
+  }
+}

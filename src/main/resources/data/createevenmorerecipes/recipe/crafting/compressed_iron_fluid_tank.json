@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "BBB",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:iron_sheet_block"
+    },
+    "B": {
+      "tag": "c:barrels/wooden"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_iron_fluid_tank"
+  }
+}
