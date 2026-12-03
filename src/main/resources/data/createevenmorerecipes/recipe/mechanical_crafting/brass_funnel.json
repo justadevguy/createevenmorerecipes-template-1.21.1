@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "L": {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  },
+  "pattern": [
+    " AAA ",
+    "AKKKA",
+    "AKLKA",
+    "AKKKA",
+    " AAA "
+  ],
+  "result": {
+    "count": 24,
+    "id": "create:brass_funnel"
+  },
+  "show_notification": false
+}

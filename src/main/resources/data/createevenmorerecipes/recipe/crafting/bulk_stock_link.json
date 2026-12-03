@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    },
+    {
+      "item": "create:item_vault"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "create:stock_link"
+  }
+}

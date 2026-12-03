@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:chute"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "L": {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  },
+  "pattern": [
+    " CCC ",
+    "CBBBC",
+    "CBLBC",
+    "CBBBC",
+    " CCC "
+  ],
+  "result": {
+    "count": 12,
+    "id": "create:smart_chute"
+  },
+  "show_notification": false
+}
