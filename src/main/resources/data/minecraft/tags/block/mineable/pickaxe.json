@@ -76,6 +76,7 @@
     "createevenmorerecipes:compressed_steel_smart_fluid_pipe",
     "createevenmorerecipes:compressed_steel_fluid_valve",
     "createevenmorerecipes:bronze_sheet_block",
-    "createevenmorerecipes:steel_sheet_block"
+    "createevenmorerecipes:steel_sheet_block",
+    "createevenmorerecipes:mechanical_gunsmith"
   ]
 }
