@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/rim_connector/north",
+  "textures": {
+    "0": "createevenmorerecipes:block/iron_fluid_pipe/pipes",
+    "particle": "createevenmorerecipes:block/iron_fluid_pipe/pipes"
+  }
+}

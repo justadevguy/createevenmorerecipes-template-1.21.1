@@ -1,6 +1,5 @@
 package com.more_recipes.even_more_recipes;
 
-import com.more_recipes.even_more_recipes.compressed_engine.CompressedEnginePartials;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedKineticPartials;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMillstoneRenderer;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMixerRenderer;
@@ -20,31 +19,17 @@ import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRender
 import com.simibubi.create.content.logistics.packager.PackagerRenderer;
 import com.simibubi.create.content.logistics.packager.PackagerVisual;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
-import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipeAttachmentModel;
-import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPipePartials;
-import com.more_recipes.even_more_recipes.compressed_pipes.client.CompressedPumpRenderer;
 import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpoutPartials;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
-import com.more_recipes.even_more_recipes.mixin.client.FluidTankModelAccessor;
+import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClient;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.fluids.drain.ItemDrainRenderer;
-import com.simibubi.create.content.fluids.pipes.EncasedPipeBlock;
 import com.simibubi.create.content.fluids.spout.SpoutRenderer;
-import com.simibubi.create.content.fluids.pipes.GlassPipeVisual;
-import com.simibubi.create.content.fluids.pipes.TransparentStraightPipeRenderer;
-import com.simibubi.create.content.fluids.pipes.valve.FluidValveRenderer;
-import com.simibubi.create.content.fluids.pipes.valve.FluidValveVisual;
-import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
-import com.simibubi.create.content.fluids.tank.FluidTankRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.processing.burner.BlazeBurnerRenderer;
 import com.simibubi.create.content.processing.burner.BlazeBurnerVisual;
-import com.simibubi.create.content.kinetics.steamEngine.SteamEngineRenderer;
-import com.simibubi.create.content.kinetics.steamEngine.SteamEngineVisual;
-import com.simibubi.create.foundation.block.connected.AllCTTypes;
-import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
 import com.simibubi.create.foundation.block.connected.CTModel;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
@@ -68,22 +53,6 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = CreateEvenMoreRecipes.MODID, value = Dist.CLIENT)
 public class CreateEvenMoreRecipesClient {
-    // Connected textures for the Compressed Fluid Tank: each plain texture plus its 4x4 "_connected" sheet.
-    private static final CTSpriteShiftEntry COMPRESSED_TANK_SIDE = tankCT("fluid_tank");
-    private static final CTSpriteShiftEntry COMPRESSED_TANK_TOP = tankCT("fluid_tank_top");
-    private static final CTSpriteShiftEntry COMPRESSED_TANK_INNER = tankCT("fluid_tank_inner");
-
-    // Recoloured Copper Casing for the Encased Compressed Fluid Pipe.
-    private static final CTSpriteShiftEntry COMPRESSED_COPPER_CASING = CTSpriteShifter.getCT(AllCTTypes.OMNIDIRECTIONAL,
-            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/compressed_fluid_pipe/copper_casing"),
-            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/compressed_fluid_pipe/copper_casing_connected"));
-
-    private static CTSpriteShiftEntry tankCT(String name) {
-        return CTSpriteShifter.getCT(AllCTTypes.RECTANGLE,
-                ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/compressed_fluid_tank/" + name),
-                ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/compressed_fluid_tank/" + name + "_connected"));
-    }
-
     public CreateEvenMoreRecipesClient(ModContainer container, IEventBus modEventBus) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
@@ -93,32 +62,14 @@ public class CreateEvenMoreRecipesClient {
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
 
-        // The engine's recoloured moving parts have to be known before models load.
-        CompressedEnginePartials.init();
-        CompressedPipePartials.init();
+        // Recoloured partial models have to be known before models load.
+        // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
+        TieredFluidsClient.init();
         UltraBurnerPartials.init();
         CompressedSpoutPartials.init();
         CompressedKineticPartials.init();
         CompressedFrogportPartials.init();
         AdvancedGaugePartials.init();
-
-        // Pipe-network blocks: add the recoloured rims, drains and junction bulges (Create's PipeAttachmentModel).
-        var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
-        models.register(CreateEvenMoreRecipes.COMPRESSED_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
-        models.register(CreateEvenMoreRecipes.COMPRESSED_GLASS_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
-        models.register(CreateEvenMoreRecipes.COMPRESSED_PUMP.getId(), CompressedPipeAttachmentModel::new);
-        models.register(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
-        models.register(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE.getId(), CompressedPipeAttachmentModel::new);
-        // Encased pipe: casing textures join up with neighbouring casings, then the pipe attachments.
-        models.register(CreateEvenMoreRecipes.COMPRESSED_ENCASED_FLUID_PIPE.getId(),
-                model -> new CTModel(model, new EncasedCTBehaviour(COMPRESSED_COPPER_CASING)));
-        models.register(CreateEvenMoreRecipes.COMPRESSED_ENCASED_FLUID_PIPE.getId(), CompressedPipeAttachmentModel::new);
-
-        // Create's tank model: joins textures across a multiblock tank and hides inner faces.
-        CreateClient.MODEL_SWAPPER.getCustomBlockModels().register(
-                CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK.getId(),
-                model -> FluidTankModelAccessor.createevenmorerecipes$create(
-                        model, COMPRESSED_TANK_SIDE, COMPRESSED_TANK_TOP, COMPRESSED_TANK_INNER));
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
@@ -127,17 +78,8 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), BackShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
-        // Draws the fluid inside the tank.
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_TANK_BE.get(), FluidTankRenderer::new);
-        // Engine piston and linkage when Flywheel is off (SteamEngineRendererMixin picks the recoloured parts).
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE_BE.get(), SteamEngineRenderer::new);
-        // Fluid inside glass pipes, and the pump cog when Flywheel is off.
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_GLASS_FLUID_PIPE_BE.get(), TransparentStraightPipeRenderer::new);
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PUMP_BE.get(), CompressedPumpRenderer::new);
-        // Smart pipe filter slot, and the valve's shaft and pointer when Flywheel is off
-        // (FluidValveRendererMixin picks the recoloured pointer).
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_SMART_FLUID_PIPE_BE.get(), SmartBlockEntityRenderer::new);
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get(), FluidValveRenderer::new);
+        // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
+        TieredFluidsClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
@@ -175,26 +117,8 @@ public class CreateEvenMoreRecipesClient {
                 .factory(PackagerVisual::new)
                 .skipVanillaRender(be -> false)
                 .apply();
-        // Engine piston and linkage (SteamEngineVisualMixin picks the recoloured parts).
-        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE_BE.get())
-                .factory(SteamEngineVisual::new)
-                .skipVanillaRender(be -> true)
-                .apply();
-        // Fluid inside glass pipes.
-        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_GLASS_FLUID_PIPE_BE.get())
-                .factory(GlassPipeVisual::new)
-                .skipVanillaRender(be -> true)
-                .apply();
-        // Spinning pump cog.
-        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_PUMP_BE.get())
-                .factory(SingleAxisRotatingVisual.ofZ(CompressedPipePartials.PUMP_COG))
-                .skipVanillaRender(be -> false)
-                .apply();
-        // Valve shaft and pointer (FluidValveVisualMixin picks the recoloured pointer).
-        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_FLUID_VALVE_BE.get())
-                .factory(FluidValveVisual::new)
-                .skipVanillaRender(be -> false)
-                .apply();
+        // Engines, glass pipes, pumps and valves of every fluid tier; encased pipe casing connectivity.
+        TieredFluidsClient.registerVisuals(event);
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())
@@ -238,11 +162,6 @@ public class CreateEvenMoreRecipesClient {
                 .factory(FrogportVisual::new)
                 .skipVanillaRender(be -> false)
                 .apply();
-
-        // Encased pipe casings join with neighbouring casings, except on sides where a pipe comes out.
-        event.enqueueWork(() -> CreateClient.CASING_CONNECTIVITY.make(
-                CreateEvenMoreRecipes.COMPRESSED_ENCASED_FLUID_PIPE.get(), COMPRESSED_COPPER_CASING,
-                (state, face) -> !state.getValue(EncasedPipeBlock.FACING_TO_PROPERTY_MAP.get(face))));
     }
 
     private static void registerConnectedTextures(String blockName, CTSpriteShiftEntry ct) {

@@ -8,9 +8,10 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
-import com.more_recipes.even_more_recipes.compressed_engine.CompressedSteamEngineBlock;
-import com.more_recipes.even_more_recipes.compressed_tank.CompressedBoiler;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
+import com.more_recipes.even_more_recipes.tiered_fluids.TieredBoiler;
+import com.more_recipes.even_more_recipes.tiered_fluids.TieredSteamEngineBlock;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.BoilerData;
@@ -22,37 +23,43 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The boiler of a Compressed Fluid Tank:
- * - needs 10x the water per level (100 mB/t instead of 10 mB/t),
- * - only counts Compressed Steam Engines as attached (normal tanks keep counting only normal engines),
- * - shows the compressed engine's stress capacity in its goggle tooltip.
+ * The boiler of a tiered tank (see FluidTier):
+ * - only counts Steam Engines of its own tier as attached (Create's tanks keep counting only Create's engines),
+ * - shows that engine's stress capacity in its goggle tooltip,
+ * - for the compressed tiers, needs 10x the water per level (100 mB/t instead of 10 mB/t) and only takes heat
+ *   from Ultra-heated Extreme Blaze Burners.
  */
 @Mixin(BoilerData.class)
-public abstract class BoilerDataMixin implements CompressedBoiler {
+public abstract class BoilerDataMixin implements TieredBoiler {
 
     @Unique
-    private boolean createevenmorerecipes$compressed;
+    private FluidTier createevenmorerecipes$tier;
 
     @Override
-    public boolean createevenmorerecipes$isCompressed() {
-        return createevenmorerecipes$compressed;
+    public FluidTier createevenmorerecipes$getTier() {
+        return createevenmorerecipes$tier;
     }
 
     @Override
-    public void createevenmorerecipes$setCompressed(boolean compressed) {
-        createevenmorerecipes$compressed = compressed;
+    public void createevenmorerecipes$setTier(FluidTier tier) {
+        createevenmorerecipes$tier = tier;
+    }
+
+    @Unique
+    private boolean createevenmorerecipes$isCompressed() {
+        return createevenmorerecipes$tier != null && createevenmorerecipes$tier.compressed;
     }
 
     /** Create's waterSupplyPerLevel (10) is compiled into this method as a plain number. */
     @ModifyConstant(method = "getMaxHeatLevelForWaterSupply", constant = @Constant(intValue = 10), remap = false)
     private int createevenmorerecipes$waterPerLevel(int waterPerLevel) {
-        return createevenmorerecipes$compressed ? waterPerLevel * WATER_MULTIPLIER : waterPerLevel;
+        return createevenmorerecipes$tier != null ? waterPerLevel * createevenmorerecipes$tier.boilerWaterMultiplier() : waterPerLevel;
     }
 
     /** The "needs X mB per tick per level" hint in the goggle tooltip. */
     @ModifyConstant(method = "addToGoggleTooltip", constant = @Constant(doubleValue = 10.0), remap = false)
     private double createevenmorerecipes$waterPerLevelTooltip(double waterPerLevel) {
-        return createevenmorerecipes$compressed ? waterPerLevel * WATER_MULTIPLIER : waterPerLevel;
+        return createevenmorerecipes$tier != null ? waterPerLevel * createevenmorerecipes$tier.boilerWaterMultiplier() : waterPerLevel;
     }
 
     /** Counting engines attached to the tank (the first has() check; the second is for whistles). */
@@ -63,8 +70,8 @@ public abstract class BoilerDataMixin implements CompressedBoiler {
         remap = false)
     private boolean createevenmorerecipes$countMatchingEngines(BlockEntry<?> steamEngine, BlockState attached,
                                                                Operation<Boolean> original) {
-        if (createevenmorerecipes$compressed)
-            return attached.getBlock() instanceof CompressedSteamEngineBlock;
+        if (createevenmorerecipes$tier != null)
+            return attached.getBlock() instanceof TieredSteamEngineBlock engine && engine.tier() == createevenmorerecipes$tier;
         return original.call(steamEngine, attached);
     }
 
@@ -78,19 +85,19 @@ public abstract class BoilerDataMixin implements CompressedBoiler {
         remap = false)
     private float createevenmorerecipes$compressedHeat(Level level, BlockPos pos, BlockState state, Operation<Float> original) {
         float heat = original.call(level, pos, state);
-        if (createevenmorerecipes$compressed && heat > 0 && !ExtremeBlazeBurnerBlock.isUltra(state))
+        if (createevenmorerecipes$isCompressed() && heat > 0 && !ExtremeBlazeBurnerBlock.isUltra(state))
             return BoilerHeater.PASSIVE_HEAT;
         return heat;
     }
 
-    /** The tooltip works out total stress from the engine's capacity; use the compressed engine's. */
+    /** The tooltip works out total stress from the engine's capacity; use the tier's engine. */
     @WrapOperation(method = "addToGoggleTooltip",
         at = @At(value = "INVOKE",
             target = "Lcom/simibubi/create/api/stress/BlockStressValues;getCapacity(Lnet/minecraft/world/level/block/Block;)D"),
         remap = false)
     private double createevenmorerecipes$engineCapacity(Block engine, Operation<Double> original) {
-        if (createevenmorerecipes$compressed)
-            return original.call(CreateEvenMoreRecipes.COMPRESSED_STEAM_ENGINE.get());
+        if (createevenmorerecipes$tier != null)
+            return original.call(FluidSet.of(createevenmorerecipes$tier).engine.get());
         return original.call(engine);
     }
 }
