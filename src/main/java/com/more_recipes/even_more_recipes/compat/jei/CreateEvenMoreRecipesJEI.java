@@ -23,6 +23,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -106,6 +107,12 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         addCatalyst(registration, "automatic_brewing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "deploying", CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
         addCatalyst(registration, "crushing", CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get());
+        // The Mechanical Gunsmith makes the recipes of every TaCZ Gun Smith Table / workbench. TaCZ creates one
+        // JEI type per table (tacz:<table>); its other tacz types are ammo/attachment lookups, not recipes.
+        registration.getJeiHelpers().getAllRecipeTypes()
+            .filter(type -> type.getUid().getNamespace().equals("tacz")
+                && RecipeHolder.class.isAssignableFrom(type.getRecipeClass()))
+            .forEach(type -> registration.addRecipeCatalysts(type, CreateEvenMoreRecipes.MECHANICAL_GUNSMITH.get()));
     }
 
     /** Create's JEI categories are named create:<name>; skipped if Create ever renames one. */

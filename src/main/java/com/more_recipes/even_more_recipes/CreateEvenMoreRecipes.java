@@ -5,6 +5,11 @@ import java.util.List;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
+import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
+import com.more_recipes.even_more_recipes.tacz.TaczCompat;
+import com.more_recipes.even_more_recipes.tacz.gunsmith.MechanicalGunsmithBlock;
+import com.more_recipes.even_more_recipes.tacz.gunsmith.MechanicalGunsmithBlockEntity;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
@@ -444,6 +449,20 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new PackagerDriveBlockEntity(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), pos, state),
                     PACKAGER_DRIVE.get()).build(null));
 
+    // Mechanical Gunsmith: crafts TaCZ Gun Smith Table recipes automatically (see tacz/gunsmith/).
+    public static final DeferredBlock<MechanicalGunsmithBlock> MECHANICAL_GUNSMITH = BLOCKS.registerBlock(
+        "mechanical_gunsmith",
+        MechanicalGunsmithBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_YELLOW));
+
+    public static final DeferredItem<BlockItem> MECHANICAL_GUNSMITH_ITEM = ITEMS.registerSimpleBlockItem(MECHANICAL_GUNSMITH);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechanicalGunsmithBlockEntity>> MECHANICAL_GUNSMITH_BE =
+        BLOCK_ENTITY_TYPES.register("mechanical_gunsmith",
+            () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new MechanicalGunsmithBlockEntity(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), pos, state),
+                    MECHANICAL_GUNSMITH.get()).build(null));
+
     // Advanced Factory Gauge: places a panel on Create's own gauge block, flagged as advanced (see advanced_gauge/).
     public static final DeferredItem<AdvancedFactoryGaugeItem> ADVANCED_FACTORY_GAUGE = ITEMS.registerItem(
         "advanced_factory_gauge",
@@ -456,6 +475,9 @@ public class CreateEvenMoreRecipes {
         "incomplete_logistics_mechanism",
         SequencedAssemblyItem::new,
         new Item.Properties().stacksTo(1));
+
+    // TaCZ ammo line: casings, in-progress packs and cartridge packs (see tacz/ammo/CartridgeClass).
+    public static final AmmoParts AMMO_PARTS = new AmmoParts(ITEMS);
 
     // Breaking a gauge block whose panels are all advanced drops Advanced Factory Gauges (see AdvancedGaugeLootModifier).
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
@@ -493,6 +515,8 @@ public class CreateEvenMoreRecipes {
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+        // Deployers holding TaCZ ammo load it into guns and Ammo Boxes on belts and Depots.
+        NeoForge.EVENT_BUS.addListener(AmmoLoading::onDeployerRecipeSearch);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -546,6 +570,8 @@ public class CreateEvenMoreRecipes {
             MovingInteractionBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovingInteraction());
             // Packager Drive stress: 8 SU per RPM.
             BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
+            // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
+            BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 
             // Create's "Kinetic Stress Capacity / Impact" item tooltip (Create adds it to its own items through
             // Registrate). Shows the values registered above, e.g. the compressed engine's capacity.
@@ -567,6 +593,9 @@ public class CreateEvenMoreRecipes {
         CompressedCrushingWheelControllerBlockEntity.registerCapabilities(event, COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE.get());
         CompressedFrogportBlockEntity.registerCapabilities(event, COMPRESSED_FROGPORT_BE.get());
         CompressedPackagerBlockEntity.registerCapabilities(event, COMPRESSED_PACKAGER_BE.get());
+        MechanicalGunsmithBlockEntity.registerCapabilities(event, MECHANICAL_GUNSMITH_BE.get());
+        // TaCZ's Ammo Storage: let hoppers, funnels and Packagers reach its ammo.
+        TaczCompat.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -606,6 +635,8 @@ public class CreateEvenMoreRecipes {
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
             event.accept(COMPRESSED_FROGPORT_ITEM);
+            event.accept(MECHANICAL_GUNSMITH_ITEM);
+            AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);
             event.accept(SUGARED_BERRIES);
             event.accept(SUGARED_GLOW_BERRIES);

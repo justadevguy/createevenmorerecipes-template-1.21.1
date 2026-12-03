@@ -1,0 +1,63 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:rifle_casing"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:rifle_cartridge_pack",
+      "chance": 100.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+        },
+        {
+          "tag": "c:gunpowders"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+        },
+        {
+          "tag": "c:nuggets/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_rifle_cartridge_pack"
+  }
+}

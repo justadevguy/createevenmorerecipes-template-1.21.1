@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes;
 
+import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedKineticPartials;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMillstoneRenderer;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMixerRenderer;
@@ -76,6 +77,7 @@ public class CreateEvenMoreRecipesClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), BackShaftRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
@@ -106,6 +108,10 @@ public class CreateEvenMoreRecipesClient {
     private static void registerVisuals(FMLClientSetupEvent event) {
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
                 .factory(BackShaftRenderer.visual())
+                .skipVanillaRender(be -> true)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get())
+                .factory(BottomShaftRenderer.visual())
                 .skipVanillaRender(be -> true)
                 .apply();
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get())
