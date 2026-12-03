@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "item": "create:stock_link"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "create:redstone_requester"
+  }
+}

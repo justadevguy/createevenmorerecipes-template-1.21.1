@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "L": {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  },
+  "pattern": [
+    "AAAAA",
+    "KKLKK",
+    "AAAAA"
+  ],
+  "result": {
+    "count": 12,
+    "id": "create:brass_tunnel"
+  },
+  "show_notification": false
+}

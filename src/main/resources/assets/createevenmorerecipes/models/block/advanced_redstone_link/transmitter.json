@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/redstone_link/transmitter",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "redstone_antenna": "createevenmorerecipes:block/advanced_redstone_link/redstone_antenna",
+    "particle": "createevenmorerecipes:block/advanced_redstone_link/redstone_bridge",
+    "redstone_bridge": "createevenmorerecipes:block/advanced_redstone_link/redstone_bridge"
+  }
+}

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    " L ",
     "SXS",
     " S "
   ],
@@ -12,6 +12,9 @@
     },
     "X": {
       "item": "create:packager"
+    },
+    "L": {
+      "item": "createevenmorerecipes:logistics_mechanism"
     }
   },
   "result": {

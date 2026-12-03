@@ -24,6 +24,7 @@ import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpou
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
 import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClient;
+import com.more_recipes.even_more_recipes.advanced_logistics.client.AdvancedLogisticsClient;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.logistics_node.client.LogisticsNodeClient;
 import com.simibubi.create.CreateClient;
@@ -77,6 +78,7 @@ public class CreateEvenMoreRecipesClient {
         CompressedKineticPartials.init();
         CompressedFrogportPartials.init();
         AdvancedGaugePartials.init();
+        AdvancedLogisticsClient.init();
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
@@ -88,6 +90,7 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
         TieredFluidsClient.registerRenderers(event);
+        AdvancedLogisticsClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
@@ -131,6 +134,7 @@ public class CreateEvenMoreRecipesClient {
                 .apply();
         // Engines, glass pipes, pumps and valves of every fluid tier; encased pipe casing connectivity.
         TieredFluidsClient.registerVisuals(event);
+        AdvancedLogisticsClient.registerVisuals(event);
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())
