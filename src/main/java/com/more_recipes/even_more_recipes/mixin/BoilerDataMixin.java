@@ -26,8 +26,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * The boiler of a tiered tank (see FluidTier):
  * - only counts Steam Engines of its own tier as attached (Create's tanks keep counting only Create's engines),
  * - shows that engine's stress capacity in its goggle tooltip,
- * - for the compressed tiers, needs 10x the water per level (100 mB/t instead of 10 mB/t) and only takes heat
- *   from Ultra-heated Extreme Blaze Burners.
+ * - needs the tier's water multiplier per level (a compressed tier 10x its material's: Compressed Copper 100 mB/t
+ *   instead of 10 mB/t),
+ * - for the compressed and Blazesteel tiers, only takes heat from Ultra-heated Extreme Blaze Burners.
  */
 @Mixin(BoilerData.class)
 public abstract class BoilerDataMixin implements TieredBoiler {
@@ -46,8 +47,8 @@ public abstract class BoilerDataMixin implements TieredBoiler {
     }
 
     @Unique
-    private boolean createevenmorerecipes$isCompressed() {
-        return createevenmorerecipes$tier != null && createevenmorerecipes$tier.compressed;
+    private boolean createevenmorerecipes$needsUltraHeat() {
+        return createevenmorerecipes$tier != null && createevenmorerecipes$tier.needsUltraHeat();
     }
 
     /** Create's waterSupplyPerLevel (10) is compiled into this method as a plain number. */
@@ -76,16 +77,17 @@ public abstract class BoilerDataMixin implements TieredBoiler {
     }
 
     /**
-     * Heat under a compressed boiler: only Ultra-heated Extreme Blaze Burners count (2 levels each, like a
-     * superheated burner under a normal boiler). Any other heat source there is only passive heat.
+     * Heat under a compressed or Blazesteel boiler (FluidTier#needsUltraHeat): only Ultra-heated Extreme Blaze
+     * Burners count (2 levels each, like a superheated burner under a normal boiler). Any other heat source there is
+     * only passive heat.
      */
     @WrapOperation(method = "updateTemperature",
         at = @At(value = "INVOKE",
             target = "Lcom/simibubi/create/api/boiler/BoilerHeater;findHeat(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)F"),
         remap = false)
-    private float createevenmorerecipes$compressedHeat(Level level, BlockPos pos, BlockState state, Operation<Float> original) {
+    private float createevenmorerecipes$ultraOnlyHeat(Level level, BlockPos pos, BlockState state, Operation<Float> original) {
         float heat = original.call(level, pos, state);
-        if (createevenmorerecipes$isCompressed() && heat > 0 && !ExtremeBlazeBurnerBlock.isUltra(state))
+        if (createevenmorerecipes$needsUltraHeat() && heat > 0 && !ExtremeBlazeBurnerBlock.isUltra(state))
             return BoilerHeater.PASSIVE_HEAT;
         return heat;
     }
