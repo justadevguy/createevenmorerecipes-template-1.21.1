@@ -5,6 +5,7 @@ import java.util.List;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
@@ -223,6 +224,9 @@ public class CreateEvenMoreRecipes {
     public static final FluidSet COMPRESSED_IRON_FLUIDS = new FluidSet(FluidTier.COMPRESSED_IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_BRONZE_FLUIDS = new FluidSet(FluidTier.COMPRESSED_BRONZE, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_STEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_STEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    // Blazesteel (8x) and Compressed Blazesteel (80x): their boilers only take Ultra heat.
+    public static final FluidSet BLAZESTEEL_FLUIDS = new FluidSet(FluidTier.BLAZESTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_BLAZESTEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_BLAZESTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -531,6 +535,8 @@ public class CreateEvenMoreRecipes {
         AdvancedLogistics.register(modEventBus);
         // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
         OreProcessing.register(modEventBus);
+        // Blazesteel and its Ignition Core line: loading the class adds its items and its Molten Blaze fluid
+        Blazesteel.init();
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -647,11 +653,12 @@ public class CreateEvenMoreRecipes {
             event.accept(STEEL_INGOT);
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
+            Blazesteel.tabItems().forEach(event::accept);
             Canisters.all().forEach(event::accept);
             OreProcessing.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
-            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, COMPRESSED_FLUIDS,
-                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS))
+            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, BLAZESTEEL_FLUIDS, COMPRESSED_FLUIDS,
+                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))
                 set.items().forEach(event::accept);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);

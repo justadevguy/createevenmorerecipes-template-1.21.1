@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:steel_fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/blazesteel"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:blazesteel_fluid_pipe"
+  }
+}

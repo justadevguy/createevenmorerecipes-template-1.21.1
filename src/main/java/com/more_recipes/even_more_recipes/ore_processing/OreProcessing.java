@@ -61,7 +61,11 @@ public final class OreProcessing {
 
     private OreProcessing() {}
 
-    private static Slurry slurry(String id, int tint, boolean hot) {
+    /**
+     * Registers a bucketless, blockless fluid on our fluid registers. Also used for Blazesteel's Molten Blaze;
+     * its tint (ARGB) is applied to the shared slurry textures (see OreProcessingClient#registerTinted).
+     */
+    public static Slurry slurry(String id, int tint, boolean hot) {
         DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(id, () -> new FluidType(
             FluidType.Properties.create()
                 .density(1800)

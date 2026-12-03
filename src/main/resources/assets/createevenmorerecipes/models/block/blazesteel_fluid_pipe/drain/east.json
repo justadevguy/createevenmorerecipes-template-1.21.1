@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/drain/east",
+  "textures": {
+    "0": "createevenmorerecipes:block/blazesteel_fluid_pipe/pipes",
+    "particle": "createevenmorerecipes:block/blazesteel_fluid_pipe/pipes"
+  }
+}

@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * merge with each other, and its engines only run on its own tanks.
  *
  * A tier is a material plus whether it is compressed. Every stat is the material's grade (copper/iron 1,
- * bronze 2, steel 4) times the compressed multiplier when compressed, e.g. a Compressed Steel tank holds
- * 4 x 10 = 40x Create's tank.
+ * bronze 2, steel 4, blazesteel 8) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
+ * holds 4 x 10 = 40x Create's tank.
  */
 public enum FluidTier implements StringRepresentable {
     IRON("iron_", Material.IRON, false),
@@ -27,7 +27,9 @@ public enum FluidTier implements StringRepresentable {
     BRONZE("bronze_", Material.BRONZE, false),
     STEEL("steel_", Material.STEEL, false),
     COMPRESSED_BRONZE("compressed_bronze_", Material.BRONZE, true),
-    COMPRESSED_STEEL("compressed_steel_", Material.STEEL, true);
+    COMPRESSED_STEEL("compressed_steel_", Material.STEEL, true),
+    BLAZESTEEL("blazesteel_", Material.BLAZESTEEL, false),
+    COMPRESSED_BLAZESTEEL("compressed_blazesteel_", Material.BLAZESTEEL, true);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -42,19 +44,25 @@ public enum FluidTier implements StringRepresentable {
     /** Pump stress per RPM, compared to Create's pump. */
     public static final double COMPRESSED_PUMP_STRESS = 8;
 
-    /** What a tier is made of: its grade multiplies every stat, its base block gives the block properties. */
+    /**
+     * What a tier is made of: its grade multiplies every stat, its base block gives the block properties. Boilers
+     * of an ultraHeat material (like every compressed tier's) only take heat from Ultra-heated Extreme Blaze Burners.
+     */
     public enum Material {
-        COPPER(1, Blocks.COPPER_BLOCK),
-        IRON(1, Blocks.IRON_BLOCK),
-        BRONZE(2, Blocks.COPPER_BLOCK),
-        STEEL(4, Blocks.IRON_BLOCK);
+        COPPER(1, Blocks.COPPER_BLOCK, false),
+        IRON(1, Blocks.IRON_BLOCK, false),
+        BRONZE(2, Blocks.COPPER_BLOCK, false),
+        STEEL(4, Blocks.IRON_BLOCK, false),
+        BLAZESTEEL(8, Blocks.IRON_BLOCK, true);
 
         public final int grade;
         public final Block baseBlock;
+        public final boolean ultraHeat;
 
-        Material(int grade, Block baseBlock) {
+        Material(int grade, Block baseBlock, boolean ultraHeat) {
             this.grade = grade;
             this.baseBlock = baseBlock;
+            this.ultraHeat = ultraHeat;
         }
     }
 
@@ -72,6 +80,11 @@ public enum FluidTier implements StringRepresentable {
     /** Registry id of this tier's version of a block, e.g. id("fluid_tank") = "iron_fluid_tank". */
     public String id(String base) {
         return prefix + base;
+    }
+
+    /** Whether this tier's boilers only take heat from Ultra-heated Extreme Blaze Burners (see BoilerDataMixin). */
+    public boolean needsUltraHeat() {
+        return compressed || material.ultraHeat;
     }
 
     public int tankCapacityMultiplier() {

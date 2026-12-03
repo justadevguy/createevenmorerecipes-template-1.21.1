@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "processing_time": 250,
+  "ingredients": [
+    {
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cinder_dust",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:cinder_dust",
+      "chance": 0.5
+    }
+  ]
+}

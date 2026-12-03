@@ -22,24 +22,28 @@ public final class OreProcessingClient {
     }
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        for (OreProcessing.Slurry slurry : OreProcessing.allSlurries()) {
-            int tint = slurry.tint();
-            event.registerFluidType(new IClientFluidTypeExtensions() {
-                @Override
-                public ResourceLocation getStillTexture() {
-                    return STILL;
-                }
+        for (OreProcessing.Slurry slurry : OreProcessing.allSlurries())
+            registerTinted(event, slurry);
+    }
 
-                @Override
-                public ResourceLocation getFlowingTexture() {
-                    return FLOW;
-                }
+    /** Renders a fluid made by {@link OreProcessing#slurry} with the slurry textures in its own tint. */
+    public static void registerTinted(RegisterClientExtensionsEvent event, OreProcessing.Slurry slurry) {
+        int tint = slurry.tint();
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return STILL;
+            }
 
-                @Override
-                public int getTintColor() {
-                    return tint;
-                }
-            }, slurry.type().get());
-        }
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return FLOW;
+            }
+
+            @Override
+            public int getTintColor() {
+                return tint;
+            }
+        }, slurry.type().get());
     }
 }

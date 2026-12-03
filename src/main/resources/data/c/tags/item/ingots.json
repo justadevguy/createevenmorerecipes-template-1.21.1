@@ -1,6 +1,7 @@
 {
   "values": [
     "#c:ingots/bronze",
-    "#c:ingots/steel"
+    "#c:ingots/steel",
+    "#c:ingots/blazesteel"
   ]
 }

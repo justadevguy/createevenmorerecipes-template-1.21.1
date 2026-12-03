@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_mechanical_pump"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blazesteel_mechanical_pump"
+  }
+}

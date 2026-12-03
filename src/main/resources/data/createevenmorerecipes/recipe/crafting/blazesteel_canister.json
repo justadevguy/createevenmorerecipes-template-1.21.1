@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "STS",
+    " B "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/blazesteel"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blazesteel_canister"
+  }
+}

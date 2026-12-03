@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_sheet_block"
+    }
+  ]
+}
