@@ -6,8 +6,11 @@
   "mixins": [
     "AbstractChassisBlockMixin",
     "AirCurrentMixin",
+    "ArmBlockEntityMixin",
+    "ArmItemClickMixin",
     "ArmPackagerPointTypeMixin",
     "BeltDeployerCallbacksMixin",
+    "BlockEntityConfigurationPacketMixin",
     "BoilerDataMixin",
     "ChainConveyorBlockMixin",
     "ChainConveyorFrogportTargetMixin",
@@ -24,6 +27,7 @@
     "FactoryPanelBlockMixin",
     "FactoryPanelConnectionPacketMixin",
     "FanProcessingMixin",
+    "FilteringBehaviourMixin",
     "FluidPipeBlockMixin",
     "FluidTankBlockEntityAccessor",
     "FluidTankBlockEntityMixin",
@@ -38,10 +42,16 @@
     "PumpFluidTransferBehaviourMixin",
     "RedstoneLinkBlockEntityMixin",
     "RedstoneLinkNetworkHandlerMixin",
+    "RedstoneRequesterBlockMixin",
+    "SchematicPrinterMixin",
+    "SharedDepotBlockMethodsMixin",
     "SteamEngineBlockEntityMixin",
     "SuperGlueHandlerMixin"
   ],
   "client": [
+    "client.ArmInteractionPointHandlerMixin",
+    "client.ArmRendererMixin",
+    "client.ArmVisualMixin",
     "client.BlazeBurnerRendererMixin",
     "client.BlazeBurnerVisualMixin",
     "client.ChainConveyorInteractionHandlerMixin",
@@ -54,11 +64,14 @@
     "client.FrogportRendererMixin",
     "client.FrogportVisualMixin",
     "client.InputEventsMixin",
+    "client.LogisticalStockResponsePacketMixin",
     "client.PackagePortTargetSelectionHandlerMixin",
     "client.PackagerRendererMixin",
     "client.SpoutRendererMixin",
     "client.SteamEngineRendererMixin",
-    "client.SteamEngineVisualMixin"
+    "client.SteamEngineVisualMixin",
+    "client.StockKeeperRequestMenuMixin",
+    "client.StockKeeperRequestScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

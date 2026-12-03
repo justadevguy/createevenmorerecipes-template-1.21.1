@@ -576,6 +576,8 @@ public class CreateEvenMoreRecipes {
             MovingInteractionBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovingInteraction());
             // Packager Drive stress: 8 SU per RPM.
             BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
+            // Advanced logistics: the Advanced Mechanical Arm's stress.
+            AdvancedLogistics.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 

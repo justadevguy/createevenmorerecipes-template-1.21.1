@@ -79,6 +79,8 @@
     "createevenmorerecipes:steel_sheet_block",
     "createevenmorerecipes:mechanical_gunsmith",
     "createevenmorerecipes:advanced_display_link",
-    "createevenmorerecipes:advanced_redstone_link"
+    "createevenmorerecipes:advanced_redstone_link",
+    "createevenmorerecipes:advanced_mechanical_arm",
+    "createevenmorerecipes:advanced_redstone_requester"
   ]
 }

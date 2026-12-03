@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_arm/base",
+  "textures": {
+    "3": "createevenmorerecipes:block/advanced_mechanical_arm/brass_block",
+    "5": "createevenmorerecipes:block/advanced_mechanical_arm/mechanical_arm"
+  }
+}

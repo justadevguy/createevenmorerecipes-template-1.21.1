@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_arm/claw_base_goggles",
+  "textures": {
+    "5": "createevenmorerecipes:block/advanced_mechanical_arm/mechanical_arm"
+  },
+  "render_type": "minecraft:cutout"
+}

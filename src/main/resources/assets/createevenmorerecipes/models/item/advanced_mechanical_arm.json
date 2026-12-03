@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_arm/item",
+  "textures": {
+    "5": "createevenmorerecipes:block/advanced_mechanical_arm/mechanical_arm",
+    "7": "createevenmorerecipes:block/advanced_mechanical_arm/brass_block",
+    "8": "createevenmorerecipes:block/advanced_mechanical_arm/brass_casing",
+    "particle": "createevenmorerecipes:block/advanced_mechanical_arm/brass_casing"
+  }
+}
