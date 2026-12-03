@@ -1,0 +1,15 @@
+{
+  "parent": "create:block/mechanical_press/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/parallel_kinetics/axis",
+    "1": "createevenmorerecipes:block/parallel_kinetics/axis_top",
+    "8": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_side",
+    "particle": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_side",
+    "mechanical_press_head": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_head",
+    "gearbox_top": "createevenmorerecipes:block/parallel_kinetics/gearbox_top",
+    "mechanical_press_pole": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_pole",
+    "gearbox": "createevenmorerecipes:block/parallel_kinetics/gearbox",
+    "mechanical_press_top": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_bottom"
+  }
+}

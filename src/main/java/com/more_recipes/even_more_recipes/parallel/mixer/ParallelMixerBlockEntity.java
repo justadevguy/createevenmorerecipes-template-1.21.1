@@ -1,0 +1,104 @@
+package com.more_recipes.even_more_recipes.parallel.mixer;
+
+import java.util.Optional;
+
+import com.more_recipes.even_more_recipes.parallel.LaneBasins;
+import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * Create's mixer over three basins ({@link LaneBasins}): each basin runs its own recipe with its own heat, and all
+ * three mix in one shared stroke. The stroke lasts as long as the slowest lane's recipe; the whisks stay down while
+ * any lane still has something to mix.
+ */
+public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity {
+
+    private LaneBasins lanes;
+    /** Lane whose basin {@link #spillParticle} is drawing over (-1, 0 or +1 along the row). */
+    private int particleLane;
+
+    public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    /** Created lazily: Create calls into this before subclass fields are initialised. */
+    private LaneBasins lanes() {
+        if (lanes == null)
+            lanes = new LaneBasins(this);
+        return lanes;
+    }
+
+    @Override
+    protected AABB createRenderBoundingBox() {
+        return super.createRenderBoundingBox().inflate(1, 0, 1);
+    }
+
+    @Override
+    protected Optional<BasinBlockEntity> getBasin() {
+        return lanes().activeBasin();
+    }
+
+    @Override
+    protected boolean updateBasin() {
+        if (!isSpeedRequirementFulfilled() || getSpeed() == 0 || isRunning() || level == null || level.isClientSide)
+            return true;
+        if (!lanes().refresh(this::getMatchingRecipes))
+            return true;
+        currentRecipe = lanes().slowest();
+        startProcessingBasin();
+        sendData();
+        return true;
+    }
+
+    @Override
+    protected void applyBasinRecipe() {
+        lanes().applyAll();
+        if (lanes().refresh(this::getMatchingRecipes)) {
+            currentRecipe = lanes().slowest();
+            continueWithPreviousRecipe();
+            sendData();
+        }
+    }
+
+    @Override
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(compound, registries, clientPacket);
+        if (clientPacket && hasLevel())
+            for (int lane = 0; lane < LaneBasins.LANES; lane++)
+                lanes().basin(lane).ifPresent(basin -> basin.setAreFluidsMoving(running && runningTicks <= 20));
+    }
+
+    @Override
+    public void renderParticles() {
+        for (int lane = 0; lane < LaneBasins.LANES; lane++) {
+            lanes().active = lane;
+            particleLane = lane - LaneBasins.MIDDLE;
+            super.renderParticles();
+        }
+        lanes().active = LaneBasins.MIDDLE;
+        particleLane = 0;
+    }
+
+    @Override
+    protected void spillParticle(ParticleOptions data) {
+        if (particleLane == 0 || level == null) {
+            super.spillParticle(data);
+            return;
+        }
+        // Create spills around worldPosition; shift the particle over to the lane's basin.
+        BlockPos lanePos = lanes().basin(particleLane + LaneBasins.MIDDLE).map(b -> b.getBlockPos().above(2)).orElse(worldPosition);
+        double dx = lanePos.getX() - worldPosition.getX(), dz = lanePos.getZ() - worldPosition.getZ();
+        float angle = level.random.nextFloat() * 360;
+        double r = .25, a = Math.toRadians(angle);
+        level.addParticle(data, worldPosition.getX() + .5 + dx + Math.sin(a) * r, worldPosition.getY() + .5 - 1.75,
+            worldPosition.getZ() + .5 + dz + Math.cos(a) * r, 0, .25, 0);
+    }
+}

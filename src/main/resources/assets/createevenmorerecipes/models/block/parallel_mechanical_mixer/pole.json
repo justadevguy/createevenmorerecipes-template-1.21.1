@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_mixer/pole",
+  "textures": {
+    "6": "createevenmorerecipes:block/parallel_kinetics/waterwheel_metal",
+    "mechanical_press_pole": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_pole"
+  }
+}

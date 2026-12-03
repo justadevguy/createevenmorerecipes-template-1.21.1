@@ -6,7 +6,10 @@
   "mixins": [
     "AbstractChassisBlockMixin",
     "AirCurrentMixin",
+    "ArmAngleTargetAccessor",
+    "ArmBlockEntityAccessor",
     "ArmPackagerPointTypeMixin",
+    "BasinBlockEntityMixin",
     "BeltDeployerCallbacksMixin",
     "BoilerDataMixin",
     "ChainConveyorBlockMixin",
@@ -29,6 +32,7 @@
     "ItemDrainBlockEntityAccessor",
     "PackagePortPlacementPacketMixin",
     "PackagerBlockMixin",
+    "ParallelDeployerActivateMixin",
     "PipeNetworkSeparationMixin",
     "PumpBlockEntityMixin",
     "PumpBlockMixin",
@@ -37,6 +41,7 @@
     "SuperGlueHandlerMixin"
   ],
   "client": [
+    "client.ArmInteractionPointHandlerMixin",
     "client.BlazeBurnerRendererMixin",
     "client.BlazeBurnerVisualMixin",
     "client.ChainConveyorInteractionHandlerMixin",

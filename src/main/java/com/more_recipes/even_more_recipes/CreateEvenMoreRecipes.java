@@ -15,6 +15,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.canister.Canisters;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
@@ -478,6 +479,14 @@ public class CreateEvenMoreRecipes {
         SequencedAssemblyItem::new,
         new Item.Properties().stacksTo(1));
 
+    // Parallel Mechanism: the tier above the Logistics Mechanism, made by sequenced assembly from one
+    // (recipe/sequenced_assembly/parallel_mechanism.json). It is the crafting part of the parallel machines.
+    public static final DeferredItem<Item> PARALLEL_MECHANISM = ITEMS.registerSimpleItem("parallel_mechanism");
+    public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_PARALLEL_MECHANISM = ITEMS.registerItem(
+        "incomplete_parallel_mechanism",
+        SequencedAssemblyItem::new,
+        new Item.Properties().stacksTo(1));
+
     // TaCZ ammo line: casings, in-progress packs and cartridge packs (see tacz/ammo/CartridgeClass).
     public static final AmmoParts AMMO_PARTS = new AmmoParts(ITEMS);
 
@@ -516,6 +525,8 @@ public class CreateEvenMoreRecipes {
         Canisters.register(modEventBus);
         // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
         OreProcessing.register(modEventBus);
+        // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
+        ParallelMachines.init();
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -545,6 +556,7 @@ public class CreateEvenMoreRecipes {
 
         // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
+            ParallelMachines.commonSetup();
             // Tiered fluid blocks: contraption storage, Display Links, stress values, encasing.
             for (FluidSet set : FluidSet.all())
                 set.commonSetup();
@@ -603,6 +615,7 @@ public class CreateEvenMoreRecipes {
         // TaCZ's Ammo Storage: let hoppers, funnels and Packagers reach its ammo.
         TaczCompat.registerCapabilities(event);
         Canisters.registerCapabilities(event);
+        ParallelMachines.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -643,6 +656,8 @@ public class CreateEvenMoreRecipes {
             event.accept(PACKAGER_DRIVE_ITEM);
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
+            event.accept(PARALLEL_MECHANISM);
+            ParallelMachines.tabItems().forEach(event::accept);
             event.accept(COMPRESSED_FROGPORT_ITEM);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);

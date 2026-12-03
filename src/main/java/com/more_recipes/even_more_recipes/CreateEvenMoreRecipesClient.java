@@ -24,6 +24,7 @@ import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpou
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
 import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClient;
+import com.more_recipes.even_more_recipes.parallel.client.ParallelClient;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
@@ -69,6 +70,7 @@ public class CreateEvenMoreRecipesClient {
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
         TieredFluidsClient.init();
+        ParallelClient.init();
         UltraBurnerPartials.init();
         CompressedSpoutPartials.init();
         CompressedKineticPartials.init();
@@ -85,6 +87,8 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
         TieredFluidsClient.registerRenderers(event);
+        // Parallel machines' moving parts when Flywheel is off.
+        ParallelClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
@@ -128,6 +132,7 @@ public class CreateEvenMoreRecipesClient {
                 .apply();
         // Engines, glass pipes, pumps and valves of every fluid tier; encased pipe casing connectivity.
         TieredFluidsClient.registerVisuals(event);
+        ParallelClient.registerVisuals();
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())
