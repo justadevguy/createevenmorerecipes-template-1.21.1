@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/lead"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oreganized"
+    }
+  ],
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lead_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "oreganized:lead_ingot"
+    },
+    {
+      "id": "oreganized:lead_ingot",
+      "chance": 0.5
+    }
+  ]
+}

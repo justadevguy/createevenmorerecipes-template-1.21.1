@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_ingot"
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/tin"
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:flux"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dirty_tin_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tin_slurry",
+      "amount": 1000
+    },
+    {
+      "id": "minecraft:clay_ball"
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 2,
+      "chance": 0.25
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "chance": 0.5
+    }
+  ]
+}

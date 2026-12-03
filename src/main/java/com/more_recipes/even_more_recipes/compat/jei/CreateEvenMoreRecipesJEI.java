@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
 import com.simibubi.create.AllBlocks;
@@ -19,6 +20,10 @@ import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.runtime.IIngredientManager;
+import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -113,6 +118,18 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .filter(type -> type.getUid().getNamespace().equals("tacz")
                 && RecipeHolder.class.isAssignableFrom(type.getRecipeClass()))
             .forEach(type -> registration.addRecipeCatalysts(type, CreateEvenMoreRecipes.MECHANICAL_GUNSMITH.get()));
+    }
+
+    /** Ore refining items and slurries of modded metals that no loaded mod provides. */
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        IIngredientManager ingredients = runtime.getIngredientManager();
+        var items = OreProcessing.hiddenItems();
+        if (!items.isEmpty())
+            ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, items);
+        var fluids = OreProcessing.hiddenFluids();
+        if (!fluids.isEmpty())
+            ingredients.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, fluids);
     }
 
     /** Create's JEI categories are named create:<name>; skipped if Create ever renames one. */

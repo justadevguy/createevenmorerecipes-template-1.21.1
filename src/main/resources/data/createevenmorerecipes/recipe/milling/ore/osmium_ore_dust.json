@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/osmium"
+      }
+    }
+  ],
+  "type": "create:milling",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_osmium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:osmium_ore_dust"
+    },
+    {
+      "id": "createevenmorerecipes:osmium_ore_dust",
+      "chance": 0.5
+    }
+  ]
+}

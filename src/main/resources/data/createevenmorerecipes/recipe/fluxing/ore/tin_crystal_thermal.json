@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/tin"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thermal"
+    }
+  ],
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tin_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "thermal:tin_ingot"
+    },
+    {
+      "id": "thermal:tin_ingot",
+      "chance": 0.5
+    }
+  ]
+}

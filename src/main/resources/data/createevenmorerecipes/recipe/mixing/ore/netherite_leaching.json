@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netherite_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:netherite_ore_dust"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:lava",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dirty_netherite_slurry",
+      "amount": 1000
+    },
+    {
+      "id": "minecraft:blackstone",
+      "chance": 0.25
+    }
+  ]
+}

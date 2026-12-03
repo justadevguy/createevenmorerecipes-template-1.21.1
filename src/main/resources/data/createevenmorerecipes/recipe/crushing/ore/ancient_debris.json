@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "processing_time": 500,
+  "ingredients": [
+    {
+      "item": "minecraft:ancient_debris"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crushed_ancient_debris"
+    },
+    {
+      "id": "minecraft:netherrack",
+      "chance": 0.25
+    }
+  ]
+}
