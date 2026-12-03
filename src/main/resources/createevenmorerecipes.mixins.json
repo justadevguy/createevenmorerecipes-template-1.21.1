@@ -9,6 +9,7 @@
     "ArmPackagerPointTypeMixin",
     "BeltDeployerCallbacksMixin",
     "BoilerDataMixin",
+    "ChainConveyorBlockEntityMixin",
     "ChainConveyorBlockMixin",
     "ChainConveyorFrogportTargetMixin",
     "ContraptionMixin",

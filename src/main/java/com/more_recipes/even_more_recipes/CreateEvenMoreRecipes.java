@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.canister.Canisters;
+import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
@@ -516,6 +517,8 @@ public class CreateEvenMoreRecipes {
         Canisters.register(modEventBus);
         // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
         OreProcessing.register(modEventBus);
+        // Logistics Node: its menu, packets and (by loading the class) its item
+        LogisticsNodes.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -644,6 +647,8 @@ public class CreateEvenMoreRecipes {
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
             event.accept(COMPRESSED_FROGPORT_ITEM);
+            event.accept(LogisticsNodes.ITEM);
+            event.accept(LogisticsNodes.FILTER);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);
