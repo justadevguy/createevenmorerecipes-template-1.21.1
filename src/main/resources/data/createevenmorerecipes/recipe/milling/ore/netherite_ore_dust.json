@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crushed_ancient_debris"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:netherite_ore_dust"
+    },
+    {
+      "id": "createevenmorerecipes:netherite_ore_dust",
+      "chance": 0.25
+    }
+  ]
+}

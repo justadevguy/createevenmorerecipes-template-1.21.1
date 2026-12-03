@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/aluminum"
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:aluminum_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:aluminum_slurry",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:aluminum_crystal",
+      "count": 4
+    }
+  ]
+}

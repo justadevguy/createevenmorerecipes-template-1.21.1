@@ -24,6 +24,7 @@ import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpou
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
 import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClient;
+import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.fluids.drain.ItemDrainRenderer;
@@ -62,6 +63,8 @@ public class CreateEvenMoreRecipesClient {
 
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
+        // Ore refining slurries: tinted fluid textures
+        OreProcessingClient.register(modEventBus);
 
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.

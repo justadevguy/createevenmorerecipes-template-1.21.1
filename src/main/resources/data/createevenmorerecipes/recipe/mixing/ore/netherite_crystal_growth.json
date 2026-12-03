@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netherite_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:netherite_slurry",
+      "amount": 600
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:netherite_crystal",
+      "count": 3
+    }
+  ]
+}

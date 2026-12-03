@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:flux"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dirty_gold_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_slurry",
+      "amount": 1000
+    },
+    {
+      "id": "minecraft:quartz"
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.5
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "chance": 0.5
+    }
+  ]
+}

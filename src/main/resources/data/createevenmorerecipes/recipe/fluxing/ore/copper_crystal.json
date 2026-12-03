@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_ingot"
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "chance": 0.5
+    }
+  ]
+}
