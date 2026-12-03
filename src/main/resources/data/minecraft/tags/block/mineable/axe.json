@@ -6,6 +6,8 @@
     "createevenmorerecipes:compressed_mechanical_mixer",
     "createevenmorerecipes:compressed_deployer",
     "createevenmorerecipes:compressed_water_wheel",
-    "createevenmorerecipes:compressed_windmill_bearing"
+    "createevenmorerecipes:compressed_windmill_bearing",
+    "createevenmorerecipes:advanced_display_link",
+    "createevenmorerecipes:advanced_redstone_link"
   ]
 }

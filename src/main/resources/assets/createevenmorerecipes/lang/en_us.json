@@ -128,5 +128,9 @@
   "item.createevenmorerecipes.incomplete_magnum_cartridge_pack": "Incomplete Magnum Cartridge Pack",
   "item.createevenmorerecipes.shotgun_hull": "Shotgun Hulls",
   "item.createevenmorerecipes.shotgun_shell_pack": "Shotgun Shell Pack",
-  "item.createevenmorerecipes.incomplete_shotgun_shell_pack": "Incomplete Shotgun Shell Pack"
+  "item.createevenmorerecipes.incomplete_shotgun_shell_pack": "Incomplete Shotgun Shell Pack",
+  "block.createevenmorerecipes.advanced_display_link": "Advanced Display Link",
+  "tooltip.createevenmorerecipes.advanced_display_link": "Reaches 4x as far as a Display Link. Both ends must be loaded.",
+  "block.createevenmorerecipes.advanced_redstone_link": "Advanced Redstone Link",
+  "tooltip.createevenmorerecipes.advanced_redstone_link": "No range limit in its dimension: reaches, and is reached by, any link on its frequency. Both ends must be loaded."
 }

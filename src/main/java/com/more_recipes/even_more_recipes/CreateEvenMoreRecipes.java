@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.canister.Canisters;
+import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
@@ -513,6 +514,8 @@ public class CreateEvenMoreRecipes {
         CompressedArmPoints.register(modEventBus);
         // Fluid Canisters: their fluid data component (and, by loading the class, their items)
         Canisters.register(modEventBus);
+        // Advanced logistics blocks (Logistics Mechanism tier); loading the class registers them
+        AdvancedLogistics.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -640,6 +643,7 @@ public class CreateEvenMoreRecipes {
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
             event.accept(COMPRESSED_FROGPORT_ITEM);
+            AdvancedLogistics.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);
