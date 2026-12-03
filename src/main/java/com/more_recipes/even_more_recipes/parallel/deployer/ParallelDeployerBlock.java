@@ -21,8 +21,17 @@ public class ParallelDeployerBlock extends DeployerBlock implements ParallelRow 
     /** Stress per RPM compared to Create's deployer (three deployers' worth). */
     public static final double STRESS_MULTIPLIER = 3;
 
-    public ParallelDeployerBlock(Properties properties) {
+    /** True for the Compressed Parallel variant (its own block entity type; see the block entity). */
+    public final boolean compressed;
+
+    public ParallelDeployerBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
     }
 
     @Override
@@ -63,6 +72,6 @@ public class ParallelDeployerBlock extends DeployerBlock implements ParallelRow 
 
     @Override
     public BlockEntityType<? extends DeployerBlockEntity> getBlockEntityType() {
-        return ParallelMachines.DEPLOYER_BE.get();
+        return compressed ? ParallelMachines.COMPRESSED_DEPLOYER_BE.get() : ParallelMachines.DEPLOYER_BE.get();
     }
 }

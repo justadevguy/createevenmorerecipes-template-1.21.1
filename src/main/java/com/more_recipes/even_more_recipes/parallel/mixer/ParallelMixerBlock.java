@@ -27,9 +27,18 @@ public class ParallelMixerBlock extends MechanicalMixerBlock implements Parallel
     /** Stress per RPM compared to Create's mixer (three mixers' worth). */
     public static final double STRESS_MULTIPLIER = 3;
 
-    public ParallelMixerBlock(Properties properties) {
+    /** True for the Compressed Parallel variant (its own block entity type; see the block entity). */
+    public final boolean compressed;
+
+    public ParallelMixerBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
         registerDefaultState(defaultBlockState().setValue(ROW_AXIS, Direction.Axis.X));
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
     }
 
     @Override
@@ -72,6 +81,6 @@ public class ParallelMixerBlock extends MechanicalMixerBlock implements Parallel
 
     @Override
     public BlockEntityType<? extends MechanicalMixerBlockEntity> getBlockEntityType() {
-        return ParallelMachines.MIXER_BE.get();
+        return compressed ? ParallelMachines.COMPRESSED_MIXER_BE.get() : ParallelMachines.MIXER_BE.get();
     }
 }

@@ -104,12 +104,23 @@ public final class LaneBasins {
 
     /** Runs each lane's recipe once in its basin. */
     public void applyAll() {
+        applyAll(1);
+    }
+
+    /**
+     * Runs each lane's recipe up to {@code batches} times in its basin. Create's {@link BasinRecipe#apply} checks heat,
+     * ingredients and room for the outputs itself, so a lane stops as soon as one batch fails.
+     */
+    public void applyAll(int batches) {
         for (int lane = 0; lane < LANES; lane++) {
             Recipe<?> recipe = recipes[lane];
             if (recipe == null)
                 continue;
             basin(lane).ifPresent(basin -> {
-                if (BasinRecipe.apply(basin, recipe))
+                boolean applied = false;
+                for (int i = 0; i < batches && BasinRecipe.apply(basin, recipe); i++)
+                    applied = true;
+                if (applied)
                     basin.inputTank.sendDataImmediately();
                 basin.notifyChangeOfContents();
             });

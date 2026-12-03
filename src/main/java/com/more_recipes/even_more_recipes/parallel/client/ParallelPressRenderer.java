@@ -39,7 +39,7 @@ public class ParallelPressRenderer extends KineticBlockEntityRenderer<Mechanical
         PressingBehaviour pressing = be.getPressingBehaviour();
         float headOffset = pressing.getRenderedHeadOffset(partialTicks) * pressing.mode.headOffset;
         for (Vec3 lane : ParallelPartials.laneOffsets(state)) {
-            SuperByteBuffer head = CachedBuffers.partialFacing(ParallelPartials.PRESS_HEAD, state, state.getValue(HORIZONTAL_FACING));
+            SuperByteBuffer head = CachedBuffers.partialFacing(ParallelPartials.pressHead(state), state, state.getValue(HORIZONTAL_FACING));
             head.translate(lane.x, lane.y - headOffset, lane.z)
                 .light(light)
                 .renderInto(ms, buffer.getBuffer(RenderType.solid()));

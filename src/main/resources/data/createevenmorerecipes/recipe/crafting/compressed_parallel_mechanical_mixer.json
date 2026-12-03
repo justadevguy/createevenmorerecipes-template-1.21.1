@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:copper_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:parallel_mechanical_mixer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_parallel_mechanical_mixer"
+  }
+}

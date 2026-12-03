@@ -12,12 +12,16 @@ public class DualArmBlock extends ArmBlock {
     /** Stress per RPM compared to Create's arm (two arms' worth). */
     public static final double STRESS_MULTIPLIER = 2;
 
-    public DualArmBlock(Properties properties) {
+    /** True for the Compressed Dual Mechanical Arm (its own block entity type). */
+    public final boolean compressed;
+
+    public DualArmBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
     }
 
     @Override
     public BlockEntityType<? extends ArmBlockEntity> getBlockEntityType() {
-        return ParallelMachines.DUAL_ARM_BE.get();
+        return compressed ? ParallelMachines.COMPRESSED_DUAL_ARM_BE.get() : ParallelMachines.DUAL_ARM_BE.get();
     }
 }

@@ -46,11 +46,11 @@ public class ParallelMixerRenderer extends KineticBlockEntityRenderer<Mechanical
         float angle = ((time * speed * 6 / 10f) % 360) / 180 * (float) Math.PI;
 
         for (Vec3 lane : ParallelPartials.laneOffsets(state)) {
-            CachedBuffers.partial(ParallelPartials.MIXER_POLE, state)
+            CachedBuffers.partial(ParallelPartials.mixerPole(state), state)
                 .translate(lane.x, -headOffset, lane.z)
                 .light(light)
                 .renderInto(ms, solid);
-            CachedBuffers.partial(ParallelPartials.MIXER_HEAD, state)
+            CachedBuffers.partial(ParallelPartials.mixerHead(state), state)
                 .translate(lane.x, 0, lane.z)
                 .rotateCentered(angle, Direction.UP)
                 .translate(0, -headOffset, 0)

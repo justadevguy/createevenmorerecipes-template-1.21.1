@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compressed_kinetics.mixer;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.BasinBatches;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -11,12 +12,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * Create's mixer: mixes {@value #SPEED_MULTIPLIER}x faster and applies up to {@value BasinBatches#BATCHES} batches of
  * the recipe per mix.
  */
-public class CompressedMixerBlockEntity extends MechanicalMixerBlockEntity {
+public class CompressedMixerBlockEntity extends MechanicalMixerBlockEntity implements CompressedMachine {
 
     public static final int SPEED_MULTIPLIER = 2;
 
     public CompressedMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return true;
     }
 
     @Override

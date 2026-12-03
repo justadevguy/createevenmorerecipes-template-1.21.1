@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.advanced_logistics.arm;
 
 import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
+import com.more_recipes.even_more_recipes.parallel.arm.DualArmBlock;
+import com.more_recipes.even_more_recipes.parallel.arm.DualArmBlockEntity;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 
@@ -33,16 +35,23 @@ public final class AdvancedArm {
         return ArmBlockEntity.getRange() * RANGE_MULTIPLIER;
     }
 
-    /** Create's "is this a Mechanical Arm item" check, also accepting the Advanced and Dual Mechanical Arms. */
-    public static boolean isArmItem(Object entry, ItemStack stack, boolean original) {
-        return original || entry == AllBlocks.MECHANICAL_ARM && (stack.is(AdvancedLogistics.ADVANCED_MECHANICAL_ARM_ITEM.get())
-            || stack.is(ParallelMachines.DUAL_ARM_ITEM.get()));
+    /** Movement speed multiplier of an arm: the Advanced arm's, a Compressed Dual arm's, or 1. */
+    public static float speedMultiplier(ArmBlockEntity arm) {
+        if (arm instanceof AdvancedArmBlockEntity)
+            return SPEED_MULTIPLIER;
+        return arm instanceof DualArmBlockEntity dual ? dual.speedMultiplier() : 1;
     }
 
-    /** Create's "is this a Mechanical Arm" block check, also accepting the Advanced and Dual Mechanical Arms. */
+    /** Create's "is this a Mechanical Arm item" check, also accepting the Advanced and (Compressed) Dual Mechanical Arms. */
+    public static boolean isArmItem(Object entry, ItemStack stack, boolean original) {
+        return original || entry == AllBlocks.MECHANICAL_ARM && (stack.is(AdvancedLogistics.ADVANCED_MECHANICAL_ARM_ITEM.get())
+            || stack.is(ParallelMachines.DUAL_ARM_ITEM.get()) || stack.is(ParallelMachines.COMPRESSED_DUAL_ARM_ITEM.get()));
+    }
+
+    /** Create's "is this a Mechanical Arm" block check, also accepting the Advanced and (Compressed) Dual Mechanical Arms. */
     public static boolean isArm(Object entry, BlockState state, boolean original) {
         return original || entry == AllBlocks.MECHANICAL_ARM
-            && (state.getBlock() instanceof AdvancedArmBlock || state.is(ParallelMachines.DUAL_ARM.get()));
+            && (state.getBlock() instanceof AdvancedArmBlock || state.getBlock() instanceof DualArmBlock);
     }
 
     private AdvancedArm() {}

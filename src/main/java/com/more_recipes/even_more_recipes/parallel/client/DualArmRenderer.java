@@ -59,11 +59,11 @@ public class DualArmRenderer extends ArmRenderer {
         transformBase(msr, hand.base.getValue(pt));
         transformLowerArm(msr, hand.lower.getValue(pt) - 135);
         if (!flywheel)
-            CachedBuffers.partial(AllPartialModels.ARM_LOWER_BODY, state).light(light).color(DualArmVisual.HAND_B_COLOR)
+            CachedBuffers.partial(AllPartialModels.ARM_LOWER_BODY, state).light(light).color(DualArmVisual.handBColor(state))
                 .transform(local).renderInto(ms, solid);
         transformUpperArm(msr, hand.upper.getValue(pt) - 90);
         if (!flywheel)
-            CachedBuffers.partial(AllPartialModels.ARM_UPPER_BODY, state).light(light).color(DualArmVisual.HAND_B_COLOR)
+            CachedBuffers.partial(AllPartialModels.ARM_UPPER_BODY, state).light(light).color(DualArmVisual.handBColor(state))
                 .transform(local).renderInto(ms, solid);
         transformHead(msr, hand.head.getValue(pt));
         if (!flywheel) {

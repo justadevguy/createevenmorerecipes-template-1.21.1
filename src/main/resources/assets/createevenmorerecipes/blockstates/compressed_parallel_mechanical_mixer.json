@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "row_axis=x": {
+      "model": "createevenmorerecipes:block/compressed_parallel_mechanical_mixer/block"
+    },
+    "row_axis=z": {
+      "model": "createevenmorerecipes:block/compressed_parallel_mechanical_mixer/block"
+    }
+  }
+}
