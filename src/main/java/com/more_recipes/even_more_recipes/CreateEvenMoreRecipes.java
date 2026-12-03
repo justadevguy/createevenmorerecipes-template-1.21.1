@@ -8,6 +8,7 @@ import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
+import com.more_recipes.even_more_recipes.canister.Canisters;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
@@ -488,6 +489,8 @@ public class CreateEvenMoreRecipes {
         BulkFanTypes.register(modEventBus);
         // Mechanical Arm support for the compressed machines
         CompressedArmPoints.register(modEventBus);
+        // Fluid Canisters: their fluid data component (and, by loading the class, their items)
+        Canisters.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -567,6 +570,7 @@ public class CreateEvenMoreRecipes {
         CompressedCrushingWheelControllerBlockEntity.registerCapabilities(event, COMPRESSED_CRUSHING_WHEEL_CONTROLLER_BE.get());
         CompressedFrogportBlockEntity.registerCapabilities(event, COMPRESSED_FROGPORT_BE.get());
         CompressedPackagerBlockEntity.registerCapabilities(event, COMPRESSED_PACKAGER_BE.get());
+        Canisters.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -587,6 +591,7 @@ public class CreateEvenMoreRecipes {
             event.accept(STEEL_INGOT);
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
+            Canisters.all().forEach(event::accept);
             event.accept(ULTRA_GLUE);
             for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, COMPRESSED_FLUIDS,
                     COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS))
