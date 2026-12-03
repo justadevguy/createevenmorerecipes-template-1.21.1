@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.more_recipes.even_more_recipes.parallel.arm.DualArmBlock;
 import com.more_recipes.even_more_recipes.parallel.arm.DualArmBlockEntity;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlock;
@@ -20,15 +21,22 @@ import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 
-/** Create's arm visual (hand A), plus hand B's arm: same pivot, its own angles, tinted red. */
+/** Create's arm visual (hand A), plus hand B's arm: same pivot, its own angles, tinted red (crimson when compressed). */
 public class DualArmVisual extends ArmVisual {
 
     /** Tint of hand B's arm segments, so the two hands are easy to tell apart. */
     public static final int HAND_B_COLOR = 0xFF9A8A;
+    /** The same on the Compressed Dual Mechanical Arm: dark crimson. */
+    public static final int COMPRESSED_HAND_B_COLOR = 0xB0485E;
+
+    public static int handBColor(BlockState state) {
+        return state.getBlock() instanceof DualArmBlock arm && arm.compressed ? COMPRESSED_HAND_B_COLOR : HAND_B_COLOR;
+    }
 
     private final TransformedInstance lowerB, upperB, clawB, gripUpperB, gripLowerB;
     private final List<TransformedInstance> handB;
@@ -69,9 +77,9 @@ public class DualArmVisual extends ArmVisual {
 
         ArmRenderer.transformBase(msr, hand.base.getValue(pt));
         ArmRenderer.transformLowerArm(msr, hand.lower.getValue(pt) - 135);
-        lowerB.setTransform(poseStack).colorRgb(HAND_B_COLOR).setChanged();
+        lowerB.setTransform(poseStack).colorRgb(handBColor(blockState)).setChanged();
         ArmRenderer.transformUpperArm(msr, hand.upper.getValue(pt) - 90);
-        upperB.setTransform(poseStack).colorRgb(HAND_B_COLOR).setChanged();
+        upperB.setTransform(poseStack).colorRgb(handBColor(blockState)).setChanged();
         ArmRenderer.transformHead(msr, hand.head.getValue(pt));
         clawB.setTransform(poseStack).setChanged();
 

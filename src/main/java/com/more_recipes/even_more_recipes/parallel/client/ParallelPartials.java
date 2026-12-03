@@ -9,12 +9,30 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-/** Red moving parts of the parallel machines, and the lane offsets their renderers draw them at. */
+/**
+ * Moving parts of the parallel machines (red, or dark crimson on the Compressed Parallel ones), and the lane offsets
+ * their renderers draw them at.
+ */
 public final class ParallelPartials {
 
     public static final PartialModel PRESS_HEAD = partial("parallel_mechanical_press/head");
     public static final PartialModel MIXER_HEAD = partial("parallel_mechanical_mixer/head");
     public static final PartialModel MIXER_POLE = partial("parallel_mechanical_mixer/pole");
+    public static final PartialModel COMPRESSED_PRESS_HEAD = partial("compressed_parallel_mechanical_press/head");
+    public static final PartialModel COMPRESSED_MIXER_HEAD = partial("compressed_parallel_mechanical_mixer/head");
+    public static final PartialModel COMPRESSED_MIXER_POLE = partial("compressed_parallel_mechanical_mixer/pole");
+
+    public static PartialModel pressHead(BlockState state) {
+        return ParallelRow.isCompressed(state) ? COMPRESSED_PRESS_HEAD : PRESS_HEAD;
+    }
+
+    public static PartialModel mixerHead(BlockState state) {
+        return ParallelRow.isCompressed(state) ? COMPRESSED_MIXER_HEAD : MIXER_HEAD;
+    }
+
+    public static PartialModel mixerPole(BlockState state) {
+        return ParallelRow.isCompressed(state) ? COMPRESSED_MIXER_POLE : MIXER_POLE;
+    }
 
     /** Must run during client mod construction, before models load. */
     public static void init() {}

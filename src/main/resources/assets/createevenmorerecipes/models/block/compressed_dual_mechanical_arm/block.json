@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_arm/block",
+  "textures": {
+    "3": "createevenmorerecipes:block/compressed_parallel_kinetics/mechanical_arm",
+    "7": "createevenmorerecipes:block/compressed_parallel_kinetics/brass_block",
+    "particle": "createevenmorerecipes:block/compressed_parallel_kinetics/brass_casing"
+  }
+}

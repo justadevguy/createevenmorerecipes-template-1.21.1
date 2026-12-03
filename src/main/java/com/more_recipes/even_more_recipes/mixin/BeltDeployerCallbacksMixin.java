@@ -7,7 +7,8 @@ import org.spongepowered.asm.mixin.Unique;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlockEntity;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.BulkDeploying;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoadingRecipe;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
@@ -24,7 +25,8 @@ import net.minecraft.world.item.crafting.Recipe;
 /**
  * Deploying onto an item on a belt or Depot:
  * - a Deployer holding TaCZ ammo loads it into the gun or Ammo Box below (see AmmoLoading),
- * - a Compressed Deployer applies its item to the whole stack instead of one item.
+ * - a compressed deployer (Compressed or Compressed Parallel, see CompressedMachine) applies its item to the whole
+ *   stack instead of one item. A Parallel Deployer's side lanes reach this through its side parts, with the master.
  */
 @Mixin(BeltDeployerCallbacks.class)
 public abstract class BeltDeployerCallbacksMixin {
@@ -36,8 +38,8 @@ public abstract class BeltDeployerCallbacksMixin {
                                                           Operation<Void> original) {
         if (recipe instanceof AmmoLoadingRecipe)
             createevenmorerecipes$loadAmmo(transported, handler, blockEntity);
-        else if (blockEntity instanceof CompressedDeployerBlockEntity compressed)
-            compressed.activateBulk(transported, handler, recipe);
+        else if (CompressedMachine.isCompressed(blockEntity))
+            BulkDeploying.activate(blockEntity, transported, handler, recipe);
         else
             original.call(transported, handler, blockEntity, recipe);
     }

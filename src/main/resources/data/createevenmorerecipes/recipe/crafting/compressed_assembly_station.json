@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:copper_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:assembly_station"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_assembly_station"
+  }
+}

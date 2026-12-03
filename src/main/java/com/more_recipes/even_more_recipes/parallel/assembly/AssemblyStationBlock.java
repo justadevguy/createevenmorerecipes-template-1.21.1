@@ -25,8 +25,12 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
  */
 public class AssemblyStationBlock extends KineticBlock implements IBE<AssemblyStationBlockEntity> {
 
-    public AssemblyStationBlock(Properties properties) {
+    /** True for the Compressed Assembly Station (its own block entity type). */
+    public final boolean compressed;
+
+    public AssemblyStationBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
     }
 
     @Override
@@ -75,7 +79,7 @@ public class AssemblyStationBlock extends KineticBlock implements IBE<AssemblySt
 
     @Override
     public BlockEntityType<? extends AssemblyStationBlockEntity> getBlockEntityType() {
-        return ParallelMachines.ASSEMBLY_STATION_BE.get();
+        return compressed ? ParallelMachines.COMPRESSED_ASSEMBLY_STATION_BE.get() : ParallelMachines.ASSEMBLY_STATION_BE.get();
     }
 
     @Override

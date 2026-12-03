@@ -6,6 +6,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.fluids.transfer.FillingRecipe;
@@ -67,7 +68,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * {@code enforceNextResult}, which is shared state and not safe with several items in flight.</li>
  * </ul>
  */
-public class AssemblyStationBlockEntity extends KineticBlockEntity {
+public class AssemblyStationBlockEntity extends KineticBlockEntity implements CompressedMachine {
 
     public static final int WORK_SLOTS = 4;
     public static final int SUPPLY_SLOTS = 9;
@@ -80,36 +81,28 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
     /** Stress per RPM. */
     public static final double STRESS_IMPACT = 12;
 
-    public final ItemStackHandler workInv = new ItemStackHandler(WORK_SLOTS) {
-        @Override
-        public int getSlotLimit(int slot) {
-            return 1;
-        }
+    // The Compressed Assembly Station: 4x the work slots, 2x the outputs and speed, 10x the tanks (like compressed
+    // fluid tanks), 4x the supply limit; 8x the stress (CompressedMachine).
+    public static final int COMPRESSED_WORK_SLOTS = 16;
+    public static final int COMPRESSED_OUTPUT_SLOTS = 18;
+    public static final int COMPRESSED_TANK_CAPACITY = 40000;
+    public static final int COMPRESSED_WORK_PER_STEP = WORK_PER_STEP / SPEED_MULTIPLIER;
+    public static final int COMPRESSED_SUPPLY_LIMIT = 256;
 
-        @Override
-        protected void onContentsChanged(int slot) {
-            inventoryChanged();
-        }
-    };
-    public final ItemStackHandler supplyInv = new ItemStackHandler(SUPPLY_SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            inventoryChanged();
-        }
-    };
-    public final ItemStackHandler outputInv = new ItemStackHandler(OUTPUT_SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            inventoryChanged();
-        }
-    };
-    public final FluidTank[] tanks = {tank(), tank()};
-    public final IItemHandler itemCapability = new StationInventory();
-    public final IFluidHandler fluidCapability = new StationTanks();
+    private final boolean compressed;
+    /** This station's sizes: the constants above, or their COMPRESSED_ versions. */
+    public final int workSlots, outputSlots, workPerStep, supplyLimit;
 
-    private final float[] progress = new float[WORK_SLOTS];
+    public final ItemStackHandler workInv;
+    public final ItemStackHandler supplyInv;
+    public final ItemStackHandler outputInv;
+    public final FluidTank[] tanks;
+    public final IItemHandler itemCapability;
+    public final IFluidHandler fluidCapability;
+
+    private final float[] progress;
     /** A work slot holding a finished item that didn't fit in the output yet. */
-    private final boolean[] done = new boolean[WORK_SLOTS];
+    private final boolean[] done;
     private FilteringBehaviour filtering;
     private boolean syncPending;
 
@@ -119,8 +112,49 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
     @Nullable
     private RecipeManager recipeFrom;
 
-    public AssemblyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    /** Nothing here is used by Create's constructor (addBehaviours only sets {@link #filtering}), so it can wait. */
+    public AssemblyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
+        this.compressed = compressed;
+        workSlots = compressed ? COMPRESSED_WORK_SLOTS : WORK_SLOTS;
+        outputSlots = compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS;
+        workPerStep = compressed ? COMPRESSED_WORK_PER_STEP : WORK_PER_STEP;
+        supplyLimit = compressed ? COMPRESSED_SUPPLY_LIMIT : SUPPLY_LIMIT;
+        int tankCapacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+
+        workInv = new ItemStackHandler(workSlots) {
+            @Override
+            public int getSlotLimit(int slot) {
+                return 1;
+            }
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                inventoryChanged();
+            }
+        };
+        supplyInv = new ItemStackHandler(SUPPLY_SLOTS) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                inventoryChanged();
+            }
+        };
+        outputInv = new ItemStackHandler(outputSlots) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                inventoryChanged();
+            }
+        };
+        tanks = new FluidTank[] {tank(tankCapacity), tank(tankCapacity)};
+        itemCapability = new StationInventory();
+        fluidCapability = new StationTanks();
+        progress = new float[workSlots];
+        done = new boolean[workSlots];
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<AssemblyStationBlockEntity> type) {
@@ -200,7 +234,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
         if (recipe == null || speed == 0)
             return;
 
-        for (int slot = 0; slot < WORK_SLOTS; slot++) {
+        for (int slot = 0; slot < workSlots; slot++) {
             ItemStack item = workInv.getStackInSlot(slot);
             if (item.isEmpty() || done[slot])
                 continue;
@@ -210,7 +244,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
                 continue;
             }
             progress[slot] += speed;
-            if (progress[slot] >= WORK_PER_STEP) {
+            if (progress[slot] >= workPerStep) {
                 progress[slot] = 0;
                 perform(slot, item, step, recipe);
             }
@@ -303,7 +337,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
 
     /** Finished items move from their work slot to the output as soon as there's room. */
     private void flushDone() {
-        for (int slot = 0; slot < WORK_SLOTS; slot++) {
+        for (int slot = 0; slot < workSlots; slot++) {
             if (!done[slot])
                 continue;
             ItemStack item = workInv.getStackInSlot(slot);
@@ -322,14 +356,14 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
     /** Room for a step's byproducts: at least two free output slots. */
     private boolean outputRoom() {
         int free = 0;
-        for (int i = 0; i < OUTPUT_SLOTS; i++)
+        for (int i = 0; i < outputSlots; i++)
             if (outputInv.getStackInSlot(i).isEmpty())
                 free++;
         return free >= 2;
     }
 
     void clearDone() {
-        for (int slot = 0; slot < WORK_SLOTS; slot++)
+        for (int slot = 0; slot < workSlots; slot++)
             if (workInv.getStackInSlot(slot).isEmpty())
                 done[slot] = false;
     }
@@ -372,11 +406,11 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
         for (int slot = 0; slot < SUPPLY_SLOTS; slot++)
             if (ItemStack.isSameItemSameComponents(supplyInv.getStackInSlot(slot), stack))
                 held += supplyInv.getStackInSlot(slot).getCount();
-        return Math.max(0, SUPPLY_LIMIT - held);
+        return Math.max(0, supplyLimit - held);
     }
 
-    private FluidTank tank() {
-        return new FluidTank(TANK_CAPACITY) {
+    private FluidTank tank(int capacity) {
+        return new FluidTank(capacity) {
             @Override
             protected void onContentsChanged() {
                 inventoryChanged();
@@ -406,7 +440,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
         compound.put("Output", outputInv.serializeNBT(registries));
         for (int i = 0; i < tanks.length; i++)
             compound.put("Tank" + i, tanks[i].writeToNBT(registries, new CompoundTag()));
-        for (int i = 0; i < WORK_SLOTS; i++) {
+        for (int i = 0; i < workSlots; i++) {
             compound.putFloat("Progress" + i, progress[i]);
             compound.putBoolean("Done" + i, done[i]);
         }
@@ -420,7 +454,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
         outputInv.deserializeNBT(registries, compound.getCompound("Output"));
         for (int i = 0; i < tanks.length; i++)
             tanks[i].readFromNBT(registries, compound.getCompound("Tank" + i));
-        for (int i = 0; i < WORK_SLOTS; i++) {
+        for (int i = 0; i < workSlots; i++) {
             progress[i] = compound.getFloat("Progress" + i);
             done[i] = compound.getBoolean("Done" + i);
         }
@@ -429,7 +463,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    ").append(Component.translatable("block.createevenmorerecipes.assembly_station")));
+        tooltip.add(Component.literal("    ").append(Component.translatable(getBlockState().getBlock().getDescriptionId())));
         ItemStack filter = filtering.getFilter();
         RecipeHolder<SequencedAssemblyRecipe> holder = recipe();
         if (filter.isEmpty()) {
@@ -439,7 +473,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity {
         } else {
             SequencedAssemblyRecipe recipe = holder.value();
             tooltip.add(line(Component.translatable("createevenmorerecipes.assembly_station.making", filter.getHoverName()), ChatFormatting.GRAY));
-            for (int slot = 0; slot < WORK_SLOTS; slot++) {
+            for (int slot = 0; slot < workSlots; slot++) {
                 ItemStack item = workInv.getStackInSlot(slot);
                 if (item.isEmpty() || done[slot])
                     continue;

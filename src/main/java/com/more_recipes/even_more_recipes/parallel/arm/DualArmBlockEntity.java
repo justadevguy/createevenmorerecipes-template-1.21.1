@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.mixin.ArmAngleTargetAccessor;
 import com.more_recipes.even_more_recipes.mixin.ArmBlockEntityAccessor;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget;
@@ -28,14 +29,29 @@ import net.minecraft.world.level.block.state.BlockState;
  * its search / collect / deposit cycle over the same interaction points, working at the same time and steering clear
  * of whichever point hand A is heading for. Both hands share the arm's pivot, so B uses the same points (and their
  * cached angles).
+ * <p>
+ * The Compressed Dual Mechanical Arm is this class under its own type: both hands move
+ * {@value CompressedMachine#SPEED_MULTIPLIER}x as fast (hand A through {@code ArmBlockEntityMixin}).
  */
-public class DualArmBlockEntity extends ArmBlockEntity {
+public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMachine {
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
     private Hand handB;
+    private final boolean compressed;
 
-    public DualArmBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public DualArmBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
+    }
+
+    /** Movement speed of both hands compared to Create's arm at the same RPM. */
+    public float speedMultiplier() {
+        return compressed ? SPEED_MULTIPLIER : 1;
     }
 
     public Hand handB() {
@@ -122,7 +138,7 @@ public class DualArmBlockEntity extends ArmBlockEntity {
         }
 
         void tick() {
-            progress = Math.min(1, progress + Math.min(256, Math.abs(getSpeed())) / 1024f);
+            progress = Math.min(1, progress + Math.min(256, Math.abs(getSpeed())) * speedMultiplier() / 1024f);
             if (level.isClientSide)
                 animate();
             if (progress < 1) {

@@ -32,7 +32,7 @@ public class ParallelPressVisual extends ShaftVisual<MechanicalPressBlockEntity>
         Quaternionf q = Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(blockState.getValue(MechanicalPressBlock.HORIZONTAL_FACING)));
         heads = new OrientedInstance[lanes.length];
         for (int i = 0; i < heads.length; i++) {
-            heads[i] = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(ParallelPartials.PRESS_HEAD))
+            heads[i] = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(ParallelPartials.pressHead(blockState)))
                 .createInstance();
             heads[i].rotation(q);
         }

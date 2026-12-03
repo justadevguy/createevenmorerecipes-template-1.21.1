@@ -21,8 +21,17 @@ public class ParallelPressBlock extends MechanicalPressBlock implements Parallel
     /** Stress per RPM compared to Create's press (three presses' worth). */
     public static final double STRESS_MULTIPLIER = 3;
 
-    public ParallelPressBlock(Properties properties) {
+    /** True for the Compressed Parallel variant (its own block entity type; see the block entity). */
+    public final boolean compressed;
+
+    public ParallelPressBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
     }
 
     @Override
@@ -60,6 +69,6 @@ public class ParallelPressBlock extends MechanicalPressBlock implements Parallel
 
     @Override
     public BlockEntityType<? extends MechanicalPressBlockEntity> getBlockEntityType() {
-        return ParallelMachines.PRESS_BE.get();
+        return compressed ? ParallelMachines.COMPRESSED_PRESS_BE.get() : ParallelMachines.PRESS_BE.get();
     }
 }

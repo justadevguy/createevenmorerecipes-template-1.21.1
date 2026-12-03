@@ -3,6 +3,9 @@ package com.more_recipes.even_more_recipes.parallel.press;
 import java.util.List;
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.BasinBatches;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
@@ -17,13 +20,34 @@ import net.minecraft.world.phys.AABB;
  * Create's press acting on three lanes per stroke: belts and depots under the side lanes reach it through the side
  * parts, items on the ground under any lane are pressed by {@link ParallelPressingBehaviour}, and three basins each
  * compact their own recipe ({@link LaneBasins}).
+ * <p>
+ * The Compressed Parallel Press is this class under its own type: it runs at the Compressed Press's speed, presses
+ * whole stacks on every lane, and compacts up to {@value BasinBatches#BATCHES} batches per basin per stroke.
  */
-public class ParallelPressBlockEntity extends MechanicalPressBlockEntity {
+public class ParallelPressBlockEntity extends MechanicalPressBlockEntity implements CompressedMachine {
 
     private LaneBasins lanes;
+    private final boolean compressed;
 
-    public ParallelPressBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public ParallelPressBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
+    }
+
+    /** PressingBehaviour turns this into the head's speed (it also sets the sound pitch). */
+    @Override
+    public float getKineticSpeed() {
+        return compressed ? super.getKineticSpeed() * CompressedPressBlockEntity.SPEED_MULTIPLIER : super.getKineticSpeed();
+    }
+
+    @Override
+    public boolean canProcessInBulk() {
+        return compressed || super.canProcessInBulk();
     }
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
@@ -65,7 +89,7 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity {
 
     @Override
     protected void applyBasinRecipe() {
-        lanes().applyAll();
+        lanes().applyAll(compressed ? BasinBatches.BATCHES : 1);
     }
 
     @Override

@@ -34,18 +34,30 @@ public final class CompressedArmPoints {
                 return state.is(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
             }
         });
-        // Parallel machines: the Parallel Deployer like Create's deployer; the Assembly Station like a millstone
-        // (insert into it, take from it; its item handler decides what goes where).
+        // Parallel machines: the (Compressed) Parallel Deployer like Create's deployer; the (Compressed) Assembly
+        // Station like a millstone (insert into it, take from it; its item handler decides what goes where).
         TYPES.register("parallel_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(ParallelMachines.DEPLOYER.get());
             }
         });
+        TYPES.register("compressed_parallel_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(ParallelMachines.COMPRESSED_DEPLOYER.get());
+            }
+        });
         TYPES.register("assembly_station", () -> new AllArmInteractionPointTypes.MillstoneType() {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(ParallelMachines.ASSEMBLY_STATION.get());
+            }
+        });
+        TYPES.register("compressed_assembly_station", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(ParallelMachines.COMPRESSED_ASSEMBLY_STATION.get());
             }
         });
         TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {

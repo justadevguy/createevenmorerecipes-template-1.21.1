@@ -2,6 +2,9 @@ package com.more_recipes.even_more_recipes.parallel.mixer;
 
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.BasinBatches;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.mixer.CompressedMixerBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
@@ -18,15 +21,34 @@ import net.minecraft.world.phys.AABB;
  * Create's mixer over three basins ({@link LaneBasins}): each basin runs its own recipe with its own heat, and all
  * three mix in one shared stroke. The stroke lasts as long as the slowest lane's recipe; the whisks stay down while
  * any lane still has something to mix.
+ * <p>
+ * The Compressed Parallel Mixer is this class under its own type: it mixes at the Compressed Mixer's speed and applies
+ * up to {@value BasinBatches#BATCHES} batches per basin per mix.
  */
-public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity {
+public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity implements CompressedMachine {
 
     private LaneBasins lanes;
     /** Lane whose basin {@link #spillParticle} is drawing over (-1, 0 or +1 along the row). */
     private int particleLane;
+    private final boolean compressed;
 
-    public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        // As in CompressedMixerBlockEntity: count processingTicks down faster while the whisks are down, leaving at
+        // least 1 so Create's own tick still does the mixing.
+        if (compressed && running && runningTicks == 20 && processingTicks > 1)
+            processingTicks = Math.max(1, processingTicks - (CompressedMixerBlockEntity.SPEED_MULTIPLIER - 1));
     }
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
@@ -60,7 +82,7 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity {
 
     @Override
     protected void applyBasinRecipe() {
-        lanes().applyAll();
+        lanes().applyAll(compressed ? BasinBatches.BATCHES : 1);
         if (lanes().refresh(this::getMatchingRecipes)) {
             currentRecipe = lanes().slowest();
             continueWithPreviousRecipe();

@@ -32,10 +32,10 @@ public class ParallelMixerVisual extends SingleAxisRotatingVisual<MechanicalMixe
         heads = new RotatingInstance[lanes.length];
         poles = new OrientedInstance[lanes.length];
         for (int i = 0; i < lanes.length; i++) {
-            heads[i] = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(ParallelPartials.MIXER_HEAD))
+            heads[i] = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(ParallelPartials.mixerHead(blockState)))
                 .createInstance();
             heads[i].setRotationAxis(Direction.Axis.Y);
-            poles[i] = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(ParallelPartials.MIXER_POLE))
+            poles[i] = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(ParallelPartials.mixerPole(blockState)))
                 .createInstance();
         }
         animate(partialTick);

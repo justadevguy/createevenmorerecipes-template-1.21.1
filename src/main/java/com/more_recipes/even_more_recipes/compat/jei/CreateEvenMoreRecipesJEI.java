@@ -108,13 +108,19 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         addCatalyst(registration, "pressing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
         addCatalyst(registration, "packing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
         addCatalyst(registration, "automatic_packing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
-        // Parallel machines
-        for (String page : new String[] {"pressing", "packing", "automatic_packing"})
+        // Parallel and Compressed Parallel machines
+        for (String page : new String[] {"pressing", "packing", "automatic_packing"}) {
             addCatalyst(registration, page, ParallelMachines.PRESS.get());
-        for (String page : new String[] {"mixing", "automatic_shapeless", "automatic_brewing"})
+            addCatalyst(registration, page, ParallelMachines.COMPRESSED_PRESS.get());
+        }
+        for (String page : new String[] {"mixing", "automatic_shapeless", "automatic_brewing"}) {
             addCatalyst(registration, page, ParallelMachines.MIXER.get());
+            addCatalyst(registration, page, ParallelMachines.COMPRESSED_MIXER.get());
+        }
         addCatalyst(registration, "deploying", ParallelMachines.DEPLOYER.get());
+        addCatalyst(registration, "deploying", ParallelMachines.COMPRESSED_DEPLOYER.get());
         addCatalyst(registration, "sequenced_assembly", ParallelMachines.ASSEMBLY_STATION.get());
+        addCatalyst(registration, "sequenced_assembly", ParallelMachines.COMPRESSED_ASSEMBLY_STATION.get());
         addCatalyst(registration, "mixing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "automatic_shapeless", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "automatic_brewing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
