@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_bronze_smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_steel_smart_fluid_pipe"
+  }
+}

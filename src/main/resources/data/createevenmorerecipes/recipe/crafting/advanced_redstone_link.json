@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:redstone_link"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "createevenmorerecipes:gold_sheet_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:advanced_redstone_link"
+  }
+}

@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.canister.Canisters;
+import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
@@ -523,6 +524,8 @@ public class CreateEvenMoreRecipes {
         CompressedArmPoints.register(modEventBus);
         // Fluid Canisters: their fluid data component (and, by loading the class, their items)
         Canisters.register(modEventBus);
+        // Advanced logistics blocks (Logistics Mechanism tier); loading the class registers them
+        AdvancedLogistics.register(modEventBus);
         // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
         OreProcessing.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -588,6 +591,8 @@ public class CreateEvenMoreRecipes {
             MovingInteractionBehaviour.REGISTRY.register(COMPRESSED_DEPLOYER.get(), new DeployerMovingInteraction());
             // Packager Drive stress: 8 SU per RPM.
             BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
+            // Advanced logistics: the Advanced Mechanical Arm's stress.
+            AdvancedLogistics.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 
@@ -659,6 +664,7 @@ public class CreateEvenMoreRecipes {
             event.accept(PARALLEL_MECHANISM);
             ParallelMachines.tabItems().forEach(event::accept);
             event.accept(COMPRESSED_FROGPORT_ITEM);
+            AdvancedLogistics.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);

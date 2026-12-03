@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "L": {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  },
+  "pattern": [
+    "COC",
+    "OLO",
+    "COC"
+  ],
+  "result": {
+    "count": 4,
+    "id": "create:content_observer"
+  },
+  "show_notification": false
+}

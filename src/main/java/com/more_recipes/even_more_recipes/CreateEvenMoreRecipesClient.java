@@ -25,6 +25,7 @@ import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerParti
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
 import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClient;
 import com.more_recipes.even_more_recipes.parallel.client.ParallelClient;
+import com.more_recipes.even_more_recipes.advanced_logistics.client.AdvancedLogisticsClient;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
@@ -76,6 +77,7 @@ public class CreateEvenMoreRecipesClient {
         CompressedKineticPartials.init();
         CompressedFrogportPartials.init();
         AdvancedGaugePartials.init();
+        AdvancedLogisticsClient.init();
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
@@ -89,6 +91,7 @@ public class CreateEvenMoreRecipesClient {
         TieredFluidsClient.registerRenderers(event);
         // Parallel machines' moving parts when Flywheel is off.
         ParallelClient.registerRenderers(event);
+        AdvancedLogisticsClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
@@ -133,6 +136,7 @@ public class CreateEvenMoreRecipesClient {
         // Engines, glass pipes, pumps and valves of every fluid tier; encased pipe casing connectivity.
         TieredFluidsClient.registerVisuals(event);
         ParallelClient.registerVisuals();
+        AdvancedLogisticsClient.registerVisuals(event);
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())
