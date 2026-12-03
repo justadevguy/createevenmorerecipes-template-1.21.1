@@ -1,0 +1,8 @@
+{
+  "values": [
+    "createevenmorerecipes:parallel_machine_part",
+    "createevenmorerecipes:parallel_mechanical_press",
+    "createevenmorerecipes:parallel_mechanical_mixer",
+    "createevenmorerecipes:parallel_deployer"
+  ]
+}

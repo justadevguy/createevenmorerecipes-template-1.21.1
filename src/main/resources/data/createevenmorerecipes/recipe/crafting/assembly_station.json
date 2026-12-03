@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DPF",
+    "SMS",
+    "WCW"
+  ],
+  "key": {
+    "D": {
+      "item": "create:deployer"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "F": {
+      "item": "create:spout"
+    },
+    "W": {
+      "item": "create:mechanical_saw"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:assembly_station"
+  }
+}

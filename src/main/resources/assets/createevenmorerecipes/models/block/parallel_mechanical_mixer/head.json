@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/mechanical_mixer/head",
+  "textures": {
+    "6": "createevenmorerecipes:block/parallel_kinetics/mixer_head"
+  }
+}

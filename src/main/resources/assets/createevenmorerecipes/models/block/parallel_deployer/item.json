@@ -1,0 +1,17 @@
+{
+  "parent": "create:block/deployer/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/parallel_kinetics/axis",
+    "1": "createevenmorerecipes:block/parallel_kinetics/axis_top",
+    "6": "createevenmorerecipes:block/parallel_kinetics/piston_bottom",
+    "7": "createevenmorerecipes:block/parallel_kinetics/piston_inner",
+    "10": "createevenmorerecipes:block/parallel_kinetics/andesite_casing_piston",
+    "18": "createevenmorerecipes:block/parallel_kinetics/deployer",
+    "particle": "createevenmorerecipes:block/parallel_kinetics/axis",
+    "gearbox_top": "createevenmorerecipes:block/parallel_kinetics/gearbox_top",
+    "gearbox": "createevenmorerecipes:block/parallel_kinetics/gearbox",
+    "andesite_casing_short": "createevenmorerecipes:block/parallel_kinetics/andesite_casing_short",
+    "mechanical_press_pole": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_pole",
+    "mechanical_press_head": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_head"
+  }
+}

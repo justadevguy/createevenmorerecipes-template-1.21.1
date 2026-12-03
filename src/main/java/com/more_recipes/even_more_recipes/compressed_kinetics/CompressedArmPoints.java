@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compressed_kinetics;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
@@ -31,6 +32,20 @@ public final class CompressedArmPoints {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
+            }
+        });
+        // Parallel machines: the Parallel Deployer like Create's deployer; the Assembly Station like a millstone
+        // (insert into it, take from it; its item handler decides what goes where).
+        TYPES.register("parallel_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(ParallelMachines.DEPLOYER.get());
+            }
+        });
+        TYPES.register("assembly_station", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(ParallelMachines.ASSEMBLY_STATION.get());
             }
         });
         TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {

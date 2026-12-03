@@ -20,14 +20,14 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Selecting interaction points with an arm item (client). Create only does this while a Mechanical Arm is held, and
  * drops points beyond its reach when sending them to the placed arm: accept the Advanced Mechanical Arm, with its
- * longer reach.
+ * longer reach, and the Dual Mechanical Arm, with Create's reach.
  */
 @Mixin(ArmInteractionPointHandler.class)
 public abstract class ArmInteractionPointHandlerMixin {
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE",
         target = "Lcom/tterrag/registrate/util/entry/BlockEntry;isIn(Lnet/minecraft/world/item/ItemStack;)Z"), remap = false)
-    private static boolean createevenmorerecipes$advancedArm(BlockEntry<?> entry, ItemStack stack, Operation<Boolean> original) {
+    private static boolean createevenmorerecipes$otherArms(BlockEntry<?> entry, ItemStack stack, Operation<Boolean> original) {
         return AdvancedArm.isArmItem(entry, stack, original.call(entry, stack));
     }
 

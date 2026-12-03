@@ -24,6 +24,7 @@ import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpou
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
 import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClient;
+import com.more_recipes.even_more_recipes.parallel.client.ParallelClient;
 import com.more_recipes.even_more_recipes.advanced_logistics.client.AdvancedLogisticsClient;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.logistics_node.client.LogisticsNodeClient;
@@ -73,6 +74,7 @@ public class CreateEvenMoreRecipesClient {
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
         TieredFluidsClient.init();
+        ParallelClient.init();
         UltraBurnerPartials.init();
         CompressedSpoutPartials.init();
         CompressedKineticPartials.init();
@@ -90,6 +92,8 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
         TieredFluidsClient.registerRenderers(event);
+        // Parallel machines' moving parts when Flywheel is off.
+        ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
@@ -134,6 +138,7 @@ public class CreateEvenMoreRecipesClient {
                 .apply();
         // Engines, glass pipes, pumps and valves of every fluid tier; encased pipe casing connectivity.
         TieredFluidsClient.registerVisuals(event);
+        ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).

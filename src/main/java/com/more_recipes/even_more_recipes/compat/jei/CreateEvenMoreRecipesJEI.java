@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
 import com.simibubi.create.AllBlocks;
@@ -107,6 +108,13 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         addCatalyst(registration, "pressing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
         addCatalyst(registration, "packing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
         addCatalyst(registration, "automatic_packing", CreateEvenMoreRecipes.COMPRESSED_PRESS.get());
+        // Parallel machines
+        for (String page : new String[] {"pressing", "packing", "automatic_packing"})
+            addCatalyst(registration, page, ParallelMachines.PRESS.get());
+        for (String page : new String[] {"mixing", "automatic_shapeless", "automatic_brewing"})
+            addCatalyst(registration, page, ParallelMachines.MIXER.get());
+        addCatalyst(registration, "deploying", ParallelMachines.DEPLOYER.get());
+        addCatalyst(registration, "sequenced_assembly", ParallelMachines.ASSEMBLY_STATION.get());
         addCatalyst(registration, "mixing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "automatic_shapeless", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "automatic_brewing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
