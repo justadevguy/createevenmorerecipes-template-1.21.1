@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blazesteel_blend"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_ingot",
+      "count": 4
+    }
+  ]
+}
