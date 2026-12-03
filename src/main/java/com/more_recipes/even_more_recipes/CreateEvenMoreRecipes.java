@@ -66,9 +66,11 @@ import com.simibubi.create.content.contraptions.glue.SuperGlueItem;
 import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 
+import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.food.FoodProperties;
@@ -599,12 +601,13 @@ public class CreateEvenMoreRecipes {
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 
-            // Create's "Kinetic Stress Capacity / Impact" item tooltip (Create adds it to its own items through
-            // Registrate). Shows the values registered above, e.g. the compressed engine's capacity.
+            // Create's item tooltips, which Create adds to its own items through Registrate: the "Hold [Shift]"
+            // description (from <description id>.tooltip.summary / .conditionN / .behaviourN lang keys; items
+            // without them show nothing) and "Kinetic Stress Capacity / Impact", from the values registered above.
             for (DeferredHolder<Item, ? extends Item> entry : ITEMS.getEntries()) {
-                KineticStats stats = KineticStats.create(entry.get());
-                if (stats != null)
-                    TooltipModifier.REGISTRY.register(entry.get(), stats);
+                Item item = entry.get();
+                TooltipModifier.REGISTRY.register(item, new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
+                    .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
             }
         });
     }

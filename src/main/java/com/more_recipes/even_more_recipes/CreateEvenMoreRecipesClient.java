@@ -20,6 +20,7 @@ import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRender
 import com.simibubi.create.content.logistics.packager.PackagerRenderer;
 import com.simibubi.create.content.logistics.packager.PackagerVisual;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
+import com.more_recipes.even_more_recipes.compressed_packager.client.PackagerDriveRenderer;
 import com.more_recipes.even_more_recipes.compressed_spout.client.CompressedSpoutPartials;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.util.BackShaftRenderer;
@@ -79,6 +80,7 @@ public class CreateEvenMoreRecipesClient {
         CompressedSpoutPartials.init();
         CompressedKineticPartials.init();
         CompressedFrogportPartials.init();
+        PackagerDriveRenderer.init();
         AdvancedGaugePartials.init();
         AdvancedLogisticsClient.init();
     }
@@ -86,7 +88,7 @@ public class CreateEvenMoreRecipesClient {
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), BackShaftRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), PackagerDriveRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
@@ -127,8 +129,9 @@ public class CreateEvenMoreRecipesClient {
                 .factory(BottomShaftRenderer.visual())
                 .skipVanillaRender(be -> true)
                 .apply();
+        // Back shaft plus the cog seen through the cage.
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get())
-                .factory(BackShaftRenderer.visual())
+                .factory(PackagerDriveRenderer.Visual::new)
                 .skipVanillaRender(be -> true)
                 .apply();
         // Packager hatch and tray. Like Create, keep the vanilla renderer on: it draws the package inside.

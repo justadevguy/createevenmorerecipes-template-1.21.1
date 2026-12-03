@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/packager_drive/block",
+  "textures": {
+    "lamp": "createevenmorerecipes:block/compressed_packager/horizontal_powered"
+  }
+}
