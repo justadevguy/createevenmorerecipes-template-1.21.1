@@ -42,6 +42,7 @@
     "createevenmorerecipes:compressed_windmill_bearing",
     "createevenmorerecipes:compressed_frogport",
     "createevenmorerecipes:compressed_packager",
-    "createevenmorerecipes:packager_drive"
+    "createevenmorerecipes:packager_drive",
+    "createevenmorerecipes:mechanical_gunsmith"
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:shotgun_hull"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:shotgun_shell_pack",
+      "chance": 100.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+        },
+        {
+          "tag": "c:gunpowders"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+        },
+        {
+          "tag": "c:nuggets/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_shotgun_shell_pack"
+  }
+}
