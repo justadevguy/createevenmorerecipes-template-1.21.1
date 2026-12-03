@@ -4,6 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## QUICK REMINDER
 When creating/modifying/adding files, make a new git worktree and tell the user that you are, so that parallel Claude agents can run.
+Once a task has been completed within a worktree and another worktree has been created/planned, delete the previous worktree.
 
 ## What this is
 
