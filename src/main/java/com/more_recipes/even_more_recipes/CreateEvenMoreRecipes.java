@@ -15,6 +15,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.canister.Canisters;
 import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
@@ -516,6 +517,8 @@ public class CreateEvenMoreRecipes {
         Canisters.register(modEventBus);
         // Advanced logistics blocks (Logistics Mechanism tier); loading the class registers them
         AdvancedLogistics.register(modEventBus);
+        // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
+        OreProcessing.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -626,6 +629,7 @@ public class CreateEvenMoreRecipes {
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
             Canisters.all().forEach(event::accept);
+            OreProcessing.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
             for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, COMPRESSED_FLUIDS,
                     COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS))

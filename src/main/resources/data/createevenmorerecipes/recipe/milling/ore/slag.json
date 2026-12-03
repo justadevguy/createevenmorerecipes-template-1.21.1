@@ -1,0 +1,26 @@
+{
+  "type": "create:milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel"
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.15
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.05
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+package com.more_recipes.even_more_recipes.ore_processing.client;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+/** Slurry rendering: one grayscale still/flowing texture pair, tinted per fluid (Create's renderers apply the tint). */
+public final class OreProcessingClient {
+    private static final ResourceLocation STILL =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/fluid/slurry_still");
+    private static final ResourceLocation FLOW =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/fluid/slurry_flow");
+
+    private OreProcessingClient() {}
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(OreProcessingClient::registerClientExtensions);
+    }
+
+    private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        for (OreProcessing.Slurry slurry : OreProcessing.allSlurries()) {
+            int tint = slurry.tint();
+            event.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override
+                public ResourceLocation getStillTexture() {
+                    return STILL;
+                }
+
+                @Override
+                public ResourceLocation getFlowingTexture() {
+                    return FLOW;
+                }
+
+                @Override
+                public int getTintColor() {
+                    return tint;
+                }
+            }, slurry.type().get());
+        }
+    }
+}

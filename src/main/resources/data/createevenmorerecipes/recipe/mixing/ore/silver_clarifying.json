@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/silver"
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:flux"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dirty_silver_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silver_slurry",
+      "amount": 1000
+    },
+    {
+      "id": "minecraft:amethyst_shard"
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.25
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "chance": 0.5
+    }
+  ]
+}

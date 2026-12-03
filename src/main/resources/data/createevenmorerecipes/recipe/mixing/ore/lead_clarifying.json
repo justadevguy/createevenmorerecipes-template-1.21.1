@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/lead"
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:flux"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dirty_lead_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lead_slurry",
+      "amount": 1000
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2
+    },
+    {
+      "id": "minecraft:gunpowder",
+      "chance": 0.25
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "chance": 0.5
+    }
+  ]
+}

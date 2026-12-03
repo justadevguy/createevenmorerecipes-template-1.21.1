@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/silver"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oreganized"
+    }
+  ],
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silver_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "oreganized:silver_ingot"
+    },
+    {
+      "id": "oreganized:silver_ingot",
+      "chance": 0.25
+    }
+  ]
+}
