@@ -48,5 +48,7 @@
   "block.createevenmorerecipes.compressed_frogport": "Compressed Frogport",
   "block.createevenmorerecipes.compressed_packager": "Compressed Packager",
   "block.createevenmorerecipes.packager_drive": "Packager Drive",
-  "item.createevenmorerecipes.advanced_factory_gauge": "Advanced Factory Gauge"
+  "item.createevenmorerecipes.advanced_factory_gauge": "Advanced Factory Gauge",
+  "item.createevenmorerecipes.logistics_mechanism": "Logistics Mechanism",
+  "item.createevenmorerecipes.incomplete_logistics_mechanism": "Incomplete Logistics Mechanism"
 }

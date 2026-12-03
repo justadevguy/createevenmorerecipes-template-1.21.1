@@ -73,6 +73,7 @@ import com.simibubi.create.content.fluids.tank.FluidTankItem;
 import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
 import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 
@@ -552,6 +553,14 @@ public class CreateEvenMoreRecipes {
         "advanced_factory_gauge",
         props -> new AdvancedFactoryGaugeItem(AllBlocks.FACTORY_GAUGE.get(), props));
 
+    // Logistics Mechanism: the Advanced Factory Gauge's crafting part, made by sequenced assembly from a
+    // Precision Mechanism (recipe/sequenced_assembly/logistics_mechanism.json). The incomplete item shows progress.
+    public static final DeferredItem<Item> LOGISTICS_MECHANISM = ITEMS.registerSimpleItem("logistics_mechanism");
+    public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_LOGISTICS_MECHANISM = ITEMS.registerItem(
+        "incomplete_logistics_mechanism",
+        SequencedAssemblyItem::new,
+        new Item.Properties().stacksTo(1));
+
     // Breaking a gauge block whose panels are all advanced drops Advanced Factory Gauges (see AdvancedGaugeLootModifier).
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
         DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
@@ -716,6 +725,7 @@ public class CreateEvenMoreRecipes {
             event.accept(COMPRESSED_PACKAGER_ITEM);
             event.accept(PACKAGER_DRIVE_ITEM);
             event.accept(ADVANCED_FACTORY_GAUGE);
+            event.accept(LOGISTICS_MECHANISM);
             event.accept(COMPRESSED_FROGPORT_ITEM);
             event.accept(CANDIED_APPLE);
             event.accept(SUGARED_BERRIES);

@@ -2,6 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## QUICK REMINDER
+When creating/modifying/adding files, make a new git worktree and tell the user that you are, so that parallel Claude agents can run.
+
 ## What this is
 
 "Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11. It adds data-pack recipes (Create processing recipes) and blocks that extend Create's machines: Encased Fan Extension, a "compressed" fluid set (10x tank, pipes, pump, smart pipe, valve, steam engine), compressed kinetic machines (millstone, press, mixer, deployer, crushing wheel, water wheel, windmill bearing), Create 6 logistics add-ons (Compressed Packager + Packager Drive, Compressed Frogport, Advanced Factory Gauge), plus the Extreme Blaze Burner, Copper/Iron/Gold Sheet storage blocks, and Ultra Glue. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`).
@@ -75,6 +78,7 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
   - Drops:
     - Single-panel removal is handled by lambdas in `FactoryPanelBlock`, targeted by their compiled names.
     - On a full block break, `FactoryPanelBlockEntity.destroy` pops the right mix of gauges, and the global loot modifier `AdvancedGaugeLootModifier` (on `create:blocks/factory_gauge`) handles the panel the loot table drops.
+  - Crafting: Factory Gauge + Logistics Mechanism + Gold Sheet Block. The Logistics Mechanism (plus `incomplete_logistics_mechanism`, a Create `SequencedAssemblyItem`) is made by sequenced assembly from a Precision Mechanism: `recipe/sequenced_assembly/logistics_mechanism.json`.
   - Rendering: inputs 10–18 go in a second grid drawn left of the screen (`FactoryPanelScreenMixin` targets the `inputX`/`inputY` locals by name; Create's jar has local variable tables). Advanced panels use purple partials, chosen through an extra `ModelProperty` in `FactoryPanelModelMixin`.
 - **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
