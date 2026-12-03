@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/fluid_valve/item",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "2": "createevenmorerecipes:block/compressed_blazesteel_fluid_pipe/fluid_valve",
+    "4": "createevenmorerecipes:block/compressed_blazesteel_fluid_pipe/valve_open",
+    "1_1": "create:block/axis_top",
+    "1_0": "create:block/axis",
+    "particle": "createevenmorerecipes:block/compressed_blazesteel_fluid_pipe/valve_closed"
+  }
+}

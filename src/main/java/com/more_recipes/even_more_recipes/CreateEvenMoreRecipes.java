@@ -222,6 +222,9 @@ public class CreateEvenMoreRecipes {
     public static final FluidSet COMPRESSED_IRON_FLUIDS = new FluidSet(FluidTier.COMPRESSED_IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_BRONZE_FLUIDS = new FluidSet(FluidTier.COMPRESSED_BRONZE, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_STEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_STEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    // Blazesteel (8x) and Compressed Blazesteel (80x): their boilers only take Ultra heat.
+    public static final FluidSet BLAZESTEEL_FLUIDS = new FluidSet(FluidTier.BLAZESTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_BLAZESTEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_BLAZESTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -651,8 +654,8 @@ public class CreateEvenMoreRecipes {
             Canisters.all().forEach(event::accept);
             OreProcessing.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
-            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, COMPRESSED_FLUIDS,
-                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS))
+            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, BLAZESTEEL_FLUIDS, COMPRESSED_FLUIDS,
+                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))
                 set.items().forEach(event::accept);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);

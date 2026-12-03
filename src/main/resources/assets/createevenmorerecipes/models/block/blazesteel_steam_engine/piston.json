@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/steam_engine/piston",
+  "textures": {
+    "0": "createevenmorerecipes:block/blazesteel_steam_engine/cam_linkage"
+  }
+}
