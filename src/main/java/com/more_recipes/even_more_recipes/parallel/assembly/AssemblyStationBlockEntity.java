@@ -108,7 +108,9 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
 
     @Nullable
     private RecipeHolder<SequencedAssemblyRecipe> recipe;
-    private boolean recipeResolved;
+    /** The filter {@link #recipe} was resolved for; null until the first lookup. */
+    @Nullable
+    private ItemStack recipeFilter;
     @Nullable
     private RecipeManager recipeFrom;
 
@@ -164,8 +166,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        filtering = new FilteringBehaviour(this, new CenteredSideValueBoxTransform((state, side) -> side == Direction.UP))
-            .withCallback(filter -> recipeResolved = false);
+        filtering = new FilteringBehaviour(this, new CenteredSideValueBoxTransform((state, side) -> side == Direction.UP));
         behaviours.add(filtering);
         behaviours.add(new DirectBeltInputBehaviour(this));
         super.addBehaviours(behaviours);
@@ -173,17 +174,22 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
 
     // --- recipe ---------------------------------------------------------------------------------------------------
 
-    /** The sequenced assembly recipe whose main result is the filter item, or null. */
+    /**
+     * The sequenced assembly recipe whose main result is the filter item, or null. Cached by filter stack rather than
+     * by Create's filter callback, which only fires on the server: the client gets its filter through {@code read}.
+     * The client never caches, because its recipe manager is the same object across {@code /reload}.
+     */
     @Nullable
     @SuppressWarnings({"unchecked", "rawtypes"})
     public RecipeHolder<SequencedAssemblyRecipe> recipe() {
         if (level == null)
             return null;
         RecipeManager manager = level.getRecipeManager();
-        if (!recipeResolved || recipeFrom != manager) {
-            recipeResolved = true;
+        ItemStack filter = filtering == null ? ItemStack.EMPTY : filtering.getFilter();
+        if (level.isClientSide || recipeFrom != manager || recipeFilter == null
+            || !ItemStack.isSameItemSameComponents(recipeFilter, filter)) {
             recipeFrom = manager;
-            ItemStack filter = filtering == null ? ItemStack.EMPTY : filtering.getFilter();
+            recipeFilter = filter.copy();
             recipe = null;
             if (!filter.isEmpty()) {
                 List<RecipeHolder<SequencedAssemblyRecipe>> all = manager.getAllRecipesFor(
