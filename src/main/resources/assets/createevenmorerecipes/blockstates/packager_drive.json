@@ -1,26 +1,72 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "createevenmorerecipes:block/packager_drive/block"
+    "facing=north,status=idle": {
+      "model": "createevenmorerecipes:block/packager_drive/block_idle"
     },
-    "facing=east": {
-      "model": "createevenmorerecipes:block/packager_drive/block",
+    "facing=north,status=unlinked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_unlinked"
+    },
+    "facing=north,status=linked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_linked"
+    },
+    "facing=east,status=idle": {
+      "model": "createevenmorerecipes:block/packager_drive/block_idle",
       "y": 90
     },
-    "facing=south": {
-      "model": "createevenmorerecipes:block/packager_drive/block",
+    "facing=east,status=unlinked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_unlinked",
+      "y": 90
+    },
+    "facing=east,status=linked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_linked",
+      "y": 90
+    },
+    "facing=south,status=idle": {
+      "model": "createevenmorerecipes:block/packager_drive/block_idle",
       "y": 180
     },
-    "facing=west": {
-      "model": "createevenmorerecipes:block/packager_drive/block",
+    "facing=south,status=unlinked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_unlinked",
+      "y": 180
+    },
+    "facing=south,status=linked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_linked",
+      "y": 180
+    },
+    "facing=west,status=idle": {
+      "model": "createevenmorerecipes:block/packager_drive/block_idle",
       "y": 270
     },
-    "facing=up": {
-      "model": "createevenmorerecipes:block/packager_drive/block",
+    "facing=west,status=unlinked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_unlinked",
+      "y": 270
+    },
+    "facing=west,status=linked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_linked",
+      "y": 270
+    },
+    "facing=up,status=idle": {
+      "model": "createevenmorerecipes:block/packager_drive/block_idle",
       "x": 270
     },
-    "facing=down": {
-      "model": "createevenmorerecipes:block/packager_drive/block",
+    "facing=up,status=unlinked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_unlinked",
+      "x": 270
+    },
+    "facing=up,status=linked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_linked",
+      "x": 270
+    },
+    "facing=down,status=idle": {
+      "model": "createevenmorerecipes:block/packager_drive/block_idle",
+      "x": 90
+    },
+    "facing=down,status=unlinked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_unlinked",
+      "x": 90
+    },
+    "facing=down,status=linked": {
+      "model": "createevenmorerecipes:block/packager_drive/block_linked",
       "x": 90
     }
   }

@@ -1,19 +1,27 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    {
+  "pattern": [
+    " B ",
+    "GCG",
+    " L "
+  ],
+  "key": {
+    "B": {
+      "item": "create:cardboard_block"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "C": {
       "item": "create:copper_casing"
     },
-    {
-      "item": "create:gearbox"
-    },
-    {
+    "L": {
       "item": "createevenmorerecipes:logistics_mechanism"
     }
-  ],
+  },
   "result": {
-    "id": "createevenmorerecipes:packager_drive",
-    "count": 1
+    "count": 1,
+    "id": "createevenmorerecipes:packager_drive"
   }
 }

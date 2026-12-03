@@ -1,9 +1,160 @@
 {
-  "parent": "createevenmorerecipes:block/fan_extension/block",
+  "parent": "block/block",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "casing": "create:block/copper_casing",
-    "front": "create:block/copper_casing",
-    "opening": "create:block/gearbox",
-    "particle": "create:block/copper_casing"
-  }
+    "frame": "createevenmorerecipes:block/compressed_packager/frame",
+    "lamp": "createevenmorerecipes:block/compressed_packager/horizontal_unpowered",
+    "front": "createevenmorerecipes:block/packager_drive/front",
+    "back": "createevenmorerecipes:block/packager_drive/back",
+    "particle": "createevenmorerecipes:block/compressed_packager/particle"
+  },
+  "elements": [
+    {
+      "name": "cage",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#back",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lamp",
+          "rotation": 270,
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lamp",
+          "rotation": 90,
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lamp",
+          "rotation": 180,
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lamp",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "cage_interior",
+      "from": [
+        0.1,
+        0.1,
+        15.9
+      ],
+      "to": [
+        15.9,
+        15.9,
+        0.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#back"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        }
+      }
+    }
+  ]
 }

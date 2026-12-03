@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.compressed_packager;
 
+import java.util.function.Consumer;
+
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -31,7 +33,11 @@ public class CompressedPackagerBlockEntity extends PackagerBlockEntity {
 
     @Override
     public void tick() {
+        int before = animationTicks;
         super.tick();
+        // Create's own tick just took the final step: a package was finished (or opened).
+        if (level.isClientSide && before == 1 && animationTicks == 0)
+            forEachDrive(PackagerDriveBlockEntity::spawnPackageParticles);
         if (animationTicks <= 1) {
             extraSteps = 0;
             return;
@@ -46,11 +52,16 @@ public class CompressedPackagerBlockEntity extends PackagerBlockEntity {
 
     /** The fastest Packager Drive facing this packager (1 without one). */
     public float speedMultiplier() {
-        float multiplier = 1;
+        float[] multiplier = {1};
+        forEachDrive(drive -> multiplier[0] = Math.max(multiplier[0], drive.speedMultiplier()));
+        return multiplier[0];
+    }
+
+    /** Every Packager Drive next to this packager that faces it. */
+    private void forEachDrive(Consumer<PackagerDriveBlockEntity> action) {
         for (Direction side : Direction.values())
             if (level.getBlockEntity(worldPosition.relative(side)) instanceof PackagerDriveBlockEntity drive
                 && drive.getBlockState().getValue(PackagerDriveBlock.FACING) == side.getOpposite())
-                multiplier = Math.max(multiplier, drive.speedMultiplier());
-        return multiplier;
+                action.accept(drive);
     }
 }
