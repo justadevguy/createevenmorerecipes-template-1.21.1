@@ -1,0 +1,73 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/steel"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:ignition_core"
+    },
+    {
+      "chance": 6.0,
+      "id": "createevenmorerecipes:cinder_dust"
+    },
+    {
+      "chance": 4.0,
+      "id": "createevenmorerecipes:steel_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ignition_core"
+        },
+        {
+          "item": "createevenmorerecipes:tempered_ember_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ignition_core"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ignition_core"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:molten_blaze",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ignition_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_ignition_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_ignition_core"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_ignition_core"
+  }
+}

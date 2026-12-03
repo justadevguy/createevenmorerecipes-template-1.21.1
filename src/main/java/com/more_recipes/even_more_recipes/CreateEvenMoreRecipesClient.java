@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes;
 
 import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
+import com.more_recipes.even_more_recipes.blazesteel.client.BlazesteelClient;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedKineticPartials;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMillstoneRenderer;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMixerRenderer;
@@ -68,6 +69,8 @@ public class CreateEvenMoreRecipesClient {
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
         // Ore refining slurries: tinted fluid textures
         OreProcessingClient.register(modEventBus);
+        // Blazesteel: Molten Blaze's tinted fluid textures
+        BlazesteelClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
 

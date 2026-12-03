@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ember_quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tempered_ember_quartz"
+    }
+  ]
+}

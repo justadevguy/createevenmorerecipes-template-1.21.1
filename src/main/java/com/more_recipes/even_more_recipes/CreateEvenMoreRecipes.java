@@ -5,6 +5,7 @@ import java.util.List;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
@@ -529,6 +530,8 @@ public class CreateEvenMoreRecipes {
         AdvancedLogistics.register(modEventBus);
         // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
         OreProcessing.register(modEventBus);
+        // Blazesteel and its Ignition Core line: loading the class adds its items and its Molten Blaze fluid
+        Blazesteel.init();
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -644,6 +647,7 @@ public class CreateEvenMoreRecipes {
             event.accept(STEEL_INGOT);
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
+            Blazesteel.tabItems().forEach(event::accept);
             Canisters.all().forEach(event::accept);
             OreProcessing.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
