@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_iron_steam_engine"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_bronze_steam_engine"
+  }
+}
