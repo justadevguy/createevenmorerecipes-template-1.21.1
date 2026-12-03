@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/r_x",
+  "textures": {
+    "0": "createevenmorerecipes:block/steel_fluid_pipe/pipes_connected",
+    "particle": "createevenmorerecipes:block/steel_fluid_pipe/pipes"
+  }
+}

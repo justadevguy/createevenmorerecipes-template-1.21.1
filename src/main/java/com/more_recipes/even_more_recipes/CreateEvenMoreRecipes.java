@@ -175,6 +175,23 @@ public class CreateEvenMoreRecipes {
 
     public static final DeferredItem<BlockItem> GOLD_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(GOLD_SHEET_BLOCK);
 
+    // Alloys for the Bronze and Steel fluid tiers. Bronze: iron + copper in a heated mixer (there is no tin);
+    // Steel: 2 iron + 4 coal in a superheated mixer. Sheets are pressed from ingots; sheet blocks craft the
+    // compressed tiers, like the Iron Sheet block does for Compressed Iron.
+    public static final DeferredItem<Item> BRONZE_INGOT = ITEMS.registerSimpleItem("bronze_ingot");
+    public static final DeferredItem<Item> BRONZE_SHEET = ITEMS.registerSimpleItem("bronze_sheet");
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> BRONZE_SHEET_BLOCK = BLOCKS.registerSimpleBlock(
+        "bronze_sheet_block",
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
+    public static final DeferredItem<BlockItem> BRONZE_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_SHEET_BLOCK);
+
+    public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerSimpleItem("steel_ingot");
+    public static final DeferredItem<Item> STEEL_SHEET = ITEMS.registerSimpleItem("steel_sheet");
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> STEEL_SHEET_BLOCK = BLOCKS.registerSimpleBlock(
+        "steel_sheet_block",
+        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+    public static final DeferredItem<BlockItem> STEEL_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(STEEL_SHEET_BLOCK);
+
     // Ultra Glue: Create's Super Glue (durability 99) with 20x the durability. Create's glue code checks
     // "instanceof SuperGlueItem" (plus AllItems.SUPER_GLUE in two places, see SuperGlueHandlerMixin /
     // AbstractChassisBlockMixin), so it works everywhere Super Glue does.
@@ -185,11 +202,15 @@ public class CreateEvenMoreRecipes {
         SuperGlueItem::new,
         new Item.Properties().stacksTo(1).durability(ULTRA_GLUE_DURABILITY));
 
-    // Iron, Compressed and Compressed Iron versions of Create's fluid blocks (tank, steam engine, pipes, pump,
-    // smart pipe, valve). Each tier is its own pipe network; compressed tiers hold, pump and generate more.
+    // Tiered versions of Create's fluid blocks (tank, steam engine, pipes, pump, smart pipe, valve). Each tier is
+    // its own pipe network; bronze (2x), steel (4x) and the compressed tiers (10x that) hold, pump and generate more.
     public static final FluidSet IRON_FLUIDS = new FluidSet(FluidTier.IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet BRONZE_FLUIDS = new FluidSet(FluidTier.BRONZE, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet STEEL_FLUIDS = new FluidSet(FluidTier.STEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_FLUIDS = new FluidSet(FluidTier.COMPRESSED, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_IRON_FLUIDS = new FluidSet(FluidTier.COMPRESSED_IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_BRONZE_FLUIDS = new FluidSet(FluidTier.COMPRESSED_BRONZE, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_STEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_STEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -560,8 +581,15 @@ public class CreateEvenMoreRecipes {
             event.accept(COPPER_SHEET_BLOCK_ITEM);
             event.accept(IRON_SHEET_BLOCK_ITEM);
             event.accept(GOLD_SHEET_BLOCK_ITEM);
+            event.accept(BRONZE_INGOT);
+            event.accept(BRONZE_SHEET);
+            event.accept(BRONZE_SHEET_BLOCK_ITEM);
+            event.accept(STEEL_INGOT);
+            event.accept(STEEL_SHEET);
+            event.accept(STEEL_SHEET_BLOCK_ITEM);
             event.accept(ULTRA_GLUE);
-            for (FluidSet set : List.of(IRON_FLUIDS, COMPRESSED_FLUIDS, COMPRESSED_IRON_FLUIDS))
+            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, COMPRESSED_FLUIDS,
+                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS))
                 set.items().forEach(event::accept);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);

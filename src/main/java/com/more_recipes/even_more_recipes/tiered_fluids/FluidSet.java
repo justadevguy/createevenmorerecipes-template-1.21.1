@@ -24,7 +24,6 @@ import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -82,8 +81,8 @@ public final class FluidSet {
         this.tier = tier;
         if (BY_TIER.put(tier, this) != null)
             throw new IllegalStateException("Fluid set registered twice: " + tier);
-        // Create's own properties for these blocks, in iron or copper.
-        Supplier<BlockBehaviour.Properties> base = () -> BlockBehaviour.Properties.ofFullCopy(tier.iron ? Blocks.IRON_BLOCK : Blocks.COPPER_BLOCK);
+        // Create's own properties for these blocks, in the tier's material (bronze copies copper, steel iron).
+        Supplier<BlockBehaviour.Properties> base = () -> BlockBehaviour.Properties.ofFullCopy(tier.material.baseBlock);
 
         tank = blocks.registerBlock(tier.id("fluid_tank"), p -> new TieredFluidTankBlock(p, tier),
             base.get().noOcclusion().isRedstoneConductor((state, level, pos) -> true));
@@ -157,7 +156,7 @@ public final class FluidSet {
         DisplaySource.BY_BLOCK.add(tank.get(), AllDisplaySources.BOILER.get());
 
         // Engine output: the powered shaft multiplies this by the boiler's efficiency. Follows Create's steam
-        // engine stress config (times 5 when compressed). Tooltip info: like Create's engine, up to 64 RPM.
+        // engine stress config times the tier's multiplier. Tooltip info: like Create's engine, up to 64 RPM.
         BlockStressValues.CAPACITIES.register(engine.get(),
             () -> BlockStressValues.getCapacity(AllBlocks.STEAM_ENGINE.get()) * tier.engineCapacityMultiplier());
         BlockStressValues.RPM.register(engine.get(), new BlockStressValues.GeneratedRpm(64, true));
@@ -165,7 +164,7 @@ public final class FluidSet {
         // Copper casing on the pipe makes the encased version.
         EncasingRegistry.addVariant(pipe.get(), encasedPipe.get());
 
-        // Pump stress follows Create's (times 8 when compressed); the valve's is the same as Create's.
+        // Pump stress follows Create's times the tier's multiplier; the valve's is the same as Create's.
         BlockStressValues.IMPACTS.register(pump.get(),
             () -> BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get()) * tier.pumpStressMultiplier());
         BlockStressValues.IMPACTS.register(valve.get(),

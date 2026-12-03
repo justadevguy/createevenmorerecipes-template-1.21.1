@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/steam_engine/block",
+  "textures": {
+    "1": "createevenmorerecipes:block/compressed_steel_steam_engine/engine",
+    "particle": "createevenmorerecipes:block/compressed_steel_steam_engine/copper_underside"
+  }
+}

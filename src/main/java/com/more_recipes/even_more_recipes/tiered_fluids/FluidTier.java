@@ -7,6 +7,8 @@ import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -14,12 +16,18 @@ import net.minecraft.world.level.block.state.BlockState;
  * copper blocks have no tier (null). Each tier is its own pipe network (see TieredFluidBlock), its tanks only
  * merge with each other, and its engines only run on its own tanks.
  *
- * Iron is only a different material: it has Create's numbers. The compressed tiers have the compressed numbers.
+ * A tier is a material plus whether it is compressed. Every stat is the material's grade (copper/iron 1,
+ * bronze 2, steel 4) times the compressed multiplier when compressed, e.g. a Compressed Steel tank holds
+ * 4 x 10 = 40x Create's tank.
  */
 public enum FluidTier implements StringRepresentable {
-    IRON("iron_", true, false),
-    COMPRESSED("compressed_", false, true),
-    COMPRESSED_IRON("compressed_iron_", true, true);
+    IRON("iron_", Material.IRON, false),
+    COMPRESSED("compressed_", Material.COPPER, true),
+    COMPRESSED_IRON("compressed_iron_", Material.IRON, true),
+    BRONZE("bronze_", Material.BRONZE, false),
+    STEEL("steel_", Material.STEEL, false),
+    COMPRESSED_BRONZE("compressed_bronze_", Material.BRONZE, true),
+    COMPRESSED_STEEL("compressed_steel_", Material.STEEL, true);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -34,14 +42,30 @@ public enum FluidTier implements StringRepresentable {
     /** Pump stress per RPM, compared to Create's pump. */
     public static final double COMPRESSED_PUMP_STRESS = 8;
 
+    /** What a tier is made of: its grade multiplies every stat, its base block gives the block properties. */
+    public enum Material {
+        COPPER(1, Blocks.COPPER_BLOCK),
+        IRON(1, Blocks.IRON_BLOCK),
+        BRONZE(2, Blocks.COPPER_BLOCK),
+        STEEL(4, Blocks.IRON_BLOCK);
+
+        public final int grade;
+        public final Block baseBlock;
+
+        Material(int grade, Block baseBlock) {
+            this.grade = grade;
+            this.baseBlock = baseBlock;
+        }
+    }
+
     /** Prefix of every registry id and asset folder of this tier, e.g. "compressed_" in compressed_fluid_tank. */
     public final String prefix;
-    public final boolean iron;
+    public final Material material;
     public final boolean compressed;
 
-    FluidTier(String prefix, boolean iron, boolean compressed) {
+    FluidTier(String prefix, Material material, boolean compressed) {
         this.prefix = prefix;
-        this.iron = iron;
+        this.material = material;
         this.compressed = compressed;
     }
 
@@ -51,23 +75,23 @@ public enum FluidTier implements StringRepresentable {
     }
 
     public int tankCapacityMultiplier() {
-        return compressed ? COMPRESSED_TANK_CAPACITY : 1;
+        return material.grade * (compressed ? COMPRESSED_TANK_CAPACITY : 1);
     }
 
     public int boilerWaterMultiplier() {
-        return compressed ? COMPRESSED_BOILER_WATER : 1;
+        return material.grade * (compressed ? COMPRESSED_BOILER_WATER : 1);
     }
 
     public double engineCapacityMultiplier() {
-        return compressed ? COMPRESSED_ENGINE_CAPACITY : 1;
+        return material.grade * (compressed ? COMPRESSED_ENGINE_CAPACITY : 1);
     }
 
     public float pumpPressureMultiplier() {
-        return compressed ? COMPRESSED_PUMP_PRESSURE : 1;
+        return material.grade * (compressed ? COMPRESSED_PUMP_PRESSURE : 1);
     }
 
     public double pumpStressMultiplier() {
-        return compressed ? COMPRESSED_PUMP_STRESS : 1;
+        return material.grade * (compressed ? COMPRESSED_PUMP_STRESS : 1);
     }
 
     /** Tank capacity per block for this tier, from Create's configured capacity (8 buckets by default). */

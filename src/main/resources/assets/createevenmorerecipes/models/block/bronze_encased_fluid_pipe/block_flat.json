@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_fluid_pipe/block_flat",
+  "textures": {
+    "0": "createevenmorerecipes:block/bronze_fluid_pipe/copper_casing",
+    "particle": "createevenmorerecipes:block/bronze_fluid_pipe/copper_casing"
+  }
+}
