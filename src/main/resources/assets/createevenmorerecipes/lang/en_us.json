@@ -34,6 +34,7 @@
   "item.createevenmorerecipes.iron_canister": "Iron Canister",
   "item.createevenmorerecipes.bronze_canister": "Bronze Canister",
   "item.createevenmorerecipes.steel_canister": "Steel Canister",
+  "item.createevenmorerecipes.blazesteel_canister": "Blazesteel Canister",
   "tooltip.createevenmorerecipes.canister.contents": "%s: %s / %s mB",
   "tooltip.createevenmorerecipes.canister.empty": "Empty (%s mB)",
   "item.createevenmorerecipes.iron_ore_dust": "Iron Ore Dust",

@@ -37,16 +37,21 @@ public final class Canisters {
     public static final DeferredItem<CanisterItem> IRON = canister("iron_canister", 32);
     public static final DeferredItem<CanisterItem> BRONZE = canister("bronze_canister", 64);
     public static final DeferredItem<CanisterItem> STEEL = canister("steel_canister", 128);
+    public static final DeferredItem<CanisterItem> BLAZESTEEL = canister("blazesteel_canister", 256,
+        new Item.Properties().stacksTo(1).fireResistant());
 
     private Canisters() {}
 
     private static DeferredItem<CanisterItem> canister(String id, int buckets) {
-        return CreateEvenMoreRecipes.ITEMS.registerItem(id, p -> new CanisterItem(buckets * BUCKET, p),
-            new Item.Properties().stacksTo(1));
+        return canister(id, buckets, new Item.Properties().stacksTo(1));
+    }
+
+    private static DeferredItem<CanisterItem> canister(String id, int buckets, Item.Properties properties) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, p -> new CanisterItem(buckets * BUCKET, p), properties);
     }
 
     public static List<DeferredItem<CanisterItem>> all() {
-        return List.of(COPPER, IRON, BRONZE, STEEL);
+        return List.of(COPPER, IRON, BRONZE, STEEL, BLAZESTEEL);
     }
 
     /** Called from the mod constructor; also loads this class so the items are added to ITEMS in time. */
