@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "BFB",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "F": {
+      "item": "create:package_filter"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:logistics_node"
+  }
+}

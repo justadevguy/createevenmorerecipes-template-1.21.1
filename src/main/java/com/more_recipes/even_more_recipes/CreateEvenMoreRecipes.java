@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.canister.Canisters;
+import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
@@ -530,6 +531,8 @@ public class CreateEvenMoreRecipes {
         OreProcessing.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
+        // Logistics Node: its menu, packets and (by loading the class) its item
+        LogisticsNodes.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -664,6 +667,8 @@ public class CreateEvenMoreRecipes {
             event.accept(PARALLEL_MECHANISM);
             ParallelMachines.tabItems().forEach(event::accept);
             event.accept(COMPRESSED_FROGPORT_ITEM);
+            event.accept(LogisticsNodes.ITEM);
+            event.accept(LogisticsNodes.FILTER);
             AdvancedLogistics.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);

@@ -15,6 +15,7 @@
     "BeltDeployerCallbacksMixin",
     "BlockEntityConfigurationPacketMixin",
     "BoilerDataMixin",
+    "ChainConveyorBlockEntityMixin",
     "ChainConveyorBlockMixin",
     "ChainConveyorFrogportTargetMixin",
     "ContraptionMixin",
