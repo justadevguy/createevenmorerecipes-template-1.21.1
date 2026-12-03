@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/lr_z",
+  "textures": {
+    "0": "createevenmorerecipes:block/bronze_fluid_pipe/pipes_connected",
+    "particle": "createevenmorerecipes:block/bronze_fluid_pipe/pipes"
+  }
+}

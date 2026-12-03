@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_fluid_tank"
+    },
+    {
+      "tag": "c:plates/bronze"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bronze_fluid_tank"
+  }
+}
