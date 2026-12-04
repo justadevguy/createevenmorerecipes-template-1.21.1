@@ -62,12 +62,19 @@ class Metal:
     slurry_mb   Clean Slurry per Crystal when precipitating
     grow        (slurry mB, crystals produced) for growth
     melt_chance / flux_chance   chance of the bonus ingot from Bulk Melting / Bulk Fluxing
+    trace       metal id of the Ore Dust that Pure Crystals sometimes shed (see centrifuge_pure)
+    trace_fallback   metal id of the dust used instead when `trace` is modded and absent (None: no trace then)
+    dissolve_tailings   Tailings (mB) left by dissolving a crystal
+    pure_melt / pure_flux   chance of a second ingot from a Pure Crystal in Bulk Melting / Fluxing
+    flawless_melt   (ingot count, chance of one more) from a Flawless Crystal in Bulk Melting
+    flawless_flux   ingot count from a Flawless Crystal in Bulk Fluxing
     """
 
     def __init__(self, id, *, ingot=None, ingots=None, modded=False, crushed=None, mill_extra=0.5,
                  leach=(3, "minecraft:water", 1000, "heated"), leach_extra=("minecraft:gravel", 0.25),
                  flux_item=None, byproducts=(), slurry_mb=250, grow=(500, 4),
-                 melt_chance=0.25, flux_chance=0.5):
+                 melt_chance=0.25, flux_chance=0.5, trace=None, trace_fallback=None, dissolve_tailings=50,
+                 pure_melt=0.5, pure_flux=0.75, flawless_melt=(2, 0.5), flawless_flux=3):
         self.id = id
         self.ingot = ingot
         self.ingots = ingots
@@ -82,6 +89,13 @@ class Metal:
         self.grow = grow
         self.melt_chance = melt_chance
         self.flux_chance = flux_chance
+        self.trace = trace
+        self.trace_fallback = trace_fallback
+        self.dissolve_tailings = dissolve_tailings
+        self.pure_melt = pure_melt
+        self.pure_flux = pure_flux
+        self.flawless_melt = flawless_melt
+        self.flawless_flux = flawless_flux
 
     @property
     def dust(self):
@@ -99,6 +113,18 @@ class Metal:
     def dirty_slurry(self):
         return MOD + ":dirty_" + self.id + "_slurry"
 
+    @property
+    def pure_slurry(self):
+        return MOD + ":pure_" + self.id + "_slurry"
+
+    @property
+    def pure_crystal(self):
+        return MOD + ":pure_" + self.id + "_crystal"
+
+    @property
+    def flawless_crystal(self):
+        return MOD + ":flawless_" + self.id + "_crystal"
+
     def ingot_variants(self):
         """(file name suffix, mod id or None, ingot item id) for every ingot recipe of this metal."""
         if self.ingots:
@@ -107,13 +133,13 @@ class Metal:
 
 
 METALS = [
-    Metal("iron", ingot="minecraft:iron_ingot",
+    Metal("iron", ingot="minecraft:iron_ingot", trace="nickel", trace_fallback="copper",
           byproducts=(("minecraft:redstone", None, None), ("minecraft:redstone", None, 0.5))),
-    Metal("copper", ingot="minecraft:copper_ingot",
+    Metal("copper", ingot="minecraft:copper_ingot", trace="gold",
           byproducts=(("minecraft:clay_ball", 2, None), ("minecraft:lapis_lazuli", None, 0.25))),
-    Metal("gold", ingot="minecraft:gold_ingot",
+    Metal("gold", ingot="minecraft:gold_ingot", trace="silver", trace_fallback="copper",
           byproducts=(("minecraft:quartz", None, None), ("minecraft:quartz", None, 0.5))),
-    Metal("zinc", ingot="create:zinc_ingot",
+    Metal("zinc", ingot="create:zinc_ingot", trace="lead", trace_fallback="iron",
           byproducts=(("minecraft:gunpowder", None, None), ("minecraft:gunpowder", None, 0.25))),
     # Netherite: starts from crushed ancient debris, leaches in lava at superheat, clarifies with blaze powder, and
     # uses flatter numbers. Its ingot is netherite scrap.
@@ -121,31 +147,32 @@ METALS = [
           leach=(2, "minecraft:lava", 1000, "superheated"), leach_extra=("minecraft:blackstone", 0.25),
           flux_item={"item": "minecraft:blaze_powder"},
           byproducts=(("minecraft:gold_nugget", 3, None), ("minecraft:quartz", None, 0.25)),
-          slurry_mb=400, grow=(600, 3), melt_chance=0.1, flux_chance=0.25),
+          slurry_mb=400, grow=(600, 3), melt_chance=0.1, flux_chance=0.25,
+          trace="gold", dissolve_tailings=100, pure_melt=0.2, pure_flux=0.35, flawless_melt=(1, 0.5), flawless_flux=2),
     # Modded metals: gated on c:raw_materials/<id>, ingot ids from Create's own blasting/*_compat_* recipes.
-    Metal("tin", modded=True,
+    Metal("tin", modded=True, trace="iron",
           ingots={"ic2": "ic2:ingot_tin", "mekanism": "mekanism:ingot_tin", "thermal": "thermal:tin_ingot"},
           byproducts=(("minecraft:clay_ball", None, None), ("minecraft:iron_nugget", 2, 0.25))),
-    Metal("lead", modded=True,
+    Metal("lead", modded=True, trace="silver", trace_fallback="iron",
           ingots={"immersiveengineering": "immersiveengineering:ingot_lead", "mekanism": "mekanism:ingot_lead",
                   "oreganized": "oreganized:lead_ingot", "thermal": "thermal:lead_ingot"},
           byproducts=(("minecraft:gold_nugget", 2, None), ("minecraft:gunpowder", None, 0.25))),
-    Metal("silver", modded=True,
+    Metal("silver", modded=True, trace="lead", trace_fallback="gold",
           ingots={"ic2": "ic2:ingot_silver", "iceandfire": "iceandfire:silver_ingot",
                   "immersiveengineering": "immersiveengineering:ingot_silver",
                   "oreganized": "oreganized:silver_ingot", "thermal": "thermal:silver_ingot"},
           byproducts=(("minecraft:amethyst_shard", None, None), ("minecraft:quartz", None, 0.25))),
-    Metal("nickel", modded=True,
+    Metal("nickel", modded=True, trace="copper",
           ingots={"immersiveengineering": "immersiveengineering:ingot_nickel", "thermal": "thermal:nickel_ingot"},
           byproducts=(("minecraft:iron_nugget", 3, None), ("minecraft:redstone", None, 0.25))),
-    Metal("aluminum", modded=True,
+    Metal("aluminum", modded=True, trace="iron",
           ingots={"ic2": "ic2:ingot_aluminium", "immersiveengineering": "immersiveengineering:ingot_aluminum"},
           byproducts=(("minecraft:red_sand", None, None), ("minecraft:clay_ball", None, 0.25))),
-    Metal("uranium", modded=True,
+    Metal("uranium", modded=True, trace="lead", trace_fallback="iron",
           ingots={"ic2": "ic2:ingot_uranium", "immersiveengineering": "immersiveengineering:ingot_uranium",
                   "mekanism": "mekanism:ingot_uranium"},
           byproducts=(("minecraft:glowstone_dust", None, None), ("minecraft:glowstone_dust", None, 0.5))),
-    Metal("osmium", modded=True, ingots={"mekanism": "mekanism:ingot_osmium"},
+    Metal("osmium", modded=True, trace="iron", ingots={"mekanism": "mekanism:ingot_osmium"},
           byproducts=(("minecraft:iron_nugget", 2, None), ("minecraft:amethyst_shard", None, 0.25))),
 ]
 
@@ -298,13 +325,17 @@ def smelt(m):
         cook(m, "blasting", source, 100)
 
 
-def bulk(m, kind, chance):
-    """melting / fluxing: crystal -> ingot + a chance of one more."""
+def bulk(m, kind, chance, source=None, count=1):
+    """melting / fluxing: crystal -> `count` ingots + (when `chance`) a chance of one more."""
+    source = source or m.crystal
     for suffix, mod, ingot in m.ingot_variants():
-        write(kind, m.id + "_crystal" + suffix, with_cond(cond(m, mod), {
+        results = [result(ingot, count=count if count > 1 else None)]
+        if chance:
+            results.append(result(ingot, chance=chance))
+        write(kind, source.split(":")[1] + suffix, with_cond(cond(m, mod), {
             "type": MOD + ":" + kind,
-            "ingredients": [item(m.crystal)],
-            "results": [result(ingot), result(ingot, chance=chance)],
+            "ingredients": [item(source)],
+            "results": results,
         }))
 
 
@@ -314,6 +345,64 @@ def melt(m):
 
 def flux(m):
     bulk(m, "fluxing", m.flux_chance)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Pure tier
+# --------------------------------------------------------------------------------------------------------------------
+
+PURE_SLURRY_MB = 250
+TAILINGS_PER_PURE = 25
+TRACE_CHANCE = 0.10
+FLAWLESS_CHANCE = 0.025
+METALS_BY_ID = {}
+
+
+def dissolve(m):
+    """mixing (superheated): Crystal + Etching Acid -> Pure Slurry + Tailings."""
+    write("mixing", m.id + "_dissolving", with_cond(cond(m), {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [item(m.crystal), fluid(MOD + ":etching_acid", 250)],
+        "results": [result(m.pure_slurry, amount=250), result(TAILINGS, amount=m.dissolve_tailings)],
+    }))
+
+
+def centrifuge_pure(m):
+    """centrifuging: Pure Slurry -> Pure Crystal + trace dust of another metal + a chance of a Flawless Crystal.
+
+    When the trace metal is modded, the recipe is written twice, conditioned on c:raw_materials/<trace> being
+    non-empty (its dust) or empty (the fallback metal's dust, or no trace at all)."""
+    trace = METALS_BY_ID[m.trace]
+    variants = [("", trace, [] if not trace.modded else [
+        {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "c:raw_materials/" + trace.id}}])]
+    if trace.modded:
+        variants.append(("_no_" + trace.id, METALS_BY_ID[m.trace_fallback] if m.trace_fallback else None,
+                         [{"type": "neoforge:tag_empty", "tag": "c:raw_materials/" + trace.id}]))
+    for suffix, dust_metal, extra_conds in variants:
+        results = [result(m.pure_crystal)]
+        if dust_metal:
+            results.append(result(dust_metal.dust, chance=TRACE_CHANCE))
+        results.append(result(m.flawless_crystal, chance=FLAWLESS_CHANCE))
+        results.append(result(TAILINGS, amount=TAILINGS_PER_PURE))
+        write("centrifuging", m.id + "_pure" + suffix, with_cond(cond(m) + extra_conds, {
+            "type": MOD + ":centrifuging",
+            "processing_time": 200,
+            "ingredients": [fluid(m.pure_slurry, PURE_SLURRY_MB)],
+            "results": results,
+        }))
+
+
+def finish_pure(m):
+    """smelting / blasting / melting / fluxing of Pure and Flawless Crystals into ingots."""
+    for source in (m.pure_crystal, m.flawless_crystal):
+        cook(m, "smelting", source, 200)
+        cook(m, "blasting", source, 100)
+    bulk(m, "melting", m.pure_melt, m.pure_crystal)
+    bulk(m, "fluxing", m.pure_flux, m.pure_crystal)
+    count, chance = m.flawless_melt
+    bulk(m, "melting", chance, m.flawless_crystal, count)
+    bulk(m, "fluxing", None, m.flawless_crystal, m.flawless_flux)
 
 
 def one_offs():
@@ -473,6 +562,7 @@ def delete_stale():
 
 
 def main():
+    METALS_BY_ID.update({m.id: m for m in METALS})
     for m in METALS:
         grind(m)
         leach(m)
@@ -483,6 +573,9 @@ def main():
         smelt(m)
         melt(m)
         flux(m)
+        dissolve(m)
+        centrifuge_pure(m)
+        finish_pure(m)
     one_offs()
     refinery_chemicals()
     refinery_slag_blocks()

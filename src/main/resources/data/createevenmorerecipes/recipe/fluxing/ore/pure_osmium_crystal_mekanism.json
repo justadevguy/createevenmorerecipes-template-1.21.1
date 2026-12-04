@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/osmium"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pure_osmium_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "mekanism:ingot_osmium"
+    },
+    {
+      "id": "mekanism:ingot_osmium",
+      "chance": 0.75
+    }
+  ]
+}

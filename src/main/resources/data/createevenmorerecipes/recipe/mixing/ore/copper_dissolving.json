@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:etching_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pure_copper_slurry",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 50
+    }
+  ]
+}

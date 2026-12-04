@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/uranium"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pure_uranium_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "immersiveengineering:ingot_uranium"
+    },
+    {
+      "id": "immersiveengineering:ingot_uranium",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_gold_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_ingot",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_gold_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_ingot",
+      "count": 2
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_zinc_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:zinc_ingot",
+      "count": 3
+    }
+  ]
+}

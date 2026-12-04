@@ -34,6 +34,8 @@ public enum OreMetal {
     public final int cleanColor;
     /** Dirty slurry tint, opaque ARGB. */
     public final int dirtyColor;
+    /** Pure slurry tint, opaque ARGB: the clean colour brightened toward white. */
+    public final int pureColor;
     @Nullable
     public final TagKey<Item> requiredTag;
 
@@ -41,6 +43,7 @@ public enum OreMetal {
         this.id = id;
         this.cleanColor = 0xFF000000 | rgb;
         this.dirtyColor = 0xFF000000 | mix(rgb, MUD);
+        this.pureColor = 0xFF000000 | lighten(rgb, 0.35f);
         this.requiredTag = modded
             ? TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + id))
             : null;
@@ -56,6 +59,14 @@ public enum OreMetal {
         if (requiredTag == null)
             return false;
         return BuiltInRegistries.ITEM.getTag(requiredTag).map(set -> set.size() == 0).orElse(true);
+    }
+
+    private static int lighten(int rgb, float toWhite) {
+        int r = ((rgb >> 16) & 0xFF), g = ((rgb >> 8) & 0xFF), b = (rgb & 0xFF);
+        r += Math.round((255 - r) * toWhite);
+        g += Math.round((255 - g) * toWhite);
+        b += Math.round((255 - b) * toWhite);
+        return (r << 16) | (g << 8) | b;
     }
 
     private static int mix(int a, int b) {

@@ -11,6 +11,9 @@ path. Recolouring maps each opaque pixel's luminance (stretched to the source's 
 source's shading and pixel pattern survive and only the colour changes. Transparent pixels stay transparent.
 
 Later stages extend this by adding entries (and ramps) to TEXTURES. The output PNGs are committed.
+
+Pure and Flawless Crystals (Stage 3) are derived from each metal's existing item/<metal>_crystal.png by
+pure_crystal / flawless_crystal below, not from a vanilla source.
 """
 
 import io
@@ -161,6 +164,93 @@ def render(draw, ramp):
     return out
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Pure and Flawless Crystals
+# --------------------------------------------------------------------------------------------------------------------
+
+CRYSTAL_METALS = ("iron", "copper", "gold", "zinc", "tin", "lead", "silver", "nickel", "aluminum", "uranium",
+                  "osmium", "netherite")
+
+
+def _lift(c, toward_white, contrast):
+    """Raise contrast around mid grey, then blend toward white."""
+    out = []
+    for v in c[:3]:
+        v = 128 + (v - 128) * contrast
+        v = v + (255 - v) * toward_white
+        out.append(max(0, min(255, round(v))))
+    return tuple(out)
+
+
+def _glint_spots(img):
+    """Opaque pixels brighter than most, in a fixed order (top-left first), for glints and sparkles."""
+    px = img.load()
+    spots = [(luminance(px[x, y]), y, x) for y in range(img.height) for x in range(img.width)
+             if px[x, y][3] > 0 and luminance(px[x, y]) > 0.75]
+    return [(x, y) for _, y, x in sorted(spots, key=lambda t: (t[1], t[2]))]
+
+
+def pure_crystal(img):
+    """Brighter, higher contrast, the dark outline kept (but lifted a touch) and two white glint pixels."""
+    img = img.convert("RGBA")
+    out = img.copy()
+    px, src = out.load(), img.load()
+    for y in range(16):
+        for x in range(16):
+            p = src[x, y]
+            if p[3]:
+                px[x, y] = _lift(p, 0.12, 1.35) + (p[3],)
+    spots = _glint_spots(img)
+    # Two glints, spread apart: the first bright spot and the last one that is at least 4 pixels away.
+    if spots:
+        picks = [spots[0]]
+        for s in reversed(spots):
+            if abs(s[0] - picks[0][0]) + abs(s[1] - picks[0][1]) >= 4:
+                picks.append(s)
+                break
+        for x, y in picks[:2]:
+            px[x, y] = (255, 255, 255, 255)
+    return out
+
+
+def flawless_crystal(img):
+    """The brightest: near-white body highlights, four white sparkles and a faint pale glow around the outline."""
+    img = img.convert("RGBA")
+    pure = pure_crystal(img)
+    out = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px, src = out.load(), pure.load()
+    base = img.load()
+    for y in range(16):
+        for x in range(16):
+            p = src[x, y]
+            if p[3]:
+                # The dark outline keeps its colour so the crystal stays crisp inside its glow.
+                px[x, y] = (p[:3] if luminance(p) < 0.22 else _lift(p, 0.25, 1.1)) + (255,)
+    # Glow: transparent pixels next to the crystal become a translucent pale halo tinted by the crystal's light.
+    solid = [[base[x, y][3] > 0 for x in range(16)] for y in range(16)]
+    for y in range(16):
+        for x in range(16):
+            if solid[y][x]:
+                continue
+            near = sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                       if 0 <= x + dx < 16 and 0 <= y + dy < 16 and solid[y + dy][x + dx])
+            if near:
+                px[x, y] = (255, 250, 235, 36 + 22 * min(near, 2))
+    spots = _glint_spots(img)
+    for x, y in spots[::max(1, len(spots) // 4)][:4]:
+        px[x, y] = (255, 255, 255, 255)
+    return out
+
+
+def write_crystal_tiers():
+    for m in CRYSTAL_METALS:
+        src = Image.open(ASSETS / "item" / (m + "_crystal.png"))
+        for name, fn in (("pure_", pure_crystal), ("flawless_", flawless_crystal)):
+            dest = ASSETS / "item" / (name + m + "_crystal.png")
+            fn(src).save(dest)
+            print("wrote", dest.relative_to(ROOT))
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
@@ -182,6 +272,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         render(d.draw, d.ramp).save(dest)
         print("wrote", dest.relative_to(ROOT))
+    write_crystal_tiers()
 
 
 if __name__ == "__main__":
