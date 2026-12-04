@@ -8,12 +8,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Places Create's factory gauge block (the panel it adds is marked advanced, see
- * {@link AdvancedFactoryGauge#placing}). Tuned to a logistics network like Create's gauge.
+ * Advanced, Parallel and Compressed Parallel Factory Gauges: place Create's factory gauge block (the panel it adds
+ * gets the item's tier, see {@link AdvancedFactoryGauge#placing}). Tuned to a logistics network like Create's gauge.
  */
-public class AdvancedFactoryGaugeItem extends FactoryPanelBlockItem {
+public class TieredFactoryGaugeItem extends FactoryPanelBlockItem {
 
-    public AdvancedFactoryGaugeItem(Block gaugeBlock, Properties properties) {
+    public TieredFactoryGaugeItem(Block gaugeBlock, Properties properties) {
         super(gaugeBlock, properties);
     }
 

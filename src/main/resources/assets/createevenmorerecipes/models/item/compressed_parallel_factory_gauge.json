@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/factory_gauge/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_parallel_factory_gauge/factory_panel",
+    "particle": "createevenmorerecipes:block/compressed_parallel_factory_gauge/factory_panel"
+  }
+}

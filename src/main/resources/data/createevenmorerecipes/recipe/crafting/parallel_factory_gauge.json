@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:advanced_factory_gauge"
+    },
+    {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:parallel_factory_gauge",
+    "count": 1
+  }
+}
