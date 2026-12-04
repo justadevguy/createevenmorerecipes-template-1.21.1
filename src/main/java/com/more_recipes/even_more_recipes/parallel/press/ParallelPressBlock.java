@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.parallel.press;
 
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.InteractionResult;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
+import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
@@ -66,6 +70,14 @@ public class ParallelPressBlock extends MechanicalPressBlock implements Parallel
     @Override
     public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
         return originalState;
+    }
+
+    /** Routed tiers: a wrench click opens the middle lane's route screen (rotation is disabled anyway). */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (tier.routed())
+            return RoutedMachines.wrench(context, context.getClickedPos(), LaneBasins.MIDDLE);
+        return super.onWrenched(state, context);
     }
 
     @Override

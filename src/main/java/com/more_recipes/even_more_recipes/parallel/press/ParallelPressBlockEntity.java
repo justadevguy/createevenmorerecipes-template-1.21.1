@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.parallel.press;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.List;
 import java.util.Optional;
@@ -25,10 +30,11 @@ import net.minecraft.world.phys.AABB;
  * The Compressed Parallel Press is this class under its own type: it runs at the Compressed Press's speed, presses
  * whole stacks on every lane, and compacts up to {@value BasinBatches#BATCHES} batches per basin per stroke.
  */
-public class ParallelPressBlockEntity extends MechanicalPressBlockEntity implements CompressedMachine {
+public class ParallelPressBlockEntity extends MechanicalPressBlockEntity implements CompressedMachine, RoutedMachine {
 
     private LaneBasins lanes;
     private final ParallelTier tier;
+    private LaneRoutes routes;
 
     public ParallelPressBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
@@ -104,5 +110,47 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity impleme
             startProcessingBasin();
         } else
             basinChecker.scheduleUpdate();
+    }
+
+    // Routing (Routed and Compressed Parallel tiers): one route per lane, in LaneBasins order.
+
+    /** Created lazily: Create calls into this before subclass fields are initialised. */
+    public LaneRoutes routes() {
+        if (routes == null)
+            routes = new LaneRoutes(LaneBasins.LANES);
+        return routes;
+    }
+
+    @Override
+    public boolean isRouted() {
+        return tier.routed();
+    }
+
+    @Override
+    public int routeCount() {
+        return LaneBasins.LANES;
+    }
+
+    @Override
+    public LaneRoute route(int index) {
+        return routes().get(index);
+    }
+
+    @Override
+    public void setRoute(int index, LaneRoute route) {
+        routes().set(index, route);
+        notifyUpdate();
+    }
+
+    @Override
+    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(compound, registries, clientPacket);
+        routes().write(compound);
+    }
+
+    @Override
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(compound, registries, clientPacket);
+        routes().read(compound);
     }
 }

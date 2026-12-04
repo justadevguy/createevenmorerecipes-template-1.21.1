@@ -1,5 +1,11 @@
 package com.more_recipes.even_more_recipes.parallel.deployer;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlockEntity;
@@ -25,9 +31,10 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  * on every belt or depot lane applies the held item to the whole stack ({@code BulkDeploying}). One held item serves
  * all lanes, so the first lane can use it up.
  */
-public class ParallelDeployerBlockEntity extends DeployerBlockEntity implements CompressedMachine {
+public class ParallelDeployerBlockEntity extends DeployerBlockEntity implements CompressedMachine, RoutedMachine {
 
     private final ParallelTier tier;
+    private LaneRoutes routes;
 
     public ParallelDeployerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
@@ -62,5 +69,47 @@ public class ParallelDeployerBlockEntity extends DeployerBlockEntity implements 
     @Override
     protected AABB createRenderBoundingBox() {
         return super.createRenderBoundingBox().inflate(1);
+    }
+
+    // Routing (Routed and Compressed Parallel tiers): one route per lane, in LaneBasins order.
+
+    /** Created lazily: Create calls into this before subclass fields are initialised. */
+    public LaneRoutes routes() {
+        if (routes == null)
+            routes = new LaneRoutes(LaneBasins.LANES);
+        return routes;
+    }
+
+    @Override
+    public boolean isRouted() {
+        return tier.routed();
+    }
+
+    @Override
+    public int routeCount() {
+        return LaneBasins.LANES;
+    }
+
+    @Override
+    public LaneRoute route(int index) {
+        return routes().get(index);
+    }
+
+    @Override
+    public void setRoute(int index, LaneRoute route) {
+        routes().set(index, route);
+        notifyUpdate();
+    }
+
+    @Override
+    public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(compound, registries, clientPacket);
+        routes().write(compound);
+    }
+
+    @Override
+    public void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(compound, registries, clientPacket);
+        routes().read(compound);
     }
 }

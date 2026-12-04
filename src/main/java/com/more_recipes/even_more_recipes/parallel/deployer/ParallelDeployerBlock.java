@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.parallel.deployer;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.InteractionResult;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
+import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
@@ -69,6 +74,21 @@ public class ParallelDeployerBlock extends DeployerBlock implements ParallelRow 
     @Override
     public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
         return originalState;
+    }
+
+    /**
+     * Routed tiers: a wrench click opens the middle lane's route screen, except on the ring around the hand's face,
+     * which still switches Create's punch / use mode.
+     */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Vec3 normal = Vec3.atLowerCornerOf(state.getValue(FACING).getNormal());
+        Vec3 location = context.getClickLocation()
+            .subtract(Vec3.atCenterOf(context.getClickedPos()).subtract(normal.scale(.5)))
+            .multiply(normal);
+        if (tier.routed() && location.length() <= .75f)
+            return RoutedMachines.wrench(context, context.getClickedPos(), LaneBasins.MIDDLE);
+        return super.onWrenched(state, context);
     }
 
     @Override

@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.parallel;
 
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.InteractionResult;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -20,9 +24,10 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /**
  * A side lane of a {@link ParallelRow} machine. It has no item and drops nothing: breaking it breaks the master
- * (which drops itself and removes the other part), and it disappears if its master goes.
+ * (which drops itself and removes the other part), and it disappears if its master goes. On a Routed tier, a wrench
+ * click opens this lane's route screen.
  */
-public class ParallelPartBlock extends Block implements IBE<ParallelPartBlockEntity> {
+public class ParallelPartBlock extends Block implements IBE<ParallelPartBlockEntity>, IWrenchable {
 
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
     /** True when this part is on the positive side of its master along {@link #AXIS}. */
@@ -64,6 +69,21 @@ public class ParallelPartBlock extends Block implements IBE<ParallelPartBlockEnt
                 level.destroyBlock(master, true, player);
         }
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    /** Routed tiers: this lane's route screen. Otherwise nothing (a part can't be rotated). */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (!hasMaster(context.getLevel(), state, context.getClickedPos()))
+            return InteractionResult.PASS;
+        int lane = state.getValue(POSITIVE) ? LaneBasins.LANES - 1 : 0;
+        return RoutedMachines.wrench(context, masterPos(state, context.getClickedPos()), lane);
+    }
+
+    /** Picking up a part alone would leave half a machine. */
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        return InteractionResult.PASS;
     }
 
     @Override

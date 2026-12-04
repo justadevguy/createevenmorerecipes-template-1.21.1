@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.parallel.mixer;
 
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.Optional;
 
@@ -26,12 +29,13 @@ import net.minecraft.world.phys.AABB;
  * The Compressed Parallel Mixer is this class under its own type: it mixes at the Compressed Mixer's speed and applies
  * up to {@value BasinBatches#BATCHES} batches per basin per mix.
  */
-public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity implements CompressedMachine {
+public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity implements CompressedMachine, RoutedMachine {
 
     private LaneBasins lanes;
     /** Lane whose basin {@link #spillParticle} is drawing over (-1, 0 or +1 along the row). */
     private int particleLane;
     private final ParallelTier tier;
+    private LaneRoutes routes;
 
     public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
@@ -98,6 +102,7 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
+        routes().read(compound);
         if (clientPacket && hasLevel())
             for (int lane = 0; lane < LaneBasins.LANES; lane++)
                 lanes().basin(lane).ifPresent(basin -> basin.setAreFluidsMoving(running && runningTicks <= 20));
@@ -127,5 +132,41 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
         double r = .25, a = Math.toRadians(angle);
         level.addParticle(data, worldPosition.getX() + .5 + dx + Math.sin(a) * r, worldPosition.getY() + .5 - 1.75,
             worldPosition.getZ() + .5 + dz + Math.cos(a) * r, 0, .25, 0);
+    }
+
+    // Routing (Routed and Compressed Parallel tiers): one route per lane, in LaneBasins order.
+
+    /** Created lazily: Create calls into this before subclass fields are initialised. */
+    public LaneRoutes routes() {
+        if (routes == null)
+            routes = new LaneRoutes(LaneBasins.LANES);
+        return routes;
+    }
+
+    @Override
+    public boolean isRouted() {
+        return tier.routed();
+    }
+
+    @Override
+    public int routeCount() {
+        return LaneBasins.LANES;
+    }
+
+    @Override
+    public LaneRoute route(int index) {
+        return routes().get(index);
+    }
+
+    @Override
+    public void setRoute(int index, LaneRoute route) {
+        routes().set(index, route);
+        notifyUpdate();
+    }
+
+    @Override
+    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(compound, registries, clientPacket);
+        routes().write(compound);
     }
 }

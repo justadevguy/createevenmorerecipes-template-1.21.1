@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.logistics_node;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutePackets;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,8 @@ public final class LogisticsNodePackets {
         var registrar = event.registrar("1");
         registrar.playToServer(Use.TYPE, Use.CODEC, LogisticsNodePackets::handleUse);
         registrar.playToServer(Configure.TYPE, Configure.CODEC, LogisticsNodePackets::handleConfigure);
+        // The Routed machines' lane screens are the same screen.
+        RoutePackets.register(registrar);
     }
 
     private static ResourceLocation id(String path) {

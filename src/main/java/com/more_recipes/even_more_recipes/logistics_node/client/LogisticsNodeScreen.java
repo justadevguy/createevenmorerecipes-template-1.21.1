@@ -8,6 +8,9 @@ import org.lwjgl.glfw.GLFW;
 import com.more_recipes.even_more_recipes.logistics_node.AddressFilter;
 import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodeMenu;
 import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodePackets;
+import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutePackets;
 import com.simibubi.create.content.logistics.AddressEditBox;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.foundation.gui.AllIcons;
@@ -22,9 +25,13 @@ import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The settings of a Logistics Node (on a chain) or a held Logistics Filter: an address box (Create's, so it autocompletes "#address" lines from clipboards in
+ * The settings of a Logistics Node (on a chain), a held Logistics Filter, or one route of a Routed machine: an address box (Create's, so it autocompletes "#address" lines from clipboards in
  * the inventory or nearby) whose entries are added to a list of up to {@link AddressFilter#MAX_ADDRESSES}, an
- * allow/block toggle, and a ghost slot for a Package Filter. The list and mode are sent when the screen closes.
+ * allow/block toggle, and a ghost slot for a Package Filter (clicking a Logistics Filter into it copies all its
+ * settings). The list and mode are sent when the screen closes.
+ * <p>
+ * For a machine route, the title row has arrows to the machine's other routes instead of the title, and a row below
+ * the filter holds the "send output to" address.
  */
 public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMenu> {
 
@@ -47,14 +54,20 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
 
     private final List<String> addresses = new ArrayList<>();
     private boolean deny;
+    private final int panelHeight;
     private AddressEditBox input;
+    /** Machine routes with an output address only. */
+    private AddressEditBox output;
+    /** Set once the result has been sent, so switching routes doesn't send it twice. */
+    private boolean sent;
     private IconButton addButton;
     private IconButton modeButton;
 
     public LogisticsNodeScreen(LogisticsNodeMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 220;
-        imageHeight = LogisticsNodeMenu.INVENTORY_Y + INVENTORY_H;
+        imageHeight = menu.inventoryY() + INVENTORY_H;
+        panelHeight = PANEL_HEIGHT + menu.inventoryY() - LogisticsNodeMenu.INVENTORY_Y;
         addresses.addAll(menu.initial.addresses());
         deny = menu.initial.deny();
     }
@@ -83,7 +96,36 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         updateModeButton();
         addRenderableWidget(modeButton);
 
+        if (menu.machine != null) {
+            LogisticsNodeMenu.MachineRoute machine = menu.machine;
+            IconButton previous = new IconButton(x + 4, y + 2, AllIcons.I_MTD_LEFT);
+            previous.withCallback(() -> switchRoute(machine.index() - 1));
+            IconButton next = new IconButton(x + imageWidth - 48, y + 2, AllIcons.I_MTD_RIGHT);
+            next.withCallback(() -> switchRoute(machine.index() + 1));
+            previous.active = next.active = machine.count() > 1;
+            addRenderableWidget(previous);
+            addRenderableWidget(next);
+            if (machine.hasOutput()) {
+                output = new AddressEditBox(this, font, x + OUTPUT_X + 4, y + PANEL_HEIGHT + 6, 210 - OUTPUT_X - 8, 10, false);
+                output.setTextColor(0xFFFFFF);
+                output.setMaxLength(AddressFilter.MAX_ADDRESS_LENGTH);
+                output.setValue(machine.route().output());
+                addRenderableWidget(output);
+            }
+        }
+
         setFocused(input);
+    }
+
+    private static final int OUTPUT_X = 60;
+
+    /** Saves this route and opens another of the same machine. */
+    private void switchRoute(int index) {
+        LogisticsNodeMenu.MachineRoute machine = menu.machine;
+        if (machine == null)
+            return;
+        send();
+        PacketDistributor.sendToServer(new RoutePackets.Open(machine.pos(), index));
     }
 
     private void updateModeButton() {
@@ -105,11 +147,19 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
     protected void containerTick() {
         super.containerTick();
         input.tick();
+        if (output != null)
+            output.tick();
         addButton.active = addresses.size() < AddressFilter.MAX_ADDRESSES && !input.getValue().isBlank();
     }
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (output != null && output.isFocused()) {
+            if (keyCode != GLFW.GLFW_KEY_ESCAPE && output.keyPressed(keyCode, scanCode, modifiers))
+                return true;
+            if (keyCode != GLFW.GLFW_KEY_ESCAPE && minecraft.options.keyInventory.matches(keyCode, scanCode))
+                return true;
+        }
         if (input.isFocused()) {
             if ((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) && !input.getValue().isBlank()) {
                 addEntry();
@@ -126,6 +176,14 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        // A Logistics Filter clicked into the ghost slot copies its list and mode too (the menu copies its filter).
+        if (hoveredSlot != null && hoveredSlot == menu.slots.getFirst() && menu.getCarried().is(LogisticsNodes.FILTER.get())) {
+            AddressFilter copied = AddressFilter.of(menu.getCarried());
+            addresses.clear();
+            addresses.addAll(copied.addresses());
+            deny = copied.deny();
+            updateModeButton();
+        }
         int index = hoveredEntry(mouseX, mouseY, true);
         if (index >= 0 && button == 0) {
             addresses.remove(index);
@@ -160,7 +218,9 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         int x = leftPos;
         int y = topPos;
 
-        panel(graphics, x, y, imageWidth, PANEL_HEIGHT);
+        panel(graphics, x, y, imageWidth, panelHeight);
+        if (output != null)
+            graphics.fill(x + OUTPUT_X, y + PANEL_HEIGHT + 2, x + imageWidth - 8, y + PANEL_HEIGHT + 18, FIELD);
         // address box field
         graphics.fill(x + 8, y + 20, x + 156, y + 36, FIELD);
 
@@ -177,7 +237,7 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
 
         // player inventory
         int invX = x + LogisticsNodeMenu.INVENTORY_X;
-        int invY = y + LogisticsNodeMenu.INVENTORY_Y;
+        int invY = y + menu.inventoryY();
         panel(graphics, invX, invY, 176, INVENTORY_H);
         for (int i = 1; i < menu.slots.size(); i++) {
             Slot slot = menu.slots.get(i);
@@ -199,9 +259,21 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 8, 8, 0xFFFFFF, false);
+        if (menu.machine == null)
+            graphics.drawString(font, title, 8, 8, 0xFFFFFF, false);
+        else {
+            // Between the route arrows: which route this is.
+            int left = 26, width = imageWidth - 50 - left;
+            Component name = menu.machine.name();
+            int textWidth = Math.min(font.width(name), width);
+            graphics.drawString(font, font.substrByWidth(name, width).getString(), left + (width - textWidth) / 2, 8,
+                0xFFFFFF, false);
+            if (output != null)
+                graphics.drawString(font, Component.translatable("gui.createevenmorerecipes.routed.output"), 8,
+                    PANEL_HEIGHT + 6, 0xFFFFFF, false);
+        }
         graphics.drawString(font, playerInventoryTitle, LogisticsNodeMenu.INVENTORY_X + 8,
-            LogisticsNodeMenu.INVENTORY_Y + 6, 0x404040, false);
+            menu.inventoryY() + 6, 0x404040, false);
 
         for (int i = 0; i < addresses.size(); i++) {
             int ex = ENTRY_X + (i % 2) * ENTRY_GAP_X;
@@ -231,20 +303,37 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
             graphics.renderTooltip(font, Component.translatable("gui.createevenmorerecipes.logistics_node.remove"), mouseX, mouseY);
         else if (hoveredEntry(mouseX, mouseY, false) >= 0)
             graphics.renderTooltip(font, Component.translatable("gui.createevenmorerecipes.logistics_node.edit"), mouseX, mouseY);
+        else if (output != null && mouseX >= leftPos + OUTPUT_X && mouseX < leftPos + imageWidth - 8
+            && mouseY >= topPos + PANEL_HEIGHT + 2 && mouseY < topPos + PANEL_HEIGHT + 18 && !output.isFocused())
+            graphics.renderComponentTooltip(font, List.of(
+                Component.translatable("gui.createevenmorerecipes.routed.output.tooltip"),
+                Component.translatable("gui.createevenmorerecipes.routed.output.blank").withStyle(ChatFormatting.GRAY)),
+                mouseX, mouseY);
         else
             renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override
     public void removed() {
+        send();
+        super.removed();
+    }
+
+    private void send() {
+        if (sent)
+            return;
+        sent = true;
         // An address typed but never added still counts.
         if (!input.getValue().isBlank())
             addEntry();
         String filterAddress = menu.getFilter().isEmpty() ? "" : PackageItem.getAddress(menu.getFilter());
         AddressFilter result = AddressFilter.of(deny, addresses, filterAddress);
-        PacketDistributor.sendToServer(menu.isHeldFilter()
-            ? LogisticsNodePackets.Configure.forHeld(result)
-            : LogisticsNodePackets.Configure.forLink(menu.lift, menu.connection, result));
-        super.removed();
+        if (menu.machine != null)
+            PacketDistributor.sendToServer(new RoutePackets.Configure(menu.machine.pos(), menu.machine.index(),
+                LaneRoute.of(result, output == null ? "" : output.getValue())));
+        else
+            PacketDistributor.sendToServer(menu.isHeldFilter()
+                ? LogisticsNodePackets.Configure.forHeld(result)
+                : LogisticsNodePackets.Configure.forLink(menu.lift, menu.connection, result));
     }
 }

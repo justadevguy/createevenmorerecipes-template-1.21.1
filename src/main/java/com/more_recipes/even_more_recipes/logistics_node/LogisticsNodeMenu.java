@@ -2,10 +2,14 @@ package com.more_recipes.even_more_recipes.logistics_node;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,11 +21,16 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The container behind the Logistics Node / Logistics Filter screen: the player inventory plus one ghost slot for a
- * Create Package Filter (clicking a filter into it copies it, clicking it empty-handed clears it).
+ * Create Package Filter (clicking a filter into it copies it, clicking it empty-handed clears it; a Logistics Filter
+ * copies its own Package Filter address, and the screen copies its address list).
  * <p>
- * It edits either a node on a chain conveyor link ({@link #lift} and {@link #connection} set) or the Logistics Filter
- * in the player's main hand (both null; that hotbar slot is locked meanwhile). The screen sends the result in
- * {@link LogisticsNodePackets.Configure} when it closes.
+ * It edits one of:
+ * <ul>
+ * <li>a node on a chain conveyor link ({@link #lift} and {@link #connection} set),</li>
+ * <li>one route of a Routed machine ({@link #machine} set), which also has a "send output to" address,</li>
+ * <li>the Logistics Filter in the player's main hand (none set; that hotbar slot is locked meanwhile).</li>
+ * </ul>
+ * The screen sends the result when it closes.
  */
 public class LogisticsNodeMenu extends AbstractContainerMenu {
 
@@ -29,11 +38,35 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
     public static final int FILTER_SLOT_Y = 118;
     public static final int INVENTORY_X = 22;
     public static final int INVENTORY_Y = 144;
+    /** Extra height of the settings panel for a machine route (its output address row). */
+    public static final int MACHINE_EXTRA_HEIGHT = 24;
+
+    private static final byte HELD = 0, LINK = 1, MACHINE = 2;
+
+    /** One route of a Routed machine, as the screen needs it. */
+    public record MachineRoute(BlockPos pos, int index, int count, boolean hasOutput, Component name, LaneRoute route) {
+
+        private void write(RegistryFriendlyByteBuf buf) {
+            buf.writeBlockPos(pos);
+            buf.writeVarInt(index);
+            buf.writeVarInt(count);
+            buf.writeBoolean(hasOutput);
+            ComponentSerialization.STREAM_CODEC.encode(buf, name);
+            LaneRoute.STREAM_CODEC.encode(buf, route);
+        }
+
+        private static MachineRoute read(RegistryFriendlyByteBuf buf) {
+            return new MachineRoute(buf.readBlockPos(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(),
+                ComponentSerialization.STREAM_CODEC.decode(buf), LaneRoute.STREAM_CODEC.decode(buf));
+        }
+    }
 
     @Nullable
     public final BlockPos lift;
     @Nullable
     public final BlockPos connection;
+    @Nullable
+    public final MachineRoute machine;
     /** The settings when the screen opened. */
     public final AddressFilter initial;
     private final Container ghost = new SimpleContainer(1);
@@ -41,9 +74,19 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     public LogisticsNodeMenu(int id, Inventory inventory, @Nullable BlockPos lift, @Nullable BlockPos connection,
                              AddressFilter initial) {
+        this(id, inventory, lift, connection, null, initial);
+    }
+
+    public LogisticsNodeMenu(int id, Inventory inventory, MachineRoute machine) {
+        this(id, inventory, null, null, machine, machine.route().filter());
+    }
+
+    private LogisticsNodeMenu(int id, Inventory inventory, @Nullable BlockPos lift, @Nullable BlockPos connection,
+                              @Nullable MachineRoute machine, AddressFilter initial) {
         super(LogisticsNodes.MENU.get(), id);
         this.lift = lift;
         this.connection = connection;
+        this.machine = machine;
         this.initial = initial;
         ghost.setItem(0, initial.filterStack());
 
@@ -59,23 +102,32 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
             }
         });
 
+        int invY = inventoryY();
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inventory, col + row * 9 + 9, INVENTORY_X + 8 + col * 18, INVENTORY_Y + 18 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, INVENTORY_X + 8 + col * 18, invY + 18 + row * 18));
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inventory, col, INVENTORY_X + 8 + col * 18, INVENTORY_Y + 76));
+            addSlot(new Slot(inventory, col, INVENTORY_X + 8 + col * 18, invY + 76));
 
         heldSlot = isHeldFilter() ? 1 + 27 + inventory.selected : -1;
     }
 
-    /** Whether this edits the Logistics Filter in the main hand rather than a node on a chain. */
+    /** Whether this edits the Logistics Filter in the main hand rather than a node or a machine route. */
     public boolean isHeldFilter() {
-        return lift == null || connection == null;
+        return machine == null && (lift == null || connection == null);
+    }
+
+    /** Top of the player inventory panel. */
+    public int inventoryY() {
+        return machine == null ? INVENTORY_Y : INVENTORY_Y + MACHINE_EXTRA_HEIGHT;
     }
 
     public static LogisticsNodeMenu fromNetwork(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
+        byte kind = buf.readByte();
+        if (kind == MACHINE)
+            return new LogisticsNodeMenu(id, inventory, MachineRoute.read(buf));
         BlockPos lift = null, connection = null;
-        if (buf.readBoolean()) {
+        if (kind == LINK) {
             lift = buf.readBlockPos();
             connection = buf.readBlockPos();
         }
@@ -83,15 +135,20 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
     }
 
     public static void writeLinkData(RegistryFriendlyByteBuf buf, BlockPos lift, BlockPos connection, AddressFilter node) {
-        buf.writeBoolean(true);
+        buf.writeByte(LINK);
         buf.writeBlockPos(lift);
         buf.writeBlockPos(connection);
         AddressFilter.STREAM_CODEC.encode(buf, node);
     }
 
     public static void writeHeldData(RegistryFriendlyByteBuf buf, AddressFilter filter) {
-        buf.writeBoolean(false);
+        buf.writeByte(HELD);
         AddressFilter.STREAM_CODEC.encode(buf, filter);
+    }
+
+    public static void writeMachineData(RegistryFriendlyByteBuf buf, MachineRoute machine) {
+        buf.writeByte(MACHINE);
+        machine.write(buf);
     }
 
     public ItemStack getFilter() {
@@ -110,6 +167,8 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
                 setFilter(ItemStack.EMPTY);
             else if (AddressFilter.isPackageFilter(carried))
                 setFilter(carried);
+            else if (carried.is(LogisticsNodes.FILTER.get()))
+                setFilter(AddressFilter.of(carried).filterStack());
             return;
         }
         // The filter being edited stays in the hand.
@@ -130,6 +189,8 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (machine != null)
+            return RoutedMachines.reachable(player, machine.pos()) != null;
         if (isHeldFilter())
             return player.getMainHandItem().is(LogisticsNodes.FILTER.get());
         return player.level().getBlockEntity(lift) instanceof ChainConveyorBlockEntity be
