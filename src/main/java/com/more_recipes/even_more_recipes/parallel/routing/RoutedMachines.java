@@ -55,7 +55,7 @@ public final class RoutedMachines {
         int route = Math.floorMod(index, machine.routeCount());
         Component title = player.level().getBlockState(pos).getBlock().getName();
         LogisticsNodeMenu.MachineRoute data = new LogisticsNodeMenu.MachineRoute(pos, route, machine.routeCount(),
-            machine.routesOutput(), machine.routeName(route), machine.route(route));
+            machine.routesOutput(), machine.routesResult(), machine.routeName(route), machine.route(route));
         player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new LogisticsNodeMenu(id, inventory, data), title),
             buf -> LogisticsNodeMenu.writeMachineData(buf, data));
     }

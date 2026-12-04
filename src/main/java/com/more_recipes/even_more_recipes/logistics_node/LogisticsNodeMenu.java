@@ -27,7 +27,8 @@ import net.minecraft.world.item.ItemStack;
  * It edits one of:
  * <ul>
  * <li>a node on a chain conveyor link ({@link #lift} and {@link #connection} set),</li>
- * <li>one route of a Routed machine ({@link #machine} set), which also has a "send output to" address,</li>
+ * <li>one route of a Routed machine ({@link #machine} set), which also has a "send output to" address and, on the
+ * Assembly Station, a second ghost slot for the item the lane makes (the last slot),</li>
  * <li>the Logistics Filter in the player's main hand (none set; that hotbar slot is locked meanwhile).</li>
  * </ul>
  * The screen sends the result when it closes.
@@ -36,6 +37,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     public static final int FILTER_SLOT_X = 12;
     public static final int FILTER_SLOT_Y = 118;
+    public static final int RESULT_SLOT_X = 192;
     public static final int INVENTORY_X = 22;
     public static final int INVENTORY_Y = 144;
     /** Extra height of the settings panel for a machine route (its output address row). */
@@ -44,20 +46,22 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
     private static final byte HELD = 0, LINK = 1, MACHINE = 2;
 
     /** One route of a Routed machine, as the screen needs it. */
-    public record MachineRoute(BlockPos pos, int index, int count, boolean hasOutput, Component name, LaneRoute route) {
+    public record MachineRoute(BlockPos pos, int index, int count, boolean hasOutput, boolean hasResult, Component name,
+                               LaneRoute route) {
 
         private void write(RegistryFriendlyByteBuf buf) {
             buf.writeBlockPos(pos);
             buf.writeVarInt(index);
             buf.writeVarInt(count);
             buf.writeBoolean(hasOutput);
+            buf.writeBoolean(hasResult);
             ComponentSerialization.STREAM_CODEC.encode(buf, name);
             LaneRoute.STREAM_CODEC.encode(buf, route);
         }
 
         private static MachineRoute read(RegistryFriendlyByteBuf buf) {
             return new MachineRoute(buf.readBlockPos(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(),
-                ComponentSerialization.STREAM_CODEC.decode(buf), LaneRoute.STREAM_CODEC.decode(buf));
+                buf.readBoolean(), ComponentSerialization.STREAM_CODEC.decode(buf), LaneRoute.STREAM_CODEC.decode(buf));
         }
     }
 
@@ -69,8 +73,10 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
     public final MachineRoute machine;
     /** The settings when the screen opened. */
     public final AddressFilter initial;
-    private final Container ghost = new SimpleContainer(1);
+    private final Container ghost = new SimpleContainer(2);
     private final int heldSlot;
+    /** Index of the result ghost slot, or -1 when the route has no result. */
+    public final int resultSlot;
 
     public LogisticsNodeMenu(int id, Inventory inventory, @Nullable BlockPos lift, @Nullable BlockPos connection,
                              AddressFilter initial) {
@@ -110,6 +116,28 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
             addSlot(new Slot(inventory, col, INVENTORY_X + 8 + col * 18, invY + 76));
 
         heldSlot = isHeldFilter() ? 1 + 27 + inventory.selected : -1;
+
+        if (machine != null && machine.hasResult()) {
+            ghost.setItem(1, new ItemStack(machine.route().result()));
+            resultSlot = slots.size();
+            addSlot(new Slot(ghost, 1, RESULT_SLOT_X, FILTER_SLOT_Y) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return false;
+                }
+
+                @Override
+                public boolean mayPickup(Player player) {
+                    return false;
+                }
+            });
+        } else
+            resultSlot = -1;
+    }
+
+    /** The item the lane makes (machine routes with a result only). */
+    public ItemStack getResult() {
+        return ghost.getItem(1);
     }
 
     /** Whether this edits the Logistics Filter in the main hand rather than a node or a machine route. */
@@ -171,6 +199,11 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
                 setFilter(AddressFilter.of(carried).filterStack());
             return;
         }
+        if (slotId == resultSlot && resultSlot >= 0) {
+            ItemStack carried = getCarried();
+            ghost.setItem(1, carried.isEmpty() ? ItemStack.EMPTY : new ItemStack(carried.getItem()));
+            return;
+        }
         // The filter being edited stays in the hand.
         if (heldSlot >= 0 && (slotId == heldSlot || clickType == ClickType.SWAP && button == heldSlot - 28))
             return;
@@ -179,10 +212,12 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        if (index > 0 && index != heldSlot) {
+        if (index > 0 && index != heldSlot && index != resultSlot) {
             ItemStack stack = slots.get(index).getItem();
             if (AddressFilter.isPackageFilter(stack))
                 setFilter(stack);
+            else if (resultSlot >= 0 && !stack.isEmpty())
+                ghost.setItem(1, new ItemStack(stack.getItem()));
         }
         return ItemStack.EMPTY;
     }

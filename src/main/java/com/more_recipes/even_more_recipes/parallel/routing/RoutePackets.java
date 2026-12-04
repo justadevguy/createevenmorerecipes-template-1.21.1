@@ -9,6 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -58,8 +59,8 @@ public final class RoutePackets {
         if (machine == null || packet.index() < 0 || packet.index() >= machine.routeCount())
             return;
         LaneRoute route = packet.route();
-        if (!machine.routesOutput())
-            route = LaneRoute.of(route.filter(), "");
+        route = LaneRoute.of(route.filter(), machine.routesOutput() ? route.output() : "",
+            machine.routesResult() ? route.result() : Items.AIR);
         machine.setRoute(packet.index(), route);
     }
 

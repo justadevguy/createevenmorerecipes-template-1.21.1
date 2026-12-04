@@ -2,16 +2,20 @@ package com.more_recipes.even_more_recipes.parallel.assembly;
 
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -71,6 +75,22 @@ public class AssemblyStationBlock extends KineticBlock implements IBE<AssemblySt
             inv.setStackInSlot(slot, ItemStack.EMPTY);
         }
         return any;
+    }
+
+    /**
+     * Routed and Compressed: a wrench opens a lane's route, the lane under the click on top (lanes are rows from north
+     * to south), otherwise lane 1.
+     */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (!tier.routed())
+            return super.onWrenched(state, context);
+        int lane = 0;
+        if (context.getClickedFace() == Direction.UP && context.getLevel().getBlockEntity(context.getClickedPos()) instanceof AssemblyStationBlockEntity station) {
+            double z = context.getClickLocation().z - context.getClickedPos().getZ();
+            lane = Mth.clamp((int) (z * station.lanes), 0, station.lanes - 1);
+        }
+        return RoutedMachines.wrench(context, context.getClickedPos(), lane);
     }
 
     @Override

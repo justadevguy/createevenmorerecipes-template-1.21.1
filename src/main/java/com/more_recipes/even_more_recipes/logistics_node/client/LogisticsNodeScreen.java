@@ -22,6 +22,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -232,7 +233,7 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
             graphics.fill(ex, ey, ex + ENTRY_W, ey + ENTRY_H, used ? (hovered ? FIELD_HOVER : FIELD) : 0xFF6B6B6B);
         }
 
-        // ghost filter slot
+        // ghost filter slot (the result slot, if any, is the last slot and drawn with the inventory's)
         slotFrame(graphics, x + LogisticsNodeMenu.FILTER_SLOT_X - 1, y + LogisticsNodeMenu.FILTER_SLOT_Y - 1);
 
         // player inventory
@@ -294,6 +295,17 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
                 ? Component.translatable("gui.createevenmorerecipes.logistics_node.filter.no_address").withStyle(ChatFormatting.GRAY)
                 : Component.literal("#" + filterAddress).withStyle(ChatFormatting.YELLOW);
         graphics.drawString(font, filterLine, labelX, labelY + 10, 0xFFFFFF, false);
+
+        if (menu.resultSlot >= 0) {
+            Component makes = Component.translatable("gui.createevenmorerecipes.routed.result");
+            graphics.drawString(font, makes, LogisticsNodeMenu.RESULT_SLOT_X - 4 - font.width(makes), labelY + 4, 0xFFFFFF, false);
+        }
+    }
+
+    private boolean overResultSlot(int mouseX, int mouseY) {
+        int sx = leftPos + LogisticsNodeMenu.RESULT_SLOT_X, sy = topPos + LogisticsNodeMenu.FILTER_SLOT_Y;
+        return menu.resultSlot >= 0 && menu.getResult().isEmpty() && mouseX >= sx && mouseX < sx + 16 && mouseY >= sy
+            && mouseY < sy + 16;
     }
 
     @Override
@@ -308,6 +320,11 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
             graphics.renderComponentTooltip(font, List.of(
                 Component.translatable("gui.createevenmorerecipes.routed.output.tooltip"),
                 Component.translatable("gui.createevenmorerecipes.routed.output.blank").withStyle(ChatFormatting.GRAY)),
+                mouseX, mouseY);
+        else if (overResultSlot(mouseX, mouseY))
+            graphics.renderComponentTooltip(font, List.of(
+                Component.translatable("gui.createevenmorerecipes.routed.result.tooltip"),
+                Component.translatable("gui.createevenmorerecipes.routed.result.blank").withStyle(ChatFormatting.GRAY)),
                 mouseX, mouseY);
         else
             renderTooltip(graphics, mouseX, mouseY);
@@ -330,7 +347,8 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         AddressFilter result = AddressFilter.of(deny, addresses, filterAddress);
         if (menu.machine != null)
             PacketDistributor.sendToServer(new RoutePackets.Configure(menu.machine.pos(), menu.machine.index(),
-                LaneRoute.of(result, output == null ? "" : output.getValue())));
+                LaneRoute.of(result, output == null ? "" : output.getValue(),
+                    menu.resultSlot >= 0 ? menu.getResult().getItem() : Items.AIR)));
         else
             PacketDistributor.sendToServer(menu.isHeldFilter()
                 ? LogisticsNodePackets.Configure.forHeld(result)

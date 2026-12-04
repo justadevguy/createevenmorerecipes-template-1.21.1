@@ -27,4 +27,9 @@ public interface RoutedMachine {
     default boolean routesOutput() {
         return true;
     }
+
+    /** Whether routes pick the item a lane makes (the Assembly Station's lanes). */
+    default boolean routesResult() {
+        return false;
+    }
 }

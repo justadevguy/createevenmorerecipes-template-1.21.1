@@ -12,8 +12,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The shaft below (when Flywheel is off) and the items being assembled, lying in a square grid on top: 2×2, or 4×4 on
- * the Compressed Assembly Station.
+ * The shaft below (when Flywheel is off) and the items being assembled, lying in a grid on top: 2×2 on the Assembly
+ * Station, one row per lane on the Routed (3×4) and Compressed (3×6) ones, lane 1 at the north edge.
  */
 public class AssemblyStationRenderer extends BottomShaftRenderer<AssemblyStationBlockEntity> {
 
@@ -25,15 +25,17 @@ public class AssemblyStationRenderer extends BottomShaftRenderer<AssemblyStation
     protected void renderSafe(AssemblyStationBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
                               int light, int overlay) {
         super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
-        int side = Math.max(1, (int) Math.round(Math.sqrt(be.workSlots)));
-        float cell = .88f / side;
-        float scale = .7f / side;
+        int columns = be.lanes > 1 ? be.laneSlots : Math.max(1, (int) Math.round(Math.sqrt(be.workSlots)));
+        int rows = be.lanes > 1 ? be.lanes : columns;
+        float cell = .88f / Math.max(columns, rows);
+        float scale = .7f / Math.max(columns, rows);
+        float x0 = .5f - columns * cell / 2, z0 = .5f - rows * cell / 2;
         for (int slot = 0; slot < be.workSlots; slot++) {
             ItemStack item = be.workInv.getStackInSlot(slot);
             if (item.isEmpty())
                 continue;
             ms.pushPose();
-            ms.translate(.06 + (slot % side + .5) * cell, 1 + 1 / 64f, .06 + (slot / side + .5) * cell);
+            ms.translate(x0 + (slot % columns + .5) * cell, 1 + 1 / 64f, z0 + (slot / columns + .5) * cell);
             ms.mulPose(Axis.XP.rotationDegrees(90));
             ms.scale(scale, scale, scale);
             Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, light, overlay, ms,
