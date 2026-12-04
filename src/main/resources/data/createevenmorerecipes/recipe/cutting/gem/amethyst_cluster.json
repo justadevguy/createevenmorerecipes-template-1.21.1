@@ -1,0 +1,18 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:amethyst_cluster"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:amethyst_ore_chunk"
+    },
+    {
+      "id": "createevenmorerecipes:amethyst_ore_chunk",
+      "chance": 0.5
+    }
+  ]
+}

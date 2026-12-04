@@ -1,0 +1,21 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:redstone_ore_chunk"
+    },
+    {
+      "id": "createevenmorerecipes:redstone_ore_chunk",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ]
+}

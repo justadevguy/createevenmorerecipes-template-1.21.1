@@ -1,0 +1,21 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:diamond_ore_chunk"
+    },
+    {
+      "id": "createevenmorerecipes:diamond_ore_chunk",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ]
+}

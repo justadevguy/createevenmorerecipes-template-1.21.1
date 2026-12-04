@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the ore refining recipes under src/main/resources/data/createevenmorerecipes/recipe/<type>/ore/ and
-<type>/refinery/ and <type>/alloy/ (the chemicals and slag blocks of ore_processing/Refinery.java).
+<type>/refinery/, <type>/alloy/ and <type>/gem/ (the chemicals and slag blocks of ore_processing/Refinery.java).
 
 Usage (from the repo root):
 
@@ -39,7 +39,8 @@ MOD = "createevenmorerecipes"
 ORE = "ore"
 REFINERY = "refinery"
 ALLOY = "alloy"
-OWNED_DIRS = (ORE, REFINERY, ALLOY)
+GEM = "gem"
+OWNED_DIRS = (ORE, REFINERY, ALLOY, GEM)
 _written = set()
 
 
@@ -832,6 +833,99 @@ def alloy_molten():
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# Gem line (Stage 7): recipe/<type>/gem/
+# --------------------------------------------------------------------------------------------------------------------
+# Ore block -> chunks (Mechanical Saw) -> grit (Millstone) -> slurry (leach) -> rough gems (Centrifuge, or growth) ->
+# gems (sandpaper polishing, which a Deployer holding sandpaper also does). NO LOOPS: nothing takes a finished or rough
+# gem and makes chunks, grit or slurry (check the whole recipe set when adding a step). Yield per ore block:
+# 1.5 chunks -> 3.375 grit -> 1125 mB slurry -> ~3.4 rough gems (growth: 1 rough + 1000 mB -> 4, the seed loops back).
+# Needs ore BLOCKS (Silk Touch), like Create's own ore crushing.
+
+class Gem:
+    """id, the ore blocks as (block id, stone byproduct or None), the finished gem and the polish multiplier."""
+
+    def __init__(self, id, ores, gem, polish):
+        self.id, self.ores, self.gem, self.polish = id, ores, gem, polish
+        self.chunk = MOD + ":" + id + "_ore_chunk"
+        self.grit = MOD + ":" + id + "_grit"
+        self.rough = MOD + ":rough_" + id
+        self.flawless = MOD + ":flawless_rough_" + id
+        self.slurry = MOD + ":" + id + "_slurry"
+
+
+GEMS = [
+    Gem("diamond", [("diamond_ore", "minecraft:cobblestone"), ("deepslate_diamond_ore", "minecraft:cobbled_deepslate")],
+        "minecraft:diamond", 1),
+    Gem("emerald", [("emerald_ore", "minecraft:cobblestone"), ("deepslate_emerald_ore", "minecraft:cobbled_deepslate")],
+        "minecraft:emerald", 1),
+    Gem("lapis", [("lapis_ore", "minecraft:cobblestone"), ("deepslate_lapis_ore", "minecraft:cobbled_deepslate")],
+        "minecraft:lapis_lazuli", 6),
+    Gem("redstone", [("redstone_ore", "minecraft:cobblestone"), ("deepslate_redstone_ore", "minecraft:cobbled_deepslate")],
+        "minecraft:redstone", 4),
+    Gem("quartz", [("nether_quartz_ore", "minecraft:netherrack")], "minecraft:quartz", 1),
+    Gem("amethyst", [("amethyst_cluster", None)], "minecraft:amethyst_shard", 4),
+]
+
+
+def gwrite(type_, name, obj):
+    write(type_, name, obj, sub=GEM)
+
+
+def gem_line():
+    for g in GEMS:
+        # Cut: an ore block (any of its blocks) -> a chunk, a 50% second chunk and the stone it was in.
+        for block, stone in g.ores:
+            results = [result(g.chunk), result(g.chunk, chance=0.5)]
+            if stone:
+                results.append(result(stone))
+            gwrite("cutting", block, {
+                "type": "create:cutting",
+                "ingredients": [item("minecraft:" + block)],
+                "processing_time": 100,
+                "results": results,
+            })
+        # Mill: chunk -> grit.
+        gwrite("milling", g.id + "_ore_chunk", {
+            "type": "create:milling",
+            "processing_time": 150,
+            "ingredients": [item(g.chunk)],
+            "results": [result(g.grit, count=2), result(g.grit, chance=0.25)],
+        })
+        # Leach (heated): 3 grit + water -> slurry.
+        gwrite("mixing", g.id + "_leaching", {
+            "type": "create:mixing",
+            "heat_requirement": "heated",
+            "ingredients": [item(g.grit)] * 3 + [fluid("minecraft:water", 1000)],
+            "results": [result(g.slurry, amount=1000)],
+        })
+        # Centrifuge: slurry -> rough gems, a rare flawless one, and Tailings.
+        gwrite("centrifuging", g.id, {
+            "type": MOD + ":centrifuging",
+            "processing_time": 300,
+            "ingredients": [fluid(g.slurry, 1000)],
+            "results": [result(g.rough, count=2), result(g.flawless, chance=0.025), result(TAILINGS, amount=250)],
+        })
+        # Grow (superheated): a rough gem is a seed; slurry makes it into four.
+        gwrite("mixing", g.id + "_growth", {
+            "type": "create:mixing",
+            "heat_requirement": "superheated",
+            "ingredients": [item(g.rough), fluid(g.slurry, 1000)],
+            "results": [result(g.rough, count=4)],
+        })
+        # Polish: sandpaper (by hand or in a Deployer). A flawless rough gem gives three times as many.
+        gwrite("sandpaper_polishing", "rough_" + g.id, {
+            "type": "create:sandpaper_polishing",
+            "ingredients": [item(g.rough)],
+            "results": [result(g.gem, count=g.polish) if g.polish > 1 else result(g.gem)],
+        })
+        gwrite("sandpaper_polishing", "flawless_rough_" + g.id, {
+            "type": "create:sandpaper_polishing",
+            "ingredients": [item(g.flawless)],
+            "results": [result(g.gem, count=3 * g.polish)],
+        })
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -873,6 +967,7 @@ def main():
     alloy_slurries()
     alloy_crystals()
     alloy_molten()
+    gem_line()
     deleted = delete_stale()
     print("wrote %d recipes, deleted %d stale files" % (len(_written), deleted))
 

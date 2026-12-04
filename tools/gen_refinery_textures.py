@@ -395,6 +395,137 @@ def write_sludge():
     print("wrote", dest.relative_to(ROOT))
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Gem line (Stage 7): ore chunks, grit, rough gems and flawless rough gems
+# --------------------------------------------------------------------------------------------------------------------
+
+# gem id -> (vanilla item texture, fleck/grit colour, chunk stone ramp)
+STONE_CHUNK = [(0.0, (26, 26, 28)), (0.5, (104, 104, 108)), (1.0, (158, 158, 162))]
+NETHERRACK_CHUNK = [(0.0, (46, 16, 16)), (0.5, (108, 46, 44)), (1.0, (156, 80, 74))]
+CALCITE_CHUNK = [(0.0, (38, 30, 46)), (0.5, (92, 78, 108)), (1.0, (140, 124, 156))]
+GEM_TEXTURES = {
+    "diamond": ("diamond", (74, 237, 217), STONE_CHUNK),
+    "emerald": ("emerald", (23, 221, 98), STONE_CHUNK),
+    "lapis": ("lapis_lazuli", (52, 94, 195), STONE_CHUNK),
+    "redstone": ("redstone", (208, 24, 24), STONE_CHUNK),
+    "quartz": ("quartz", (232, 226, 212), NETHERRACK_CHUNK),
+    "amethyst": ("amethyst_shard", (156, 111, 214), CALCITE_CHUNK),
+}
+# Row -> (first, last) opaque x of the chunk, a chunky lump slightly different from the sludge's.
+CHUNK_ROWS = {2: (7, 10), 3: (5, 11), 4: (3, 12), 5: (2, 13), 6: (2, 13), 7: (1, 13), 8: (2, 14), 9: (2, 14),
+              10: (3, 13), 11: (3, 12), 12: (4, 11), 13: (6, 9)}
+
+
+def _hash(x, y, salt=0):
+    return ((x * 73856093) ^ (y * 19349663) ^ (salt * 83492791)) % 1000
+
+
+def chunk_image(stone_ramp, fleck):
+    """A stone lump lit from the top-left with flecks of the gem's colour (dark, base and light variants)."""
+    def shade(x, y):
+        if y not in CHUNK_ROWS or not CHUNK_ROWS[y][0] <= x <= CHUNK_ROWS[y][1]:
+            return None
+        x0, x1 = CHUNK_ROWS[y]
+        v = 0.5 + 0.22 * (_hash(x, y) / 1000.0 - 0.5)
+        if y == min(CHUNK_ROWS) or (x == x0 and y < 9):
+            v += 0.3
+        if y == max(CHUNK_ROWS) or x == x1 or y + 1 not in CHUNK_ROWS or x > CHUNK_ROWS[y + 1][1]:
+            v -= 0.38
+        return max(0.0, min(1.0, v))
+    img = render(shade, stone_ramp)
+    px = img.load()
+    dark = tuple(round(v * 0.55) for v in fleck)
+    light = tuple(round(v + (255 - v) * 0.55) for v in fleck)
+    for y in range(16):
+        for x in range(16):
+            if px[x, y][3] and 3 <= y <= 12 and 3 <= x <= 12 and _hash(x, y, 5) % 5 == 0:
+                px[x, y] = (light if _hash(x, y, 9) % 3 == 0 else fleck if _hash(x, y, 9) % 3 == 1 else dark) + (255,)
+    return img
+
+
+def grit_image(src, fleck):
+    """Our ore dust's pile and speckle pattern in the gem's colour."""
+    return recolour(src, _alloy_ramp(fleck))
+
+
+def _desaturate(c, amount, grey_blend=0.0, contrast=1.0):
+    lum = round(0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2])
+    out = []
+    for v in c[:3]:
+        v = v + (lum - v) * amount
+        v = 128 + (v - 128) * contrast
+        v = v + (178 - v) * grey_blend
+        out.append(max(0, min(255, round(v))))
+    return tuple(out)
+
+
+def _edge_pixels(img):
+    px = img.load()
+    edge = []
+    for y in range(16):
+        for x in range(16):
+            if px[x, y][3] and any(not (0 <= x + dx < 16 and 0 <= y + dy < 16) or px[x + dx, y + dy][3] == 0
+                                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                edge.append((x, y))
+    return edge
+
+
+def rough_gem(img):
+    """The gem uncut: washed out, clouded with grey patches and chipped around the edge."""
+    img = img.convert("RGBA")
+    out = img.copy()
+    px = out.load()
+    for y in range(16):
+        for x in range(16):
+            p = px[x, y]
+            if p[3]:
+                grey = 0.28 if _hash(x, y, 3) % 4 == 0 else 0.1
+                px[x, y] = _desaturate(p, 0.5, grey, 0.8) + (p[3],)
+    for x, y in _edge_pixels(img):
+        if _hash(x, y, 7) < 260:
+            px[x, y] = (0, 0, 0, 0)
+    return out
+
+
+def flawless_rough_gem(img):
+    """Cleaner and brighter than the rough gem, barely chipped, with white sparkles."""
+    img = img.convert("RGBA")
+    out = img.copy()
+    px = out.load()
+    for y in range(16):
+        for x in range(16):
+            p = px[x, y]
+            if p[3]:
+                px[x, y] = _desaturate(p, 0.2, 0.0, 1.05) + (p[3],)
+                px[x, y] = _lift(px[x, y], 0.14, 1.0) + (p[3],)
+    for x, y in _edge_pixels(img):
+        if _hash(x, y, 7) < 90:
+            px[x, y] = (0, 0, 0, 0)
+    # Sparkles on the brightest pixels, spread apart.
+    lit = sorted(((luminance(px[x, y]), y, x) for y in range(16) for x in range(16) if px[x, y][3]), reverse=True)
+    picks = []
+    for _, y, x in lit:
+        if all(abs(x - a) + abs(y - b) >= 4 for a, b in picks):
+            picks.append((x, y))
+        if len(picks) == 3:
+            break
+    for x, y in picks:
+        px[x, y] = (255, 255, 255, 255)
+    return out
+
+
+def write_gems(mc):
+    ore_dust = Image.open(ASSETS / "item/iron_ore_dust.png")
+    for gem, (source, fleck, stone) in GEM_TEXTURES.items():
+        base = Image.open(io.BytesIO(mc.read("assets/minecraft/textures/item/" + source + ".png")))
+        outs = {gem + "_ore_chunk": chunk_image(stone, fleck), gem + "_grit": grit_image(ore_dust, fleck),
+                "rough_" + gem: rough_gem(base), "flawless_rough_" + gem: flawless_rough_gem(base)}
+        for name, img in outs.items():
+            dest = ASSETS / "item" / (name + ".png")
+            img.save(dest)
+            print("wrote", dest.relative_to(ROOT))
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
@@ -412,6 +543,7 @@ def main():
             recolour(img, t.ramp, t.speckle).save(dest)
             print("wrote", dest.relative_to(ROOT))
         write_molten(mc)
+        write_gems(mc)
     for d in DRAWN:
         dest = ASSETS / d.out
         dest.parent.mkdir(parents=True, exist_ok=True)

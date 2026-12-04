@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:amethyst_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_amethyst",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:flawless_rough_amethyst",
+      "chance": 0.025
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 250
+    }
+  ]
+}

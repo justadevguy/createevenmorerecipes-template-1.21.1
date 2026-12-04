@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:emerald_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_emerald",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:flawless_rough_emerald",
+      "chance": 0.025
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 250
+    }
+  ]
+}
