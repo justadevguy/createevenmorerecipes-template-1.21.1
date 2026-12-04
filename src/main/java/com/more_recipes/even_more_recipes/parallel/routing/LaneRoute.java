@@ -5,8 +5,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.more_recipes.even_more_recipes.logistics_node.AddressFilter;
 import com.simibubi.create.content.logistics.box.PackageItem;
 
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
@@ -32,7 +32,7 @@ public record LaneRoute(AddressFilter filter, String output, Item result) {
         BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("result", Items.AIR).forGetter(LaneRoute::result)
     ).apply(i, LaneRoute::of));
 
-    public static final StreamCodec<ByteBuf, LaneRoute> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, LaneRoute> STREAM_CODEC = StreamCodec.composite(
         AddressFilter.STREAM_CODEC, LaneRoute::filter,
         ByteBufCodecs.stringUtf8(AddressFilter.MAX_ADDRESS_LENGTH * 4), LaneRoute::output,
         ByteBufCodecs.idMapper(BuiltInRegistries.ITEM), LaneRoute::result,

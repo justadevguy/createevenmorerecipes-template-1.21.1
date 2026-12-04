@@ -37,6 +37,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     public static final int FILTER_SLOT_X = 12;
     public static final int FILTER_SLOT_Y = 118;
+    public static final int CONTENTS_SLOT_X = 118;
     public static final int RESULT_SLOT_X = 192;
     public static final int INVENTORY_X = 22;
     public static final int INVENTORY_Y = 144;
@@ -73,7 +74,8 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
     public final MachineRoute machine;
     /** The settings when the screen opened. */
     public final AddressFilter initial;
-    private final Container ghost = new SimpleContainer(2);
+    /** Package Filter, Smart node contents, Assembly Station lane result. */
+    private final Container ghost = new SimpleContainer(3);
     private final int heldSlot;
     /** Index of the result ghost slot, or -1 when the route has no result. */
     public final int resultSlot;
@@ -95,6 +97,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
         this.machine = machine;
         this.initial = initial;
         ghost.setItem(0, initial.filterStack());
+        ghost.setItem(1, initial.contents());
 
         addSlot(new Slot(ghost, 0, FILTER_SLOT_X, FILTER_SLOT_Y) {
             @Override
@@ -108,6 +111,23 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
             }
         });
 
+        addSlot(new Slot(ghost, 1, CONTENTS_SLOT_X, FILTER_SLOT_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+
+            @Override
+            public boolean mayPickup(Player player) {
+                return false;
+            }
+
+            @Override
+            public boolean isActive() {
+                return initial.smart();
+            }
+        });
+
         int invY = inventoryY();
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
@@ -115,12 +135,12 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
         for (int col = 0; col < 9; col++)
             addSlot(new Slot(inventory, col, INVENTORY_X + 8 + col * 18, invY + 76));
 
-        heldSlot = isHeldFilter() ? 1 + 27 + inventory.selected : -1;
+        heldSlot = isHeldFilter() ? GHOST_SLOTS + 27 + inventory.selected : -1;
 
         if (machine != null && machine.hasResult()) {
-            ghost.setItem(1, new ItemStack(machine.route().result()));
+            ghost.setItem(2, new ItemStack(machine.route().result()));
             resultSlot = slots.size();
-            addSlot(new Slot(ghost, 1, RESULT_SLOT_X, FILTER_SLOT_Y) {
+            addSlot(new Slot(ghost, 2, RESULT_SLOT_X, FILTER_SLOT_Y) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -137,7 +157,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     /** The item the lane makes (machine routes with a result only). */
     public ItemStack getResult() {
-        return ghost.getItem(1);
+        return ghost.getItem(2);
     }
 
     /** Whether this edits the Logistics Filter in the main hand rather than a node or a machine route. */
@@ -179,6 +199,14 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
         machine.write(buf);
     }
 
+    /** Ghost slots before the player inventory (the result slot, if any, comes after it). */
+    private static final int GHOST_SLOTS = 2;
+
+    /** The Smart node's contents filter. */
+    public ItemStack getContents() {
+        return ghost.getItem(1);
+    }
+
     public ItemStack getFilter() {
         return ghost.getItem(0);
     }
@@ -201,23 +229,30 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
         }
         if (slotId == resultSlot && resultSlot >= 0) {
             ItemStack carried = getCarried();
-            ghost.setItem(1, carried.isEmpty() ? ItemStack.EMPTY : new ItemStack(carried.getItem()));
+            ghost.setItem(2, carried.isEmpty() ? ItemStack.EMPTY : new ItemStack(carried.getItem()));
+            return;
+        }
+        if (slotId == 1) {
+            if (initial.smart())
+                ghost.setItem(1, getCarried().isEmpty() ? ItemStack.EMPTY : getCarried().copyWithCount(1));
             return;
         }
         // The filter being edited stays in the hand.
-        if (heldSlot >= 0 && (slotId == heldSlot || clickType == ClickType.SWAP && button == heldSlot - 28))
+        if (heldSlot >= 0 && (slotId == heldSlot || clickType == ClickType.SWAP && button == heldSlot - GHOST_SLOTS - 27))
             return;
         super.clicked(slotId, button, clickType, player);
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        if (index > 0 && index != heldSlot && index != resultSlot) {
+        if (index >= GHOST_SLOTS && index != heldSlot && index != resultSlot) {
             ItemStack stack = slots.get(index).getItem();
             if (AddressFilter.isPackageFilter(stack))
                 setFilter(stack);
             else if (resultSlot >= 0 && !stack.isEmpty())
-                ghost.setItem(1, new ItemStack(stack.getItem()));
+                ghost.setItem(2, new ItemStack(stack.getItem()));
+            else if (initial.smart() && !stack.isEmpty())
+                ghost.setItem(1, stack.copyWithCount(1));
         }
         return ItemStack.EMPTY;
     }
@@ -230,6 +265,6 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
             return player.getMainHandItem().is(LogisticsNodes.FILTER.get());
         return player.level().getBlockEntity(lift) instanceof ChainConveyorBlockEntity be
             && be.connections.contains(connection)
-            && LogisticsNodes.distanceToLinkSqr(player.getEyePosition(), lift, connection) <= LogisticsNodes.REACH_SQR;
+            && LogisticsNodes.inReach(player, lift, connection);
     }
 }

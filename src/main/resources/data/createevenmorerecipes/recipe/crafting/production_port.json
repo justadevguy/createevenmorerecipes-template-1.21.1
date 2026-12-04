@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SPS",
+    " N "
+  ],
+  "key": {
+    "G": {
+      "item": "create:factory_gauge"
+    },
+    "S": {
+      "tag": "c:plates/blazesteel"
+    },
+    "P": {
+      "item": "createevenmorerecipes:compressed_packager"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:production_port"
+  }
+}

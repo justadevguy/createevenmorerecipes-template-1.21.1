@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.logistics_node.client;
 
+import com.simibubi.create.foundation.gui.widget.Label;
+import com.simibubi.create.foundation.gui.widget.ScrollInput;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,6 +66,8 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
     private boolean sent;
     private IconButton addButton;
     private IconButton modeButton;
+    private int cost;
+    private Label costLabel;
 
     public LogisticsNodeScreen(LogisticsNodeMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -71,6 +76,7 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         panelHeight = PANEL_HEIGHT + menu.inventoryY() - LogisticsNodeMenu.INVENTORY_Y;
         addresses.addAll(menu.initial.addresses());
         deny = menu.initial.deny();
+        cost = menu.initial.cost();
     }
 
     @Override
@@ -113,6 +119,21 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
                 output.setValue(machine.route().output());
                 addRenderableWidget(output);
             }
+        }
+
+        if (menu.initial.smart()) {
+            costLabel = new Label(x + 126, y + 6, Component.empty()).withShadow();
+            addRenderableWidget(costLabel);
+            ScrollInput costInput = new ScrollInput(x + 122, y + 3, 64, 14)
+                .withRange(0, AddressFilter.MAX_COST + 1)
+                .titled(Component.translatable("gui.createevenmorerecipes.logistics_node.cost.title"))
+                .addHint(Component.translatable("gui.createevenmorerecipes.logistics_node.cost.hint"))
+                .format(value -> Component.translatable("gui.createevenmorerecipes.logistics_node.cost", value))
+                .calling(value -> cost = value)
+                .writingTo(costLabel);
+            costInput.setState(cost);
+            costInput.onChanged();
+            addRenderableWidget(costInput);
         }
 
         setFocused(input);
@@ -236,11 +257,16 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         // ghost filter slot (the result slot, if any, is the last slot and drawn with the inventory's)
         slotFrame(graphics, x + LogisticsNodeMenu.FILTER_SLOT_X - 1, y + LogisticsNodeMenu.FILTER_SLOT_Y - 1);
 
+        if (menu.initial.smart()) {
+            graphics.fill(x + 120, y + 3, x + 186, y + 17, FIELD);
+            slotFrame(graphics, x + LogisticsNodeMenu.CONTENTS_SLOT_X - 1, y + LogisticsNodeMenu.FILTER_SLOT_Y - 1);
+        }
+
         // player inventory
         int invX = x + LogisticsNodeMenu.INVENTORY_X;
         int invY = y + menu.inventoryY();
         panel(graphics, invX, invY, 176, INVENTORY_H);
-        for (int i = 1; i < menu.slots.size(); i++) {
+        for (int i = 2; i < menu.slots.size(); i++) {
             Slot slot = menu.slots.get(i);
             slotFrame(graphics, x + slot.x - 1, y + slot.y - 1);
         }
@@ -296,6 +322,15 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
                 : Component.literal("#" + filterAddress).withStyle(ChatFormatting.YELLOW);
         graphics.drawString(font, filterLine, labelX, labelY + 10, 0xFFFFFF, false);
 
+        if (menu.initial.smart()) {
+            int contentsX = LogisticsNodeMenu.CONTENTS_SLOT_X + 22;
+            graphics.drawString(font, Component.translatable("gui.createevenmorerecipes.logistics_node.contents"), contentsX, labelY, 0xFFFFFF, false);
+            Component contentsLine = menu.getContents().isEmpty()
+                ? Component.translatable("gui.createevenmorerecipes.logistics_node.contents.any").withStyle(ChatFormatting.GRAY)
+                : Component.literal(font.plainSubstrByWidth(menu.getContents().getHoverName().getString(), 76)).withStyle(ChatFormatting.AQUA);
+            graphics.drawString(font, contentsLine, contentsX, labelY + 10, 0xFFFFFF, false);
+        }
+
         if (menu.resultSlot >= 0) {
             Component makes = Component.translatable("gui.createevenmorerecipes.routed.result");
             graphics.drawString(font, makes, LogisticsNodeMenu.RESULT_SLOT_X - 4 - font.width(makes), labelY + 4, 0xFFFFFF, false);
@@ -344,7 +379,7 @@ public class LogisticsNodeScreen extends AbstractContainerScreen<LogisticsNodeMe
         if (!input.getValue().isBlank())
             addEntry();
         String filterAddress = menu.getFilter().isEmpty() ? "" : PackageItem.getAddress(menu.getFilter());
-        AddressFilter result = AddressFilter.of(deny, addresses, filterAddress);
+        AddressFilter result = AddressFilter.of(deny, addresses, filterAddress, menu.initial.smart(), menu.getContents(), cost);
         if (menu.machine != null)
             PacketDistributor.sendToServer(new RoutePackets.Configure(menu.machine.pos(), menu.machine.index(),
                 LaneRoute.of(result, output == null ? "" : output.getValue(),

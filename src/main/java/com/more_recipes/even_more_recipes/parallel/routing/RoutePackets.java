@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -30,7 +31,7 @@ public final class RoutePackets {
     /** The screen of route {@code index} of the machine at {@code pos} closed with these settings. */
     public record Configure(BlockPos pos, int index, LaneRoute route) implements CustomPacketPayload {
         public static final Type<Configure> TYPE = new Type<>(id("route_configure"));
-        public static final StreamCodec<FriendlyByteBuf, Configure> CODEC = StreamCodec.composite(
+        public static final StreamCodec<RegistryFriendlyByteBuf, Configure> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, Configure::pos, ByteBufCodecs.VAR_INT, Configure::index,
             LaneRoute.STREAM_CODEC, Configure::route, Configure::new);
 

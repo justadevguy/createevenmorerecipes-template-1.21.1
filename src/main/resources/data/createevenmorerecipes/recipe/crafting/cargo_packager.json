@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/blazesteel"
+    },
+    "X": {
+      "item": "createevenmorerecipes:compressed_packager"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cargo_packager"
+  }
+}

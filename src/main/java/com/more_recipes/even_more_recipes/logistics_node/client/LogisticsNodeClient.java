@@ -10,6 +10,10 @@ import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorInteractionHandler;
 
+import dev.ryanhcode.sable.companion.ClientSubLevelAccess;
+import dev.ryanhcode.sable.companion.SableCompanion;
+import dev.ryanhcode.sable.companion.math.Pose3dc;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -27,6 +31,9 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import org.joml.Quaternionf;
+import org.joml.Vector3dc;
+
 /** Client side of the Logistics Node: clicking chains with it, drawing nodes on chains, and its screen. */
 public final class LogisticsNodeClient {
 
@@ -43,7 +50,7 @@ public final class LogisticsNodeClient {
 
     public static boolean holdingNode() {
         LocalPlayer player = Minecraft.getInstance().player;
-        return player != null && player.getMainHandItem().is(LogisticsNodes.ITEM.get());
+        return player != null && LogisticsNodes.isNode(player.getMainHandItem());
     }
 
     /**
@@ -76,9 +83,11 @@ public final class LogisticsNodeClient {
             return;
 
         Vec3 camera = event.getCamera().getPosition();
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         PoseStack ms = event.getPoseStack();
         MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
-        ItemStack stack = new ItemStack(LogisticsNodes.ITEM.get());
+        ItemStack plain = new ItemStack(LogisticsNodes.ITEM.get());
+        ItemStack smart = new ItemStack(LogisticsNodes.SMART_ITEM.get());
         boolean drew = false;
 
         for (BlockPos pos : ChainConveyorInteractionHandler.loadedChains.get(level).asMap().keySet()) {
@@ -87,7 +96,9 @@ public final class LogisticsNodeClient {
             Map<BlockPos, AddressFilter> nodes = LogisticsNodes.nodes(be);
             if (nodes.isEmpty())
                 continue;
-            for (BlockPos connection : nodes.keySet()) {
+            for (Map.Entry<BlockPos, AddressFilter> node : nodes.entrySet()) {
+                BlockPos connection = node.getKey();
+                ItemStack stack = node.getValue().smart() ? smart : plain;
                 // Both ends hold the node: draw it from the end whose offset points "up" the ordering,
                 // unless the other end isn't there to draw it.
                 ChainConveyorBlockEntity other = LogisticsNodes.other(be, connection);
@@ -101,7 +112,21 @@ public final class LogisticsNodeClient {
                 float pitch = (float) Math.toDegrees(Math.atan2(connection.getY(), horizontal));
 
                 ms.pushPose();
-                ms.translate(center.x - camera.x, center.y - camera.y, center.z - camera.z);
+                ClientSubLevelAccess subLevel = SableCompanion.INSTANCE.getContainingClient(pos);
+                if (subLevel == null) {
+                    ms.translate(center.x - camera.x, center.y - camera.y, center.z - camera.z);
+                } else {
+                    // On a Sable sub-level the chain sits in its plot: draw through the sub-level's pose.
+                    // Subtract in doubles first, since plot coordinates are too large for float precision.
+                    Pose3dc pose = subLevel.renderPose(partialTick);
+                    Vector3dc origin = pose.position();
+                    Vector3dc pivot = pose.rotationPoint();
+                    Vector3dc scale = pose.scale();
+                    ms.translate(origin.x() - camera.x, origin.y() - camera.y, origin.z() - camera.z);
+                    ms.mulPose(new Quaternionf(pose.orientation()));
+                    ms.scale((float) scale.x(), (float) scale.y(), (float) scale.z());
+                    ms.translate(center.x - pivot.x(), center.y - pivot.y(), center.z - pivot.z());
+                }
                 ms.mulPose(Axis.YP.rotationDegrees(yaw));
                 ms.mulPose(Axis.XP.rotationDegrees(-pitch));
                 int light = LevelRenderer.getLightColor(level, BlockPos.containing(center));

@@ -51,6 +51,14 @@ repositories {
         forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
         filter { includeGroup 'curse.maven' }
     }
+    exclusiveContent {
+        // Sable (sub-level physics) and Sable Companion, its optional-compat API
+        forRepository { maven { name = 'RyanHCode'; url = 'https://maven.ryanhcode.dev/releases' } }
+        filter {
+            includeGroup 'dev.ryanhcode.sable'
+            includeGroup 'dev.ryanhcode.sable-companion'
+        }
+    }
 }
 
 base {
@@ -152,6 +160,19 @@ dependencies {
     // the file ID pins the exact jar (tacz-neoforge-1.21.1-<version>.jar).
     implementation "curse.maven:timeless-and-classics-zero-1028108:${tacz_file_id}"
 
+    // Sable Companion (MIT): Sable's optional-compat API, jar-in-jar'd. Its default implementation
+    // answers "no sub-levels" when Sable is absent; Sable overrides it when installed.
+    jarJar(implementation("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")) {
+        version { prefer sable_companion_version }
+    }
+
+    // Sable itself is optional and never published as a dependency. Run the dev client/server with it
+    // with -Pwith_sable=true (or set with_sable=true in gradle.properties).
+    if (project.findProperty('with_sable') == 'true') {
+        // Not transitive: the jar embeds Veil and its other libraries.
+        localRuntime("dev.ryanhcode.sable:sable-neoforge-1.21.1:${sable_version}") { transitive = false }
+    }
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -190,6 +211,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             create_version_range   : create_version_range,
             jei_version_range      : jei_version_range,
             tacz_version_range     : tacz_version_range,
+            sable_version_range    : sable_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

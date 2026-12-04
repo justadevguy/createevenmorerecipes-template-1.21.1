@@ -6,7 +6,7 @@ import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockE
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/** Create's frogport with its own block entity type (reach: {@link CompressedFrogport#RANGE}). */
+/** Create's frogport with its own block entity type and a longer reach ({@link #reach()}). */
 public class CompressedFrogportBlock extends FrogportBlock {
 
     public CompressedFrogportBlock(Properties properties) {
@@ -16,5 +16,10 @@ public class CompressedFrogportBlock extends FrogportBlock {
     @Override
     public BlockEntityType<? extends FrogportBlockEntity> getBlockEntityType() {
         return CreateEvenMoreRecipes.COMPRESSED_FROGPORT_BE.get();
+    }
+
+    /** How far in blocks the frogport may be placed from its target. */
+    public int reach() {
+        return CompressedFrogport.RANGE;
     }
 }
