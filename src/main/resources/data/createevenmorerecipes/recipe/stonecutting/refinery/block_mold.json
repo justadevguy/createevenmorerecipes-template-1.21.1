@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:smooth_slag"
+  },
+  "result": {
+    "id": "createevenmorerecipes:block_mold",
+    "count": 1
+  }
+}

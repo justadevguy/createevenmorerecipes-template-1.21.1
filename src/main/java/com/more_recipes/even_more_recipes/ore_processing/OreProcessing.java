@@ -40,6 +40,9 @@ public final class OreProcessing {
                          DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing,
                          int tint) {}
 
+    /** Molten metals made by {@link #molten(String, int)}; the client renders these with the molten textures. */
+    private static final List<Slurry> MOLTEN_FLUIDS = new ArrayList<>();
+    private static final Map<OreMetal, Slurry> MOLTEN = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, DeferredItem<Item>> DUSTS = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, DeferredItem<Item>> CRYSTALS = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, Slurry> DIRTY = new EnumMap<>(OreMetal.class);
@@ -63,6 +66,7 @@ public final class OreProcessing {
             FLAWLESS_CRYSTALS.put(m,
                 CreateEvenMoreRecipes.ITEMS.registerSimpleItem("flawless_" + m.id + "_crystal", props));
             PURE.put(m, slurry("pure_" + m.id + "_slurry", m.pureColor, m.hot()));
+            MOLTEN.put(m, molten("molten_" + m.id, m.moltenColor));
         }
     }
 
@@ -73,12 +77,26 @@ public final class OreProcessing {
      * its tint (ARGB) is applied to the shared slurry textures (see OreProcessingClient#registerTinted).
      */
     public static Slurry slurry(String id, int tint, boolean hot) {
+        return register(id, tint, 1800, 3000, hot ? 1300 : 300, hot ? 10 : 0);
+    }
+
+    /**
+     * Registers a molten metal: a bucketless, blockless hot fluid that glows. Used for every {@link OreMetal} and
+     * for other metals (Bronze, Steel) by id; the client draws these with the molten textures.
+     */
+    public static Slurry molten(String id, int tint) {
+        Slurry fluid = register(id, tint, 3000, 6000, 1500, 15);
+        MOLTEN_FLUIDS.add(fluid);
+        return fluid;
+    }
+
+    private static Slurry register(String id, int tint, int density, int viscosity, int temperature, int light) {
         DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(id, () -> new FluidType(
             FluidType.Properties.create()
-                .density(1800)
-                .viscosity(3000)
-                .temperature(hot ? 1300 : 300)
-                .lightLevel(hot ? 10 : 0)
+                .density(density)
+                .viscosity(viscosity)
+                .temperature(temperature)
+                .lightLevel(light)
                 .canConvertToSource(false)
                 .canDrown(true)
                 .canSwim(false)));
@@ -118,6 +136,16 @@ public final class OreProcessing {
 
     public static Slurry pureSlurry(OreMetal m) {
         return PURE.get(m);
+    }
+
+    /** The molten fluid of an ore line metal (id {@code molten_<id>}). */
+    public static Slurry molten(OreMetal m) {
+        return MOLTEN.get(m);
+    }
+
+    /** Every molten metal registered through {@link #molten(String, int)}. */
+    public static List<Slurry> allMolten() {
+        return MOLTEN_FLUIDS;
     }
 
     public static List<Slurry> allSlurries() {
@@ -166,7 +194,7 @@ public final class OreProcessing {
         List<FluidStack> fluids = new ArrayList<>();
         for (OreMetal m : OreMetal.values())
             if (m.hidden())
-                for (Slurry s : List.of(dirtySlurry(m), cleanSlurry(m), pureSlurry(m))) {
+                for (Slurry s : List.of(dirtySlurry(m), cleanSlurry(m), pureSlurry(m), molten(m))) {
                     fluids.add(new FluidStack(s.source().get(), FluidType.BUCKET_VOLUME));
                     fluids.add(new FluidStack(s.flowing().get(), FluidType.BUCKET_VOLUME));
                 }

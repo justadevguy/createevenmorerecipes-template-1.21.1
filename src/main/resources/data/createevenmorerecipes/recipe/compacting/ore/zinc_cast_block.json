@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:block_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_zinc",
+      "amount": 810
+    }
+  ],
+  "results": [
+    {
+      "id": "create:zinc_block"
+    },
+    {
+      "id": "createevenmorerecipes:block_mold"
+    }
+  ]
+}

@@ -68,13 +68,16 @@ class Metal:
     pure_melt / pure_flux   chance of a second ingot from a Pure Crystal in Bulk Melting / Fluxing
     flawless_melt   (ingot count, chance of one more) from a Flawless Crystal in Bulk Melting
     flawless_flux   ingot count from a Flawless Crystal in Bulk Fluxing
+    molten      (mB of molten metal from a Pure Crystal, from a Flawless Crystal); 90 mB is one ingot
+    casts       {shape: item id} of what the molds make; modded metals only cast ingots (see METALS)
     """
 
     def __init__(self, id, *, ingot=None, ingots=None, modded=False, crushed=None, mill_extra=0.5,
                  leach=(3, "minecraft:water", 1000, "heated"), leach_extra=("minecraft:gravel", 0.25),
                  flux_item=None, byproducts=(), slurry_mb=250, grow=(500, 4),
                  melt_chance=0.25, flux_chance=0.5, trace=None, trace_fallback=None, dissolve_tailings=50,
-                 pure_melt=0.5, pure_flux=0.75, flawless_melt=(2, 0.5), flawless_flux=3):
+                 pure_melt=0.5, pure_flux=0.75, flawless_melt=(2, 0.5), flawless_flux=3,
+                 molten=(180, 270), casts=None):
         self.id = id
         self.ingot = ingot
         self.ingots = ingots
@@ -96,6 +99,8 @@ class Metal:
         self.pure_flux = pure_flux
         self.flawless_melt = flawless_melt
         self.flawless_flux = flawless_flux
+        self.molten_mb = molten
+        self.casts = casts
 
     @property
     def dust(self):
@@ -125,6 +130,10 @@ class Metal:
     def flawless_crystal(self):
         return MOD + ":flawless_" + self.id + "_crystal"
 
+    @property
+    def molten(self):
+        return MOD + ":molten_" + self.id
+
     def ingot_variants(self):
         """(file name suffix, mod id or None, ingot item id) for every ingot recipe of this metal."""
         if self.ingots:
@@ -134,12 +143,19 @@ class Metal:
 
 METALS = [
     Metal("iron", ingot="minecraft:iron_ingot", trace="nickel", trace_fallback="copper",
+          casts={"ingot": "minecraft:iron_ingot", "nugget": "minecraft:iron_nugget", "sheet": "create:iron_sheet",
+                 "block": "minecraft:iron_block"},
           byproducts=(("minecraft:redstone", None, None), ("minecraft:redstone", None, 0.5))),
     Metal("copper", ingot="minecraft:copper_ingot", trace="gold",
+          casts={"ingot": "minecraft:copper_ingot", "nugget": "create:copper_nugget", "sheet": "create:copper_sheet",
+                 "block": "minecraft:copper_block"},
           byproducts=(("minecraft:clay_ball", 2, None), ("minecraft:lapis_lazuli", None, 0.25))),
     Metal("gold", ingot="minecraft:gold_ingot", trace="silver", trace_fallback="copper",
+          casts={"ingot": "minecraft:gold_ingot", "nugget": "minecraft:gold_nugget", "sheet": "create:golden_sheet",
+                 "block": "minecraft:gold_block"},
           byproducts=(("minecraft:quartz", None, None), ("minecraft:quartz", None, 0.5))),
     Metal("zinc", ingot="create:zinc_ingot", trace="lead", trace_fallback="iron",
+          casts={"ingot": "create:zinc_ingot", "nugget": "create:zinc_nugget", "block": "create:zinc_block"},
           byproducts=(("minecraft:gunpowder", None, None), ("minecraft:gunpowder", None, 0.25))),
     # Netherite: starts from crushed ancient debris, leaches in lava at superheat, clarifies with blaze powder, and
     # uses flatter numbers. Its ingot is netherite scrap.
@@ -148,7 +164,8 @@ METALS = [
           flux_item={"item": "minecraft:blaze_powder"},
           byproducts=(("minecraft:gold_nugget", 3, None), ("minecraft:quartz", None, 0.25)),
           slurry_mb=400, grow=(600, 3), melt_chance=0.1, flux_chance=0.25,
-          trace="gold", dissolve_tailings=100, pure_melt=0.2, pure_flux=0.35, flawless_melt=(1, 0.5), flawless_flux=2),
+          trace="gold", dissolve_tailings=100, pure_melt=0.2, pure_flux=0.35, flawless_melt=(1, 0.5), flawless_flux=2,
+          molten=(135, 180), casts={"ingot": "minecraft:netherite_scrap"}),
     # Modded metals: gated on c:raw_materials/<id>, ingot ids from Create's own blasting/*_compat_* recipes.
     Metal("tin", modded=True, trace="iron",
           ingots={"ic2": "ic2:ingot_tin", "mekanism": "mekanism:ingot_tin", "thermal": "thermal:tin_ingot"},
@@ -405,6 +422,62 @@ def finish_pure(m):
     bulk(m, "fluxing", None, m.flawless_crystal, m.flawless_flux)
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Molten metals and casting (Stage 4)
+# --------------------------------------------------------------------------------------------------------------------
+
+MOLTEN_BLAZE = MOD + ":molten_blaze"
+MOLTEN_BLAZE_MB = 50
+INGOT_MB = 90
+# shape -> (mB of molten metal per cast, mold item)
+SHAPES = {
+    "ingot": (90, MOD + ":ingot_mold"),
+    "nugget": (10, MOD + ":nugget_mold"),
+    "sheet": (90, MOD + ":sheet_mold"),
+    "block": (810, MOD + ":block_mold"),
+}
+
+
+def melt_to_molten(m):
+    """mixing (superheated): Pure / Flawless Crystal + a little Molten Blaze -> molten metal."""
+    pure_mb, flawless_mb = m.molten_mb
+    for source, name, mb in ((m.pure_crystal, "_molten", pure_mb), (m.flawless_crystal, "_molten_flawless", flawless_mb)):
+        write("mixing", m.id + name, with_cond(cond(m), {
+            "type": "create:mixing",
+            "heat_requirement": "superheated",
+            "ingredients": [item(source), fluid(MOLTEN_BLAZE, MOLTEN_BLAZE_MB)],
+            "results": [result(m.molten, amount=mb)],
+        }))
+
+
+def remelt(m):
+    """mixing (superheated): an ingot back into molten metal, 1:1, so ingots can be cast into other shapes."""
+    ingredient = item(m.ingot) if m.ingot == "minecraft:netherite_scrap" else {"tag": "c:ingots/" + m.id}
+    write("mixing", m.id + "_remelt", with_cond(cond(m), {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [ingredient],
+        "results": [result(m.molten, amount=INGOT_MB)],
+    }))
+
+
+def cast(m):
+    """compacting (a basin under a press, no heat): mold + molten metal -> product + the mold back.
+    Modded metals only cast ingots, one recipe per mod (the same ingot ids as their other recipes)."""
+    if m.casts:
+        shapes = [(shape, [("", None, product)]) for shape, product in m.casts.items()]
+    else:
+        shapes = [("ingot", m.ingot_variants())]
+    for shape, variants in shapes:
+        mb, mold = SHAPES[shape]
+        for suffix, mod, product in variants:
+            write("compacting", m.id + "_cast_" + shape + suffix, with_cond(cond(m, mod), {
+                "type": "create:compacting",
+                "ingredients": [item(mold), fluid(m.molten, mb)],
+                "results": [result(product), result(mold)],
+            }))
+
+
 def one_offs():
     """Recipes that don't belong to a metal's ladder."""
     # Ancient debris is crushed (Crushing Wheels only) into the netherite line's crushed ore.
@@ -503,6 +576,12 @@ def refinery_chemicals():
     })
 
 
+def refinery_molds():
+    """Stonecutting: Smooth Slag -> one of each casting mold."""
+    for shape, (mb, mold) in SHAPES.items():
+        rwrite("stonecutting", shape + "_mold", stonecutting(MOD + ":smooth_slag", mold, 1))
+
+
 def refinery_slag_blocks():
     gravel, smooth = MOD + ":slag_gravel", MOD + ":smooth_slag"
     rwrite("compacting", "slag_gravel", {
@@ -576,9 +655,13 @@ def main():
         dissolve(m)
         centrifuge_pure(m)
         finish_pure(m)
+        melt_to_molten(m)
+        remelt(m)
+        cast(m)
     one_offs()
     refinery_chemicals()
     refinery_slag_blocks()
+    refinery_molds()
     deleted = delete_stale()
     print("wrote %d recipes, deleted %d stale files" % (len(_written), deleted))
 

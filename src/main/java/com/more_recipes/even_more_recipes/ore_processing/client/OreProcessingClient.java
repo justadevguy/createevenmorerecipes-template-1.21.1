@@ -16,6 +16,11 @@ public final class OreProcessingClient {
     private static final ResourceLocation FLOW =
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/fluid/slurry_flow");
 
+    private static final ResourceLocation MOLTEN_STILL =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/fluid/molten_still");
+    private static final ResourceLocation MOLTEN_FLOW =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/fluid/molten_flow");
+
     private OreProcessingClient() {}
 
     public static void register(IEventBus modEventBus) {
@@ -27,20 +32,28 @@ public final class OreProcessingClient {
             registerTinted(event, slurry);
         for (OreProcessing.Slurry slurry : Refinery.fluids())
             registerTinted(event, slurry);
+        for (OreProcessing.Slurry molten : OreProcessing.allMolten())
+            registerTinted(event, molten, MOLTEN_STILL, MOLTEN_FLOW);
     }
 
     /** Renders a fluid made by {@link OreProcessing#slurry} with the slurry textures in its own tint. */
     public static void registerTinted(RegisterClientExtensionsEvent event, OreProcessing.Slurry slurry) {
+        registerTinted(event, slurry, STILL, FLOW);
+    }
+
+    /** Renders a fluid with the given grayscale still/flowing textures in its own tint. */
+    public static void registerTinted(RegisterClientExtensionsEvent event, OreProcessing.Slurry slurry,
+                                      ResourceLocation still, ResourceLocation flow) {
         int tint = slurry.tint();
         event.registerFluidType(new IClientFluidTypeExtensions() {
             @Override
             public ResourceLocation getStillTexture() {
-                return STILL;
+                return still;
             }
 
             @Override
             public ResourceLocation getFlowingTexture() {
-                return FLOW;
+                return flow;
             }
 
             @Override

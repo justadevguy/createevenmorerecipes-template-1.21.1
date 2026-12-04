@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/lead"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oreganized"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ingot_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_lead",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "oreganized:lead_ingot"
+    },
+    {
+      "id": "createevenmorerecipes:ingot_mold"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/tin"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ic2"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ingot_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_tin",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "ic2:ingot_tin"
+    },
+    {
+      "id": "createevenmorerecipes:ingot_mold"
+    }
+  ]
+}

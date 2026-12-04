@@ -438,5 +438,21 @@
   "createevenmorerecipes.centrifuge.too_slow": "Too slow: needs %s RPM",
   "createevenmorerecipes.centrifuge.stalled": "Stalled: output full",
   "createevenmorerecipes.recipe.centrifuging": "Centrifuging",
-  "createevenmorerecipes.recipe.centrifuging.rpm": "%s+ RPM"
+  "createevenmorerecipes.recipe.centrifuging.rpm": "%s+ RPM",
+  "fluid_type.createevenmorerecipes.molten_iron": "Molten Iron",
+  "fluid_type.createevenmorerecipes.molten_copper": "Molten Copper",
+  "fluid_type.createevenmorerecipes.molten_gold": "Molten Gold",
+  "fluid_type.createevenmorerecipes.molten_zinc": "Molten Zinc",
+  "fluid_type.createevenmorerecipes.molten_netherite": "Molten Netherite",
+  "fluid_type.createevenmorerecipes.molten_tin": "Molten Tin",
+  "fluid_type.createevenmorerecipes.molten_lead": "Molten Lead",
+  "fluid_type.createevenmorerecipes.molten_silver": "Molten Silver",
+  "fluid_type.createevenmorerecipes.molten_nickel": "Molten Nickel",
+  "fluid_type.createevenmorerecipes.molten_aluminum": "Molten Aluminum",
+  "fluid_type.createevenmorerecipes.molten_uranium": "Molten Uranium",
+  "fluid_type.createevenmorerecipes.molten_osmium": "Molten Osmium",
+  "item.createevenmorerecipes.ingot_mold": "Ingot Mold",
+  "item.createevenmorerecipes.nugget_mold": "Nugget Mold",
+  "item.createevenmorerecipes.sheet_mold": "Sheet Mold",
+  "item.createevenmorerecipes.block_mold": "Block Mold"
 }

@@ -242,6 +242,86 @@ def flawless_crystal(img):
     return out
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Casting molds (Stage 4): a dark slag tray with the shape pressed into it
+# --------------------------------------------------------------------------------------------------------------------
+
+MOLD_RAMP = [(0.0, (14, 8, 6)), (0.3, (38, 24, 18)), (0.75, (88, 62, 48)), (1.0, (128, 94, 74))]
+
+
+def _rect(x0, y0, x1, y1):
+    return lambda x, y: x0 <= x <= x1 and y0 <= y <= y1
+
+
+# name -> (tray rectangle, imprint mask). Tray rectangles are (x0, y0, x1, y1), inclusive.
+MOLDS = {
+    "ingot_mold": ((1, 4, 14, 11), lambda x, y: (4 <= x <= 11 and 6 <= y <= 9) and not (
+        (y == 6 and x in (4, 11)) or (y == 9 and x in (4, 11)))),
+    "nugget_mold": ((3, 4, 12, 11), lambda x, y: (6 <= x <= 9 and 6 <= y <= 9) and not (
+        (x in (6, 9)) and (y in (6, 9)))),
+    "sheet_mold": ((1, 3, 14, 12), lambda x, y: 3 <= x <= 12 and 6 <= y <= 9),
+    "block_mold": ((1, 1, 14, 14), lambda x, y: 3 <= x <= 12 and 3 <= y <= 12),
+}
+
+
+def mold_shade(tray, mask):
+    x0, y0, x1, y1 = tray
+
+    def draw(x, y):
+        if not (x0 <= x <= x1 and y0 <= y <= y1):
+            return None
+        if x in (x0, x1) or y in (y0, y1):
+            return 0.0  # outline
+        if mask(x, y):
+            # Shadow along the top and left edges of the imprint, a flat dark floor elsewhere.
+            return 0.0 if not mask(x, y - 1) or not mask(x - 1, y) else 0.06 + 0.012 * y
+        if mask(x, y - 1) or mask(x - 1, y):
+            return 1.0  # lit lip along the bottom and right of the imprint
+        if x in (x0 + 1,) or y in (y0 + 1,):
+            return 0.85  # lit rim, top-left
+        if x == x1 - 1 or y == y1 - 1:
+            return 0.4  # shaded rim, bottom-right
+        return 0.55
+    return draw
+
+
+def write_molds():
+    for name, (tray, mask) in MOLDS.items():
+        dest = ASSETS / "item" / (name + ".png")
+        render(mold_shade(tray, mask), MOLD_RAMP).save(dest)
+        print("wrote", dest.relative_to(ROOT))
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Molten metal fluid textures: vanilla lava as bright grayscale, so a tint reads as glowing metal
+# --------------------------------------------------------------------------------------------------------------------
+
+MOLTEN = [("block/lava_still", "block/fluid/molten_still"), ("block/lava_flow", "block/fluid/molten_flow")]
+
+
+def glow_grayscale(img):
+    """Luminance stretched over the whole sheet and mapped to 0.72..1.0 grey (never dark, so tints stay vivid)."""
+    img = img.convert("RGBA")
+    lums = [luminance(p) for p in img.getdata()]
+    lo, hi = min(lums), max(lums)
+    span = (hi - lo) or 1.0
+    out = Image.new("RGBA", img.size)
+    out.putdata([(lambda g: (g, g, g, p[3]))(round(255 * (0.72 + 0.28 * (luminance(p) - lo) / span)))
+                 for p in img.getdata()])
+    return out
+
+
+def write_molten(mc):
+    for src, out in MOLTEN:
+        base = "assets/minecraft/textures/" + src + ".png"
+        dest = ASSETS / (out + ".png")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        glow_grayscale(Image.open(io.BytesIO(mc.read(base)))).save(dest)
+        # Same animation as lava.
+        (ASSETS / (out + ".png.mcmeta")).write_bytes(mc.read(base + ".mcmeta"))
+        print("wrote", dest.relative_to(ROOT))
+
+
 def write_crystal_tiers():
     for m in CRYSTAL_METALS:
         src = Image.open(ASSETS / "item" / (m + "_crystal.png"))
@@ -267,12 +347,14 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             recolour(img, t.ramp, t.speckle).save(dest)
             print("wrote", dest.relative_to(ROOT))
+        write_molten(mc)
     for d in DRAWN:
         dest = ASSETS / d.out
         dest.parent.mkdir(parents=True, exist_ok=True)
         render(d.draw, d.ramp).save(dest)
         print("wrote", dest.relative_to(ROOT))
     write_crystal_tiers()
+    write_molds()
 
 
 if __name__ == "__main__":
