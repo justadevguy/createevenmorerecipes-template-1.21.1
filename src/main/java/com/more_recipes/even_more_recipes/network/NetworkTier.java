@@ -60,6 +60,9 @@ public final class NetworkTier {
                 (pos, state) -> new CargoPackagerBlockEntity(NetworkTier.CARGO_PACKAGER_BE.get(), pos, state),
                 CARGO_PACKAGER.get()).build(null));
 
+    // Reinforced Chain: connects chain conveyors with a longer, faster link that carries crates (see chain/ReinforcedChains).
+    public static final DeferredItem<Item> REINFORCED_CHAIN = ITEMS.registerSimpleItem("reinforced_chain");
+
     private NetworkTier() {}
 
     /** Called from the mod constructor. */
@@ -76,6 +79,7 @@ public final class NetworkTier {
         List<DeferredItem<? extends Item>> items = new ArrayList<>();
         items.add(NETWORK_MECHANISM);
         items.add(CARGO_PACKAGER_ITEM);
+        items.add(REINFORCED_CHAIN);
         return items;
     }
 }

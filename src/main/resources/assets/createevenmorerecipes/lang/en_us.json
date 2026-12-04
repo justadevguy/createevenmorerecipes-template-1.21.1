@@ -279,5 +279,9 @@
   "block.createevenmorerecipes.cargo_packager": "Cargo Packager",
   "block.createevenmorerecipes.cargo_packager.tooltip.summary": "A _Compressed Packager_ that packs up to _27 stacks_ into a _Cargo Crate_. Unpacks packages and crates alike.",
   "block.createevenmorerecipes.cargo_packager.tooltip.condition1": "With a turning Packager Drive",
-  "block.createevenmorerecipes.cargo_packager.tooltip.behaviour1": "Packs and unpacks _1x faster per 32 RPM_ of the drive, like a Compressed Packager."
+  "block.createevenmorerecipes.cargo_packager.tooltip.behaviour1": "Packs and unpacks _1x faster per 32 RPM_ of the drive, like a Compressed Packager.",
+  "item.createevenmorerecipes.reinforced_chain": "Reinforced Chain",
+  "item.createevenmorerecipes.reinforced_chain.tooltip.summary": "Connects two _Chain Conveyors_ like chain does, with a _heavy-duty link_.",
+  "item.createevenmorerecipes.reinforced_chain.tooltip.condition1": "As a chain conveyor link",
+  "item.createevenmorerecipes.reinforced_chain.tooltip.behaviour1": "Can be _twice as long_, moves packages _twice as fast_, and is the only link _Cargo Crates_ travel on. A conveyor with a reinforced link carries _twice as many_ packages."
 }
