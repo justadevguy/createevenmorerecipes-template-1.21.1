@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:parallel_factory_gauge"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_parallel_factory_gauge"
+  }
+}
