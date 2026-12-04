@@ -12,7 +12,14 @@ import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlock;
 import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.network.monitor.NetworkMonitorBlock;
+import com.more_recipes.even_more_recipes.network.monitor.NetworkMonitorBlockEntity;
+import com.more_recipes.even_more_recipes.network.monitor.NetworkMonitorDisplaySource;
 import com.more_recipes.even_more_recipes.network.port.ProductionPortBlock;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import com.more_recipes.even_more_recipes.network.port.ProductionPortBlockEntity;
 import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxBlock;
 import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBlockItem;
@@ -125,13 +132,41 @@ public final class NetworkTier {
                 (pos, state) -> new ProductionPortBlockEntity(NetworkTier.PRODUCTION_PORT_BE.get(), pos, state),
                 PRODUCTION_PORT.get()).build(null));
 
+    // Network Monitor: a desk tuned to a network; a Display Link on it shows ports, orders or a summary.
+    public static final DeferredBlock<NetworkMonitorBlock> NETWORK_MONITOR = BLOCKS.registerBlock(
+        "network_monitor",
+        NetworkMonitorBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE)
+            .noOcclusion()
+            .mapColor(MapColor.COLOR_CYAN)
+            .sound(SoundType.WOOD));
+
+    public static final DeferredItem<LogisticallyLinkedBlockItem> NETWORK_MONITOR_ITEM = ITEMS.registerItem(
+        "network_monitor", props -> new LogisticallyLinkedBlockItem(NETWORK_MONITOR.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NetworkMonitorBlockEntity>> NETWORK_MONITOR_BE =
+        BLOCK_ENTITY_TYPES.register("network_monitor",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new NetworkMonitorBlockEntity(NetworkTier.NETWORK_MONITOR_BE.get(), pos, state),
+                NETWORK_MONITOR.get()).build(null));
+
+    public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+
+    public static final DeferredHolder<DisplaySource, NetworkMonitorDisplaySource> NETWORK_MONITOR_SOURCE =
+        DISPLAY_SOURCES.register("network_monitor", NetworkMonitorDisplaySource::new);
+
     private NetworkTier() {}
 
     /** Called from the mod constructor. */
-    public static void register(IEventBus modEventBus) {}
+    public static void register(IEventBus modEventBus) {
+        DISPLAY_SOURCES.register(modEventBus);
+    }
 
     /** Called inside commonSetup's enqueueWork. */
-    public static void commonSetup() {}
+    public static void commonSetup() {
+        DisplaySource.BY_BLOCK.add(NETWORK_MONITOR.get(), NETWORK_MONITOR_SOURCE.get());
+    }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         CargoPackagerBlockEntity.registerCargoCapabilities(event, CARGO_PACKAGER_BE.get());
@@ -148,6 +183,7 @@ public final class NetworkTier {
         items.add(CARGO_FROGPORT_ITEM);
         items.add(CARGO_POSTBOX_ITEM);
         items.add(PRODUCTION_PORT_ITEM);
+        items.add(NETWORK_MONITOR_ITEM);
         items.add(com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes.SMART_ITEM);
         return items;
     }

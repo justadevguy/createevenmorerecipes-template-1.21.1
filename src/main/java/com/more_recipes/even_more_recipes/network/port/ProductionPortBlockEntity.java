@@ -79,6 +79,8 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
     private Status status;
     private ItemStack missing;
     private int promisedTotal;
+    /** Items sent per send, with the game time: the last minute's are kept for the Network Monitor. */
+    private final java.util.ArrayDeque<long[]> sent = new java.util.ArrayDeque<>();
 
     public enum Status { NO_MACHINE, NO_PRODUCT, NO_RECIPE, NO_FROGPORT, MISSING, STOCKED, REQUESTED }
 
@@ -226,8 +228,38 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         IItemHandler outputs = targetInventory.getInventory();
         if (outputs == null || ItemHelper.extract(outputs, s -> true, 1, true).isEmpty())
             return;
+        int before = count(outputs);
         updateSignAddress();
         attemptToSend(null);
+        IItemHandler after = targetInventory.getInventory();
+        int packed = before - (after == null ? 0 : count(after));
+        if (packed > 0)
+            sent.addLast(new long[] {level.getGameTime(), packed});
+    }
+
+    private static int count(IItemHandler handler) {
+        int total = 0;
+        for (int slot = 0; slot < handler.getSlots(); slot++)
+            total += handler.getStackInSlot(slot).getCount();
+        return total;
+    }
+
+    /** Items this port packed and sent in the last minute (server side). */
+    public int producedLastMinute() {
+        if (level == null)
+            return 0;
+        long now = level.getGameTime();
+        while (!sent.isEmpty() && now - sent.peekFirst()[0] > 1200)
+            sent.removeFirst();
+        int total = 0;
+        for (long[] entry : sent)
+            total += (int) entry[1];
+        return total;
+    }
+
+    /** The ingredient orders on the way to this port. */
+    public List<RequestPromise> promises() {
+        return promises.flatten(false);
     }
 
     /** Orders enough of each ingredient that the machine has or awaits {@code Batches} crafts' worth. */

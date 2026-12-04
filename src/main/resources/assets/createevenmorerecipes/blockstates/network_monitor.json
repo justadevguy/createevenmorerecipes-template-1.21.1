@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "createevenmorerecipes:block/network_monitor",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/network_monitor"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/network_monitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/network_monitor",
+      "y": 270
+    }
+  }
+}
