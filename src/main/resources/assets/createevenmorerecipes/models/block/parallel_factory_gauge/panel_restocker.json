@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/factory_gauge/panel_restocker",
+  "textures": {
+    "0": "createevenmorerecipes:block/parallel_factory_gauge/factory_panel_packager_mode",
+    "particle": "createevenmorerecipes:block/parallel_factory_gauge/factory_panel_packager_mode"
+  }
+}

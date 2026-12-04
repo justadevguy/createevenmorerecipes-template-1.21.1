@@ -16,7 +16,7 @@ import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
 import com.simibubi.create.content.kinetics.deployer.DeployerVisual;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedPressRenderer;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedPressVisual;
-import com.more_recipes.even_more_recipes.advanced_gauge.client.AdvancedGaugePartials;
+import com.more_recipes.even_more_recipes.advanced_gauge.client.GaugeTierPartials;
 import com.more_recipes.even_more_recipes.compressed_frogport.client.CompressedFrogportPartials;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
 import com.simibubi.create.content.logistics.packager.PackagerRenderer;
@@ -85,7 +85,7 @@ public class CreateEvenMoreRecipesClient {
         CompressedKineticPartials.init();
         CompressedFrogportPartials.init();
         PackagerDriveRenderer.init();
-        AdvancedGaugePartials.init();
+        GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
     }

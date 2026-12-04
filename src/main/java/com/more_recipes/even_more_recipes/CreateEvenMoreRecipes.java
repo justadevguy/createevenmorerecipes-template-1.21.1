@@ -40,8 +40,8 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.millstone.Compress
 import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlock;
 import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlockEntity;
 import com.mojang.serialization.MapCodec;
-import com.more_recipes.even_more_recipes.advanced_gauge.AdvancedFactoryGaugeItem;
-import com.more_recipes.even_more_recipes.advanced_gauge.AdvancedGaugeLootModifier;
+import com.more_recipes.even_more_recipes.advanced_gauge.TieredFactoryGaugeItem;
+import com.more_recipes.even_more_recipes.advanced_gauge.TieredGaugeLootModifier;
 import com.more_recipes.even_more_recipes.compressed_packager.CompressedPackagerBlock;
 import com.more_recipes.even_more_recipes.compressed_packager.CompressedPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_packager.PackagerDriveBlock;
@@ -475,10 +475,16 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new MechanicalGunsmithBlockEntity(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), pos, state),
                     MECHANICAL_GUNSMITH.get()).build(null));
 
-    // Advanced Factory Gauge: places a panel on Create's own gauge block, flagged as advanced (see advanced_gauge/).
-    public static final DeferredItem<AdvancedFactoryGaugeItem> ADVANCED_FACTORY_GAUGE = ITEMS.registerItem(
+    // Factory gauge tiers: each places a panel on Create's own gauge block, carrying its tier (see advanced_gauge/GaugeTier).
+    public static final DeferredItem<TieredFactoryGaugeItem> ADVANCED_FACTORY_GAUGE = ITEMS.registerItem(
         "advanced_factory_gauge",
-        props -> new AdvancedFactoryGaugeItem(AllBlocks.FACTORY_GAUGE.get(), props));
+        props -> new TieredFactoryGaugeItem(AllBlocks.FACTORY_GAUGE.get(), props));
+    public static final DeferredItem<TieredFactoryGaugeItem> PARALLEL_FACTORY_GAUGE = ITEMS.registerItem(
+        "parallel_factory_gauge",
+        props -> new TieredFactoryGaugeItem(AllBlocks.FACTORY_GAUGE.get(), props));
+    public static final DeferredItem<TieredFactoryGaugeItem> COMPRESSED_PARALLEL_FACTORY_GAUGE = ITEMS.registerItem(
+        "compressed_parallel_factory_gauge",
+        props -> new TieredFactoryGaugeItem(AllBlocks.FACTORY_GAUGE.get(), props));
 
     // Logistics Mechanism: the Advanced Factory Gauge's crafting part, made by sequenced assembly from a
     // Precision Mechanism (recipe/sequenced_assembly/logistics_mechanism.json). The incomplete item shows progress.
@@ -499,12 +505,13 @@ public class CreateEvenMoreRecipes {
     // TaCZ ammo line: casings, in-progress packs and cartridge packs (see tacz/ammo/CartridgeClass).
     public static final AmmoParts AMMO_PARTS = new AmmoParts(ITEMS);
 
-    // Breaking a gauge block whose panels are all advanced drops Advanced Factory Gauges (see AdvancedGaugeLootModifier).
+    // Breaking a gauge block drops gauges matching its panels' tiers (see TieredGaugeLootModifier). The id predates the
+    // Parallel tiers; data/createevenmorerecipes/loot_modifiers/advanced_factory_gauge.json uses it.
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
         DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
 
     static {
-        LOOT_MODIFIERS.register("advanced_factory_gauge", () -> AdvancedGaugeLootModifier.CODEC);
+        LOOT_MODIFIERS.register("advanced_factory_gauge", () -> TieredGaugeLootModifier.CODEC);
     }
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -680,6 +687,8 @@ public class CreateEvenMoreRecipes {
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
             event.accept(PARALLEL_MECHANISM);
+            event.accept(PARALLEL_FACTORY_GAUGE);
+            event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
             ParallelMachines.tabItems().forEach(event::accept);
             event.accept(COMPRESSED_FROGPORT_ITEM);
             event.accept(LogisticsNodes.ITEM);
