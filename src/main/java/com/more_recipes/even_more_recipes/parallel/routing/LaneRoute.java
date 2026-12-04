@@ -1,8 +1,8 @@
 package com.more_recipes.even_more_recipes.parallel.routing;
 
-import com.more_recipes.even_more_recipes.logistics_node.AddressFilter;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.more_recipes.even_more_recipes.logistics_node.AddressFilter;
 import com.simibubi.create.content.logistics.box.PackageItem;
 
 import io.netty.buffer.ByteBuf;

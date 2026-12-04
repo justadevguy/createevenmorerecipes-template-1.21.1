@@ -1,18 +1,18 @@
 package com.more_recipes.even_more_recipes.parallel.press;
 
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.InteractionResult;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlock;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;

@@ -1,18 +1,18 @@
 package com.more_recipes.even_more_recipes.parallel.mixer;
 
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.InteractionResult;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;

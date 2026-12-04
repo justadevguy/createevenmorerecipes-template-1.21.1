@@ -5,6 +5,7 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.parallel.routing.RouteMark;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRoutingTable;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRoutingTable.RoutingTableEntry;
@@ -51,6 +52,12 @@ public final class LogisticsNodes {
         COMPONENTS.registerComponentType("address_filter", b -> b
             .persistent(AddressFilter.CODEC)
             .networkSynchronized(AddressFilter.STREAM_CODEC));
+
+    /** Routed machines' progress on a package (see {@link RouteMark}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<RouteMark>> ROUTE_MARK =
+        COMPONENTS.registerComponentType("route_mark", b -> b
+            .persistent(RouteMark.CODEC)
+            .networkSynchronized(RouteMark.STREAM_CODEC));
 
     public static final DeferredItem<LogisticsNodeItem> ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
         "logistics_node", LogisticsNodeItem::new, new Item.Properties().stacksTo(16));

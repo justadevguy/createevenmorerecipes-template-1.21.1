@@ -35,6 +35,20 @@ public interface ParallelRow {
         return state.getBlock() instanceof ParallelRow row ? row.rowAxis(state) : null;
     }
 
+    /**
+     * Which lane (index into {@link #LANES}) the belt, depot or basin at {@code below} (two blocks under a lane)
+     * belongs to, or -1 if it is under none of the master's lanes.
+     */
+    static int laneIndexBelow(BlockState masterState, BlockPos master, BlockPos below) {
+        Direction.Axis axis = axisOf(masterState);
+        if (axis == null)
+            return -1;
+        for (int i = 0; i < LANES.length; i++)
+            if (lane(master, axis, LANES[i]).below(2).equals(below))
+                return i;
+        return -1;
+    }
+
     static boolean canPlaceParts(LevelReader level, BlockPos master, Direction.Axis axis) {
         for (int side : new int[] {-1, 1})
             if (!level.getBlockState(master.relative(axis, side)).canBeReplaced())

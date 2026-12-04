@@ -1,11 +1,5 @@
 package com.more_recipes.even_more_recipes.parallel.press;
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.HolderLookup;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
-import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
-import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
-import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,11 +7,21 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.BasinBatches;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPressBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
+import com.more_recipes.even_more_recipes.parallel.ParallelRow;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
+import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.recipe.RecipeApplier;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -113,6 +117,37 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity impleme
     }
 
     // Routing (Routed and Compressed Parallel tiers): one route per lane, in LaneBasins order.
+
+    /** Pressing one stack out of a package (the whole stack, like a bulk press). */
+    public PackageProcessing.Processor packageProcessor() {
+        return new PackageProcessing.Processor() {
+            @Override
+            public boolean canProcess(ItemStack stack) {
+                return getRecipe(stack).isPresent();
+            }
+
+            @Override
+            public PackageProcessing.Processed process(ItemStack stack) {
+                return getRecipe(stack)
+                    .map(recipe -> PackageProcessing.Processed.all(RecipeApplier.applyRecipeOn(level, stack, recipe.value(), true)))
+                    .orElseGet(() -> new PackageProcessing.Processed(List.of(), stack));
+            }
+        };
+    }
+
+    /** Whether the lane over {@code below} (a belt segment or depot) opens and presses this package. */
+    public boolean acceptsPackage(ItemStack stack, BlockPos below) {
+        if (!isRouted())
+            return false;
+        int lane = ParallelRow.laneIndexBelow(getBlockState(), worldPosition, below);
+        return lane >= 0 && PackageProcessing.accepts(stack, route(lane), worldPosition, packageProcessor());
+    }
+
+    /** One stroke on an accepted package on the lane over {@code below}; returns what replaces it. */
+    public List<ItemStack> pressPackage(ItemStack stack, BlockPos below) {
+        int lane = ParallelRow.laneIndexBelow(getBlockState(), worldPosition, below);
+        return PackageProcessing.stroke(stack, route(lane), worldPosition, packageProcessor(), tier.compressed());
+    }
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
     public LaneRoutes routes() {

@@ -31,6 +31,8 @@ import net.minecraft.world.phys.AABB;
  * ({@code BeltPressingCallbacks}, package-private) except that an item held while the press is idle starts a new
  * stroke instead of passing: side-lane items often arrive after a stroke has begun.</li>
  * <li>Ground items: the idle scan and the press itself cover the space under every lane, not just the middle.</li>
+ * <li>Packages (Routed and Compressed Parallel tiers): a package on a belt or depot whose lane route accepts it is held
+ * and pressed a stack per stroke ({@code PackageProcessing}), then sent on repacked.</li>
  * </ul>
  */
 public class ParallelPressingBehaviour extends PressingBehaviour {
@@ -57,10 +59,15 @@ public class ParallelPressingBehaviour extends PressingBehaviour {
             return PASS;
         if (running)
             return HOLD;
-        if (!specifics.tryProcessOnBelt(transported, null, true))
+        if (!specifics.tryProcessOnBelt(transported, null, true) && !routedPackage(transported, handler))
             return PASS;
         start(Mode.BELT);
         return HOLD;
+    }
+
+    /** Whether this is a package the lane's route has the press open (Routed and Compressed Parallel tiers). */
+    private boolean routedPackage(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
+        return blockEntity instanceof ParallelPressBlockEntity press && press.acceptsPackage(transported.stack, handler.getPos());
     }
 
     private ProcessingResult whenItemHeld(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
@@ -73,10 +80,16 @@ public class ParallelPressingBehaviour extends PressingBehaviour {
 
         particleItems.clear();
         ArrayList<ItemStack> results = new ArrayList<>();
-        if (!specifics.tryProcessOnBelt(transported, results, false))
-            return PASS;
-
-        boolean bulk = specifics.canProcessInBulk() || transported.stack.getCount() == 1;
+        boolean bulk;
+        if (routedPackage(transported, handler)) {
+            // The package is replaced by itself with one more stack pressed, or by its repacked results.
+            results.addAll(((ParallelPressBlockEntity) blockEntity).pressPackage(transported.stack, handler.getPos()));
+            bulk = true;
+        } else {
+            if (!specifics.tryProcessOnBelt(transported, results, false))
+                return PASS;
+            bulk = specifics.canProcessInBulk() || transported.stack.getCount() == 1;
+        }
         transported.clearFanProcessingData();
         List<TransportedItemStack> converted = results.stream().map(stack -> {
             TransportedItemStack copy = transported.copy();

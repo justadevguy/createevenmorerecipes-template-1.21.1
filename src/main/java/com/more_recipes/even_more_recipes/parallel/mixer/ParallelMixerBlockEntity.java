@@ -1,15 +1,15 @@
 package com.more_recipes.even_more_recipes.parallel.mixer;
 
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
-import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
-import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
-import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.Optional;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.BasinBatches;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.mixer.CompressedMixerBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 

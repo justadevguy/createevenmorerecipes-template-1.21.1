@@ -28,6 +28,7 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.Compressed
 import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelControllerBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.waterwheel.CompressedWaterWheelBlock;
 import com.more_recipes.even_more_recipes.compressed_kinetics.windmill.CompressedWindmillBearingBlock;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedDeploying;
 import com.simibubi.create.content.contraptions.bearing.WindmillBearingBlockEntity;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlock;
@@ -555,6 +556,7 @@ public class CreateEvenMoreRecipes {
         NeoForge.EVENT_BUS.register(this);
         // Deployers holding TaCZ ammo load it into guns and Ammo Boxes on belts and Depots.
         NeoForge.EVENT_BUS.addListener(AmmoLoading::onDeployerRecipeSearch);
+        NeoForge.EVENT_BUS.addListener(RoutedDeploying::onDeployerRecipeSearch);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

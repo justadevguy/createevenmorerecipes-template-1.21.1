@@ -1,6 +1,5 @@
 package com.more_recipes.even_more_recipes.parallel.assembly;
 
-import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -8,6 +7,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.fluids.transfer.FillingRecipe;

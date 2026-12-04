@@ -1,6 +1,5 @@
 package com.more_recipes.even_more_recipes.parallel.arm;
 
-import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -8,6 +7,7 @@ import javax.annotation.Nullable;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.mixin.ArmAngleTargetAccessor;
 import com.more_recipes.even_more_recipes.mixin.ArmBlockEntityAccessor;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;

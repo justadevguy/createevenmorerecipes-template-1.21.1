@@ -9,8 +9,12 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.BulkDeploying;
+import com.more_recipes.even_more_recipes.parallel.deployer.ParallelDeployerBlockEntity;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedDeploying;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedPackageRecipe;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoadingRecipe;
+import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour.ProcessingResult;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
@@ -25,6 +29,8 @@ import net.minecraft.world.item.crafting.Recipe;
 /**
  * Deploying onto an item on a belt or Depot:
  * - a Deployer holding TaCZ ammo loads it into the gun or Ammo Box below (see AmmoLoading),
+ * - a Routed (or Compressed Parallel) Deployer opens a package its lane's route accepts, deploys onto the contents
+ *   and repacks them (see RoutedDeploying; the lane being asked about is recorded around the callbacks),
  * - a compressed deployer (Compressed or Compressed Parallel, see CompressedMachine) applies its item to the whole
  *   stack instead of one item. A Parallel Deployer's side lanes reach this through its side parts, with the master.
  */
@@ -38,10 +44,39 @@ public abstract class BeltDeployerCallbacksMixin {
                                                           Operation<Void> original) {
         if (recipe instanceof AmmoLoadingRecipe)
             createevenmorerecipes$loadAmmo(transported, handler, blockEntity);
+        else if (recipe instanceof RoutedPackageRecipe && blockEntity instanceof ParallelDeployerBlockEntity deployer)
+            RoutedDeploying.activate(transported, handler, deployer);
         else if (CompressedMachine.isCompressed(blockEntity))
             BulkDeploying.activate(blockEntity, transported, handler, recipe);
         else
             original.call(transported, handler, blockEntity, recipe);
+    }
+
+    /** Records which belt or depot the callback is about, for the Routed Deployer's recipe search (RoutedDeploying). */
+    @WrapMethod(method = "onItemReceived", remap = false)
+    private static ProcessingResult createevenmorerecipes$laneOnReceive(TransportedItemStack s,
+                                                                      TransportedItemStackHandlerBehaviour i,
+                                                                      DeployerBlockEntity blockEntity,
+                                                                      Operation<ProcessingResult> original) {
+        RoutedDeploying.lane = i.getPos();
+        try {
+            return original.call(s, i, blockEntity);
+        } finally {
+            RoutedDeploying.lane = null;
+        }
+    }
+
+    @WrapMethod(method = "whenItemHeld", remap = false)
+    private static ProcessingResult createevenmorerecipes$laneWhenHeld(TransportedItemStack s,
+                                                                     TransportedItemStackHandlerBehaviour i,
+                                                                     DeployerBlockEntity blockEntity,
+                                                                     Operation<ProcessingResult> original) {
+        RoutedDeploying.lane = i.getPos();
+        try {
+            return original.call(s, i, blockEntity);
+        } finally {
+            RoutedDeploying.lane = null;
+        }
     }
 
     /** Loads the held ammo into one item (gun or Ammo Box), the same way Create applies a deploying recipe. */

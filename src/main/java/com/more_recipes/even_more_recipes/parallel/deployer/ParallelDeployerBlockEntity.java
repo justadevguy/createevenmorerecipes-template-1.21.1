@@ -1,18 +1,18 @@
 package com.more_recipes.even_more_recipes.parallel.deployer;
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.HolderLookup;
-import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
-import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
-import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
-import com.more_recipes.even_more_recipes.parallel.LaneBasins;
-import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlockEntity;
+import com.more_recipes.even_more_recipes.parallel.LaneBasins;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
