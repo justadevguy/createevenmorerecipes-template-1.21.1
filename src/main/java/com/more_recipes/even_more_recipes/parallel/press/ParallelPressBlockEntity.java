@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.press.CompressedPr
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.BasinPacking;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
@@ -39,6 +40,7 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity impleme
     private LaneBasins lanes;
     private final ParallelTier tier;
     private LaneRoutes routes;
+    private BasinPacking packing;
 
     public ParallelPressBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
@@ -68,8 +70,23 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity impleme
     /** Created lazily: Create calls into this before subclass fields are initialised. */
     private LaneBasins lanes() {
         if (lanes == null)
-            lanes = new LaneBasins(this);
+            lanes = new LaneBasins(this, packing());
         return lanes;
+    }
+
+    /** Created lazily, like {@link #lanes()}. */
+    private BasinPacking packing() {
+        if (packing == null)
+            packing = new BasinPacking(this);
+        return packing;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        // A lane packs its compacting results once it has nothing left to press.
+        if (level != null && !level.isClientSide)
+            packing().tick(lanes(), lane -> !pressingBehaviour.running || lanes().recipe(lane) == null);
     }
 
     @Override
@@ -181,11 +198,15 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity impleme
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         routes().write(compound);
+        if (!clientPacket)
+            packing().write(compound, registries);
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         routes().read(compound);
+        if (!clientPacket)
+            packing().read(compound, registries);
     }
 }

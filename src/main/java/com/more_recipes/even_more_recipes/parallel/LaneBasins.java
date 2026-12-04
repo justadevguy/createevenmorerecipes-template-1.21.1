@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
+import com.more_recipes.even_more_recipes.parallel.routing.BasinPacking;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -28,12 +29,27 @@ public final class LaneBasins {
     public static final int MIDDLE = 1;
 
     private final BlockEntity owner;
+    /** A Routed machine's packing of lane results, or null. */
+    @Nullable
+    private final BasinPacking packing;
     /** Index into {@link ParallelRow#LANES} that {@link #activeBasin()} returns. */
     public int active = MIDDLE;
     private final Recipe<?>[] recipes = new Recipe<?>[LANES];
 
     public LaneBasins(BlockEntity owner) {
+        this(owner, null);
+    }
+
+    public LaneBasins(BlockEntity owner, @Nullable BasinPacking packing) {
         this.owner = owner;
+        this.packing = packing;
+    }
+
+    /** Create's {@link BasinRecipe#apply}, with the lane's results packed if a Routed machine is packing them. */
+    private boolean apply(int lane, BasinBlockEntity basin, Recipe<?> recipe) {
+        if (packing == null)
+            return BasinRecipe.apply(basin, recipe);
+        return packing.applying(lane, basin, () -> BasinRecipe.apply(basin, recipe));
     }
 
     public Optional<BasinBlockEntity> basin(int lane) {
@@ -116,9 +132,10 @@ public final class LaneBasins {
             Recipe<?> recipe = recipes[lane];
             if (recipe == null)
                 continue;
+            int l = lane;
             basin(lane).ifPresent(basin -> {
                 boolean applied = false;
-                for (int i = 0; i < batches && BasinRecipe.apply(basin, recipe); i++)
+                for (int i = 0; i < batches && apply(l, basin, recipe); i++)
                     applied = true;
                 if (applied)
                     basin.inputTank.sendDataImmediately();

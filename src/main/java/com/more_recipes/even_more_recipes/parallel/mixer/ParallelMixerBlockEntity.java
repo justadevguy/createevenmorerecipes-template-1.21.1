@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.mixer.CompressedMixerBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.BasinPacking;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
@@ -36,6 +37,7 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
     private int particleLane;
     private final ParallelTier tier;
     private LaneRoutes routes;
+    private BasinPacking packing;
 
     public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
@@ -58,13 +60,23 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
         // least 1 so Create's own tick still does the mixing.
         if (tier.compressed() && running && runningTicks == 20 && processingTicks > 1)
             processingTicks = Math.max(1, processingTicks - (CompressedMixerBlockEntity.SPEED_MULTIPLIER - 1));
+        // A lane packs its results once it has nothing left to mix.
+        if (level != null && !level.isClientSide)
+            packing().tick(lanes(), lane -> !running || lanes().recipe(lane) == null);
     }
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
     private LaneBasins lanes() {
         if (lanes == null)
-            lanes = new LaneBasins(this);
+            lanes = new LaneBasins(this, packing());
         return lanes;
+    }
+
+    /** Created lazily, like {@link #lanes()}. */
+    private BasinPacking packing() {
+        if (packing == null)
+            packing = new BasinPacking(this);
+        return packing;
     }
 
     @Override
@@ -103,6 +115,8 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         routes().read(compound);
+        if (!clientPacket)
+            packing().read(compound, registries);
         if (clientPacket && hasLevel())
             for (int lane = 0; lane < LaneBasins.LANES; lane++)
                 lanes().basin(lane).ifPresent(basin -> basin.setAreFluidsMoving(running && runningTicks <= 20));
@@ -168,5 +182,7 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         routes().write(compound);
+        if (!clientPacket)
+            packing().write(compound, registries);
     }
 }
