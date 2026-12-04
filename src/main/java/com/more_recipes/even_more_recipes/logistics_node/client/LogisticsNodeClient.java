@@ -10,6 +10,10 @@ import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorInteractionHandler;
 
+import dev.ryanhcode.sable.companion.ClientSubLevelAccess;
+import dev.ryanhcode.sable.companion.SableCompanion;
+import dev.ryanhcode.sable.companion.math.Pose3dc;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,6 +30,9 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
+
+import org.joml.Quaternionf;
+import org.joml.Vector3dc;
 
 /** Client side of the Logistics Node: clicking chains with it, drawing nodes on chains, and its screen. */
 public final class LogisticsNodeClient {
@@ -76,6 +83,7 @@ public final class LogisticsNodeClient {
             return;
 
         Vec3 camera = event.getCamera().getPosition();
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         PoseStack ms = event.getPoseStack();
         MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
         ItemStack plain = new ItemStack(LogisticsNodes.ITEM.get());
@@ -104,7 +112,21 @@ public final class LogisticsNodeClient {
                 float pitch = (float) Math.toDegrees(Math.atan2(connection.getY(), horizontal));
 
                 ms.pushPose();
-                ms.translate(center.x - camera.x, center.y - camera.y, center.z - camera.z);
+                ClientSubLevelAccess subLevel = SableCompanion.INSTANCE.getContainingClient(pos);
+                if (subLevel == null) {
+                    ms.translate(center.x - camera.x, center.y - camera.y, center.z - camera.z);
+                } else {
+                    // On a Sable sub-level the chain sits in its plot: draw through the sub-level's pose.
+                    // Subtract in doubles first, since plot coordinates are too large for float precision.
+                    Pose3dc pose = subLevel.renderPose(partialTick);
+                    Vector3dc origin = pose.position();
+                    Vector3dc pivot = pose.rotationPoint();
+                    Vector3dc scale = pose.scale();
+                    ms.translate(origin.x() - camera.x, origin.y() - camera.y, origin.z() - camera.z);
+                    ms.mulPose(new Quaternionf(pose.orientation()));
+                    ms.scale((float) scale.x(), (float) scale.y(), (float) scale.z());
+                    ms.translate(center.x - pivot.x(), center.y - pivot.y(), center.z - pivot.z());
+                }
                 ms.mulPose(Axis.YP.rotationDegrees(yaw));
                 ms.mulPose(Axis.XP.rotationDegrees(-pitch));
                 int light = LevelRenderer.getLightColor(level, BlockPos.containing(center));

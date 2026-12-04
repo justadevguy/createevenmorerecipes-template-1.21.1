@@ -87,7 +87,7 @@ public final class LogisticsNodePackets {
             return null;
         if (!be.connections.contains(connection))
             return null;
-        if (LogisticsNodes.distanceToLinkSqr(player.getEyePosition(), lift, connection) > LogisticsNodes.REACH_SQR)
+        if (!LogisticsNodes.inReach(player, lift, connection))
             return null;
         return be;
     }

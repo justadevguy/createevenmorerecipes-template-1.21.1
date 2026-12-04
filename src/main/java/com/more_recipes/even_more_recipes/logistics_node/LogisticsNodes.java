@@ -5,6 +5,7 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRoutingTable;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRoutingTable.RoutingTableEntry;
@@ -14,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -175,6 +177,12 @@ public final class LogisticsNodes {
         return Vec3.atBottomCenterOf(from)
             .add(Vec3.atLowerCornerOf(connection).scale(0.5))
             .add(0, 6 / 16f, 0);
+    }
+
+    /** Whether the player can reach the link, also when the conveyor is on a Sable sub-level. */
+    public static boolean inReach(Player player, BlockPos lift, BlockPos connection) {
+        Vec3 eye = SableCompat.toFrameOf(player.level(), lift, player.getEyePosition());
+        return distanceToLinkSqr(eye, lift, connection) <= REACH_SQR;
     }
 
     /** Squared distance from {@code point} to the nearest point of the link's chain. */

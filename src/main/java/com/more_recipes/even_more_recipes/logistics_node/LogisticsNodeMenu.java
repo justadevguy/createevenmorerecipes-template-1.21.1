@@ -167,6 +167,6 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
             return player.getMainHandItem().is(LogisticsNodes.FILTER.get());
         return player.level().getBlockEntity(lift) instanceof ChainConveyorBlockEntity be
             && be.connections.contains(connection)
-            && LogisticsNodes.distanceToLinkSqr(player.getEyePosition(), lift, connection) <= LogisticsNodes.REACH_SQR;
+            && LogisticsNodes.inReach(player, lift, connection);
     }
 }

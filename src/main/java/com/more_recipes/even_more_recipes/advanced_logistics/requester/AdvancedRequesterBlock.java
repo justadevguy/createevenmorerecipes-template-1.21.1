@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.advanced_logistics.requester;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.simibubi.create.content.logistics.redstoneRequester.AutoRequestData;
 import com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterBlock;
 import com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterBlockEntity;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /** Create's requester with our block entity type; placing it copies the item's encoded orders into its slots. */
 public class AdvancedRequesterBlock extends RedstoneRequesterBlock {
@@ -41,7 +43,8 @@ public class AdvancedRequesterBlock extends RedstoneRequesterBlock {
             AutoRequestData data = orders.get(i);
             be.setOrder(i, data.encodedRequest(), data.encodedTargetAddress());
             // Create's rule: the ticker that encoded it within 128 blocks, in the same dimension.
-            allValid &= data.targetOffset().subtract(pos).closerThan(BlockPos.ZERO, 128)
+            // Measured globally, so a requester or ticker on a Sable sub-level counts where it actually is.
+            allValid &= SableCompat.distanceSqr(level, Vec3.atLowerCornerOf(data.targetOffset()), Vec3.atLowerCornerOf(pos)) < 128 * 128
                 && data.targetDim().equals(level.dimension().location().toString());
         }
         if (placer instanceof Player player)
