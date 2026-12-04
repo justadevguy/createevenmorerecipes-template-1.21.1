@@ -253,6 +253,8 @@
   "gui.createevenmorerecipes.routed.output": "Send to",
   "gui.createevenmorerecipes.routed.output.tooltip": "The address processed packages are repacked with",
   "gui.createevenmorerecipes.routed.output.blank": "Leave blank to keep each package's own address",
+  "gui.createevenmorerecipes.routed.arm_output": "Output %s/%s: %s",
+  "gui.createevenmorerecipes.routed.none": "Select output points with the arm first",
   "block.createevenmorerecipes.mechanical_gunsmith": "Mechanical Gunsmith",
   "createevenmorerecipes.gunsmith.no_filter": "Put a gun, ammo or attachment in the filter slot",
   "createevenmorerecipes.gunsmith.no_recipe": "No Gun Smith Table recipe makes %s",

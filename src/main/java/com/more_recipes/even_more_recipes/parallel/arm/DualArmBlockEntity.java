@@ -1,27 +1,40 @@
 package com.more_recipes.even_more_recipes.parallel.arm;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.logistics_node.AddressFilter;
 import com.more_recipes.even_more_recipes.mixin.ArmAngleTargetAccessor;
 import com.more_recipes.even_more_recipes.mixin.ArmBlockEntityAccessor;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
+import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
+import com.simibubi.create.content.logistics.box.PackageItem;
 
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -33,12 +46,18 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>
  * The Compressed Dual Mechanical Arm is this class under its own type: both hands move
  * {@value CompressedMachine#SPEED_MULTIPLIER}x as fast (hand A through {@code ArmBlockEntityMixin}).
+ * <p>
+ * The Routed and Compressed versions sort packages: each output point can have an address filter (its route, edited
+ * with a wrench). A filtered output only takes packages whose address it allows; an unfiltered one takes whatever no
+ * filtered output wants. Hand A follows this through {@code ArmBlockEntityMixin}, which asks {@link #allowsOutput}.
  */
-public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMachine {
+public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMachine, RoutedMachine {
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
     private Hand handB;
     private final ParallelTier tier;
+    /** Output filters by point position relative to the arm. Created lazily, like {@link #handB}. */
+    private Map<BlockPos, AddressFilter> sorting;
 
     public DualArmBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
@@ -79,12 +98,134 @@ public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMach
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.put("HandB", handB().write(registries));
+        writeSorting(compound);
+    }
+
+    @Override
+    public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
+        super.writeSafe(tag, registries);
+        writeSorting(tag);
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         handB().read(compound.getCompound("HandB"), registries, clientPacket);
+        sorting().clear();
+        ListTag list = compound.getList("Sorting", Tag.TAG_COMPOUND);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag entry = list.getCompound(i);
+            AddressFilter filter = AddressFilter.CODEC.parse(NbtOps.INSTANCE, entry.get("Filter")).result().orElse(AddressFilter.EMPTY);
+            NbtUtils.readBlockPos(entry, "Pos").filter(p -> !filter.isEmpty()).ifPresent(p -> sorting().put(p, filter));
+        }
+    }
+
+    private void writeSorting(CompoundTag compound) {
+        if (sorting().isEmpty())
+            return;
+        ListTag list = new ListTag();
+        sorting().forEach((pos, filter) -> AddressFilter.CODEC.encodeStart(NbtOps.INSTANCE, filter).result().ifPresent(tag -> {
+            CompoundTag entry = new CompoundTag();
+            entry.put("Pos", NbtUtils.writeBlockPos(pos));
+            entry.put("Filter", tag);
+            list.add(entry);
+        }));
+        compound.put("Sorting", list);
+    }
+
+    /** Moved or rotated by a contraption: the filters follow their points, as Create's point positions do. */
+    @Override
+    public void transform(BlockEntity be, StructureTransform transform) {
+        if (!sorting().isEmpty()) {
+            Map<BlockPos, AddressFilter> moved = new HashMap<>();
+            sorting().forEach((pos, filter) -> moved.put(transform.applyWithoutOffset(pos), filter));
+            sorting().clear();
+            sorting().putAll(moved);
+        }
+        super.transform(be, transform);
+    }
+
+    // Sorting (Routed and Compressed tiers): one route per output point.
+
+    private Map<BlockPos, AddressFilter> sorting() {
+        if (sorting == null)
+            sorting = new HashMap<>();
+        return sorting;
+    }
+
+    private List<ArmInteractionPoint> outputs() {
+        return arm().createevenmorerecipes$outputs();
+    }
+
+    @Nullable
+    private AddressFilter filterFor(ArmInteractionPoint point) {
+        return sorting().get(point.getPos().subtract(worldPosition));
+    }
+
+    /**
+     * Whether either hand may put {@code stack} into output {@code point}: a filtered output takes the packages its
+     * filter allows, an unfiltered one only what no valid filtered output would take.
+     */
+    public boolean allowsOutput(ArmInteractionPoint point, ItemStack stack) {
+        if (!tier.routed() || sorting().isEmpty())
+            return true;
+        boolean isPackage = PackageItem.isPackage(stack);
+        String address = isPackage ? PackageItem.getAddress(stack) : "";
+        AddressFilter filter = filterFor(point);
+        if (filter != null)
+            return isPackage && filter.allows(address);
+        if (!isPackage)
+            return true;
+        for (ArmInteractionPoint other : outputs()) {
+            AddressFilter f = filterFor(other);
+            if (f != null && other.isValid() && f.allows(address))
+                return false;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean isRouted() {
+        return tier.routed();
+    }
+
+    @Override
+    public int routeCount() {
+        return outputs().size();
+    }
+
+    @Override
+    public LaneRoute route(int index) {
+        if (index < 0 || index >= outputs().size())
+            return LaneRoute.EMPTY;
+        AddressFilter filter = filterFor(outputs().get(index));
+        return filter == null ? LaneRoute.EMPTY : LaneRoute.of(filter, "");
+    }
+
+    @Override
+    public void setRoute(int index, LaneRoute route) {
+        if (index < 0 || index >= outputs().size())
+            return;
+        // Forget the filters of points that were removed.
+        sorting().keySet().removeIf(pos -> outputs().stream().noneMatch(p -> p.getPos().subtract(worldPosition).equals(pos)));
+        BlockPos key = outputs().get(index).getPos().subtract(worldPosition);
+        if (route.filter().isEmpty())
+            sorting().remove(key);
+        else
+            sorting().put(key, route.filter());
+        notifyUpdate();
+    }
+
+    @Override
+    public Component routeName(int index) {
+        Component block = index < outputs().size()
+            ? level.getBlockState(outputs().get(index).getPos()).getBlock().getName() : Component.empty();
+        return Component.translatable("gui.createevenmorerecipes.routed.arm_output", index + 1, routeCount(), block);
+    }
+
+    @Override
+    public boolean routesOutput() {
+        return false;
     }
 
     @Override
@@ -196,7 +337,7 @@ public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMach
                 if (i == avoid && n > 1)
                     continue;
                 ArmInteractionPoint point = outputs.get(i);
-                if (!point.isValid())
+                if (!point.isValid() || !allowsOutput(point, held))
                     continue;
                 if (ItemStack.matches(point.insert(DualArmBlockEntity.this, held.copy(), true), held))
                     continue;
@@ -234,7 +375,7 @@ public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMach
 
         private void deposit() {
             ArmInteractionPoint point = target();
-            if (point != null && point.isValid())
+            if (point != null && point.isValid() && allowsOutput(point, held))
                 held = point.insert(DualArmBlockEntity.this, held.copy(), false);
             reset(held.isEmpty() ? Phase.SEARCH_INPUTS : Phase.SEARCH_OUTPUTS);
         }

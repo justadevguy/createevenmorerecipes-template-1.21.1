@@ -46,8 +46,12 @@ public final class RoutedMachines {
 
     public static void open(ServerPlayer player, BlockPos pos, int index) {
         RoutedMachine machine = reachable(player, pos);
-        if (machine == null || machine.routeCount() == 0)
+        if (machine == null)
             return;
+        if (machine.routeCount() == 0) {
+            player.displayClientMessage(Component.translatable("gui.createevenmorerecipes.routed.none"), true);
+            return;
+        }
         int route = Math.floorMod(index, machine.routeCount());
         Component title = player.level().getBlockState(pos).getBlock().getName();
         LogisticsNodeMenu.MachineRoute data = new LogisticsNodeMenu.MachineRoute(pos, route, machine.routeCount(),
