@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes;
 
 import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
+import com.more_recipes.even_more_recipes.network.client.NetworkClient;
 import com.more_recipes.even_more_recipes.blazesteel.client.BlazesteelClient;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedKineticPartials;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMillstoneRenderer;
@@ -86,6 +87,7 @@ public class CreateEvenMoreRecipesClient {
         PackagerDriveRenderer.init();
         AdvancedGaugePartials.init();
         AdvancedLogisticsClient.init();
+        NetworkClient.init();
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
@@ -100,6 +102,7 @@ public class CreateEvenMoreRecipesClient {
         // Parallel machines' moving parts when Flywheel is off.
         ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
+        NetworkClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
@@ -146,6 +149,7 @@ public class CreateEvenMoreRecipesClient {
         TieredFluidsClient.registerVisuals(event);
         ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
+        NetworkClient.registerVisuals();
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())

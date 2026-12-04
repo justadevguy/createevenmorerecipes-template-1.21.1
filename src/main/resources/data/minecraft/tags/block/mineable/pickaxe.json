@@ -109,6 +109,7 @@
     "createevenmorerecipes:advanced_display_link",
     "createevenmorerecipes:advanced_redstone_link",
     "createevenmorerecipes:advanced_mechanical_arm",
-    "createevenmorerecipes:advanced_redstone_requester"
+    "createevenmorerecipes:advanced_redstone_requester",
+    "createevenmorerecipes:cargo_packager"
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:parallel_mechanism"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:network_mechanism"
+    },
+    {
+      "chance": 8.0,
+      "id": "createevenmorerecipes:parallel_mechanism"
+    },
+    {
+      "chance": 5.0,
+      "id": "create:electron_tube"
+    },
+    {
+      "chance": 4.0,
+      "id": "createevenmorerecipes:blazesteel_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_network_mechanism"
+        },
+        {
+          "item": "create:transmitter"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_network_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_network_mechanism"
+        },
+        {
+          "tag": "c:plates/blazesteel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_network_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_network_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:molten_blaze",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_network_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_network_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_network_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_network_mechanism"
+  }
+}

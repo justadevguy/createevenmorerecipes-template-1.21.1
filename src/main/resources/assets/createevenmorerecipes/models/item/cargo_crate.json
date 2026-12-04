@@ -1,0 +1,7 @@
+{
+  "parent": "create:item/package/cardboard_12x12",
+  "textures": {
+    "0": "createevenmorerecipes:item/cargo_crate/crate",
+    "particle": "createevenmorerecipes:item/cargo_crate/particle"
+  }
+}

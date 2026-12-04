@@ -268,5 +268,16 @@
   "tooltip.createevenmorerecipes.portable_stock_ticker.not_linked": "Not tuned",
   "message.createevenmorerecipes.portable_stock_ticker.linked": "Tuned to this logistics network",
   "message.createevenmorerecipes.portable_stock_ticker.cleared": "Network cleared",
-  "message.createevenmorerecipes.portable_stock_ticker.not_linked": "Sneak-use on a Stock Ticker or Stock Link to tune it first"
+  "message.createevenmorerecipes.portable_stock_ticker.not_linked": "Sneak-use on a Stock Ticker or Stock Link to tune it first",
+  "item.createevenmorerecipes.network_mechanism": "Network Mechanism",
+  "item.createevenmorerecipes.incomplete_network_mechanism": "Incomplete Network Mechanism",
+  "item.createevenmorerecipes.network_mechanism.tooltip.summary": "The crafting part of the _Network tier_: logistics blocks that let Create's package network keep up with _Parallel_ machines.",
+  "item.createevenmorerecipes.cargo_crate": "Cargo Crate",
+  "item.createevenmorerecipes.cargo_crate.tooltip.summary": "A _package_ with _27 slots_, packed by a _Cargo Packager_. Opens and unpacks like any package.",
+  "item.createevenmorerecipes.cargo_crate.tooltip.condition1": "Heavy cargo",
+  "item.createevenmorerecipes.cargo_crate.tooltip.behaviour1": "Only travels on _Reinforced Chain_ links, _Cargo Frogports_ and _Cargo Postboxes_. Ordinary frogports and postboxes refuse it.",
+  "block.createevenmorerecipes.cargo_packager": "Cargo Packager",
+  "block.createevenmorerecipes.cargo_packager.tooltip.summary": "A _Compressed Packager_ that packs up to _27 stacks_ into a _Cargo Crate_. Unpacks packages and crates alike.",
+  "block.createevenmorerecipes.cargo_packager.tooltip.condition1": "With a turning Packager Drive",
+  "block.createevenmorerecipes.cargo_packager.tooltip.behaviour1": "Packs and unpacks _1x faster per 32 RPM_ of the drive, like a Compressed Packager."
 }
