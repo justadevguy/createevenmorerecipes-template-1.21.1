@@ -12,7 +12,7 @@ source's shading and pixel pattern survive and only the colour changes. Transpar
 
 Later stages extend this by adding entries (and ramps) to TEXTURES. The output PNGs are committed.
 
-Pure and Flawless Crystals (Stage 3) are derived from each metal's existing item/<metal>_crystal.png by
+Pure and Flawless Crystals are derived from each metal's existing item/<metal>_crystal.png by
 pure_crystal / flawless_crystal below, not from a vanilla source.
 """
 
@@ -243,7 +243,7 @@ def flawless_crystal(img):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Casting molds (Stage 4): a dark slag tray with the shape pressed into it
+# Casting molds: a dark slag tray with the shape pressed into it
 # --------------------------------------------------------------------------------------------------------------------
 
 MOLD_RAMP = [(0.0, (14, 8, 6)), (0.3, (38, 24, 18)), (0.75, (88, 62, 48)), (1.0, (128, 94, 74))]
@@ -332,7 +332,7 @@ def write_crystal_tiers():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Alloy Crystals (Stage 6): iron_crystal.png recoloured through a dark-outline / base / highlight ramp per alloy
+# Alloy Crystals: iron_crystal.png recoloured through a dark-outline / base / highlight ramp per alloy
 # --------------------------------------------------------------------------------------------------------------------
 
 def _alloy_ramp(base):
@@ -359,7 +359,7 @@ def write_alloy_crystals():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Metallic Sludge (Stage 5): a dark grey-brown lump with metallic flecks
+# Metallic Sludge: a dark grey-brown lump with metallic flecks
 # --------------------------------------------------------------------------------------------------------------------
 
 SLUDGE_RAMP = [(0.0, (22, 19, 16)), (0.5, (62, 55, 46)), (1.0, (104, 94, 80))]
@@ -396,7 +396,7 @@ def write_sludge():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Gem line (Stage 7): ore chunks, grit, rough gems and flawless rough gems
+# Gem line: ore chunks, grit, rough gems and flawless rough gems
 # --------------------------------------------------------------------------------------------------------------------
 
 # gem id -> (vanilla item texture, fleck/grit colour, chunk stone ramp)

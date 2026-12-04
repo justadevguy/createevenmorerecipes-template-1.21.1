@@ -550,6 +550,8 @@ public class CreateEvenMoreRecipes {
         Blazesteel.init();
         // Ore refinery (Brimstone, Etching Acid, Tailings, slag blocks): loading the class adds them
         Refinery.init();
+        // Centrifuge Display Source
+        Centrifuges.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item

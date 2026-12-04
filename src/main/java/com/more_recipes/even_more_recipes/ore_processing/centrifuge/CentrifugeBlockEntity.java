@@ -109,6 +109,22 @@ public class CentrifugeBlockEntity extends KineticBlockEntity implements Compres
         return stalled;
     }
 
+    /** What the machine is doing, for Display Links. */
+    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW }
+
+    public State state() {
+        if (stalled)
+            return State.STALLED;
+        if (lastRecipe == null)
+            return State.IDLE;
+        return Math.abs(getSpeed()) < MIN_RPM ? State.TOO_SLOW : State.RUNNING;
+    }
+
+    /** Progress of the current run, 0 to 100 (server side). */
+    public int progressPercent() {
+        return lastRecipe == null ? 0 : Math.min(100, (int) (progress * 100 / lastRecipe.time()));
+    }
+
     // ---- Processing -------------------------------------------------------------------------------------------
 
     @Override

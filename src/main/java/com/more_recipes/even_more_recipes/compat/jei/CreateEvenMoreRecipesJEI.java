@@ -107,6 +107,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         categories.forEach(c -> c.registerRecipes(registration));
+        RefineryInfo.register(registration);
     }
 
     @Override

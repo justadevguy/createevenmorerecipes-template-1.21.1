@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flawless_rough_diamond"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.refinery.polished_off.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.refinery.polished_off.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:refinery/diamonds_in_the_rough",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:flawless_rough_gems"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

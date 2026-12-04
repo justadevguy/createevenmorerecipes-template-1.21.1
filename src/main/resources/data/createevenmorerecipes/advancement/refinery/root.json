@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_ore_dust"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.refinery.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.refinery.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "createevenmorerecipes:textures/block/slag_bricks.png"
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:ore_dusts"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

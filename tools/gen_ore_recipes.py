@@ -425,7 +425,7 @@ def finish_pure(m):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Molten metals and casting (Stage 4)
+# Molten metals and casting
 # --------------------------------------------------------------------------------------------------------------------
 
 MOLTEN_BLAZE = MOD + ":molten_blaze"
@@ -627,7 +627,7 @@ def refinery_slag_blocks():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Tailings settling and reclamation (Stage 5)
+# Tailings settling and reclamation
 # --------------------------------------------------------------------------------------------------------------------
 # Metal only ever comes from mined ore: Tailings are produced solely by the ore line (clarifying in the Centrifuge,
 # dissolving, Pure centrifuging), Metallic Sludge solely by settling Tailings, and reclamation only returns nuggets
@@ -678,7 +678,7 @@ def refinery_tailings():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Alloy slurries (Stage 6): recipe/<type>/alloy/
+# Alloy slurries: recipe/<type>/alloy/
 # --------------------------------------------------------------------------------------------------------------------
 # Bronze, Steel, Electrum and Blazesteel made from the ore line's slurries, plus Molten Bronze / Molten Steel. The
 # Blazesteel Crystal has exactly ONE recipe that consumes it: Bulk Fluxing (Ultra heat). It must never get a smelting,
@@ -833,7 +833,7 @@ def alloy_molten():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Gem line (Stage 7): recipe/<type>/gem/
+# Gem line: recipe/<type>/gem/
 # --------------------------------------------------------------------------------------------------------------------
 # Ore block -> chunks (Mechanical Saw) -> grit (Millstone) -> slurry (leach) -> rough gems (Centrifuge, or growth) ->
 # gems (sandpaper polishing, which a Deployer holding sandpaper also does). NO LOOPS: nothing takes a finished or rough
