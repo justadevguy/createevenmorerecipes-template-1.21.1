@@ -43,7 +43,7 @@ public final class LogisticsNodeClient {
 
     public static boolean holdingNode() {
         LocalPlayer player = Minecraft.getInstance().player;
-        return player != null && player.getMainHandItem().is(LogisticsNodes.ITEM.get());
+        return player != null && LogisticsNodes.isNode(player.getMainHandItem());
     }
 
     /**
@@ -78,7 +78,8 @@ public final class LogisticsNodeClient {
         Vec3 camera = event.getCamera().getPosition();
         PoseStack ms = event.getPoseStack();
         MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
-        ItemStack stack = new ItemStack(LogisticsNodes.ITEM.get());
+        ItemStack plain = new ItemStack(LogisticsNodes.ITEM.get());
+        ItemStack smart = new ItemStack(LogisticsNodes.SMART_ITEM.get());
         boolean drew = false;
 
         for (BlockPos pos : ChainConveyorInteractionHandler.loadedChains.get(level).asMap().keySet()) {
@@ -87,7 +88,9 @@ public final class LogisticsNodeClient {
             Map<BlockPos, AddressFilter> nodes = LogisticsNodes.nodes(be);
             if (nodes.isEmpty())
                 continue;
-            for (BlockPos connection : nodes.keySet()) {
+            for (Map.Entry<BlockPos, AddressFilter> node : nodes.entrySet()) {
+                BlockPos connection = node.getKey();
+                ItemStack stack = node.getValue().smart() ? smart : plain;
                 // Both ends hold the node: draw it from the end whose offset points "up" the ordering,
                 // unless the other end isn't there to draw it.
                 ChainConveyorBlockEntity other = LogisticsNodes.other(be, connection);

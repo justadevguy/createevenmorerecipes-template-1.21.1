@@ -148,6 +148,7 @@ public final class NetworkTier {
         items.add(CARGO_FROGPORT_ITEM);
         items.add(CARGO_POSTBOX_ITEM);
         items.add(PRODUCTION_PORT_ITEM);
+        items.add(com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes.SMART_ITEM);
         return items;
     }
 }

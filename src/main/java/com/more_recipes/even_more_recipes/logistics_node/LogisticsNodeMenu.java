@@ -27,6 +27,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
 
     public static final int FILTER_SLOT_X = 12;
     public static final int FILTER_SLOT_Y = 118;
+    public static final int CONTENTS_SLOT_X = 118;
     public static final int INVENTORY_X = 22;
     public static final int INVENTORY_Y = 144;
 
@@ -36,7 +37,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
     public final BlockPos connection;
     /** The settings when the screen opened. */
     public final AddressFilter initial;
-    private final Container ghost = new SimpleContainer(1);
+    private final Container ghost = new SimpleContainer(2);
     private final int heldSlot;
 
     public LogisticsNodeMenu(int id, Inventory inventory, @Nullable BlockPos lift, @Nullable BlockPos connection,
@@ -46,6 +47,7 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
         this.connection = connection;
         this.initial = initial;
         ghost.setItem(0, initial.filterStack());
+        ghost.setItem(1, initial.contents());
 
         addSlot(new Slot(ghost, 0, FILTER_SLOT_X, FILTER_SLOT_Y) {
             @Override
@@ -59,13 +61,30 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
             }
         });
 
+        addSlot(new Slot(ghost, 1, CONTENTS_SLOT_X, FILTER_SLOT_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+
+            @Override
+            public boolean mayPickup(Player player) {
+                return false;
+            }
+
+            @Override
+            public boolean isActive() {
+                return initial.smart();
+            }
+        });
+
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
                 addSlot(new Slot(inventory, col + row * 9 + 9, INVENTORY_X + 8 + col * 18, INVENTORY_Y + 18 + row * 18));
         for (int col = 0; col < 9; col++)
             addSlot(new Slot(inventory, col, INVENTORY_X + 8 + col * 18, INVENTORY_Y + 76));
 
-        heldSlot = isHeldFilter() ? 1 + 27 + inventory.selected : -1;
+        heldSlot = isHeldFilter() ? GHOST_SLOTS + 27 + inventory.selected : -1;
     }
 
     /** Whether this edits the Logistics Filter in the main hand rather than a node on a chain. */
@@ -94,6 +113,13 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
         AddressFilter.STREAM_CODEC.encode(buf, filter);
     }
 
+    private static final int GHOST_SLOTS = 2;
+
+    /** The Smart node's contents filter. */
+    public ItemStack getContents() {
+        return ghost.getItem(1);
+    }
+
     public ItemStack getFilter() {
         return ghost.getItem(0);
     }
@@ -112,18 +138,25 @@ public class LogisticsNodeMenu extends AbstractContainerMenu {
                 setFilter(carried);
             return;
         }
+        if (slotId == 1) {
+            if (initial.smart())
+                ghost.setItem(1, getCarried().isEmpty() ? ItemStack.EMPTY : getCarried().copyWithCount(1));
+            return;
+        }
         // The filter being edited stays in the hand.
-        if (heldSlot >= 0 && (slotId == heldSlot || clickType == ClickType.SWAP && button == heldSlot - 28))
+        if (heldSlot >= 0 && (slotId == heldSlot || clickType == ClickType.SWAP && button == heldSlot - GHOST_SLOTS - 27))
             return;
         super.clicked(slotId, button, clickType, player);
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        if (index > 0 && index != heldSlot) {
+        if (index >= GHOST_SLOTS && index != heldSlot) {
             ItemStack stack = slots.get(index).getItem();
             if (AddressFilter.isPackageFilter(stack))
                 setFilter(stack);
+            else if (initial.smart() && !stack.isEmpty())
+                ghost.setItem(1, stack.copyWithCount(1));
         }
         return ItemStack.EMPTY;
     }

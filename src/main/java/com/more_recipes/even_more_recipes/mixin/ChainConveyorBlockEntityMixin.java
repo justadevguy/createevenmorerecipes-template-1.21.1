@@ -189,7 +189,7 @@ public abstract class ChainConveyorBlockEntityMixin implements NodeHolder, Chain
             createevenmorerecipes$nodes.forEach((connection, node) -> {
                 CompoundTag entry = new CompoundTag();
                 entry.put("Connection", NbtUtils.writeBlockPos(connection));
-                entry.put("Filter", AddressFilter.CODEC.encodeStart(NbtOps.INSTANCE, node).getOrThrow());
+                entry.put("Filter", AddressFilter.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), node).getOrThrow());
                 list.add(entry);
             });
             tag.put("LogisticsNodes", list);
@@ -211,7 +211,7 @@ public abstract class ChainConveyorBlockEntityMixin implements NodeHolder, Chain
             CompoundTag entry = list.getCompound(i);
             NbtUtils.readBlockPos(entry, "Connection").ifPresent(connection -> {
                 if (self.connections.contains(connection))
-                    AddressFilter.CODEC.parse(NbtOps.INSTANCE, entry.get("Filter")).result()
+                    AddressFilter.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), entry.get("Filter")).result()
                         .ifPresent(node -> createevenmorerecipes$nodes.put(connection, node));
             });
         }

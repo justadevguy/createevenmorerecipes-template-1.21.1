@@ -316,5 +316,17 @@
   "createevenmorerecipes.production_port.status.no_frogport": "Needs a Frogport with an address on top",
   "createevenmorerecipes.production_port.status.missing": "Waiting for stock",
   "createevenmorerecipes.production_port.status.stocked": "Stocked",
-  "createevenmorerecipes.production_port.status.requested": "Ingredients ordered"
+  "createevenmorerecipes.production_port.status.requested": "Ingredients ordered",
+  "item.createevenmorerecipes.smart_logistics_node": "Smart Logistics Node",
+  "item.createevenmorerecipes.smart_logistics_node.tooltip": "Click a chain between two Chain Conveyors to place. Also filters by package contents and can make routes avoid its link.",
+  "item.createevenmorerecipes.smart_logistics_node.tooltip.summary": "A _Logistics Node_ that also looks _inside packages_ and can _discourage_ routes across its link.",
+  "item.createevenmorerecipes.smart_logistics_node.tooltip.condition1": "Contents filter",
+  "item.createevenmorerecipes.smart_logistics_node.tooltip.behaviour1": "Only packages holding an item that passes the filter (any Create filter, or an item) may use the link.",
+  "item.createevenmorerecipes.smart_logistics_node.tooltip.condition2": "Route cost",
+  "item.createevenmorerecipes.smart_logistics_node.tooltip.behaviour2": "Adds _extra length_ to every route across the link, so packages take another way when there is one.",
+  "gui.createevenmorerecipes.logistics_node.contents": "Contents",
+  "gui.createevenmorerecipes.logistics_node.contents.any": "Any",
+  "gui.createevenmorerecipes.logistics_node.cost": "Route cost: %s",
+  "gui.createevenmorerecipes.logistics_node.cost.title": "Route cost",
+  "gui.createevenmorerecipes.logistics_node.cost.hint": "Extra hops routes across this link count"
 }

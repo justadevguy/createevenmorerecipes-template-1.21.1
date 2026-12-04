@@ -55,6 +55,10 @@ public final class LogisticsNodes {
     public static final DeferredItem<LogisticsNodeItem> ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
         "logistics_node", LogisticsNodeItem::new, new Item.Properties().stacksTo(16));
 
+    /** Network tier: a node that also filters by package contents and can add a route cost (see AddressFilter). */
+    public static final DeferredItem<LogisticsNodeItem> SMART_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "smart_logistics_node", LogisticsNodeItem::new, new Item.Properties().stacksTo(16));
+
     public static final DeferredItem<LogisticsFilterItem> FILTER = CreateEvenMoreRecipes.ITEMS.registerItem(
         "logistics_filter", LogisticsFilterItem::new, new Item.Properties());
 
@@ -71,6 +75,11 @@ public final class LogisticsNodes {
         MENUS.register(modEventBus);
         COMPONENTS.register(modEventBus);
         modEventBus.addListener(LogisticsNodePackets::register);
+    }
+
+    /** A Logistics Node or Smart Logistics Node item. */
+    public static boolean isNode(ItemStack stack) {
+        return stack.is(ITEM.get()) || stack.is(SMART_ITEM.get());
     }
 
     public static Map<BlockPos, AddressFilter> nodes(ChainConveyorBlockEntity be) {
@@ -120,7 +129,7 @@ public final class LogisticsNodes {
             if (!PackageItem.matchAddress(address, entry.port()))
                 continue;
             AddressFilter node = entry.nextConnection() == null ? null : nodes.get(entry.nextConnection());
-            if (node != null && !node.allows(address))
+            if (node != null && !node.allowsPackage(box, be.getLevel()))
                 continue;
             return entry.nextConnection();
         }
@@ -133,10 +142,15 @@ public final class LogisticsNodes {
         AddressFilter node = get(be, connection);
         if (node == null)
             return table;
+        int cost = node.routeCost();
         ChainConveyorRoutingTable filtered = new ChainConveyorRoutingTable();
         for (RoutingTableEntry entry : table.entriesByDistance)
             if (node.allowsPort(entry.port()))
-                filtered.entriesByDistance.add(entry);
+                filtered.entriesByDistance.add(cost == 0 ? entry : new RoutingTableEntry(entry.port(),
+                    entry.distance() + cost, entry.nextConnection(), entry.timeout(), entry.endOfRoute()));
+        // Costs can reorder routes; Create's table keeps them nearest first.
+        if (cost != 0)
+            filtered.entriesByDistance.sort(java.util.Comparator.comparingInt(RoutingTableEntry::distance));
         return filtered;
     }
 
@@ -174,7 +188,7 @@ public final class LogisticsNodes {
 
     /** The node as an item, keeping its settings so placing it again restores them. */
     public static ItemStack toItem(AddressFilter node) {
-        ItemStack stack = new ItemStack(ITEM.get());
+        ItemStack stack = new ItemStack(node.smart() ? SMART_ITEM.get() : ITEM.get());
         node.applyTo(stack);
         return stack;
     }
