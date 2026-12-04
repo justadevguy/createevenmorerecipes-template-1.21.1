@@ -39,6 +39,9 @@ public final class Refinery {
     /** The sludge left over from refining. Murky grey-brown. */
     public static final OreProcessing.Slurry TAILINGS = OreProcessing.slurry("tailings", 0xFF6E6656, false);
 
+    /** Heavy grey-brown lumps settled out of Tailings; reclaimed into scrap nuggets in Bulk Melting / Fluxing. */
+    public static final DeferredItem<Item> METALLIC_SLUDGE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("metallic_sludge");
+
     // ---- Slag blocks ------------------------------------------------------------------------------------------
 
     /** Slag Gravel falls like gravel; its dust colour is dark slag brown. */
@@ -111,6 +114,7 @@ public final class Refinery {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.add(BRIMSTONE.toStack());
+        items.add(METALLIC_SLUDGE.toStack());
         items.add(SLAG_GRAVEL_ITEM.toStack());
         items.add(SMOOTH_SLAG_ITEM.toStack());
         items.addAll(SLAG_BRICKS.items());

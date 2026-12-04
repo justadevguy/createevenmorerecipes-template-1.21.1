@@ -331,6 +331,43 @@ def write_crystal_tiers():
             print("wrote", dest.relative_to(ROOT))
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Metallic Sludge (Stage 5): a dark grey-brown lump with metallic flecks
+# --------------------------------------------------------------------------------------------------------------------
+
+SLUDGE_RAMP = [(0.0, (22, 19, 16)), (0.5, (62, 55, 46)), (1.0, (104, 94, 80))]
+# Row -> (first, last) opaque x of the lump, an irregular blob in the middle of the tile.
+SLUDGE_ROWS = {3: (6, 9), 4: (4, 11), 5: (3, 12), 6: (2, 13), 7: (2, 13), 8: (2, 13), 9: (3, 13), 10: (3, 12),
+               11: (4, 11), 12: (6, 10)}
+# (x, y) -> fleck colour: iron grey, copper, gold, pale steel.
+SLUDGE_FLECKS = {(5, 5): (176, 180, 188), (9, 4): (190, 118, 70), (11, 7): (222, 188, 82), (4, 8): (150, 156, 166),
+                 (8, 8): (190, 118, 70), (6, 10): (176, 180, 188), (11, 10): (222, 188, 82), (7, 6): (224, 228, 236)}
+
+
+def sludge_shade(x, y):
+    """Lit from the top-left: a light top-left edge, a dark bottom-right edge, and a bit of speckle between."""
+    if y not in SLUDGE_ROWS or not SLUDGE_ROWS[y][0] <= x <= SLUDGE_ROWS[y][1]:
+        return None
+    x0, x1 = SLUDGE_ROWS[y]
+    shade = 0.5 + 0.1 * (((x * 7 + y * 13) % 5) - 2) / 2
+    if y == min(SLUDGE_ROWS) or x == x0 and y < 8:
+        shade += 0.3
+    if y == max(SLUDGE_ROWS) or x == x1 or y + 1 not in SLUDGE_ROWS or x > SLUDGE_ROWS[y + 1][1]:
+        shade -= 0.35
+    return max(0.0, min(1.0, shade))
+
+
+def write_sludge():
+    img = render(sludge_shade, SLUDGE_RAMP)
+    px = img.load()
+    for (x, y), colour in SLUDGE_FLECKS.items():
+        if px[x, y][3]:
+            px[x, y] = colour + (255,)
+    dest = ASSETS / "item/metallic_sludge.png"
+    img.save(dest)
+    print("wrote", dest.relative_to(ROOT))
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
@@ -355,6 +392,7 @@ def main():
         print("wrote", dest.relative_to(ROOT))
     write_crystal_tiers()
     write_molds()
+    write_sludge()
 
 
 if __name__ == "__main__":

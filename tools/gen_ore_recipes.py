@@ -625,6 +625,57 @@ def refinery_slag_blocks():
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# Tailings settling and reclamation (Stage 5)
+# --------------------------------------------------------------------------------------------------------------------
+# Metal only ever comes from mined ore: Tailings are produced solely by the ore line (clarifying in the Centrifuge,
+# dissolving, Pure centrifuging), Metallic Sludge solely by settling Tailings, and reclamation only returns nuggets
+# of the common metals from Sludge. Nothing here may produce Tailings or Sludge from anything else.
+
+SLUDGE = MOD + ":metallic_sludge"
+
+
+def refinery_tailings():
+    # Settling in a basin (no heat): clay and sand, and some sludge.
+    rwrite("compacting", "tailings_settling", {
+        "type": "create:compacting",
+        "ingredients": [fluid(TAILINGS, 1000)],
+        "results": [result("minecraft:clay_ball"), result("minecraft:sand", chance=0.5), result(SLUDGE, chance=0.5)],
+    })
+    # Centrifugal settling: the water is recovered and more sludge falls out.
+    rwrite("centrifuging", "tailings", {
+        "type": MOD + ":centrifuging",
+        "processing_time": 300,
+        "ingredients": [fluid(TAILINGS, 1000)],
+        "results": [
+            result("minecraft:water", amount=500),
+            result("minecraft:clay_ball"),
+            result("minecraft:sand", chance=0.5),
+            result(SLUDGE, chance=0.75),
+        ],
+    })
+    # Reclamation: Bulk Melting gives a little, Bulk Fluxing more. There is no smelting or blasting recipe for sludge.
+    rwrite("melting", "metallic_sludge", {
+        "type": MOD + ":melting",
+        "ingredients": [item(SLUDGE)],
+        "results": [
+            result("minecraft:iron_nugget", count=2),
+            result("create:copper_nugget"),
+            result("minecraft:gold_nugget", chance=0.5),
+        ],
+    })
+    rwrite("fluxing", "metallic_sludge", {
+        "type": MOD + ":fluxing",
+        "ingredients": [item(SLUDGE)],
+        "results": [
+            result("minecraft:iron_nugget", count=3),
+            result("create:copper_nugget", count=2),
+            result("minecraft:gold_nugget"),
+            result("create:zinc_nugget", count=2, chance=0.5),
+        ],
+    })
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -662,6 +713,7 @@ def main():
     refinery_chemicals()
     refinery_slag_blocks()
     refinery_molds()
+    refinery_tailings()
     deleted = delete_stale()
     print("wrote %d recipes, deleted %d stale files" % (len(_written), deleted))
 

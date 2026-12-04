@@ -413,6 +413,7 @@
   "createevenmorerecipes.display_source.network_monitor.on_the_way": "items on the way",
   "createevenmorerecipes.display_source.network_monitor.made": "items made in the last minute",
   "item.createevenmorerecipes.brimstone": "Brimstone",
+  "item.createevenmorerecipes.metallic_sludge": "Metallic Sludge",
   "fluid_type.createevenmorerecipes.etching_acid": "Etching Acid",
   "fluid_type.createevenmorerecipes.tailings": "Tailings",
   "block.createevenmorerecipes.slag_gravel": "Slag Gravel",

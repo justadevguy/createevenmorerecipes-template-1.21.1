@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:metallic_sludge"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 2
+    },
+    {
+      "id": "create:copper_nugget"
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.5
+    }
+  ]
+}

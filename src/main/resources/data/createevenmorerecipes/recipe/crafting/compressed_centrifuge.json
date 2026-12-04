@@ -2,16 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
-    "SXS",
+    "FS ",
+    "SCS",
     " S "
   ],
   "key": {
     "S": {
       "item": "createevenmorerecipes:copper_sheet_block"
     },
-    "X": {
+    "C": {
       "item": "createevenmorerecipes:centrifuge"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:flawless_crystals"
     }
   },
   "result": {
