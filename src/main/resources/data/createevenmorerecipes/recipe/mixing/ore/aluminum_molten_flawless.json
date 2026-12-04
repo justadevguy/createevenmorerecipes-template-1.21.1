@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/aluminum"
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_aluminum_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_blaze",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_aluminum",
+      "amount": 270
+    }
+  ]
+}

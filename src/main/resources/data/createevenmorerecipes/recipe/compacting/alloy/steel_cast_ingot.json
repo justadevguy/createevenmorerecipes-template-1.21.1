@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ingot_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_steel",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_ingot"
+    },
+    {
+      "id": "createevenmorerecipes:ingot_mold"
+    }
+  ]
+}

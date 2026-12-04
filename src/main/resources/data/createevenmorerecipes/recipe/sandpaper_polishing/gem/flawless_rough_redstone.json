@@ -1,0 +1,14 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_rough_redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 12
+    }
+  ]
+}

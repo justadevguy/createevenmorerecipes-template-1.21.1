@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compressed_kinetics;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
@@ -70,6 +71,19 @@ public final class CompressedArmPoints {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(ParallelMachines.COMPRESSED_ASSEMBLY_STATION.get());
+            }
+        });
+        // Centrifuges: the arm takes results out of the output buffer.
+        TYPES.register("centrifuge", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(Centrifuges.CENTRIFUGE.get());
+            }
+        });
+        TYPES.register("compressed_centrifuge", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(Centrifuges.COMPRESSED_CENTRIFUGE.get());
             }
         });
         TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {

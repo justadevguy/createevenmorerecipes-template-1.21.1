@@ -1,0 +1,21 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_emerald_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:emerald_ore_chunk"
+    },
+    {
+      "id": "createevenmorerecipes:emerald_ore_chunk",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:cobbled_deepslate"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/lead"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_lead_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "immersiveengineering:ingot_lead",
+      "count": 2
+    },
+    {
+      "id": "immersiveengineering:ingot_lead",
+      "chance": 0.5
+    }
+  ]
+}

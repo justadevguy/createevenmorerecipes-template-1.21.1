@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pure_netherite_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:netherite_scrap"
+    },
+    {
+      "id": "minecraft:netherite_scrap",
+      "chance": 0.2
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_diamond"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diamond_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_diamond",
+      "count": 4
+    }
+  ]
+}

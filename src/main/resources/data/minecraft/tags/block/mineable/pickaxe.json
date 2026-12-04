@@ -118,6 +118,17 @@
     "createevenmorerecipes:cargo_packager",
     "createevenmorerecipes:cargo_frogport",
     "createevenmorerecipes:production_port",
-    "createevenmorerecipes:network_monitor"
+    "createevenmorerecipes:network_monitor",
+    "createevenmorerecipes:smooth_slag",
+    "createevenmorerecipes:slag_bricks",
+    "createevenmorerecipes:slag_brick_stairs",
+    "createevenmorerecipes:slag_brick_slab",
+    "createevenmorerecipes:slag_brick_wall",
+    "createevenmorerecipes:slag_concrete",
+    "createevenmorerecipes:slag_concrete_stairs",
+    "createevenmorerecipes:slag_concrete_slab",
+    "createevenmorerecipes:slag_concrete_wall",
+    "createevenmorerecipes:centrifuge",
+    "createevenmorerecipes:compressed_centrifuge"
   ]
 }

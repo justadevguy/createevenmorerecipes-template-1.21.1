@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:amethyst_ore_chunk"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:amethyst_grit",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:amethyst_grit",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_rough_emerald"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:emerald",
+      "count": 3
+    }
+  ]
+}

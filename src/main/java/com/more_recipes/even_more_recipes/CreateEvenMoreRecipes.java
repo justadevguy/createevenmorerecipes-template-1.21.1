@@ -18,6 +18,8 @@ import com.more_recipes.even_more_recipes.canister.Canisters;
 import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.ore_processing.Refinery;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
@@ -546,6 +548,10 @@ public class CreateEvenMoreRecipes {
         OreProcessing.register(modEventBus);
         // Blazesteel and its Ignition Core line: loading the class adds its items and its Molten Blaze fluid
         Blazesteel.init();
+        // Ore refinery (Brimstone, Etching Acid, Tailings, slag blocks): loading the class adds them
+        Refinery.init();
+        // Centrifuge Display Source
+        Centrifuges.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -617,6 +623,8 @@ public class CreateEvenMoreRecipes {
             // Advanced logistics: the Advanced Mechanical Arm's stress.
             AdvancedLogistics.commonSetup();
             NetworkTier.commonSetup();
+            // Centrifuge and Compressed Centrifuge stress.
+            Centrifuges.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 
@@ -647,6 +655,7 @@ public class CreateEvenMoreRecipes {
         Canisters.registerCapabilities(event);
         ParallelMachines.registerCapabilities(event);
         NetworkTier.registerCapabilities(event);
+        Centrifuges.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -670,6 +679,7 @@ public class CreateEvenMoreRecipes {
             Blazesteel.tabItems().forEach(event::accept);
             Canisters.all().forEach(event::accept);
             OreProcessing.tabItems().forEach(event::accept);
+            Refinery.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
             for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, BLAZESTEEL_FLUIDS, COMPRESSED_FLUIDS,
                     COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))

@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diamond_ore_chunk"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diamond_grit",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:diamond_grit",
+      "chance": 0.25
+    }
+  ]
+}

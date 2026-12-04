@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_emerald"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:emerald_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_emerald",
+      "count": 4
+    }
+  ]
+}

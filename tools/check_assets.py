@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Checks the hand-written assets of this mod for dangling references.
+
+Usage (from the repo root; standard library only):
+
+    python3 tools/check_assets.py [--only <substring>]
+
+Blocks listed in NO_ITEM / NO_LOOT (technical blocks, encased and glass pipes) are skipped.
+
+Errors (exit code 1): a blockstate model that doesn't exist, a model whose parent or texture (in our namespace) is
+missing, a block (one with a blockstate) with no loot table or no item model, a loot table naming an item that has
+no item model, a lang file that isn't valid JSON.
+Warnings: an item model (an item or a block) with no `item.<mod>.<id>` / `block.<mod>.<id>` lang entry.
+
+--only filters the report to ids/paths containing the substring (the checks still run over everything).
+"""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MOD = "createevenmorerecipes"
+ASSETS = ROOT / "src/main/resources/assets" / MOD
+DATA = ROOT / "src/main/resources/data" / MOD
+
+errors = []
+warnings = []
+
+# Blocks that are deliberately not items (and so need no item model), or deliberately have no loot table of their
+# own. Suffixes match the encased and glass pipe variants of every fluid tier.
+NO_ITEM_SUFFIXES = ("_encased_fluid_pipe", "_glass_fluid_pipe")
+NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part"}
+NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part"}
+
+
+def load(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        errors.append("%s: cannot read (%s)" % (path.relative_to(ROOT), e))
+        return None
+
+
+def own(ref):
+    """The path part of a resource location in our namespace, or None if it is another namespace."""
+    if ":" in ref:
+        ns, path = ref.split(":", 1)
+        return path if ns == MOD else None
+    return ref  # no namespace means minecraft for models/textures; callers handle that
+
+
+def own_strict(ref):
+    if ":" not in ref:
+        return None
+    return own(ref)
+
+
+def check_model_ref(owner, ref, kind):
+    path = own_strict(ref)
+    if path is None:
+        return
+    if not (ASSETS / "models" / (path + ".json")).exists():
+        errors.append("%s: %s model %s does not exist" % (owner, kind, ref))
+
+
+def blockstate_models(state):
+    """Every model reference in a blockstate (variants and multipart, single or list)."""
+    refs = []
+
+    def collect(entry):
+        if isinstance(entry, list):
+            for e in entry:
+                collect(e)
+        elif isinstance(entry, dict) and "model" in entry:
+            refs.append(entry["model"])
+
+    for v in (state.get("variants") or {}).values():
+        collect(v)
+    for part in state.get("multipart") or []:
+        collect(part.get("apply"))
+    return refs
+
+
+def main():
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+
+    lang = load(ASSETS / "lang/en_us.json") or {}
+
+    # Blockstates: models exist; loot table and item model exist.
+    blocks = []
+    for bs in sorted((ASSETS / "blockstates").glob("*.json")):
+        name = bs.stem
+        blocks.append(name)
+        state = load(bs)
+        if state is None:
+            continue
+        for ref in blockstate_models(state):
+            check_model_ref("blockstates/%s.json" % name, ref, "blockstate")
+        if name not in NO_LOOT and not (DATA / "loot_table/blocks" / (name + ".json")).exists():
+            errors.append("block %s has no loot table (loot_table/blocks/%s.json)" % (name, name))
+        if (name not in NO_ITEM and not name.endswith(NO_ITEM_SUFFIXES)
+                and not (ASSETS / "models/item" / (name + ".json")).exists()):
+            errors.append("block %s has no item model (models/item/%s.json)" % (name, name))
+
+    # Models: parent and textures.
+    for model in sorted((ASSETS / "models").rglob("*.json")):
+        rel = model.relative_to(ASSETS).as_posix()
+        data = load(model)
+        if not isinstance(data, dict):
+            continue
+        parent = data.get("parent")
+        if parent:
+            check_model_ref(rel, parent, "parent")
+        for key, tex in (data.get("textures") or {}).items():
+            if not isinstance(tex, str) or tex.startswith("#"):
+                continue
+            path = own_strict(tex)
+            if path is not None and not (ASSETS / "textures" / (path + ".png")).exists():
+                errors.append("%s: texture %s (%s) does not exist" % (rel, key, tex))
+
+    # Loot tables: the items they drop have an item model.
+    for loot in sorted((DATA / "loot_table/blocks").glob("*.json")):
+        data = load(loot)
+        text = json.dumps(data)
+        for part in text.split('"name": "')[1:]:
+            ref = part.split('"')[0]
+            path = own_strict(ref)
+            if path and not (ASSETS / "models/item" / (path + ".json")).exists():
+                errors.append("loot_table/blocks/%s: drops %s, which has no item model" % (loot.name, ref))
+
+    # Lang: every item model should have a name.
+    block_names = set(blocks)
+    for model in sorted((ASSETS / "models/item").glob("*.json")):
+        name = model.stem
+        kind = "block" if name in block_names else "item"
+        key = "%s.%s.%s" % (kind, MOD, name)
+        if key not in lang:
+            alt = "%s.%s.%s" % ("item" if kind == "block" else "block", MOD, name)
+            if alt not in lang:
+                warnings.append("no lang entry %s for models/item/%s.json" % (key, name))
+
+    def shown(lines):
+        return [l for l in lines if only is None or only in l]
+
+    for l in shown(errors):
+        print("ERROR  ", l)
+    for l in shown(warnings):
+        print("WARNING", l)
+    print("%d error(s), %d warning(s)%s" % (len(shown(errors)), len(shown(warnings)),
+                                            "" if only is None else " (filtered by %r)" % only))
+    sys.exit(1 if shown(errors) else 0)
+
+
+if __name__ == "__main__":
+    main()

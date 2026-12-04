@@ -1,0 +1,21 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_quartz_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:quartz_ore_chunk"
+    },
+    {
+      "id": "createevenmorerecipes:quartz_ore_chunk",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:netherrack"
+    }
+  ]
+}

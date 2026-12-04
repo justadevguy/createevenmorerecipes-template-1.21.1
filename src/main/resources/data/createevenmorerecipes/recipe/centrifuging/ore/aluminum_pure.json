@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/aluminum"
+      }
+    }
+  ],
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pure_aluminum_slurry",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pure_aluminum_crystal"
+    },
+    {
+      "id": "createevenmorerecipes:iron_ore_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:flawless_aluminum_crystal",
+      "chance": 0.025
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 25
+    }
+  ]
+}

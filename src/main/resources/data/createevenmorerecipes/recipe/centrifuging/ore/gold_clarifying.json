@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dirty_gold_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_slurry",
+      "amount": 750
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 250
+    },
+    {
+      "id": "minecraft:quartz"
+    }
+  ]
+}

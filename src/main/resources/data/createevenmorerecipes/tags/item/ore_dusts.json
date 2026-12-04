@@ -1,0 +1,16 @@
+{
+  "values": [
+    "createevenmorerecipes:iron_ore_dust",
+    "createevenmorerecipes:copper_ore_dust",
+    "createevenmorerecipes:gold_ore_dust",
+    "createevenmorerecipes:zinc_ore_dust",
+    "createevenmorerecipes:tin_ore_dust",
+    "createevenmorerecipes:lead_ore_dust",
+    "createevenmorerecipes:silver_ore_dust",
+    "createevenmorerecipes:nickel_ore_dust",
+    "createevenmorerecipes:aluminum_ore_dust",
+    "createevenmorerecipes:uranium_ore_dust",
+    "createevenmorerecipes:osmium_ore_dust",
+    "createevenmorerecipes:netherite_ore_dust"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:quartz"
+    }
+  ]
+}

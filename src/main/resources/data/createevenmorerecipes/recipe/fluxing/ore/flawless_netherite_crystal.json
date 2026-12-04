@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:flawless_netherite_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:netherite_scrap",
+      "count": 2
+    }
+  ]
+}

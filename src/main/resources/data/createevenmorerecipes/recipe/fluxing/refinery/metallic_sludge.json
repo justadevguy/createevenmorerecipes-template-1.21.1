@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:metallic_sludge"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 3
+    },
+    {
+      "id": "create:copper_nugget",
+      "count": 2
+    },
+    {
+      "id": "minecraft:gold_nugget"
+    },
+    {
+      "id": "create:zinc_nugget",
+      "count": 2,
+      "chance": 0.5
+    }
+  ]
+}

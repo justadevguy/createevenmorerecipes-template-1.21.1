@@ -11,6 +11,8 @@ import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
@@ -91,12 +93,21 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
                 UltraBurnerPartials.BLAZE,
                 UltraBurnerPartials.RODS_LARGE)));
 
+        categories.add(new CreateRecipeCategory.Builder<CentrifugingRecipe>(CentrifugingRecipe.class)
+            .addTypedRecipes(BulkRecipeTypes.CENTRIFUGING)
+            .catalyst(Centrifuges.CENTRIFUGE::get)
+            .catalyst(Centrifuges.COMPRESSED_CENTRIFUGE::get)
+            .itemIcon(Centrifuges.CENTRIFUGE.get())
+            .emptyBackground(178, 72)
+            .build(id("centrifuging"), CentrifugingCategory::new));
+
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         categories.forEach(c -> c.registerRecipes(registration));
+        RefineryInfo.register(registration);
     }
 
     @Override

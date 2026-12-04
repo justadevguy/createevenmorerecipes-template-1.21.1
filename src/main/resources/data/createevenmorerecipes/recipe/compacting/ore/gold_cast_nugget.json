@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nugget_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_gold",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget"
+    },
+    {
+      "id": "createevenmorerecipes:nugget_mold"
+    }
+  ]
+}

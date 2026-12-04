@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:redstone_ore_chunk"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:redstone_grit",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:redstone_grit",
+      "chance": 0.25
+    }
+  ]
+}

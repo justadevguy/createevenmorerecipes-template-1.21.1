@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nugget_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget"
+    },
+    {
+      "id": "createevenmorerecipes:nugget_mold"
+    }
+  ]
+}

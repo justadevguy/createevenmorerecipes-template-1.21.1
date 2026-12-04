@@ -1,0 +1,21 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:lapis_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:lapis_ore_chunk"
+    },
+    {
+      "id": "createevenmorerecipes:lapis_ore_chunk",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ]
+}

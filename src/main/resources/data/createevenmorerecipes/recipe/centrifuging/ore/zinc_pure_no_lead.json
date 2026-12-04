@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:raw_materials/lead"
+    }
+  ],
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pure_zinc_slurry",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pure_zinc_crystal"
+    },
+    {
+      "id": "createevenmorerecipes:iron_ore_dust",
+      "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:flawless_zinc_crystal",
+      "chance": 0.025
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 25
+    }
+  ]
+}

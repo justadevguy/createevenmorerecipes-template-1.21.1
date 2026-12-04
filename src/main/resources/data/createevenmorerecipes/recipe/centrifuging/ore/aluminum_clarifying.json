@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/aluminum"
+      }
+    }
+  ],
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dirty_aluminum_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:aluminum_slurry",
+      "amount": 750
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 250
+    },
+    {
+      "id": "minecraft:red_sand"
+    }
+  ]
+}

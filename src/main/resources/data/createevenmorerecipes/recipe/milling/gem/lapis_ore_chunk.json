@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lapis_ore_chunk"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lapis_grit",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:lapis_grit",
+      "chance": 0.25
+    }
+  ]
+}

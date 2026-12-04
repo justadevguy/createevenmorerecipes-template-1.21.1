@@ -4,6 +4,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
@@ -28,7 +29,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public enum BulkRecipeTypes implements IRecipeTypeInfo {
 
     MELTING(MeltingRecipe::new),
-    FLUXING(FluxingRecipe::new);
+    FLUXING(FluxingRecipe::new),
+    CENTRIFUGING(CentrifugingRecipe::new);
 
     private final ResourceLocation id;
     private final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> serializer;

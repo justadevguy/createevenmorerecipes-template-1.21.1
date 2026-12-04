@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:redstone_grit"
+    },
+    {
+      "item": "createevenmorerecipes:redstone_grit"
+    },
+    {
+      "item": "createevenmorerecipes:redstone_grit"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:redstone_slurry",
+      "amount": 1000
+    }
+  ]
+}

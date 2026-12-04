@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pure_zinc_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:zinc_ingot"
+    },
+    {
+      "id": "create:zinc_ingot",
+      "chance": 0.5
+    }
+  ]
+}

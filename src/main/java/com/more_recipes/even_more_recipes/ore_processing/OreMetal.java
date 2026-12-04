@@ -28,12 +28,18 @@ public enum OreMetal {
 
     /** Dirty slurry is the clean colour mixed half and half with this mud brown. */
     private static final int MUD = 0x5B4A3A;
+    /** Molten metal is the clean colour blended toward this orange. */
+    private static final int EMBER = 0xFFB040;
 
     public final String id;
     /** Clean slurry tint, opaque ARGB. */
     public final int cleanColor;
     /** Dirty slurry tint, opaque ARGB. */
     public final int dirtyColor;
+    /** Pure slurry tint, opaque ARGB: the clean colour brightened toward white. */
+    public final int pureColor;
+    /** Molten metal tint, opaque ARGB: the clean colour pulled toward glowing orange and brightened. */
+    public final int moltenColor;
     @Nullable
     public final TagKey<Item> requiredTag;
 
@@ -41,6 +47,9 @@ public enum OreMetal {
         this.id = id;
         this.cleanColor = 0xFF000000 | rgb;
         this.dirtyColor = 0xFF000000 | mix(rgb, MUD);
+        this.pureColor = 0xFF000000 | lighten(rgb, 0.35f);
+        // Netherite glows a dark red-purple instead.
+        this.moltenColor = 0xFF000000 | (id.equals("netherite") ? 0x8A2E4E : lighten(blend(rgb, EMBER, 0.4f), 0.15f));
         this.requiredTag = modded
             ? TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + id))
             : null;
@@ -56,6 +65,21 @@ public enum OreMetal {
         if (requiredTag == null)
             return false;
         return BuiltInRegistries.ITEM.getTag(requiredTag).map(set -> set.size() == 0).orElse(true);
+    }
+
+    private static int lighten(int rgb, float toWhite) {
+        int r = ((rgb >> 16) & 0xFF), g = ((rgb >> 8) & 0xFF), b = (rgb & 0xFF);
+        r += Math.round((255 - r) * toWhite);
+        g += Math.round((255 - g) * toWhite);
+        b += Math.round((255 - b) * toWhite);
+        return (r << 16) | (g << 8) | b;
+    }
+
+    private static int blend(int a, int b, float toB) {
+        int r = Math.round(((a >> 16) & 0xFF) * (1 - toB) + ((b >> 16) & 0xFF) * toB);
+        int g = Math.round(((a >> 8) & 0xFF) * (1 - toB) + ((b >> 8) & 0xFF) * toB);
+        int bl = Math.round((a & 0xFF) * (1 - toB) + (b & 0xFF) * toB);
+        return (r << 16) | (g << 8) | bl;
     }
 
     private static int mix(int a, int b) {

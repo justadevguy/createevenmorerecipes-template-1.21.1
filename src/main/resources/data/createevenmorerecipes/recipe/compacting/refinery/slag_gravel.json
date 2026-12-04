@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:slag_gravel"
+    }
+  ]
+}

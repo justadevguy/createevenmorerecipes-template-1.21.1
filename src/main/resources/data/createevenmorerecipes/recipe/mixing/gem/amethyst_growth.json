@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_amethyst"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:amethyst_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_amethyst",
+      "count": 4
+    }
+  ]
+}
