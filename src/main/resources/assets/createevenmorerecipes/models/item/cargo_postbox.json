@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/package_postbox/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/cargo_postbox/cargo_postbox",
+    "1": "createevenmorerecipes:block/cargo_postbox/cargo_postbox_closed"
+  }
+}

@@ -12,6 +12,8 @@ import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlock;
 import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
+import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxBlock;
+import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxBlockEntity;
 import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
@@ -85,6 +87,21 @@ public final class NetworkTier {
                 (pos, state) -> new CargoFrogportBlockEntity(NetworkTier.CARGO_FROGPORT_BE.get(), pos, state),
                 CARGO_FROGPORT.get()).build(null));
 
+    // Cargo Postbox: a train-station postbox that holds Cargo Crates (see postbox/CargoPostboxes).
+    public static final DeferredBlock<CargoPostboxBlock> CARGO_POSTBOX = BLOCKS.registerBlock(
+        "cargo_postbox",
+        CargoPostboxBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.COLOR_CYAN));
+
+    public static final DeferredItem<PackagePortItem> CARGO_POSTBOX_ITEM = ITEMS.registerItem(
+        "cargo_postbox", props -> new PackagePortItem(CARGO_POSTBOX.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CargoPostboxBlockEntity>> CARGO_POSTBOX_BE =
+        BLOCK_ENTITY_TYPES.register("cargo_postbox",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new CargoPostboxBlockEntity(NetworkTier.CARGO_POSTBOX_BE.get(), pos, state),
+                CARGO_POSTBOX.get()).build(null));
+
     private NetworkTier() {}
 
     /** Called from the mod constructor. */
@@ -96,6 +113,7 @@ public final class NetworkTier {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         CargoPackagerBlockEntity.registerCargoCapabilities(event, CARGO_PACKAGER_BE.get());
         CargoFrogportBlockEntity.registerCargoCapabilities(event, CARGO_FROGPORT_BE.get());
+        CargoPostboxBlockEntity.registerCargoCapabilities(event, CARGO_POSTBOX_BE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -104,6 +122,7 @@ public final class NetworkTier {
         items.add(CARGO_PACKAGER_ITEM);
         items.add(REINFORCED_CHAIN);
         items.add(CARGO_FROGPORT_ITEM);
+        items.add(CARGO_POSTBOX_ITEM);
         return items;
     }
 }

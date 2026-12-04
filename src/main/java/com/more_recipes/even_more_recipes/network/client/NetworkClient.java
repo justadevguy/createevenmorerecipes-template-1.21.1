@@ -7,6 +7,7 @@ import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
+import com.simibubi.create.content.logistics.packagePort.postbox.PostboxRenderer;
 import com.simibubi.create.content.logistics.packager.PackagerRenderer;
 import com.simibubi.create.content.logistics.packager.PackagerVisual;
 
@@ -35,6 +36,8 @@ public final class NetworkClient {
         event.registerBlockEntityRenderer(NetworkTier.CARGO_PACKAGER_BE.get(), PackagerRenderer::new);
         // Frog, tongue and package (FrogportRendererMixin picks the teal parts) and the address nameplate.
         event.registerBlockEntityRenderer(NetworkTier.CARGO_FROGPORT_BE.get(), FrogportRenderer::new);
+        // The flag, raised while the postbox holds packages.
+        event.registerBlockEntityRenderer(NetworkTier.CARGO_POSTBOX_BE.get(), PostboxRenderer::new);
     }
 
     public static void registerVisuals() {

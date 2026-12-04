@@ -38,6 +38,8 @@
     "FluidTankBlockEntityMixin",
     "FluidTankItemMixin",
     "FrogportBlockEntityMixin",
+    "GlobalPackagePortMixin",
+    "GlobalStationMixin",
     "ItemDrainBlockEntityAccessor",
     "LinkedControllerItemMixin",
     "PackageItemCrateMixin",
@@ -56,8 +58,10 @@
     "SchematicPrinterMixin",
     "ServerboundChainConveyorRidingPacketMixin",
     "SharedDepotBlockMethodsMixin",
+    "StationBlockEntityMixin",
     "SteamEngineBlockEntityMixin",
-    "SuperGlueHandlerMixin"
+    "SuperGlueHandlerMixin",
+    "TrainStationFrogportTargetMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

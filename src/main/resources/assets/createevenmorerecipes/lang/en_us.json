@@ -289,5 +289,9 @@
   "block.createevenmorerecipes.cargo_frogport.tooltip.condition1": "Placing it",
   "block.createevenmorerecipes.cargo_frogport.tooltip.behaviour1": "Reaches up to _24 blocks_ to its chain conveyor or target.",
   "block.createevenmorerecipes.cargo_frogport.tooltip.condition2": "On a chain conveyor",
-  "block.createevenmorerecipes.cargo_frogport.tooltip.behaviour2": "Throws and catches _twice as fast_. Crates only go out onto _Reinforced Chain_ links, and are routed to Cargo Frogports only."
+  "block.createevenmorerecipes.cargo_frogport.tooltip.behaviour2": "Throws and catches _twice as fast_. Crates only go out onto _Reinforced Chain_ links, and are routed to Cargo Frogports only.",
+  "block.createevenmorerecipes.cargo_postbox": "Cargo Postbox",
+  "block.createevenmorerecipes.cargo_postbox.tooltip.summary": "A _Postbox_ for the heavy lane: it holds _Cargo Crates_ as well as packages, so trains can carry crates between stations.",
+  "block.createevenmorerecipes.cargo_postbox.tooltip.condition1": "At a train station",
+  "block.createevenmorerecipes.cargo_postbox.tooltip.behaviour1": "Trains _load and unload crates_ here. Ordinary postboxes refuse crates, so trains keep them aboard until they stop at a Cargo Postbox with a matching address."
 }
