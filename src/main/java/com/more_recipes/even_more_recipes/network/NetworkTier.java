@@ -12,7 +12,10 @@ import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlock;
 import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
+import com.more_recipes.even_more_recipes.network.port.ProductionPortBlock;
+import com.more_recipes.even_more_recipes.network.port.ProductionPortBlockEntity;
 import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxBlock;
+import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBlockItem;
 import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxBlockEntity;
 import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
@@ -102,6 +105,26 @@ public final class NetworkTier {
                 (pos, state) -> new CargoPostboxBlockEntity(NetworkTier.CARGO_POSTBOX_BE.get(), pos, state),
                 CARGO_POSTBOX.get()).build(null));
 
+    // Production Port: a packager that keeps the machine it faces supplied from its network (see port/).
+    public static final DeferredBlock<ProductionPortBlock> PRODUCTION_PORT = BLOCKS.registerBlock(
+        "production_port",
+        ProductionPortBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
+            .noOcclusion()
+            .isRedstoneConductor((state, level, pos) -> false)
+            .mapColor(MapColor.COLOR_CYAN)
+            .sound(SoundType.NETHERITE_BLOCK));
+
+    /** Tuned to a network like a Factory Gauge: click a Stock Link or Stock Ticker with it before placing. */
+    public static final DeferredItem<LogisticallyLinkedBlockItem> PRODUCTION_PORT_ITEM = ITEMS.registerItem(
+        "production_port", props -> new LogisticallyLinkedBlockItem(PRODUCTION_PORT.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProductionPortBlockEntity>> PRODUCTION_PORT_BE =
+        BLOCK_ENTITY_TYPES.register("production_port",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new ProductionPortBlockEntity(NetworkTier.PRODUCTION_PORT_BE.get(), pos, state),
+                PRODUCTION_PORT.get()).build(null));
+
     private NetworkTier() {}
 
     /** Called from the mod constructor. */
@@ -114,6 +137,7 @@ public final class NetworkTier {
         CargoPackagerBlockEntity.registerCargoCapabilities(event, CARGO_PACKAGER_BE.get());
         CargoFrogportBlockEntity.registerCargoCapabilities(event, CARGO_FROGPORT_BE.get());
         CargoPostboxBlockEntity.registerCargoCapabilities(event, CARGO_POSTBOX_BE.get());
+        ProductionPortBlockEntity.registerPortCapabilities(event, PRODUCTION_PORT_BE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -123,6 +147,7 @@ public final class NetworkTier {
         items.add(REINFORCED_CHAIN);
         items.add(CARGO_FROGPORT_ITEM);
         items.add(CARGO_POSTBOX_ITEM);
+        items.add(PRODUCTION_PORT_ITEM);
         return items;
     }
 }

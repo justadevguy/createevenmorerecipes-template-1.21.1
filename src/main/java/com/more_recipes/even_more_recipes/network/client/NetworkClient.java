@@ -38,10 +38,16 @@ public final class NetworkClient {
         event.registerBlockEntityRenderer(NetworkTier.CARGO_FROGPORT_BE.get(), FrogportRenderer::new);
         // The flag, raised while the postbox holds packages.
         event.registerBlockEntityRenderer(NetworkTier.CARGO_POSTBOX_BE.get(), PostboxRenderer::new);
+        // Also draws the product filter and value boxes (a SmartBlockEntityRenderer).
+        event.registerBlockEntityRenderer(NetworkTier.PRODUCTION_PORT_BE.get(), PackagerRenderer::new);
     }
 
     public static void registerVisuals() {
         SimpleBlockEntityVisualizer.builder(NetworkTier.CARGO_PACKAGER_BE.get())
+            .factory(PackagerVisual::new)
+            .skipVanillaRender(be -> false)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(NetworkTier.PRODUCTION_PORT_BE.get())
             .factory(PackagerVisual::new)
             .skipVanillaRender(be -> false)
             .apply();

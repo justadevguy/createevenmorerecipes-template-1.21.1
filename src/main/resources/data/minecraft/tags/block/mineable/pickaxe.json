@@ -111,6 +111,7 @@
     "createevenmorerecipes:advanced_mechanical_arm",
     "createevenmorerecipes:advanced_redstone_requester",
     "createevenmorerecipes:cargo_packager",
-    "createevenmorerecipes:cargo_frogport"
+    "createevenmorerecipes:cargo_frogport",
+    "createevenmorerecipes:production_port"
   ]
 }
