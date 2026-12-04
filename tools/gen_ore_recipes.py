@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Generates the ore refining recipes under src/main/resources/data/createevenmorerecipes/recipe/<type>/ore/.
+"""Generates the ore refining recipes under src/main/resources/data/createevenmorerecipes/recipe/<type>/ore/ and
+<type>/refinery/ (the chemicals and slag blocks of ore_processing/Refinery.java).
 
 Usage (from the repo root):
 
     python3 tools/gen_ore_recipes.py
 
-THE OUTPUT IS GENERATED: do not hand-edit the JSON under any recipe/<type>/ore/ directory. Edit this script (the
-METALS table or a step function) and run it again. Every run rewrites every file it owns and deletes any .json in an
-ore/ directory that it did not write, so removing a recipe here removes the file.
+THE OUTPUT IS GENERATED: do not hand-edit the JSON under any recipe/<type>/ore/ or recipe/<type>/refinery/ directory.
+Edit this script (the METALS table or a step function) and run it again. Every run rewrites every file it owns and
+deletes any .json in an ore/ or refinery/ directory that it did not write, so removing a recipe here removes the file.
 
 Standard library only. The ore line (see CLAUDE.md, "Ore Refining"), per metal:
 
@@ -21,7 +22,7 @@ Standard library only. The ore line (see CLAUDE.md, "Ore Refining"), per metal:
     flux         fluxing      crystal -> ingot + larger chance (Bulk Fluxing fan)
 
 Adding a step: write a function that calls write(type, name, obj) (and cond() for conditions), then call it from
-main(). Adding a metal: add a Metal(...) to METALS. Adding a one-off: write it in one_offs().
+main(). Refinery recipes use write(..., sub=REFINERY) and live in the "Refinery" section below. Adding a metal: add a Metal(...) to METALS. Adding a one-off: write it in one_offs().
 """
 
 import json
@@ -32,7 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 MOD = "createevenmorerecipes"
 
-# Every file written this run, as (type, name); used to delete stale files afterwards.
+# The directories this script owns under each recipe type, and every file written this run as (type, sub, name);
+# used to delete stale files afterwards.
+ORE = "ore"
+REFINERY = "refinery"
+OWNED_DIRS = (ORE, REFINERY)
 _written = set()
 
 
@@ -151,13 +156,13 @@ SLAG_CHANCE = 0.5
 # Helpers
 # --------------------------------------------------------------------------------------------------------------------
 
-def write(type_, name, obj):
-    """Write recipe/<type_>/ore/<name>.json: two-space indent, trailing newline, keys in insertion order."""
-    path = RECIPES / type_ / "ore" / (name + ".json")
+def write(type_, name, obj, sub=ORE):
+    """Write recipe/<type_>/<sub>/<name>.json: two-space indent, trailing newline, keys in insertion order."""
+    path = RECIPES / type_ / sub / (name + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(obj, indent=2) + "\n")
-    _written.add((type_, name))
+    _written.add((type_, sub, name))
 
 
 def cond(metal, mod=None):
@@ -329,17 +334,125 @@ def one_offs():
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# Refinery (recipe/<type>/refinery/): Brimstone, Etching Acid and the slag blocks
+# --------------------------------------------------------------------------------------------------------------------
+
+BRIMSTONE = MOD + ":brimstone"
+ETCHING_ACID = MOD + ":etching_acid"
+SULFUR_TAG = {"tag": MOD + ":sulfur"}
+
+# Block sets made from Slag: (full block id, id stem of its stairs/slab/wall). The crafting and stonecutting recipes
+# below are the same for every set.
+SLAG_SETS = (("slag_bricks", "slag_brick"), ("slag_concrete", "slag_concrete"))
+
+
+def rwrite(type_, name, obj):
+    write(type_, name, obj, sub=REFINERY)
+
+
+def shaped(pattern, keys, out, count):
+    return {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "pattern": pattern,
+        "key": {k: item(v) for k, v in keys.items()},
+        "result": result(out, count=count),
+    }
+
+
+def stonecutting(source, out, count):
+    return {
+        "type": "minecraft:stonecutting",
+        "ingredient": item(source),
+        "result": result(out, count=count),
+    }
+
+
+def refinery_chemicals():
+    # Brimstone: 2 netherrack + blaze powder in a heated mixer.
+    rwrite("mixing", "brimstone", {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [item("minecraft:netherrack"), item("minecraft:netherrack"), item("minecraft:blaze_powder")],
+        "results": [result(BRIMSTONE, count=2)],
+    })
+    # Coal ore sawn on a Mechanical Saw: the ore's coal plus a chance of a second coal and of Brimstone.
+    for ore, stone in (("coal_ore", "cobblestone"), ("deepslate_coal_ore", "cobbled_deepslate")):
+        rwrite("cutting", ore, {
+            "type": "create:cutting",
+            "processing_time": 100,
+            "ingredients": [item("minecraft:" + ore)],
+            "results": [
+                result("minecraft:coal"),
+                result("minecraft:coal", chance=0.75),
+                result(BRIMSTONE, chance=0.5),
+                result("minecraft:" + stone),
+            ],
+        })
+    # Etching Acid: sulfur dissolved in water.
+    rwrite("mixing", "etching_acid", {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [SULFUR_TAG, fluid("minecraft:water", 1000)],
+        "results": [result(ETCHING_ACID, amount=500)],
+    })
+
+
+def refinery_slag_blocks():
+    gravel, smooth = MOD + ":slag_gravel", MOD + ":smooth_slag"
+    rwrite("compacting", "slag_gravel", {
+        "type": "create:compacting",
+        "ingredients": [item(SLAG)] * 4,
+        "results": [result(gravel)],
+    })
+    for kind, time in (("smelting", 200), ("blasting", 100)):
+        rwrite(kind, "smooth_slag", {
+            "type": "minecraft:" + kind,
+            "category": "blocks",
+            "cookingtime": time,
+            "experience": 0.1,
+            "ingredient": item(gravel),
+            "result": {"id": smooth},
+        })
+    rwrite("mixing", "slag_concrete", {
+        "type": "create:mixing",
+        "ingredients": [item(gravel), item("minecraft:sand"), fluid("minecraft:water", 250)],
+        "results": [result(MOD + ":slag_concrete", count=2)],
+    })
+    # Slag back into flux: calcite.
+    rwrite("mixing", "calcite_from_slag", {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [item(SLAG), item(SLAG), fluid("minecraft:water", 250)],
+        "results": [result("minecraft:calcite")],
+    })
+    # Bricks from smooth slag.
+    rwrite("crafting", "slag_bricks", shaped(["SS", "SS"], {"S": smooth}, MOD + ":slag_bricks", 4))
+    rwrite("stonecutting", "slag_bricks", stonecutting(smooth, MOD + ":slag_bricks", 1))
+    # Stairs, slabs and walls for both sets.
+    for full_name, stem in SLAG_SETS:
+        full = MOD + ":" + full_name
+        for suffix, pattern, count, cut in (("stairs", ["B  ", "BB ", "BBB"], 4, 1),
+                                            ("slab", ["BBB"], 6, 2),
+                                            ("wall", ["BBB", "BBB"], 6, 1)):
+            out = MOD + ":" + stem + "_" + suffix
+            rwrite("crafting", stem + "_" + suffix, shaped(pattern, {"B": full}, out, count))
+            rwrite("stonecutting", stem + "_" + suffix + "_from_" + full_name, stonecutting(full, out, cut))
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------------------------------------------------
 
 def delete_stale():
     deleted = 0
-    for ore_dir in sorted(RECIPES.glob("*/ore")):
-        for path in sorted(ore_dir.glob("*.json")):
-            if (ore_dir.parent.name, path.stem) not in _written:
-                path.unlink()
-                print("deleted stale", path.relative_to(ROOT), file=sys.stderr)
-                deleted += 1
+    for sub in OWNED_DIRS:
+        for owned_dir in sorted(RECIPES.glob("*/" + sub)):
+            for path in sorted(owned_dir.glob("*.json")):
+                if (owned_dir.parent.name, sub, path.stem) not in _written:
+                    path.unlink()
+                    print("deleted stale", path.relative_to(ROOT), file=sys.stderr)
+                    deleted += 1
     return deleted
 
 
@@ -354,6 +467,8 @@ def main():
         melt(m)
         flux(m)
     one_offs()
+    refinery_chemicals()
+    refinery_slag_blocks()
     deleted = delete_stale()
     print("wrote %d recipes, deleted %d stale files" % (len(_written), deleted))
 

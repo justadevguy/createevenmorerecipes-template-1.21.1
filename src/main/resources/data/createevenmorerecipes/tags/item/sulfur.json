@@ -1,0 +1,13 @@
+{
+  "values": [
+    "createevenmorerecipes:brimstone",
+    {
+      "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:gems/sulfur",
+      "required": false
+    }
+  ]
+}

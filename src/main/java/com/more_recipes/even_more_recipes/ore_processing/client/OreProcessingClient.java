@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.ore_processing.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.ore_processing.Refinery;
 
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -23,6 +24,8 @@ public final class OreProcessingClient {
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         for (OreProcessing.Slurry slurry : OreProcessing.allSlurries())
+            registerTinted(event, slurry);
+        for (OreProcessing.Slurry slurry : Refinery.fluids())
             registerTinted(event, slurry);
     }
 

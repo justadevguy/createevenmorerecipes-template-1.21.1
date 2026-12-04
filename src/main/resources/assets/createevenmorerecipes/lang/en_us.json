@@ -375,5 +375,18 @@
   "createevenmorerecipes.display_source.network_monitor.ports": "production ports",
   "createevenmorerecipes.display_source.network_monitor.waiting": "ports waiting for stock",
   "createevenmorerecipes.display_source.network_monitor.on_the_way": "items on the way",
-  "createevenmorerecipes.display_source.network_monitor.made": "items made in the last minute"
+  "createevenmorerecipes.display_source.network_monitor.made": "items made in the last minute",
+  "item.createevenmorerecipes.brimstone": "Brimstone",
+  "fluid_type.createevenmorerecipes.etching_acid": "Etching Acid",
+  "fluid_type.createevenmorerecipes.tailings": "Tailings",
+  "block.createevenmorerecipes.slag_gravel": "Slag Gravel",
+  "block.createevenmorerecipes.smooth_slag": "Smooth Slag",
+  "block.createevenmorerecipes.slag_bricks": "Slag Bricks",
+  "block.createevenmorerecipes.slag_brick_stairs": "Slag Brick Stairs",
+  "block.createevenmorerecipes.slag_brick_slab": "Slag Brick Slab",
+  "block.createevenmorerecipes.slag_brick_wall": "Slag Brick Wall",
+  "block.createevenmorerecipes.slag_concrete": "Slag Concrete",
+  "block.createevenmorerecipes.slag_concrete_stairs": "Slag Concrete Stairs",
+  "block.createevenmorerecipes.slag_concrete_slab": "Slag Concrete Slab",
+  "block.createevenmorerecipes.slag_concrete_wall": "Slag Concrete Wall"
 }
