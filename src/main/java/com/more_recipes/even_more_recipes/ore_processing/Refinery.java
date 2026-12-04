@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.BlockItem;
@@ -91,7 +92,9 @@ public final class Refinery {
     // ---- Registration -----------------------------------------------------------------------------------------
 
     /** Called from the mod constructor: loading the class adds the items, blocks and fluids to our registers. */
-    public static void init() {}
+    public static void init() {
+        Centrifuges.init();
+    }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
@@ -100,6 +103,7 @@ public final class Refinery {
         items.add(SMOOTH_SLAG_ITEM.toStack());
         items.addAll(SLAG_BRICKS.items());
         items.addAll(SLAG_CONCRETE.items());
+        items.addAll(Centrifuges.tabItems());
         return items;
     }
 

@@ -388,5 +388,19 @@
   "block.createevenmorerecipes.slag_concrete": "Slag Concrete",
   "block.createevenmorerecipes.slag_concrete_stairs": "Slag Concrete Stairs",
   "block.createevenmorerecipes.slag_concrete_slab": "Slag Concrete Slab",
-  "block.createevenmorerecipes.slag_concrete_wall": "Slag Concrete Wall"
+  "block.createevenmorerecipes.slag_concrete_wall": "Slag Concrete Wall",
+  "block.createevenmorerecipes.centrifuge": "Centrifuge",
+  "block.createevenmorerecipes.centrifuge.tooltip.summary": "Spins a fluid apart into _fluids_ and _items_. Piping _Dirty Slurry_ in gives _Clean Slurry_ and _Tailings_ without any flux, at the cost of some of the slurry.",
+  "block.createevenmorerecipes.centrifuge.tooltip.condition1": "When powered from below",
+  "block.createevenmorerecipes.centrifuge.tooltip.behaviour1": "Runs at _64 RPM_ or more, and faster the faster it turns. Pipes fill the input and drain the outputs; funnels and chutes take the items.",
+  "block.createevenmorerecipes.centrifuge.tooltip.condition2": "When an output is full",
+  "block.createevenmorerecipes.centrifuge.tooltip.behaviour2": "It _stalls_ until there is room: pipe the _Tailings_ away, or it stops.",
+  "block.createevenmorerecipes.compressed_centrifuge": "Compressed Centrifuge",
+  "block.createevenmorerecipes.compressed_centrifuge.tooltip.summary": "A _Centrifuge_ that works _twice as fast_, up to _16 times_ per cycle, with _32 buckets_ per tank and _18_ output slots.",
+  "block.createevenmorerecipes.compressed_centrifuge.tooltip.condition1": "When powered from below",
+  "block.createevenmorerecipes.compressed_centrifuge.tooltip.behaviour1": "Still needs _64 RPM_ to run, for _8x_ the stress of a Centrifuge.",
+  "createevenmorerecipes.centrifuge.too_slow": "Too slow: needs %s RPM",
+  "createevenmorerecipes.centrifuge.stalled": "Stalled: output full",
+  "createevenmorerecipes.recipe.centrifuging": "Centrifuging",
+  "createevenmorerecipes.recipe.centrifuging.rpm": "%s+ RPM"
 }

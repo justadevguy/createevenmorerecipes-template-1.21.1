@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/centrifuge/block",
+  "textures": {
+    "base": "createevenmorerecipes:block/compressed_centrifuge/base",
+    "casing": "createevenmorerecipes:block/compressed_centrifuge/casing",
+    "particle": "createevenmorerecipes:block/compressed_centrifuge/casing"
+  }
+}

@@ -23,6 +23,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes/textures"
 CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
+CREATE_JARS = sorted((Path.home() / ".gradle/caches/modules-2/files-2.1/com.simibubi.create").glob(
+    "create-1.21.1/*/*/create-1.21.1-*.jar"))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -36,6 +38,12 @@ SLAG_BRICK = [(0.0, (22, 14, 11)), (0.5, (66, 44, 34)), (1.0, (112, 80, 62))]
 SLAG_CONCRETE = [(0.0, (74, 62, 57)), (1.0, (92, 78, 71))]
 # Sulfur: a deep ochre shadow up to a bright lemon highlight.
 SULFUR = [(0.0, (112, 98, 10)), (0.45, (200, 190, 34)), (1.0, (250, 248, 120))]
+# Compressed Centrifuge frame: Create's casings in dark copper and crimson, like the other compressed machines.
+DARK_COPPER = [(0.0, (30, 15, 10)), (0.5, (86, 46, 28)), (1.0, (140, 88, 60))]
+CRIMSON_COPPER = [(0.0, (58, 20, 18)), (0.5, (120, 45, 36)), (1.0, (176, 84, 66))]
+# Centrifuge drums, shaded by the stripe pattern in draw_drum / draw_drum_top.
+DRUM_COPPER = [(0.0, (104, 48, 26)), (0.5, (184, 104, 64)), (1.0, (236, 164, 116))]
+DRUM_CRIMSON = [(0.0, (52, 14, 16)), (0.5, (112, 32, 30)), (1.0, (172, 70, 58))]
 
 
 class Texture:
@@ -51,12 +59,54 @@ class Texture:
         self.speckle = speckle
 
 
+class Drawn:
+    """One output drawn by a function (`draw(x, y)` returns a 0..1 shade, or None for a transparent pixel)."""
+
+    def __init__(self, out, draw, ramp):
+        self.out = out
+        self.draw = draw
+        self.ramp = ramp
+
+
+def draw_drum(x, y):
+    """Side of the drum: vertical stripes (so rotation reads) between two dark rims."""
+    if y in (0, 15):
+        return 0.0
+    if y in (1, 14):
+        return 0.25
+    return (0.35, 0.75, 1.0, 0.75)[x % 4]
+
+
+def draw_drum_top(x, y):
+    """Top and bottom of the drum: a hub with four spokes and a rim, so a spinning drum is visible from above."""
+    dx, dy = min(x, 15 - x), min(y, 15 - y)
+    if min(dx, dy) == 0:
+        return 0.0
+    if min(dx, dy) == 1:
+        return 0.3
+    if 6 <= x <= 9 and 6 <= y <= 9:
+        return 1.0
+    if 7 <= x <= 8 or 7 <= y <= 8:
+        return 0.8
+    return 0.45
+
+
+DRAWN = [
+    Drawn("block/centrifuge/drum.png", draw_drum, DRUM_COPPER),
+    Drawn("block/centrifuge/drum_top.png", draw_drum_top, DRUM_COPPER),
+    Drawn("block/compressed_centrifuge/drum.png", draw_drum, DRUM_CRIMSON),
+    Drawn("block/compressed_centrifuge/drum_top.png", draw_drum_top, DRUM_CRIMSON),
+]
+
+# Sources starting with "create:" come from Create's jar (assets/create/...), the rest from the Minecraft client jar.
 TEXTURES = [
     Texture("item/brimstone.png", "assets/minecraft/textures/item/glowstone_dust.png", SULFUR),
     Texture("block/slag_gravel.png", "assets/minecraft/textures/block/gravel.png", SLAG_DARK),
     Texture("block/smooth_slag.png", "assets/minecraft/textures/block/smooth_stone.png", SLAG_STONE),
     Texture("block/slag_bricks.png", "assets/minecraft/textures/block/stone_bricks.png", SLAG_BRICK),
     Texture("block/slag_concrete.png", "assets/minecraft/textures/block/gray_concrete.png", SLAG_CONCRETE, speckle=0.12),
+    Texture("block/compressed_centrifuge/base.png", "create:assets/create/textures/block/andesite_casing.png", DARK_COPPER),
+    Texture("block/compressed_centrifuge/casing.png", "create:assets/create/textures/block/brass_casing.png", CRIMSON_COPPER),
 ]
 
 
@@ -101,17 +151,37 @@ def recolour(img, ramp, speckle=0):
     return out
 
 
+def render(draw, ramp):
+    out = Image.new("RGBA", (16, 16))
+    px = out.load()
+    for y in range(16):
+        for x in range(16):
+            shade = draw(x, y)
+            px[x, y] = (0, 0, 0, 0) if shade is None else ramp_colour(ramp, shade) + (255,)
+    return out
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
         sys.exit("Minecraft client jar not found: %s (pass its path as the first argument)" % jar)
-    with zipfile.ZipFile(jar) as z:
+    if not CREATE_JARS:
+        sys.exit("Create's jar not found in the Gradle cache (run ./gradlew build once)")
+    with zipfile.ZipFile(jar) as mc, zipfile.ZipFile(CREATE_JARS[-1]) as create:
         for t in TEXTURES:
-            img = Image.open(io.BytesIO(z.read(t.source)))
+            if t.source.startswith("create:"):
+                img = Image.open(io.BytesIO(create.read(t.source[len("create:"):])))
+            else:
+                img = Image.open(io.BytesIO(mc.read(t.source)))
             dest = ASSETS / t.out
             dest.parent.mkdir(parents=True, exist_ok=True)
             recolour(img, t.ramp, t.speckle).save(dest)
             print("wrote", dest.relative_to(ROOT))
+    for d in DRAWN:
+        dest = ASSETS / d.out
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        render(d.draw, d.ramp).save(dest)
+        print("wrote", dest.relative_to(ROOT))
 
 
 if __name__ == "__main__":

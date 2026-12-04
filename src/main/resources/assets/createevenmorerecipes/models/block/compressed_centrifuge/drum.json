@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/centrifuge/drum",
+  "textures": {
+    "drum": "createevenmorerecipes:block/compressed_centrifuge/drum",
+    "drum_top": "createevenmorerecipes:block/compressed_centrifuge/drum_top"
+  }
+}

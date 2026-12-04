@@ -30,6 +30,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidsClien
 import com.more_recipes.even_more_recipes.parallel.client.ParallelClient;
 import com.more_recipes.even_more_recipes.advanced_logistics.client.AdvancedLogisticsClient;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.client.CentrifugeClient;
 import com.more_recipes.even_more_recipes.logistics_node.client.LogisticsNodeClient;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
@@ -88,6 +89,7 @@ public class CreateEvenMoreRecipesClient {
         GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
+        CentrifugeClient.init();
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
@@ -103,6 +105,7 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
+        CentrifugeClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.
@@ -150,6 +153,7 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
+        CentrifugeClient.registerVisuals();
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())

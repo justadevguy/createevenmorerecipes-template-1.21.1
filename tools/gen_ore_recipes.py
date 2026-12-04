@@ -15,6 +15,7 @@ Standard library only. The ore line (see CLAUDE.md, "Ore Refining"), per metal:
     grind        milling      crushed ore -> Ore Dust (+ a chance for a second one)
     leach        mixing       3 dust + water (lava for netherite) -> Dirty Slurry
     clarify      mixing       Dirty Slurry + flux -> Clean Slurry + byproducts + Slag
+    centrifuge   centrifuging Dirty Slurry -> 75% Clean Slurry + Tailings + first byproduct (no flux, no slag)
     precipitate  compacting   Clean Slurry -> Crystal
     grow         mixing       Crystal + Clean Slurry (superheated) -> more Crystals
     smelt/blast  smelting, blasting   dust or crystal -> ingot (one recipe per mod for modded metals)
@@ -149,6 +150,7 @@ METALS = [
 ]
 
 SLAG = MOD + ":slag"
+TAILINGS = MOD + ":tailings"
 SLAG_CHANCE = 0.5
 
 
@@ -238,6 +240,20 @@ def clarify(m):
         "type": "create:mixing",
         "ingredients": [m.flux_item, fluid(m.dirty_slurry, 1000)],
         "results": results,
+    }))
+
+
+def centrifuge(m):
+    """centrifuging: Dirty Slurry -> 75% Clean Slurry + Tailings + the first byproduct (no flux, no slag)."""
+    write("centrifuging", m.id + "_clarifying", with_cond(cond(m), {
+        "type": MOD + ":centrifuging",
+        "processing_time": 200,
+        "ingredients": [fluid(m.dirty_slurry, 1000)],
+        "results": [
+            result(m.slurry, amount=750),
+            result(TAILINGS, amount=250),
+            result(m.byproducts[0][0]),
+        ],
     }))
 
 
@@ -461,6 +477,7 @@ def main():
         grind(m)
         leach(m)
         clarify(m)
+        centrifuge(m)
         precipitate(m)
         grow(m)
         smelt(m)

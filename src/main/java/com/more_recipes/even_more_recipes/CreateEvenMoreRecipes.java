@@ -19,6 +19,7 @@ import com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes;
 import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.Refinery;
+import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
@@ -620,6 +621,8 @@ public class CreateEvenMoreRecipes {
             // Advanced logistics: the Advanced Mechanical Arm's stress.
             AdvancedLogistics.commonSetup();
             NetworkTier.commonSetup();
+            // Centrifuge and Compressed Centrifuge stress.
+            Centrifuges.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 
@@ -650,6 +653,7 @@ public class CreateEvenMoreRecipes {
         Canisters.registerCapabilities(event);
         ParallelMachines.registerCapabilities(event);
         NetworkTier.registerCapabilities(event);
+        Centrifuges.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
