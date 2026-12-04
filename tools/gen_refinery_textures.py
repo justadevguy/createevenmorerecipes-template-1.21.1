@@ -332,6 +332,33 @@ def write_crystal_tiers():
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# Alloy Crystals (Stage 6): iron_crystal.png recoloured through a dark-outline / base / highlight ramp per alloy
+# --------------------------------------------------------------------------------------------------------------------
+
+def _alloy_ramp(base):
+    dark = tuple(round(v * 0.22) for v in base)
+    light = tuple(round(v + (255 - v) * 0.6) for v in base)
+    return [(0.0, dark), (0.5, base), (1.0, light)]
+
+
+ALLOY_CRYSTALS = {
+    "bronze": _alloy_ramp((201, 138, 75)),
+    "steel": _alloy_ramp((140, 147, 156)),
+    "electrum": _alloy_ramp((230, 210, 122)),
+    # Dark ember, like blazesteel_ingot.png.
+    "blazesteel": [(0.0, (36, 22, 26)), (0.5, (132, 56, 33)), (1.0, (255, 208, 112))],
+}
+
+
+def write_alloy_crystals():
+    src = Image.open(ASSETS / "item/iron_crystal.png")
+    for name, ramp in ALLOY_CRYSTALS.items():
+        dest = ASSETS / "item" / (name + "_crystal.png")
+        recolour(src, ramp).save(dest)
+        print("wrote", dest.relative_to(ROOT))
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # Metallic Sludge (Stage 5): a dark grey-brown lump with metallic flecks
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -391,6 +418,7 @@ def main():
         render(d.draw, d.ramp).save(dest)
         print("wrote", dest.relative_to(ROOT))
     write_crystal_tiers()
+    write_alloy_crystals()
     write_molds()
     write_sludge()
 

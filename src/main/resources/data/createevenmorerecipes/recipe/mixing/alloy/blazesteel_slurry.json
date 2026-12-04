@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:steel_slurry",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:netherite_slurry",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:ignition_core"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_slurry",
+      "amount": 1000
+    }
+  ]
+}

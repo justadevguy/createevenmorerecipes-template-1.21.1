@@ -455,5 +455,15 @@
   "item.createevenmorerecipes.ingot_mold": "Ingot Mold",
   "item.createevenmorerecipes.nugget_mold": "Nugget Mold",
   "item.createevenmorerecipes.sheet_mold": "Sheet Mold",
-  "item.createevenmorerecipes.block_mold": "Block Mold"
+  "item.createevenmorerecipes.block_mold": "Block Mold",
+  "item.createevenmorerecipes.bronze_crystal": "Bronze Crystal",
+  "fluid_type.createevenmorerecipes.bronze_slurry": "Bronze Slurry",
+  "item.createevenmorerecipes.steel_crystal": "Steel Crystal",
+  "fluid_type.createevenmorerecipes.steel_slurry": "Steel Slurry",
+  "item.createevenmorerecipes.electrum_crystal": "Electrum Crystal",
+  "fluid_type.createevenmorerecipes.electrum_slurry": "Electrum Slurry",
+  "item.createevenmorerecipes.blazesteel_crystal": "Blazesteel Crystal",
+  "fluid_type.createevenmorerecipes.blazesteel_slurry": "Blazesteel Slurry",
+  "fluid_type.createevenmorerecipes.molten_bronze": "Molten Bronze",
+  "fluid_type.createevenmorerecipes.molten_steel": "Molten Steel"
 }

@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.ore_processing.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.Alloys;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.Refinery;
 
@@ -31,6 +32,8 @@ public final class OreProcessingClient {
         for (OreProcessing.Slurry slurry : OreProcessing.allSlurries())
             registerTinted(event, slurry);
         for (OreProcessing.Slurry slurry : Refinery.fluids())
+            registerTinted(event, slurry);
+        for (OreProcessing.Slurry slurry : Alloys.slurries())
             registerTinted(event, slurry);
         for (OreProcessing.Slurry molten : OreProcessing.allMolten())
             registerTinted(event, molten, MOLTEN_STILL, MOLTEN_FLOW);

@@ -186,6 +186,7 @@ public final class OreProcessing {
                 items.add(pureCrystal(m).toStack());
                 items.add(flawlessCrystal(m).toStack());
             }
+        items.addAll(Alloys.hiddenItems());
         return items;
     }
 
@@ -198,6 +199,7 @@ public final class OreProcessing {
                     fluids.add(new FluidStack(s.source().get(), FluidType.BUCKET_VOLUME));
                     fluids.add(new FluidStack(s.flowing().get(), FluidType.BUCKET_VOLUME));
                 }
+        fluids.addAll(Alloys.hiddenFluids());
         return fluids;
     }
 }

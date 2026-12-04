@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 90
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_bronze",
+      "amount": 135
+    }
+  ]
+}

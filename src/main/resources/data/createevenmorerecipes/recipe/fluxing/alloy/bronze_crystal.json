@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bronze_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_ingot"
+    },
+    {
+      "id": "createevenmorerecipes:bronze_ingot",
+      "chance": 0.5
+    }
+  ]
+}

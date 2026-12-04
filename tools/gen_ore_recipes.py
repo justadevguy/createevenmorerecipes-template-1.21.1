@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the ore refining recipes under src/main/resources/data/createevenmorerecipes/recipe/<type>/ore/ and
-<type>/refinery/ (the chemicals and slag blocks of ore_processing/Refinery.java).
+<type>/refinery/ and <type>/alloy/ (the chemicals and slag blocks of ore_processing/Refinery.java).
 
 Usage (from the repo root):
 
@@ -38,7 +38,8 @@ MOD = "createevenmorerecipes"
 # used to delete stale files afterwards.
 ORE = "ore"
 REFINERY = "refinery"
-OWNED_DIRS = (ORE, REFINERY)
+ALLOY = "alloy"
+OWNED_DIRS = (ORE, REFINERY, ALLOY)
 _written = set()
 
 
@@ -676,6 +677,161 @@ def refinery_tailings():
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# Alloy slurries (Stage 6): recipe/<type>/alloy/
+# --------------------------------------------------------------------------------------------------------------------
+# Bronze, Steel, Electrum and Blazesteel made from the ore line's slurries, plus Molten Bronze / Molten Steel. The
+# Blazesteel Crystal has exactly ONE recipe that consumes it: Bulk Fluxing (Ultra heat). It must never get a smelting,
+# blasting, melting or molten recipe, or Ultra heat would stop being required (CLAUDE.md, "Blazesteel").
+
+IGNITION_CORE = MOD + ":ignition_core"
+ALLOY_INGOTS = {"bronze": MOD + ":bronze_ingot", "steel": MOD + ":steel_ingot", "blazesteel": MOD + ":blazesteel_ingot"}
+ALLOY_SHEETS = {"bronze": MOD + ":bronze_sheet", "steel": MOD + ":steel_sheet"}
+# Electrum has no ingot of our own: one per mod that provides it, like the modded ore metals.
+ELECTRUM_INGOTS = {"thermal": "thermal:electrum_ingot", "immersiveengineering": "immersiveengineering:ingot_electrum"}
+ELECTRUM_CONDS = [
+    {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "c:raw_materials/silver"}},
+    {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "c:ingots/electrum"}},
+]
+TIN_CONDS = [{"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "c:raw_materials/tin"}}]
+# crystal finishing, per alloy: (bulk melting bonus chance, bulk fluxing bonus chance)
+ALLOY_BULK = {"bronze": (0.25, 0.5), "steel": (0.25, 0.5), "electrum": (0.25, 0.5), "blazesteel": (None, 0.25)}
+
+
+def awrite(type_, name, obj):
+    write(type_, name, obj, sub=ALLOY)
+
+
+def aslurry(alloy):
+    return MOD + ":" + alloy + "_slurry"
+
+
+def acrystal(alloy):
+    return MOD + ":" + alloy + "_crystal"
+
+
+def alloy_slurries():
+    # Bronze: iron and copper slurry (heated), or copper with a little tin.
+    awrite("mixing", "bronze_slurry", {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [fluid(MOD + ":iron_slurry", 500), fluid(MOD + ":copper_slurry", 500)],
+        "results": [result(aslurry("bronze"), amount=750)],
+    })
+    awrite("mixing", "bronze_slurry_from_tin", with_cond(TIN_CONDS, {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [fluid(MOD + ":copper_slurry", 750), fluid(MOD + ":tin_slurry", 250)],
+        "results": [result(aslurry("bronze"), amount=1000)],
+    }))
+    # Steel: iron slurry and coal, superheated.
+    awrite("mixing", "steel_slurry", {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [fluid(MOD + ":iron_slurry", 1000), {"tag": "minecraft:coals"}, {"tag": "minecraft:coals"}],
+        "results": [result(aslurry("steel"), amount=750)],
+    })
+    awrite("mixing", "electrum_slurry", with_cond(ELECTRUM_CONDS, {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [fluid(MOD + ":gold_slurry", 500), fluid(MOD + ":silver_slurry", 500)],
+        "results": [result(aslurry("electrum"), amount=1000)],
+    }))
+    # Blazesteel: steel and netherite slurry, an Ignition Core and blaze powder (exactly two fluids: the basin limit).
+    awrite("mixing", "blazesteel_slurry", {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [fluid(aslurry("steel"), 1000), fluid(MOD + ":netherite_slurry", 250), item(IGNITION_CORE),
+                        item("minecraft:blaze_powder"), item("minecraft:blaze_powder")],
+        "results": [result(aslurry("blazesteel"), amount=1000)],
+    })
+
+
+def alloy_crystals():
+    """compacting: 250 mB slurry -> Crystal; then the ways a Crystal becomes metal."""
+    for alloy in ("bronze", "steel", "electrum", "blazesteel"):
+        awrite("compacting", alloy + "_crystal", with_cond(ELECTRUM_CONDS if alloy == "electrum" else [], {
+            "type": "create:compacting",
+            "ingredients": [fluid(aslurry(alloy), 250)],
+            "results": [result(acrystal(alloy))],
+        }))
+    # Bronze and Steel: furnace, blast furnace, Bulk Melting, Bulk Fluxing.
+    for alloy in ("bronze", "steel"):
+        ingot = ALLOY_INGOTS[alloy]
+        for kind, time in (("smelting", 200), ("blasting", 100)):
+            awrite(kind, alloy + "_crystal", {
+                "type": "minecraft:" + kind, "category": "misc", "cookingtime": time, "experience": 0.7,
+                "ingredient": item(acrystal(alloy)), "result": {"id": ingot},
+            })
+        melt_chance, flux_chance = ALLOY_BULK[alloy]
+        for kind, chance in (("melting", melt_chance), ("fluxing", flux_chance)):
+            awrite(kind, alloy + "_crystal", {
+                "type": MOD + ":" + kind,
+                "ingredients": [item(acrystal(alloy))],
+                "results": [result(ingot), result(ingot, chance=chance)],
+            })
+    # Electrum: one set per mod that provides the ingot.
+    melt_chance, flux_chance = ALLOY_BULK["electrum"]
+    for mod, ingot in ELECTRUM_INGOTS.items():
+        conds = ELECTRUM_CONDS + [{"type": "neoforge:mod_loaded", "modid": mod}]
+        for kind, time in (("smelting", 200), ("blasting", 100)):
+            awrite(kind, "electrum_crystal_" + mod, with_cond(conds, {
+                "type": "minecraft:" + kind, "category": "misc", "cookingtime": time, "experience": 0.7,
+                "ingredient": item(acrystal("electrum")), "result": {"id": ingot},
+            }))
+        for kind, chance in (("melting", melt_chance), ("fluxing", flux_chance)):
+            awrite(kind, "electrum_crystal_" + mod, with_cond(conds, {
+                "type": MOD + ":" + kind,
+                "ingredients": [item(acrystal("electrum"))],
+                "results": [result(ingot), result(ingot, chance=chance)],
+            }))
+    # Blazesteel Crystal: ONLY Bulk Fluxing. Nothing else may consume it (the Ultra-heat gate).
+    blazesteel = ALLOY_INGOTS["blazesteel"]
+    awrite("fluxing", "blazesteel_crystal", {
+        "type": MOD + ":fluxing",
+        "ingredients": [item(acrystal("blazesteel"))],
+        "results": [result(blazesteel), result(blazesteel, chance=ALLOY_BULK["blazesteel"][1])],
+    })
+
+
+def alloy_molten():
+    """Molten Bronze / Steel: alloying, remelting, melting crystals, and casting (mold returned, like ore casts)."""
+    iron, copper = MOD + ":molten_iron", MOD + ":molten_copper"
+    awrite("mixing", "molten_bronze_alloying", {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [fluid(iron, 90), fluid(copper, 90)],
+        "results": [result(MOD + ":molten_bronze", amount=135)],
+    })
+    awrite("mixing", "molten_steel_alloying", {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [fluid(iron, 180), {"tag": "minecraft:coals"}],
+        "results": [result(MOD + ":molten_steel", amount=135)],
+    })
+    for alloy in ("bronze", "steel"):
+        molten = MOD + ":molten_" + alloy
+        awrite("mixing", alloy + "_remelt", {
+            "type": "create:mixing",
+            "heat_requirement": "superheated",
+            "ingredients": [{"tag": "c:ingots/" + alloy}],
+            "results": [result(molten, amount=INGOT_MB)],
+        })
+        awrite("mixing", alloy + "_crystal_melt", {
+            "type": "create:mixing",
+            "heat_requirement": "superheated",
+            "ingredients": [item(acrystal(alloy))],
+            "results": [result(molten, amount=INGOT_MB)],
+        })
+        for shape, product in (("ingot", ALLOY_INGOTS[alloy]), ("sheet", ALLOY_SHEETS[alloy])):
+            mb, mold = SHAPES[shape]
+            awrite("compacting", alloy + "_cast_" + shape, {
+                "type": "create:compacting",
+                "ingredients": [item(mold), fluid(molten, mb)],
+                "results": [result(product), result(mold)],
+            })
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -714,6 +870,9 @@ def main():
     refinery_slag_blocks()
     refinery_molds()
     refinery_tailings()
+    alloy_slurries()
+    alloy_crystals()
+    alloy_molten()
     deleted = delete_stale()
     print("wrote %d recipes, deleted %d stale files" % (len(_written), deleted))
 

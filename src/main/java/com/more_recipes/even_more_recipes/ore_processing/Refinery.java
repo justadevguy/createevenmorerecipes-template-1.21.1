@@ -109,6 +109,7 @@ public final class Refinery {
     /** Called from the mod constructor: loading the class adds the items, blocks and fluids to our registers. */
     public static void init() {
         Centrifuges.init();
+        Alloys.init();
     }
 
     public static List<ItemStack> tabItems() {
@@ -120,6 +121,7 @@ public final class Refinery {
         items.addAll(SLAG_BRICKS.items());
         items.addAll(SLAG_CONCRETE.items());
         items.addAll(Centrifuges.tabItems());
+        items.addAll(Alloys.tabItems());
         items.add(INGOT_MOLD.toStack());
         items.add(NUGGET_MOLD.toStack());
         items.add(SHEET_MOLD.toStack());
