@@ -20,7 +20,7 @@ public class LogisticsNodeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.createevenmorerecipes.logistics_node.tooltip").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
         tooltip.addAll(summary(AddressFilter.of(stack)));
     }
 
@@ -35,6 +35,11 @@ public class LogisticsNodeItem extends Item {
             .withStyle(ChatFormatting.GOLD));
         for (String entry : filter.entries())
             lines.add(Component.literal(" #" + entry).withStyle(ChatFormatting.YELLOW));
+        if (!filter.contents().isEmpty())
+            lines.add(Component.translatable("gui.createevenmorerecipes.logistics_node.contents").append(": ")
+                .append(filter.contents().getHoverName()).withStyle(ChatFormatting.AQUA));
+        if (filter.cost() > 0)
+            lines.add(Component.translatable("gui.createevenmorerecipes.logistics_node.cost", filter.cost()).withStyle(ChatFormatting.AQUA));
         return lines;
     }
 }

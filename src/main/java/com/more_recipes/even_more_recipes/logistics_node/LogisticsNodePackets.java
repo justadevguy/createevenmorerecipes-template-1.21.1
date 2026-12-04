@@ -1,10 +1,13 @@
 package com.more_recipes.even_more_recipes.logistics_node;
 
+import java.util.List;
+
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -55,7 +58,7 @@ public final class LogisticsNodePackets {
      */
     public record Configure(boolean heldFilter, BlockPos lift, BlockPos connection, AddressFilter filter) implements CustomPacketPayload {
         public static final Type<Configure> TYPE = new Type<>(id("logistics_node_configure"));
-        public static final StreamCodec<FriendlyByteBuf, Configure> CODEC = StreamCodec.composite(
+        public static final StreamCodec<RegistryFriendlyByteBuf, Configure> CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL, Configure::heldFilter,
             BlockPos.STREAM_CODEC, Configure::lift,
             BlockPos.STREAM_CODEC, Configure::connection,
@@ -96,7 +99,7 @@ public final class LogisticsNodePackets {
         if (be == null)
             return;
         ItemStack held = player.getMainHandItem();
-        if (!held.is(LogisticsNodes.ITEM.get()))
+        if (!LogisticsNodes.isNode(held))
             return;
 
         AddressFilter existing = LogisticsNodes.get(be, packet.connection());
@@ -114,6 +117,10 @@ public final class LogisticsNodePackets {
         }
 
         AddressFilter node = AddressFilter.of(held);
+        if (held.is(LogisticsNodes.SMART_ITEM.get()))
+            // A new Smart node starts in block mode with nothing blocked, so it passes everything until set up
+            // (it is often placed only for its route cost or contents rule).
+            node = (node.isEmpty() ? AddressFilter.of(true, List.of(), "") : node).withSmart(true);
         LogisticsNodes.setNode(be, packet.connection(), node);
         if (!player.getAbilities().instabuild)
             held.shrink(1);
@@ -129,7 +136,8 @@ public final class LogisticsNodePackets {
     private static void openScreen(ServerPlayer player, BlockPos lift, BlockPos connection, AddressFilter node) {
         player.openMenu(new SimpleMenuProvider(
                 (id, inventory, p) -> new LogisticsNodeMenu(id, inventory, lift, connection, node),
-                Component.translatable("item.createevenmorerecipes.logistics_node")),
+                Component.translatable(node.smart() ? "item.createevenmorerecipes.smart_logistics_node"
+                    : "item.createevenmorerecipes.logistics_node")),
             buf -> LogisticsNodeMenu.writeLinkData(buf, lift, connection, node));
     }
 
@@ -145,6 +153,7 @@ public final class LogisticsNodePackets {
         ChainConveyorBlockEntity be = reachableLink(player, packet.lift(), packet.connection());
         if (be == null || LogisticsNodes.get(be, packet.connection()) == null)
             return;
-        LogisticsNodes.setNode(be, packet.connection(), packet.filter());
+        // The node's kind stays what was placed; only its settings change.
+        LogisticsNodes.setNode(be, packet.connection(), packet.filter().withSmart(LogisticsNodes.get(be, packet.connection()).smart()));
     }
 }
