@@ -898,12 +898,15 @@ def gem_line():
             "ingredients": [item(g.grit)] * 3 + [fluid("minecraft:water", 1000)],
             "results": [result(g.slurry, amount=1000)],
         })
-        # Centrifuge: slurry -> rough gems, a rare flawless one, and Tailings.
+        # Centrifuge: slurry -> rough gems, a rare flawless one, and Tailings. Amethyst clusters regrow (budding
+        # amethyst), so amethyst leaves water instead: Tailings reclaim into metal nuggets, and metal must only ever
+        # come from mined ore, never from a renewable source.
+        waste = "minecraft:water" if g.id == "amethyst" else TAILINGS
         gwrite("centrifuging", g.id, {
             "type": MOD + ":centrifuging",
             "processing_time": 300,
             "ingredients": [fluid(g.slurry, 1000)],
-            "results": [result(g.rough, count=2), result(g.flawless, chance=0.025), result(TAILINGS, amount=250)],
+            "results": [result(g.rough, count=2), result(g.flawless, chance=0.025), result(waste, amount=250)],
         })
         # Grow (superheated): a rough gem is a seed; slurry makes it into four.
         gwrite("mixing", g.id + "_growth", {

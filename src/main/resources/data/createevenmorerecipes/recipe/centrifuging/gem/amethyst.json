@@ -18,7 +18,7 @@
       "chance": 0.025
     },
     {
-      "id": "createevenmorerecipes:tailings",
+      "id": "minecraft:water",
       "amount": 250
     }
   ]
