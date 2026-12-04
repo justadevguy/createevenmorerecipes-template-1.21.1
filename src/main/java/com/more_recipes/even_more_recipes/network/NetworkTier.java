@@ -10,6 +10,9 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.network.crate.CargoCrateItem;
 import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlock;
 import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
+import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
+import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
 import net.minecraft.world.item.BlockItem;
@@ -63,6 +66,25 @@ public final class NetworkTier {
     // Reinforced Chain: connects chain conveyors with a longer, faster link that carries crates (see chain/ReinforcedChains).
     public static final DeferredItem<Item> REINFORCED_CHAIN = ITEMS.registerSimpleItem("reinforced_chain");
 
+    // Cargo Frogport: a frogport that carries Cargo Crates, with a 24-block reach and a faster throw.
+    public static final DeferredBlock<CargoFrogportBlock> CARGO_FROGPORT = BLOCKS.registerBlock(
+        "cargo_frogport",
+        CargoFrogportBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
+            .noOcclusion()
+            .mapColor(MapColor.COLOR_CYAN)
+            .sound(SoundType.NETHERITE_BLOCK));
+
+    // PackagePortItem asks the client for the target picked on a chain conveyor once the block is placed.
+    public static final DeferredItem<PackagePortItem> CARGO_FROGPORT_ITEM = ITEMS.registerItem(
+        "cargo_frogport", props -> new PackagePortItem(CARGO_FROGPORT.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CargoFrogportBlockEntity>> CARGO_FROGPORT_BE =
+        BLOCK_ENTITY_TYPES.register("cargo_frogport",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new CargoFrogportBlockEntity(NetworkTier.CARGO_FROGPORT_BE.get(), pos, state),
+                CARGO_FROGPORT.get()).build(null));
+
     private NetworkTier() {}
 
     /** Called from the mod constructor. */
@@ -73,6 +95,7 @@ public final class NetworkTier {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         CargoPackagerBlockEntity.registerCargoCapabilities(event, CARGO_PACKAGER_BE.get());
+        CargoFrogportBlockEntity.registerCargoCapabilities(event, CARGO_FROGPORT_BE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -80,6 +103,7 @@ public final class NetworkTier {
         items.add(NETWORK_MECHANISM);
         items.add(CARGO_PACKAGER_ITEM);
         items.add(REINFORCED_CHAIN);
+        items.add(CARGO_FROGPORT_ITEM);
         return items;
     }
 }

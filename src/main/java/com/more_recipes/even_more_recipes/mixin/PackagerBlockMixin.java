@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.simibubi.create.content.logistics.packager.PackagerBlock;
 
 import net.minecraft.core.BlockPos;
@@ -28,7 +29,7 @@ public abstract class PackagerBlockMixin {
     private void createevenmorerecipes$placeAgainst(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                                     InteractionHand hand, BlockHitResult hitResult,
                                                     CallbackInfoReturnable<ItemInteractionResult> cir) {
-        if (stack.is(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_ITEM.get()) || stack.is(CreateEvenMoreRecipes.PACKAGER_DRIVE_ITEM.get())
+        if (stack.is(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_ITEM.get()) || stack.is(NetworkTier.CARGO_FROGPORT_ITEM.get()) || stack.is(CreateEvenMoreRecipes.PACKAGER_DRIVE_ITEM.get())
             || stack.is(CreateEvenMoreRecipes.ADVANCED_FACTORY_GAUGE.get()))
             cir.setReturnValue(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
     }

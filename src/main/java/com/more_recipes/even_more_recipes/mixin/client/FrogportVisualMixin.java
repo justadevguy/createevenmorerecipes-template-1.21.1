@@ -7,6 +7,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogportBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_frogport.client.CompressedFrogportPartials;
+import com.more_recipes.even_more_recipes.network.client.CargoFrogportPartials;
+import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
 
@@ -31,7 +33,9 @@ public abstract class FrogportVisualMixin extends AbstractBlockEntityVisual<Frog
             target = "Ldev/engine_room/flywheel/lib/model/Models;partial(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;)Ldev/engine_room/flywheel/api/model/Model;"),
         remap = false)
     private Model createevenmorerecipes$compressedParts(PartialModel partial, Operation<Model> original) {
-        if (blockEntity instanceof CompressedFrogportBlockEntity)
+        if (blockEntity instanceof CargoFrogportBlockEntity)
+            partial = CargoFrogportPartials.swap(partial);
+        else if (blockEntity instanceof CompressedFrogportBlockEntity)
             partial = CompressedFrogportPartials.swap(partial);
         return original.call(partial);
     }

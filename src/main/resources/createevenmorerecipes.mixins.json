@@ -37,6 +37,7 @@
     "FluidTankBlockEntityAccessor",
     "FluidTankBlockEntityMixin",
     "FluidTankItemMixin",
+    "FrogportBlockEntityMixin",
     "ItemDrainBlockEntityAccessor",
     "LinkedControllerItemMixin",
     "PackageItemCrateMixin",

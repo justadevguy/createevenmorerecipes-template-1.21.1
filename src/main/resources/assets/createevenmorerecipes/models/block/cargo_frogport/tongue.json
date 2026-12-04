@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/package_frogport/tongue",
+  "textures": {
+    "0": "createevenmorerecipes:block/cargo_frogport/port2",
+    "particle": "createevenmorerecipes:block/cargo_frogport/port2"
+  }
+}

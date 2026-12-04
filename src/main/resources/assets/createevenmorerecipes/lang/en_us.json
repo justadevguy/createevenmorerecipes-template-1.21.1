@@ -283,5 +283,11 @@
   "item.createevenmorerecipes.reinforced_chain": "Reinforced Chain",
   "item.createevenmorerecipes.reinforced_chain.tooltip.summary": "Connects two _Chain Conveyors_ like chain does, with a _heavy-duty link_.",
   "item.createevenmorerecipes.reinforced_chain.tooltip.condition1": "As a chain conveyor link",
-  "item.createevenmorerecipes.reinforced_chain.tooltip.behaviour1": "Can be _twice as long_, moves packages _twice as fast_, and is the only link _Cargo Crates_ travel on. A conveyor with a reinforced link carries _twice as many_ packages."
+  "item.createevenmorerecipes.reinforced_chain.tooltip.behaviour1": "Can be _twice as long_, moves packages _twice as fast_, and is the only link _Cargo Crates_ travel on. A conveyor with a reinforced link carries _twice as many_ packages.",
+  "block.createevenmorerecipes.cargo_frogport": "Cargo Frogport",
+  "block.createevenmorerecipes.cargo_frogport.tooltip.summary": "A _Compressed Frogport_ built for the heavy lane: it carries _Cargo Crates_ as well as packages.",
+  "block.createevenmorerecipes.cargo_frogport.tooltip.condition1": "Placing it",
+  "block.createevenmorerecipes.cargo_frogport.tooltip.behaviour1": "Reaches up to _24 blocks_ to its chain conveyor or target.",
+  "block.createevenmorerecipes.cargo_frogport.tooltip.condition2": "On a chain conveyor",
+  "block.createevenmorerecipes.cargo_frogport.tooltip.behaviour2": "Throws and catches _twice as fast_. Crates only go out onto _Reinforced Chain_ links, and are routed to Cargo Frogports only."
 }

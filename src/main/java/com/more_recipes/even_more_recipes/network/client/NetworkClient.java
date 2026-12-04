@@ -5,6 +5,8 @@ import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.more_recipes.even_more_recipes.network.crate.CargoCrateItem;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.Create;
+import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
+import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
 import com.simibubi.create.content.logistics.packager.PackagerRenderer;
 import com.simibubi.create.content.logistics.packager.PackagerVisual;
 
@@ -18,6 +20,7 @@ public final class NetworkClient {
 
     /** Client mod construction, before models load. */
     public static void init() {
+        CargoFrogportPartials.init();
         // Create draws packages (on chains, held by frogports, as entities) with partials looked up by item id, and
         // only registers its own styles. Add the crate's box and Create's matching 12x12 rigging.
         ResourceLocation crate = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "cargo_crate");
@@ -30,11 +33,18 @@ public final class NetworkClient {
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(NetworkTier.CARGO_PACKAGER_BE.get(), PackagerRenderer::new);
+        // Frog, tongue and package (FrogportRendererMixin picks the teal parts) and the address nameplate.
+        event.registerBlockEntityRenderer(NetworkTier.CARGO_FROGPORT_BE.get(), FrogportRenderer::new);
     }
 
     public static void registerVisuals() {
         SimpleBlockEntityVisualizer.builder(NetworkTier.CARGO_PACKAGER_BE.get())
             .factory(PackagerVisual::new)
+            .skipVanillaRender(be -> false)
+            .apply();
+        // Like Create, keep the vanilla renderer on: it draws the address nameplate.
+        SimpleBlockEntityVisualizer.builder(NetworkTier.CARGO_FROGPORT_BE.get())
+            .factory(FrogportVisual::new)
             .skipVanillaRender(be -> false)
             .apply();
     }
