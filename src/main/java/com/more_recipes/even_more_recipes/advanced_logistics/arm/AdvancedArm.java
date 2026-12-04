@@ -42,10 +42,11 @@ public final class AdvancedArm {
         return arm instanceof DualArmBlockEntity dual ? dual.speedMultiplier() : 1;
     }
 
-    /** Create's "is this a Mechanical Arm item" check, also accepting the Advanced and (Compressed) Dual Mechanical Arms. */
+    /** Create's "is this a Mechanical Arm item" check, also accepting the Advanced and every Dual Mechanical Arm. */
     public static boolean isArmItem(Object entry, ItemStack stack, boolean original) {
         return original || entry == AllBlocks.MECHANICAL_ARM && (stack.is(AdvancedLogistics.ADVANCED_MECHANICAL_ARM_ITEM.get())
-            || stack.is(ParallelMachines.DUAL_ARM_ITEM.get()) || stack.is(ParallelMachines.COMPRESSED_DUAL_ARM_ITEM.get()));
+            || stack.is(ParallelMachines.DUAL_ARM_ITEM.get()) || stack.is(ParallelMachines.ROUTED_DUAL_ARM_ITEM.get())
+            || stack.is(ParallelMachines.COMPRESSED_DUAL_ARM_ITEM.get()));
     }
 
     /** Create's "is this a Mechanical Arm" block check, also accepting the Advanced and (Compressed) Dual Mechanical Arms. */

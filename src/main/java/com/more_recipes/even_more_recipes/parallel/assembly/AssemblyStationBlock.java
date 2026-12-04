@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.parallel.assembly;
 
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -25,12 +26,12 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
  */
 public class AssemblyStationBlock extends KineticBlock implements IBE<AssemblyStationBlockEntity> {
 
-    /** True for the Compressed Assembly Station (its own block entity type). */
-    public final boolean compressed;
+    /** Parallel, Routed or Compressed; each has its own block entity type. */
+    public final ParallelTier tier;
 
-    public AssemblyStationBlock(Properties properties, boolean compressed) {
+    public AssemblyStationBlock(Properties properties, ParallelTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
@@ -79,7 +80,7 @@ public class AssemblyStationBlock extends KineticBlock implements IBE<AssemblySt
 
     @Override
     public BlockEntityType<? extends AssemblyStationBlockEntity> getBlockEntityType() {
-        return compressed ? ParallelMachines.COMPRESSED_ASSEMBLY_STATION_BE.get() : ParallelMachines.ASSEMBLY_STATION_BE.get();
+        return tier.pick(ParallelMachines.ASSEMBLY_STATION_BE, ParallelMachines.ROUTED_ASSEMBLY_STATION_BE, ParallelMachines.COMPRESSED_ASSEMBLY_STATION_BE).get();
     }
 
     @Override

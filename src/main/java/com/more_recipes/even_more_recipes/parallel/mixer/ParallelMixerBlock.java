@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.parallel.mixer;
 
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 
@@ -27,18 +28,18 @@ public class ParallelMixerBlock extends MechanicalMixerBlock implements Parallel
     /** Stress per RPM compared to Create's mixer (three mixers' worth). */
     public static final double STRESS_MULTIPLIER = 3;
 
-    /** True for the Compressed Parallel variant (its own block entity type; see the block entity). */
-    public final boolean compressed;
+    /** Parallel, Routed or Compressed Parallel; each has its own block entity type. */
+    public final ParallelTier tier;
 
-    public ParallelMixerBlock(Properties properties, boolean compressed) {
+    public ParallelMixerBlock(Properties properties, ParallelTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
         registerDefaultState(defaultBlockState().setValue(ROW_AXIS, Direction.Axis.X));
     }
 
     @Override
-    public boolean isCompressed() {
-        return compressed;
+    public ParallelTier tier() {
+        return tier;
     }
 
     @Override
@@ -81,6 +82,6 @@ public class ParallelMixerBlock extends MechanicalMixerBlock implements Parallel
 
     @Override
     public BlockEntityType<? extends MechanicalMixerBlockEntity> getBlockEntityType() {
-        return compressed ? ParallelMachines.COMPRESSED_MIXER_BE.get() : ParallelMachines.MIXER_BE.get();
+        return tier.pick(ParallelMachines.MIXER_BE, ParallelMachines.ROUTED_MIXER_BE, ParallelMachines.COMPRESSED_MIXER_BE).get();
     }
 }

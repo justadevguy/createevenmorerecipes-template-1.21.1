@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.parallel.arm;
 
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -37,21 +38,25 @@ public class DualArmBlockEntity extends ArmBlockEntity implements CompressedMach
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
     private Hand handB;
-    private final boolean compressed;
+    private final ParallelTier tier;
 
-    public DualArmBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public DualArmBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.compressed();
+    }
+
+    public ParallelTier tier() {
+        return tier;
     }
 
     /** Movement speed of both hands compared to Create's arm at the same RPM. */
     public float speedMultiplier() {
-        return compressed ? SPEED_MULTIPLIER : 1;
+        return tier.compressed() ? SPEED_MULTIPLIER : 1;
     }
 
     public Hand handB() {

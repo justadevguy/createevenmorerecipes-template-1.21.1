@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.parallel.press;
 
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlock;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 
@@ -21,17 +22,17 @@ public class ParallelPressBlock extends MechanicalPressBlock implements Parallel
     /** Stress per RPM compared to Create's press (three presses' worth). */
     public static final double STRESS_MULTIPLIER = 3;
 
-    /** True for the Compressed Parallel variant (its own block entity type; see the block entity). */
-    public final boolean compressed;
+    /** Parallel, Routed or Compressed Parallel; each has its own block entity type. */
+    public final ParallelTier tier;
 
-    public ParallelPressBlock(Properties properties, boolean compressed) {
+    public ParallelPressBlock(Properties properties, ParallelTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
-    public boolean isCompressed() {
-        return compressed;
+    public ParallelTier tier() {
+        return tier;
     }
 
     @Override
@@ -69,6 +70,6 @@ public class ParallelPressBlock extends MechanicalPressBlock implements Parallel
 
     @Override
     public BlockEntityType<? extends MechanicalPressBlockEntity> getBlockEntityType() {
-        return compressed ? ParallelMachines.COMPRESSED_PRESS_BE.get() : ParallelMachines.PRESS_BE.get();
+        return tier.pick(ParallelMachines.PRESS_BE, ParallelMachines.ROUTED_PRESS_BE, ParallelMachines.COMPRESSED_PRESS_BE).get();
     }
 }

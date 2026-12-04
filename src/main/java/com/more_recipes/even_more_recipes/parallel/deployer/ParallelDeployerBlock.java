@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.parallel.deployer;
 
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.parallel.ParallelRow;
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlock;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 
@@ -21,17 +22,17 @@ public class ParallelDeployerBlock extends DeployerBlock implements ParallelRow 
     /** Stress per RPM compared to Create's deployer (three deployers' worth). */
     public static final double STRESS_MULTIPLIER = 3;
 
-    /** True for the Compressed Parallel variant (its own block entity type; see the block entity). */
-    public final boolean compressed;
+    /** Parallel, Routed or Compressed Parallel; each has its own block entity type. */
+    public final ParallelTier tier;
 
-    public ParallelDeployerBlock(Properties properties, boolean compressed) {
+    public ParallelDeployerBlock(Properties properties, ParallelTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
-    public boolean isCompressed() {
-        return compressed;
+    public ParallelTier tier() {
+        return tier;
     }
 
     @Override
@@ -72,6 +73,6 @@ public class ParallelDeployerBlock extends DeployerBlock implements ParallelRow 
 
     @Override
     public BlockEntityType<? extends DeployerBlockEntity> getBlockEntityType() {
-        return compressed ? ParallelMachines.COMPRESSED_DEPLOYER_BE.get() : ParallelMachines.DEPLOYER_BE.get();
+        return tier.pick(ParallelMachines.DEPLOYER_BE, ParallelMachines.ROUTED_DEPLOYER_BE, ParallelMachines.COMPRESSED_DEPLOYER_BE).get();
     }
 }

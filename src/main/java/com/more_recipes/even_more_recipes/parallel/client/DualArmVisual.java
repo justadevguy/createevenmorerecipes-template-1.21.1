@@ -26,16 +26,19 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 
-/** Create's arm visual (hand A), plus hand B's arm: same pivot, its own angles, tinted red (crimson when compressed). */
+/** Create's arm visual (hand A), plus hand B's arm: same pivot, its own angles, tinted red (magenta when Routed, crimson when Compressed). */
 public class DualArmVisual extends ArmVisual {
 
     /** Tint of hand B's arm segments, so the two hands are easy to tell apart. */
     public static final int HAND_B_COLOR = 0xFF9A8A;
+    /** The same on the Routed Dual Mechanical Arm: magenta. */
+    public static final int ROUTED_HAND_B_COLOR = 0xF08AD8;
     /** The same on the Compressed Dual Mechanical Arm: dark crimson. */
     public static final int COMPRESSED_HAND_B_COLOR = 0xB0485E;
 
     public static int handBColor(BlockState state) {
-        return state.getBlock() instanceof DualArmBlock arm && arm.compressed ? COMPRESSED_HAND_B_COLOR : HAND_B_COLOR;
+        return state.getBlock() instanceof DualArmBlock arm
+            ? arm.tier.pick(HAND_B_COLOR, ROUTED_HAND_B_COLOR, COMPRESSED_HAND_B_COLOR) : HAND_B_COLOR;
     }
 
     private final TransformedInstance lowerB, upperB, clawB, gripUpperB, gripLowerB;

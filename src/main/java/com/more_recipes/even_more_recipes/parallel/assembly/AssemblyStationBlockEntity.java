@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.parallel.assembly;
 
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -89,7 +90,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
     public static final int COMPRESSED_WORK_PER_STEP = WORK_PER_STEP / SPEED_MULTIPLIER;
     public static final int COMPRESSED_SUPPLY_LIMIT = 256;
 
-    private final boolean compressed;
+    private final ParallelTier tier;
     /** This station's sizes: the constants above, or their COMPRESSED_ versions. */
     public final int workSlots, outputSlots, workPerStep, supplyLimit;
 
@@ -115,14 +116,14 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
     private RecipeManager recipeFrom;
 
     /** Nothing here is used by Create's constructor (addBehaviours only sets {@link #filtering}), so it can wait. */
-    public AssemblyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public AssemblyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
-        workSlots = compressed ? COMPRESSED_WORK_SLOTS : WORK_SLOTS;
-        outputSlots = compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS;
-        workPerStep = compressed ? COMPRESSED_WORK_PER_STEP : WORK_PER_STEP;
-        supplyLimit = compressed ? COMPRESSED_SUPPLY_LIMIT : SUPPLY_LIMIT;
-        int tankCapacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+        this.tier = tier;
+        workSlots = tier.compressed() ? COMPRESSED_WORK_SLOTS : WORK_SLOTS;
+        outputSlots = tier.compressed() ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS;
+        workPerStep = tier.compressed() ? COMPRESSED_WORK_PER_STEP : WORK_PER_STEP;
+        supplyLimit = tier.compressed() ? COMPRESSED_SUPPLY_LIMIT : SUPPLY_LIMIT;
+        int tankCapacity = tier.compressed() ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
 
         workInv = new ItemStackHandler(workSlots) {
             @Override
@@ -156,7 +157,11 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.compressed();
+    }
+
+    public ParallelTier tier() {
+        return tier;
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<AssemblyStationBlockEntity> type) {

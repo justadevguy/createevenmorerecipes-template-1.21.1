@@ -34,12 +34,18 @@ public final class CompressedArmPoints {
                 return state.is(CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
             }
         });
-        // Parallel machines: the (Compressed) Parallel Deployer like Create's deployer; the (Compressed) Assembly
+        // Parallel machines: every tier of the Parallel Deployer like Create's deployer; every Assembly
         // Station like a millstone (insert into it, take from it; its item handler decides what goes where).
         TYPES.register("parallel_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(ParallelMachines.DEPLOYER.get());
+            }
+        });
+        TYPES.register("routed_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(ParallelMachines.ROUTED_DEPLOYER.get());
             }
         });
         TYPES.register("compressed_parallel_deployer", () -> new AllArmInteractionPointTypes.DeployerType() {
@@ -52,6 +58,12 @@ public final class CompressedArmPoints {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(ParallelMachines.ASSEMBLY_STATION.get());
+            }
+        });
+        TYPES.register("routed_assembly_station", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(ParallelMachines.ROUTED_ASSEMBLY_STATION.get());
             }
         });
         TYPES.register("compressed_assembly_station", () -> new AllArmInteractionPointTypes.MillstoneType() {

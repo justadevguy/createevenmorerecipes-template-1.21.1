@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.parallel.press;
 
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,27 +28,31 @@ import net.minecraft.world.phys.AABB;
 public class ParallelPressBlockEntity extends MechanicalPressBlockEntity implements CompressedMachine {
 
     private LaneBasins lanes;
-    private final boolean compressed;
+    private final ParallelTier tier;
 
-    public ParallelPressBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public ParallelPressBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.compressed();
+    }
+
+    public ParallelTier tier() {
+        return tier;
     }
 
     /** PressingBehaviour turns this into the head's speed (it also sets the sound pitch). */
     @Override
     public float getKineticSpeed() {
-        return compressed ? super.getKineticSpeed() * CompressedPressBlockEntity.SPEED_MULTIPLIER : super.getKineticSpeed();
+        return tier.compressed() ? super.getKineticSpeed() * CompressedPressBlockEntity.SPEED_MULTIPLIER : super.getKineticSpeed();
     }
 
     @Override
     public boolean canProcessInBulk() {
-        return compressed || super.canProcessInBulk();
+        return tier.compressed() || super.canProcessInBulk();
     }
 
     /** Created lazily: Create calls into this before subclass fields are initialised. */
@@ -89,7 +94,7 @@ public class ParallelPressBlockEntity extends MechanicalPressBlockEntity impleme
 
     @Override
     protected void applyBasinRecipe() {
-        lanes().applyAll(compressed ? BasinBatches.BATCHES : 1);
+        lanes().applyAll(tier.compressed() ? BasinBatches.BATCHES : 1);
     }
 
     @Override

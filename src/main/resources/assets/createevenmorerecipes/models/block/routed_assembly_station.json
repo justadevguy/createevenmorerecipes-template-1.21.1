@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/routed_parallel_kinetics/brass_casing",
+    "side": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_side",
+    "bottom": "createevenmorerecipes:block/routed_parallel_kinetics/gearbox",
+    "particle": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_side"
+  }
+}

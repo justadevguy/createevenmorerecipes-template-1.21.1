@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:copper_sheet_block"
     },
     "X": {
-      "item": "createevenmorerecipes:assembly_station"
+      "item": "createevenmorerecipes:routed_assembly_station"
     }
   },
   "result": {

@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:copper_sheet_block"
     },
     "X": {
-      "item": "createevenmorerecipes:parallel_mechanical_press"
+      "item": "createevenmorerecipes:routed_mechanical_press"
     }
   },
   "result": {

@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:copper_sheet_block"
     },
     "X": {
-      "item": "createevenmorerecipes:parallel_deployer"
+      "item": "createevenmorerecipes:routed_deployer"
     }
   },
   "result": {

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.parallel.mixer;
 
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import java.util.Optional;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.BasinBatches;
@@ -30,16 +31,20 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
     private LaneBasins lanes;
     /** Lane whose basin {@link #spillParticle} is drawing over (-1, 0 or +1 along the row). */
     private int particleLane;
-    private final boolean compressed;
+    private final ParallelTier tier;
 
-    public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public ParallelMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.compressed();
+    }
+
+    public ParallelTier tier() {
+        return tier;
     }
 
     @Override
@@ -47,7 +52,7 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
         super.tick();
         // As in CompressedMixerBlockEntity: count processingTicks down faster while the whisks are down, leaving at
         // least 1 so Create's own tick still does the mixing.
-        if (compressed && running && runningTicks == 20 && processingTicks > 1)
+        if (tier.compressed() && running && runningTicks == 20 && processingTicks > 1)
             processingTicks = Math.max(1, processingTicks - (CompressedMixerBlockEntity.SPEED_MULTIPLIER - 1));
     }
 
@@ -82,7 +87,7 @@ public class ParallelMixerBlockEntity extends MechanicalMixerBlockEntity impleme
 
     @Override
     protected void applyBasinRecipe() {
-        lanes().applyAll(compressed ? BasinBatches.BATCHES : 1);
+        lanes().applyAll(tier.compressed() ? BasinBatches.BATCHES : 1);
         if (lanes().refresh(this::getMatchingRecipes)) {
             currentRecipe = lanes().slowest();
             continueWithPreviousRecipe();

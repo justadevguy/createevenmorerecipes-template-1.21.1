@@ -19,12 +19,11 @@ public interface ParallelRow {
 
     Direction.Axis rowAxis(BlockState state);
 
-    /** Whether this is the Compressed Parallel variant of the machine. */
-    boolean isCompressed();
+    ParallelTier tier();
 
-    /** Whether a placed master is a Compressed Parallel machine. */
-    static boolean isCompressed(BlockState state) {
-        return state.getBlock() instanceof ParallelRow row && row.isCompressed();
+    /** The tier of a placed master (Parallel if the state isn't a row machine). */
+    static ParallelTier tier(BlockState state) {
+        return state.getBlock() instanceof ParallelRow row ? row.tier() : ParallelTier.PARALLEL;
     }
 
     static BlockPos lane(BlockPos master, Direction.Axis axis, int lane) {

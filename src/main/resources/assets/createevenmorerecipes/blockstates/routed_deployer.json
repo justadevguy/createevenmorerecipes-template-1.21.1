@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "x": 270,
+      "y": 90
+    },
+    "axis_along_first=false,facing=east": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "y": 270
+    },
+    "axis_along_first=false,facing=north": {
+      "model": "createevenmorerecipes:block/routed_deployer/vertical",
+      "y": 180
+    },
+    "axis_along_first=false,facing=south": {
+      "model": "createevenmorerecipes:block/routed_deployer/vertical"
+    },
+    "axis_along_first=false,facing=up": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=west": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "y": 90
+    },
+    "axis_along_first=true,facing=down": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "x": 270
+    },
+    "axis_along_first=true,facing=east": {
+      "model": "createevenmorerecipes:block/routed_deployer/vertical",
+      "y": 270
+    },
+    "axis_along_first=true,facing=north": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal"
+    },
+    "axis_along_first=true,facing=up": {
+      "model": "createevenmorerecipes:block/routed_deployer/horizontal",
+      "x": 90
+    },
+    "axis_along_first=true,facing=west": {
+      "model": "createevenmorerecipes:block/routed_deployer/vertical",
+      "y": 90
+    }
+  }
+}

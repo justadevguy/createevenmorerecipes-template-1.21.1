@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.parallel.deployer;
 
+import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.deployer.CompressedDeployerBlockEntity;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
@@ -26,16 +27,20 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  */
 public class ParallelDeployerBlockEntity extends DeployerBlockEntity implements CompressedMachine {
 
-    private final boolean compressed;
+    private final ParallelTier tier;
 
-    public ParallelDeployerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public ParallelDeployerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ParallelTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
+        this.tier = tier;
     }
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.compressed();
+    }
+
+    public ParallelTier tier() {
+        return tier;
     }
 
     /** Create registers the deployer's item handler for its own block entity type only. */
@@ -45,7 +50,7 @@ public class ParallelDeployerBlockEntity extends DeployerBlockEntity implements 
 
     @Override
     protected int getTimerSpeed() {
-        return compressed ? super.getTimerSpeed() * CompressedDeployerBlockEntity.SPEED_MULTIPLIER : super.getTimerSpeed();
+        return tier.compressed() ? super.getTimerSpeed() * CompressedDeployerBlockEntity.SPEED_MULTIPLIER : super.getTimerSpeed();
     }
 
     /** Create's version returns zero unless the block is its own deployer, which stops the hand from reaching. */
