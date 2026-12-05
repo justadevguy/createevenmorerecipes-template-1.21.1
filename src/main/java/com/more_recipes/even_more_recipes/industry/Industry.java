@@ -57,6 +57,8 @@ public final class Industry {
         com.more_recipes.even_more_recipes.industry.extractor.Extractors.init();
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
+        com.more_recipes.even_more_recipes.industry.forge.PressureForges.init();
+        com.more_recipes.even_more_recipes.industry.fabricator.Fabricators.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -91,6 +93,8 @@ public final class Industry {
         com.more_recipes.even_more_recipes.industry.extractor.Extractors.commonSetup();
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
+        com.more_recipes.even_more_recipes.industry.forge.PressureForges.commonSetup();
+        com.more_recipes.even_more_recipes.industry.fabricator.Fabricators.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -110,6 +114,8 @@ public final class Industry {
         com.more_recipes.even_more_recipes.industry.extractor.Extractors.registerCapabilities(event);
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
+        com.more_recipes.even_more_recipes.industry.forge.PressureForges.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry.fabricator.Fabricators.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -135,6 +141,8 @@ public final class Industry {
         items.addAll(com.more_recipes.even_more_recipes.industry.extractor.Extractors.tabItems());
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
+        items.addAll(com.more_recipes.even_more_recipes.industry.forge.PressureForges.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.fabricator.Fabricators.tabItems());
         return items;
     }
 }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "GPG",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "R": {
+      "item": "createevenmorerecipes:blazesteel_rod"
+    },
+    "G": {
+      "item": "createevenmorerecipes:hardened_steel_gear"
+    },
+    "P": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "C": {
+      "item": "create:mechanical_crafter"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mechanism_fabricator"
+  }
+}

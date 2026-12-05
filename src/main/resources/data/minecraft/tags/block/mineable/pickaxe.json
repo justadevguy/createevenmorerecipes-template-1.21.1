@@ -147,6 +147,8 @@
     "createevenmorerecipes:seed_oil_press",
     "createevenmorerecipes:compressed_seed_oil_press",
     "createevenmorerecipes:cryo_chiller",
+    "createevenmorerecipes:pressure_forge",
+    "createevenmorerecipes:mechanism_fabricator",
     "createevenmorerecipes:salvager",
     "createevenmorerecipes:compressed_salvager",
     "createevenmorerecipes:enchantment_extractor",

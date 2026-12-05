@@ -156,6 +156,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(DistillingCategory.create());
         // Industry stage 4: Salvager, Enchantment Extractor
         SalvagerJEI.addCategories(categories);
+        ForgeJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

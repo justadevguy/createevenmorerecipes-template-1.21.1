@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:pressure_forging",
+  "ingredients": [
+    {
+      "tag": "c:ingots/blazesteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_rod",
+      "count": 2
+    }
+  ],
+  "processing_time": 150
+}
