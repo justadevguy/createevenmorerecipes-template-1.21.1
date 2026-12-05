@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_gear"
+    }
+  ],
+  "processing_time": 3
+}

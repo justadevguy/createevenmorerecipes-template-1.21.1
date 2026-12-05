@@ -23,6 +23,7 @@ public final class WorkshopJEI {
         categories.add(WeavingCategory.create());
         categories.add(FanDryingCategory.create());
         categories.add(HoneyExtractingCategory.create());
+        categories.add(HammeringCategory.create());
     }
 
     /** Info pages and extra recipes (none yet). */
@@ -31,6 +32,7 @@ public final class WorkshopJEI {
         LoomInfo.register(registration);
         HoneyInfo.register(registration);
         VacuumInfo.register(registration);
+        TripHammerInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */

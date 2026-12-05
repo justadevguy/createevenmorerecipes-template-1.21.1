@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_gear"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.forging.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.forging.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/trip_anvil",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

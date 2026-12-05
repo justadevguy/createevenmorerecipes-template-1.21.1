@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/bronze"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:trip_hammer"
+  }
+}

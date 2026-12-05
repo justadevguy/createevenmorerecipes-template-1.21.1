@@ -71,7 +71,9 @@
     "AbstractFurnaceAccessor",
     "CampfireAccessor",
     "AirCurrentHoneyMixin",
-    "BeehiveBlockMixin"
+    "BeehiveBlockMixin",
+    "TripAnvilBeltBlockEntityMixin",
+    "TripAnvilBeltBlockMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",
@@ -98,7 +100,8 @@
     "client.SteamEngineRendererMixin",
     "client.SteamEngineVisualMixin",
     "client.StockKeeperRequestMenuMixin",
-    "client.StockKeeperRequestScreenMixin"
+    "client.StockKeeperRequestScreenMixin",
+    "client.TripAnvilBeltRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

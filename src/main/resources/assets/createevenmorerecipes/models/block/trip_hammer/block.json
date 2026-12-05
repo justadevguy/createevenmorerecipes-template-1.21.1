@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_press/block",
+  "textures": {
+    "4": "createevenmorerecipes:block/trip_hammer/side",
+    "particle": "createevenmorerecipes:block/trip_hammer/side",
+    "mechanical_press_top": "createevenmorerecipes:block/trip_hammer/top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/trip_hammer/bottom"
+  }
+}

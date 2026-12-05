@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -36,6 +37,7 @@ public final class Workshop {
         Bellows.init();
         HoneyExtractors.init();
         ItemVacuums.init();
+        TripHammers.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -44,6 +46,7 @@ public final class Workshop {
         WorkshopMachines.register(modEventBus);
         Drying.register(modEventBus);
         HoneyExtractors.register(modEventBus);
+        TripHammers.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -55,6 +58,7 @@ public final class Workshop {
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
         ItemVacuums.commonSetup();
+        TripHammers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -64,6 +68,7 @@ public final class Workshop {
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
         ItemVacuums.registerCapabilities(event);
+        TripHammers.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -74,6 +79,7 @@ public final class Workshop {
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());
         items.addAll(ItemVacuums.tabItems());
+        items.addAll(TripHammers.tabItems());
         return items;
     }
 }

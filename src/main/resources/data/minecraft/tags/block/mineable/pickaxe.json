@@ -144,6 +144,8 @@
     "createevenmorerecipes:compressed_seed_oil_press",
     "createevenmorerecipes:honey_extractor",
     "createevenmorerecipes:andesite_item_vacuum",
-    "createevenmorerecipes:brass_item_vacuum"
+    "createevenmorerecipes:brass_item_vacuum",
+    "createevenmorerecipes:trip_anvil",
+    "createevenmorerecipes:trip_hammer"
   ]
 }

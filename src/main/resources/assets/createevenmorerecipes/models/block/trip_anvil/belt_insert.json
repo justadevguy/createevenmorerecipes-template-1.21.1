@@ -1,0 +1,198 @@
+{
+  "textures": {
+    "anvil": "minecraft:block/anvil",
+    "anvil_top": "minecraft:block/anvil_top",
+    "particle": "minecraft:block/anvil"
+  },
+  "elements": [
+    {
+      "name": "foot",
+      "from": [
+        4,
+        6,
+        2
+      ],
+      "to": [
+        12,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            9,
+            12,
+            10
+          ],
+          "texture": "#anvil"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            14,
+            10
+          ],
+          "texture": "#anvil"
+        },
+        "south": {
+          "uv": [
+            4,
+            9,
+            12,
+            10
+          ],
+          "texture": "#anvil"
+        },
+        "west": {
+          "uv": [
+            2,
+            9,
+            14,
+            10
+          ],
+          "texture": "#anvil"
+        },
+        "up": {
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ],
+          "texture": "#anvil"
+        },
+        "down": {
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ],
+          "texture": "#anvil"
+        }
+      }
+    },
+    {
+      "name": "waist",
+      "from": [
+        6,
+        7,
+        4
+      ],
+      "to": [
+        10,
+        8.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            9
+          ],
+          "texture": "#anvil"
+        },
+        "east": {
+          "uv": [
+            4,
+            7.5,
+            12,
+            9
+          ],
+          "texture": "#anvil"
+        },
+        "south": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            9
+          ],
+          "texture": "#anvil"
+        },
+        "west": {
+          "uv": [
+            4,
+            7.5,
+            12,
+            9
+          ],
+          "texture": "#anvil"
+        }
+      }
+    },
+    {
+      "name": "face",
+      "from": [
+        3.25,
+        8.5,
+        1
+      ],
+      "to": [
+        12.75,
+        9.98,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.25,
+            6.02,
+            12.75,
+            7.5
+          ],
+          "texture": "#anvil"
+        },
+        "east": {
+          "uv": [
+            1,
+            6.02,
+            15,
+            7.5
+          ],
+          "texture": "#anvil"
+        },
+        "south": {
+          "uv": [
+            3.25,
+            6.02,
+            12.75,
+            7.5
+          ],
+          "texture": "#anvil"
+        },
+        "west": {
+          "uv": [
+            1,
+            6.02,
+            15,
+            7.5
+          ],
+          "texture": "#anvil"
+        },
+        "up": {
+          "uv": [
+            3.25,
+            1,
+            12.75,
+            15
+          ],
+          "texture": "#anvil_top"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            1,
+            12.75,
+            15
+          ],
+          "texture": "#anvil"
+        }
+      }
+    }
+  ]
+}
