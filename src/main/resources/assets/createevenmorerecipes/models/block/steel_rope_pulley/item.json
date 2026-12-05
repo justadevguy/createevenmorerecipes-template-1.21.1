@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/rope_pulley/item",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "1": "createevenmorerecipes:block/steel_rope_pulley"
+  }
+}

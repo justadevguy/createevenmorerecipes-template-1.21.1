@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlo
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.goggles.client.KineticGogglesClient;
 import com.more_recipes.even_more_recipes.kinetic.heat.client.KineticHeatClient;
+import com.more_recipes.even_more_recipes.kinetic.movers.client.SteelMoversClient;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -85,6 +86,7 @@ public final class KineticClient {
         KineticHeatClient.init();
         SteelActorsClient.init();
         KineticGogglesClient.init();
+        SteelMoversClient.init();
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
         models.register(KineticTier.STEEL_CASING.getId(), model -> new CTModel(model, new EncasedCTBehaviour(STEEL_CASING)));
         models.register(KineticTier.STEEL_ENCASED_SHAFT.getId(),
@@ -123,6 +125,7 @@ public final class KineticClient {
         event.registerBlockEntityRenderer(KineticTier.LUBRICATOR_BE.get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.KINETIC_MONITOR_BE.get(), ShaftRenderer::new);
         KineticHeatClient.registerRenderers(event);
+        SteelMoversClient.registerRenderers(event);
     }
 
     /** A Y-aligned partial turned to the block's rotation axis and spun with it (Flywheel off). */
@@ -229,6 +232,7 @@ public final class KineticClient {
                 .apply();
 
         KineticHeatClient.registerVisuals();
+        SteelMoversClient.registerVisuals();
 
         event.enqueueWork(() -> {
             var connectivity = CreateClient.CASING_CONNECTIVITY;

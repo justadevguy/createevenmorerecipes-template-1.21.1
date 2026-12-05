@@ -152,6 +152,10 @@
     "createevenmorerecipes:steel_drill",
     "createevenmorerecipes:steel_saw",
     "createevenmorerecipes:steel_harvester",
-    "createevenmorerecipes:steel_plough"
+    "createevenmorerecipes:steel_plough",
+    "createevenmorerecipes:steel_mechanical_piston",
+    "createevenmorerecipes:sticky_steel_mechanical_piston",
+    "createevenmorerecipes:steel_rope_pulley",
+    "createevenmorerecipes:steel_gantry_carriage"
   ]
 }

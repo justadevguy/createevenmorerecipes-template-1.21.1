@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_piston/extended/block_rotated",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/steel_mechanical_piston_casing",
+    "1": "createevenmorerecipes:block/steel_mechanical_piston_bottom",
+    "2": "createevenmorerecipes:block/steel_casing_opening",
+    "3": "createevenmorerecipes:block/steel_mechanical_piston_inner",
+    "particle": "createevenmorerecipes:block/steel_mechanical_piston_casing"
+  }
+}

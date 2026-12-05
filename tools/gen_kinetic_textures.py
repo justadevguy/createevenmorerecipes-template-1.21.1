@@ -390,6 +390,26 @@ TEXTURES += [
     Texture("block/steel_bearing_top.png", "create:assets/create/textures/block/bearing_top.png", GUNMETAL, STEEL),
 ]
 
+# --- movers ---
+# Steel Mechanical Piston, Steel Rope Pulley and Steel Gantry Carriage: Create's wooden-and-andesite parts in gunmetal
+# (the wood) and steel (the stone). Their casing sides reuse steel_casing / steel_casing_opening; the piston head,
+# poles, rope, magnet and gantry shafts stay Create's.
+TEXTURES += [
+    Texture("block/steel_mechanical_piston_casing.png", "create:assets/create/textures/block/andesite_casing_piston.png",
+            GUNMETAL, STEEL),
+    Texture("block/steel_mechanical_piston_bottom.png", "create:assets/create/textures/block/piston_bottom.png",
+            GUNMETAL, STEEL),
+    Texture("block/steel_mechanical_piston_inner.png", "create:assets/create/textures/block/piston_inner.png",
+            GUNMETAL, STEEL),
+    Texture("block/steel_rope_pulley.png", "create:assets/create/textures/block/rope_pulley.png", GUNMETAL, STEEL),
+    Texture("block/steel_gantry_pinion.png", "create:assets/create/textures/block/pinion.png", GUNMETAL, STEEL),
+    Texture("block/steel_gantry_pinion_bottom.png", "create:assets/create/textures/block/pinion_bottom.png", GUNMETAL,
+            STEEL),
+    Texture("block/steel_gantry_carriage_side.png", "create:assets/create/textures/block/windmill_bearing_side.png",
+            GUNMETAL, STEEL),
+    Texture("block/steel_gantry_cogwheel.png", "create:assets/create/textures/block/cogwheel.png", GUNMETAL, STEEL),
+]
+
 
 # --- goggles ---
 # Kinetic Goggles: Create's goggles in steel with amber lenses (item), and the worn 3D model's leather strap in gunmetal.
