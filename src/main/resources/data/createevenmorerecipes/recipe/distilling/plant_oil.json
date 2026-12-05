@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gear_oil",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 200
+    }
+  ]
+}

@@ -2,8 +2,9 @@ package com.more_recipes.even_more_recipes.kinetic.combustion;
 
 import java.util.List;
 
-import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.industry.distillation.Distillation;
+import com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -19,7 +20,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -29,11 +29,17 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * The Combustion Engine and the Compressed Combustion Engine: a generator that burns fuel and needs no boiler.
  * <p>
- * Fuel is one item slot (anything with a furnace burn time) and one tank (lava or Molten Blaze). Items go first.
- * Every fuel unit burns for a quarter of its furnace time: a unit is one item, or {@value #FLUID_UNIT} mB of fluid
- * (lava 20 burn ticks per mB, Molten Blaze 24). Normal fuel spins the shaft at {@value #NORMAL_RPM} RPM, blaze fuel
- * (items in {@code #createevenmorerecipes:blaze_fuels}, Molten Blaze) at {@value #BLAZE_RPM} RPM. The RPM is only
- * chosen when a new unit starts, so it doesn't flap; a redstone signal switches the engine off and pauses the timer.
+ * Fuel is one item slot (anything with a furnace burn time) and one tank (any {@link CombustionFluidFuel}: lava,
+ * Molten Blaze, Ethanol, Naphtha). Items go first. Every fuel unit burns for a quarter of its furnace time: a unit is
+ * one item, or {@value #FLUID_UNIT} mB of fluid (burn ticks per mB from the fuel table: lava 20, Molten Blaze 24,
+ * Ethanol 16, Naphtha 30). Normal fuel spins the shaft at {@value #NORMAL_RPM} RPM, blaze fuel (items in
+ * {@code #createevenmorerecipes:blaze_fuels}, Molten Blaze) at {@value #BLAZE_RPM} RPM. The RPM is only chosen when a
+ * new unit starts, so it doesn't flap; a redstone signal switches the engine off and pauses the timer.
+ * <p>
+ * <b>Coolant.</b> A separate Coolant tank ({@value #COOLANT_CAPACITY} mB; Compressed {@value #COMPRESSED_COOLANT_CAPACITY})
+ * filled by pipe (the fluid handler routes Coolant there and fuels to the fuel tank). While the engine runs and has
+ * Coolant it uses {@value #COOLANT_USE} mB per {@value #COOLANT_INTERVAL} ticks (Compressed 6x) and its stress
+ * capacity is x{@value #COOLANT_BOOST}.
  * <p>
  * The Compressed one is the same class with the {@code compressed} flag (assigned after {@code super()}): 8x the
  * stress capacity per RPM (set in {@link KineticTier}), 6x as fast a burn, a 32000 mB tank and a 64-item slot.
@@ -59,11 +65,19 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     public static final int BLAZE_POWDER_BURN = 1200;
     /** Items burn for their furnace time divided by this. */
     public static final int DIVISOR = 4;
+    public static final int COOLANT_CAPACITY = 1000;
+    public static final int COMPRESSED_COOLANT_CAPACITY = 8000;
+    /** mB of Coolant used every {@link #COOLANT_INTERVAL} ticks while running (the Compressed one uses 6x). */
+    public static final int COOLANT_USE = 1;
+    public static final int COOLANT_INTERVAL = 20;
+    /** Stress capacity multiplier while cooled. */
+    public static final float COOLANT_BOOST = 1.5f;
 
     // Assigned after super(): Create's constructor runs before this class's fields exist.
     private final boolean compressed;
     private final ItemStackHandler fuelSlot;
     private final FluidTank tank;
+    private final FluidTank coolant;
     private final IItemHandler itemHandler;
     private final IFluidHandler fluidHandler;
 
@@ -73,6 +87,10 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     private int unitRpm;
     private boolean powered;
     private boolean dirty;
+    /** True while running on Coolant (x1.5 capacity; synced for goggles). */
+    private boolean cooled;
+    /** Ticks since Coolant was last used. */
+    private int coolantTimer;
 
     public CombustionEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -95,6 +113,14 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
             }
         };
         tank = new FluidTank(compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY, CombustionEngineBlockEntity::isFluidFuel) {
+            @Override
+            protected void onContentsChanged() {
+                dirty = true;
+                setChanged();
+            }
+        };
+        coolant = new FluidTank(compressed ? COMPRESSED_COOLANT_CAPACITY : COOLANT_CAPACITY,
+            stack -> IndustryFuels.isCoolant(stack.getFluid())) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -126,15 +152,17 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     }
 
     public static boolean isFluidFuel(FluidStack stack) {
-        return stack.getFluid() == Fluids.LAVA || stack.getFluid() == Blazesteel.MOLTEN_BLAZE.source().get();
+        return CombustionFluidFuel.fuelFor(stack) != null;
     }
 
     private static boolean isBlazeFluid(FluidStack stack) {
-        return stack.getFluid() == Blazesteel.MOLTEN_BLAZE.source().get();
+        CombustionFluidFuel.Fuel fuel = CombustionFluidFuel.fuelFor(stack);
+        return fuel != null && fuel.blaze();
     }
 
     private static int fluidBurnPerMb(FluidStack stack) {
-        return isBlazeFluid(stack) ? BLAZE_BURN_PER_MB : LAVA_BURN_PER_MB;
+        CombustionFluidFuel.Fuel fuel = CombustionFluidFuel.fuelFor(stack);
+        return fuel == null ? 0 : fuel.burnPerMb();
     }
 
     // ---- State ------------------------------------------------------------------------------------------------
@@ -150,6 +178,15 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
     public FluidTank tank() {
         return tank;
+    }
+
+    public FluidTank coolant() {
+        return coolant;
+    }
+
+    /** True while the engine runs on Coolant (its stress capacity is x{@value #COOLANT_BOOST}). */
+    public boolean isCooled() {
+        return cooled;
     }
 
     public IItemHandler itemHandler() {
@@ -197,6 +234,16 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     }
 
     @Override
+    public float calculateAddedStressCapacity() {
+        float capacity = super.calculateAddedStressCapacity();
+        if (cooled) {
+            capacity *= COOLANT_BOOST;
+            lastCapacityProvided = capacity;
+        }
+        return capacity;
+    }
+
+    @Override
     public void initialize() {
         super.initialize();
         if (!hasSource() || getGeneratedSpeed() > getTheoreticalSpeed())
@@ -226,6 +273,20 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
             }
             if (burnTime <= 0 && startUnit())
                 changed = true;
+        }
+
+        boolean running = burnTime > 0 && !powered;
+        if (running && !coolant.isEmpty() && ++coolantTimer >= COOLANT_INTERVAL) {
+            coolantTimer = 0;
+            coolant.drain(COOLANT_USE * (compressed ? COMPRESSED_BURN_RATE : 1), IFluidHandler.FluidAction.EXECUTE);
+        }
+        boolean nowCooled = running && !coolant.isEmpty();
+        if (nowCooled != cooled) {
+            cooled = nowCooled;
+            dirty = true;
+            changed = true;
+            if (cooled)
+                Distillation.COOL_RUNNING_TRIGGER.get().triggerNear(level, worldPosition);
         }
 
         BlockState state = getBlockState();
@@ -310,6 +371,9 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.put("Fuel", fuelSlot.serializeNBT(registries));
         compound.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        compound.put("Coolant", coolant.writeToNBT(registries, new CompoundTag()));
+        compound.putBoolean("Cooled", cooled);
+        compound.putInt("CoolantTimer", coolantTimer);
         compound.putInt("BurnTime", burnTime);
         compound.putInt("UnitRpm", unitRpm);
         compound.putBoolean("Powered", powered);
@@ -320,6 +384,9 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         fuelSlot.deserializeNBT(registries, compound.getCompound("Fuel"));
         tank.readFromNBT(registries, compound.getCompound("Tank"));
+        coolant.readFromNBT(registries, compound.getCompound("Coolant"));
+        cooled = compound.getBoolean("Cooled");
+        coolantTimer = compound.getInt("CoolantTimer");
         burnTime = compound.getInt("BurnTime");
         unitRpm = compound.getInt("UnitRpm");
         powered = compound.getBoolean("Powered");
@@ -350,6 +417,12 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
             stack.isEmpty() ? Component.translatable("createevenmorerecipes.combustion.empty").withStyle(ChatFormatting.DARK_GRAY)
                 : Component.literal(stack.getCount() + "x ").append(stack.getHoverName()).withStyle(ChatFormatting.AQUA)),
             ChatFormatting.GRAY));
+        tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.coolant",
+            coolant.isEmpty() ? Component.translatable("createevenmorerecipes.combustion.empty").withStyle(ChatFormatting.DARK_GRAY)
+                : Component.literal(coolant.getFluidAmount() + " / " + coolant.getCapacity() + " mB").withStyle(ChatFormatting.AQUA)),
+            ChatFormatting.GRAY));
+        if (cooled)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.coolant_boost"), ChatFormatting.AQUA));
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
@@ -394,30 +467,32 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
         }
     }
 
-    /** Lava and Molten Blaze go in; nothing comes out. */
+    /** Two fill-only tanks: [0] fuel (any fluid fuel), [1] Coolant. Fill routes Coolant to [1], fuels to [0]. */
     private class FillOnlyTank implements IFluidHandler {
         @Override
         public int getTanks() {
-            return 1;
+            return 2;
         }
 
         @Override
         public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
+            return t == 1 ? coolant.getFluid() : tank.getFluid();
         }
 
         @Override
         public int getTankCapacity(int t) {
-            return tank.getCapacity();
+            return t == 1 ? coolant.getCapacity() : tank.getCapacity();
         }
 
         @Override
         public boolean isFluidValid(int t, FluidStack stack) {
-            return tank.isFluidValid(stack);
+            return t == 1 ? coolant.isFluidValid(stack) : tank.isFluidValid(stack);
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            if (coolant.isFluidValid(resource))
+                return coolant.fill(resource, action);
             return tank.fill(resource, action);
         }
 

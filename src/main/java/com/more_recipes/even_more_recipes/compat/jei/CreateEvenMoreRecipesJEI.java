@@ -148,6 +148,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
 
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
+        // Industry stage 2: Distillation Column
+        categories.add(DistillingCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

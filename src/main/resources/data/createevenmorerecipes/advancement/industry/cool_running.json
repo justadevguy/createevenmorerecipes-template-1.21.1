@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:combustion_engine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.cool_running.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.cool_running.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "cool_running": {
+      "trigger": "createevenmorerecipes:combustion_coolant",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "cool_running"
+    ]
+  ]
+}

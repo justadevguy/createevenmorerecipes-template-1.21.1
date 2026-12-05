@@ -91,6 +91,8 @@ public final class ProductionRecipes {
             return List.of(BulkRecipeTypes.FLOTATION.getType());
         if (be instanceof AutoclaveBlockEntity)
             return List.of(BulkRecipeTypes.AUTOCLAVING.getType());
+        if (be instanceof com.more_recipes.even_more_recipes.industry.distillation.DistillationColumnBlockEntity)
+            return List.of(com.more_recipes.even_more_recipes.industry.distillation.Distillation.DISTILLING.getType());
         // Every Workshop machine names its own recipe type(s).
         if (be instanceof WorkshopMachineBlockEntity<?> machine)
             return machine.productionRecipeTypes();

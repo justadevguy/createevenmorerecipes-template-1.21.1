@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:distillation_column"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.distillation.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.distillation.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "distillation_column": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:distillation_column"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "distillation_column"
+    ]
+  ]
+}

@@ -37,6 +37,7 @@ public final class Industry {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
+        com.more_recipes.even_more_recipes.industry.distillation.Distillation.init();
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
 
@@ -50,6 +51,7 @@ public final class Industry {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
+        com.more_recipes.even_more_recipes.industry.distillation.Distillation.register(modEventBus);
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
 
@@ -63,6 +65,7 @@ public final class Industry {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
+        com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels.commonSetup();
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
 
@@ -75,6 +78,7 @@ public final class Industry {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
+        com.more_recipes.even_more_recipes.industry.distillation.Distillation.registerCapabilities(event);
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
 
@@ -92,6 +96,7 @@ public final class Industry {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
+        items.addAll(com.more_recipes.even_more_recipes.industry.distillation.Distillation.tabItems());
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
 
