@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:peat"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dried_peat"
+    }
+  ]
+}

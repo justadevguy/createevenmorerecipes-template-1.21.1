@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:composter_drum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.composter_drum.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.composter_drum.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:composter_drum"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

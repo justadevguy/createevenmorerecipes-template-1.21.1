@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/composter_drum/stirrer",
+  "textures": {
+    "paddle": "minecraft:block/stripped_dark_oak_log",
+    "particle": "createevenmorerecipes:block/compressed_composter_drum/vessel"
+  }
+}

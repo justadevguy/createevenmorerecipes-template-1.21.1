@@ -90,6 +90,17 @@ public final class Growing {
         return Math.round(2 * boost(fanBoost));
     }
 
+    /**
+     * One Fan Extension tier higher: the next boost on the ladder 1, 2, 4, 6 (a boost above the ladder, as the Thermal
+     * Fan Extension's, moves up to the next rung or stays put once past 6). Composted Soil under a plant grants it.
+     */
+    public static int nextBoost(int fanBoost) {
+        for (int rung : new int[] {1, 2, 4, 6})
+            if (rung > fanBoost)
+                return rung;
+        return fanBoost;
+    }
+
     public static void register(IEventBus modEventBus) {
         RECIPE_TYPES.register(modEventBus);
         RECIPE_SERIALIZERS.register(modEventBus);

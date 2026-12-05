@@ -1,5 +1,8 @@
 {
   "values": [
-    "createevenmorerecipes:slag_gravel"
+    "createevenmorerecipes:slag_gravel",
+    "createevenmorerecipes:composted_soil",
+    "createevenmorerecipes:peat",
+    "createevenmorerecipes:dried_peat"
   ]
 }
