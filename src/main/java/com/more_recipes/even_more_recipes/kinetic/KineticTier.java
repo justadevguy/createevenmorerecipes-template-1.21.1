@@ -20,6 +20,7 @@ import com.more_recipes.even_more_recipes.kinetic.storage.AccumulatorKind;
 import com.more_recipes.even_more_recipes.kinetic.storage.FlywheelAccumulatorBlock;
 import com.more_recipes.even_more_recipes.kinetic.storage.FlywheelAccumulatorBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.storage.StoredStress;
+import com.more_recipes.even_more_recipes.kinetic.actors.SteelActors;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.heat.KineticHeat;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlock;
@@ -283,6 +284,7 @@ public final class KineticTier {
         COMPONENTS.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
         KineticHeat.register();
+        SteelActors.register(modEventBus);
     }
 
     /**
@@ -320,9 +322,11 @@ public final class KineticTier {
         BlockStressValues.IMPACTS.register(LUBRICATOR.get(), () -> 0);
         BlockStressValues.IMPACTS.register(KINETIC_MONITOR.get(), () -> 0);
         DisplaySource.BY_BLOCK.add(KINETIC_MONITOR.get(), KINETIC_MONITOR_SOURCE.get());
+        SteelActors.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        SteelActors.registerCapabilities(event);
         for (BlockEntityType<CombustionEngineBlockEntity> type : List.of(COMBUSTION_ENGINE_BE.get(), COMPRESSED_COMBUSTION_ENGINE_BE.get())) {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler());
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
@@ -350,6 +354,7 @@ public final class KineticTier {
         items.add(LUBRICATOR_ITEM);
         items.add(KINETIC_MONITOR_ITEM);
         items.addAll(KineticHeat.tabItems());
+        items.addAll(SteelActors.tabItems());
         return items;
     }
 }

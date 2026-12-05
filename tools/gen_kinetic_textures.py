@@ -194,6 +194,26 @@ TEXTURES += [
     Texture("block/overload_breaker_side_tripped.png", CLUTCH_ON, GUNMETAL, STEEL, RED),
 ]
 
+# --- steel actors ---
+# Steel Drill, Saw, Harvester and Plough: casings and gearboxes like the Steel Casing, the moving parts in plain steel.
+# (The animated Saw blade needs its .mcmeta copied by hand: the script only writes the PNG.)
+CB = "create:assets/create/textures/block/"
+MC = "assets/minecraft/textures/block/"
+TEXTURES += [
+    Texture("block/steel_casing_short.png", CB + "andesite_casing_short.png", GUNMETAL, STEEL),
+    Texture("block/steel_casing_very_short.png", CB + "andesite_casing_very_short.png", GUNMETAL, STEEL),
+    Texture("block/steel_gearbox_top.png", CB + "gearbox_top.png", GUNMETAL, STEEL),
+    Texture("block/steel_encased_chain_drive.png", CB + "encased_chain_drive.png", GUNMETAL, STEEL),
+    Texture("block/steel_drill_top.png", CB + "mechanical_drill_top.png", GUNMETAL, STEEL),
+    Texture("block/steel_anvil.png", MC + "anvil.png", STEEL),
+    Texture("block/steel_polished.png", MC + "polished_andesite.png", STEEL),
+    Texture("block/steel_saw_top.png", CB + "mechanical_saw_top.png", GUNMETAL, STEEL),
+    Texture("block/steel_saw_top_no_slot.png", CB + "mechanical_saw_top_no_slot.png", GUNMETAL, STEEL),
+    Texture("block/steel_stonecutter_saw.png", MC + "stonecutter_saw.png", STEEL),
+    Texture("block/steel_static_saw.png", CB + "static_saw.png", STEEL),
+    Texture("block/steel_harvester.png", CB + "harvester.png", STEEL),
+]
+
 
 # Stress storage (Flywheel Accumulator, Compressed Flywheel Accumulator, Clockwork Spring): the flywheel's rim is
 # Create's brass flywheel in steel (Compressed: ember); the Compressed frame is Create's casing in ember.

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "BKB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "create:mechanical_harvester"
+    },
+    "K": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:steel_harvester"
+  }
+}

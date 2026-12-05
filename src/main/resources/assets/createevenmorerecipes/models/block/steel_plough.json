@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_plough",
+  "textures": {
+    "1": "createevenmorerecipes:block/steel_anvil",
+    "particle": "createevenmorerecipes:block/steel_casing_short",
+    "andesite_casing_short": "createevenmorerecipes:block/steel_casing_short"
+  }
+}

@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
+import com.more_recipes.even_more_recipes.kinetic.actors.SteelActors;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
@@ -128,6 +129,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
+        // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
+        registration.addIngredientInfo(new ItemStack(SteelActors.STEEL_DRILL_ITEM.get()), VanillaTypes.ITEM_STACK,
+            Component.translatable("info.createevenmorerecipes.steel_drill"));
     }
 
     @Override
@@ -164,6 +168,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Bulk Sanding falls back to Create's sandpaper polishing recipes: a fan behind a dead bush does them.
         addCatalyst(registration, "sandpaper_polishing", AllBlocks.ENCASED_FAN.get());
         addCatalyst(registration, "sandpaper_polishing", Items.DEAD_BUSH);
+        addCatalyst(registration, "sawing", SteelActors.STEEL_SAW.get());
+        addCatalyst(registration, "block_cutting", SteelActors.STEEL_SAW.get());
         // The Mechanical Gunsmith makes the recipes of every TaCZ Gun Smith Table / workbench. TaCZ creates one
         // JEI type per table (tacz:<table>); its other tacz types are ammo/attachment lookups, not recipes.
         registration.getJeiHelpers().getAllRecipeTypes()

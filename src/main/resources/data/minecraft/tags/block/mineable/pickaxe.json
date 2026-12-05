@@ -148,6 +148,10 @@
     "createevenmorerecipes:lubricator",
     "createevenmorerecipes:kinetic_monitor",
     "createevenmorerecipes:friction_heater",
-    "createevenmorerecipes:steel_mechanical_bearing"
+    "createevenmorerecipes:steel_mechanical_bearing",
+    "createevenmorerecipes:steel_drill",
+    "createevenmorerecipes:steel_saw",
+    "createevenmorerecipes:steel_harvester",
+    "createevenmorerecipes:steel_plough"
   ]
 }
