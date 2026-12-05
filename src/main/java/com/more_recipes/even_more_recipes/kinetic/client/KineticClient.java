@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.kinetic.actors.client.SteelActorsClien
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.heat.client.KineticHeatClient;
+import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -81,6 +82,7 @@ public final class KineticClient {
 
     /** Client mod construction, before models and atlases load: the sprite shifts above exist, model swaps register. */
     public static void init() {
+        KineticPonder.register();
         KineticHeatClient.init();
         SteelActorsClient.init();
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
