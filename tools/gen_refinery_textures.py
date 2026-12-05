@@ -47,6 +47,9 @@ CRIMSON_COPPER = [(0.0, (58, 20, 18)), (0.5, (120, 45, 36)), (1.0, (176, 84, 66)
 # Centrifuge drums, shaded by the stripe pattern in draw_drum / draw_drum_top.
 DRUM_COPPER = [(0.0, (104, 48, 26)), (0.5, (184, 104, 64)), (1.0, (236, 164, 116))]
 DRUM_CRIMSON = [(0.0, (52, 14, 16)), (0.5, (112, 32, 30)), (1.0, (172, 70, 58))]
+# Flotation Cell froth: a cream foam, pinker on the Compressed cell.
+FROTH_CREAM = [(0.0, (150, 144, 112)), (0.5, (222, 216, 190)), (1.0, (255, 254, 244))]
+FROTH_PINK = [(0.0, (140, 86, 80)), (0.5, (208, 160, 150)), (1.0, (250, 230, 222))]
 
 
 class Texture:
@@ -94,7 +97,24 @@ def draw_drum_top(x, y):
     return 0.45
 
 
+# Bubble centres and radii of the Flotation Cell froth.
+FROTH_BUBBLES = [(3, 3, 3), (10, 2, 2), (13, 6, 2), (6, 8, 3), (1, 11, 2), (11, 12, 3), (6, 14, 2), (14, 14, 1)]
+
+
+def draw_froth(x, y):
+    """Foam: a mottled surface with round bubbles, each a dark rim round a bright middle."""
+    for cx, cy, r in FROTH_BUBBLES:
+        d2 = (x - cx) ** 2 + (y - cy) ** 2
+        if d2 <= (r - 1) ** 2 + 1:
+            return 1.0 if (x + y) % 2 == 0 or d2 < 2 else 0.9
+        if d2 <= r * r + 1:
+            return 0.2
+    return 0.55 + 0.2 * (((x * 73856093) ^ (y * 19349663)) % 7) / 6.0
+
+
 DRAWN = [
+    Drawn("block/flotation_cell/froth.png", draw_froth, FROTH_CREAM),
+    Drawn("block/compressed_flotation_cell/froth.png", draw_froth, FROTH_PINK),
     Drawn("block/centrifuge/drum.png", draw_drum, DRUM_COPPER),
     Drawn("block/centrifuge/drum_top.png", draw_drum_top, DRUM_COPPER),
     Drawn("block/compressed_centrifuge/drum.png", draw_drum, DRUM_CRIMSON),
@@ -110,6 +130,8 @@ TEXTURES = [
     Texture("block/slag_concrete.png", "assets/minecraft/textures/block/gray_concrete.png", SLAG_CONCRETE, speckle=0.12),
     Texture("block/compressed_centrifuge/base.png", "create:assets/create/textures/block/andesite_casing.png", DARK_COPPER),
     Texture("block/compressed_centrifuge/casing.png", "create:assets/create/textures/block/brass_casing.png", CRIMSON_COPPER),
+    Texture("block/compressed_flotation_cell/base.png", "create:assets/create/textures/block/brass_casing.png", DARK_COPPER),
+    Texture("block/compressed_flotation_cell/casing.png", "create:assets/create/textures/block/copper_casing.png", CRIMSON_COPPER),
 ]
 
 

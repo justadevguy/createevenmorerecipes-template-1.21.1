@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flotation_cell"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.refinery.flotation_cell.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.refinery.flotation_cell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:refinery/root",
+  "criteria": {
+    "cell": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:flotation_cell"
+          }
+        ]
+      }
+    },
+    "compressed_cell": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_flotation_cell"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cell",
+      "compressed_cell"
+    ]
+  ]
+}

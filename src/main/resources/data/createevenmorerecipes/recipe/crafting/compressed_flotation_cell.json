@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FS ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "C": {
+      "item": "createevenmorerecipes:flotation_cell"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:flawless_crystals"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_flotation_cell"
+  }
+}

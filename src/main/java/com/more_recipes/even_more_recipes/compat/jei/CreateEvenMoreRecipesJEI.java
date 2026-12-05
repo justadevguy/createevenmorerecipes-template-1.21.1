@@ -13,6 +13,8 @@ import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerParti
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
+import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
+import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationRecipe;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
@@ -100,6 +102,15 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .itemIcon(Centrifuges.CENTRIFUGE.get())
             .emptyBackground(178, 72)
             .build(id("centrifuging"), CentrifugingCategory::new));
+
+        categories.add(new CreateRecipeCategory.Builder<FlotationRecipe>(FlotationRecipe.class)
+            .addTypedRecipes(BulkRecipeTypes.FLOTATION)
+            .catalyst(FlotationCells.FLOTATION_CELL::get)
+            .catalyst(FlotationCells.COMPRESSED_FLOTATION_CELL::get)
+            .catalyst(AllBlocks.ENCASED_FAN::get)
+            .itemIcon(FlotationCells.FLOTATION_CELL.get())
+            .emptyBackground(178, 72)
+            .build(id("flotation"), FlotationCategory::new));
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

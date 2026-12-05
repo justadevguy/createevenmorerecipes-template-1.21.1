@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "CTC",
+    "CEC"
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:flotation_cell"
+  }
+}

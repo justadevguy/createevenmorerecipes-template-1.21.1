@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/flotation_cell/block",
+  "textures": {
+    "base": "createevenmorerecipes:block/compressed_flotation_cell/base",
+    "casing": "createevenmorerecipes:block/compressed_flotation_cell/casing",
+    "froth": "createevenmorerecipes:block/compressed_flotation_cell/froth",
+    "particle": "createevenmorerecipes:block/compressed_flotation_cell/casing"
+  }
+}

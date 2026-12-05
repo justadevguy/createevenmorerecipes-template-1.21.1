@@ -31,6 +31,7 @@ import com.more_recipes.even_more_recipes.parallel.client.ParallelClient;
 import com.more_recipes.even_more_recipes.advanced_logistics.client.AdvancedLogisticsClient;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.client.CentrifugeClient;
+import com.more_recipes.even_more_recipes.ore_processing.flotation.client.FlotationClient;
 import com.more_recipes.even_more_recipes.logistics_node.client.LogisticsNodeClient;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
@@ -106,6 +107,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
+        FlotationClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get(), BlazeBurnerRenderer::new);
         // Spout fluid and nozzle (SpoutRendererMixin picks the compressed nozzle parts), drain fluid and held item.

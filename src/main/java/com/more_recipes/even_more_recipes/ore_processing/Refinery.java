@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
+import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
 
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.BlockItem;
@@ -112,6 +113,7 @@ public final class Refinery {
     /** Called from the mod constructor: loading the class adds the items, blocks and fluids to our registers. */
     public static void init() {
         Centrifuges.init();
+        FlotationCells.init();
         Alloys.init();
         Gems.init();
     }
@@ -125,6 +127,7 @@ public final class Refinery {
         items.addAll(SLAG_BRICKS.items());
         items.addAll(SLAG_CONCRETE.items());
         items.addAll(Centrifuges.tabItems());
+        items.addAll(FlotationCells.tabItems());
         items.addAll(Alloys.tabItems());
         items.addAll(Gems.tabItems());
         items.add(INGOT_MOLD.toStack());

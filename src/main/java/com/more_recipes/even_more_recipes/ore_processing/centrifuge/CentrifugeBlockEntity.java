@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -211,8 +212,8 @@ public class CentrifugeBlockEntity extends KineticBlockEntity implements Compres
         int max = compressed ? COMPRESSED_RUNS : 1;
         while (runs < max && recipe.matches(input.getFluid())) {
             List<ItemStack> items = recipe.rollResults(level.random);
-            FluidStack[] fluids = routeFluids(recipe.getFluidResults());
-            if (fluids == null || !itemsFit(items))
+            FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB, recipe.getFluidResults());
+            if (fluids == null || !ProcessingOutputs.itemsFit(outputInv, items))
                 break;
             input.drain(recipe.input().amount(), IFluidHandler.FluidAction.EXECUTE);
             outputA.setFluid(fluids[0]);
@@ -226,41 +227,6 @@ public class CentrifugeBlockEntity extends KineticBlockEntity implements Compres
             setChanged();
         }
         return runs;
-    }
-
-    /**
-     * Where the fluid results would end up: the new contents of the two output tanks, or null if they don't all fit.
-     * A result goes into the tank that already holds that fluid, else into an empty one.
-     */
-    private @Nullable FluidStack[] routeFluids(List<FluidStack> results) {
-        FluidStack[] tanks = {outputA.getFluid().copy(), outputB.getFluid().copy()};
-        int capacity = outputA.getCapacity();
-        for (FluidStack result : results) {
-            int target = -1;
-            for (int i = 0; i < 2 && target < 0; i++)
-                if (!tanks[i].isEmpty() && FluidStack.isSameFluidSameComponents(tanks[i], result))
-                    target = i;
-            for (int i = 0; i < 2 && target < 0; i++)
-                if (tanks[i].isEmpty())
-                    target = i;
-            if (target < 0 || tanks[target].getAmount() + result.getAmount() > capacity)
-                return null;
-            if (tanks[target].isEmpty())
-                tanks[target] = result.copy();
-            else
-                tanks[target].grow(result.getAmount());
-        }
-        return tanks;
-    }
-
-    private boolean itemsFit(List<ItemStack> items) {
-        ItemStackHandler test = new ItemStackHandler(outputInv.getSlots());
-        for (int slot = 0; slot < outputInv.getSlots(); slot++)
-            test.setStackInSlot(slot, outputInv.getStackInSlot(slot).copy());
-        for (ItemStack stack : items)
-            if (!ItemHandlerHelper.insertItemStacked(test, stack.copy(), false).isEmpty())
-                return false;
-        return true;
     }
 
     // ---- Block entity plumbing --------------------------------------------------------------------------------

@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.compressed_kinetics;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
+import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
@@ -84,6 +85,19 @@ public final class CompressedArmPoints {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(Centrifuges.COMPRESSED_CENTRIFUGE.get());
+            }
+        });
+        // Flotation Cells: the arm feeds the input slots and takes results out of the output buffer.
+        TYPES.register("flotation_cell", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(FlotationCells.FLOTATION_CELL.get());
+            }
+        });
+        TYPES.register("compressed_flotation_cell", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(FlotationCells.COMPRESSED_FLOTATION_CELL.get());
             }
         });
         TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {

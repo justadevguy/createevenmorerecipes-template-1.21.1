@@ -29,7 +29,7 @@ public final class FanBoost {
         Level level = source.getAirCurrentWorld();
         if (level == null || level.isClientSide)
             return;
-        current = source instanceof EncasedFanBlockEntity fan ? findMultiplier(level, fan) : 1;
+        current = source instanceof EncasedFanBlockEntity fan ? multiplierFor(level, fan) : 1;
     }
 
     public static void end(IAirCurrentSource source) {
@@ -39,8 +39,11 @@ public final class FanBoost {
         current = 1;
     }
 
-    /** Best speed-up among extensions pointing at this fan's four sides. Only one counts (they don't stack). */
-    private static int findMultiplier(Level level, EncasedFanBlockEntity fan) {
+    /**
+     * Best speed-up among extensions pointing at this fan's four sides. Only one counts (they don't stack). Also used
+     * by the Flotation Cell, which is driven by the air of a fan.
+     */
+    public static int multiplierFor(Level level, EncasedFanBlockEntity fan) {
         BlockPos fanPos = fan.getBlockPos();
         Axis fanAxis = fan.getBlockState().getValue(EncasedFanBlock.FACING).getAxis();
         int best = 1;

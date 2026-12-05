@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
+import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
@@ -30,7 +31,8 @@ public enum BulkRecipeTypes implements IRecipeTypeInfo {
 
     MELTING(MeltingRecipe::new),
     FLUXING(FluxingRecipe::new),
-    CENTRIFUGING(CentrifugingRecipe::new);
+    CENTRIFUGING(CentrifugingRecipe::new),
+    FLOTATION(FlotationRecipe::new);
 
     private final ResourceLocation id;
     private final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> serializer;
