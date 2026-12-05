@@ -131,6 +131,8 @@
     "createevenmorerecipes:slag_concrete_slab",
     "createevenmorerecipes:slag_concrete_wall",
     "createevenmorerecipes:centrifuge",
-    "createevenmorerecipes:compressed_centrifuge"
+    "createevenmorerecipes:compressed_centrifuge",
+    "createevenmorerecipes:lava_heater",
+    "createevenmorerecipes:burner_controller"
   ]
 }

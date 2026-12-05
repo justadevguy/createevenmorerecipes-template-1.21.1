@@ -1,0 +1,104 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/lava_heater_side_lit",
+    "bottom": "createevenmorerecipes:block/forged_bronze_sheet_block",
+    "top": "createevenmorerecipes:block/lava_heater_top_lit",
+    "side": "createevenmorerecipes:block/lava_heater_side_lit"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#top",
+          "neoforge_data": {
+            "block_light": 12,
+            "sky_light": 12
+          },
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "neoforge_data": {
+            "block_light": 12,
+            "sky_light": 12
+          },
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "neoforge_data": {
+            "block_light": 12,
+            "sky_light": 12
+          },
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "neoforge_data": {
+            "block_light": 12,
+            "sky_light": 12
+          },
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "neoforge_data": {
+            "block_light": 12,
+            "sky_light": 12
+          },
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/lava_heater"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/lava_heater"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/lava_heater_lit"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/lava_heater_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/lava_heater_lit"
+    }
+  }
+}

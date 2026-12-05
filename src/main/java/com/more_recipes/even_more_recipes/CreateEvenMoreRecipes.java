@@ -637,6 +637,7 @@ public class CreateEvenMoreRecipes {
             BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
             // Advanced logistics: the Advanced Mechanical Arm's stress.
             AdvancedLogistics.commonSetup();
+            Thermal.commonSetup();
             NetworkTier.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
             Centrifuges.commonSetup();
@@ -671,6 +672,7 @@ public class CreateEvenMoreRecipes {
         ParallelMachines.registerCapabilities(event);
         NetworkTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
+        Thermal.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -717,6 +719,8 @@ public class CreateEvenMoreRecipes {
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
             event.accept(Thermal.THERMAL_MECHANISM);
+            event.accept(Thermal.LAVA_HEATER_ITEM);
+            event.accept(Thermal.BURNER_CONTROLLER_ITEM);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
