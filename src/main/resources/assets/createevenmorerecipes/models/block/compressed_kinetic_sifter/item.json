@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/kinetic_sifter/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_kinetic_sifter/casing",
+    "frame": "createevenmorerecipes:block/compressed_kinetic_sifter/frame",
+    "mesh": "createevenmorerecipes:block/compressed_kinetic_sifter/mesh",
+    "particle": "createevenmorerecipes:block/compressed_kinetic_sifter/casing"
+  }
+}

@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.workshop.loom.client.LoomClient;
 import com.more_recipes.even_more_recipes.workshop.bellows.client.BellowsClient;
 import com.more_recipes.even_more_recipes.workshop.honey.client.HoneyClient;
 import com.more_recipes.even_more_recipes.workshop.oil_press.client.OilPressClient;
+import com.more_recipes.even_more_recipes.workshop.sifter.client.SifterClient;
 import com.more_recipes.even_more_recipes.workshop.vacuum.client.VacuumClient;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.client.TripHammerClient;
 
@@ -29,6 +30,7 @@ public final class WorkshopClient {
         modEventBus.addListener(WorkshopClient::registerRenderers);
         modEventBus.addListener(WorkshopClient::registerVisuals);
         OilPressClient.init();
+        SifterClient.init();
         LoomClient.init();
         BellowsClient.init();
         HoneyClient.init();
@@ -45,6 +47,7 @@ public final class WorkshopClient {
     /** Moving parts when Flywheel is off. */
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         OilPressClient.registerRenderers(event);
+        SifterClient.registerRenderers(event);
         LoomClient.registerRenderers(event);
         BellowsClient.registerRenderers(event);
         HoneyClient.registerRenderers(event);
@@ -55,6 +58,7 @@ public final class WorkshopClient {
     /** Moving parts when Flywheel is on. */
     private static void registerVisuals(FMLClientSetupEvent event) {
         OilPressClient.registerVisuals();
+        SifterClient.registerVisuals();
         LoomClient.registerVisuals();
         BellowsClient.registerVisuals();
         HoneyClient.registerVisuals();

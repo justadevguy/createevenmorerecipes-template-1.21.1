@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KHK",
+    "A A",
+    "KCK"
+  ],
+  "key": {
+    "K": {
+      "tag": "c:rods/wooden"
+    },
+    "H": {
+      "item": "create:shaft"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:kinetic_sifter"
+  }
+}

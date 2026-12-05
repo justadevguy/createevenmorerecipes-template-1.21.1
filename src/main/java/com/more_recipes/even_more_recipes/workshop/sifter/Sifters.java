@@ -1,0 +1,79 @@
+package com.more_recipes.even_more_recipes.workshop.sifter;
+
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * Registration of the Kinetic Sifter and the Compressed Kinetic Sifter, their recipe type ({@code sifting}) and the four
+ * meshes (String, Netting, Iron, Bronze: durability is the number of runs they last).
+ */
+public final class Sifters {
+
+    public static final WorkshopRecipeType SIFTING = WorkshopRecipeType.create("sifting", SiftingRecipe.Serializer::new);
+
+    public static final Machine<SifterBlock, SifterBlockEntity> SIFTER = WorkshopMachines.register("kinetic_sifter",
+        props -> new SifterBlock(props, false),
+        (type, pos, state) -> new SifterBlockEntity(type, pos, state, false),
+        WorkshopMachines.properties(MapColor.COLOR_GRAY));
+    public static final Machine<SifterBlock, SifterBlockEntity> COMPRESSED_SIFTER = WorkshopMachines.register(
+        "compressed_kinetic_sifter",
+        props -> new SifterBlock(props, true),
+        (type, pos, state) -> new SifterBlockEntity(type, pos, state, true),
+        WorkshopMachines.properties(MapColor.COLOR_BROWN));
+
+    /** Uses of each mesh: one per sifted item. */
+    public static final int STRING_USES = 64, NETTING_USES = 192, IRON_USES = 768, BRONZE_USES = 2048;
+
+    public static final DeferredItem<Item> STRING_MESH = mesh("string_mesh", STRING_USES);
+    public static final DeferredItem<Item> NETTING_MESH = mesh("netting_mesh", NETTING_USES);
+    public static final DeferredItem<Item> IRON_MESH = mesh("iron_mesh", IRON_USES);
+    public static final DeferredItem<Item> BRONZE_MESH = mesh("bronze_mesh", BRONZE_USES);
+
+    /** Every mesh (also for other mods' meshes: add them here). */
+    public static final TagKey<Item> MESHES = TagKey.create(Registries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "meshes"));
+
+    static {
+        WorkshopMachines.armPoint("kinetic_sifter", SIFTER.block());
+        WorkshopMachines.armPoint("compressed_kinetic_sifter", COMPRESSED_SIFTER.block());
+    }
+
+    private Sifters() {}
+
+    private static DeferredItem<Item> mesh(String id, int uses) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties().durability(uses));
+    }
+
+    /** Called from {@code Workshop.init()}: loading the class registers everything above. */
+    public static void init() {}
+
+    /** In {@code commonSetup}'s {@code enqueueWork}: 4 SU per RPM, 32 for the Compressed sifter. */
+    public static void commonSetup() {
+        WorkshopMachines.stress(SIFTER.block(), SifterBlockEntity.STRESS_IMPACT, false);
+        WorkshopMachines.stress(COMPRESSED_SIFTER.block(), SifterBlockEntity.STRESS_IMPACT, true);
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        WorkshopMachineBlockEntity.registerCapabilities(event, SIFTER.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, COMPRESSED_SIFTER.type().get());
+    }
+
+    public static List<ItemStack> tabItems() {
+        return List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
+            IRON_MESH.toStack(), BRONZE_MESH.toStack());
+    }
+}

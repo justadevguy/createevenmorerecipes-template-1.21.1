@@ -1,0 +1,8 @@
+{
+  "values": [
+    "createevenmorerecipes:string_mesh",
+    "createevenmorerecipes:netting_mesh",
+    "createevenmorerecipes:iron_mesh",
+    "createevenmorerecipes:bronze_mesh"
+  ]
+}

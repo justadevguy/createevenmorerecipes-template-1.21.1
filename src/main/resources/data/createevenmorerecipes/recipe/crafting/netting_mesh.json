@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "WWW",
+    "FWF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "item": "createevenmorerecipes:netting"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:netting_mesh"
+  }
+}
