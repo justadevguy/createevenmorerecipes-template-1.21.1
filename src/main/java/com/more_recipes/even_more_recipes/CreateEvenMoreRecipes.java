@@ -567,6 +567,7 @@ public class CreateEvenMoreRecipes {
         Refinery.init();
         // Centrifuge Display Source
         Centrifuges.register(modEventBus);
+        Thermal.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -721,6 +722,8 @@ public class CreateEvenMoreRecipes {
             event.accept(Thermal.THERMAL_MECHANISM);
             event.accept(Thermal.LAVA_HEATER_ITEM);
             event.accept(Thermal.BURNER_CONTROLLER_ITEM);
+            event.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
+            event.accept(Thermal.BOILER_MONITOR_ITEM);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

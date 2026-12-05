@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fan_extension"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:thermal_fan_extension",
+    "count": 1
+  }
+}

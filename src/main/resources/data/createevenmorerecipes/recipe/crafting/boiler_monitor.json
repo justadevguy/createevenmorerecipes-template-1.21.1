@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:boiler_monitor",
+    "count": 1
+  }
+}

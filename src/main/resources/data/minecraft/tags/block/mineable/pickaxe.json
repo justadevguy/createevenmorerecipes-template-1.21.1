@@ -133,6 +133,8 @@
     "createevenmorerecipes:centrifuge",
     "createevenmorerecipes:compressed_centrifuge",
     "createevenmorerecipes:lava_heater",
-    "createevenmorerecipes:burner_controller"
+    "createevenmorerecipes:burner_controller",
+    "createevenmorerecipes:thermal_fan_extension",
+    "createevenmorerecipes:boiler_monitor"
   ]
 }
