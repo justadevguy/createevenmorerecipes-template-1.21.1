@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:crossbow"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 10
+    },
+    {
+      "id": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.625
+    },
+    {
+      "id": "minecraft:string"
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:oak_planks",
+      "chance": 0.375
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "item": "minecraft:cauldron"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 47
+    }
+  ]
+}

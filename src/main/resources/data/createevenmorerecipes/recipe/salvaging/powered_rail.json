@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:powered_rail"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 6
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.125
+    },
+    {
+      "id": "minecraft:redstone",
+      "chance": 0.125
+    }
+  ]
+}

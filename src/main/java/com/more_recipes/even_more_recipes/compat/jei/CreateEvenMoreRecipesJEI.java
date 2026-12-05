@@ -154,6 +154,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         ChillerJEI.addCategories(categories);
         // Industry stage 2: Distillation Column
         categories.add(DistillingCategory.create());
+        // Industry stage 4: Salvager, Enchantment Extractor
+        SalvagerJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

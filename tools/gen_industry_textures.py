@@ -348,6 +348,96 @@ def stage3_textures():
     img.save(BLOCKS / "asphalt.png")
 
 
+# ---- Stage 4: Salvager (+ Compressed), Enchantment Extractor ------------------------------------------------------------
+
+def hazard_stripe(dark, light):
+    """Diagonal warning stripes (a rim for the salvager's mouth)."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = (light if ((x + y) // 3) % 2 == 0 else dark) + (255,)
+    for i in range(16):
+        px[i, 0] = tuple(max(0, c - 40) for c in dark) + (255,)
+        px[i, 15] = tuple(max(0, c - 40) for c in dark) + (255,)
+    return img
+
+
+def runic_plate(base, glow):
+    """The extractor's lectern top: dark violet stone with a 4 x 4 grid of glowing glyph strokes (a hash picks them)."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 40)
+            px[x, y] = (base[0] if v < 0.5 else base[1] if v < 0.9 else base[2]) + (255,)
+    for i in range(16):
+        px[i, 0] = base[2] + (255,)
+        px[0, i] = base[2] + (255,)
+        px[i, 15] = base[0] + (255,)
+        px[15, i] = base[0] + (255,)
+    for gy in range(3):
+        for gx in range(3):
+            ox, oy = 2 + gx * 4 + (1 if gx == 2 else 0), 2 + gy * 4 + (1 if gy == 2 else 0)
+            # Four strokes per glyph out of a 3 x 3 cell, chosen by a hash.
+            for k in range(4):
+                h = int(noise(gx * 7 + k, gy * 5 + 1, 41) * 8)
+                x0, y0 = ox + (h % 3), oy + ((h // 3) % 3)
+                horizontal = noise(gx + k, gy, 42) < 0.5
+                for d in range(2):
+                    xx, yy = (x0 + d, y0) if horizontal else (x0, y0 + d)
+                    if 1 <= xx <= 14 and 1 <= yy <= 14:
+                        px[xx, yy] = glow[1 if d == 0 else 0] + (255,)
+    return img
+
+
+def crystal(ramp):
+    """A faceted crystal: vertical facets in the ramp's shades with a bright left edge."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            facet = (x // 3 + (y // 5)) % 4
+            level = (0.25, 0.6, 0.45, 0.85)[facet]
+            if noise(x, y, 43) > 0.93:
+                level = 1.0
+            px[x, y] = ramp_colour(ramp, level) + (255,)
+    return img
+
+
+VIOLET_STEEL = [(0.0, (24, 20, 36)), (0.5, (66, 58, 94)), (1.0, (150, 138, 186))]
+AMETHYST = [(0.0, (60, 28, 110)), (0.5, (146, 84, 214)), (1.0, (232, 196, 255))]
+GLYPH = [(92, 214, 255), (224, 244, 255)]
+PLATE_VIOLET = [(30, 22, 52), (44, 32, 74), (70, 52, 116)]
+
+
+def stage4_textures():
+    ramp = steel_ramp()
+    ember = [c for _, c in ramp_from_image(BLOCKS / "blazesteel_sheet_block.png")]
+    # Salvager: riveted steel casing and vessel wall, hazard rim, a bright saw blade. Compressed: the same in ember colours.
+    sheet = Image.open(ITEMS / "steel_sheet.png")
+    for name, colours, stripe, blade in (
+            ("salvager", ramp, ((24, 24, 26), (232, 184, 36)), [(0.0, (110, 116, 126)), (1.0, (240, 244, 250))]),
+            ("compressed_salvager", ember, ((30, 14, 10), (226, 98, 28)), ember_ramp_for(ember))):
+        d = BLOCKS / name
+        d.mkdir(exist_ok=True)
+        crucible_base(colours).save(d / "casing.png")
+        crucible_body(colours).save(d / "vessel.png")
+        hazard_stripe(*stripe).save(d / "stripe.png")
+        recolour(sheet, blade).save(d / "blade.png")
+    # Enchantment Extractor.
+    d = BLOCKS / "enchantment_extractor"
+    d.mkdir(exist_ok=True)
+    recolour(Image.open(BLOCKS / "steel_sheet_block.png"), VIOLET_STEEL).save(d / "casing.png")
+    runic_plate(PLATE_VIOLET, GLYPH).save(d / "plate.png")
+    crystal(AMETHYST).save(d / "runes.png")
+
+
+def ember_ramp_for(ember):
+    """A ramp (position 0..1) over the five ember colours, for recolouring the blade."""
+    return [(i / (len(ember) - 1), c) for i, c in enumerate(ember)]
+
+
 def main():
     stage1()
     for src, dst in (("steel_sheet", "hardened_steel_sheet"), ("steel_gear", "hardened_steel_gear")):
@@ -355,6 +445,7 @@ def main():
     ember = ramp_from_image(ITEMS / "blazesteel_sheet.png")
     recolour(Image.open(ITEMS / "steel_rod.png"), ember).save(ITEMS / "blazesteel_rod.png")
     stage3_textures()
+    stage4_textures()
 
 
 # ---- Stage 2: Distillation Column ---------------------------------------------------------------------------------

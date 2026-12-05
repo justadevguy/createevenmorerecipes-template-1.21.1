@@ -29,6 +29,8 @@ public final class IndustryClient {
         ChillerClient.init(modEventBus);
 
         // Stage 4: Salvager, Enchantment Extractor
+        com.more_recipes.even_more_recipes.industry.salvager.client.SalvagerClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.industry.extractor.client.ExtractorClient.init(modEventBus);
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
     }

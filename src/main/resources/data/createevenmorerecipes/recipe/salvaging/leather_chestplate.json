@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:leather_chestplate"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:leather",
+      "count": 6
+    }
+  ]
+}

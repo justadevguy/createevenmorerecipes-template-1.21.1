@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_boots"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "id": "minecraft:netherite_scrap",
+      "chance": 0.75
+    }
+  ]
+}
