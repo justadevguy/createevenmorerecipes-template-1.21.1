@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.workshop;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.drying.Drying;
+import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
@@ -27,12 +29,14 @@ public final class Workshop {
     public static void init() {
         WorkshopFluids.init();
         OilPresses.init();
+        Bellows.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
     public static void register(IEventBus modEventBus) {
         WorkshopRecipeType.register(modEventBus);
         WorkshopMachines.register(modEventBus);
+        Drying.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -40,17 +44,20 @@ public final class Workshop {
         // Plant Oil: 100 mB keep a Blaze Burner Kindled for 400 ticks.
         BurnerFluidFuel.register(WorkshopFluids.PLANT_OIL.source(), 100, 400);
         OilPresses.commonSetup();
+        Bellows.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         BurnerFluidFuel.registerCapabilities(event);
         OilPresses.registerCapabilities(event);
+        Bellows.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(OilPresses.tabItems());
+        items.addAll(Bellows.tabItems());
         return items;
     }
 }

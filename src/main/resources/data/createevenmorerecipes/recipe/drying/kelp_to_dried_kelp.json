@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dried_kelp"
+    }
+  ]
+}

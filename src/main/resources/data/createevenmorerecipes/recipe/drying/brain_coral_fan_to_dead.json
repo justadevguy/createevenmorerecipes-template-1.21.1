@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "minecraft:brain_coral_fan"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dead_brain_coral_fan"
+    }
+  ]
+}

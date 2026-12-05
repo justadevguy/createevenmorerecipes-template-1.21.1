@@ -20,6 +20,7 @@ public final class WorkshopJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         categories.add(OilPressingCategory.create());
+        categories.add(FanDryingCategory.create());
     }
 
     /** Info pages and extra recipes (none yet). */

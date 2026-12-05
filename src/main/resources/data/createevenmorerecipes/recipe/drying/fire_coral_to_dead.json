@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "minecraft:fire_coral"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dead_fire_coral"
+    }
+  ]
+}

@@ -67,7 +67,9 @@
     "SteamEngineBlockEntityMixin",
     "SuperGlueHandlerMixin",
     "TadpoleAccessor",
-    "TrainStationFrogportTargetMixin"
+    "TrainStationFrogportTargetMixin",
+    "AbstractFurnaceAccessor",
+    "CampfireAccessor"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

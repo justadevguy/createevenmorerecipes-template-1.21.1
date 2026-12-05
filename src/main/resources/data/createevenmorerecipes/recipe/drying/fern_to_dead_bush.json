@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "minecraft:fern"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dead_bush"
+    }
+  ]
+}
