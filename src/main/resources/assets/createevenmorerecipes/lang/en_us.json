@@ -818,7 +818,7 @@
   "createevenmorerecipes.info.workshop.plant_oil": "Plant Oil is pressed from seeds (50 mB), kelp (25 mB) and sunflowers (250 mB) in a Seed Oil Press. Uses: liquid fuel for Blaze Burners piped in (100 mB keep one Kindled for 400 ticks); oil firing in a Bellows (100 mB light a furnace for 400 ticks); Candles (String and 100 mB in a Basin under a Mechanical Press); Waterproof Canvas (Canvas and 100 mB in a Mechanical Loom); a Coke Oven bakes twice as fast with it piped in (1 mB per 4 ticks); and it lubricates a Trip Hammer (strikes 1.5x faster, 1 mB per strike).",
   "createevenmorerecipes.info.workshop.burner_fluid_fuel": "Blaze Burners take liquid fuel from pipes: Plant Oil (100 mB for 400 ticks) and Biogas (100 mB for 200 ticks). A Bellows burns the same fuels in a furnace. Liquid fuel is regular fuel, so it never superheats, and it is refused while a Blaze Cake burns. Pipes top the burner up to Create's limit of 10000 ticks.",
   "advancements.createevenmorerecipes.workshop.root.title": "Workshop Hours",
-  "advancements.createevenmorerecipes.workshop.root.description": "Get a Seed Oil Press. Every great workshop starts with somebody squeezing something",
+  "advancements.createevenmorerecipes.workshop.root.description": "Build any Workshop machine. Every great workshop starts with somebody squeezing, hammering or weaving something",
   "advancements.createevenmorerecipes.workshop.oil_press.title": "Extra Virgin",
   "advancements.createevenmorerecipes.workshop.oil_press.description": "Place a Seed Oil Press and squeeze the life out of your seed collection",
   "advancements.createevenmorerecipes.workshop.compressed_oil_press.title": "Cold-Pressed, Hot Off the Line",

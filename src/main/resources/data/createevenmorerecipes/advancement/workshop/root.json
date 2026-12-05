@@ -16,7 +16,7 @@
     "background": "minecraft:textures/block/spruce_planks.png"
   },
   "criteria": {
-    "got_it": {
+    "seed_oil_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -25,11 +25,121 @@
           }
         ]
       }
+    },
+    "mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mechanical_loom"
+          }
+        ]
+      }
+    },
+    "composter_drum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:composter_drum"
+          }
+        ]
+      }
+    },
+    "kinetic_sifter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kinetic_sifter"
+          }
+        ]
+      }
+    },
+    "mechanical_fisher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mechanical_fisher"
+          }
+        ]
+      }
+    },
+    "andesite_item_vacuum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:andesite_item_vacuum"
+          }
+        ]
+      }
+    },
+    "bellows": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bellows"
+          }
+        ]
+      }
+    },
+    "trip_anvil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trip_anvil"
+          }
+        ]
+      }
+    },
+    "trip_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trip_hammer"
+          }
+        ]
+      }
+    },
+    "honey_extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_extractor"
+          }
+        ]
+      }
+    },
+    "coke_oven_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coke_oven_controller"
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "got_it"
+      "seed_oil_press",
+      "mechanical_loom",
+      "composter_drum",
+      "kinetic_sifter",
+      "mechanical_fisher",
+      "andesite_item_vacuum",
+      "bellows",
+      "trip_anvil",
+      "trip_hammer",
+      "honey_extractor",
+      "coke_oven_controller"
     ]
   ]
 }
