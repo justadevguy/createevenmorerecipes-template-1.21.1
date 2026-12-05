@@ -148,6 +148,8 @@
     "createevenmorerecipes:trip_anvil",
     "createevenmorerecipes:trip_hammer",
     "createevenmorerecipes:composter_drum",
-    "createevenmorerecipes:compressed_composter_drum"
+    "createevenmorerecipes:compressed_composter_drum",
+    "createevenmorerecipes:mechanical_fisher",
+    "createevenmorerecipes:compressed_mechanical_fisher"
   ]
 }

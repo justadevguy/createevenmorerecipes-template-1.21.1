@@ -35,6 +35,7 @@ public final class WorkshopJEI {
         VacuumInfo.register(registration);
         TripHammerInfo.register(registration);
         ComposterInfo.register(registration);
+        FisherInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */

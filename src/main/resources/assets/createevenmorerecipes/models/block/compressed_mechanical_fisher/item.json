@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/mechanical_fisher/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_mechanical_fisher/casing",
+    "wood": "minecraft:block/dark_oak_planks",
+    "flange": "createevenmorerecipes:block/compressed_mechanical_fisher/flange",
+    "particle": "createevenmorerecipes:block/compressed_mechanical_fisher/casing"
+  }
+}

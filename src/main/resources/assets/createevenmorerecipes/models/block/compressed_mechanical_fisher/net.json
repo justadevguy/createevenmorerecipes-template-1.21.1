@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/mechanical_fisher/net",
+  "textures": {
+    "net": "createevenmorerecipes:block/compressed_mechanical_fisher/net",
+    "particle": "createevenmorerecipes:block/compressed_mechanical_fisher/casing"
+  }
+}

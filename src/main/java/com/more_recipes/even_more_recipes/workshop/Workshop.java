@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.workshop.loom.Looms;
 import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
 import com.more_recipes.even_more_recipes.workshop.composter.ComposterDrums;
+import com.more_recipes.even_more_recipes.workshop.fisher.Fishers;
 import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -40,6 +41,7 @@ public final class Workshop {
         ItemVacuums.init();
         TripHammers.init();
         ComposterDrums.init();
+        Fishers.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -62,6 +64,7 @@ public final class Workshop {
         ItemVacuums.commonSetup();
         TripHammers.commonSetup();
         ComposterDrums.commonSetup();
+        Fishers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -73,6 +76,7 @@ public final class Workshop {
         ItemVacuums.registerCapabilities(event);
         TripHammers.registerCapabilities(event);
         ComposterDrums.registerCapabilities(event);
+        Fishers.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -85,6 +89,7 @@ public final class Workshop {
         items.addAll(ItemVacuums.tabItems());
         items.addAll(TripHammers.tabItems());
         items.addAll(ComposterDrums.tabItems());
+        items.addAll(Fishers.tabItems());
         return items;
     }
 }
