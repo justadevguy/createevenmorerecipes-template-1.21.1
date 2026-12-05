@@ -146,6 +146,8 @@
     "createevenmorerecipes:compressed_flywheel_accumulator",
     "createevenmorerecipes:clockwork_spring",
     "createevenmorerecipes:lubricator",
-    "createevenmorerecipes:kinetic_monitor"
+    "createevenmorerecipes:kinetic_monitor",
+    "createevenmorerecipes:friction_heater",
+    "createevenmorerecipes:steel_mechanical_bearing"
   ]
 }

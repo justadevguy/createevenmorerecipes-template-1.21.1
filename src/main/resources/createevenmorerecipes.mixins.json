@@ -15,6 +15,7 @@
     "BearingContraptionSteelSailMixin",
     "BeltDeployerCallbacksMixin",
     "BlockEntityConfigurationPacketMixin",
+    "BlockMovementChecksSteelBearingMixin",
     "BlockStateRandomTickMixin",
     "BoilerDataMixin",
     "ChainConveyorBlockEntityMixin",

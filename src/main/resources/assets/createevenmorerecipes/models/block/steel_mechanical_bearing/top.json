@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bearing/top",
+  "textures": {
+    "bearing_top": "createevenmorerecipes:block/steel_bearing_top",
+    "particle": "createevenmorerecipes:block/steel_mechanical_bearing_side",
+    "bearing_side": "createevenmorerecipes:block/steel_mechanical_bearing_side"
+  }
+}
