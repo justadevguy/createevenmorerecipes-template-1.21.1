@@ -1,0 +1,101 @@
+package com.more_recipes.even_more_recipes.kinetic.client;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.kinetic.KineticTier;
+import com.simibubi.create.CreateClient;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogCTBehaviour;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogVisual;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
+import com.simibubi.create.foundation.block.connected.AllCTTypes;
+import com.simibubi.create.foundation.block.connected.CTModel;
+import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
+import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
+import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
+
+import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
+import net.createmod.catnip.data.Couple;
+import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+/** Client hooks of the Kinetic tier, called from CreateEvenMoreRecipesClient. */
+public final class KineticClient {
+
+    private static ResourceLocation tex(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/" + path);
+    }
+
+    // Steel Casing: Create's casing layout, an omnidirectional sheet (block/steel_casing_connected).
+    public static final CTSpriteShiftEntry STEEL_CASING = CTSpriteShifter.getCT(AllCTTypes.OMNIDIRECTIONAL,
+        tex("steel_casing"), tex("steel_casing_connected"));
+    // The small encased cogwheel's sides join up vertically or horizontally, depending on its axis.
+    public static final CTSpriteShiftEntry ENCASED_COGWHEEL_SIDE = CTSpriteShifter.getCT(AllCTTypes.VERTICAL,
+        tex("steel_encased_cogwheel_side"), tex("steel_encased_cogwheel_side_connected"));
+    public static final CTSpriteShiftEntry ENCASED_COGWHEEL_OTHERSIDE = CTSpriteShifter.getCT(AllCTTypes.HORIZONTAL,
+        tex("steel_encased_cogwheel_side"), tex("steel_encased_cogwheel_side_connected"));
+
+    private KineticClient() {}
+
+    /** Client mod construction, before models and atlases load: the sprite shifts above exist, model swaps register. */
+    public static void init() {
+        var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
+        models.register(KineticTier.STEEL_CASING.getId(), model -> new CTModel(model, new EncasedCTBehaviour(STEEL_CASING)));
+        models.register(KineticTier.STEEL_ENCASED_SHAFT.getId(),
+            model -> new CTModel(model, new EncasedCTBehaviour(STEEL_CASING)));
+        models.register(KineticTier.STEEL_ENCASED_COGWHEEL.getId(), model -> new CTModel(model,
+            new EncasedCogCTBehaviour(STEEL_CASING, Couple.create(ENCASED_COGWHEEL_SIDE, ENCASED_COGWHEEL_OTHERSIDE))));
+        models.register(KineticTier.STEEL_ENCASED_LARGE_COGWHEEL.getId(),
+            model -> new CTModel(model, new EncasedCogCTBehaviour(STEEL_CASING)));
+    }
+
+    /** Gear Oil's tinted fluid textures. */
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener((RegisterClientExtensionsEvent event) ->
+            OreProcessingClient.registerTinted(event, KineticTier.GEAR_OIL));
+    }
+
+    /** Fallback rendering, used when Flywheel instancing is turned off. */
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(KineticTier.STEEL_ENCASED_SHAFT_BE.get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(KineticTier.STEEL_ENCASED_COGWHEEL_BE.get(), EncasedCogRenderer::small);
+        event.registerBlockEntityRenderer(KineticTier.STEEL_ENCASED_LARGE_COGWHEEL_BE.get(), EncasedCogRenderer::large);
+    }
+
+    /** Flywheel visuals (the normal path), and which casing sides join up with their neighbours. */
+    public static void registerVisuals(FMLClientSetupEvent event) {
+        // Like Create's own encased blocks, Flywheel draws the moving parts and the vanilla renderer stays off.
+        SimpleBlockEntityVisualizer.builder(KineticTier.STEEL_ENCASED_SHAFT_BE.get())
+            .factory(SingleAxisRotatingVisual::shaft)
+            .skipVanillaRender(be -> true)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(KineticTier.STEEL_ENCASED_COGWHEEL_BE.get())
+            .factory(EncasedCogVisual::small)
+            .skipVanillaRender(be -> true)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(KineticTier.STEEL_ENCASED_LARGE_COGWHEEL_BE.get())
+            .factory(EncasedCogVisual::large)
+            .skipVanillaRender(be -> true)
+            .apply();
+
+        event.enqueueWork(() -> {
+            var connectivity = CreateClient.CASING_CONNECTIVITY;
+            connectivity.makeCasing(KineticTier.STEEL_CASING.get(), STEEL_CASING);
+            // The shaft's casing joins on every side except its two open ends.
+            connectivity.make(KineticTier.STEEL_ENCASED_SHAFT.get(), STEEL_CASING,
+                (state, face) -> face.getAxis() != state.getValue(EncasedShaftBlock.AXIS));
+            // A cogwheel's casing joins on its two ends, unless a shaft comes out of that end.
+            for (var cog : java.util.List.of(KineticTier.STEEL_ENCASED_COGWHEEL, KineticTier.STEEL_ENCASED_LARGE_COGWHEEL))
+                connectivity.make(cog.get(), STEEL_CASING, (state, face) -> face.getAxis() == state.getValue(EncasedCogwheelBlock.AXIS)
+                    && !state.getValue(face.getAxisDirection() == AxisDirection.POSITIVE
+                        ? EncasedCogwheelBlock.TOP_SHAFT : EncasedCogwheelBlock.BOTTOM_SHAFT));
+        });
+    }
+}

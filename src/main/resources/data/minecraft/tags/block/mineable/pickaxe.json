@@ -130,6 +130,10 @@
     "createevenmorerecipes:slag_concrete_slab",
     "createevenmorerecipes:slag_concrete_wall",
     "createevenmorerecipes:centrifuge",
-    "createevenmorerecipes:compressed_centrifuge"
+    "createevenmorerecipes:compressed_centrifuge",
+    "createevenmorerecipes:steel_casing",
+    "createevenmorerecipes:steel_encased_shaft",
+    "createevenmorerecipes:steel_encased_cogwheel",
+    "createevenmorerecipes:steel_encased_large_cogwheel"
   ]
 }

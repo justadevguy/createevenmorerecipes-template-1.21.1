@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Generates the Kinetic tier's textures by recolouring Create's (and vanilla's) into steel.
+
+Usage (from the repo root, needs Pillow):
+
+    python3 tools/gen_kinetic_textures.py [path/to/minecraft_client.jar]
+
+Create's jar and the Minecraft client jar are found in the Gradle cache (the client jar can be passed as the first
+argument). Each texture is a Texture(...) entry in TEXTURES: a source ("create:assets/create/..." for Create's jar,
+otherwise a Minecraft client jar path), the ramps and the output path under assets/createevenmorerecipes/textures/.
+Later stages extend the tier by adding entries to TEXTURES; the output PNGs are committed.
+
+Recolouring maps each opaque pixel's luminance (stretched to the source's own min/max) onto a ramp, so the source's
+shading and pixel pattern (including a connected-texture sheet's tiles) survive. Sources with two materials, such as
+Create's casings (grey frame, wooden panel), pass two ramps: `warm` for the saturated (wooden or brass) pixels and
+`neutral` for the grey ones; each group is stretched on its own. With one ramp every pixel uses it.
+
+STEEL is derived from this mod's own item/steel_sheet.png: its distinct colours sorted by luminance and spread evenly
+along the ramp, so the Kinetic tier matches Steel. GUNMETAL is the dark end of it, for panels and bolts.
+"""
+
+import io
+import sys
+import zipfile
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes/textures"
+CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
+CREATE_JARS = [p for p in sorted((Path.home() / ".gradle/caches/modules-2/files-2.1/com.simibubi.create").glob(
+    "create-1.21.1/*/*/create-1.21.1-*.jar")) if not p.name.endswith("-sources.jar")]
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Ramps: (position 0..1, (r, g, b)) stops, interpolated linearly
+# --------------------------------------------------------------------------------------------------------------------
+
+def luminance(rgb):
+    r, g, b = rgb[:3]
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+
+
+def ramp_from_image(path):
+    """A ramp from an image's distinct opaque colours, darkest first, evenly spaced."""
+    img = Image.open(path).convert("RGBA")
+    colours = sorted({p[:3] for p in img.getdata() if p[3] > 0}, key=luminance)
+    return [(i / (len(colours) - 1), c) for i, c in enumerate(colours)]
+
+
+def ramp_colour(ramp, t):
+    t = max(0.0, min(1.0, t))
+    for (p0, c0), (p1, c1) in zip(ramp, ramp[1:]):
+        if t <= p1:
+            f = (t - p0) / (p1 - p0) if p1 > p0 else 0.0
+            return tuple(round(a + (b - a) * f) for a, b in zip(c0, c1))
+    return ramp[-1][1]
+
+
+def ramp_slice(ramp, lo, hi, stops=6):
+    """The part of a ramp between two positions, stretched back over 0..1."""
+    return [(i / (stops - 1), ramp_colour(ramp, lo + (hi - lo) * i / (stops - 1))) for i in range(stops)]
+
+
+# Cool blue-grey steel (about (32,34,38) to (154,166,184)), straight from the Steel Sheet.
+STEEL = ramp_from_image(ASSETS / "item/steel_sheet.png")
+# The dark half of it: the casing's inset panel, a mechanism's bolt.
+GUNMETAL = ramp_slice(STEEL, 0.0, 0.55)
+
+
+class Texture:
+    """One output: `source` (jar path), the output path under textures/, and the ramps.
+
+    warm: ramp for saturated pixels (wood, brass); neutral: ramp for grey ones. Leave neutral out to use one ramp.
+    """
+
+    def __init__(self, out, source, warm, neutral=None):
+        self.out = out
+        self.source = source
+        self.warm = warm
+        self.neutral = neutral
+
+
+def is_warm(p):
+    """Wooden and brass pixels run red over blue; Create's greys don't."""
+    return p[0] - p[2] >= 10
+
+
+def recolour(img, warm, neutral=None):
+    img = img.convert("RGBA")
+    src = img.load()
+    groups = {True: [], False: []}
+    for y in range(img.height):
+        for x in range(img.width):
+            p = src[x, y]
+            if p[3] > 0:
+                groups[is_warm(p) if neutral else True].append(luminance(p))
+    ranges = {k: (min(v), max(v)) for k, v in groups.items() if v}
+    out = Image.new("RGBA", img.size)
+    px = out.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            p = src[x, y]
+            if p[3] == 0:
+                px[x, y] = (0, 0, 0, 0)
+                continue
+            key = is_warm(p) if neutral else True
+            lo, hi = ranges[key]
+            t = (luminance(p) - lo) / ((hi - lo) or 1.0)
+            px[x, y] = ramp_colour(warm if key else neutral, t) + (p[3],)
+    return out
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Textures. "create:" sources come from Create's jar, the rest from the Minecraft client jar.
+# --------------------------------------------------------------------------------------------------------------------
+
+TEXTURES = [
+    # Kinetic Mechanism: Create's Precision Mechanism in steel, the axle bolt in gunmetal.
+    Texture("item/kinetic_mechanism.png", "create:assets/create/textures/item/precision_mechanism.png", STEEL, GUNMETAL),
+    Texture("item/incomplete_kinetic_mechanism.png", "create:assets/create/textures/item/incomplete_precision_mechanism.png",
+            STEEL, GUNMETAL),
+    # Steel Casing and its 8x8 connected-texture sheet: a steel frame around a gunmetal panel.
+    Texture("block/steel_casing.png", "create:assets/create/textures/block/andesite_casing.png", GUNMETAL, STEEL),
+    Texture("block/steel_casing_connected.png", "create:assets/create/textures/block/andesite_casing_connected.png",
+            GUNMETAL, STEEL),
+    # Encased cogwheel sides (the small one's sheet is two stacked tiles; the large one uses it as a plain texture).
+    Texture("block/steel_encased_cogwheel_side.png",
+            "create:assets/create/textures/block/andesite_encased_cogwheel_side.png", GUNMETAL, STEEL),
+    Texture("block/steel_encased_cogwheel_side_connected.png",
+            "create:assets/create/textures/block/andesite_encased_cogwheel_side_connected.png", GUNMETAL, STEEL),
+    # The shaft hole seen at the open ends of an encased shaft or cogwheel, and the casing's end grain.
+    Texture("block/steel_casing_opening.png", "create:assets/create/textures/block/gearbox.png", GUNMETAL, STEEL),
+    Texture("block/steel_casing_end.png", "assets/minecraft/textures/block/stripped_spruce_log_top.png", GUNMETAL),
+]
+
+
+def main():
+    jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
+    if not jar.exists():
+        sys.exit("Minecraft client jar not found: %s (pass its path as the first argument)" % jar)
+    if not CREATE_JARS:
+        sys.exit("Create's jar not found in the Gradle cache (run ./gradlew build once)")
+    with zipfile.ZipFile(jar) as mc, zipfile.ZipFile(CREATE_JARS[-1]) as create:
+        for t in TEXTURES:
+            if t.source.startswith("create:"):
+                img = Image.open(io.BytesIO(create.read(t.source[len("create:"):])))
+            else:
+                img = Image.open(io.BytesIO(mc.read(t.source)))
+            dest = ASSETS / t.out
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            recolour(img, t.warm, t.neutral).save(dest)
+            print("wrote", dest.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

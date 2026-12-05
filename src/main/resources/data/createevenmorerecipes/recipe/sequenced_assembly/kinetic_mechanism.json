@@ -1,0 +1,93 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:parallel_mechanism"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:kinetic_mechanism"
+    },
+    {
+      "chance": 8.0,
+      "id": "createevenmorerecipes:parallel_mechanism"
+    },
+    {
+      "chance": 5.0,
+      "id": "create:large_cogwheel"
+    },
+    {
+      "chance": 4.0,
+      "id": "createevenmorerecipes:steel_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        },
+        {
+          "item": "create:large_cogwheel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        },
+        {
+          "tag": "c:plates/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:gear_oil",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_kinetic_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_kinetic_mechanism"
+  }
+}

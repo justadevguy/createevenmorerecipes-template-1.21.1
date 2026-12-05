@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "createevenmorerecipes:textures/block/steel_casing.png"
+  },
+  "criteria": {
+    "mechanism": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kinetic_mechanism"
+          }
+        ]
+      }
+    },
+    "casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_casing"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mechanism",
+      "casing"
+    ]
+  ]
+}
