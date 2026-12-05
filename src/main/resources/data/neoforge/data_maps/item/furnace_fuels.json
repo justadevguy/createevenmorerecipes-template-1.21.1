@@ -2,6 +2,12 @@
   "values": {
     "createevenmorerecipes:dried_peat": {
       "burn_time": 4000
+    },
+    "createevenmorerecipes:coke": {
+      "burn_time": 3200
+    },
+    "createevenmorerecipes:coke_block": {
+      "burn_time": 32000
     }
   }
 }

@@ -1,6 +1,7 @@
 {
   "values": [
     "create:limestone",
-    "minecraft:calcite"
+    "minecraft:calcite",
+    "createevenmorerecipes:coke"
   ]
 }

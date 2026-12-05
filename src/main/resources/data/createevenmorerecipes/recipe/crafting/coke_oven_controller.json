@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "CFC",
+    "CCC"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "createevenmorerecipes:coke_oven_bricks"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:coke_oven_controller"
+  }
+}

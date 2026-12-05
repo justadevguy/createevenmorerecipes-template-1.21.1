@@ -25,6 +25,7 @@ public final class WorkshopJEI {
         categories.add(HoneyExtractingCategory.create());
         categories.add(HammeringCategory.create());
         categories.add(DrumCompostingCategory.create());
+        categories.add(CokingCategory.create());
     }
 
     /** Info pages and extra recipes (none yet). */
@@ -36,6 +37,7 @@ public final class WorkshopJEI {
         TripHammerInfo.register(registration);
         ComposterInfo.register(registration);
         FisherInfo.register(registration);
+        CokeOvenInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */

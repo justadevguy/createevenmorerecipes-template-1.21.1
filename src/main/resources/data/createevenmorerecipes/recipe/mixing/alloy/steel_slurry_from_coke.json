@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:iron_slurry",
+      "amount": 1000
+    },
+    {
+      "tag": "c:coal_coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_slurry",
+      "amount": 750
+    }
+  ]
+}

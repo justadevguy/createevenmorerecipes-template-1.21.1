@@ -150,6 +150,13 @@
     "createevenmorerecipes:composter_drum",
     "createevenmorerecipes:compressed_composter_drum",
     "createevenmorerecipes:mechanical_fisher",
-    "createevenmorerecipes:compressed_mechanical_fisher"
+    "createevenmorerecipes:compressed_mechanical_fisher",
+    "createevenmorerecipes:coke_oven_bricks",
+    "createevenmorerecipes:compressed_coke_oven_bricks",
+    "createevenmorerecipes:coke_oven_controller",
+    "createevenmorerecipes:compressed_coke_oven_controller",
+    "createevenmorerecipes:coke_oven_valve",
+    "createevenmorerecipes:compressed_coke_oven_valve",
+    "createevenmorerecipes:coke_block"
   ]
 }

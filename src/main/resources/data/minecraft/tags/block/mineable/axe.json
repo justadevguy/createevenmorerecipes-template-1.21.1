@@ -13,6 +13,12 @@
     "createevenmorerecipes:advanced_redstone_link",
     "createevenmorerecipes:advanced_mechanical_arm",
     "createevenmorerecipes:cargo_postbox",
-    "createevenmorerecipes:bellows"
+    "createevenmorerecipes:bellows",
+    "createevenmorerecipes:treated_planks",
+    "createevenmorerecipes:treated_stairs",
+    "createevenmorerecipes:treated_slab",
+    "createevenmorerecipes:treated_fence",
+    "createevenmorerecipes:treated_fence_gate",
+    "createevenmorerecipes:treated_wood_casing"
   ]
 }

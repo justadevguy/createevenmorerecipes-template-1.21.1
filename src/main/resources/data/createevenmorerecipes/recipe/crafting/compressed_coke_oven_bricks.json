@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:coke_oven_bricks"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:compressed_coke_oven_bricks"
+  }
+}

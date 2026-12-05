@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:coking",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:charcoal"
+    },
+    {
+      "id": "createevenmorerecipes:creosote",
+      "amount": 250
+    }
+  ],
+  "processing_time": 400
+}

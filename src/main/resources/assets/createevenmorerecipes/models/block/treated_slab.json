@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/treated_planks",
+    "side": "createevenmorerecipes:block/treated_planks",
+    "top": "createevenmorerecipes:block/treated_planks"
+  }
+}

@@ -8,6 +8,7 @@ import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
 import com.more_recipes.even_more_recipes.workshop.composter.ComposterDrums;
 import com.more_recipes.even_more_recipes.workshop.fisher.Fishers;
+import com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvens;
 import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -42,6 +43,7 @@ public final class Workshop {
         TripHammers.init();
         ComposterDrums.init();
         Fishers.init();
+        CokeOvens.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -51,6 +53,7 @@ public final class Workshop {
         Drying.register(modEventBus);
         HoneyExtractors.register(modEventBus);
         TripHammers.register(modEventBus);
+        CokeOvens.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -65,6 +68,7 @@ public final class Workshop {
         TripHammers.commonSetup();
         ComposterDrums.commonSetup();
         Fishers.commonSetup();
+        CokeOvens.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -77,6 +81,7 @@ public final class Workshop {
         TripHammers.registerCapabilities(event);
         ComposterDrums.registerCapabilities(event);
         Fishers.registerCapabilities(event);
+        CokeOvens.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -90,6 +95,7 @@ public final class Workshop {
         items.addAll(TripHammers.tabItems());
         items.addAll(ComposterDrums.tabItems());
         items.addAll(Fishers.tabItems());
+        items.addAll(CokeOvens.tabItems());
         return items;
     }
 }

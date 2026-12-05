@@ -816,6 +816,13 @@ def alloy_slurries():
         "ingredients": [fluid(MOD + ":iron_slurry", 1000), {"tag": "minecraft:coals"}, {"tag": "minecraft:coals"}],
         "results": [result(aslurry("steel"), amount=750)],
     })
+    # The same with Coke (Coke Oven, Workshop update): one Coke stands in for the two coals, the yield is unchanged.
+    awrite("mixing", "steel_slurry_from_coke", {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [fluid(MOD + ":iron_slurry", 1000), {"tag": "c:coal_coke"}],
+        "results": [result(aslurry("steel"), amount=750)],
+    })
     awrite("mixing", "electrum_slurry", with_cond(ELECTRUM_CONDS, {
         "type": "create:mixing",
         "heat_requirement": "heated",
@@ -909,6 +916,12 @@ def alloy_molten():
         "type": "create:mixing",
         "heat_requirement": "superheated",
         "ingredients": [fluid(iron, 180), {"tag": "minecraft:coals"}],
+        "results": [result(MOD + ":molten_steel", amount=135)],
+    })
+    awrite("mixing", "molten_steel_alloying_from_coke", {
+        "type": "create:mixing",
+        "heat_requirement": "superheated",
+        "ingredients": [fluid(iron, 180), {"tag": "c:coal_coke"}],
         "results": [result(MOD + ":molten_steel", amount=135)],
     })
     for alloy in ("bronze", "steel"):

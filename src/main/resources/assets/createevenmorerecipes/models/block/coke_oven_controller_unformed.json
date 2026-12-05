@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/coke_oven_bricks",
+    "down": "createevenmorerecipes:block/coke_oven_bricks",
+    "up": "createevenmorerecipes:block/coke_oven_bricks",
+    "east": "createevenmorerecipes:block/coke_oven_bricks",
+    "south": "createevenmorerecipes:block/coke_oven_bricks",
+    "west": "createevenmorerecipes:block/coke_oven_bricks",
+    "north": "createevenmorerecipes:block/coke_oven_controller_unformed"
+  }
+}
