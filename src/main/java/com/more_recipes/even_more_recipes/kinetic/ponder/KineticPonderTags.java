@@ -23,6 +23,8 @@ public final class KineticPonderTags {
         "flywheel_accumulator", "compressed_flywheel_accumulator", "clockwork_spring",
         "lubricator", "kinetic_monitor", "friction_heater",
         "steel_mechanical_bearing", "steel_drill", "steel_harvester", "steel_plough",
+        "steel_mechanical_piston", "sticky_steel_mechanical_piston", "steel_rope_pulley", "steel_gantry_carriage",
+        "steel_saw", "kinetic_transmitter", "kinetic_receiver", "kinetic_goggles",
         "steel_casing", "steel_encased_shaft", "steel_encased_cogwheel", "steel_encased_large_cogwheel",
     };
 
@@ -51,6 +53,8 @@ public final class KineticPonderTags {
             .add(KineticPonder.id("ratio_gearbox"))
             .add(KineticPonder.id("kinetic_governor"))
             .add(KineticPonder.id("overload_breaker"))
+            .add(KineticPonder.id("kinetic_transmitter"))
+            .add(KineticPonder.id("kinetic_receiver"))
             .add(KineticPonder.id("steel_encased_shaft"))
             .add(KineticPonder.id("steel_encased_cogwheel"))
             .add(KineticPonder.id("steel_encased_large_cogwheel"));
@@ -62,12 +66,17 @@ public final class KineticPonderTags {
             .add(KineticPonder.id("steel_mechanical_bearing"));
 
         helper.addToTag(AllCreatePonderTags.MOVEMENT_ANCHOR)
-            .add(KineticPonder.id("steel_mechanical_bearing"));
+            .add(KineticPonder.id("steel_mechanical_bearing"))
+            .add(KineticPonder.id("steel_mechanical_piston"))
+            .add(KineticPonder.id("sticky_steel_mechanical_piston"))
+            .add(KineticPonder.id("steel_rope_pulley"))
+            .add(KineticPonder.id("steel_gantry_carriage"));
 
         helper.addToTag(AllCreatePonderTags.CONTRAPTION_ACTOR)
             .add(KineticPonder.id("steel_drill"))
             .add(KineticPonder.id("steel_harvester"))
             .add(KineticPonder.id("steel_plough"))
+            .add(KineticPonder.id("steel_saw"))
             .add(KineticPonder.id("steel_mechanical_bearing"));
 
         helper.addToTag(AllCreatePonderTags.SAILS)
