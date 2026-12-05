@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:melon_seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:melon_slice"
+    }
+  ]
+}

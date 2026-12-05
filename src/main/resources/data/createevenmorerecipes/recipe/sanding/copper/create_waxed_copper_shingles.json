@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "create:waxed_copper_shingles"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:copper_shingles"
+    }
+  ]
+}

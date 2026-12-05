@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.fan_extension;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.growing.Growing;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
 
@@ -76,6 +77,13 @@ public class FanExtensionBlockEntity extends KineticBlockEntity {
             CreateLang.builder()
                 .add(Component.translatable("tooltip.createevenmorerecipes.fan_extension.speedup",
                     getProcessingMultiplier()).withStyle(ChatFormatting.GRAY))
+                .forGoggles(tooltip);
+            // Bulk Growing only gets half the boost (1.5x / 2x / 3x).
+            float growing = Growing.boost(getProcessingMultiplier());
+            String growingText = growing == (int) growing ? String.valueOf((int) growing) : String.valueOf(growing);
+            CreateLang.builder()
+                .add(Component.translatable("tooltip.createevenmorerecipes.fan_extension.growing_speedup",
+                    growingText).withStyle(ChatFormatting.DARK_GREEN))
                 .forGoggles(tooltip);
         } else {
             CreateLang.builder()

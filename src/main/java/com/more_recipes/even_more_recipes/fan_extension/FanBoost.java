@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
  */
 public final class FanBoost {
     private static int current = 1;
+    private static BlockPos origin = null;
 
     private FanBoost() {}
 
@@ -25,10 +26,16 @@ public final class FanBoost {
         return current;
     }
 
+    /** Position of the fan whose air current is ticking right now, or null outside AirCurrent.tick. */
+    public static BlockPos origin() {
+        return origin;
+    }
+
     public static void begin(IAirCurrentSource source) {
         Level level = source.getAirCurrentWorld();
         if (level == null || level.isClientSide)
             return;
+        origin = source.getAirCurrentPos();
         current = source instanceof EncasedFanBlockEntity fan ? findMultiplier(level, fan) : 1;
     }
 
@@ -37,6 +44,7 @@ public final class FanBoost {
         if (level == null || level.isClientSide)
             return;
         current = 1;
+        origin = null;
     }
 
     /** Best speed-up among extensions pointing at this fan's four sides. Only one counts (they don't stack). */

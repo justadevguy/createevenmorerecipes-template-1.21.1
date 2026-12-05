@@ -14,6 +14,10 @@ import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
+import com.more_recipes.even_more_recipes.growing.Growing;
+import com.more_recipes.even_more_recipes.growing.GrowingRecipe;
+import com.more_recipes.even_more_recipes.sanding.Sanding;
+import com.more_recipes.even_more_recipes.sanding.SandingRecipe;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.more_recipes.even_more_recipes.sweetening.SweeteningRecipe;
 import com.simibubi.create.AllBlocks;
@@ -69,6 +73,22 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .doubleItemIcon(AllItems.PROPELLER.get(), Items.SUGAR_CANE)
             .emptyBackground(178, 72)
             .build(id("fan_sweetening"), FanSweeteningCategory::new));
+
+        categories.add(new CreateRecipeCategory.Builder<GrowingRecipe>(GrowingRecipe.class)
+            .addTypedRecipes(Growing.TYPE_INFO)
+            .catalystStack(() -> namedFan("fan_growing"))
+            .catalyst(() -> Items.OAK_SAPLING)
+            .doubleItemIcon(AllItems.PROPELLER.get(), Items.OAK_SAPLING)
+            .emptyBackground(178, 72)
+            .build(id("fan_growing"), FanGrowingCategory::new));
+
+        categories.add(new CreateRecipeCategory.Builder<SandingRecipe>(SandingRecipe.class)
+            .addTypedRecipes(Sanding.TYPE_INFO)
+            .catalystStack(() -> namedFan("fan_sanding"))
+            .catalyst(() -> Items.DEAD_BUSH)
+            .doubleItemIcon(AllItems.PROPELLER.get(), Items.DEAD_BUSH)
+            .emptyBackground(178, 72)
+            .build(id("fan_sanding"), FanSandingCategory::new));
 
         categories.add(new CreateRecipeCategory.Builder<MeltingRecipe>(MeltingRecipe.class)
             .addTypedRecipes(BulkRecipeTypes.MELTING)
@@ -141,6 +161,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         addCatalyst(registration, "automatic_brewing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "deploying", CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
         addCatalyst(registration, "crushing", CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get());
+        // Bulk Sanding falls back to Create's sandpaper polishing recipes: a fan behind a dead bush does them.
+        addCatalyst(registration, "sandpaper_polishing", AllBlocks.ENCASED_FAN.get());
+        addCatalyst(registration, "sandpaper_polishing", Items.DEAD_BUSH);
         // The Mechanical Gunsmith makes the recipes of every TaCZ Gun Smith Table / workbench. TaCZ creates one
         // JEI type per table (tacz:<table>); its other tacz types are ammo/attachment lookups, not recipes.
         registration.getJeiHelpers().getAllRecipeTypes()

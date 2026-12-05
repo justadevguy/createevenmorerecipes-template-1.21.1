@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "create:waxed_exposed_copper_tile_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:exposed_copper_tile_stairs"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rough_diamond"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fan.sand_gems.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fan.sand_gems.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fan/sanding",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
