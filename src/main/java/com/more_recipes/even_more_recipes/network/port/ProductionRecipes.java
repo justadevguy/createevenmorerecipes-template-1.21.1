@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugeBlockEntity;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCellBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.ParallelPartBlockEntity;
 import com.simibubi.create.AllRecipeTypes;
@@ -87,6 +88,8 @@ public final class ProductionRecipes {
             return List.of(BulkRecipeTypes.CENTRIFUGING.getType());
         if (be instanceof FlotationCellBlockEntity)
             return List.of(BulkRecipeTypes.FLOTATION.getType());
+        if (be instanceof AutoclaveBlockEntity)
+            return List.of(BulkRecipeTypes.AUTOCLAVING.getType());
         if (be instanceof BlastFurnaceBlockEntity)
             return List.of(RecipeType.BLASTING);
         if (be instanceof SmokerBlockEntity)

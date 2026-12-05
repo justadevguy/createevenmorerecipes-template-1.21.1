@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.compressed_kinetics;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.Autoclaves;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.simibubi.create.api.registry.CreateRegistries;
@@ -98,6 +99,19 @@ public final class CompressedArmPoints {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(FlotationCells.COMPRESSED_FLOTATION_CELL.get());
+            }
+        });
+        // Autoclaves: the arm feeds the input slots and takes results out of the output buffer.
+        TYPES.register("autoclave", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(Autoclaves.AUTOCLAVE.get());
+            }
+        });
+        TYPES.register("compressed_autoclave", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(Autoclaves.COMPRESSED_AUTOCLAVE.get());
             }
         });
         TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {

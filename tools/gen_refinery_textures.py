@@ -51,6 +51,19 @@ DRUM_CRIMSON = [(0.0, (52, 14, 16)), (0.5, (112, 32, 30)), (1.0, (172, 70, 58))]
 FROTH_CREAM = [(0.0, (150, 144, 112)), (0.5, (222, 216, 190)), (1.0, (255, 254, 244))]
 FROTH_PINK = [(0.0, (140, 86, 80)), (0.5, (208, 160, 150)), (1.0, (250, 230, 222))]
 
+# Autoclave: dark steel plates with riveted seams, a porthole glowing ember orange and a pressure gauge. The Compressed
+# Autoclave runs the same drawings through Blazesteel's colours (its sheet block: ember browns and a gold glow).
+# Shade values are fixed by the draw functions (0 outline, 0.12 plate, 0.22 ring, 0.26 rivet, 0.5-1 glass or dial face),
+# so the stops are where each colour sits, not a gradient.
+CASING_STEEL = [(0.0, (20, 22, 26)), (0.3, (38, 41, 47)), (0.55, (72, 78, 88)), (0.8, (120, 130, 146)), (1.0, (170, 182, 200))]
+CASING_EMBER = [(0.0, (22, 14, 16)), (0.3, (46, 26, 28)), (0.55, (73, 39, 34)), (0.8, (107, 50, 36)), (1.0, (255, 170, 60))]
+PORTHOLE_STEEL = [(0.0, (14, 15, 18)), (0.12, (58, 63, 72)), (0.22, (112, 122, 138)), (0.26, (170, 182, 200)),
+                  (0.5, (110, 36, 10)), (0.75, (232, 104, 24)), (1.0, (255, 216, 120))]
+PORTHOLE_EMBER = [(0.0, (22, 12, 14)), (0.12, (66, 36, 34)), (0.22, (122, 62, 44)), (0.26, (244, 143, 50)),
+                  (0.5, (150, 34, 8)), (0.75, (255, 120, 28)), (1.0, (255, 238, 160))]
+GAUGE_STEEL = [(0.0, (14, 15, 18)), (0.12, (58, 63, 72)), (0.22, (112, 122, 138)), (0.6, (214, 208, 190)), (1.0, (214, 60, 40))]
+GAUGE_EMBER = [(0.0, (22, 12, 14)), (0.12, (66, 36, 34)), (0.22, (122, 62, 44)), (0.6, (236, 214, 170)), (1.0, (255, 120, 28))]
+
 
 class Texture:
     """One output: `source` (jar path), the ramp to map onto, and the path under assets/.../textures/.
@@ -112,6 +125,74 @@ def draw_froth(x, y):
     return 0.55 + 0.2 * (((x * 73856093) ^ (y * 19349663)) % 7) / 6.0
 
 
+def _noise(x, y, salt=0):
+    return ((x * 73856093) ^ (y * 19349663) ^ (salt * 83492791)) % 1000 / 1000.0
+
+
+def draw_autoclave_casing(x, y):
+    """Riveted steel plate: two horizontal weld seams, rivet rows with a shadow under each, darker side edges."""
+    if y == 5 or y == 10:
+        return 0.12
+    if y == 6 or y == 11:
+        return 0.78
+    if y in (3, 8, 13) and x in (2, 6, 10, 14):
+        return 1.0
+    if y in (4, 9, 14) and x in (2, 6, 10, 14):
+        return 0.28
+    if x in (0, 15):
+        return 0.38
+    return 0.52 + 0.1 * _noise(x, y)
+
+
+def draw_autoclave_base(x, y):
+    """Flange plate: bolts in the corners and along the edges, a dark rim (rows 14 and 15 are its side face)."""
+    if y == 15 or x in (0, 15) or y == 0:
+        return 0.25
+    if y == 14:
+        return 0.45
+    if (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13), (8, 2), (8, 13), (2, 8), (13, 8)):
+        return 1.0
+    if (x - 1, y - 1) in ((2, 2), (13, 2), (2, 13), (13, 13), (8, 2), (8, 13), (2, 8), (13, 8)):
+        return 0.2
+    return 0.5 + 0.08 * _noise(x, y, 1)
+
+
+def draw_porthole(x, y):
+    """An 8x8 plate (pixels 4 to 11): a round glass lit from inside, ring, rivets in the corners. Rest is plain."""
+    if not (4 <= x <= 11 and 4 <= y <= 11):
+        return 0.12
+    d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+    if d <= 2.6:
+        if d > 2.1:
+            return 0.5
+        if (x, y) in ((5, 6), (6, 5), (5, 5)):
+            return 1.0  # glint on the glass
+        return 0.6 + 0.4 * (1 - d / 2.1)
+    if d <= 3.7:
+        return 0.22 if (x + y) <= 15 else 0.12
+    if d > 4.6:
+        return 0.26  # corner rivets
+    return 0.12
+
+
+def draw_gauge(x, y):
+    """An 8x8 plate (pixels 4 to 11): a round dial with ticks and a needle swung to the upper right."""
+    if not (4 <= x <= 11 and 4 <= y <= 11):
+        return 0.12
+    d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+    if d > 4.6:
+        return 0.12
+    if d > 3.5:
+        return 0.22 if (x + y) <= 15 else 0.12
+    if (x, y) in ((9, 6), (10, 5)):
+        return 1.0  # needle
+    if (x, y) in ((7, 7), (8, 8), (7, 8), (8, 7)):
+        return 0.0  # hub
+    if 2.4 <= d <= 3.5 and (x * 3 + y * 5) % 7 == 0:
+        return 0.0  # tick
+    return 0.6
+
+
 DRAWN = [
     Drawn("block/flotation_cell/froth.png", draw_froth, FROTH_CREAM),
     Drawn("block/compressed_flotation_cell/froth.png", draw_froth, FROTH_PINK),
@@ -119,6 +200,14 @@ DRAWN = [
     Drawn("block/centrifuge/drum_top.png", draw_drum_top, DRUM_COPPER),
     Drawn("block/compressed_centrifuge/drum.png", draw_drum, DRUM_CRIMSON),
     Drawn("block/compressed_centrifuge/drum_top.png", draw_drum_top, DRUM_CRIMSON),
+    Drawn("block/autoclave/casing.png", draw_autoclave_casing, CASING_STEEL),
+    Drawn("block/autoclave/base.png", draw_autoclave_base, CASING_STEEL),
+    Drawn("block/autoclave/porthole.png", draw_porthole, PORTHOLE_STEEL),
+    Drawn("block/autoclave/gauge.png", draw_gauge, GAUGE_STEEL),
+    Drawn("block/compressed_autoclave/casing.png", draw_autoclave_casing, CASING_EMBER),
+    Drawn("block/compressed_autoclave/base.png", draw_autoclave_base, CASING_EMBER),
+    Drawn("block/compressed_autoclave/porthole.png", draw_porthole, PORTHOLE_EMBER),
+    Drawn("block/compressed_autoclave/gauge.png", draw_gauge, GAUGE_EMBER),
 ]
 
 # Sources starting with "create:" come from Create's jar (assets/create/...), the rest from the Minecraft client jar.

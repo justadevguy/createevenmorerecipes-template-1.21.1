@@ -2,9 +2,8 @@ package com.more_recipes.even_more_recipes.ore_processing.flotation;
 
 import java.util.List;
 
-import org.jetbrains.annotations.Nullable;
-
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
+import com.more_recipes.even_more_recipes.ore_processing.ProcessingInputs;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 
@@ -46,7 +45,7 @@ public class FlotationRecipe extends StandardProcessingRecipe<SingleRecipeInput>
 
     /** True if the input slots and the tank hold everything one run needs. */
     public boolean matches(IItemHandler items, FluidStack fluid) {
-        return matches(fluid) && plan(items) != null;
+        return matches(fluid) && ProcessingInputs.matches(ingredients, items);
     }
 
     /** True if this recipe has an ingredient that takes the stack (of any amount). */
@@ -59,32 +58,7 @@ public class FlotationRecipe extends StandardProcessingRecipe<SingleRecipeInput>
 
     /** Takes one run's items out of the slots (call after {@link #matches(IItemHandler, FluidStack)}). */
     public void consume(IItemHandler items) {
-        int[] used = plan(items);
-        if (used == null)
-            return;
-        for (int slot = 0; slot < used.length; slot++)
-            if (used[slot] > 0)
-                items.extractItem(slot, used[slot], false);
-    }
-
-    /** How many items each slot gives to the ingredients, or null if some ingredient can't be satisfied. */
-    private int @Nullable [] plan(IItemHandler items) {
-        int slots = items.getSlots();
-        int[] left = new int[slots];
-        int[] used = new int[slots];
-        for (int slot = 0; slot < slots; slot++)
-            left[slot] = items.getStackInSlot(slot).getCount();
-        for (Ingredient ingredient : ingredients) {
-            int found = -1;
-            for (int slot = 0; slot < slots && found < 0; slot++)
-                if (left[slot] > 0 && ingredient.test(items.getStackInSlot(slot)))
-                    found = slot;
-            if (found < 0)
-                return null;
-            left[found]--;
-            used[found]++;
-        }
-        return used;
+        ProcessingInputs.consume(ingredients, items);
     }
 
     @Override

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "STS",
+    "BPB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/blazesteel"
+    },
+    "C": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:autoclave"
+  }
+}

@@ -11,6 +11,8 @@ import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveRecipe;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.Autoclaves;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
@@ -111,6 +113,16 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .itemIcon(FlotationCells.FLOTATION_CELL.get())
             .emptyBackground(178, 72)
             .build(id("flotation"), FlotationCategory::new));
+
+        categories.add(new CreateRecipeCategory.Builder<AutoclaveRecipe>(AutoclaveRecipe.class)
+            .addTypedRecipes(BulkRecipeTypes.AUTOCLAVING)
+            .catalyst(Autoclaves.AUTOCLAVE::get)
+            .catalyst(Autoclaves.COMPRESSED_AUTOCLAVE::get)
+            .catalyst(AllBlocks.BLAZE_BURNER::get)
+            .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .itemIcon(Autoclaves.AUTOCLAVE.get())
+            .emptyBackground(178, 103)
+            .build(id("autoclaving"), AutoclavingCategory::new));
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

@@ -41,11 +41,11 @@ public class FlotationCategory extends CreateRecipeCategory<FlotationRecipe> {
         super(info);
     }
 
-    /** The recipe's ingredient entries with repeated ones merged into a count, in recipe order. */
-    private static Map<Ingredient, Integer> merged(FlotationRecipe recipe) {
+    /** The ingredient entries with repeated ones merged into a count, in recipe order. */
+    static Map<Ingredient, Integer> merged(List<Ingredient> ingredients) {
         Map<String, Ingredient> byKey = new LinkedHashMap<>();
         Map<Ingredient, Integer> counts = new LinkedHashMap<>();
-        for (Ingredient ingredient : recipe.getIngredients()) {
+        for (Ingredient ingredient : ingredients) {
             String key = Arrays.stream(ingredient.getItems())
                 .map(s -> BuiltInRegistries.ITEM.getKey(s.getItem()) + s.getComponentsPatch().toString())
                 .sorted()
@@ -59,7 +59,7 @@ public class FlotationCategory extends CreateRecipeCategory<FlotationRecipe> {
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, FlotationRecipe recipe, IFocusGroup focuses) {
         int i = 0;
-        for (Map.Entry<Ingredient, Integer> entry : merged(recipe).entrySet()) {
+        for (Map.Entry<Ingredient, Integer> entry : merged(recipe.getIngredients()).entrySet()) {
             List<ItemStack> stacks = new ArrayList<>();
             for (ItemStack stack : entry.getKey().getItems())
                 stacks.add(stack.copyWithCount(entry.getValue()));

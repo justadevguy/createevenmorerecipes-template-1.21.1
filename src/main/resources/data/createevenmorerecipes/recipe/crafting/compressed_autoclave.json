@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FS ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "C": {
+      "item": "createevenmorerecipes:autoclave"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:flawless_crystals"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_autoclave"
+  }
+}

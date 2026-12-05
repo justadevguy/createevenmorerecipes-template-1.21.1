@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/autoclave/block",
+  "textures": {
+    "base": "createevenmorerecipes:block/compressed_autoclave/base",
+    "casing": "createevenmorerecipes:block/compressed_autoclave/casing",
+    "porthole": "createevenmorerecipes:block/compressed_autoclave/porthole",
+    "gauge": "createevenmorerecipes:block/compressed_autoclave/gauge",
+    "particle": "createevenmorerecipes:block/compressed_autoclave/casing"
+  }
+}

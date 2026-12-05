@@ -20,6 +20,7 @@ import com.more_recipes.even_more_recipes.advanced_logistics.AdvancedLogistics;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.Refinery;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.Autoclaves;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
@@ -562,6 +563,8 @@ public class CreateEvenMoreRecipes {
         Centrifuges.register(modEventBus);
         // Flotation Cell Display Source
         FlotationCells.register(modEventBus);
+        // Autoclave Display Source
+        Autoclaves.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -637,6 +640,8 @@ public class CreateEvenMoreRecipes {
             Centrifuges.commonSetup();
             // Flotation Cells: Display Source (no stress, they run on air).
             FlotationCells.commonSetup();
+            // Autoclave and Compressed Autoclave stress and Display Source.
+            Autoclaves.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
 
@@ -669,6 +674,7 @@ public class CreateEvenMoreRecipes {
         NetworkTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
         FlotationCells.registerCapabilities(event);
+        Autoclaves.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab

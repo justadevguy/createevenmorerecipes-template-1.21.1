@@ -132,6 +132,8 @@
     "createevenmorerecipes:centrifuge",
     "createevenmorerecipes:compressed_centrifuge",
     "createevenmorerecipes:flotation_cell",
-    "createevenmorerecipes:compressed_flotation_cell"
+    "createevenmorerecipes:compressed_flotation_cell",
+    "createevenmorerecipes:autoclave",
+    "createevenmorerecipes:compressed_autoclave"
   ]
 }

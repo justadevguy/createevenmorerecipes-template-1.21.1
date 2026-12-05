@@ -2,8 +2,10 @@ package com.more_recipes.even_more_recipes.bulk_processing;
 
 import java.util.Locale;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveRecipe;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
@@ -32,16 +34,23 @@ public enum BulkRecipeTypes implements IRecipeTypeInfo {
     MELTING(MeltingRecipe::new),
     FLUXING(FluxingRecipe::new),
     CENTRIFUGING(CentrifugingRecipe::new),
-    FLOTATION(FlotationRecipe::new);
+    FLOTATION(FlotationRecipe::new),
+    AUTOCLAVING(AutoclaveRecipe.Serializer::new);
 
     private final ResourceLocation id;
     private final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> serializer;
     private final DeferredHolder<RecipeType<?>, RecipeType<?>> type;
 
+    /** A type whose recipes are Create's standard processing recipes. */
     BulkRecipeTypes(StandardProcessingRecipe.Factory<?> factory) {
+        this(() -> new StandardProcessingRecipe.Serializer<>(factory));
+    }
+
+    /** A type with its own serializer (recipes with params beyond Create's, like the Autoclave's {@code ultra}). */
+    BulkRecipeTypes(Supplier<? extends RecipeSerializer<?>> serializerFactory) {
         String name = name().toLowerCase(Locale.ROOT);
         id = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name);
-        serializer = Registers.SERIALIZERS.register(name, () -> new StandardProcessingRecipe.Serializer<>(factory));
+        serializer = Registers.SERIALIZERS.register(name, serializerFactory);
         type = Registers.TYPES.register(name, () -> RecipeType.simple(id));
     }
 
