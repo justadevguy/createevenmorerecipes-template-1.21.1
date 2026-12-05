@@ -5,6 +5,8 @@ import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
+import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
@@ -65,6 +67,14 @@ public final class KineticClient {
     public static final PartialModel TREADWHEEL_DRUM_X = PartialModel.of(
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/treadwheel/drum_x"));
 
+    /** Stress storage's spinning parts, modelled along Y with the shaft through them (turned to the block's axis). */
+    public static final PartialModel ACCUMULATOR_WHEEL = PartialModel.of(
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/flywheel_accumulator/wheel"));
+    public static final PartialModel COMPRESSED_ACCUMULATOR_WHEEL = PartialModel.of(
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/compressed_flywheel_accumulator/wheel"));
+    public static final PartialModel SPRING_DRUM = PartialModel.of(
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/clockwork_spring/drum"));
+
     private KineticClient() {}
 
     /** Client mod construction, before models and atlases load: the sprite shifts above exist, model swaps register. */
@@ -97,6 +107,30 @@ public final class KineticClient {
         event.registerBlockEntityRenderer(KineticTier.RATIO_GEARBOX_BE.get(), SplitShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.KINETIC_GOVERNOR_BE.get(), SplitShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.OVERLOAD_BREAKER_BE.get(), SplitShaftRenderer::new);
+        // Stress storage: the flywheel or spring drum; Lubricator and Kinetic Monitor: the shaft through the casing.
+        event.registerBlockEntityRenderer(KineticTier.FLYWHEEL_ACCUMULATOR_BE.get(), c -> new AxisPartialRenderer<>(c, ACCUMULATOR_WHEEL));
+        event.registerBlockEntityRenderer(KineticTier.COMPRESSED_FLYWHEEL_ACCUMULATOR_BE.get(),
+            c -> new AxisPartialRenderer<>(c, COMPRESSED_ACCUMULATOR_WHEEL));
+        event.registerBlockEntityRenderer(KineticTier.CLOCKWORK_SPRING_BE.get(), c -> new AxisPartialRenderer<>(c, SPRING_DRUM));
+        event.registerBlockEntityRenderer(KineticTier.LUBRICATOR_BE.get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(KineticTier.KINETIC_MONITOR_BE.get(), ShaftRenderer::new);
+    }
+
+    /** A Y-aligned partial turned to the block's rotation axis and spun with it (Flywheel off). */
+    public static class AxisPartialRenderer<T extends KineticBlockEntity> extends KineticBlockEntityRenderer<T> {
+
+        private final PartialModel partial;
+
+        public AxisPartialRenderer(BlockEntityRendererProvider.Context context, PartialModel partial) {
+            super(context);
+            this.partial = partial;
+        }
+
+        @Override
+        protected SuperByteBuffer getRotatedModel(T be, BlockState state) {
+            Axis axis = ((IRotate) state.getBlock()).getRotationAxis(state);
+            return CachedBuffers.partialFacingVertical(partial, state, Direction.fromAxisAndDirection(axis, AxisDirection.POSITIVE));
+        }
     }
 
     /** The half shaft out of a Combustion Engine's back (Flywheel off). */
@@ -128,6 +162,15 @@ public final class KineticClient {
         }
     }
 
+    private static <T extends KineticBlockEntity> void storageVisual(net.minecraft.world.level.block.entity.BlockEntityType<T> type,
+                                                                     PartialModel partial) {
+        SimpleBlockEntityVisualizer.builder(type)
+            .factory((context, be, partialTick) -> new SingleAxisRotatingVisual<>(context, be, partialTick,
+                Direction.UP, Models.partial(partial)))
+            .skipVanillaRender(be -> true)
+            .apply();
+    }
+
     /** Flywheel visuals (the normal path), and which casing sides join up with their neighbours. */
     public static void registerVisuals(FMLClientSetupEvent event) {
         // Like Create's own encased blocks, Flywheel draws the moving parts and the vanilla renderer stays off.
@@ -156,6 +199,17 @@ public final class KineticClient {
                 Direction.SOUTH, Models.partial(TREADWHEEL_DRUM_Z)))
             .skipVanillaRender(be -> true)
             .apply();
+
+        // Stress storage: the Y-aligned flywheel / spring drum, turned to the block's axis.
+        storageVisual(KineticTier.FLYWHEEL_ACCUMULATOR_BE.get(), ACCUMULATOR_WHEEL);
+        storageVisual(KineticTier.COMPRESSED_FLYWHEEL_ACCUMULATOR_BE.get(), COMPRESSED_ACCUMULATOR_WHEEL);
+        storageVisual(KineticTier.CLOCKWORK_SPRING_BE.get(), SPRING_DRUM);
+        // Lubricator and Kinetic Monitor: Create's shaft through an encased-shaft casing.
+        for (var type : java.util.List.of(KineticTier.LUBRICATOR_BE, KineticTier.KINETIC_MONITOR_BE))
+            SimpleBlockEntityVisualizer.builder(type.get())
+                .factory(SingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(be -> true)
+                .apply();
 
         // Transmission blocks: Create's split shaft visual, whose halves turn at getRotationSpeedModifier.
         for (var type : java.util.List.of(KineticTier.RATIO_GEARBOX_BE, KineticTier.KINETIC_GOVERNOR_BE, KineticTier.OVERLOAD_BREAKER_BE))

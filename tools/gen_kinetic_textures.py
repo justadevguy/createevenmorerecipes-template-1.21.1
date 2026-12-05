@@ -195,6 +195,165 @@ TEXTURES += [
 ]
 
 
+# Stress storage (Flywheel Accumulator, Compressed Flywheel Accumulator, Clockwork Spring): the flywheel's rim is
+# Create's brass flywheel in steel (Compressed: ember); the Compressed frame is Create's casing in ember.
+EMBER_DARK = ramp_slice(EMBER, 0.0, 0.6)
+TEXTURES += [
+    Texture("block/flywheel_accumulator_rim.png", "create:assets/create/textures/block/flywheel.png", STEEL, GUNMETAL),
+    Texture("block/compressed_flywheel_accumulator_rim.png", "create:assets/create/textures/block/flywheel.png", EMBER,
+            EMBER_DARK),
+    Texture("block/compressed_flywheel_accumulator_casing.png", "create:assets/create/textures/block/andesite_casing.png",
+            EMBER_DARK, EMBER),
+]
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Drawn textures: the accumulators' lamp strips and flywheel faces, the spring's coil, the Lubricator's oil window and
+# the Kinetic Monitor's screen. Each is drawn on a 16x16 canvas with the same ramps, so they sit with the recolours.
+# --------------------------------------------------------------------------------------------------------------------
+
+def rgba(ramp, t):
+    return ramp_colour(ramp, t) + (255,)
+
+
+def lamp_strip(body, lamp_on, level):
+    """A frame post's outward face: four lamp segments up the strip at UV (0..3, 2..14), the lowest `level` lit."""
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = rgba(body, 0.45 + 0.12 * ((x * 7 + y * 3) % 4 == 0) - 0.1 * (x % 4 == 3))
+    for seg in range(1, 5):
+        top = 14 - 3 * seg
+        for x in range(3):
+            px[x, top] = rgba(body, 0.08)
+            for dy in (1, 2):
+                if seg <= level:
+                    px[x, top + dy] = rgba(lamp_on, 0.95 if x == 1 else 0.7 - 0.15 * (dy == 2))
+                else:
+                    px[x, top + dy] = rgba(body, 0.18 if x == 1 else 0.12)
+    return img
+
+
+def disc_face(rim_ramp, web_ramp):
+    """A flywheel's flat face: a bright rim, a groove, four spokes over a web, and a dark hub round the shaft."""
+    import math
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x + .5 - 8, y + .5 - 8
+            d = math.hypot(dx, dy)
+            ang = math.degrees(math.atan2(dy, dx)) % 90
+            # The face shows UV 3.5..12.5, so the rim starts just inside its edge.
+            if d > 3.7:
+                c = rgba(rim_ramp, 0.9 if (x + y) % 3 else 0.72)
+            elif d > 3.0:
+                c = rgba(web_ramp, 0.08)
+            elif d > 1.3:
+                c = rgba(rim_ramp, 0.6) if ang < 20 or ang > 70 else rgba(web_ramp, 0.35)
+            else:
+                c = rgba(web_ramp, 0.15)
+            px[x, y] = c
+    return img
+
+
+def coil_side(ramp):
+    """The spring drum's side: a tightly wound band, light coils with dark gaps on a slant."""
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            k = (y + x // 4) % 3
+            px[x, y] = rgba(ramp, (0.9, 0.55, 0.12)[k] - 0.08 * (x % 4 == 0))
+    return img
+
+
+def spiral_face(ramp):
+    """The spring drum's end: a flat spiral wound round the arbor."""
+    import math
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x + .5 - 8, y + .5 - 8
+            r = math.hypot(dx, dy)
+            a = (math.atan2(dy, dx) / (2 * math.pi)) % 1.0
+            if r < 1.6:
+                px[x, y] = rgba(ramp, 0.25)
+            elif r > 7:
+                px[x, y] = rgba(ramp, 0.5)
+            else:
+                band = (r - 1.6 - a * 1.6) % 1.6
+                px[x, y] = rgba(ramp, 0.88 if band < 0.75 else 0.15)
+    return img
+
+
+def casing_with_window(casing, glass, oiled):
+    """The Lubricator's side: the steel casing with a sight glass; oiled, it shows amber oil with a glint."""
+    img = casing.copy()
+    px = img.load()
+    for y in range(3, 13):
+        for x in range(5, 11):
+            if x in (5, 10) or y in (3, 12):
+                px[x, y] = rgba(GUNMETAL, 0.05)
+            elif oiled:
+                t = 0.35 + 0.5 * (12 - y) / 9
+                px[x, y] = rgba(OIL, t)
+            else:
+                px[x, y] = rgba(glass, 0.12 + 0.12 * ((x + y) % 5 == 0))
+    if oiled:
+        for x, y in ((7, 5), (7, 6), (8, 5), (6, 9)):
+            px[x, y] = (255, 236, 170, 255)
+    return img
+
+
+def monitor_screen(casing):
+    """The Kinetic Monitor's side: a dark screen in the casing with a usage graph under a red capacity line."""
+    img = casing.copy()
+    px = img.load()
+    graph = [9, 8, 8, 7, 8, 6, 5, 6, 7, 6]
+    for y in range(3, 13):
+        for x in range(3, 13):
+            if x in (3, 12) or y in (3, 12):
+                px[x, y] = rgba(GUNMETAL, 0.05)
+                continue
+            px[x, y] = (10, 16, 18, 255)
+            gx = graph[x - 3] if 0 <= x - 3 < len(graph) else 8
+            if y == 4:
+                px[x, y] = (190, 40, 30, 255) if x % 2 else (10, 16, 18, 255)
+            elif y == gx:
+                px[x, y] = (110, 255, 140, 255)
+            elif y > gx:
+                px[x, y] = (24, 70, 40, 255)
+    return img
+
+
+OIL = [(0.0, (60, 34, 6)), (0.5, (184, 134, 43)), (1.0, (246, 205, 110))]
+LAMP_GREEN = [(0.0, (10, 50, 16)), (0.5, (40, 170, 70)), (1.0, (150, 255, 160))]
+
+
+def write_drawn(create):
+    casing = recolour(Image.open(io.BytesIO(create.read("assets/create/textures/block/andesite_casing.png"))),
+                      GUNMETAL, STEEL)
+    drawn = {}
+    for level in range(5):
+        drawn["block/flywheel_accumulator_lamp_%d.png" % level] = lamp_strip(GUNMETAL, LAMP_GREEN, level)
+        drawn["block/compressed_flywheel_accumulator_lamp_%d.png" % level] = lamp_strip(EMBER_DARK, AMBER, level)
+    drawn["block/flywheel_accumulator_disc.png"] = disc_face(STEEL, GUNMETAL)
+    drawn["block/compressed_flywheel_accumulator_disc.png"] = disc_face(EMBER, EMBER_DARK)
+    drawn["block/clockwork_spring_coil.png"] = coil_side(STEEL)
+    drawn["block/clockwork_spring_end.png"] = spiral_face(STEEL)
+    drawn["block/lubricator_side.png"] = casing_with_window(casing, GUNMETAL, False)
+    drawn["block/lubricator_side_oiled.png"] = casing_with_window(casing, GUNMETAL, True)
+    drawn["block/kinetic_monitor_side.png"] = monitor_screen(casing)
+    for out, img in drawn.items():
+        dest = ASSETS / out
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        img.save(dest)
+        print("wrote", dest.relative_to(ROOT))
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
@@ -211,6 +370,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             recolour(img, t.warm, t.neutral, t.indicator).save(dest)
             print("wrote", dest.relative_to(ROOT))
+        write_drawn(create)
 
 
 if __name__ == "__main__":

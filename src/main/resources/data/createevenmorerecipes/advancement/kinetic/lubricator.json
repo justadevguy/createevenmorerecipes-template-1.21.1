@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lubricator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.lubricator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.lubricator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:lubricator"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

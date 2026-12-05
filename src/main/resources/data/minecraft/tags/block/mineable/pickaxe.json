@@ -141,6 +141,11 @@
     "createevenmorerecipes:treadwheel",
     "createevenmorerecipes:ratio_gearbox",
     "createevenmorerecipes:kinetic_governor",
-    "createevenmorerecipes:overload_breaker"
+    "createevenmorerecipes:overload_breaker",
+    "createevenmorerecipes:flywheel_accumulator",
+    "createevenmorerecipes:compressed_flywheel_accumulator",
+    "createevenmorerecipes:clockwork_spring",
+    "createevenmorerecipes:lubricator",
+    "createevenmorerecipes:kinetic_monitor"
   ]
 }

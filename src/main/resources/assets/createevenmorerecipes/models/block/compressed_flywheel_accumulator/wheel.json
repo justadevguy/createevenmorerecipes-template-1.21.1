@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/flywheel_accumulator/wheel",
+  "textures": {
+    "disc": "createevenmorerecipes:block/compressed_flywheel_accumulator_disc",
+    "rim": "createevenmorerecipes:block/compressed_flywheel_accumulator_rim",
+    "particle": "createevenmorerecipes:block/compressed_flywheel_accumulator_rim"
+  }
+}

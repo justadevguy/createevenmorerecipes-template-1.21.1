@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "CMC",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "item": "create:flywheel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:flywheel_accumulator"
+  }
+}

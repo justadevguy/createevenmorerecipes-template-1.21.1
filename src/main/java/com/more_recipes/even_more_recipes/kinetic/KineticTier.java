@@ -10,6 +10,16 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
+import com.more_recipes.even_more_recipes.kinetic.lubricator.LubricatorBlock;
+import com.more_recipes.even_more_recipes.kinetic.lubricator.LubricatorBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.monitor.KineticMonitorBlock;
+import com.more_recipes.even_more_recipes.kinetic.monitor.KineticMonitorBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.monitor.KineticMonitorDisplaySource;
+import com.more_recipes.even_more_recipes.kinetic.storage.AccumulatorBlockItem;
+import com.more_recipes.even_more_recipes.kinetic.storage.AccumulatorKind;
+import com.more_recipes.even_more_recipes.kinetic.storage.FlywheelAccumulatorBlock;
+import com.more_recipes.even_more_recipes.kinetic.storage.FlywheelAccumulatorBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.storage.StoredStress;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlock;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlockEntity;
@@ -20,6 +30,8 @@ import com.more_recipes.even_more_recipes.kinetic.transmission.RatioGearboxBlock
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlock;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
@@ -28,6 +40,7 @@ import com.simibubi.create.content.kinetics.simpleRelays.SimpleKineticBlockEntit
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -43,6 +56,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Kinetic tier: a steel-grey, power-grid-themed tier made with the Kinetic Mechanism (sequenced assembly on a
@@ -185,10 +199,89 @@ public final class KineticTier {
                 (pos, state) -> new OverloadBreakerBlockEntity(KineticTier.OVERLOAD_BREAKER_BE.get(), pos, state),
                 OVERLOAD_BREAKER.get()).build(null));
 
+    // ---- Stress storage: Flywheel Accumulators and the Clockwork Spring (kinetic/storage) --------------------------
+
+    public static final DeferredRegister.DataComponents COMPONENTS =
+        DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, CreateEvenMoreRecipes.MODID);
+
+    /** The charge a broken accumulator or spring keeps (copied by its loot table, restored when placed). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<StoredStress>> STORED_STRESS =
+        COMPONENTS.registerComponentType("stored_stress", b -> b
+            .persistent(StoredStress.CODEC)
+            .networkSynchronized(StoredStress.STREAM_CODEC));
+
+    private static BlockBehaviour.Properties storage(MapColor colour) {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(colour).noOcclusion();
+    }
+
+    public static final DeferredBlock<FlywheelAccumulatorBlock> FLYWHEEL_ACCUMULATOR = BLOCKS.registerBlock(
+        "flywheel_accumulator", p -> new FlywheelAccumulatorBlock(p, AccumulatorKind.ACCUMULATOR), storage(MapColor.COLOR_GRAY));
+    public static final DeferredItem<AccumulatorBlockItem> FLYWHEEL_ACCUMULATOR_ITEM = ITEMS.registerItem(
+        "flywheel_accumulator", p -> new AccumulatorBlockItem(FLYWHEEL_ACCUMULATOR.get(), p));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlywheelAccumulatorBlockEntity>> FLYWHEEL_ACCUMULATOR_BE =
+        BLOCK_ENTITY_TYPES.register("flywheel_accumulator",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FlywheelAccumulatorBlockEntity(KineticTier.FLYWHEEL_ACCUMULATOR_BE.get(), pos, state,
+                    AccumulatorKind.ACCUMULATOR),
+                FLYWHEEL_ACCUMULATOR.get()).build(null));
+
+    public static final DeferredBlock<FlywheelAccumulatorBlock> COMPRESSED_FLYWHEEL_ACCUMULATOR = BLOCKS.registerBlock(
+        "compressed_flywheel_accumulator", p -> new FlywheelAccumulatorBlock(p, AccumulatorKind.COMPRESSED),
+        storage(MapColor.COLOR_RED));
+    public static final DeferredItem<AccumulatorBlockItem> COMPRESSED_FLYWHEEL_ACCUMULATOR_ITEM = ITEMS.registerItem(
+        "compressed_flywheel_accumulator", p -> new AccumulatorBlockItem(COMPRESSED_FLYWHEEL_ACCUMULATOR.get(), p));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlywheelAccumulatorBlockEntity>> COMPRESSED_FLYWHEEL_ACCUMULATOR_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_flywheel_accumulator",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FlywheelAccumulatorBlockEntity(KineticTier.COMPRESSED_FLYWHEEL_ACCUMULATOR_BE.get(), pos,
+                    state, AccumulatorKind.COMPRESSED),
+                COMPRESSED_FLYWHEEL_ACCUMULATOR.get()).build(null));
+
+    public static final DeferredBlock<FlywheelAccumulatorBlock> CLOCKWORK_SPRING = BLOCKS.registerBlock(
+        "clockwork_spring", p -> new FlywheelAccumulatorBlock(p, AccumulatorKind.SPRING), storage(MapColor.COLOR_GRAY));
+    public static final DeferredItem<AccumulatorBlockItem> CLOCKWORK_SPRING_ITEM = ITEMS.registerItem(
+        "clockwork_spring", p -> new AccumulatorBlockItem(CLOCKWORK_SPRING.get(), p));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlywheelAccumulatorBlockEntity>> CLOCKWORK_SPRING_BE =
+        BLOCK_ENTITY_TYPES.register("clockwork_spring",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FlywheelAccumulatorBlockEntity(KineticTier.CLOCKWORK_SPRING_BE.get(), pos, state,
+                    AccumulatorKind.SPRING),
+                CLOCKWORK_SPRING.get()).build(null));
+
+    // ---- Lubricator (kinetic/lubricator) --------------------------------------------------------------------------
+
+    public static final DeferredBlock<LubricatorBlock> LUBRICATOR = BLOCKS.registerBlock(
+        "lubricator", LubricatorBlock::new, encased());
+    public static final DeferredItem<BlockItem> LUBRICATOR_ITEM = ITEMS.registerSimpleBlockItem(LUBRICATOR);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LubricatorBlockEntity>> LUBRICATOR_BE =
+        BLOCK_ENTITY_TYPES.register("lubricator",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new LubricatorBlockEntity(KineticTier.LUBRICATOR_BE.get(), pos, state),
+                LUBRICATOR.get()).build(null));
+
+    // ---- Kinetic Monitor (kinetic/monitor, kinetic/stats) ---------------------------------------------------------
+
+    public static final DeferredBlock<KineticMonitorBlock> KINETIC_MONITOR = BLOCKS.registerBlock(
+        "kinetic_monitor", KineticMonitorBlock::new, encased());
+    public static final DeferredItem<BlockItem> KINETIC_MONITOR_ITEM = ITEMS.registerSimpleBlockItem(KINETIC_MONITOR);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KineticMonitorBlockEntity>> KINETIC_MONITOR_BE =
+        BLOCK_ENTITY_TYPES.register("kinetic_monitor",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new KineticMonitorBlockEntity(KineticTier.KINETIC_MONITOR_BE.get(), pos, state),
+                KINETIC_MONITOR.get()).build(null));
+
+    public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+    public static final DeferredHolder<DisplaySource, KineticMonitorDisplaySource> KINETIC_MONITOR_SOURCE =
+        DISPLAY_SOURCES.register("kinetic_monitor", KineticMonitorDisplaySource::new);
+
     private KineticTier() {}
 
     /** Called from the mod constructor: loading the class adds the tier's entries to our registers. */
-    public static void register(IEventBus modEventBus) {}
+    public static void register(IEventBus modEventBus) {
+        COMPONENTS.register(modEventBus);
+        DISPLAY_SOURCES.register(modEventBus);
+    }
 
     /**
      * Called inside commonSetup's enqueueWork. Create's encased blocks have no stress impact of their own
@@ -214,6 +307,16 @@ public final class KineticTier {
         // Transmission blocks add no stress of their own, as Create's Clutch and Gearshift.
         for (var block : List.of(RATIO_GEARBOX, KINETIC_GOVERNOR, OVERLOAD_BREAKER))
             BlockStressValues.IMPACTS.register(block.get(), () -> 0);
+        // Stress storage: a nominal capacity (the discharge rate at 32 RPM) so the tooltips say "up to" something.
+        // The real values are dynamic (see FlywheelAccumulatorBlockEntity); the stress impact is hidden.
+        for (var block : List.of(FLYWHEEL_ACCUMULATOR, COMPRESSED_FLYWHEEL_ACCUMULATOR, CLOCKWORK_SPRING)) {
+            AccumulatorKind kind = block.get().kind();
+            BlockStressValues.CAPACITIES.register(block.get(), () -> kind.maxDischarge / (double) AccumulatorKind.NOMINAL_RPM);
+            BlockStressValues.RPM.register(block.get(), new BlockStressValues.GeneratedRpm(AccumulatorKind.NOMINAL_RPM, true));
+        }
+        BlockStressValues.IMPACTS.register(LUBRICATOR.get(), () -> 0);
+        BlockStressValues.IMPACTS.register(KINETIC_MONITOR.get(), () -> 0);
+        DisplaySource.BY_BLOCK.add(KINETIC_MONITOR.get(), KINETIC_MONITOR_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -221,6 +324,7 @@ public final class KineticTier {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler());
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
         }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LUBRICATOR_BE.get(), (be, side) -> be.fluidHandler());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -237,6 +341,11 @@ public final class KineticTier {
         items.add(RATIO_GEARBOX_ITEM);
         items.add(KINETIC_GOVERNOR_ITEM);
         items.add(OVERLOAD_BREAKER_ITEM);
+        items.add(CLOCKWORK_SPRING_ITEM);
+        items.add(FLYWHEEL_ACCUMULATOR_ITEM);
+        items.add(COMPRESSED_FLYWHEEL_ACCUMULATOR_ITEM);
+        items.add(LUBRICATOR_ITEM);
+        items.add(KINETIC_MONITOR_ITEM);
         return items;
     }
 }
