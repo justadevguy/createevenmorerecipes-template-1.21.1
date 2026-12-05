@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_concentrate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.refinery.froth_and_fortune.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.refinery.froth_and_fortune.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:refinery/flotation_cell",
+  "criteria": {
+    "ore_concentrate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:ore_concentrates"
+          }
+        ]
+      }
+    },
+    "gem_concentrate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:gem_concentrates"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ore_concentrate",
+      "gem_concentrate"
+    ]
+  ]
+}

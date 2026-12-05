@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:flotation",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:zinc_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:zinc_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:zinc_ore_dust"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:frothing_agent",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:zinc_concentrate",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 100
+    }
+  ]
+}

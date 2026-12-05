@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:amethyst_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:amethyst_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:amethyst_concentrate"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:amethyst_slurry",
+      "amount": 1000
+    }
+  ]
+}

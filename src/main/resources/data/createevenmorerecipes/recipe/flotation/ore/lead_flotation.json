@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/lead"
+      }
+    }
+  ],
+  "type": "createevenmorerecipes:flotation",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:lead_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:lead_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:lead_ore_dust"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:frothing_agent",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lead_concentrate",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 100
+    }
+  ]
+}

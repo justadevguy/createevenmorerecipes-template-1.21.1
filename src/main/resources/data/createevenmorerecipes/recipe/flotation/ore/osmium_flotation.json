@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/osmium"
+      }
+    }
+  ],
+  "type": "createevenmorerecipes:flotation",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:osmium_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:osmium_ore_dust"
+    },
+    {
+      "item": "createevenmorerecipes:osmium_ore_dust"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:frothing_agent",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:osmium_concentrate",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 100
+    }
+  ]
+}

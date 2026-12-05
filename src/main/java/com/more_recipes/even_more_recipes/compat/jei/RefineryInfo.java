@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * JEI "info" pages for the ore refining line: for each visible metal its Ore Dust, Crystal, Pure Crystal and Flawless
- * Crystal (what the item is, and the whole ladder with yields per crushed ore), one page per gem and alloy, and one
+ * JEI "info" pages for the ore refining line: for each visible metal its Ore Dust, Concentrate, Crystal, Pure Crystal and
+ * Flawless Crystal (what the item is, and the whole ladder with yields per crushed ore), one page per gem and alloy, and one
  * for Tailings and Metallic Sludge. Text is in the lang file under {@code createevenmorerecipes.info.*}; hidden
  * modded metals (no mod provides the ore) get no pages.
  */
@@ -34,6 +34,7 @@ final class RefineryInfo {
             String set = m == OreMetal.NETHERITE ? "netherite." : "metal.";
             Component name = Component.translatable(KEY + "metal." + m.id);
             page(registration, OreProcessing.dust(m).toStack(), set, "dust", name);
+            page(registration, OreProcessing.concentrate(m).toStack(), set, "concentrate", name);
             page(registration, OreProcessing.crystal(m).toStack(), set, "crystal", name);
             page(registration, OreProcessing.pureCrystal(m).toStack(), set, "pure", name);
             page(registration, OreProcessing.flawlessCrystal(m).toStack(), set, "flawless", name);
@@ -42,7 +43,8 @@ final class RefineryInfo {
         for (Gem g : Gem.values()) {
             Component name = g.gemItem().getDescription();
             registration.addItemStackInfo(
-                List.of(Gems.chunk(g).toStack(), Gems.grit(g).toStack(), Gems.rough(g).toStack(), Gems.flawless(g).toStack()),
+                List.of(Gems.chunk(g).toStack(), Gems.grit(g).toStack(), Gems.concentrate(g).toStack(), Gems.rough(g).toStack(),
+                    Gems.flawless(g).toStack()),
                 Component.translatable(KEY + "gem", name, g.polish, g.polish * 3));
         }
 

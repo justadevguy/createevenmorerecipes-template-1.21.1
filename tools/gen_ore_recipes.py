@@ -18,7 +18,8 @@ Standard library only. The ore line (see CLAUDE.md, "Ore Refining"), per metal:
     centrifuge   centrifuging Dirty Slurry -> 75% Clean Slurry + Tailings + first byproduct (no flux, no slag)
     precipitate  compacting   Clean Slurry -> Crystal
     grow         mixing       Crystal + Clean Slurry (superheated) -> more Crystals
-    smelt/blast  smelting, blasting   dust or crystal -> ingot (one recipe per mod for modded metals)
+    smelt/blast  smelting, blasting   dust, concentrate (not netherite) or crystal -> ingot (one recipe per mod for modded
+                                      metals)
     melt         melting      crystal -> ingot + chance (Bulk Melting fan)
     flux         fluxing      crystal -> ingot + larger chance (Bulk Fluxing fan)
 
@@ -116,6 +117,10 @@ class Metal:
     @property
     def dust(self):
         return MOD + ":" + self.id + "_ore_dust"
+
+    @property
+    def concentrate(self):
+        return MOD + ":" + self.id + "_concentrate"
 
     @property
     def crystal(self):
@@ -286,6 +291,35 @@ def leach(m):
     }))
 
 
+FLOTATION_TIME = 200
+FROTHING_MB = 250
+FLOTATION_DUST = 3
+FLOTATION_CONCENTRATE = 4
+FLOTATION_TAILINGS = 100
+
+
+def flotation(m):
+    """flotation (Flotation Cell): 3 dust + Frothing Agent -> 4 Concentrate + Tailings. Nothing may turn a Concentrate
+    back into dust, and nothing but this recipe (and its gem twin) may make one."""
+    write("flotation", m.id + "_flotation", with_cond(cond(m), {
+        "type": MOD + ":flotation",
+        "processing_time": FLOTATION_TIME,
+        "ingredients": [item(m.dust)] * FLOTATION_DUST + [fluid(FROTHING_AGENT, FROTHING_MB)],
+        "results": [result(m.concentrate, count=FLOTATION_CONCENTRATE), result(TAILINGS, amount=FLOTATION_TAILINGS)],
+    }))
+
+
+def leach_concentrate(m):
+    """mixing: the same leach as `leach`, with the same count of Concentrate instead of dust (4/3 the slurry per dust)."""
+    dusts, fluid_id, amount, heat = m.leach
+    write("mixing", m.id + "_concentrate_leaching", with_cond(cond(m), {
+        "type": "create:mixing",
+        "heat_requirement": heat,
+        "ingredients": [item(m.concentrate)] * dusts + [fluid(fluid_id, amount)],
+        "results": [result(m.dirty_slurry, amount=1000), result(m.leach_extra[0], chance=m.leach_extra[1])],
+    }))
+
+
 def clarify(m):
     """mixing (no heat): Dirty Slurry + flux -> Clean Slurry + byproducts + Slag."""
     results = [result(m.slurry, amount=1000)]
@@ -348,7 +382,8 @@ def cook(m, kind, source, time, experience=0.7):
 
 
 def smelt(m):
-    for source in (m.dust, m.crystal):
+    # Netherite Concentrate is not smelted: it would beat the smelted Crystal (see CLAUDE.md, "Concentrates").
+    for source in (m.dust, m.crystal) if m.id == "netherite" else (m.dust, m.concentrate, m.crystal):
         cook(m, "smelting", source, 200)
         cook(m, "blasting", source, 100)
 
@@ -856,7 +891,8 @@ def alloy_molten():
 # Ore block -> chunks (Mechanical Saw) -> grit (Millstone) -> slurry (leach) -> rough gems (Centrifuge, or growth) ->
 # gems (sandpaper polishing, which a Deployer holding sandpaper also does). NO LOOPS: nothing takes a finished or rough
 # gem and makes chunks, grit or slurry (check the whole recipe set when adding a step). Yield per ore block:
-# 1.5 chunks -> 3.375 grit -> 1125 mB slurry -> ~3.4 rough gems (growth: 1 rough + 1000 mB -> 4, the seed loops back).
+# 1.5 chunks -> 3.375 grit -> 4.5 Concentrate (flotation) -> 1500 mB slurry -> 4.5 rough gems (growth: 1 rough +
+# 1000 mB -> 4, the seed loops back; 3.375 without flotation).
 # Needs ore BLOCKS (Silk Touch), like Create's own ore crushing.
 
 class Gem:
@@ -866,6 +902,7 @@ class Gem:
         self.id, self.ores, self.gem, self.polish = id, ores, gem, polish
         self.chunk = MOD + ":" + id + "_ore_chunk"
         self.grit = MOD + ":" + id + "_grit"
+        self.concentrate = MOD + ":" + id + "_concentrate"
         self.rough = MOD + ":rough_" + id
         self.flawless = MOD + ":flawless_rough_" + id
         self.slurry = MOD + ":" + id + "_slurry"
@@ -914,6 +951,22 @@ def gem_line():
             "type": "create:mixing",
             "heat_requirement": "heated",
             "ingredients": [item(g.grit)] * 3 + [fluid("minecraft:water", 1000)],
+            "results": [result(g.slurry, amount=1000)],
+        })
+        # Flotation (Flotation Cell): 3 grit + Frothing Agent -> 4 Concentrate + waste. Amethyst leaves water, not
+        # Tailings, for the same reason as its Centrifuge recipe below. Nothing turns a Concentrate back into grit.
+        gwrite("flotation", g.id + "_flotation", {
+            "type": MOD + ":flotation",
+            "processing_time": FLOTATION_TIME,
+            "ingredients": [item(g.grit)] * FLOTATION_DUST + [fluid(FROTHING_AGENT, FROTHING_MB)],
+            "results": [result(g.concentrate, count=FLOTATION_CONCENTRATE),
+                        result("minecraft:water" if g.id == "amethyst" else TAILINGS, amount=FLOTATION_TAILINGS)],
+        })
+        # Leach the Concentrate (heated): 3 Concentrate + water -> slurry (4/3 the slurry per grit).
+        gwrite("mixing", g.id + "_concentrate_leaching", {
+            "type": "create:mixing",
+            "heat_requirement": "heated",
+            "ingredients": [item(g.concentrate)] * 3 + [fluid("minecraft:water", 1000)],
             "results": [result(g.slurry, amount=1000)],
         })
         # Centrifuge: slurry -> rough gems, a rare flawless one, and Tailings. Amethyst clusters regrow (budding
@@ -966,7 +1019,9 @@ def main():
     METALS_BY_ID.update({m.id: m for m in METALS})
     for m in METALS:
         grind(m)
+        flotation(m)
         leach(m)
+        leach_concentrate(m)
         clarify(m)
         centrifuge(m)
         precipitate(m)

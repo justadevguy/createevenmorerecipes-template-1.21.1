@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:flotation",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:redstone_grit"
+    },
+    {
+      "item": "createevenmorerecipes:redstone_grit"
+    },
+    {
+      "item": "createevenmorerecipes:redstone_grit"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:frothing_agent",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:redstone_concentrate",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 100
+    }
+  ]
+}

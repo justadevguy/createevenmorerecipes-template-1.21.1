@@ -176,7 +176,7 @@ def fx(key):
 
 def metal_keys(m):
     """role -> key for a metal's ladder (everything but the targets)."""
-    return {"crushed": m.crushed, "dust": m.dust, "dirty": fx(m.dirty_slurry), "clean": fx(m.slurry),
+    return {"crushed": m.crushed, "dust": m.dust, "concentrate": m.concentrate, "dirty": fx(m.dirty_slurry), "clean": fx(m.slurry),
             "crystal": m.crystal, "pure_slurry": fx(m.pure_slurry), "pure_crystal": m.pure_crystal,
             "flawless": m.flawless_crystal, "molten": fx(m.molten)}
 
@@ -216,7 +216,10 @@ def metal_yield(recipes, m, mode="core"):
 GROUPS = {
     "mill": (("milling",), "{m}_ore_dust"),
     "cook_dust": (("smelting", "blasting"), "{m}_ore_dust(_[a-z0-9]+)?"),
+    "flotation": (("flotation",), "{m}_flotation"),
+    "cook_concentrate": (("smelting", "blasting"), "{m}_concentrate(_[a-z0-9]+)?"),
     "leach": (("mixing",), "{m}_leaching"),
+    "leach_concentrate": (("mixing",), "{m}_concentrate_leaching"),
     "clarify": (("mixing",), "{m}_clarifying"),
     "precipitate": (("compacting",), "{m}_crystal"),
     "cook_crystal": (("smelting", "blasting"), "{m}_crystal(_[a-z0-9]+)?"),
@@ -241,7 +244,8 @@ def row(key, label, *groups, base=None):
 
 
 row("dust", "Ore Dust", "mill", "cook_dust")
-row("crystal", "Crystal", "leach", "clarify", "precipitate", "cook_crystal", base="dust")
+row("concentrate", "Concentrate", "flotation", "cook_concentrate", base="dust")
+row("crystal", "Crystal", "leach", "leach_concentrate", "clarify", "precipitate", "cook_crystal", base="concentrate")
 row("grown", "grown Crystals", "grow", base="crystal")
 row("melt", "Bulk Melting", "melt", base="grown")
 row("flux", "Bulk Fluxing", "flux", base="grown")
@@ -249,6 +253,11 @@ row("pure_melt", "Pure Crystals (melting)", "melt", "dissolve", "pure_centrifuge
 row("pure_flux", "Pure Crystals (fluxing)", "flux", "dissolve", "pure_centrifuge", "pure_flux", base="grown")
 row("cast", "molten casting", "melt", "flux", "dissolve", "pure_centrifuge", "pure_melt", "pure_flux", "molten", "cast",
     base="grown")
+# The same two steps without the flotation path (the pre-flotation ladder), for the table only.
+_PLAIN = ("mill", "cook_dust", "leach", "clarify", "precipitate", "cook_crystal")
+row("crystal_plain", "Crystal (no flotation)", *_PLAIN)
+row("cast_plain", "molten casting (no flotation)", *_PLAIN, "grow", "melt", "flux", "dissolve", "pure_centrifuge",
+    "pure_melt", "pure_flux", "molten", "cast")
 
 
 def row_recipes(recipes, m, groups):
@@ -267,14 +276,15 @@ def breakdown(recipes, m):
 # --------------------------------------------------------------------------------------------------------------------
 
 def gem_keys(g):
-    return {"ore": "minecraft:" + g.ores[0][0], "chunk": g.chunk, "grit": g.grit, "slurry": fx(g.slurry),
+    return {"ore": "minecraft:" + g.ores[0][0], "chunk": g.chunk, "grit": g.grit, "concentrate": g.concentrate,
+            "slurry": fx(g.slurry),
             "rough": g.rough, "flawless": g.flawless, "gem": g.gem}
 
 
 def gem_yields(recipes, g, mode="core"):
     """(rough gems, gem items) per ore block."""
     keys = gem_keys(g)
-    valued = {keys[k] for k in ("ore", "chunk", "grit", "slurry", "rough", "flawless")}
+    valued = {keys[k] for k in ("ore", "chunk", "grit", "concentrate", "slurry", "rough", "flawless")}
     if mode == "core":
         valued.discard(keys["flawless"])
     else:
@@ -381,12 +391,15 @@ def run_checks(recipes, all_recipes, metals, gems, alloys, errors):
 # --------------------------------------------------------------------------------------------------------------------
 
 # {key} are ROWS keys. "%%" is a literal percent in a lang string.
-LADDER_TEXT = ("The %1$s ladder, per crushed ore: Ore Dust {dust}x, Crystal {crystal}x, grown Crystals {grown}x, "
-               "Bulk Melting {melt}x or Bulk Fluxing {flux}x, Pure Crystals {pure_melt}x or {pure_flux}x, "
-               "molten casting {cast}x. Nothing turns a crystal back into dust, so there are no loops.")
-NETHERITE_TEXT = ("The Netherite ladder is flatter, per crushed Ancient Debris: Ore Dust about {dust} scrap, Crystal "
-                  "about {crystal}, grown Crystals about {grown}, Bulk Melting or Fluxing about {flux}, molten casting "
-                  "about {cast}. Nothing turns scrap back into debris.")
+LADDER_TEXT = ("The %1$s ladder, per crushed ore: Ore Dust {dust}x, Concentrate {concentrate}x, Crystal {crystal}x, "
+               "grown Crystals {grown}x, Bulk Melting {melt}x or Bulk Fluxing {flux}x, Pure Crystals {pure_melt}x or "
+               "{pure_flux}x, molten casting {cast}x (every step after Ore Dust floats the dust into Concentrate "
+               "first). Nothing turns a crystal or a Concentrate back into dust, so there are no loops.")
+NETHERITE_TEXT = ("The Netherite ladder is flatter, per crushed Ancient Debris: Ore Dust {dust} scrap, Crystal "
+                  "about {crystal}, grown Crystals about {grown}, Bulk Melting about {melt} or Bulk Fluxing about "
+                  "{flux}, Pure Crystals about {pure_melt} or {pure_flux}, molten casting about {cast} (every step "
+                  "after Ore Dust floats the dust into Concentrate first, which is not smelted). Nothing turns scrap "
+                  "or a Concentrate back into debris.")
 LANG_KEYS = {"metal": "createevenmorerecipes.info.metal.ladder", "netherite": "createevenmorerecipes.info.netherite.ladder"}
 GEM_KEY = "createevenmorerecipes.info.gem"
 GEM_SENTENCE = re.compile(r"About [0-9.]+ Rough gems per ore block\.")
