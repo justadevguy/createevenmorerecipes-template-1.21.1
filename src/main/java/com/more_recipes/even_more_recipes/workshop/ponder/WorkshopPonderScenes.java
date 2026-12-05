@@ -1,0 +1,48 @@
+package com.more_recipes.even_more_recipes.workshop.ponder;
+
+import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
+
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.OilScenes;
+import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
+
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * Registers the Workshop scenes on the registry ids of the items they explain. Called from
+ * {@code KineticPonderScenes.register} (the mod has one Ponder plugin); the checklist for adding a scene is in that
+ * class's javadoc, except that Workshop structures live in {@code tools/ponder/workshop_*.py} (one module per group)
+ * instead of {@code tools/gen_ponder_structures.py} itself.
+ * <p>
+ * One block per scene group, each scene class holding that group's scenes. A scene may also be registered on Create's
+ * or vanilla items it explains ({@code ResourceLocation.withDefaultNamespace("furnace")}, {@code create("blaze_burner")}):
+ * Ponder lists it next to their own scenes. Add our item ids to {@link WorkshopPonderTags} too.
+ */
+public final class WorkshopPonderScenes {
+
+    private WorkshopPonderScenes() {}
+
+    /** A registry id in Create's namespace, for scenes also shown on Create's items. */
+    static ResourceLocation create(String path) {
+        return ResourceLocation.fromNamespaceAndPath("create", path);
+    }
+
+    /** A registry id in Minecraft's namespace, for scenes also shown on vanilla items. */
+    static ResourceLocation vanilla(String path) {
+        return ResourceLocation.withDefaultNamespace(path);
+    }
+
+    public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        ResourceLocation tag = WorkshopPonderTags.WORKSHOP;
+
+        // ---- A. Oil and fuel (OilScenes) ----
+        helper.forComponents(id("seed_oil_press"), id("compressed_seed_oil_press"))
+            .addStoryBoard("seed_oil_press", OilScenes::seedOilPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+
+        // ---- B. Textiles and farming (FarmScenes) ----
+
+        // ---- C. Metalwork (MetalworkScenes) ----
+
+        // ---- D. Collection (CollectionScenes) ----
+    }
+}

@@ -89,5 +89,6 @@ public final class KineticPonderTags {
             .add(KineticPonder.id("steel_casing"));
 
         com.more_recipes.even_more_recipes.industry.ponder.IndustryPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.workshop.ponder.WorkshopPonderTags.register(helper);
     }
 }

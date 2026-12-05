@@ -19,10 +19,17 @@ every key (a missing ScrollValue reads 0), so any entry that gets NBT lists its 
 Every file it writes is overwritten, and the output is deterministic (no timestamps, sorted blocks), so a second run
 leaves `git status` clean. To add a scene: write a function below, add it to STRUCTURES, then write the scene in
 kinetic/ponder/scenes/ and register it in KineticPonderScenes.
+
+Later updates keep their structures in their own modules under tools/ponder/ (e.g. tools/ponder/workshop_oil.py), so
+parallel branches never edit this file: each module imports the helpers it needs from here
+(`from gen_ponder_structures import Structure, ours, pipe, ...`) and defines its own `STRUCTURES` list, which main()
+picks up automatically (modules in file-name order).
 """
 
 import gzip
+import importlib
 import struct
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -555,11 +562,25 @@ STRUCTURES = [engine, treadwheel, sails, gearbox, governor, breaker, accumulator
               goggles, saws, steel_crucible, distillation_column, hardened_steel, salvager, pressure_forge]
 
 
+def module_structures():
+    """The STRUCTURES lists of every module in tools/ponder/, in file-name order."""
+    tools = str(Path(__file__).resolve().parent)
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    found = []
+    for path in sorted((Path(tools) / "ponder").glob("*.py")):
+        if path.name.startswith("_"):
+            continue
+        found += importlib.import_module("ponder." + path.stem).STRUCTURES
+    return found
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     wanted = set()
-    for make in STRUCTURES:
+    for make in STRUCTURES + module_structures():
         s = make()
+        assert s.name + ".nbt" not in wanted, "two structures named " + s.name
         wanted.add(s.name + ".nbt")
         data = gzip.compress(s.encode(), compresslevel=9, mtime=0)
         (OUT / (s.name + ".nbt")).write_bytes(data)
