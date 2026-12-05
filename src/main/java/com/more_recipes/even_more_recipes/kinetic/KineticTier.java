@@ -11,6 +11,12 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlock;
+import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.transmission.OverloadBreakerBlock;
+import com.more_recipes.even_more_recipes.kinetic.transmission.OverloadBreakerBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.transmission.RatioGearboxBlock;
+import com.more_recipes.even_more_recipes.kinetic.transmission.RatioGearboxBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlock;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
@@ -150,6 +156,35 @@ public final class KineticTier {
                 (pos, state) -> new TreadwheelBlockEntity(KineticTier.TREADWHEEL_BE.get(), pos, state),
                 TREADWHEEL.get()).build(null));
 
+    // ---- Transmission: Ratio Gearbox, Kinetic Governor, Overload Breaker (kinetic/transmission) -------------------
+
+    public static final DeferredBlock<RatioGearboxBlock> RATIO_GEARBOX = BLOCKS.registerBlock(
+        "ratio_gearbox", RatioGearboxBlock::new, encased());
+    public static final DeferredItem<BlockItem> RATIO_GEARBOX_ITEM = ITEMS.registerSimpleBlockItem(RATIO_GEARBOX);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RatioGearboxBlockEntity>> RATIO_GEARBOX_BE =
+        BLOCK_ENTITY_TYPES.register("ratio_gearbox",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new RatioGearboxBlockEntity(KineticTier.RATIO_GEARBOX_BE.get(), pos, state),
+                RATIO_GEARBOX.get()).build(null));
+
+    public static final DeferredBlock<KineticGovernorBlock> KINETIC_GOVERNOR = BLOCKS.registerBlock(
+        "kinetic_governor", KineticGovernorBlock::new, encased());
+    public static final DeferredItem<BlockItem> KINETIC_GOVERNOR_ITEM = ITEMS.registerSimpleBlockItem(KINETIC_GOVERNOR);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KineticGovernorBlockEntity>> KINETIC_GOVERNOR_BE =
+        BLOCK_ENTITY_TYPES.register("kinetic_governor",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new KineticGovernorBlockEntity(KineticTier.KINETIC_GOVERNOR_BE.get(), pos, state),
+                KINETIC_GOVERNOR.get()).build(null));
+
+    public static final DeferredBlock<OverloadBreakerBlock> OVERLOAD_BREAKER = BLOCKS.registerBlock(
+        "overload_breaker", OverloadBreakerBlock::new, encased());
+    public static final DeferredItem<BlockItem> OVERLOAD_BREAKER_ITEM = ITEMS.registerSimpleBlockItem(OVERLOAD_BREAKER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OverloadBreakerBlockEntity>> OVERLOAD_BREAKER_BE =
+        BLOCK_ENTITY_TYPES.register("overload_breaker",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new OverloadBreakerBlockEntity(KineticTier.OVERLOAD_BREAKER_BE.get(), pos, state),
+                OVERLOAD_BREAKER.get()).build(null));
+
     private KineticTier() {}
 
     /** Called from the mod constructor: loading the class adds the tier's entries to our registers. */
@@ -176,6 +211,9 @@ public final class KineticTier {
         BlockStressValues.CAPACITIES.register(TREADWHEEL.get(),
             () -> TreadwheelBlockEntity.CAPACITY[2] / (double) TreadwheelBlockEntity.RPM);
         BlockStressValues.RPM.register(TREADWHEEL.get(), new BlockStressValues.GeneratedRpm(TreadwheelBlockEntity.RPM, true));
+        // Transmission blocks add no stress of their own, as Create's Clutch and Gearshift.
+        for (var block : List.of(RATIO_GEARBOX, KINETIC_GOVERNOR, OVERLOAD_BREAKER))
+            BlockStressValues.IMPACTS.register(block.get(), () -> 0);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -196,6 +234,9 @@ public final class KineticTier {
         items.add(COMPRESSED_COMBUSTION_ENGINE_ITEM);
         items.add(STEEL_SAIL_ITEM);
         items.add(TREADWHEEL_ITEM);
+        items.add(RATIO_GEARBOX_ITEM);
+        items.add(KINETIC_GOVERNOR_ITEM);
+        items.add(OVERLOAD_BREAKER_ITEM);
         return items;
     }
 }

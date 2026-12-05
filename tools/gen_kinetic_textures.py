@@ -71,18 +71,29 @@ GUNMETAL = ramp_slice(STEEL, 0.0, 0.55)
 EMBER = [(0.0, (22, 9, 9)), (0.35, (58, 20, 18)), (0.7, (104, 34, 28)), (1.0, (168, 66, 50))]
 
 
+# Indicator lamps for the transmission blocks (stretched over the source's red indicator pixels).
+GREEN = [(0.0, (8, 40, 12)), (0.5, (30, 150, 50)), (1.0, (120, 255, 130))]
+RED = [(0.0, (60, 5, 5)), (0.5, (170, 20, 20)), (1.0, (255, 90, 70))]
+AMBER = [(0.0, (60, 30, 0)), (0.5, (190, 110, 10)), (1.0, (255, 200, 60))]
+BLUE = [(0.0, (8, 20, 60)), (0.5, (30, 90, 190)), (1.0, (120, 190, 255))]
+MAGENTA = [(0.0, (50, 8, 55)), (0.5, (170, 40, 180)), (1.0, (255, 130, 255))]
+
+
 class Texture:
     """One output: `source` (jar path), the output path under textures/, and the ramps.
 
     warm: ramp for saturated pixels (wood, brass); neutral: ramp for grey ones. Leave neutral out to use one ramp.
     warm=None (with a neutral ramp) keeps the saturated pixels as they are, e.g. a furnace's flames.
+    indicator: a ramp for the source's red indicator-lamp pixels (Create's Gearshift and Clutch), which are left out
+    of the other ramps' ranges and recoloured on their own.
     """
 
-    def __init__(self, out, source, warm, neutral=None):
+    def __init__(self, out, source, warm, neutral=None, indicator=None):
         self.out = out
         self.source = source
         self.warm = warm
         self.neutral = neutral
+        self.indicator = indicator
 
 
 def is_warm(p):
@@ -90,16 +101,26 @@ def is_warm(p):
     return p[0] - p[2] >= 10
 
 
-def recolour(img, warm, neutral=None):
+def is_indicator(p):
+    """Create's Gearshift/Clutch lamp pixels: almost pure red (the wooden panel's green channel is much higher)."""
+    return p[1] < 0x10 and p[0] >= 0x28
+
+
+def recolour(img, warm, neutral=None, indicator=None):
     img = img.convert("RGBA")
     src = img.load()
     groups = {True: [], False: []}
+    lamp = []
     for y in range(img.height):
         for x in range(img.width):
             p = src[x, y]
             if p[3] > 0:
-                groups[is_warm(p) if neutral else True].append(luminance(p))
+                if indicator and is_indicator(p):
+                    lamp.append(luminance(p))
+                else:
+                    groups[is_warm(p) if neutral else True].append(luminance(p))
     ranges = {k: (min(v), max(v)) for k, v in groups.items() if v}
+    lamp_range = (min(lamp), max(lamp)) if lamp else (0.0, 1.0)
     out = Image.new("RGBA", img.size)
     px = out.load()
     for y in range(img.height):
@@ -107,6 +128,10 @@ def recolour(img, warm, neutral=None):
             p = src[x, y]
             if p[3] == 0:
                 px[x, y] = (0, 0, 0, 0)
+                continue
+            if indicator and is_indicator(p):
+                t = (luminance(p) - lamp_range[0]) / ((lamp_range[1] - lamp_range[0]) or 1.0)
+                px[x, y] = ramp_colour(indicator, t) + (p[3],)
                 continue
             key = is_warm(p) if neutral else True
             if (warm if key else neutral) is None:
@@ -154,6 +179,21 @@ for prefix, body in (("combustion_engine", STEEL), ("compressed_combustion_engin
         Texture("block/%s_top.png" % prefix, "assets/minecraft/textures/block/blast_furnace_top.png", body),
     ]
 
+# Transmission blocks (Ratio Gearbox, Kinetic Governor, Overload Breaker): Create's Gearshift / Clutch side textures
+# with a gunmetal panel in a steel frame and a lamp. The resting lamp is the dark half of its ramp, the active one is
+# bright, so the state reads at a glance. (The Gearshift has two lamp columns, the Clutch a bar across the middle.)
+GEARSHIFT_OFF = "create:assets/create/textures/block/gearshift_off.png"
+GEARSHIFT_ON = "create:assets/create/textures/block/gearshift_on.png"
+CLUTCH_ON = "create:assets/create/textures/block/clutch_on.png"
+TEXTURES += [
+    Texture("block/ratio_gearbox_side.png", GEARSHIFT_OFF, GUNMETAL, STEEL, ramp_slice(BLUE, 0.0, 0.7)),
+    Texture("block/ratio_gearbox_side_reversed.png", GEARSHIFT_ON, GUNMETAL, STEEL, MAGENTA),
+    Texture("block/kinetic_governor_side.png", GEARSHIFT_OFF, GUNMETAL, STEEL, ramp_slice(GREEN, 0.0, 0.7)),
+    Texture("block/kinetic_governor_side_throttled.png", GEARSHIFT_ON, GUNMETAL, STEEL, AMBER),
+    Texture("block/overload_breaker_side.png", CLUTCH_ON, GUNMETAL, STEEL, GREEN),
+    Texture("block/overload_breaker_side_tripped.png", CLUTCH_ON, GUNMETAL, STEEL, RED),
+]
+
 
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
@@ -169,7 +209,7 @@ def main():
                 img = Image.open(io.BytesIO(mc.read(t.source)))
             dest = ASSETS / t.out
             dest.parent.mkdir(parents=True, exist_ok=True)
-            recolour(img, t.warm, t.neutral).save(dest)
+            recolour(img, t.warm, t.neutral, t.indicator).save(dest)
             print("wrote", dest.relative_to(ROOT))
 
 

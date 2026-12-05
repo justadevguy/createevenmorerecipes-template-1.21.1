@@ -138,6 +138,9 @@
     "createevenmorerecipes:combustion_engine",
     "createevenmorerecipes:compressed_combustion_engine",
     "createevenmorerecipes:steel_sail",
-    "createevenmorerecipes:treadwheel"
+    "createevenmorerecipes:treadwheel",
+    "createevenmorerecipes:ratio_gearbox",
+    "createevenmorerecipes:kinetic_governor",
+    "createevenmorerecipes:overload_breaker"
   ]
 }

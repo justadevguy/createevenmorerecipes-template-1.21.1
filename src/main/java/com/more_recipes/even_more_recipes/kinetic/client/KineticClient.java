@@ -6,6 +6,8 @@ import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlo
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.simibubi.create.AllPartialModels;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
@@ -91,6 +93,10 @@ public final class KineticClient {
         event.registerBlockEntityRenderer(KineticTier.COMBUSTION_ENGINE_BE.get(), EngineShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.COMPRESSED_COMBUSTION_ENGINE_BE.get(), EngineShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.TREADWHEEL_BE.get(), TreadwheelRenderer::new);
+        // The transmission blocks reuse Create's split shaft renderer: it reads each block entity's speed modifier.
+        event.registerBlockEntityRenderer(KineticTier.RATIO_GEARBOX_BE.get(), SplitShaftRenderer::new);
+        event.registerBlockEntityRenderer(KineticTier.KINETIC_GOVERNOR_BE.get(), SplitShaftRenderer::new);
+        event.registerBlockEntityRenderer(KineticTier.OVERLOAD_BREAKER_BE.get(), SplitShaftRenderer::new);
     }
 
     /** The half shaft out of a Combustion Engine's back (Flywheel off). */
@@ -150,6 +156,13 @@ public final class KineticClient {
                 Direction.SOUTH, Models.partial(TREADWHEEL_DRUM_Z)))
             .skipVanillaRender(be -> true)
             .apply();
+
+        // Transmission blocks: Create's split shaft visual, whose halves turn at getRotationSpeedModifier.
+        for (var type : java.util.List.of(KineticTier.RATIO_GEARBOX_BE, KineticTier.KINETIC_GOVERNOR_BE, KineticTier.OVERLOAD_BREAKER_BE))
+            SimpleBlockEntityVisualizer.builder(type.get())
+                .factory(SplitShaftVisual::new)
+                .skipVanillaRender(be -> true)
+                .apply();
 
         event.enqueueWork(() -> {
             var connectivity = CreateClient.CASING_CONNECTIVITY;

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "axis=x,throttled=false": {
+      "model": "createevenmorerecipes:block/kinetic_governor",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,throttled=true": {
+      "model": "createevenmorerecipes:block/kinetic_governor_throttled",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,throttled=false": {
+      "model": "createevenmorerecipes:block/kinetic_governor"
+    },
+    "axis=y,throttled=true": {
+      "model": "createevenmorerecipes:block/kinetic_governor_throttled"
+    },
+    "axis=z,throttled=false": {
+      "model": "createevenmorerecipes:block/kinetic_governor",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,throttled=true": {
+      "model": "createevenmorerecipes:block/kinetic_governor_throttled",
+      "x": 90,
+      "y": 180
+    }
+  }
+}
