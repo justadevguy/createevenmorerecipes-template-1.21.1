@@ -3,7 +3,8 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## QUICK REMINDER
-When creating/modifying/adding files, make a new git worktree and tell the user that you are, so that parallel Claude agents can run.
+Small tasks (a single file, or just a few lines of change) are done directly: do NOT spawn any subagents and do NOT create a new git worktree. Only use worktrees and subagents for larger, multi-file work.
+When creating/modifying/adding files, make a new git worktree and tell the user that you are, so that parallel Claude agents can run (this applies to larger tasks, not small ones as described above).
 Delete worktrees once a task is finished and nothing useful on the worktree remains (as in it has been committed and merged).
 When planning with the user, remember that the user loves extra content, and performance should be optimized (the user favors adding 15 > 5 new features, even if it means more work)
 Model split to save usage: plan with Opus; once the plan is agreed, write the code with 1-2 Sonnet subagents (Agent tool, `model: "sonnet"`), using Opus only for mixin/cross-system work that needs it. For large updates, up to 5 Sonnet/Opus subagents at a time are allowed total.
