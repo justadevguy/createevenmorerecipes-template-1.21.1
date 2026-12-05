@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.kinetic.ponder.scenes;
 
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.kinetic.actors.SteelActors;
+import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.contraptions.actors.harvester.HarvesterBlockEntity;
@@ -352,6 +353,79 @@ public class ActorScenes {
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().topOf(3, 1, 2))
             .text("A Wrench takes the casing off again and returns the plain Shaft or Cogwheel.");
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
+    public static void steelSaw(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("steel_saw", "Felling and Cutting Faster with the Steel Saw");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos createTarget = util.grid().at(2, 1, 1);
+        BlockPos steelTarget = util.grid().at(2, 1, 3);
+        BlockPos steelSaw = util.grid().at(3, 1, 3);
+        Selection kinetics = util.select().fromTo(3, 1, 1, 4, 1, 3);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 1, 4, 1, 1), Direction.DOWN);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 4, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(createTarget), Direction.DOWN);
+        scene.world().showSection(util.select().position(steelTarget), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 16);
+
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(steelSaw))
+            .text("Fed the same rotation, the Steel Saw breaks blocks and fells trees 3 times as fast as Create's Mechanical Saw beside it.");
+        for (int i = 0; i < 10; i++) {
+            scene.idle(6);
+            scene.world().incrementBlockBreakingProgress(steelTarget);
+            if (i % 3 == 2)
+                scene.world().incrementBlockBreakingProgress(createTarget);
+        }
+        scene.world().hideSection(util.select().position(steelTarget), Direction.UP);
+        scene.world().createItemEntity(util.vector().centerOf(steelTarget), util.vector().of(0, .1f, 0),
+            new ItemStack(Items.OAK_LOG));
+        scene.idle(30);
+        scene.world().modifyEntities(ItemEntity.class, Entity::discard);
+
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.SLOW)
+            .pointAt(util.vector().topOf(createTarget))
+            .text("Create's saw is still on its first log. The Steel Saw costs twice the stress.");
+        scene.idle(100);
+
+        scene.world().setKineticSpeed(kinetics, 0);
+        scene.world().hideSection(util.select().fromTo(3, 1, 1, 4, 1, 1), Direction.UP);
+        scene.world().hideSection(util.select().position(createTarget), Direction.UP);
+        scene.idle(15);
+        scene.world().setBlock(steelSaw, SteelActors.STEEL_SAW.get().defaultBlockState()
+            .setValue(SawBlock.FACING, Direction.UP)
+            .setValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE, true), true);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 1, 3, 4, 1, 3), 16);
+        scene.idle(10);
+        scene.overlay().showText(100)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(steelSaw))
+            .text("Facing up, the Steel Saw cuts items on belts and depots with Create's cutting recipes in half the time.");
+        scene.idle(110);
+
+        scene.overlay().showFilterSlotInput(util.vector().topOf(steelSaw), Direction.UP, 80);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(steelSaw))
+            .text("It keeps Create's filter slot, so a filter still picks which recipe it cuts.");
         scene.idle(100);
         scene.markAsFinished();
     }

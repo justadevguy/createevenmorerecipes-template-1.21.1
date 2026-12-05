@@ -374,8 +374,85 @@ def casing():
     return s
 
 
+def wireless():
+    """Two rows 6 blocks apart: a transmitter line (z = 1) and a receiver line (z = 7), 8 blocks of nothing between."""
+    s = Structure("kinetic_wireless", 9, 3, 9)
+    motor(s, 0, 1, 1, "east")
+    s.put(1, 1, 1, ours("kinetic_transmitter"), axis="x", linked=False)
+    stressometer(s, 2, 1, 1)
+    speedometer(s, 3, 1, 1)
+    shaft(s, 4, 1, 1)
+    shaft(s, 5, 1, 1)
+    speedometer(s, 5, 1, 7)
+    s.put(6, 1, 7, ours("kinetic_receiver"), axis="x", linked=False)
+    shaft(s, 7, 1, 7)
+    shaft(s, 8, 1, 7)
+    return s
+
+
+def steel_piston():
+    """The piston rig of the Harvester scene with a plain head: planks ride the head, poles appear on row z = 0."""
+    s = Structure("steel_piston", 7, 3, 7)
+    motor(s, 6, 1, 5, "north")
+    shaft(s, 6, 1, 4, "z")
+    s.put(6, 1, 3, "create:mechanical_piston", facing="west", axis_along_first=False, state="moving")
+    s.put(5, 1, 1, "create:mechanical_piston_head", facing="west", type="normal")
+    s.put(4, 1, 1, "minecraft:oak_planks")
+    for x in (5, 4, 3):
+        s.put(x, 1, 0, "create:piston_extension_pole", facing="west")
+    return s
+
+
+def steel_pulley():
+    """Two rope pulleys side by side (Create's at x = 1, steel at x = 5), each over a plank on the ground."""
+    s = Structure("steel_rope_pulley", 7, 5, 7)
+    for x, pulley in ((1, "create:rope_pulley"), (5, ours("steel_rope_pulley"))):
+        for y in (1, 2, 3):
+            s.put(x, y, 4, "minecraft:stone_bricks")
+        motor(s, x, 4, 4, "north")
+        shaft(s, x, 4, 3, "z")
+        s.put(x, 4, 2, pulley, axis="z")
+        s.put(x, 1, 2, "minecraft:oak_planks")
+    return s
+
+
+def steel_gantry():
+    """Two gantry lines (Create's carriage at z = 1, steel at z = 4) on 5-block shafts, each driven by a motor."""
+    s = Structure("steel_gantry", 6, 4, 6)
+    for z, carriage in ((1, "create:gantry_carriage"), (4, ours("steel_gantry_carriage"))):
+        motor(s, 5, 1, z, "west")
+        s.put(0, 1, z, "create:gantry_shaft", powered=False, part="end", facing="west")
+        for x in (1, 2, 3):
+            s.put(x, 1, z, "create:gantry_shaft", powered=False, part="middle", facing="west")
+        s.put(4, 1, z, "create:gantry_shaft", powered=False, part="start", facing="west")
+        s.put(4, 2, z, carriage, facing="up", axis_along_first=False)
+        s.put(4, 3, z, "minecraft:oak_planks")
+    return s
+
+
+def goggles():
+    """A small network for the goggles to look at: motor, a gauge, the line of shafts becomes machines."""
+    s = Structure("kinetic_goggles", 5, 2, 5)
+    motor(s, 4, 1, 2, "west")
+    stressometer(s, 3, 1, 2)
+    speedometer(s, 2, 1, 2)
+    shaft(s, 1, 1, 2)
+    shaft(s, 0, 1, 2)
+    return s
+
+
+def saws():
+    s = Structure("steel_saw", 5, 3, 5)
+    for z, saw in ((1, "create:mechanical_saw"), (3, ours("steel_saw"))):
+        motor(s, 4, 1, z, "west")
+        s.put(3, 1, z, saw, facing="west", axis_along_first=True)
+        s.put(2, 1, z, "minecraft:oak_log", axis="y")
+    return s
+
+
 STRUCTURES = [engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
-              bearings, drills, harvester, plough, casing]
+              bearings, drills, harvester, plough, casing, wireless, steel_piston, steel_pulley, steel_gantry,
+              goggles, saws]
 
 
 def main():
