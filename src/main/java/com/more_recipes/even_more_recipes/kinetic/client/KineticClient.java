@@ -2,6 +2,13 @@ package com.more_recipes.even_more_recipes.kinetic.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
+import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
+import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
+import com.simibubi.create.AllPartialModels;
+import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
+import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
@@ -17,7 +24,15 @@ import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 
+import dev.engine_room.flywheel.lib.model.Models;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBuffer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.world.level.block.state.BlockState;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +56,12 @@ public final class KineticClient {
         tex("steel_encased_cogwheel_side"), tex("steel_encased_cogwheel_side_connected"));
     public static final CTSpriteShiftEntry ENCASED_COGWHEEL_OTHERSIDE = CTSpriteShifter.getCT(AllCTTypes.HORIZONTAL,
         tex("steel_encased_cogwheel_side"), tex("steel_encased_cogwheel_side_connected"));
+
+    /** The Treadwheel's spinning drum, one model per shaft axis (the fallback renderer can't re-orient a partial). */
+    public static final PartialModel TREADWHEEL_DRUM_Z = PartialModel.of(
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/treadwheel/drum_z"));
+    public static final PartialModel TREADWHEEL_DRUM_X = PartialModel.of(
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "block/treadwheel/drum_x"));
 
     private KineticClient() {}
 
@@ -67,6 +88,38 @@ public final class KineticClient {
         event.registerBlockEntityRenderer(KineticTier.STEEL_ENCASED_SHAFT_BE.get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.STEEL_ENCASED_COGWHEEL_BE.get(), EncasedCogRenderer::small);
         event.registerBlockEntityRenderer(KineticTier.STEEL_ENCASED_LARGE_COGWHEEL_BE.get(), EncasedCogRenderer::large);
+        event.registerBlockEntityRenderer(KineticTier.COMBUSTION_ENGINE_BE.get(), EngineShaftRenderer::new);
+        event.registerBlockEntityRenderer(KineticTier.COMPRESSED_COMBUSTION_ENGINE_BE.get(), EngineShaftRenderer::new);
+        event.registerBlockEntityRenderer(KineticTier.TREADWHEEL_BE.get(), TreadwheelRenderer::new);
+    }
+
+    /** The half shaft out of a Combustion Engine's back (Flywheel off). */
+    public static class EngineShaftRenderer extends KineticBlockEntityRenderer<CombustionEngineBlockEntity> {
+
+        public EngineShaftRenderer(BlockEntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override
+        protected SuperByteBuffer getRotatedModel(CombustionEngineBlockEntity be, BlockState state) {
+            // Create's SHAFT_HALF model points south; turn it to the back face.
+            return CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state,
+                state.getValue(CombustionEngineBlock.FACING).getOpposite());
+        }
+    }
+
+    /** The Treadwheel's drum (Flywheel off). */
+    public static class TreadwheelRenderer extends KineticBlockEntityRenderer<TreadwheelBlockEntity> {
+
+        public TreadwheelRenderer(BlockEntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override
+        protected SuperByteBuffer getRotatedModel(TreadwheelBlockEntity be, BlockState state) {
+            Axis axis = state.getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS);
+            return CachedBuffers.partial(axis == Axis.X ? TREADWHEEL_DRUM_X : TREADWHEEL_DRUM_Z, state);
+        }
     }
 
     /** Flywheel visuals (the normal path), and which casing sides join up with their neighbours. */
@@ -82,6 +135,19 @@ public final class KineticClient {
             .apply();
         SimpleBlockEntityVisualizer.builder(KineticTier.STEEL_ENCASED_LARGE_COGWHEEL_BE.get())
             .factory(EncasedCogVisual::large)
+            .skipVanillaRender(be -> true)
+            .apply();
+
+        // Combustion Engines: the half shaft out of the back, turned from Create's south-pointing model.
+        for (var type : java.util.List.of(KineticTier.COMBUSTION_ENGINE_BE, KineticTier.COMPRESSED_COMBUSTION_ENGINE_BE))
+            SimpleBlockEntityVisualizer.builder(type.get())
+                .factory(OrientedRotatingVisual.backHorizontal(AllPartialModels.SHAFT_HALF))
+                .skipVanillaRender(be -> true)
+                .apply();
+        // Treadwheel: the Z-aligned drum model, turned to the block's axis.
+        SimpleBlockEntityVisualizer.builder(KineticTier.TREADWHEEL_BE.get())
+            .factory((context, be, partialTick) -> new SingleAxisRotatingVisual<>(context, be, partialTick,
+                Direction.SOUTH, Models.partial(TREADWHEEL_DRUM_Z)))
             .skipVanillaRender(be -> true)
             .apply();
 

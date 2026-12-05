@@ -134,6 +134,10 @@
     "createevenmorerecipes:steel_casing",
     "createevenmorerecipes:steel_encased_shaft",
     "createevenmorerecipes:steel_encased_cogwheel",
-    "createevenmorerecipes:steel_encased_large_cogwheel"
+    "createevenmorerecipes:steel_encased_large_cogwheel",
+    "createevenmorerecipes:combustion_engine",
+    "createevenmorerecipes:compressed_combustion_engine",
+    "createevenmorerecipes:steel_sail",
+    "createevenmorerecipes:treadwheel"
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "SMS",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "create:belt_connector"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "M": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:treadwheel"
+  }
+}

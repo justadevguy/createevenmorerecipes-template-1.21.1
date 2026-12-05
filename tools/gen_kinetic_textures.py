@@ -67,12 +67,15 @@ def ramp_slice(ramp, lo, hi, stops=6):
 STEEL = ramp_from_image(ASSETS / "item/steel_sheet.png")
 # The dark half of it: the casing's inset panel, a mechanism's bolt.
 GUNMETAL = ramp_slice(STEEL, 0.0, 0.55)
+# Dark ember red, for the Compressed Combustion Engine (the Blazesteel look: a dark crimson body).
+EMBER = [(0.0, (22, 9, 9)), (0.35, (58, 20, 18)), (0.7, (104, 34, 28)), (1.0, (168, 66, 50))]
 
 
 class Texture:
     """One output: `source` (jar path), the output path under textures/, and the ramps.
 
     warm: ramp for saturated pixels (wood, brass); neutral: ramp for grey ones. Leave neutral out to use one ramp.
+    warm=None (with a neutral ramp) keeps the saturated pixels as they are, e.g. a furnace's flames.
     """
 
     def __init__(self, out, source, warm, neutral=None):
@@ -106,9 +109,13 @@ def recolour(img, warm, neutral=None):
                 px[x, y] = (0, 0, 0, 0)
                 continue
             key = is_warm(p) if neutral else True
+            if (warm if key else neutral) is None:
+                px[x, y] = p
+                continue
             lo, hi = ranges[key]
             t = (luminance(p) - lo) / ((hi - lo) or 1.0)
-            px[x, y] = ramp_colour(warm if key else neutral, t) + (p[3],)
+            ramp = warm if key else neutral
+            px[x, y] = ramp_colour(ramp, t) + (p[3],)
     return out
 
 
@@ -133,7 +140,19 @@ TEXTURES = [
     # The shaft hole seen at the open ends of an encased shaft or cogwheel, and the casing's end grain.
     Texture("block/steel_casing_opening.png", "create:assets/create/textures/block/gearbox.png", GUNMETAL, STEEL),
     Texture("block/steel_casing_end.png", "assets/minecraft/textures/block/stripped_spruce_log_top.png", GUNMETAL),
+    # Steel Sail: Create's canvas in steel over a gunmetal frame.
+    Texture("block/steel_sail_canvas.png", "create:assets/create/textures/block/sail/canvas_white.png", STEEL),
+    Texture("block/steel_sail_frame.png", "create:assets/create/textures/block/sail/frame.png", GUNMETAL),
 ]
+
+# Combustion Engines: a furnace and a blast furnace in steel (Compressed: dark ember). The lit front keeps the flames.
+for prefix, body in (("combustion_engine", STEEL), ("compressed_combustion_engine", EMBER)):
+    TEXTURES += [
+        Texture("block/%s_front.png" % prefix, "assets/minecraft/textures/block/furnace_front.png", body),
+        Texture("block/%s_front_lit.png" % prefix, "assets/minecraft/textures/block/furnace_front_on.png", None, body),
+        Texture("block/%s_side.png" % prefix, "assets/minecraft/textures/block/blast_furnace_side.png", body),
+        Texture("block/%s_top.png" % prefix, "assets/minecraft/textures/block/blast_furnace_top.png", body),
+    ]
 
 
 def main():

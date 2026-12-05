@@ -7,7 +7,14 @@ import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.ITEMS;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
+import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlock;
+import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -15,6 +22,9 @@ import com.simibubi.create.content.kinetics.simpleRelays.SimpleKineticBlockEntit
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
@@ -22,6 +32,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -89,6 +100,56 @@ public final class KineticTier {
                 (pos, state) -> new SimpleKineticBlockEntity(KineticTier.STEEL_ENCASED_LARGE_COGWHEEL_BE.get(), pos, state),
                 STEEL_ENCASED_LARGE_COGWHEEL.get()).build(null));
 
+    // ---- Combustion Engines (kinetic/combustion) ------------------------------------------------------------------
+
+    /** Items that burn as blaze fuel in a Combustion Engine (64 RPM instead of 32). Molten Blaze is the fluid one. */
+    public static final TagKey<Item> BLAZE_FUELS =
+        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "blaze_fuels"));
+
+    private static BlockBehaviour.Properties engine(MapColor colour) {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(colour).noOcclusion()
+            .lightLevel(state -> state.getValue(CombustionEngineBlock.LIT) ? 13 : 0);
+    }
+
+    public static final DeferredBlock<CombustionEngineBlock> COMBUSTION_ENGINE = BLOCKS.registerBlock(
+        "combustion_engine", p -> new CombustionEngineBlock(p, false), engine(MapColor.COLOR_GRAY));
+    public static final DeferredItem<BlockItem> COMBUSTION_ENGINE_ITEM = ITEMS.registerSimpleBlockItem(COMBUSTION_ENGINE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CombustionEngineBlockEntity>> COMBUSTION_ENGINE_BE =
+        BLOCK_ENTITY_TYPES.register("combustion_engine",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new CombustionEngineBlockEntity(KineticTier.COMBUSTION_ENGINE_BE.get(), pos, state, false),
+                COMBUSTION_ENGINE.get()).build(null));
+
+    public static final DeferredBlock<CombustionEngineBlock> COMPRESSED_COMBUSTION_ENGINE = BLOCKS.registerBlock(
+        "compressed_combustion_engine", p -> new CombustionEngineBlock(p, true), engine(MapColor.COLOR_RED));
+    public static final DeferredItem<BlockItem> COMPRESSED_COMBUSTION_ENGINE_ITEM =
+        ITEMS.registerSimpleBlockItem(COMPRESSED_COMBUSTION_ENGINE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CombustionEngineBlockEntity>> COMPRESSED_COMBUSTION_ENGINE_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_combustion_engine",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new CombustionEngineBlockEntity(KineticTier.COMPRESSED_COMBUSTION_ENGINE_BE.get(), pos, state, true),
+                COMPRESSED_COMBUSTION_ENGINE.get()).build(null));
+
+    // ---- Steel Sails ----------------------------------------------------------------------------------------------
+
+    /** A sail that counts as 2 on a windmill (BearingContraptionSteelSailMixin); in the create:windmill_sails tag. */
+    public static final DeferredBlock<SteelSailBlock> STEEL_SAIL = BLOCKS.registerBlock(
+        "steel_sail", SteelSailBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY).strength(2f, 6f).noOcclusion());
+    public static final DeferredItem<BlockItem> STEEL_SAIL_ITEM = ITEMS.registerSimpleBlockItem(STEEL_SAIL);
+
+    // ---- Treadwheel -----------------------------------------------------------------------------------------------
+
+    public static final DeferredBlock<TreadwheelBlock> TREADWHEEL = BLOCKS.registerBlock(
+        "treadwheel", TreadwheelBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_PLANKS).mapColor(MapColor.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> TREADWHEEL_ITEM = ITEMS.registerSimpleBlockItem(TREADWHEEL);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TreadwheelBlockEntity>> TREADWHEEL_BE =
+        BLOCK_ENTITY_TYPES.register("treadwheel",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new TreadwheelBlockEntity(KineticTier.TREADWHEEL_BE.get(), pos, state),
+                TREADWHEEL.get()).build(null));
+
     private KineticTier() {}
 
     /** Called from the mod constructor: loading the class adds the tier's entries to our registers. */
@@ -103,9 +164,26 @@ public final class KineticTier {
         EncasingRegistry.addVariant(AllBlocks.SHAFT.get(), STEEL_ENCASED_SHAFT.get());
         EncasingRegistry.addVariant(AllBlocks.COGWHEEL.get(), STEEL_ENCASED_COGWHEEL.get());
         EncasingRegistry.addVariant(AllBlocks.LARGE_COGWHEEL.get(), STEEL_ENCASED_LARGE_COGWHEEL.get());
+
+        // Generators: capacity per RPM, and the RPM the item tooltips show (up to 64 with blaze fuel).
+        BlockStressValues.CAPACITIES.register(COMBUSTION_ENGINE.get(), () -> CombustionEngineBlockEntity.CAPACITY);
+        BlockStressValues.CAPACITIES.register(COMPRESSED_COMBUSTION_ENGINE.get(),
+            () -> CombustionEngineBlockEntity.CAPACITY * CompressedMachine.STRESS_MULTIPLIER);
+        BlockStressValues.RPM.register(COMBUSTION_ENGINE.get(), new BlockStressValues.GeneratedRpm(CombustionEngineBlockEntity.BLAZE_RPM, true));
+        BlockStressValues.RPM.register(COMPRESSED_COMBUSTION_ENGINE.get(),
+            new BlockStressValues.GeneratedRpm(CombustionEngineBlockEntity.BLAZE_RPM, true));
+        // Treadwheel: the medium size's capacity per RPM (the real value depends on the walker, see the block entity).
+        BlockStressValues.CAPACITIES.register(TREADWHEEL.get(),
+            () -> TreadwheelBlockEntity.CAPACITY[2] / (double) TreadwheelBlockEntity.RPM);
+        BlockStressValues.RPM.register(TREADWHEEL.get(), new BlockStressValues.GeneratedRpm(TreadwheelBlockEntity.RPM, true));
     }
 
-    public static void registerCapabilities(RegisterCapabilitiesEvent event) {}
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        for (BlockEntityType<CombustionEngineBlockEntity> type : List.of(COMBUSTION_ENGINE_BE.get(), COMPRESSED_COMBUSTION_ENGINE_BE.get())) {
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler());
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
+        }
+    }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>();
@@ -114,6 +192,10 @@ public final class KineticTier {
         items.add(STEEL_ENCASED_SHAFT_ITEM);
         items.add(STEEL_ENCASED_COGWHEEL_ITEM);
         items.add(STEEL_ENCASED_LARGE_COGWHEEL_ITEM);
+        items.add(COMBUSTION_ENGINE_ITEM);
+        items.add(COMPRESSED_COMBUSTION_ENGINE_ITEM);
+        items.add(STEEL_SAIL_ITEM);
+        items.add(TREADWHEEL_ITEM);
         return items;
     }
 }

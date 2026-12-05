@@ -1,0 +1,434 @@
+package com.more_recipes.even_more_recipes.kinetic.combustion;
+
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.kinetic.KineticTier;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.foundation.item.ItemHelper;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+/**
+ * The Combustion Engine and the Compressed Combustion Engine: a generator that burns fuel and needs no boiler.
+ * <p>
+ * Fuel is one item slot (anything with a furnace burn time) and one tank (lava or Molten Blaze). Items go first.
+ * Every fuel unit burns for a quarter of its furnace time: a unit is one item, or {@value #FLUID_UNIT} mB of fluid
+ * (lava 20 burn ticks per mB, Molten Blaze 24). Normal fuel spins the shaft at {@value #NORMAL_RPM} RPM, blaze fuel
+ * (items in {@code #createevenmorerecipes:blaze_fuels}, Molten Blaze) at {@value #BLAZE_RPM} RPM. The RPM is only
+ * chosen when a new unit starts, so it doesn't flap; a redstone signal switches the engine off and pauses the timer.
+ * <p>
+ * The Compressed one is the same class with the {@code compressed} flag (assigned after {@code super()}): 8x the
+ * stress capacity per RPM (set in {@link KineticTier}), 6x as fast a burn, a 32000 mB tank and a 64-item slot.
+ */
+public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine {
+
+    public static final int NORMAL_RPM = 32;
+    public static final int BLAZE_RPM = 64;
+    /** Stress capacity per RPM (128 SU/RPM: 4096 SU at 32 RPM, 8192 SU at 64). The Compressed one has 8x. */
+    public static final double CAPACITY = 128;
+    public static final int TANK_CAPACITY = 4000;
+    public static final int COMPRESSED_TANK_CAPACITY = 32000;
+    public static final int SLOT_LIMIT = 16;
+    public static final int COMPRESSED_SLOT_LIMIT = 64;
+    /** The Compressed engine's burn speed. */
+    public static final int COMPRESSED_BURN_RATE = 6;
+    /** mB of fluid a unit burns. */
+    public static final int FLUID_UNIT = 50;
+    /** Burn ticks (furnace time) per mB of fluid, before the 1/4. A lava bucket is 20000. */
+    public static final int LAVA_BURN_PER_MB = 20;
+    public static final int BLAZE_BURN_PER_MB = 24;
+    /** Blaze Powder has no furnace time of its own: it counts as half a Blaze Rod. */
+    public static final int BLAZE_POWDER_BURN = 1200;
+    /** Items burn for their furnace time divided by this. */
+    public static final int DIVISOR = 4;
+
+    // Assigned after super(): Create's constructor runs before this class's fields exist.
+    private final boolean compressed;
+    private final ItemStackHandler fuelSlot;
+    private final FluidTank tank;
+    private final IItemHandler itemHandler;
+    private final IFluidHandler fluidHandler;
+
+    /** Burn ticks left in the current unit (in engine ticks: the Compressed engine uses up 6 per tick). */
+    private int burnTime;
+    /** The RPM of the current unit (0 while nothing is burning). */
+    private int unitRpm;
+    private boolean powered;
+    private boolean dirty;
+
+    public CombustionEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+        super(type, pos, state);
+        this.compressed = compressed;
+        fuelSlot = new ItemStackHandler(1) {
+            @Override
+            public int getSlotLimit(int slot) {
+                return CombustionEngineBlockEntity.this.compressed ? COMPRESSED_SLOT_LIMIT : SLOT_LIMIT;
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return isFuel(stack);
+            }
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                dirty = true;
+                setChanged();
+            }
+        };
+        tank = new FluidTank(compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY, CombustionEngineBlockEntity::isFluidFuel) {
+            @Override
+            protected void onContentsChanged() {
+                dirty = true;
+                setChanged();
+            }
+        };
+        itemHandler = new InsertOnlyItems();
+        fluidHandler = new FillOnlyTank();
+    }
+
+    // ---- Fuels ------------------------------------------------------------------------------------------------
+
+    /** Furnace burn ticks of an item, before the 1/4 (0 if it is no fuel). Lava buckets are not item fuel. */
+    public static int itemBurn(ItemStack stack) {
+        if (stack.isEmpty() || stack.is(Items.LAVA_BUCKET))
+            return 0;
+        int burn = stack.getBurnTime(RecipeType.SMELTING);
+        if (burn <= 0 && stack.is(KineticTier.BLAZE_FUELS))
+            burn = BLAZE_POWDER_BURN;
+        return burn;
+    }
+
+    public static boolean isFuel(ItemStack stack) {
+        return itemBurn(stack) / DIVISOR > 0;
+    }
+
+    public static boolean isBlaze(ItemStack stack) {
+        return stack.is(KineticTier.BLAZE_FUELS);
+    }
+
+    public static boolean isFluidFuel(FluidStack stack) {
+        return stack.getFluid() == Fluids.LAVA || stack.getFluid() == Blazesteel.MOLTEN_BLAZE.source().get();
+    }
+
+    private static boolean isBlazeFluid(FluidStack stack) {
+        return stack.getFluid() == Blazesteel.MOLTEN_BLAZE.source().get();
+    }
+
+    private static int fluidBurnPerMb(FluidStack stack) {
+        return isBlazeFluid(stack) ? BLAZE_BURN_PER_MB : LAVA_BURN_PER_MB;
+    }
+
+    // ---- State ------------------------------------------------------------------------------------------------
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
+    }
+
+    public ItemStackHandler fuelSlot() {
+        return fuelSlot;
+    }
+
+    public FluidTank tank() {
+        return tank;
+    }
+
+    public IItemHandler itemHandler() {
+        return itemHandler;
+    }
+
+    public IFluidHandler fluidHandler() {
+        return fluidHandler;
+    }
+
+    public boolean isBurning() {
+        return burnTime > 0;
+    }
+
+    public boolean isPowered() {
+        return powered;
+    }
+
+    /** 0 = nothing burning, 1 = normal fuel, 2 = blaze fuel (what the current unit burns). */
+    public int fuelKind() {
+        return burnTime <= 0 ? 0 : unitRpm >= BLAZE_RPM ? 2 : 1;
+    }
+
+    /** The RPM the engine currently drives its shaft at: 0 when out of fuel or switched off. */
+    public int currentRpm() {
+        return burnTime > 0 && !powered ? unitRpm : 0;
+    }
+
+    @Override
+    public float getGeneratedSpeed() {
+        if (!(getBlockState().getBlock() instanceof CombustionEngineBlock))
+            return 0;
+        return convertToDirection(currentRpm(), getBlockState().getValue(CombustionEngineBlock.FACING));
+    }
+
+    /** Remaining burn time in seconds of the current unit plus everything queued in the slot and the tank. */
+    public float remainingSeconds() {
+        long ticks = Math.max(burnTime, 0);
+        ItemStack stack = fuelSlot.getStackInSlot(0);
+        if (!stack.isEmpty())
+            ticks += (long) stack.getCount() * (itemBurn(stack) / DIVISOR);
+        if (!tank.isEmpty())
+            ticks += (long) tank.getFluidAmount() * fluidBurnPerMb(tank.getFluid()) / DIVISOR;
+        return ticks / (float) (compressed ? COMPRESSED_BURN_RATE : 1) / 20f;
+    }
+
+    @Override
+    public void initialize() {
+        super.initialize();
+        if (!hasSource() || getGeneratedSpeed() > getTheoreticalSpeed())
+            updateGeneratedRotation();
+    }
+
+    // ---- Burning ----------------------------------------------------------------------------------------------
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level == null || level.isClientSide)
+            return;
+
+        boolean nowPowered = level.hasNeighborSignal(worldPosition);
+        boolean changed = nowPowered != powered;
+        powered = nowPowered;
+
+        if (!powered) {
+            if (burnTime > 0) {
+                burnTime -= compressed ? COMPRESSED_BURN_RATE : 1;
+                if (burnTime <= 0) {
+                    burnTime = 0;
+                    unitRpm = 0;
+                    changed = true;
+                }
+            }
+            if (burnTime <= 0 && startUnit())
+                changed = true;
+        }
+
+        BlockState state = getBlockState();
+        boolean lit = burnTime > 0 && !powered;
+        if (state.getBlock() instanceof CombustionEngineBlock && state.getValue(CombustionEngineBlock.LIT) != lit)
+            level.setBlock(worldPosition, state.setValue(CombustionEngineBlock.LIT, lit), Block.UPDATE_ALL);
+
+        if (changed)
+            updateGeneratedRotation();
+        if (dirty && level.getGameTime() % 5 == 0) {
+            dirty = false;
+            sendData();
+        }
+    }
+
+    /** Starts the next fuel unit (items first, then fluid). Returns whether one started. */
+    private boolean startUnit() {
+        ItemStack stack = fuelSlot.getStackInSlot(0);
+        if (!stack.isEmpty()) {
+            if (isFuel(stack)) {
+                int rpm = isBlaze(stack) ? BLAZE_RPM : NORMAL_RPM;
+                int ticks = itemBurn(stack) / DIVISOR;
+                ItemStack remainder = stack.getCraftingRemainingItem();
+                stack = stack.copy();
+                stack.shrink(1);
+                fuelSlot.setStackInSlot(0, stack);
+                if (!remainder.isEmpty())
+                    giveBackRemainder(remainder);
+                begin(ticks, rpm);
+                return true;
+            }
+            // Something that isn't fuel (a remainder left by an earlier unit) would jam the slot.
+            Block.popResource(level, worldPosition, stack);
+            fuelSlot.setStackInSlot(0, ItemStack.EMPTY);
+        }
+        if (!tank.isEmpty() && isFluidFuel(tank.getFluid())) {
+            FluidStack fluid = tank.getFluid();
+            int mb = Math.min(FLUID_UNIT, fluid.getAmount());
+            int ticks = Math.max(1, mb * fluidBurnPerMb(fluid) / DIVISOR);
+            int rpm = isBlazeFluid(fluid) ? BLAZE_RPM : NORMAL_RPM;
+            tank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
+            begin(ticks, rpm);
+            return true;
+        }
+        return false;
+    }
+
+    private void begin(int ticks, int rpm) {
+        burnTime = ticks;
+        unitRpm = rpm;
+        dirty = true;
+        setChanged();
+    }
+
+    /** An empty bucket and the like: back into the slot if it fits, otherwise dropped. */
+    private void giveBackRemainder(ItemStack remainder) {
+        ItemStack inSlot = fuelSlot.getStackInSlot(0);
+        if (inSlot.isEmpty()) {
+            fuelSlot.setStackInSlot(0, remainder);
+        } else if (ItemStack.isSameItemSameComponents(inSlot, remainder)
+            && inSlot.getCount() + remainder.getCount() <= Math.min(fuelSlot.getSlotLimit(0), inSlot.getMaxStackSize())) {
+            inSlot.grow(remainder.getCount());
+            fuelSlot.setStackInSlot(0, inSlot);
+        } else {
+            Block.popResource(level, worldPosition, remainder);
+        }
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        invalidateCapabilities();
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        ItemHelper.dropContents(level, worldPosition, fuelSlot);
+    }
+
+    @Override
+    public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        compound.put("Fuel", fuelSlot.serializeNBT(registries));
+        compound.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        compound.putInt("BurnTime", burnTime);
+        compound.putInt("UnitRpm", unitRpm);
+        compound.putBoolean("Powered", powered);
+        super.write(compound, registries, clientPacket);
+    }
+
+    @Override
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        fuelSlot.deserializeNBT(registries, compound.getCompound("Fuel"));
+        tank.readFromNBT(registries, compound.getCompound("Tank"));
+        burnTime = compound.getInt("BurnTime");
+        unitRpm = compound.getInt("UnitRpm");
+        powered = compound.getBoolean("Powered");
+        super.read(compound, registries, clientPacket);
+    }
+
+    // ---- Goggles ----------------------------------------------------------------------------------------------
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        String kind = switch (fuelKind()) {
+            case 2 -> "blaze";
+            case 1 -> "normal";
+            default -> "none";
+        };
+        ChatFormatting colour = fuelKind() == 2 ? ChatFormatting.GOLD : fuelKind() == 1 ? ChatFormatting.YELLOW : ChatFormatting.GRAY;
+        tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.fuel",
+            Component.translatable("createevenmorerecipes.combustion.fuel." + kind).withStyle(colour)), ChatFormatting.GRAY));
+        if (powered)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.switched_off"), ChatFormatting.RED));
+        float seconds = remainingSeconds();
+        if (seconds > 0)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.burn_time",
+                Component.literal(Math.round(seconds) + "s").withStyle(ChatFormatting.AQUA)), ChatFormatting.GRAY));
+        ItemStack stack = fuelSlot.getStackInSlot(0);
+        tooltip.add(line(Component.translatable("createevenmorerecipes.combustion.slot",
+            stack.isEmpty() ? Component.translatable("createevenmorerecipes.combustion.empty").withStyle(ChatFormatting.DARK_GRAY)
+                : Component.literal(stack.getCount() + "x ").append(stack.getHoverName()).withStyle(ChatFormatting.AQUA)),
+            ChatFormatting.GRAY));
+        containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        return true;
+    }
+
+    private static Component line(Component text, ChatFormatting colour) {
+        return Component.literal("    ").append(text).withStyle(colour);
+    }
+
+    // ---- Capabilities -----------------------------------------------------------------------------------------
+
+    /** Items go in from any side; nothing comes out. */
+    private class InsertOnlyItems implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return 1;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return fuelSlot.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return fuelSlot.insertItem(slot, stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return fuelSlot.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return fuelSlot.isItemValid(slot, stack);
+        }
+    }
+
+    /** Lava and Molten Blaze go in; nothing comes out. */
+    private class FillOnlyTank implements IFluidHandler {
+        @Override
+        public int getTanks() {
+            return 1;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int t) {
+            return tank.getFluid();
+        }
+
+        @Override
+        public int getTankCapacity(int t) {
+            return tank.getCapacity();
+        }
+
+        @Override
+        public boolean isFluidValid(int t, FluidStack stack) {
+            return tank.isFluidValid(stack);
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return tank.fill(resource, action);
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+    }
+}
