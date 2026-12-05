@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/steel_casing",
+    "opening": "createevenmorerecipes:block/steel_casing_opening"
+  }
+}

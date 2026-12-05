@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.workshop.client.WorkshopClient;
 import com.more_recipes.even_more_recipes.thermal.Thermal;
 import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
 import com.more_recipes.even_more_recipes.network.client.NetworkClient;
+import com.more_recipes.even_more_recipes.kinetic.client.KineticClient;
 import com.more_recipes.even_more_recipes.blazesteel.client.BlazesteelClient;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedKineticPartials;
 import com.more_recipes.even_more_recipes.compressed_kinetics.client.CompressedMillstoneRenderer;
@@ -78,6 +79,8 @@ public class CreateEvenMoreRecipesClient {
         OreProcessingClient.register(modEventBus);
         // Blazesteel: Molten Blaze's tinted fluid textures
         BlazesteelClient.register(modEventBus);
+        // Kinetic tier: Gear Oil's tinted fluid textures
+        KineticClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
 
@@ -93,6 +96,7 @@ public class CreateEvenMoreRecipesClient {
         GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
+        KineticClient.init();
         CentrifugeClient.init();
         // Workshop update: fluids, partials, renderers and visuals of its machines
         WorkshopClient.init(modEventBus);
@@ -112,6 +116,7 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
+        KineticClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
         FlotationClient.registerRenderers(event);
         AutoclaveClient.registerRenderers(event);
@@ -166,6 +171,7 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
+        KineticClient.registerVisuals(event);
         CentrifugeClient.registerVisuals();
         AutoclaveClient.registerVisuals();
 

@@ -12,6 +12,8 @@
     "createevenmorerecipes:compressed_parallel_deployer",
     "createevenmorerecipes:parallel_trip_hammer",
     "createevenmorerecipes:routed_trip_hammer",
-    "createevenmorerecipes:compressed_parallel_trip_hammer"
+    "createevenmorerecipes:compressed_parallel_trip_hammer",
+    "createevenmorerecipes:kinetic_transmitter",
+    "createevenmorerecipes:kinetic_receiver"
   ]
 }

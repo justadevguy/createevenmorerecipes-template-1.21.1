@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_drill",
+      "components": {
+        "createevenmorerecipes:drill_enchantment": {
+          "kind": "silk_touch",
+          "level": 1
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.silk_drill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.silk_drill.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/steel_drill",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_drill",
+            "components": {
+              "createevenmorerecipes:drill_enchantment": {
+                "kind": "silk_touch",
+                "level": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

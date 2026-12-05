@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "axis=x,powered=false": {
+      "model": "createevenmorerecipes:block/ratio_gearbox",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,powered=true": {
+      "model": "createevenmorerecipes:block/ratio_gearbox_powered",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,powered=false": {
+      "model": "createevenmorerecipes:block/ratio_gearbox"
+    },
+    "axis=y,powered=true": {
+      "model": "createevenmorerecipes:block/ratio_gearbox_powered"
+    },
+    "axis=z,powered=false": {
+      "model": "createevenmorerecipes:block/ratio_gearbox",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,powered=true": {
+      "model": "createevenmorerecipes:block/ratio_gearbox_powered",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

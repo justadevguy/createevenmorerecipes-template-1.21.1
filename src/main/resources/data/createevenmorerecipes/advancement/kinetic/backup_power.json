@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flywheel_accumulator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.backup_power.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.backup_power.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/accumulator",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

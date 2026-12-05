@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/gantry_carriage/wheels",
+  "textures": {
+    "3": "createevenmorerecipes:block/steel_gantry_cogwheel",
+    "particle": "createevenmorerecipes:block/steel_casing"
+  }
+}

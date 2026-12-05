@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/mechanical_saw/horizontal",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "gearbox_top": "createevenmorerecipes:block/steel_gearbox_top",
+    "gearbox": "createevenmorerecipes:block/steel_casing_opening",
+    "andesite_casing_short": "createevenmorerecipes:block/steel_casing_short",
+    "slit": "createevenmorerecipes:block/steel_saw_top_no_slot",
+    "encased_belt": "createevenmorerecipes:block/steel_encased_chain_drive",
+    "particle": "createevenmorerecipes:block/steel_gearbox_top"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "variants": {
+    "axis=x,charge=0": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,charge=1": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,charge=2": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,charge=3": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,charge=4": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,charge=0": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame"
+    },
+    "axis=y,charge=1": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame"
+    },
+    "axis=y,charge=2": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame"
+    },
+    "axis=y,charge=3": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame"
+    },
+    "axis=y,charge=4": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame"
+    },
+    "axis=z,charge=0": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,charge=1": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,charge=2": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,charge=3": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,charge=4": {
+      "model": "createevenmorerecipes:block/clockwork_spring/frame",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

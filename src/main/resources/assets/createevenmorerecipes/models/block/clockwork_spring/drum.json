@@ -1,0 +1,228 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "particle": "createevenmorerecipes:block/clockwork_spring_coil",
+    "coil": "createevenmorerecipes:block/clockwork_spring_coil",
+    "end": "createevenmorerecipes:block/clockwork_spring_end"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      },
+      "name": "Shaft"
+    },
+    {
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#end"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#end"
+        }
+      },
+      "name": "Drum"
+    },
+    {
+      "from": [
+        4,
+        3.02,
+        4
+      ],
+      "to": [
+        12,
+        12.98,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            8,
+            13
+          ],
+          "texture": "#coil"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#end"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#end"
+        }
+      },
+      "name": "Drum",
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}
