@@ -1,0 +1,168 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trip_hammer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.master_craftsman.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.master_craftsman.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/root",
+  "criteria": {
+    "seed_oil_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:seed_oil_press"
+          }
+        ]
+      }
+    },
+    "mechanical_loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mechanical_loom"
+          }
+        ]
+      }
+    },
+    "composter_drum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:composter_drum"
+          }
+        ]
+      }
+    },
+    "kinetic_sifter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kinetic_sifter"
+          }
+        ]
+      }
+    },
+    "honey_extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:honey_extractor"
+          }
+        ]
+      }
+    },
+    "mechanical_fisher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mechanical_fisher"
+          }
+        ]
+      }
+    },
+    "andesite_item_vacuum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:andesite_item_vacuum"
+          }
+        ]
+      }
+    },
+    "bellows": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bellows"
+          }
+        ]
+      }
+    },
+    "trip_anvil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trip_anvil"
+          }
+        ]
+      }
+    },
+    "trip_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:trip_hammer"
+          }
+        ]
+      }
+    },
+    "coke_oven_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:coke_oven_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "seed_oil_press"
+    ],
+    [
+      "mechanical_loom"
+    ],
+    [
+      "composter_drum"
+    ],
+    [
+      "kinetic_sifter"
+    ],
+    [
+      "honey_extractor"
+    ],
+    [
+      "mechanical_fisher"
+    ],
+    [
+      "andesite_item_vacuum"
+    ],
+    [
+      "bellows"
+    ],
+    [
+      "trip_anvil"
+    ],
+    [
+      "trip_hammer"
+    ],
+    [
+      "coke_oven_controller"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

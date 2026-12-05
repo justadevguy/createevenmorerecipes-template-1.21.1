@@ -20,6 +20,8 @@ final class WorkshopInfo {
     static void register(IRecipeRegistration registration) {
         registration.addIngredientInfo(new FluidStack(WorkshopFluids.PLANT_OIL.source().get(), 1000), NeoForgeTypes.FLUID_STACK,
             Component.translatable(KEY + "plant_oil"));
+        registration.addIngredientInfo(new FluidStack(WorkshopFluids.CREOSOTE.source().get(), 1000), NeoForgeTypes.FLUID_STACK,
+            Component.translatable(KEY + "creosote"));
         registration.addItemStackInfo(AllBlocks.BLAZE_BURNER.asStack(), Component.translatable(KEY + "burner_fluid_fuel"));
         registration.addItemStackInfo(Bellows.BELLOWS.stack(), Component.translatable(KEY + "bellows"));
     }

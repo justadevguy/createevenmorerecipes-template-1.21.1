@@ -107,6 +107,9 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
     private boolean dirty;
     private Area area;
     private long lastSync;
+    /** Rolls caught since placed, and the first stack of the latest roll (for Display Links). */
+    private long catches;
+    private ItemStack lastCatch = ItemStack.EMPTY;
 
     public FisherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -226,6 +229,16 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
         return Math.min(100, (int) (progress * 100));
     }
 
+    /** Rolls caught since this Fisher was placed. */
+    public long catches() {
+        return catches;
+    }
+
+    /** The first stack of the latest roll (empty before the first catch). */
+    public ItemStack lastCatch() {
+        return lastCatch;
+    }
+
     // ---- Server tick ---------------------------------------------------------------------------------------------
 
     @Override
@@ -312,6 +325,9 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
 
     /** Puts the stacks of a roll into the output; anything that does not fit (a data pack's table) pops out above. */
     private void store(ServerLevel server, List<ItemStack> stacks) {
+        catches++;
+        if (!stacks.isEmpty())
+            lastCatch = stacks.get(0).copy();
         for (ItemStack stack : stacks) {
             ItemStack rest = stack;
             for (int slot = 0; slot < outputInv.getSlots() && !rest.isEmpty(); slot++)
@@ -334,6 +350,9 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putFloat("Progress", progress);
         compound.putBoolean("Stalled", stalled);
+        compound.putLong("Catches", catches);
+        if (!lastCatch.isEmpty())
+            compound.put("LastCatch", lastCatch.save(registries));
         compound.put("Bait", baitInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
         compound.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
@@ -344,6 +363,9 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         progress = compound.getFloat("Progress");
         stalled = compound.getBoolean("Stalled");
+        catches = compound.getLong("Catches");
+        lastCatch = compound.contains("LastCatch") ? ItemStack.parseOptional(registries, compound.getCompound("LastCatch"))
+            : ItemStack.EMPTY;
         baitInv.deserializeNBT(registries, compound.getCompound("Bait"));
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
         tank.readFromNBT(registries, compound.getCompound("Tank"));

@@ -296,9 +296,9 @@ def recipes():
               "coke_oven_valve")
     shaped("compressed_coke_oven_bricks", ["BBB", "BSB", "BBB"],
            {"B": item(MOD + ":coke_oven_bricks"), "S": item(MOD + ":steel_sheet_block")}, "compressed_coke_oven_bricks", 8)
-    shaped("compressed_coke_oven_controller", ["SSS", "BXB"],
+    shaped("compressed_coke_oven_controller", ["SSS", "BXB", "G G"],
            {"S": item(MOD + ":steel_sheet_block"), "B": item(MOD + ":compressed_coke_oven_bricks"),
-            "X": item(MOD + ":coke_oven_controller")}, "compressed_coke_oven_controller")
+            "X": item(MOD + ":coke_oven_controller"), "G": item(MOD + ":steel_gear")}, "compressed_coke_oven_controller")
     shapeless("compressed_coke_oven_valve", [item(MOD + ":coke_oven_valve"), item(MOD + ":compressed_coke_oven_bricks"),
                                              item(MOD + ":steel_sheet_block")], "compressed_coke_oven_valve")
     # Coke.
