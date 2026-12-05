@@ -22,6 +22,9 @@ public final class WorkshopPonderTags {
     public static final String[] WORKSHOP_ITEMS = {
         // A. Oil and fuel
         "seed_oil_press", "compressed_seed_oil_press",
+        "bellows", "coke_oven_controller", "coke_oven_bricks", "coke_oven_valve", "coke", "coke_block",
+        "compressed_coke_oven_controller", "compressed_coke_oven_bricks", "compressed_coke_oven_valve",
+        "treated_planks", "treated_stairs", "treated_slab", "treated_fence", "treated_fence_gate", "treated_wood_casing",
         // B. Textiles and farming
         // C. Metalwork
         // D. Collection
@@ -53,6 +56,26 @@ public final class WorkshopPonderTags {
         helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
             .add(KineticPonder.id("seed_oil_press"))
             .add(KineticPonder.id("compressed_seed_oil_press"));
+        helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
+            .add(KineticPonder.id("bellows"));
+        helper.addToTag(AllCreatePonderTags.FLUIDS)
+            .add(KineticPonder.id("coke_oven_valve"))
+            .add(KineticPonder.id("compressed_coke_oven_valve"));
+        helper.addToTag(AllCreatePonderTags.ARM_TARGETS)
+            .add(KineticPonder.id("coke_oven_controller"))
+            .add(KineticPonder.id("coke_oven_valve"))
+            .add(KineticPonder.id("compressed_coke_oven_controller"))
+            .add(KineticPonder.id("compressed_coke_oven_valve"));
+        helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
+            .add(KineticPonder.id("coke_oven_controller"))
+            .add(KineticPonder.id("compressed_coke_oven_controller"));
+        helper.addToTag(AllCreatePonderTags.DECORATION)
+            .add(KineticPonder.id("treated_planks"))
+            .add(KineticPonder.id("treated_stairs"))
+            .add(KineticPonder.id("treated_slab"))
+            .add(KineticPonder.id("treated_fence"))
+            .add(KineticPonder.id("treated_fence_gate"))
+            .add(KineticPonder.id("treated_wood_casing"));
         // B. Textiles and farming
         // C. Metalwork
         // D. Collection

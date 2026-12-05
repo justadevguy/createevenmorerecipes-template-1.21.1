@@ -38,6 +38,19 @@ public final class WorkshopPonderScenes {
         // ---- A. Oil and fuel (OilScenes) ----
         helper.forComponents(id("seed_oil_press"), id("compressed_seed_oil_press"))
             .addStoryBoard("seed_oil_press", OilScenes::seedOilPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(create("blaze_burner"), id("seed_oil_press"), id("composter_drum"))
+            .addStoryBoard("blaze_burner_liquid_fuel", OilScenes::blazeBurnerLiquidFuel, tag);
+        helper.forComponents(id("bellows"), vanilla("furnace"), vanilla("blast_furnace"), vanilla("smoker"), vanilla("campfire"))
+            .addStoryBoard("bellows", OilScenes::bellows, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("coke_oven_controller"), id("coke_oven_bricks"), id("coke_oven_valve"), id("coke"),
+                id("coke_block"))
+            .addStoryBoard("coke_oven", OilScenes::cokeOven, tag);
+        helper.forComponents(id("compressed_coke_oven_controller"), id("compressed_coke_oven_bricks"),
+                id("compressed_coke_oven_valve"))
+            .addStoryBoard("compressed_coke_oven", OilScenes::compressedCokeOven, tag);
+        helper.forComponents(id("treated_planks"), id("treated_stairs"), id("treated_slab"), id("treated_fence"),
+                id("treated_fence_gate"), id("treated_wood_casing"))
+            .addStoryBoard("treated_wood", OilScenes::treatedWood, tag);
 
         // ---- B. Textiles and farming (FarmScenes) ----
 
