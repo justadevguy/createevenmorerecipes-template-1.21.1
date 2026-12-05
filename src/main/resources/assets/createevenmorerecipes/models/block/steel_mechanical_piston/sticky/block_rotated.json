@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/steel_mechanical_piston/normal/block_rotated",
+  "textures": {
+    "5": "minecraft:block/piston_top_sticky"
+  }
+}

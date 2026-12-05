@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/steel_rope_pulley/block",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/steel_rope_pulley/block"
+    }
+  }
+}

@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "createevenmorerecipes:advanced_redstone_link",
-    "createevenmorerecipes:steel_mechanical_bearing"
+    "createevenmorerecipes:steel_mechanical_bearing",
+    "createevenmorerecipes:steel_mechanical_piston",
+    "createevenmorerecipes:sticky_steel_mechanical_piston",
+    "createevenmorerecipes:steel_rope_pulley"
   ]
 }

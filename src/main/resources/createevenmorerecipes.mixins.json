@@ -67,7 +67,15 @@
     "SteamEngineBlockEntityMixin",
     "SuperGlueHandlerMixin",
     "TadpoleAccessor",
-    "TrainStationFrogportTargetMixin"
+    "TrainStationFrogportTargetMixin",
+    "MechanicalPistonBlockSteelMixin",
+    "PistonContraptionSteelMixin",
+    "PistonPartSteelMixin",
+    "SuperGlueEntitySteelMoversMixin",
+    "PulleyBlockEntitySteelMixin",
+    "GantryShaftBlockEntitySteelMixin",
+    "GantryContraptionSteelMixin",
+    "GantryContraptionEntitySteelMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",
