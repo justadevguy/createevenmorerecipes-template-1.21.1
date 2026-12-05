@@ -25,6 +25,7 @@ public final class WorkshopJEI {
     /** Info pages and extra recipes (none yet). */
     static void registerRecipes(IRecipeRegistration registration) {
         WorkshopInfo.register(registration);
+        VacuumInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */
