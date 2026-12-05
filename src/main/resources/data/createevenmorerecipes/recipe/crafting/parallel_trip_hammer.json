@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:trip_hammer"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parallel_trip_hammer"
+  }
+}

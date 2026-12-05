@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/trip_hammer/head",
+  "textures": {
+    "pole": "createevenmorerecipes:block/compressed_trip_hammer/pole",
+    "collar": "createevenmorerecipes:block/compressed_trip_hammer/top",
+    "head": "createevenmorerecipes:block/compressed_trip_hammer/head",
+    "face": "createevenmorerecipes:block/compressed_trip_hammer/face",
+    "particle": "createevenmorerecipes:block/compressed_trip_hammer/head"
+  }
+}

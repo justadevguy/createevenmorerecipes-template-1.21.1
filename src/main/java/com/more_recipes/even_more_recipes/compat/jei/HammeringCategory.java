@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.HammerTiers;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.HammeringRecipe;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -38,6 +39,10 @@ public class HammeringCategory extends CreateRecipeCategory<HammeringRecipe> {
             .addTypedRecipes(TripHammers.HAMMERING)
             .catalyst(TripHammers.TRIP_HAMMER::get)
             .catalyst(TripHammers.TRIP_ANVIL::get)
+            .catalyst(HammerTiers.COMPRESSED_TRIP_HAMMER::get)
+            .catalyst(HammerTiers.PARALLEL_TRIP_HAMMER::get)
+            .catalyst(HammerTiers.ROUTED_TRIP_HAMMER::get)
+            .catalyst(HammerTiers.COMPRESSED_PARALLEL_TRIP_HAMMER::get)
             .itemIcon(TripHammers.TRIP_HAMMER.get())
             .emptyBackground(178, 72)
             .build(WorkshopJEI.id("hammering"), HammeringCategory::new);

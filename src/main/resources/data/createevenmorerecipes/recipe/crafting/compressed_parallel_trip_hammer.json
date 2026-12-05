@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:compressed_trip_hammer"
+    },
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:routed_trip_hammer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_parallel_trip_hammer"
+  }
+}

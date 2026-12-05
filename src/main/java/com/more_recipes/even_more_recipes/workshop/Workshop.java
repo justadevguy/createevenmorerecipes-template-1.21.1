@@ -23,6 +23,7 @@ import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.HammerTiers;
 import com.more_recipes.even_more_recipes.workshop.grinding.GrindingWheels;
 
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +70,7 @@ public final class Workshop {
         Fishers.init();
         CokeOvens.init();
         GrindingWheels.init();
+        HammerTiers.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -80,6 +82,7 @@ public final class Workshop {
         TripHammers.register(modEventBus);
         CokeOvens.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
+        HammerTiers.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -104,6 +107,7 @@ public final class Workshop {
         DisplaySource.BY_BLOCK.add(Fishers.COMPRESSED_FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ItemVacuums.ANDESITE.block().get(), VACUUM_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ItemVacuums.BRASS.block().get(), VACUUM_DISPLAY_SOURCE.get());
+        HammerTiers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -118,6 +122,7 @@ public final class Workshop {
         ComposterDrums.registerCapabilities(event);
         Fishers.registerCapabilities(event);
         CokeOvens.registerCapabilities(event);
+        HammerTiers.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -134,6 +139,7 @@ public final class Workshop {
         items.addAll(Fishers.tabItems());
         items.addAll(CokeOvens.tabItems());
         items.addAll(GrindingWheels.tabItems());
+        items.addAll(HammerTiers.tabItems());
         return items;
     }
 }

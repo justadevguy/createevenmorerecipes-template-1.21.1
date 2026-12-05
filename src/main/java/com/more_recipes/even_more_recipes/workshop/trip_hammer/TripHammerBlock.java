@@ -38,8 +38,21 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public class TripHammerBlock extends HorizontalKineticBlock implements IBE<TripHammerBlockEntity> {
 
+    /** The Compressed Trip Hammer: whole stacks per strike, 2x speed, its own block entity type. */
+    protected final boolean compressed;
+
     public TripHammerBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    public TripHammerBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
+    }
+
+    /** Whether a click on {@code face} swaps the held item with the supply slot (the two side faces). */
+    protected boolean isSupplyFace(BlockState state, Direction face) {
+        return face.getAxis().isHorizontal() && face.getAxis() != getRotationAxis(state);
     }
 
     @Override
@@ -71,8 +84,7 @@ public class TripHammerBlock extends HorizontalKineticBlock implements IBE<TripH
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hitResult) {
         Direction face = hitResult.getDirection();
-        if (player.isShiftKeyDown() || !player.mayBuild() || face.getAxis().isVertical()
-            || face.getAxis() == getRotationAxis(state) || AllItems.WRENCH.isIn(stack))
+        if (player.isShiftKeyDown() || !player.mayBuild() || !isSupplyFace(state, face) || AllItems.WRENCH.isIn(stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
@@ -128,7 +140,7 @@ public class TripHammerBlock extends HorizontalKineticBlock implements IBE<TripH
 
     @Override
     public BlockEntityType<? extends TripHammerBlockEntity> getBlockEntityType() {
-        return TripHammers.TRIP_HAMMER_BE.get();
+        return compressed ? HammerTiers.COMPRESSED_TRIP_HAMMER_BE.get() : TripHammers.TRIP_HAMMER_BE.get();
     }
 
     @Override

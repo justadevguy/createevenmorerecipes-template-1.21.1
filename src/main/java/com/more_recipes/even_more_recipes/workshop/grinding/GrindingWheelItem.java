@@ -3,7 +3,7 @@ package com.more_recipes.even_more_recipes.workshop.grinding;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.HammerHeads;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammerBlockEntity;
-import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammerBlock;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -30,9 +30,14 @@ public class GrindingWheelItem extends Item {
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
-        if (!level.getBlockState(context.getClickedPos()).is(TripHammers.TRIP_HAMMER.get()))
+        net.minecraft.core.BlockPos pos = context.getClickedPos();
+        net.minecraft.world.level.block.state.BlockState clicked = level.getBlockState(pos);
+        // A Parallel Trip Hammer's side lane fits the wheel onto its master (it grinds on every lane).
+        if (clicked.getBlock() instanceof com.more_recipes.even_more_recipes.parallel.ParallelPartBlock)
+            pos = com.more_recipes.even_more_recipes.parallel.ParallelPartBlock.masterPos(clicked, pos);
+        if (!(level.getBlockState(pos).getBlock() instanceof TripHammerBlock))
             return InteractionResult.PASS;
-        if (!(level.getBlockEntity(context.getClickedPos()) instanceof TripHammerBlockEntity hammer))
+        if (!(level.getBlockEntity(pos) instanceof TripHammerBlockEntity hammer))
             return InteractionResult.PASS;
         Player player = context.getPlayer();
         if (level.isClientSide)
@@ -45,9 +50,9 @@ public class GrindingWheelItem extends Item {
         hammer.setHead(GrindingWheels.HEAD);
         if (player == null || !player.isCreative())
             stack.shrink(1);
-        level.playSound(null, context.getClickedPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, .8f, 1.2f);
+        level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, .8f, 1.2f);
         if (level instanceof ServerLevel server)
-            FanAdvancements.awardNear(server, Vec3.atCenterOf(context.getClickedPos()), "workshop/grinding_wheel");
+            FanAdvancements.awardNear(server, Vec3.atCenterOf(pos), "workshop/grinding_wheel");
         return InteractionResult.SUCCESS;
     }
 }

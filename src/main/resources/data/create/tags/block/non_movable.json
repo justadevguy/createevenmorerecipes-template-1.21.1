@@ -9,6 +9,9 @@
     "createevenmorerecipes:compressed_parallel_mechanical_mixer",
     "createevenmorerecipes:parallel_deployer",
     "createevenmorerecipes:routed_deployer",
-    "createevenmorerecipes:compressed_parallel_deployer"
+    "createevenmorerecipes:compressed_parallel_deployer",
+    "createevenmorerecipes:parallel_trip_hammer",
+    "createevenmorerecipes:routed_trip_hammer",
+    "createevenmorerecipes:compressed_parallel_trip_hammer"
   ]
 }
