@@ -6,6 +6,8 @@
     "createevenmorerecipes:steel_crucible",
     "createevenmorerecipes:compressed_steel_crucible",
     "createevenmorerecipes:heat_exchanger",
-    "createevenmorerecipes:flare_stack"
+    "createevenmorerecipes:flare_stack",
+    "createevenmorerecipes:cryo_chiller",
+    "createevenmorerecipes:red_hot_steel_sheet"
   ]
 }

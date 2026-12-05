@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:ice"
+    }
+  ],
+  "processing_time": 100
+}

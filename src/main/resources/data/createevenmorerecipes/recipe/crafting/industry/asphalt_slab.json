@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:asphalt"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:asphalt_slab",
+    "count": 6
+  }
+}

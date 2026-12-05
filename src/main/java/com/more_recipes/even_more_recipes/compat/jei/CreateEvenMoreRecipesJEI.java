@@ -150,6 +150,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         WorkshopJEI.addCategories(categories);
         // Industry: Steel Crucible
         categories.add(CrucibleSmeltingCategory.create());
+        // Industry stage 3: Cryo Chiller, Bulk Freezing
+        ChillerJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

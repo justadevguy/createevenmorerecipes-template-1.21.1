@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_hot_steel_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coolant",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_steel_sheet"
+    }
+  ],
+  "processing_time": 100
+}

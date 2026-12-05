@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.industry.client;
 
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.industry.crucible.client.CrucibleClient;
+import com.more_recipes.even_more_recipes.industry.chiller.client.ChillerClient;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 
@@ -25,6 +26,7 @@ public final class IndustryClient {
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+        ChillerClient.init(modEventBus);
 
         // Stage 4: Salvager, Enchantment Extractor
 

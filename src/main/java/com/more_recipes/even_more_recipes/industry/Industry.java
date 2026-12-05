@@ -7,6 +7,9 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.industry.crucible.Crucibles;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangers;
 import com.more_recipes.even_more_recipes.industry.flare.FlareStacks;
+import com.more_recipes.even_more_recipes.freezing.Freezing;
+import com.more_recipes.even_more_recipes.industry.asphalt.Asphalts;
+import com.more_recipes.even_more_recipes.industry.chiller.Chillers;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +48,8 @@ public final class Industry {
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+        Chillers.init();
+        Asphalts.init();
 
         // Stage 4: Salvager, Enchantment Extractor
 
@@ -59,6 +64,7 @@ public final class Industry {
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+        Freezing.register(modEventBus);
 
         // Stage 4: Salvager, Enchantment Extractor
 
@@ -73,6 +79,7 @@ public final class Industry {
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+        Chillers.commonSetup();
 
         // Stage 4: Salvager, Enchantment Extractor
 
@@ -88,6 +95,7 @@ public final class Industry {
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+        Chillers.registerCapabilities(event);
 
         // Stage 4: Salvager, Enchantment Extractor
 
@@ -108,6 +116,8 @@ public final class Industry {
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+        items.addAll(Chillers.tabItems());
+        items.addAll(Asphalts.tabItems());
 
         // Stage 4: Salvager, Enchantment Extractor
 
