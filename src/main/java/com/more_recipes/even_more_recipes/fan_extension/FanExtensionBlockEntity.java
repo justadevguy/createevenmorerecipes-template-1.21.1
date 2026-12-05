@@ -37,7 +37,17 @@ public class FanExtensionBlockEntity extends KineticBlockEntity {
     /** How many times faster the attached fan processes. 1 (no boost) when stopped or overstressed. */
     public int getProcessingMultiplier() {
         float speed = getSpeed(); // getSpeed() is 0 while the network is overstressed
-        return speed == 0 ? 1 : tierFor(speed);
+        return speed == 0 ? 1 : boostFor(tierFor(speed));
+    }
+
+    /** The processing speed-up for a speed tier. The Thermal Fan Extension overrides this (and {@link #stressFor}). */
+    protected int boostFor(int tier) {
+        return tier;
+    }
+
+    /** Stress per RPM for a speed tier. The Thermal Fan Extension overrides this. */
+    protected float stressFor(int tier) {
+        return tier;
     }
 
     public boolean isAttachedToFan() {
@@ -48,7 +58,7 @@ public class FanExtensionBlockEntity extends KineticBlockEntity {
     /** Stress per RPM. Create multiplies this by the current RPM to get the total SU used. */
     @Override
     public float calculateStressApplied() {
-        float impact = tierFor(getTheoreticalSpeed());
+        float impact = stressFor(tierFor(getTheoreticalSpeed()));
         this.lastStressApplied = impact;
         return impact;
     }
@@ -63,7 +73,7 @@ public class FanExtensionBlockEntity extends KineticBlockEntity {
         super.onSpeedChanged(previousSpeed);
         if (level == null || level.isClientSide || !hasNetwork())
             return;
-        if (tierFor(getTheoreticalSpeed()) != lastStressApplied)
+        if (stressFor(tierFor(getTheoreticalSpeed())) != lastStressApplied)
             getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
     }
 

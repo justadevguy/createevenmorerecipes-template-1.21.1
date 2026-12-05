@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "BBBBB",
+    "BBBPP",
+    "PPTPP",
+    "PPEEE",
+    "EEEEE"
+  ],
+  "result": {
+    "count": 8,
+    "id": "create:smart_fluid_pipe"
+  },
+  "show_notification": false
+}

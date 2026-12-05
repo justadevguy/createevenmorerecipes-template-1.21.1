@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_smart_fluid_pipe"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:steel_smart_fluid_pipe"
+  }
+}

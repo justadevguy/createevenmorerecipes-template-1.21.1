@@ -92,6 +92,7 @@
     "createevenmorerecipes:compressed_steel_fluid_valve",
     "createevenmorerecipes:compressed_blazesteel_fluid_valve",
     "createevenmorerecipes:bronze_sheet_block",
+    "createevenmorerecipes:forged_bronze_sheet_block",
     "createevenmorerecipes:steel_sheet_block",
     "createevenmorerecipes:brass_sheet_block",
     "createevenmorerecipes:blazesteel_sheet_block",
@@ -130,6 +131,10 @@
     "createevenmorerecipes:slag_concrete_slab",
     "createevenmorerecipes:slag_concrete_wall",
     "createevenmorerecipes:centrifuge",
-    "createevenmorerecipes:compressed_centrifuge"
+    "createevenmorerecipes:compressed_centrifuge",
+    "createevenmorerecipes:lava_heater",
+    "createevenmorerecipes:burner_controller",
+    "createevenmorerecipes:thermal_fan_extension",
+    "createevenmorerecipes:boiler_monitor"
   ]
 }

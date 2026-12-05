@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "MS ",
     "SXS",
     " S "
   ],
@@ -12,6 +12,9 @@
     },
     "X": {
       "item": "create:crushing_wheel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
     }
   },
   "result": {

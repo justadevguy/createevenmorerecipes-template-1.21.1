@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:forged_bronze_sheet"
+  }
+}

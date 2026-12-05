@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/lava_heater_side",
+    "down": "createevenmorerecipes:block/forged_bronze_sheet_block",
+    "up": "createevenmorerecipes:block/lava_heater_top",
+    "north": "createevenmorerecipes:block/lava_heater_side",
+    "south": "createevenmorerecipes:block/lava_heater_side",
+    "east": "createevenmorerecipes:block/lava_heater_side",
+    "west": "createevenmorerecipes:block/lava_heater_side"
+  }
+}

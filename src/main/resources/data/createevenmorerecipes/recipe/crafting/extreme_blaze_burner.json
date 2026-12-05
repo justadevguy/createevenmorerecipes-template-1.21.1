@@ -4,7 +4,7 @@
   "pattern": [
     "SNS",
     "SBS",
-    "SSS"
+    "SMS"
   ],
   "key": {
     "S": {
@@ -15,6 +15,9 @@
     },
     "B": {
       "item": "create:blaze_burner"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
     }
   },
   "result": {
