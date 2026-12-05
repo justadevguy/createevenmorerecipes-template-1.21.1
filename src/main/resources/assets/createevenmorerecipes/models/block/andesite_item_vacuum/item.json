@@ -905,7 +905,7 @@
         }
       },
       "rotation": {
-        "angle": 30,
+        "angle": 22.5,
         "axis": "x",
         "origin": [
           12,
@@ -983,7 +983,7 @@
         }
       },
       "rotation": {
-        "angle": -30,
+        "angle": -22.5,
         "axis": "x",
         "origin": [
           4,
@@ -1061,7 +1061,7 @@
         }
       },
       "rotation": {
-        "angle": 30,
+        "angle": 22.5,
         "axis": "z",
         "origin": [
           8,
@@ -1139,7 +1139,7 @@
         }
       },
       "rotation": {
-        "angle": -30,
+        "angle": -22.5,
         "axis": "z",
         "origin": [
           8,

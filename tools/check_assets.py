@@ -119,6 +119,15 @@ def main():
             path = own_strict(tex)
             if path is not None and not (ASSETS / "textures" / (path + ".png")).exists():
                 errors.append("%s: texture %s (%s) does not exist" % (rel, key, tex))
+        # Vanilla's model loader rejects these and drops the whole model (only visible in the client log).
+        for i, element in enumerate(data.get("elements") or []):
+            angle = (element.get("rotation") or {}).get("angle")
+            if angle is not None and angle not in (-45, -22.5, 0, 22.5, 45):
+                errors.append("%s: element %d rotation angle %s (only -45/-22.5/0/22.5/45 allowed)" % (rel, i, angle))
+        for context, transform in (data.get("display") or {}).items():
+            for key in ("rotation", "translation", "scale"):
+                if key in (transform or {}) and not (isinstance(transform[key], list) and len(transform[key]) == 3):
+                    errors.append("%s: display.%s.%s must be a [x, y, z] array" % (rel, context, key))
 
     # Loot tables: the items they drop have an item model.
     for loot in sorted((DATA / "loot_table/blocks").glob("*.json")):
