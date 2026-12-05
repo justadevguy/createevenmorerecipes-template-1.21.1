@@ -13,6 +13,7 @@ import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
 
@@ -36,6 +37,7 @@ public final class Workshop {
     public static void init() {
         WorkshopFluids.init();
         OilPresses.init();
+        Sifters.init();
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
@@ -61,6 +63,7 @@ public final class Workshop {
         // Plant Oil: 100 mB keep a Blaze Burner Kindled for 400 ticks.
         BurnerFluidFuel.register(WorkshopFluids.PLANT_OIL.source(), 100, 400);
         OilPresses.commonSetup();
+        Sifters.commonSetup();
         Looms.commonSetup();
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
@@ -74,6 +77,7 @@ public final class Workshop {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         BurnerFluidFuel.registerCapabilities(event);
         OilPresses.registerCapabilities(event);
+        Sifters.registerCapabilities(event);
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
@@ -88,6 +92,7 @@ public final class Workshop {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(OilPresses.tabItems());
+        items.addAll(Sifters.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());

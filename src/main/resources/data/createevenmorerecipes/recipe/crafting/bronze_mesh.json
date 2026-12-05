@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "WWW",
+    "FWF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:bronze_rod"
+    },
+    "W": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bronze_mesh"
+  }
+}

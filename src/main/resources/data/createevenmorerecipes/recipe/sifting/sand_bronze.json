@@ -1,0 +1,39 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "minecraft:sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 2,
+      "chance": 0.7
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.09
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.09
+    }
+  ],
+  "processing_time": 40
+}

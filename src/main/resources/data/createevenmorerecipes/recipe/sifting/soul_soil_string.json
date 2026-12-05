@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/soul_soil"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:string_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.35
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "chance": 0.02
+    }
+  ],
+  "processing_time": 120
+}

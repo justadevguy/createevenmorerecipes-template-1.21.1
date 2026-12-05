@@ -20,6 +20,7 @@ public final class WorkshopJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         categories.add(OilPressingCategory.create());
+        categories.add(SiftingCategory.create());
         categories.add(WeavingCategory.create());
         categories.add(FanDryingCategory.create());
         categories.add(HoneyExtractingCategory.create());
@@ -31,6 +32,7 @@ public final class WorkshopJEI {
     /** Info pages and extra recipes (none yet). */
     static void registerRecipes(IRecipeRegistration registration) {
         WorkshopInfo.register(registration);
+        SifterInfo.register(registration);
         LoomInfo.register(registration);
         HoneyInfo.register(registration);
         VacuumInfo.register(registration);

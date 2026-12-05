@@ -1,0 +1,54 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:netting_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "chance": 0.65
+    },
+    {
+      "id": "minecraft:sand",
+      "chance": 0.35
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:beetroot_seeds",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:melon_seeds",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:pumpkin_seeds",
+      "chance": 0.04
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.07
+    }
+  ],
+  "processing_time": 80
+}
