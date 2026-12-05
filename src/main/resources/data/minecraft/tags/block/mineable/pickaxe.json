@@ -159,6 +159,10 @@
     "createevenmorerecipes:compressed_coke_oven_controller",
     "createevenmorerecipes:coke_oven_valve",
     "createevenmorerecipes:compressed_coke_oven_valve",
-    "createevenmorerecipes:coke_block"
+    "createevenmorerecipes:coke_block",
+    "createevenmorerecipes:compressed_trip_hammer",
+    "createevenmorerecipes:parallel_trip_hammer",
+    "createevenmorerecipes:routed_trip_hammer",
+    "createevenmorerecipes:compressed_parallel_trip_hammer"
   ]
 }

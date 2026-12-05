@@ -13,6 +13,7 @@ import com.more_recipes.even_more_recipes.workshop.oil_press.client.OilPressClie
 import com.more_recipes.even_more_recipes.workshop.sifter.client.SifterClient;
 import com.more_recipes.even_more_recipes.workshop.vacuum.client.VacuumClient;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.client.TripHammerClient;
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.client.HammerTiersClient;
 import com.more_recipes.even_more_recipes.workshop.grinding.client.GrindingClient;
 
 import net.neoforged.bus.api.IEventBus;
@@ -44,6 +45,7 @@ public final class WorkshopClient {
         FisherClient.init();
         CokeOvenClient.init();
         GrindingClient.init();
+        HammerTiersClient.init();
     }
 
     /** The Workshop fluids: the shared slurry textures in their own tint. */
@@ -64,6 +66,7 @@ public final class WorkshopClient {
         ComposterClient.registerRenderers(event);
         FisherClient.registerRenderers(event);
         CokeOvenClient.registerRenderers(event);
+        HammerTiersClient.registerRenderers(event);
     }
 
     /** Moving parts when Flywheel is on. */
@@ -78,5 +81,6 @@ public final class WorkshopClient {
         ComposterClient.registerVisuals();
         FisherClient.registerVisuals();
         CokeOvenClient.registerVisuals();
+        HammerTiersClient.registerVisuals();
     }
 }

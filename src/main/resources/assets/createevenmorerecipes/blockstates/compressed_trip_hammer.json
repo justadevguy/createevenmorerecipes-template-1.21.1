@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_trip_hammer/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_trip_hammer/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_trip_hammer/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_trip_hammer/block",
+      "y": 270
+    }
+  }
+}

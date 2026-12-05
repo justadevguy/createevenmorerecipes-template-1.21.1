@@ -1,0 +1,11 @@
+{
+  "parent": "createevenmorerecipes:block/trip_hammer/item",
+  "textures": {
+    "8": "createevenmorerecipes:block/compressed_trip_hammer/side",
+    "particle": "createevenmorerecipes:block/compressed_trip_hammer/side",
+    "mechanical_press_top": "createevenmorerecipes:block/compressed_trip_hammer/top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/compressed_trip_hammer/bottom",
+    "mechanical_press_pole": "createevenmorerecipes:block/compressed_trip_hammer/pole",
+    "mechanical_press_head": "createevenmorerecipes:block/compressed_trip_hammer/head"
+  }
+}

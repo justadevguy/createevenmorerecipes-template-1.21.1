@@ -12,13 +12,17 @@ import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringR
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.render.CachedBuffers;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The Trip Hammer's shaft and dropping head (Flywheel off), and its recipe filter on top (always). */
+/**
+ * Every Trip Hammer tier's shaft and dropping head(s) (Flywheel off: one per lane, in the tier's colours, see
+ * {@link HammerTiersClient#headFor}), and its recipe filter on top (always).
+ */
 public class TripHammerRenderer extends KineticBlockEntityRenderer<TripHammerBlockEntity> {
 
     public TripHammerRenderer(BlockEntityRendererProvider.Context context) {
@@ -38,25 +42,31 @@ public class TripHammerRenderer extends KineticBlockEntityRenderer<TripHammerBlo
         if (VisualizationManager.supportsVisualization(be.getLevel()))
             return;
         BlockState state = be.getBlockState();
+        Direction facing = state.getValue(HORIZONTAL_FACING);
         float drop = be.headOffset(partialTicks) * TripHammerBlockEntity.HEAD_DROP;
-        if (be.head() == GrindingWheels.HEAD) {
-            CachedBuffers.partialFacing(GrindingClient.GRINDING_HEAD, state, state.getValue(HORIZONTAL_FACING))
-                .translate(0, -drop, 0)
+        boolean grinding = be.head() == GrindingWheels.HEAD;
+        float angle = (AnimationTickHolder.getRenderTime(be.getLevel()) * be.getSpeed() * 3f / 10) % 360 / 180 * (float) Math.PI;
+        // One head per lane (a Parallel Trip Hammer has three); the shared stroke drops them together.
+        for (int lane = 0; lane < be.laneCount(); lane++) {
+            BlockPos offset = be.laneOffset(lane);
+            if (grinding) {
+                CachedBuffers.partialFacing(GrindingClient.GRINDING_HEAD, state, facing)
+                    .translate(offset.getX(), offset.getY() - drop, offset.getZ())
+                    .light(light)
+                    .renderInto(ms, buffer.getBuffer(RenderType.solid()));
+                // The wheel spins about the shaft axis (model Z) at the shaft's speed.
+                CachedBuffers.partialFacing(GrindingClient.GRINDING_WHEEL, state, facing)
+                    .translate(offset.getX(), offset.getY() - drop - GrindingClient.WHEEL_DROP, offset.getZ())
+                    .rotateCentered(angle, Direction.get(Direction.AxisDirection.POSITIVE, facing.getAxis()))
+                    .light(light)
+                    .renderInto(ms, buffer.getBuffer(RenderType.solid()));
+                continue;
+            }
+            CachedBuffers.partialFacing(HammerTiersClient.headFor(state), state, facing)
+                .translate(offset.getX(), offset.getY() - drop, offset.getZ())
                 .light(light)
                 .renderInto(ms, buffer.getBuffer(RenderType.solid()));
-            // The wheel spins about the shaft axis (model Z) at the shaft's speed.
-            float angle = (AnimationTickHolder.getRenderTime(be.getLevel()) * be.getSpeed() * 3f / 10) % 360 / 180 * (float) Math.PI;
-            CachedBuffers.partialFacing(GrindingClient.GRINDING_WHEEL, state, state.getValue(HORIZONTAL_FACING))
-                .translate(0, -drop - GrindingClient.WHEEL_DROP, 0)
-                .rotateCentered(angle, Direction.SOUTH)
-                .light(light)
-                .renderInto(ms, buffer.getBuffer(RenderType.solid()));
-            return;
         }
-        CachedBuffers.partialFacing(TripHammerClient.HEAD, state, state.getValue(HORIZONTAL_FACING))
-            .translate(0, -drop, 0)
-            .light(light)
-            .renderInto(ms, buffer.getBuffer(RenderType.solid()));
     }
 
     @Override

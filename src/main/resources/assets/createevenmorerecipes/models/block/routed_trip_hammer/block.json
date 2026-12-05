@@ -1,0 +1,11 @@
+{
+  "parent": "createevenmorerecipes:block/trip_hammer/block",
+  "textures": {
+    "4": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_side",
+    "particle": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_side",
+    "gearbox_top": "createevenmorerecipes:block/routed_parallel_kinetics/gearbox_top",
+    "gearbox": "createevenmorerecipes:block/routed_parallel_kinetics/gearbox",
+    "mechanical_press_top": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_bottom"
+  }
+}

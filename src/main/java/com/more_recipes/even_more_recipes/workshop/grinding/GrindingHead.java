@@ -111,18 +111,26 @@ public class GrindingHead implements HammerHead {
 
     // ---- Books --------------------------------------------------------------------------------------------------
 
-    /** The Trip Anvil two blocks below, if it is a standalone one. */
+    /**
+     * The Trip Anvil under the lane being worked ({@link TripHammerBlockEntity#anvilPos()}: two blocks below, or below a
+     * Parallel hammer's side lane), if it is a standalone one.
+     */
     private static @Nullable TripAnvilBlockEntity anvil(TripHammerBlockEntity hammer) {
-        return hammer.getLevel() != null
-            && hammer.getLevel().getBlockEntity(hammer.getBlockPos().below(2)) instanceof TripAnvilBlockEntity anvil ? anvil : null;
+        return anvilAt(hammer, hammer.anvilPos());
     }
 
-    /** Plain Books the hammer can use now: the anvil's Books slot plus plain Books in the supply slot. */
+    private static @Nullable TripAnvilBlockEntity anvilAt(TripHammerBlockEntity hammer, net.minecraft.core.BlockPos pos) {
+        return hammer.getLevel() != null && hammer.getLevel().getBlockEntity(pos) instanceof TripAnvilBlockEntity anvil ? anvil : null;
+    }
+
+    /** Plain Books the hammer can use: every lane's anvil Books slot plus plain Books in the supply slot. */
     public static int booksAvailable(TripHammerBlockEntity hammer) {
         int count = 0;
-        TripAnvilBlockEntity anvil = anvil(hammer);
-        if (anvil != null)
-            count += anvil.books().getStackInSlot(0).getCount();
+        for (int lane = 0; lane < hammer.laneCount(); lane++) {
+            TripAnvilBlockEntity anvil = anvilAt(hammer, hammer.anvilPos(lane));
+            if (anvil != null)
+                count += anvil.books().getStackInSlot(0).getCount();
+        }
         ItemStack supply = hammer.supply();
         if (TripAnvilBlockEntity.isBook(supply))
             count += supply.getCount();

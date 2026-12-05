@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/trip_hammer/head",
+  "textures": {
+    "pole": "createevenmorerecipes:block/compressed_parallel_kinetics/mechanical_press_pole",
+    "collar": "createevenmorerecipes:block/compressed_parallel_kinetics/mechanical_press_top"
+  }
+}

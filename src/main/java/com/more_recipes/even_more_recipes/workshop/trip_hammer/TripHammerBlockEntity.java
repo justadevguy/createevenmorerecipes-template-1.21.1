@@ -91,16 +91,30 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     public boolean running;
     public int runningTicks;
     public int prevRunningTicks;
-    private int strikesDone;
-    private int workStrikes;
-    private @Nullable AnvilWork.Kind workKind;
-    /** The item being worked (not saved: after a reload the first item asking takes its place). */
-    private @Nullable TransportedItemStack workTarget;
+    /** Per-lane work (one lane for a plain hammer, three for the Parallel ones). Created lazily: see {@link #lanes()}. */
+    private Lane[] lanes;
+    /** The lane a head is asked about / applies work on right now (its anvil: {@link #anvilPos()}). */
+    private int activeLane;
 
     // Forging lookup caches (server).
     private @Nullable RecipeHolder<HammeringRecipe> cachedRecipe;
     private ItemStack noRecipeFor = ItemStack.EMPTY;
     private long noRecipeUntil;
+
+    /** The work state of one lane: the item being worked and its strikes so far. */
+    protected static final class Lane {
+        /** The item being worked (not saved: after a reload the first item asking takes its place). */
+        @Nullable TransportedItemStack target;
+        int strikesDone;
+        int workStrikes;
+        @Nullable AnvilWork.Kind kind;
+
+        void clear() {
+            target = null;
+            strikesDone = 0;
+            kind = null;
+        }
+    }
 
     public TripHammerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -166,9 +180,46 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     /** Swaps the head (Stage 11's Grinding Wheel); resets the work in progress. */
     public void setHead(HammerHead head) {
         this.head = head;
-        strikesDone = 0;
-        workTarget = null;
+        for (Lane lane : lanes())
+            lane.clear();
         notifyUpdate();
+    }
+
+    // ---- Lanes (the Parallel Trip Hammers override these) ---------------------------------------------------------
+
+    /** How many anvils this hammer works: 1, or 3 for a Parallel Trip Hammer. */
+    public int laneCount() {
+        return 1;
+    }
+
+    /** Lane {@code lane}'s offset from this block (the plain hammer has one lane, here). */
+    public BlockPos laneOffset(int lane) {
+        return BlockPos.ZERO;
+    }
+
+    /** Which lane the belt segment or depot of {@code handler} is under, or -1 if none. */
+    protected int laneOf(TransportedItemStackHandlerBehaviour handler) {
+        return 0;
+    }
+
+    /** The anvil position of lane {@code lane}: two blocks under it. */
+    public BlockPos anvilPos(int lane) {
+        return worldPosition.offset(laneOffset(lane)).below(2);
+    }
+
+    /** The anvil of the lane a head is working on right now (during {@link HammerHead#find} and {@link AnvilWork#apply}). */
+    public BlockPos anvilPos() {
+        return anvilPos(activeLane);
+    }
+
+    /** Created lazily: Create's constructor calls into the block entity before subclass fields exist. */
+    protected Lane[] lanes() {
+        if (lanes == null) {
+            lanes = new Lane[laneCount()];
+            for (int i = 0; i < lanes.length; i++)
+                lanes[i] = new Lane();
+        }
+        return lanes;
     }
 
     /** Leftover experience points of a Grinding Wheel (under 3 once nuggets are paid out). */
@@ -228,11 +279,19 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         return oil.getFluidAmount() >= OIL_PER_STRIKE;
     }
 
-    /** Whether a Trip Anvil (standalone or in a belt) sits two blocks below. */
+    /** Whether a Trip Anvil (standalone or in a belt) sits two blocks below any lane. */
     public boolean isOverAnvil() {
+        for (int lane = 0; lane < laneCount(); lane++)
+            if (isOverAnvil(lane))
+                return true;
+        return false;
+    }
+
+    /** Whether a Trip Anvil (standalone or in a belt) sits two blocks below lane {@code lane}. */
+    public boolean isOverAnvil(int lane) {
         if (level == null)
             return false;
-        BlockPos below = worldPosition.below(2);
+        BlockPos below = anvilPos(lane);
         if (level.getBlockState(below).is(TripHammers.TRIP_ANVIL.get()))
             return true;
         return TripAnvils.hasAnvil(BeltHelper.getSegmentBE(level, below));
@@ -240,8 +299,21 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
 
     // ---- Work ---------------------------------------------------------------------------------------------------
 
-    private @Nullable AnvilWork findWork(ItemStack onAnvil) {
+    /** The work for the stack on lane {@code lane}'s anvil (the Routed hammers add packages). */
+    protected @Nullable AnvilWork findWork(int lane, ItemStack onAnvil) {
+        return findHeadWork(lane, onAnvil);
+    }
+
+    /** What the head would do with this stack on lane {@code lane}'s anvil. */
+    protected final @Nullable AnvilWork findHeadWork(int lane, ItemStack onAnvil) {
+        activeLane = lane;
         return head.find(this, onAnvil);
+    }
+
+    /** Runs {@code work} on lane {@code lane} (so heads see that lane's anvil). */
+    protected final List<ItemStack> applyWork(int lane, AnvilWork work, ItemStack taken, int runs) {
+        activeLane = lane;
+        return work.apply(this, taken, runs);
     }
 
     /** The forging recipe for this anvil stack (filtered, else the first by id), or null. Cached. */
@@ -271,63 +343,77 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         return !results.isEmpty() && filtering.test(results.get(0).getStack());
     }
 
-    private ProcessingResult onItemReceived(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
-        if (getSpeed() == 0 || !TripAnvils.isAnvil(handler))
+    protected ProcessingResult onItemReceived(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
+        int lane = laneOf(handler);
+        if (getSpeed() == 0 || lane < 0 || !TripAnvils.isAnvil(handler))
             return ProcessingResult.PASS;
-        AnvilWork work = findWork(transported.stack);
+        AnvilWork work = findWork(lane, transported.stack);
         if (work == null)
             return ProcessingResult.PASS;
         if (!running)
-            start(transported, work);
+            start(lane, transported, work);
         return ProcessingResult.HOLD;
     }
 
-    private ProcessingResult whileItemHeld(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
-        if (getSpeed() == 0 || !TripAnvils.isAnvil(handler))
+    protected ProcessingResult whileItemHeld(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
+        int index = laneOf(handler);
+        if (getSpeed() == 0 || index < 0 || !TripAnvils.isAnvil(handler))
             return ProcessingResult.PASS;
-        AnvilWork work = findWork(transported.stack);
-        if (work == null)
+        Lane lane = lanes()[index];
+        AnvilWork work = findWork(index, transported.stack);
+        if (work == null) {
+            if (transported == lane.target)
+                lane.clear(); // finished: the lane is free for the next item
             return ProcessingResult.PASS; // results and finished items move on
+        }
         if (!running) {
-            start(transported, work);
+            start(index, transported, work);
             return ProcessingResult.HOLD;
         }
-        if (workTarget == null)
-            workTarget = transported;
-        if (transported != workTarget || runningTicks != CYCLE / 2)
+        if (lane.target == null) {
+            lane.target = transported;
+            lane.workStrikes = work.strikes();
+            lane.kind = work.kind();
+        }
+        if (transported != lane.target || runningTicks != CYCLE / 2)
             return ProcessingResult.HOLD;
-        strike(transported, handler, work);
+        strike(index, transported, handler, work);
         return ProcessingResult.HOLD;
     }
 
-    private void start(TransportedItemStack transported, AnvilWork work) {
-        if (transported != workTarget) {
-            workTarget = transported;
-            strikesDone = 0;
+    protected void start(int index, TransportedItemStack transported, AnvilWork work) {
+        Lane lane = lanes()[index];
+        if (transported != lane.target) {
+            lane.target = transported;
+            lane.strikesDone = 0;
         }
-        workStrikes = work.strikes();
-        workKind = work.kind();
+        lane.workStrikes = work.strikes();
+        lane.kind = work.kind();
         running = true;
         runningTicks = 0;
         prevRunningTicks = 0;
         sendData();
     }
 
-    private void strike(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler, AnvilWork work) {
-        strikesDone++;
+    protected void strike(int index, TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler,
+                          AnvilWork work) {
+        Lane lane = lanes()[index];
+        lane.strikesDone++;
+        lane.workStrikes = work.strikes();
+        lane.kind = work.kind();
         boolean oiled = isLubricated();
         if (oiled)
             oil.drain(OIL_PER_STRIKE, IFluidHandler.FluidAction.EXECUTE);
-        strikeEffects(transported.stack, oiled);
-        if (strikesDone < work.strikes()) {
+        strikeEffects(index, transported.stack, oiled);
+        if (lane.strikesDone < work.strikes()) {
             sendData();
             return;
         }
-        strikesDone = 0;
+        lane.strikesDone = 0;
 
         int runs = runsPerStrike(work, transported.stack);
         int take = Math.min(transported.stack.getCount(), runs * work.inputCount());
-        List<ItemStack> results = work.apply(this, transported.stack.copyWithCount(take), runs);
+        List<ItemStack> results = applyWork(index, work, transported.stack.copyWithCount(take), runs);
 
         transported.clearFanProcessingData();
         List<TransportedItemStack> outputs = new ArrayList<>();
@@ -343,14 +429,14 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
             handler.handleProcessingOnItem(transported,
                 outputs.isEmpty() ? TransportedResult.removeItem() : TransportedResult.convertTo(outputs));
             // A repaired or merged item stays the target: it may take more strikes.
-            workTarget = outputs.isEmpty() ? null : outputs.get(0);
+            lane.target = outputs.isEmpty() ? null : outputs.get(0);
         } else {
             TransportedItemStack left = transported.copy();
             left.stack.shrink(take);
             left.locked = true;
             handler.handleProcessingOnItem(transported,
                 outputs.isEmpty() ? TransportedResult.convertTo(left) : TransportedResult.convertToAndLeaveHeld(outputs, left));
-            workTarget = left;
+            lane.target = left;
         }
         onWorkDone(work, oiled);
         sendData();
@@ -374,11 +460,11 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
             FanAdvancements.awardNear(server, at, "workshop/well_oiled");
     }
 
-    /** Server: the clang, sparks and bits of the struck item. */
-    private void strikeEffects(ItemStack struck, boolean oiled) {
+    /** Server: the clang, sparks and bits of the struck item, at lane {@code lane}'s anvil. */
+    private void strikeEffects(int lane, ItemStack struck, boolean oiled) {
         if (!(level instanceof ServerLevel server))
             return;
-        BlockPos anvil = worldPosition.below(2);
+        BlockPos anvil = anvilPos(lane);
         double x = anvil.getX() + .5, y = anvil.getY() + 14 / 16f, z = anvil.getZ() + .5;
         if (head.strikeEffects(server, new Vec3(x, y, z), struck, oiled))
             return;
@@ -459,10 +545,14 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putBoolean("Running", running);
         compound.putInt("Ticks", runningTicks);
-        compound.putInt("Strikes", strikesDone);
-        compound.putInt("WorkStrikes", workStrikes);
-        if (workKind != null)
-            compound.putString("Work", workKind.name());
+        Lane[] lanes = lanes();
+        for (int i = 0; i < lanes.length; i++) {
+            String suffix = i == 0 ? "" : String.valueOf(i);
+            compound.putInt("Strikes" + suffix, lanes[i].strikesDone);
+            compound.putInt("WorkStrikes" + suffix, lanes[i].workStrikes);
+            if (lanes[i].kind != null)
+                compound.putString("Work" + suffix, lanes[i].kind.name());
+        }
         compound.putString("Head", head.id());
         compound.putInt("StoredXp", storedXp);
         compound.put("Supply", supply.serializeNBT(registries));
@@ -474,13 +564,17 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         running = compound.getBoolean("Running");
         prevRunningTicks = runningTicks = compound.getInt("Ticks");
-        strikesDone = compound.getInt("Strikes");
-        workStrikes = compound.getInt("WorkStrikes");
-        workKind = null;
-        if (compound.contains("Work"))
-            try {
-                workKind = AnvilWork.Kind.valueOf(compound.getString("Work"));
-            } catch (IllegalArgumentException ignored) {}
+        Lane[] lanes = lanes();
+        for (int i = 0; i < lanes.length; i++) {
+            String suffix = i == 0 ? "" : String.valueOf(i);
+            lanes[i].strikesDone = compound.getInt("Strikes" + suffix);
+            lanes[i].workStrikes = compound.getInt("WorkStrikes" + suffix);
+            lanes[i].kind = null;
+            if (compound.contains("Work" + suffix))
+                try {
+                    lanes[i].kind = AnvilWork.Kind.valueOf(compound.getString("Work" + suffix));
+                } catch (IllegalArgumentException ignored) {}
+        }
         head = HammerHeads.byId(compound.getString("Head"));
         storedXp = compound.getInt("StoredXp");
         supply.deserializeNBT(registries, compound.getCompound("Supply"));
@@ -494,14 +588,13 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(line(getBlockState().getBlock().getName(), ChatFormatting.WHITE));
         String key = "createevenmorerecipes.trip_hammer.";
-        if (!isOverAnvil())
-            tooltip.add(line(Component.translatable(key + "no_anvil"), ChatFormatting.GOLD));
-        else if (running && workKind != null)
-            tooltip.add(line(Component.translatable(key + "working",
-                Component.translatable(key + "work." + workKind.name().toLowerCase(java.util.Locale.ROOT)), Math.min(strikesDone + 1, Math.max(1, workStrikes)),
-                Math.max(1, workStrikes)), ChatFormatting.GREEN));
+        if (compressed)
+            tooltip.add(line(Component.translatable(key + "compressed"), ChatFormatting.GOLD));
+        if (laneCount() == 1)
+            addLaneGoggleInfo(tooltip, 0, null);
         else
-            tooltip.add(line(Component.translatable(key + "idle"), ChatFormatting.GRAY));
+            for (int lane = 0; lane < laneCount(); lane++)
+                addLaneGoggleInfo(tooltip, lane, Component.translatable(key + "lane", lane + 1));
         head.addGoggleInfo(this, tooltip);
         ItemStack inSupply = supply();
         tooltip.add(line(inSupply.isEmpty() ? Component.translatable(key + "supply_empty")
@@ -510,6 +603,28 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
             : Component.translatable(key + "dry"), isLubricated() ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
+    }
+
+    /** One lane's status line ({@code prefix} names the lane on a Parallel hammer). */
+    private void addLaneGoggleInfo(List<Component> tooltip, int index, @Nullable Component prefix) {
+        String key = "createevenmorerecipes.trip_hammer.";
+        Lane lane = lanes()[index];
+        Component status;
+        ChatFormatting style;
+        if (!isOverAnvil(index)) {
+            status = Component.translatable(key + "no_anvil");
+            style = ChatFormatting.GOLD;
+        } else if (running && lane.kind != null) {
+            int strikes = Math.max(1, lane.workStrikes);
+            status = Component.translatable(key + "working",
+                Component.translatable(key + "work." + lane.kind.name().toLowerCase(java.util.Locale.ROOT)),
+                Math.min(lane.strikesDone + 1, strikes), strikes);
+            style = ChatFormatting.GREEN;
+        } else {
+            status = Component.translatable(key + "idle");
+            style = ChatFormatting.GRAY;
+        }
+        tooltip.add(line(prefix == null ? status : prefix.copy().append(status), style));
     }
 
     private static Component line(Component text, ChatFormatting style) {
