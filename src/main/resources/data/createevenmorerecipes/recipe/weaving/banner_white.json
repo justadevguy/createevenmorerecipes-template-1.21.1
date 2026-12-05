@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:white_banner"
+    }
+  ],
+  "processing_time": 120
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:cyan_wool"
+    },
+    {
+      "item": "minecraft:cyan_wool"
+    },
+    {
+      "item": "minecraft:cyan_wool"
+    },
+    {
+      "item": "minecraft:cyan_wool"
+    },
+    {
+      "item": "minecraft:cyan_wool"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cyan_banner"
+    }
+  ],
+  "processing_time": 120
+}

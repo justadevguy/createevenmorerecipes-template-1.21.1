@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "createevenmorerecipes:block/rope"
+    },
+    "waterlogged=true": {
+      "model": "createevenmorerecipes:block/rope"
+    }
+  }
+}

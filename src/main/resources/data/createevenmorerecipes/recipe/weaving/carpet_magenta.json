@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:magenta_wool"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:magenta_carpet",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

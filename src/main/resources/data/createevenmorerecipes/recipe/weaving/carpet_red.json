@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:red_wool"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:red_carpet",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}
