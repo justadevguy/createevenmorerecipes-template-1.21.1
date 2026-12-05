@@ -20,11 +20,13 @@ public final class WorkshopJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         categories.add(OilPressingCategory.create());
+        categories.add(HoneyExtractingCategory.create());
     }
 
     /** Info pages and extra recipes (none yet). */
     static void registerRecipes(IRecipeRegistration registration) {
         WorkshopInfo.register(registration);
+        HoneyInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */

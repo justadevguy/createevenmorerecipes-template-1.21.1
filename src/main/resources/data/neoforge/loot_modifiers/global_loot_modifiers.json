@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "createevenmorerecipes:advanced_factory_gauge"
+    "createevenmorerecipes:advanced_factory_gauge",
+    "createevenmorerecipes:apiary_frame"
   ]
 }
