@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone_wall"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mossy_cobblestone_wall"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:pitcher_pod"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:pitcher_plant"
+    }
+  ]
+}

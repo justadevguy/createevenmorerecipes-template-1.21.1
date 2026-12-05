@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "minecraft:waxed_copper_door"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_door"
+    }
+  ]
+}

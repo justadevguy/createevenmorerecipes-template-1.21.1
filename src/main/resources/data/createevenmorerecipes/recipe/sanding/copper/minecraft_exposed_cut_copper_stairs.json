@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "minecraft:exposed_cut_copper_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cut_copper_stairs"
+    }
+  ]
+}

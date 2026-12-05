@@ -57,6 +57,8 @@ import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
+import com.more_recipes.even_more_recipes.growing.Growing;
+import com.more_recipes.even_more_recipes.sanding.Sanding;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllBlocks;
@@ -542,6 +544,9 @@ public class CreateEvenMoreRecipes {
         LOOT_MODIFIERS.register(modEventBus);
         // Bulk Sweetening: recipe type, serializer and the fan processing type
         Sweetening.register(modEventBus);
+        // Bulk Growing and Bulk Sanding: the same for two more fan processing types
+        Growing.register(modEventBus);
+        Sanding.register(modEventBus);
         // Bulk Melting / Bulk Fluxing: recipe types and Encased Fan processing types
         BulkRecipeTypes.register(modEventBus);
         BulkFanTypes.register(modEventBus);

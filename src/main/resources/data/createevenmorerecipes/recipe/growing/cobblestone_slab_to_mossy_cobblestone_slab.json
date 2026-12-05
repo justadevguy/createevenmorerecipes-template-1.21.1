@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone_slab"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mossy_cobblestone_slab"
+    }
+  ]
+}

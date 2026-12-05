@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:pumpkin_seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:pumpkin"
+    }
+  ]
+}

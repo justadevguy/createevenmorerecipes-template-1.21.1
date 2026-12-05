@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "minecraft:oxidized_chiseled_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:weathered_chiseled_copper"
+    }
+  ]
+}
