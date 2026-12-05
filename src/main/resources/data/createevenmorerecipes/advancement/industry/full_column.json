@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:distillation_segment"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.full_column.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.full_column.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/distillation",
+  "criteria": {
+    "full_column": {
+      "trigger": "createevenmorerecipes:distillation_full_column",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "full_column"
+    ]
+  ]
+}

@@ -138,6 +138,8 @@
     "createevenmorerecipes:compressed_flotation_cell",
     "createevenmorerecipes:autoclave",
     "createevenmorerecipes:compressed_autoclave",
+    "createevenmorerecipes:distillation_column",
+    "createevenmorerecipes:distillation_segment",
     "createevenmorerecipes:lava_heater",
     "createevenmorerecipes:burner_controller",
     "createevenmorerecipes:thermal_fan_extension",

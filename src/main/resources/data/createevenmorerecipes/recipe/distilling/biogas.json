@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:biogas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 200
+    }
+  ]
+}

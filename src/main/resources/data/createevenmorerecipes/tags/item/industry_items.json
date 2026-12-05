@@ -8,6 +8,8 @@
     "createevenmorerecipes:heat_exchanger",
     "createevenmorerecipes:flare_stack",
     "createevenmorerecipes:cryo_chiller",
-    "createevenmorerecipes:red_hot_steel_sheet"
+    "createevenmorerecipes:red_hot_steel_sheet",
+    "createevenmorerecipes:distillation_column",
+    "createevenmorerecipes:distillation_segment"
   ]
 }

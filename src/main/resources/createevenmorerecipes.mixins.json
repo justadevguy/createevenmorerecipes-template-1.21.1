@@ -22,6 +22,7 @@
     "BlockMovementChecksSteelBearingMixin",
     "BlockStateRandomTickMixin",
     "BoilerDataMixin",
+    "BoilerFluidHandlerMixin",
     "ChainConveyorBlockEntityMixin",
     "ChainConveyorBlockMixin",
     "ChainConveyorConnectionPacketMixin",
