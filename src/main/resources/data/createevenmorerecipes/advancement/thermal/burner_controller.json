@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:burner_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.thermal.burner_controller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.thermal.burner_controller.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:thermal/lava_heater",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:burner_controller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

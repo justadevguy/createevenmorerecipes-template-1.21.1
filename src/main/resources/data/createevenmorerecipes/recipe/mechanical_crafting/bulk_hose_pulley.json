@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp_block"
+    },
+    "I": {
+      "tag": "c:plates/copper"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "CCCCC",
+    "CCCKK",
+    "KKTKK",
+    "KKIII",
+    "IIIII"
+  ],
+  "result": {
+    "count": 8,
+    "id": "create:hose_pulley"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "H": {
+      "item": "create:chute"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "CCCCC",
+    "CCCCC",
+    "CCTHH",
+    "HHHHH",
+    "HHHHH"
+  ],
+  "result": {
+    "count": 12,
+    "id": "create:portable_fluid_interface"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "CCCCC",
+    "CCCCC",
+    "CCTKK",
+    "KKKKK",
+    "KKKKK"
+  ],
+  "result": {
+    "count": 12,
+    "id": "create:spout"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bronze_fluid_tank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.thermal.bronze_age.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.thermal.bronze_age.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:thermal/thermal_mechanism",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_fluid_tank",
+              "createevenmorerecipes:bronze_mechanical_pump",
+              "createevenmorerecipes:bronze_fluid_valve",
+              "createevenmorerecipes:bronze_smart_fluid_pipe",
+              "createevenmorerecipes:bronze_steam_engine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

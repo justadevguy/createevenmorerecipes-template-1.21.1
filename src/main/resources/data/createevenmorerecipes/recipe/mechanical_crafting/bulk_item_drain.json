@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "CCCCC",
+    "CCCCC",
+    "CCTBB",
+    "BBBBB",
+    "BBBBB"
+  ],
+  "result": {
+    "count": 12,
+    "id": "create:item_drain"
+  },
+  "show_notification": false
+}
