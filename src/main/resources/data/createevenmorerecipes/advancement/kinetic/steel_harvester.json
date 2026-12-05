@@ -14,7 +14,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "createevenmorerecipes:kinetic/root",
+  "parent": "createevenmorerecipes:kinetic/steel_drill",
   "criteria": {
     "got_it": {
       "trigger": "minecraft:inventory_changed",

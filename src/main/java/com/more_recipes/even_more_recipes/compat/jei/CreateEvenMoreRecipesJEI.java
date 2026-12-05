@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
 import com.more_recipes.even_more_recipes.extreme_burner.client.UltraBurnerPartials;
 import com.more_recipes.even_more_recipes.kinetic.actors.SteelActors;
+import com.more_recipes.even_more_recipes.kinetic.heat.KineticHeat;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugingRecipe;
@@ -129,6 +130,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
+        KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
         registration.addIngredientInfo(new ItemStack(SteelActors.STEEL_DRILL_ITEM.get()), VanillaTypes.ITEM_STACK,
             Component.translatable("info.createevenmorerecipes.steel_drill"));
@@ -170,6 +172,10 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         addCatalyst(registration, "sandpaper_polishing", Items.DEAD_BUSH);
         addCatalyst(registration, "sawing", SteelActors.STEEL_SAW.get());
         addCatalyst(registration, "block_cutting", SteelActors.STEEL_SAW.get());
+        // Create draws a Blaze Burner on heated basin recipes but lists it nowhere as a catalyst. The Friction Heater
+        // only makes Heated (never Superheated), so its page says so.
+        for (String page : new String[] {"mixing", "packing"})
+            addCatalyst(registration, page, KineticHeat.FRICTION_HEATER.get());
         // The Mechanical Gunsmith makes the recipes of every TaCZ Gun Smith Table / workbench. TaCZ creates one
         // JEI type per table (tacz:<table>); its other tacz types are ammo/attachment lookups, not recipes.
         registration.getJeiHelpers().getAllRecipeTypes()

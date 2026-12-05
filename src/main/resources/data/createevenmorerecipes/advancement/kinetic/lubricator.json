@@ -14,7 +14,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "createevenmorerecipes:kinetic/root",
+  "parent": "createevenmorerecipes:kinetic/monitor",
   "criteria": {
     "got_it": {
       "trigger": "minecraft:placed_block",
