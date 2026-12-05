@@ -343,6 +343,10 @@ public final class KineticTier {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LUBRICATOR_BE.get(), (be, side) -> be.fluidHandler());
     }
 
+    /**
+     * Creative tab order: mechanism, casing and encased, generators, storage, transmission, wireless, monitor and
+     * lubricator, heater, actors, the bearing and the other movers, goggles.
+     */
     public static List<DeferredItem<? extends Item>> tabItems() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>();
         items.add(KINETIC_MECHANISM);
@@ -352,21 +356,22 @@ public final class KineticTier {
         items.add(STEEL_ENCASED_LARGE_COGWHEEL_ITEM);
         items.add(COMBUSTION_ENGINE_ITEM);
         items.add(COMPRESSED_COMBUSTION_ENGINE_ITEM);
-        items.add(STEEL_SAIL_ITEM);
         items.add(TREADWHEEL_ITEM);
-        items.add(RATIO_GEARBOX_ITEM);
-        items.add(KINETIC_GOVERNOR_ITEM);
-        items.add(OVERLOAD_BREAKER_ITEM);
+        items.add(STEEL_SAIL_ITEM);
         items.add(CLOCKWORK_SPRING_ITEM);
         items.add(FLYWHEEL_ACCUMULATOR_ITEM);
         items.add(COMPRESSED_FLYWHEEL_ACCUMULATOR_ITEM);
-        items.add(LUBRICATOR_ITEM);
-        items.add(KINETIC_MONITOR_ITEM);
-        items.addAll(KineticHeat.tabItems());
-        items.addAll(SteelActors.tabItems());
-        items.add(KineticGoggles.ITEM);
-        items.addAll(SteelMovers.tabItems());
+        items.add(RATIO_GEARBOX_ITEM);
+        items.add(KINETIC_GOVERNOR_ITEM);
+        items.add(OVERLOAD_BREAKER_ITEM);
         items.addAll(KineticWireless.tabItems());
+        items.add(KINETIC_MONITOR_ITEM);
+        items.add(LUBRICATOR_ITEM);
+        items.add(KineticHeat.FRICTION_HEATER_ITEM);
+        items.addAll(SteelActors.tabItems());
+        items.add(KineticHeat.STEEL_MECHANICAL_BEARING_ITEM);
+        items.addAll(SteelMovers.tabItems());
+        items.add(KineticGoggles.ITEM);
         return items;
     }
 }
