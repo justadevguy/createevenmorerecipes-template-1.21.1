@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:heavy_weighted_pressure_plate",
+      "count": 2
+    }
+  ],
+  "processing_time": 2
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:light_weighted_pressure_plate",
+      "count": 2
+    }
+  ],
+  "processing_time": 2
+}

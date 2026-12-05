@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "tag": "c:plates/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_door",
+      "count": 2
+    }
+  ],
+  "processing_time": 3
+}

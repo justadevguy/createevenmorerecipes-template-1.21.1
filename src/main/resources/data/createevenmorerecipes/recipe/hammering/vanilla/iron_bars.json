@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_bars",
+      "count": 4
+    }
+  ],
+  "processing_time": 1
+}

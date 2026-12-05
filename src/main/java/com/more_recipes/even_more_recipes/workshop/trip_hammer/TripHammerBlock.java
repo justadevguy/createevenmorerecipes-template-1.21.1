@@ -1,0 +1,107 @@
+package com.more_recipes.even_more_recipes.workshop.trip_hammer;
+
+import com.simibubi.create.AllItems;
+import com.simibubi.create.AllShapes;
+import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
+import com.simibubi.create.foundation.block.IBE;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+/**
+ * The Trip Hammer block: shaped and turned like a Mechanical Press (shaft along its facing axis). A click on one of
+ * the two side faces (not the shaft ends, top or bottom, so cogs and funnels still place there) swaps the held item
+ * with the supply slot, like a Deployer's hand; sneak-click to place against those faces instead.
+ */
+public class TripHammerBlock extends HorizontalKineticBlock implements IBE<TripHammerBlockEntity> {
+
+    public TripHammerBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (context instanceof EntityCollisionContext entity && entity.getEntity() instanceof Player)
+            return AllShapes.CASING_14PX.get(Direction.DOWN);
+        return AllShapes.MECHANICAL_PROCESSOR_SHAPE;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction preferred = getPreferredHorizontalFacing(context);
+        if (preferred != null)
+            return defaultBlockState().setValue(HORIZONTAL_FACING, preferred);
+        return super.getStateForPlacement(context);
+    }
+
+    @Override
+    public Axis getRotationAxis(BlockState state) {
+        return state.getValue(HORIZONTAL_FACING).getAxis();
+    }
+
+    @Override
+    public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
+        return face.getAxis() == state.getValue(HORIZONTAL_FACING).getAxis();
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hitResult) {
+        Direction face = hitResult.getDirection();
+        if (player.isShiftKeyDown() || !player.mayBuild() || face.getAxis().isVertical()
+            || face.getAxis() == getRotationAxis(state) || AllItems.WRENCH.isIn(stack))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level.isClientSide)
+            return ItemInteractionResult.SUCCESS;
+        withBlockEntityDo(level, pos, hammer -> {
+            ItemStackHandler supply = hammer.supplyInventory();
+            ItemStack inSupply = supply.getStackInSlot(0);
+            if (stack.isEmpty() && inSupply.isEmpty())
+                return;
+            if (!stack.isEmpty() && ItemStack.isSameItemSameComponents(stack, inSupply)) {
+                // Top up rather than swap.
+                ItemStack remainder = supply.insertItem(0, stack.copy(), false);
+                player.setItemInHand(hand, remainder);
+            } else {
+                player.setItemInHand(hand, inSupply.copy());
+                supply.setStackInSlot(0, stack.copy());
+            }
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f, 1f + level.random.nextFloat());
+        });
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public Class<TripHammerBlockEntity> getBlockEntityClass() {
+        return TripHammerBlockEntity.class;
+    }
+
+    @Override
+    public BlockEntityType<? extends TripHammerBlockEntity> getBlockEntityType() {
+        return TripHammers.TRIP_HAMMER_BE.get();
+    }
+
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+        return false;
+    }
+}

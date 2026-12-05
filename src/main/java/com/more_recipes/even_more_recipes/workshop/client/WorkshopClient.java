@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.oil_press.client.OilPressClient;
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.client.TripHammerClient;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -24,6 +25,7 @@ public final class WorkshopClient {
         modEventBus.addListener(WorkshopClient::registerRenderers);
         modEventBus.addListener(WorkshopClient::registerVisuals);
         OilPressClient.init();
+        TripHammerClient.init();
     }
 
     /** The Workshop fluids: the shared slurry textures in their own tint. */
@@ -35,10 +37,12 @@ public final class WorkshopClient {
     /** Moving parts when Flywheel is off. */
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         OilPressClient.registerRenderers(event);
+        TripHammerClient.registerRenderers(event);
     }
 
     /** Moving parts when Flywheel is on. */
     private static void registerVisuals(FMLClientSetupEvent event) {
         OilPressClient.registerVisuals();
+        TripHammerClient.registerVisuals();
     }
 }

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:trip_hammer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.well_oiled.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.well_oiled.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/forging",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

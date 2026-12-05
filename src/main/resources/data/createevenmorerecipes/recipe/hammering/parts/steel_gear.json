@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_gear"
+    }
+  ],
+  "processing_time": 4
+}
