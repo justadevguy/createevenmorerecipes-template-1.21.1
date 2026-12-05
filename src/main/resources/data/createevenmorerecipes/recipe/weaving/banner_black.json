@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:black_wool"
+    },
+    {
+      "item": "minecraft:black_wool"
+    },
+    {
+      "item": "minecraft:black_wool"
+    },
+    {
+      "item": "minecraft:black_wool"
+    },
+    {
+      "item": "minecraft:black_wool"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:black_banner"
+    }
+  ],
+  "processing_time": 120
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:yellow_wool"
+    },
+    {
+      "item": "minecraft:yellow_wool"
+    },
+    {
+      "item": "minecraft:yellow_wool"
+    },
+    {
+      "item": "minecraft:yellow_wool"
+    },
+    {
+      "item": "minecraft:yellow_wool"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:yellow_banner"
+    }
+  ],
+  "processing_time": 120
+}

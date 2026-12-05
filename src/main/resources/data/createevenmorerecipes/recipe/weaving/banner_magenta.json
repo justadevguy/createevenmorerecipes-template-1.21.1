@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:magenta_wool"
+    },
+    {
+      "item": "minecraft:magenta_wool"
+    },
+    {
+      "item": "minecraft:magenta_wool"
+    },
+    {
+      "item": "minecraft:magenta_wool"
+    },
+    {
+      "item": "minecraft:magenta_wool"
+    },
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:magenta_banner"
+    }
+  ],
+  "processing_time": 120
+}

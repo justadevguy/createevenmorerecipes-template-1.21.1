@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:item_frame"
+    }
+  ],
+  "processing_time": 80
+}

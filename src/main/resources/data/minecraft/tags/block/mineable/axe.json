@@ -1,5 +1,7 @@
 {
   "values": [
+    "createevenmorerecipes:mechanical_loom",
+    "createevenmorerecipes:rope",
     "createevenmorerecipes:transparent_floor",
     "createevenmorerecipes:compressed_encased_fluid_pipe",
     "createevenmorerecipes:compressed_mechanical_press",

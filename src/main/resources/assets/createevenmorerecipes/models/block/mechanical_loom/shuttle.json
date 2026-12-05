@@ -1,0 +1,357 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "arm": "minecraft:block/spruce_planks",
+    "shuttle": "minecraft:block/dark_oak_planks",
+    "particle": "create:block/andesite_casing"
+  },
+  "elements": [
+    {
+      "name": "hub",
+      "from": [
+        6,
+        12,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            4
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            4
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            4
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            4
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "spoke_e",
+      "from": [
+        10,
+        14,
+        7.2
+      ],
+      "to": [
+        11.9,
+        15,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.1,
+            1,
+            6,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            1,
+            8.8,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "south": {
+          "uv": [
+            10,
+            1,
+            11.9,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            1,
+            8.8,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "up": {
+          "uv": [
+            10,
+            7.2,
+            11.9,
+            8.8
+          ],
+          "texture": "#arm"
+        },
+        "down": {
+          "uv": [
+            10,
+            7.2,
+            11.9,
+            8.8
+          ],
+          "texture": "#arm"
+        }
+      }
+    },
+    {
+      "name": "spoke_w",
+      "from": [
+        4.1,
+        14,
+        7.2
+      ],
+      "to": [
+        6,
+        15,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            1,
+            11.9,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            1,
+            8.8,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "south": {
+          "uv": [
+            4.1,
+            1,
+            6,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            1,
+            8.8,
+            2
+          ],
+          "texture": "#arm"
+        },
+        "up": {
+          "uv": [
+            4.1,
+            7.2,
+            6,
+            8.8
+          ],
+          "texture": "#arm"
+        },
+        "down": {
+          "uv": [
+            4.1,
+            7.2,
+            6,
+            8.8
+          ],
+          "texture": "#arm"
+        }
+      }
+    },
+    {
+      "name": "shuttle_e",
+      "from": [
+        11.9,
+        13,
+        7
+      ],
+      "to": [
+        13.9,
+        15.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1,
+            0.8,
+            4.1,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.8,
+            9,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "south": {
+          "uv": [
+            11.9,
+            0.8,
+            13.9,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.8,
+            9,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "up": {
+          "uv": [
+            11.9,
+            7,
+            13.9,
+            9
+          ],
+          "texture": "#shuttle"
+        },
+        "down": {
+          "uv": [
+            11.9,
+            7,
+            13.9,
+            9
+          ],
+          "texture": "#shuttle"
+        }
+      }
+    },
+    {
+      "name": "shuttle_w",
+      "from": [
+        2.1,
+        13,
+        7
+      ],
+      "to": [
+        4.1,
+        15.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.9,
+            0.8,
+            13.9,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.8,
+            9,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "south": {
+          "uv": [
+            2.1,
+            0.8,
+            4.1,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.8,
+            9,
+            3
+          ],
+          "texture": "#shuttle"
+        },
+        "up": {
+          "uv": [
+            2.1,
+            7,
+            4.1,
+            9
+          ],
+          "texture": "#shuttle"
+        },
+        "down": {
+          "uv": [
+            2.1,
+            7,
+            4.1,
+            9
+          ],
+          "texture": "#shuttle"
+        }
+      }
+    }
+  ]
+}

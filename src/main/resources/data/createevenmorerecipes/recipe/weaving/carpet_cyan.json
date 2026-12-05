@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:cyan_wool"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cyan_carpet",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

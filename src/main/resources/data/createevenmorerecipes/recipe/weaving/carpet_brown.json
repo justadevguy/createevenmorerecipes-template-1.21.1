@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "minecraft:brown_wool"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:brown_carpet",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}
