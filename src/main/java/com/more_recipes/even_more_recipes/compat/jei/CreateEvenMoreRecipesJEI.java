@@ -148,6 +148,15 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
 
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
+        // Industry: Steel Crucible
+        categories.add(CrucibleSmeltingCategory.create());
+        // Industry stage 3: Cryo Chiller, Bulk Freezing
+        ChillerJEI.addCategories(categories);
+        // Industry stage 2: Distillation Column
+        categories.add(DistillingCategory.create());
+        // Industry stage 4: Salvager, Enchantment Extractor
+        SalvagerJEI.addCategories(categories);
+        ForgeJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -157,6 +166,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
+        IndustryInfo.register(registration);
         WorkshopJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)

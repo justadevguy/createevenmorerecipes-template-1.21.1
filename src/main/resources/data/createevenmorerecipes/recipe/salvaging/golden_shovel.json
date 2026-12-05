@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:golden_shovel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 6
+    },
+    {
+      "id": "minecraft:stick"
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    }
+  ]
+}

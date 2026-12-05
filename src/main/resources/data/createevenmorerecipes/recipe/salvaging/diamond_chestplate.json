@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_chestplate"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 6
+    }
+  ]
+}

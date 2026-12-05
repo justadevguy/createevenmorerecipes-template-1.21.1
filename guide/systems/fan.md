@@ -1,6 +1,6 @@
 # Encased Fan systems
 
-Fan Extension and the extra fan processing types (Sweetening, Growing, Sanding, Melting, Fluxing). Bulk Drying is in workshop.md. Moved verbatim from CLAUDE.md's "Cross-file systems" section; keep it up to date when changing these systems.
+Fan Extension and the extra fan processing types (Sweetening, Growing, Sanding, Melting, Fluxing). Bulk Drying is in workshop.md, Bulk Freezing (priority 540) in industry.md. Moved verbatim from CLAUDE.md's "Cross-file systems" section; keep it up to date when changing these systems.
 
 ## Fan Extension
 

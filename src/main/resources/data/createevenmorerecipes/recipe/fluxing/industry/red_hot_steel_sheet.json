@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:fluxing",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_hot_steel_sheet"
+    }
+  ]
+}

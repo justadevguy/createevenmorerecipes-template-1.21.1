@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:damaged_anvil"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 64
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 5
+    }
+  ]
+}

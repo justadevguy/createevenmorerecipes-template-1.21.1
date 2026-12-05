@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_crucible"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.crucible.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.crucible.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "steel": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:steel_crucible"
+          }
+        ]
+      }
+    },
+    "compressed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_steel_crucible"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel",
+      "compressed"
+    ]
+  ]
+}

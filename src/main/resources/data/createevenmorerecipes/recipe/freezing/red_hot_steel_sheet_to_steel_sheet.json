@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:freezing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_hot_steel_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_sheet"
+    }
+  ]
+}

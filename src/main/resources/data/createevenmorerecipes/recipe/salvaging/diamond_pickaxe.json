@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_pickaxe"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:stick"
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    }
+  ]
+}

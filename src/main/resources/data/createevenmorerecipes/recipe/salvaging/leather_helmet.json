@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:leather_helmet"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:leather",
+      "count": 3
+    },
+    {
+      "id": "minecraft:leather",
+      "chance": 0.75
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:salvager"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.salvager.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.salvager.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "salvager": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:salvager"
+          }
+        ]
+      }
+    },
+    "compressed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_salvager"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "salvager",
+      "compressed"
+    ]
+  ]
+}

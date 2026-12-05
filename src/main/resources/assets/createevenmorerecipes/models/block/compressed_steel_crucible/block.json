@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/steel_crucible/block",
+  "textures": {
+    "base": "createevenmorerecipes:block/compressed_steel_crucible/base",
+    "body": "createevenmorerecipes:block/compressed_steel_crucible/body",
+    "inside": "createevenmorerecipes:block/compressed_steel_crucible/inside",
+    "particle": "createevenmorerecipes:block/compressed_steel_crucible/body"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:fabricating",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_gear"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_rod"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_blaze",
+      "amount": 150
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:network_mechanism"
+    }
+  ],
+  "processing_time": 300
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:golden_sword"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 13
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.75
+    }
+  ]
+}

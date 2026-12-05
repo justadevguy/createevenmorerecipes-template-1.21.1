@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_boots"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 3
+    }
+  ]
+}

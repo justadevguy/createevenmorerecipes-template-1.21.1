@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:golden_helmet"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 33
+    }
+  ]
+}

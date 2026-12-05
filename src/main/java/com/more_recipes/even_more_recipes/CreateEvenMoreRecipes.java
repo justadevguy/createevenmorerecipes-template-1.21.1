@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.thermal.Thermal;
+import com.more_recipes.even_more_recipes.industry.Industry;
 import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
@@ -579,6 +580,9 @@ public class CreateEvenMoreRecipes {
         // Workshop update: its fluids, machines and recipe types (loading the holders), and its own registers
         Workshop.init();
         Workshop.register(modEventBus);
+        // Industry update: its shared parts and fluids (loading the holders)
+        Industry.init();
+        Industry.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -653,6 +657,7 @@ public class CreateEvenMoreRecipes {
             AdvancedLogistics.commonSetup();
             Thermal.commonSetup();
             Workshop.commonSetup();
+            Industry.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
@@ -698,6 +703,7 @@ public class CreateEvenMoreRecipes {
         Thermal.registerCapabilities(event);
         // Workshop machines, and liquid fuel into Create's Blaze Burner
         Workshop.registerCapabilities(event);
+        Industry.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -749,6 +755,7 @@ public class CreateEvenMoreRecipes {
             event.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
             event.accept(Thermal.BOILER_MONITOR_ITEM);
             Workshop.tabItems().forEach(event::accept);
+            Industry.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

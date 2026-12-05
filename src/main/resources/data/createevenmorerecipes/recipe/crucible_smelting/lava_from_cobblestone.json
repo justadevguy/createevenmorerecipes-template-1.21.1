@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:cobblestones"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lava",
+      "amount": 100
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "blade": "createevenmorerecipes:block/salvager/blade",
+    "casing": "createevenmorerecipes:block/salvager/casing",
+    "particle": "createevenmorerecipes:block/salvager/casing"
+  },
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "bar_x",
+      "from": [
+        2.5,
+        8.5,
+        6.5
+      ],
+      "to": [
+        13.5,
+        9.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            6.5,
+            13.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            6.5,
+            13.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            6.5,
+            13.5,
+            9.5
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            6.5,
+            13.5,
+            9.5
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "bar_z_n",
+      "from": [
+        6.5,
+        8.5,
+        2.5
+      ],
+      "to": [
+        9.5,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            6.5,
+            13.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            6.5,
+            6.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            2.5,
+            9.5,
+            6.5
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            9.5,
+            9.5,
+            13.5
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "bar_z_s",
+      "from": [
+        6.5,
+        8.5,
+        9.5
+      ],
+      "to": [
+        9.5,
+        9.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            6.5,
+            6.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            6.5,
+            13.5,
+            7.5
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            9.5,
+            9.5,
+            13.5
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            2.5,
+            9.5,
+            6.5
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "tooth0",
+      "from": [
+        2.5,
+        8,
+        7
+      ],
+      "to": [
+        3.5,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            6,
+            13.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            6,
+            3.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            7,
+            3.5,
+            9
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            7,
+            3.5,
+            9
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "tooth1",
+      "from": [
+        12.5,
+        8,
+        7
+      ],
+      "to": [
+        13.5,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            6,
+            3.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            6,
+            13.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            7,
+            13.5,
+            9
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            7,
+            13.5,
+            9
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "tooth2",
+      "from": [
+        7,
+        8,
+        2.5
+      ],
+      "to": [
+        9,
+        10,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            6,
+            13.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            6,
+            3.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            7,
+            2.5,
+            9,
+            3.5
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            7,
+            12.5,
+            9,
+            13.5
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "tooth3",
+      "from": [
+        7,
+        8,
+        12.5
+      ],
+      "to": [
+        9,
+        10,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            6,
+            3.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            9,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            6,
+            13.5,
+            8
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            7,
+            12.5,
+            9,
+            13.5
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            7,
+            2.5,
+            9,
+            3.5
+          ],
+          "texture": "#blade"
+        }
+      }
+    }
+  ]
+}

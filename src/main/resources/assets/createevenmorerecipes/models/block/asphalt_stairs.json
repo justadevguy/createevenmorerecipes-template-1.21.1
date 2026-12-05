@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/asphalt",
+    "top": "createevenmorerecipes:block/asphalt",
+    "side": "createevenmorerecipes:block/asphalt"
+  }
+}

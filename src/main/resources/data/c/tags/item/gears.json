@@ -2,6 +2,7 @@
   "values": [
     "#c:gears/iron",
     "#c:gears/bronze",
-    "#c:gears/steel"
+    "#c:gears/steel",
+    "#c:gears/hardened_steel"
   ]
 }

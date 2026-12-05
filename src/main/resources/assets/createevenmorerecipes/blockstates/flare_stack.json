@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/flare_stack/block"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/flare_stack/lit"
+    }
+  }
+}

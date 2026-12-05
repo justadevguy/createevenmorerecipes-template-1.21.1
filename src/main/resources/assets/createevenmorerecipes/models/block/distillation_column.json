@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/distillation/column_side",
+    "down": "createevenmorerecipes:block/steel_casing",
+    "up": "createevenmorerecipes:block/distillation/column_top",
+    "north": "createevenmorerecipes:block/distillation/column_side",
+    "south": "createevenmorerecipes:block/distillation/column_side",
+    "east": "createevenmorerecipes:block/distillation/column_side",
+    "west": "createevenmorerecipes:block/distillation/column_side"
+  }
+}

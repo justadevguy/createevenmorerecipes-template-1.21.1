@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:pressure_forging",
+  "ingredients": [
+    {
+      "tag": "c:gears/steel"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_steel_gear"
+    }
+  ],
+  "processing_time": 150
+}

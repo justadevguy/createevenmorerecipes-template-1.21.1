@@ -450,9 +450,109 @@ def saws():
     return s
 
 
+# ---- Industry structures -------------------------------------------------------------------------------------------
+
+def pipe(s, x, y, z, *sides):
+    """A Create fluid pipe connected on the named sides."""
+    props = {d: (d in sides) for d in ("up", "down", "north", "south", "east", "west")}
+    s.put(x, y, z, "create:fluid_pipe", **props)
+
+
+def tank(s, x, y, z):
+    s.put(x, y, z, "create:fluid_tank", top=True, bottom=True, shape="window")
+
+
+def burner(s, x, y, z, facing="south", ultra=False):
+    """A Blaze Burner (ours when ultra, which is always Superheated) in its lit state."""
+    if ultra:
+        s.put(x, y, z, ours("extreme_blaze_burner"), facing=facing, blaze="seething", ultra=True)
+    else:
+        s.put(x, y, z, "create:blaze_burner", facing=facing, blaze="kindled")
+
+
+def steel_crucible():
+    """Heat Exchanger under a Crucible, a tank feeding the exchanger, pipes to a basin under a press."""
+    s = Structure("steel_crucible", 7, 4, 5)
+    tank(s, 0, 1, 2)
+    pipe(s, 1, 1, 2, "west", "east")
+    s.put(2, 1, 2, ours("heat_exchanger"), blaze="none")
+    s.put(2, 2, 2, ours("steel_crucible"))
+    pipe(s, 3, 2, 2, "west", "down")
+    pipe(s, 3, 1, 2, "up", "east")
+    s.put(4, 1, 2, "create:basin")
+    s.put(4, 3, 2, "create:mechanical_press", facing="north")
+    s.put(5, 3, 2, "create:shaft", axis="x")
+    s.put(6, 1, 2, "create:andesite_casing")
+    s.put(6, 2, 2, "create:andesite_casing")
+    motor(s, 6, 3, 2, "west")
+    return s
+
+
+def distillation_column():
+    """Burner, base, three segments; Creosote in from the south, three outputs by level, a Flare Stack on level 3."""
+    s = Structure("distillation_column", 5, 7, 5)
+    burner(s, 2, 1, 2)
+    s.put(2, 2, 2, ours("distillation_column"))
+    for y, shape in ((3, "bottom"), (4, "middle"), (5, "top")):
+        s.put(2, y, 2, ours("distillation_segment"), shape=shape)
+    tank(s, 2, 1, 4)
+    pipe(s, 2, 1, 3, "up", "south")
+    pipe(s, 2, 2, 3, "down", "north")
+    # Level 1 (east), level 2 (west), level 3 (north, into the Flare Stack).
+    pipe(s, 3, 3, 2, "west", "east")
+    pipe(s, 4, 3, 2, "west", "down")
+    pipe(s, 4, 2, 2, "up", "down")
+    tank(s, 4, 1, 2)
+    pipe(s, 1, 4, 2, "east", "west")
+    pipe(s, 0, 4, 2, "east", "down")
+    pipe(s, 0, 3, 2, "up", "down")
+    pipe(s, 0, 2, 2, "up", "down")
+    tank(s, 0, 1, 2)
+    pipe(s, 2, 5, 1, "south", "north")
+    pipe(s, 2, 5, 0, "south", "down")
+    for y in (4, 3, 2):
+        pipe(s, 2, y, 0, "up", "down")
+    s.put(2, 1, 0, ours("flare_stack"), lit=False)
+    return s
+
+
+def hardened_steel():
+    """An Encased Fan blowing west through an Ultra burner (x = 7..6), and a Cryo Chiller at the far end."""
+    s = Structure("hardened_steel", 9, 3, 5)
+    s.put(7, 1, 2, "create:encased_fan", facing="west")
+    motor(s, 8, 1, 2, "west")
+    burner(s, 6, 1, 2, "west", ultra=True)
+    motor(s, 1, 0, 2, "up")
+    s.put(1, 1, 2, ours("cryo_chiller"))
+    return s
+
+
+def salvager():
+    s = Structure("salvager_extractor", 7, 3, 5)
+    motor(s, 1, 0, 2, "up")
+    s.put(1, 1, 2, ours("enchantment_extractor"))
+    motor(s, 5, 0, 2, "up")
+    s.put(5, 1, 2, ours("salvager"))
+    return s
+
+
+def pressure_forge():
+    """Forge on an Ultra burner with its motor on top; a Mechanism Fabricator with a tank beside it."""
+    s = Structure("pressure_forge", 8, 5, 5)
+    burner(s, 2, 1, 2, "south", ultra=True)
+    s.put(2, 2, 2, ours("pressure_forge"))
+    s.put(2, 3, 2, "create:shaft", axis="y")
+    motor(s, 2, 4, 2, "down")
+    motor(s, 5, 0, 2, "up")
+    s.put(5, 1, 2, ours("mechanism_fabricator"))
+    pipe(s, 6, 1, 2, "west", "east")
+    tank(s, 7, 1, 2)
+    return s
+
+
 STRUCTURES = [engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
               bearings, drills, harvester, plough, casing, wireless, steel_piston, steel_pulley, steel_gantry,
-              goggles, saws]
+              goggles, saws, steel_crucible, distillation_column, hardened_steel, salvager, pressure_forge]
 
 
 def main():

@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "createevenmorerecipes:coke"
+    },
+    {
+      "tag": "createevenmorerecipes:flux"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_steel",
+      "amount": 90
+    },
+    {
+      "id": "createevenmorerecipes:slag"
+    }
+  ]
+}

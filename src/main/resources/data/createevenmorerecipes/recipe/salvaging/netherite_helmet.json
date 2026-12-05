@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_helmet"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:netherite_scrap",
+      "chance": 0.75
+    }
+  ]
+}
