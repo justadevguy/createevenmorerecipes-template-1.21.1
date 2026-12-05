@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "minecraft:waxed_oxidized_copper_bulb"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:oxidized_copper_bulb"
+    }
+  ]
+}

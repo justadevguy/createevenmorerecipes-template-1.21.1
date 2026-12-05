@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "GGGGG",
+    "GAAAA",
+    "AATBB",
+    "BBBB "
+  ],
+  "result": {
+    "count": 6,
+    "id": "create:steam_engine"
+  },
+  "show_notification": false
+}

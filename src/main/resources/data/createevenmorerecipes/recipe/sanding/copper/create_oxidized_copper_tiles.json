@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "create:oxidized_copper_tiles"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:weathered_copper_tiles"
+    }
+  ]
+}

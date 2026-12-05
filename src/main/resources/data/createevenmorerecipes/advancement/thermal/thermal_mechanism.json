@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thermal_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.thermal.thermal_mechanism.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.thermal.thermal_mechanism.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:thermal/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:thermal_mechanism"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

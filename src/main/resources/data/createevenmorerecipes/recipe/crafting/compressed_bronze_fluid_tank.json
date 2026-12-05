@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "MS ",
     "BBB",
     " S "
   ],
@@ -12,6 +12,9 @@
     },
     "B": {
       "tag": "c:barrels/wooden"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
     }
   },
   "result": {

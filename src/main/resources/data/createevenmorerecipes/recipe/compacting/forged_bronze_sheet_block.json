@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    },
+    {
+      "tag": "c:plates/forged_bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:forged_bronze_sheet_block"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "MS ",
     "STS",
     " B "
   ],
@@ -15,6 +15,9 @@
     },
     "B": {
       "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
     }
   },
   "result": {

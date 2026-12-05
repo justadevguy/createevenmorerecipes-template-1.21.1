@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
+import com.more_recipes.even_more_recipes.thermal.Thermal;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
@@ -59,6 +60,8 @@ import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
+import com.more_recipes.even_more_recipes.growing.Growing;
+import com.more_recipes.even_more_recipes.sanding.Sanding;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllBlocks;
@@ -544,6 +547,9 @@ public class CreateEvenMoreRecipes {
         LOOT_MODIFIERS.register(modEventBus);
         // Bulk Sweetening: recipe type, serializer and the fan processing type
         Sweetening.register(modEventBus);
+        // Bulk Growing and Bulk Sanding: the same for two more fan processing types
+        Growing.register(modEventBus);
+        Sanding.register(modEventBus);
         // Bulk Melting / Bulk Fluxing: recipe types and Encased Fan processing types
         BulkRecipeTypes.register(modEventBus);
         BulkFanTypes.register(modEventBus);
@@ -557,6 +563,8 @@ public class CreateEvenMoreRecipes {
         OreProcessing.register(modEventBus);
         // Blazesteel and its Ignition Core line: loading the class adds its items and its Molten Blaze fluid
         Blazesteel.init();
+        // Forged Bronze Sheet and the Thermal Mechanism: loading the class adds their items and block
+        Thermal.init();
         // Ore refinery (Brimstone, Etching Acid, Tailings, slag blocks): loading the class adds them
         Refinery.init();
         // Centrifuge Display Source
@@ -565,6 +573,7 @@ public class CreateEvenMoreRecipes {
         FlotationCells.register(modEventBus);
         // Autoclave Display Source
         Autoclaves.register(modEventBus);
+        Thermal.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -635,6 +644,7 @@ public class CreateEvenMoreRecipes {
             BlockStressValues.IMPACTS.register(PACKAGER_DRIVE.get(), () -> PackagerDriveBlock.STRESS_IMPACT);
             // Advanced logistics: the Advanced Mechanical Arm's stress.
             AdvancedLogistics.commonSetup();
+            Thermal.commonSetup();
             NetworkTier.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
             Centrifuges.commonSetup();
@@ -675,6 +685,7 @@ public class CreateEvenMoreRecipes {
         Centrifuges.registerCapabilities(event);
         FlotationCells.registerCapabilities(event);
         Autoclaves.registerCapabilities(event);
+        Thermal.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -692,6 +703,8 @@ public class CreateEvenMoreRecipes {
             event.accept(BRONZE_INGOT);
             event.accept(BRONZE_SHEET);
             event.accept(BRONZE_SHEET_BLOCK_ITEM);
+            event.accept(Thermal.FORGED_BRONZE_SHEET);
+            event.accept(Thermal.FORGED_BRONZE_SHEET_BLOCK_ITEM);
             event.accept(STEEL_INGOT);
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
@@ -718,6 +731,11 @@ public class CreateEvenMoreRecipes {
             event.accept(PACKAGER_DRIVE_ITEM);
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
+            event.accept(Thermal.THERMAL_MECHANISM);
+            event.accept(Thermal.LAVA_HEATER_ITEM);
+            event.accept(Thermal.BURNER_CONTROLLER_ITEM);
+            event.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
+            event.accept(Thermal.BOILER_MONITOR_ITEM);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

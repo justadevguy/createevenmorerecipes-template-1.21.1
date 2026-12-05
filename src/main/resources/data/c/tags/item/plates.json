@@ -2,6 +2,7 @@
   "values": [
     "#c:plates/bronze",
     "#c:plates/steel",
-    "#c:plates/blazesteel"
+    "#c:plates/blazesteel",
+    "#c:plates/forged_bronze"
   ]
 }

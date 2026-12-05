@@ -12,8 +12,12 @@
     "ArmItemClickMixin",
     "ArmPackagerPointTypeMixin",
     "BasinBlockEntityMixin",
+    "BasinOperatingBlockEntityInvoker",
+    "BasinRecipeHeatProbeMixin",
     "BeltDeployerCallbacksMixin",
+    "BlazeBurnerBlockEntityInvoker",
     "BlockEntityConfigurationPacketMixin",
+    "BlockStateRandomTickMixin",
     "BoilerDataMixin",
     "ChainConveyorBlockEntityMixin",
     "ChainConveyorBlockMixin",
@@ -61,6 +65,7 @@
     "StationBlockEntityMixin",
     "SteamEngineBlockEntityMixin",
     "SuperGlueHandlerMixin",
+    "TadpoleAccessor",
     "TrainStationFrogportTargetMixin"
   ],
   "client": [

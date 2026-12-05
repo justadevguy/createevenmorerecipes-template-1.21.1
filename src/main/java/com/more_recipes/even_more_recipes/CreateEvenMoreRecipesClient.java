@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes;
 
+import com.more_recipes.even_more_recipes.thermal.Thermal;
 import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
 import com.more_recipes.even_more_recipes.network.client.NetworkClient;
 import com.more_recipes.even_more_recipes.blazesteel.client.BlazesteelClient;
@@ -97,6 +98,7 @@ public class CreateEvenMoreRecipesClient {
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
+        event.registerBlockEntityRenderer(Thermal.THERMAL_FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), PackagerDriveRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
@@ -135,6 +137,10 @@ public class CreateEvenMoreRecipesClient {
     // because Create's renderer stops drawing whenever Flywheel is active.
     private static void registerVisuals(FMLClientSetupEvent event) {
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
+                .factory(BackShaftRenderer.visual())
+                .skipVanillaRender(be -> true)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(Thermal.THERMAL_FAN_EXTENSION_BE.get())
                 .factory(BackShaftRenderer.visual())
                 .skipVanillaRender(be -> true)
                 .apply();

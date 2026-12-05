@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:thermal_fan_extension"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.thermal.thermal_fan_extension.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.thermal.thermal_fan_extension.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:thermal/thermal_mechanism",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:thermal_fan_extension"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

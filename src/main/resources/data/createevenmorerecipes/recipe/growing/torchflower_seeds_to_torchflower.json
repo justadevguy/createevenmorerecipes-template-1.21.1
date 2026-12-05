@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:torchflower_seeds"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:torchflower"
+    }
+  ]
+}

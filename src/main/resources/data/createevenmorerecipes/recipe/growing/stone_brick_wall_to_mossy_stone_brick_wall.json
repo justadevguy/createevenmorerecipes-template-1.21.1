@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:growing",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_brick_wall"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mossy_stone_brick_wall"
+    }
+  ]
+}

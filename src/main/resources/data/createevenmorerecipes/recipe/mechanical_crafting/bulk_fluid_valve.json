@@ -1,0 +1,27 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "IIIII",
+    "IIIPP",
+    "PPTPP",
+    "PP   "
+  ],
+  "result": {
+    "count": 8,
+    "id": "create:fluid_valve"
+  },
+  "show_notification": false
+}
