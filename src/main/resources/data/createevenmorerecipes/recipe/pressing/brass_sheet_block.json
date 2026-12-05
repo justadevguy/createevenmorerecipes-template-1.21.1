@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create:brass_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_sheet_block"
+    }
+  ]
+}
