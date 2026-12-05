@@ -142,6 +142,8 @@
     "createevenmorerecipes:boiler_monitor",
     "createevenmorerecipes:seed_oil_press",
     "createevenmorerecipes:compressed_seed_oil_press",
-    "createevenmorerecipes:honey_extractor"
+    "createevenmorerecipes:honey_extractor",
+    "createevenmorerecipes:andesite_item_vacuum",
+    "createevenmorerecipes:brass_item_vacuum"
   ]
 }

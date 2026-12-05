@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " A ",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "create:brass_funnel"
+    },
+    "A": {
+      "item": "createevenmorerecipes:andesite_item_vacuum"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:brass_item_vacuum"
+  }
+}

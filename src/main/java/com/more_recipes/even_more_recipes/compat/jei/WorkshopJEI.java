@@ -30,6 +30,7 @@ public final class WorkshopJEI {
         WorkshopInfo.register(registration);
         LoomInfo.register(registration);
         HoneyInfo.register(registration);
+        VacuumInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */

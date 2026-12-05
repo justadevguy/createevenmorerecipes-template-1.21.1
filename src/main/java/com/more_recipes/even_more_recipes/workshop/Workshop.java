@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -34,6 +35,7 @@ public final class Workshop {
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
+        ItemVacuums.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -52,6 +54,7 @@ public final class Workshop {
         Looms.commonSetup();
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
+        ItemVacuums.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -60,6 +63,7 @@ public final class Workshop {
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
+        ItemVacuums.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -69,6 +73,7 @@ public final class Workshop {
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());
+        items.addAll(ItemVacuums.tabItems());
         return items;
     }
 }
