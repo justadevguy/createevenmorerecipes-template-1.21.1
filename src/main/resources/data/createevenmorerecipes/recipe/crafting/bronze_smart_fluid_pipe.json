@@ -7,6 +7,9 @@
     },
     {
       "tag": "c:plates/bronze"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
     }
   ],
   "result": {
