@@ -146,6 +146,8 @@
     "createevenmorerecipes:andesite_item_vacuum",
     "createevenmorerecipes:brass_item_vacuum",
     "createevenmorerecipes:trip_anvil",
-    "createevenmorerecipes:trip_hammer"
+    "createevenmorerecipes:trip_hammer",
+    "createevenmorerecipes:composter_drum",
+    "createevenmorerecipes:compressed_composter_drum"
   ]
 }

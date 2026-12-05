@@ -1,0 +1,494 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "paddle": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/composter_side"
+  },
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        7,
+        4,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "arm_x",
+      "from": [
+        3,
+        6,
+        7.25
+      ],
+      "to": [
+        13,
+        7.5,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8.5,
+            13,
+            10
+          ],
+          "texture": "#paddle"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            8.5,
+            8.75,
+            10
+          ],
+          "texture": "#paddle"
+        },
+        "south": {
+          "uv": [
+            3,
+            8.5,
+            13,
+            10
+          ],
+          "texture": "#paddle"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            8.5,
+            8.75,
+            10
+          ],
+          "texture": "#paddle"
+        },
+        "up": {
+          "uv": [
+            3,
+            7.25,
+            13,
+            8.75
+          ],
+          "texture": "#paddle"
+        },
+        "down": {
+          "uv": [
+            3,
+            7.25,
+            13,
+            8.75
+          ],
+          "texture": "#paddle"
+        }
+      }
+    },
+    {
+      "name": "arm_z",
+      "from": [
+        7.25,
+        9,
+        3
+      ],
+      "to": [
+        8.75,
+        10.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.25,
+            5.5,
+            8.75,
+            7
+          ],
+          "texture": "#paddle"
+        },
+        "east": {
+          "uv": [
+            3,
+            5.5,
+            13,
+            7
+          ],
+          "texture": "#paddle"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            5.5,
+            8.75,
+            7
+          ],
+          "texture": "#paddle"
+        },
+        "west": {
+          "uv": [
+            3,
+            5.5,
+            13,
+            7
+          ],
+          "texture": "#paddle"
+        },
+        "up": {
+          "uv": [
+            7.25,
+            3,
+            8.75,
+            13
+          ],
+          "texture": "#paddle"
+        },
+        "down": {
+          "uv": [
+            7.25,
+            3,
+            8.75,
+            13
+          ],
+          "texture": "#paddle"
+        }
+      }
+    },
+    {
+      "name": "blade_w",
+      "from": [
+        2.5,
+        5,
+        6
+      ],
+      "to": [
+        3.5,
+        8.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            7.5,
+            13.5,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "east": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            7.5,
+            3.5,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "west": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            6,
+            3.5,
+            10
+          ],
+          "texture": "#paddle"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            6,
+            3.5,
+            10
+          ],
+          "texture": "#paddle"
+        }
+      }
+    },
+    {
+      "name": "blade_e",
+      "from": [
+        12.5,
+        5,
+        6
+      ],
+      "to": [
+        13.5,
+        8.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            7.5,
+            3.5,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "east": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            7.5,
+            13.5,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "west": {
+          "uv": [
+            6,
+            7.5,
+            10,
+            11
+          ],
+          "texture": "#paddle"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            6,
+            13.5,
+            10
+          ],
+          "texture": "#paddle"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            6,
+            13.5,
+            10
+          ],
+          "texture": "#paddle"
+        }
+      }
+    },
+    {
+      "name": "blade_n",
+      "from": [
+        6,
+        8,
+        2.5
+      ],
+      "to": [
+        10,
+        11.5,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            4.5,
+            10,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            4.5,
+            13.5,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "south": {
+          "uv": [
+            6,
+            4.5,
+            10,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            4.5,
+            3.5,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "up": {
+          "uv": [
+            6,
+            2.5,
+            10,
+            3.5
+          ],
+          "texture": "#paddle"
+        },
+        "down": {
+          "uv": [
+            6,
+            12.5,
+            10,
+            13.5
+          ],
+          "texture": "#paddle"
+        }
+      }
+    },
+    {
+      "name": "blade_s",
+      "from": [
+        6,
+        8,
+        12.5
+      ],
+      "to": [
+        10,
+        11.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            4.5,
+            10,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            4.5,
+            3.5,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "south": {
+          "uv": [
+            6,
+            4.5,
+            10,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            4.5,
+            13.5,
+            8
+          ],
+          "texture": "#paddle"
+        },
+        "up": {
+          "uv": [
+            6,
+            12.5,
+            10,
+            13.5
+          ],
+          "texture": "#paddle"
+        },
+        "down": {
+          "uv": [
+            6,
+            2.5,
+            10,
+            3.5
+          ],
+          "texture": "#paddle"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/composter_drum/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_composter_drum/casing",
+    "vessel": "createevenmorerecipes:block/compressed_composter_drum/vessel",
+    "compost": "minecraft:block/composter_ready",
+    "paddle": "minecraft:block/stripped_dark_oak_log",
+    "particle": "createevenmorerecipes:block/compressed_composter_drum/vessel"
+  }
+}

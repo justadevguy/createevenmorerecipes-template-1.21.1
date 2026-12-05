@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:drum_composting",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rich_compost"
+    },
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 25
+    }
+  ],
+  "processing_time": 80
+}

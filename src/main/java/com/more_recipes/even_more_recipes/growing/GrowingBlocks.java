@@ -5,6 +5,7 @@ import java.util.WeakHashMap;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
+import com.more_recipes.even_more_recipes.workshop.composter.ComposterDrums;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 
@@ -117,19 +118,25 @@ public final class GrowingBlocks {
         if (extraRolls <= 0 || randomTickSpeed <= 0)
             return;
 
+        // Composted Soil under a plant counts as one Fan Extension tier higher (workshop/composter).
+        int soilRolls = Growing.growthMultiplier(Growing.nextBoost(FanBoost.current())) - 1;
         RandomSource random = level.random;
-        for (long packed : scan.growing())
-            for (int roll = 0; roll < extraRolls; roll++)
-                if (random.nextInt(SECTION_BLOCKS) < randomTickSpeed)
-                    growOnce(level, BlockPos.of(packed), random);
+        for (long packed : scan.growing()) {
+            BlockPos pos = BlockPos.of(packed);
+            boolean soil = soilRolls > extraRolls && ComposterDrums.isOverCompostedSoil(level, pos);
+            int rolls = soil ? soilRolls : extraRolls;
+            for (int roll = 0; roll < rolls; roll++)
+                if (random.nextInt(SECTION_BLOCKS) < randomTickSpeed && growOnce(level, pos, random) && soil && roll >= extraRolls)
+                    FanAdvancements.awardNear(level, Vec3.atCenterOf(pos), "workshop/composted_soil");
+        }
     }
 
-    private static void growOnce(ServerLevel level, BlockPos pos, RandomSource random) {
+    private static boolean growOnce(ServerLevel level, BlockPos pos, RandomSource random) {
         if (!level.isLoaded(pos))
-            return;
+            return false;
         BlockState state = level.getBlockState(pos);
         if (!state.is(GROWABLE) || !state.isRandomlyTicking())
-            return;
+            return false;
 
         boolean sapling = state.is(BlockTags.SAPLINGS);
         state.randomTick(level, pos, random);
@@ -138,6 +145,7 @@ public final class GrowingBlocks {
 
         if (sapling && !level.getBlockState(pos).is(BlockTags.SAPLINGS))
             FanAdvancements.awardNear(level, Vec3.atCenterOf(pos), "fan/grow_tree");
+        return true;
     }
 
     /** Whether this random tick should be skipped: the block is a sapling a Growing fan uses as its catalyst. */

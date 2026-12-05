@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:drum_composting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rich_compost"
+    },
+    {
+      "item": "minecraft:dirt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:composted_soil"
+    }
+  ],
+  "processing_time": 60
+}

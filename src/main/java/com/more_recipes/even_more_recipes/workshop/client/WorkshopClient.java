@@ -5,6 +5,7 @@ import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingCli
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.loom.client.LoomClient;
 import com.more_recipes.even_more_recipes.workshop.bellows.client.BellowsClient;
+import com.more_recipes.even_more_recipes.workshop.composter.client.ComposterClient;
 import com.more_recipes.even_more_recipes.workshop.honey.client.HoneyClient;
 import com.more_recipes.even_more_recipes.workshop.oil_press.client.OilPressClient;
 import com.more_recipes.even_more_recipes.workshop.vacuum.client.VacuumClient;
@@ -34,6 +35,7 @@ public final class WorkshopClient {
         HoneyClient.init();
         VacuumClient.init();
         TripHammerClient.init();
+        ComposterClient.init();
     }
 
     /** The Workshop fluids: the shared slurry textures in their own tint. */
@@ -50,6 +52,7 @@ public final class WorkshopClient {
         HoneyClient.registerRenderers(event);
         VacuumClient.registerRenderers(event);
         TripHammerClient.registerRenderers(event);
+        ComposterClient.registerRenderers(event);
     }
 
     /** Moving parts when Flywheel is on. */
@@ -60,5 +63,6 @@ public final class WorkshopClient {
         HoneyClient.registerVisuals();
         VacuumClient.registerVisuals();
         TripHammerClient.registerVisuals();
+        ComposterClient.registerVisuals();
     }
 }

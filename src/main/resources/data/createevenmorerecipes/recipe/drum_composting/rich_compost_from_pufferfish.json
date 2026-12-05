@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:drum_composting",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:pufferfish"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rich_compost",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 50
+    }
+  ],
+  "processing_time": 120
+}
