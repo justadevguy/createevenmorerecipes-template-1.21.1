@@ -11,11 +11,19 @@ import com.more_recipes.even_more_recipes.freezing.Freezing;
 import com.more_recipes.even_more_recipes.industry.asphalt.Asphalts;
 import com.more_recipes.even_more_recipes.industry.chiller.Chillers;
 
+import com.more_recipes.even_more_recipes.industry.crucible.CrucibleDisplaySource;
+import com.more_recipes.even_more_recipes.industry.distillation.DistillationDisplaySource;
+import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangerDisplaySource;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Industry update: mid (Steel) and late (Blazesteel) machines, built in stages. This holder owns the shared
@@ -34,6 +42,20 @@ public final class Industry {
     /** Fire resistant, like the other Blazesteel items. Tag {@code c:rods/blazesteel}. */
     public static final DeferredItem<Item> BLAZESTEEL_ROD =
         CreateEvenMoreRecipes.ITEMS.registerSimpleItem("blazesteel_rod", new Item.Properties().fireResistant());
+
+    /** The Industry's Display Sources (lang {@code createevenmorerecipes.display_source.<id>.*}); bound in {@link #commonSetup}. */
+    public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+    /** Both Steel Crucibles: status, heat, input and output tanks. */
+    public static final DeferredHolder<DisplaySource, CrucibleDisplaySource> CRUCIBLE_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("steel_crucible", CrucibleDisplaySource::new);
+    /** The Distillation Column's base: status, heat, tower height and every level's tank. */
+    public static final DeferredHolder<DisplaySource, DistillationDisplaySource> DISTILLATION_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("distillation_column", DistillationDisplaySource::new);
+    /** The Heat Exchanger: status, the heat it gives and its fuel. */
+    public static final DeferredHolder<DisplaySource, HeatExchangerDisplaySource> EXCHANGER_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("heat_exchanger", HeatExchangerDisplaySource::new);
+    // The Cryo Chiller, Salvagers, Extractor, Forge and Fabricator use the Workshop's machine Display Source.
 
     private Industry() {}
 
@@ -63,6 +85,7 @@ public final class Industry {
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
     public static void register(IEventBus modEventBus) {
+        DISPLAY_SOURCES.register(modEventBus);
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
         Crucibles.register(modEventBus);
 
@@ -81,9 +104,14 @@ public final class Industry {
     public static void commonSetup() {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
         HeatExchangers.commonSetup();
+        DisplaySource.BY_BLOCK.add(Crucibles.CRUCIBLE.get(), CRUCIBLE_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(Crucibles.COMPRESSED_CRUCIBLE.get(), CRUCIBLE_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(HeatExchangers.HEAT_EXCHANGER.get(), EXCHANGER_DISPLAY_SOURCE.get());
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels.commonSetup();
+        DisplaySource.BY_BLOCK.add(
+            com.more_recipes.even_more_recipes.industry.distillation.Distillation.COLUMN.get(), DISTILLATION_DISPLAY_SOURCE.get());
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.commonSetup();

@@ -92,5 +92,8 @@ public final class KineticPonderScenes {
         helper.forComponents(id("steel_casing"), id("steel_encased_shaft"), id("steel_encased_cogwheel"),
                 id("steel_encased_large_cogwheel"))
             .addStoryBoard("steel_casing", ActorScenes::steelCasing, tier);
+
+        // The Industry update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.industry.ponder.IndustryPonderScenes.register(helper);
     }
 }

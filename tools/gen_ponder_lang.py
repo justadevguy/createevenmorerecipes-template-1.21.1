@@ -7,11 +7,11 @@ Usage (from the repo root):
 
 Ponder reads scene text from the lang file (`<modid>.ponder.<scene id>.header`, `.text_N`, and
 `<modid>.ponder.tag.<tag>` / `.description`); Create generates those lines with datagen, this mod writes them from the
-Java sources instead. It reads kinetic/ponder/scenes/*.java in file-name order: `scene.title("id", "Title")` starts a
+Java sources instead. It reads kinetic/ponder/scenes/*.java and industry/ponder/scenes/*.java in file-name order: `scene.title("id", "Title")` starts a
 scene and each `.text("...")` call after it is `text_1`, `text_2`, ... in source order (which is the order Ponder
 numbers them in when the scene runs, so scene text has to be written inline, in order, never in loops or helpers).
-`.text` calls may use "a" + "b" concatenation. It also reads the Ponder tag's title and description from
-KineticPonderTags.java.
+`.text` calls may use "a" + "b" concatenation. It also reads each Ponder tag's title and description from
+KineticPonderTags.java and IndustryPonderTags.java.
 
 All keys starting with `createevenmorerecipes.ponder.` are removed from en_us.json and rewritten as one block at the
 end of the file; everything else in the file is left byte for byte as it was. A second run changes nothing.
@@ -23,7 +23,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MOD = "createevenmorerecipes"
-PONDER = ROOT / "src/main/java/com/more_recipes/even_more_recipes/kinetic/ponder"
+JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes"
+# Every package with Ponder scenes (scenes/*.java) and a tags class, in this order.
+PONDERS = [
+    (JAVA / "kinetic/ponder", "KineticPonderTags.java"),
+    (JAVA / "industry/ponder", "IndustryPonderTags.java"),
+]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
 STR = r'"(?:[^"\\]|\\.)*"'
@@ -50,7 +55,8 @@ def jstr(s):
 
 def scene_entries():
     entries = []
-    for path in sorted((PONDER / "scenes").glob("*.java")):
+    paths = [path for ponder, _ in PONDERS for path in sorted((ponder / "scenes").glob("*.java"))]
+    for path in paths:
         source = path.read_text(encoding="utf-8")
         events = sorted([(m.start(), "title", m) for m in TITLE.finditer(source)]
                         + [(m.start(), "text", m) for m in TEXT.finditer(source)], key=lambda e: e[0])
@@ -68,7 +74,14 @@ def scene_entries():
 
 
 def tag_entries():
-    source = (PONDER / "KineticPonderTags.java").read_text(encoding="utf-8")
+    entries = []
+    for ponder, tags in PONDERS:
+        entries += tag_entries_of(ponder / tags)
+    return entries
+
+
+def tag_entries_of(path):
+    source = path.read_text(encoding="utf-8")
     ids = dict(TAG_ID.findall(source))
     entries = []
     for m in TAG_REG.finditer(source):
@@ -77,7 +90,7 @@ def tag_entries():
         chunk = chunk[:end]
         title, desc = TAG_TITLE.search(chunk), TAG_DESC.search(chunk)
         if not (title and desc and m.group(1) in ids):
-            sys.exit("KineticPonderTags: a registerTag needs a constant, .title(...) and .description(...)")
+            sys.exit(f"{path.name}: a registerTag needs a constant, .title(...) and .description(...)")
         key = f"{MOD}.ponder.tag.{ids[m.group(1)]}"
         entries.append((key, unjava(title.group(1))))
         entries.append((key + ".description", unjava(desc.group(1))))
