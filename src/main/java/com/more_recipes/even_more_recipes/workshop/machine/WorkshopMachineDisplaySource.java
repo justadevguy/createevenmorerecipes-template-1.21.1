@@ -57,6 +57,7 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
             case STALLED -> Component.translatable(KEY + "stalled");
             case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.layout().minRpm());
             case NO_POWER -> Component.translatable(KEY + "no_power");
+            case NEEDS_HEAT -> Component.translatable(KEY + "needs_heat");
             case IDLE -> Component.translatable(KEY + "idle");
         };
     }

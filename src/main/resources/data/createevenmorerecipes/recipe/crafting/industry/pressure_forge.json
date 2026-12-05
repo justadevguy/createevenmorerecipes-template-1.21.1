@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BKB",
+    "SPS",
+    "SCS"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/blazesteel"
+    },
+    "K": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:pressure_forge"
+  }
+}

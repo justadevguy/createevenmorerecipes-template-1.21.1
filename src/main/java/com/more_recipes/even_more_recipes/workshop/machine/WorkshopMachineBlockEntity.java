@@ -72,7 +72,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public static final int DEFAULT_TIME = 100;
 
     /** What the machine is doing (goggles, Display Sources). Synced to the client. */
-    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NO_POWER }
+    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NO_POWER, NEEDS_HEAT }
 
     // Assigned after super(): see the class comment.
     protected final boolean compressed;
@@ -547,6 +547,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) layout.minRpm())
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
+            case NEEDS_HEAT -> Component.translatable("createevenmorerecipes.workshop.status.needs_heat").withStyle(ChatFormatting.RED);
         };
         tooltip.add(Component.literal("    ").append(status));
         if (compressed && layout.maxRuns() > 1)

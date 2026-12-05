@@ -33,6 +33,8 @@ public final class IndustryClient {
         com.more_recipes.even_more_recipes.industry.extractor.client.ExtractorClient.init(modEventBus);
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
+        com.more_recipes.even_more_recipes.industry.forge.client.PressureForgeClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.industry.fabricator.client.FabricatorClient.init(modEventBus);
     }
 
     /** The Industry fluids: the shared slurry textures in their own tint. */

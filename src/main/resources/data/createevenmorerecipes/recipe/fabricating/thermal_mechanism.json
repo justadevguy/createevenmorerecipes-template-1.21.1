@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:fabricating",
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet"
+    },
+    {
+      "tag": "c:gears/bronze"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:lava",
+      "amount": 375
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "processing_time": 150
+}

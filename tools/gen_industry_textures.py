@@ -438,6 +438,89 @@ def ember_ramp_for(ember):
     return [(i / (len(ember) - 1), c) for i, c in enumerate(ember)]
 
 
+# ---- Stage 5: Pressure Forge, Mechanism Fabricator ----------------------------------------------------------------------
+#   pressure_forge/casing    the Compressed Salvager's riveted plate in Blazesteel's ember colours (frame, top plate).
+#   pressure_forge/stripe    ember hazard stripes (the lintels over the strike window).
+#   pressure_forge/anvil     near-black iron with glowing ember cracks.
+#   pressure_forge/hammer    the steel sheet block on Blazesteel's ramp (head and piston rods, the moving partial).
+#   mechanism_fabricator/casing  the steel sheet block on a cool teal-steel ramp.
+#   mechanism_fabricator/panel   a dark control wall with rows of LEDs.
+#   mechanism_fabricator/arm     the steel sheet block on a bright pale-cyan ramp (the spinning assembly arm).
+
+TEAL_STEEL = [(0.0, (14, 32, 40)), (0.5, (48, 98, 116)), (1.0, (150, 208, 224))]
+BRIGHT_ARM = [(0.0, (46, 72, 84)), (1.0, (220, 242, 248))]
+LED = [(92, 214, 255), (96, 230, 120), (240, 180, 60)]
+
+
+def forge_anvil():
+    """Dark iron with a few glowing ember cracks (a hash picks the pixels, so a run is repeatable)."""
+    img = new_image()
+    px = img.load()
+    iron = [(16, 14, 14), (34, 30, 28), (58, 50, 46)]
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 51)
+            px[x, y] = (iron[0] if v < 0.3 else iron[2] if v > 0.88 else iron[1]) + (255,)
+    for i in range(16):
+        px[i, 0] = iron[2] + (255,)
+        px[0, i] = iron[2] + (255,)
+        px[i, 15] = iron[0] + (255,)
+        px[15, i] = iron[0] + (255,)
+    # Cracks: short wandering runs, bright in the middle of each.
+    for k in range(5):
+        x, y = 2 + int(noise(k, 3, 52) * 12), 2 + int(noise(k, 7, 53) * 12)
+        for step in range(5):
+            colour = (255, 196, 80) if step in (1, 2) else (214, 84, 24)
+            px[x, y] = colour + (255,)
+            if noise(k, step, 54) < 0.5:
+                x = min(14, x + 1)
+            else:
+                y = min(14, y + 1)
+    return img
+
+
+def fabricator_panel():
+    """A dark teal control wall: a screen strip on top and rows of LEDs, some lit by a hash."""
+    img = new_image()
+    px = img.load()
+    base = [(10, 24, 30), (20, 44, 54), (36, 72, 86)]
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 61)
+            px[x, y] = (base[0] if v < 0.3 else base[2] if v > 0.9 else base[1]) + (255,)
+    for i in range(16):
+        px[i, 0] = base[2] + (255,)
+        px[0, i] = base[2] + (255,)
+        px[i, 15] = base[0] + (255,)
+        px[15, i] = base[0] + (255,)
+    for y in range(2, 5):  # the screen
+        for x in range(2, 14):
+            px[x, y] = (6, 14, 18, 255) if (x + y) % 5 else (60, 190, 220, 255)
+    for row, y in enumerate((7, 10, 13)):
+        for col, x in enumerate((3, 6, 9, 12)):
+            lit = noise(col, row, 62) < 0.7
+            colour = LED[int(noise(col, row, 63) * 3) % 3] if lit else (28, 50, 58)
+            px[x, y] = colour + (255,)
+            px[x + 1, y] = tuple(max(0, c - 70) for c in colour) + (255,)
+    return img
+
+
+def stage5_textures():
+    ember = [c for _, c in ramp_from_image(BLOCKS / "blazesteel_sheet_block.png")]
+    sheet = Image.open(BLOCKS / "steel_sheet_block.png")  # opaque, unlike the item sheet
+    d = BLOCKS / "pressure_forge"
+    d.mkdir(exist_ok=True)
+    crucible_base(ember).save(d / "casing.png")
+    hazard_stripe((30, 14, 10), (226, 98, 28)).save(d / "stripe.png")
+    forge_anvil().save(d / "anvil.png")
+    recolour(sheet, ember_ramp_for(ember)).save(d / "hammer.png")
+    d = BLOCKS / "mechanism_fabricator"
+    d.mkdir(exist_ok=True)
+    recolour(Image.open(BLOCKS / "steel_sheet_block.png"), TEAL_STEEL).save(d / "casing.png")
+    fabricator_panel().save(d / "panel.png")
+    recolour(sheet, BRIGHT_ARM).save(d / "arm.png")
+
+
 def main():
     stage1()
     for src, dst in (("steel_sheet", "hardened_steel_sheet"), ("steel_gear", "hardened_steel_gear")):
@@ -446,6 +529,7 @@ def main():
     recolour(Image.open(ITEMS / "steel_rod.png"), ember).save(ITEMS / "blazesteel_rod.png")
     stage3_textures()
     stage4_textures()
+    stage5_textures()
 
 
 # ---- Stage 2: Distillation Column ---------------------------------------------------------------------------------

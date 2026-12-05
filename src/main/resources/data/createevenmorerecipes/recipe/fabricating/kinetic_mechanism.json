@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:fabricating",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "createevenmorerecipes:hardened_steel_gear"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_rod"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gear_oil",
+      "amount": 150
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:kinetic_mechanism"
+    }
+  ],
+  "processing_time": 300
+}

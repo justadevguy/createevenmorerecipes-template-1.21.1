@@ -13,6 +13,8 @@
     "createevenmorerecipes:distillation_segment",
     "createevenmorerecipes:salvager",
     "createevenmorerecipes:compressed_salvager",
-    "createevenmorerecipes:enchantment_extractor"
+    "createevenmorerecipes:enchantment_extractor",
+    "createevenmorerecipes:pressure_forge",
+    "createevenmorerecipes:mechanism_fabricator"
   ]
 }
