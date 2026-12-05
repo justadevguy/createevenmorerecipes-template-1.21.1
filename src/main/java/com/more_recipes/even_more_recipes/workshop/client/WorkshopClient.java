@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.workshop.honey.client.HoneyClient;
 import com.more_recipes.even_more_recipes.workshop.oil_press.client.OilPressClient;
 import com.more_recipes.even_more_recipes.workshop.vacuum.client.VacuumClient;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.client.TripHammerClient;
+import com.more_recipes.even_more_recipes.workshop.grinding.client.GrindingClient;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -34,6 +35,7 @@ public final class WorkshopClient {
         HoneyClient.init();
         VacuumClient.init();
         TripHammerClient.init();
+        GrindingClient.init();
     }
 
     /** The Workshop fluids: the shared slurry textures in their own tint. */

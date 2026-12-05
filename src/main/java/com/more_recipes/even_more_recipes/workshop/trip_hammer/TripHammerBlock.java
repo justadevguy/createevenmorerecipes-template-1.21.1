@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.workshop.trip_hammer;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllShapes;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -11,13 +12,16 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -88,6 +92,33 @@ public class TripHammerBlock extends HorizontalKineticBlock implements IBE<TripH
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f, 1f + level.random.nextFloat());
         });
         return ItemInteractionResult.SUCCESS;
+    }
+
+    /**
+     * A non-sneaking wrench click takes a fitted head (the Grinding Wheel) off and gives its item back; with the plain
+     * hammer head fitted it rotates the block as usual. Sneak-wrenching picks the block up, and breaking it drops the
+     * wheel ({@link TripHammerBlockEntity#destroy}).
+     */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        if (level.getBlockEntity(pos) instanceof TripHammerBlockEntity hammer && hammer.head() != HammerHeads.HAMMER) {
+            ItemStack headItem = hammer.head().headItem();
+            if (!headItem.isEmpty()) {
+                if (!level.isClientSide) {
+                    hammer.setHead(HammerHeads.HAMMER);
+                    Player player = context.getPlayer();
+                    if (player == null)
+                        Block.popResource(level, pos, headItem);
+                    else if (!player.isCreative())
+                        player.getInventory().placeItemBackInInventory(headItem);
+                    IWrenchable.playRemoveSound(level, pos);
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return super.onWrenched(state, context);
     }
 
     @Override
