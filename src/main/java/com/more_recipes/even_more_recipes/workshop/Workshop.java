@@ -1,0 +1,56 @@
+package com.more_recipes.even_more_recipes.workshop;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
+import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+/**
+ * The Workshop update: early and mid-game Millstone-style machines on a shared base ({@code workshop/machine/}), their
+ * fluids ({@link WorkshopFluids}) and liquid Blaze Burner fuel ({@link BurnerFluidFuel}).
+ * <p>
+ * Every machine lives in its own sub-package with a sub-holder (e.g. {@code oil_press/OilPresses}) and is hooked in
+ * here with ONE line in each method below (and one in {@code client/WorkshopClient}), so parallel work on different
+ * machines only ever adds lines.
+ */
+public final class Workshop {
+
+    private Workshop() {}
+
+    /** Called from the mod constructor: loading the holders adds their fluids, blocks, items, block entities and recipe types. */
+    public static void init() {
+        WorkshopFluids.init();
+        OilPresses.init();
+    }
+
+    /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
+    public static void register(IEventBus modEventBus) {
+        WorkshopRecipeType.register(modEventBus);
+        WorkshopMachines.register(modEventBus);
+    }
+
+    /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
+    public static void commonSetup() {
+        // Plant Oil: 100 mB keep a Blaze Burner Kindled for 400 ticks.
+        BurnerFluidFuel.register(WorkshopFluids.PLANT_OIL.source(), 100, 400);
+        OilPresses.commonSetup();
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        BurnerFluidFuel.registerCapabilities(event);
+        OilPresses.registerCapabilities(event);
+    }
+
+    /** Creative tab entries (Create's base tab), in order. */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        items.addAll(OilPresses.tabItems());
+        return items;
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:candle"
+    }
+  ]
+}

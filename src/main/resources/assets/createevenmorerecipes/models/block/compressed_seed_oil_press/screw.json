@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/seed_oil_press/screw",
+  "textures": {
+    "plate": "createevenmorerecipes:block/compressed_seed_oil_press/plate",
+    "bar": "minecraft:block/stripped_dark_oak_log",
+    "particle": "createevenmorerecipes:block/compressed_seed_oil_press/vat"
+  }
+}

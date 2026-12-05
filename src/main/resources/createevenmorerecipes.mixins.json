@@ -16,6 +16,7 @@
     "BasinRecipeHeatProbeMixin",
     "BeltDeployerCallbacksMixin",
     "BlazeBurnerBlockEntityInvoker",
+    "BlazeBurnerFuelAccessor",
     "BlockEntityConfigurationPacketMixin",
     "BlockStateRandomTickMixin",
     "BoilerDataMixin",

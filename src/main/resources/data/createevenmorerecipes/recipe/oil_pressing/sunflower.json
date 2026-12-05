@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:oil_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:sunflower"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:green_dye",
+      "chance": 0.5
+    },
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 250
+    }
+  ],
+  "processing_time": 150
+}

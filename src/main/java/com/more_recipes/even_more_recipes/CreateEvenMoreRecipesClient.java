@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes;
 
+import com.more_recipes.even_more_recipes.workshop.client.WorkshopClient;
 import com.more_recipes.even_more_recipes.thermal.Thermal;
 import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
 import com.more_recipes.even_more_recipes.network.client.NetworkClient;
@@ -93,6 +94,8 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.init();
         NetworkClient.init();
         CentrifugeClient.init();
+        // Workshop update: fluids, partials, renderers and visuals of its machines
+        WorkshopClient.init(modEventBus);
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.

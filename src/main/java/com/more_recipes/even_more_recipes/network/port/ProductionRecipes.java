@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.ore_processing.centrifuge.CentrifugeBl
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCellBlockEntity;
 import com.more_recipes.even_more_recipes.parallel.ParallelPartBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
@@ -90,6 +91,9 @@ public final class ProductionRecipes {
             return List.of(BulkRecipeTypes.FLOTATION.getType());
         if (be instanceof AutoclaveBlockEntity)
             return List.of(BulkRecipeTypes.AUTOCLAVING.getType());
+        // Every Workshop machine names its own recipe type(s).
+        if (be instanceof WorkshopMachineBlockEntity<?> machine)
+            return machine.productionRecipeTypes();
         if (be instanceof BlastFurnaceBlockEntity)
             return List.of(RecipeType.BLASTING);
         if (be instanceof SmokerBlockEntity)

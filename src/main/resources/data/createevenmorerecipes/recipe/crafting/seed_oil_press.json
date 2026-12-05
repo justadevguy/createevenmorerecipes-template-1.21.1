@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "KTK",
+    " C "
+  ],
+  "key": {
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "K": {
+      "tag": "c:plates/copper"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:seed_oil_press"
+  }
+}

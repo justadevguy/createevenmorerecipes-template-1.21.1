@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:oil_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:pitcher_pod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "processing_time": 100
+}

@@ -144,6 +144,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .emptyBackground(178, 103)
             .build(id("autoclaving"), AutoclavingCategory::new));
 
+        // Workshop machines (Seed Oil Press, ...)
+        WorkshopJEI.addCategories(categories);
+
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
 
@@ -152,11 +155,13 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
+        WorkshopJEI.registerRecipes(registration);
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         categories.forEach(c -> c.registerCatalysts(registration));
+        WorkshopJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());

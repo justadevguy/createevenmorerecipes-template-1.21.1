@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:oil_pressing",
+  "ingredients": [
+    {
+      "tag": "c:seeds/torchflower"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_oil",
+      "amount": 50
+    }
+  ],
+  "processing_time": 100
+}

@@ -139,6 +139,8 @@
     "createevenmorerecipes:lava_heater",
     "createevenmorerecipes:burner_controller",
     "createevenmorerecipes:thermal_fan_extension",
-    "createevenmorerecipes:boiler_monitor"
+    "createevenmorerecipes:boiler_monitor",
+    "createevenmorerecipes:seed_oil_press",
+    "createevenmorerecipes:compressed_seed_oil_press"
   ]
 }

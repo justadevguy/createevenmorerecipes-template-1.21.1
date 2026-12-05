@@ -1,0 +1,11 @@
+{
+  "parent": "createevenmorerecipes:block/seed_oil_press/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_seed_oil_press/casing",
+    "vat": "createevenmorerecipes:block/compressed_seed_oil_press/vat",
+    "frame": "createevenmorerecipes:block/compressed_seed_oil_press/casing",
+    "plate": "createevenmorerecipes:block/compressed_seed_oil_press/plate",
+    "bar": "minecraft:block/stripped_dark_oak_log",
+    "particle": "createevenmorerecipes:block/compressed_seed_oil_press/vat"
+  }
+}

@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.thermal.Thermal;
+import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
@@ -574,6 +575,9 @@ public class CreateEvenMoreRecipes {
         // Autoclave Display Source
         Autoclaves.register(modEventBus);
         Thermal.register(modEventBus);
+        // Workshop update: its fluids, machines and recipe types (loading the holders), and its own registers
+        Workshop.init();
+        Workshop.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -645,6 +649,7 @@ public class CreateEvenMoreRecipes {
             // Advanced logistics: the Advanced Mechanical Arm's stress.
             AdvancedLogistics.commonSetup();
             Thermal.commonSetup();
+            Workshop.commonSetup();
             NetworkTier.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
             Centrifuges.commonSetup();
@@ -686,6 +691,8 @@ public class CreateEvenMoreRecipes {
         FlotationCells.registerCapabilities(event);
         Autoclaves.registerCapabilities(event);
         Thermal.registerCapabilities(event);
+        // Workshop machines, and liquid fuel into Create's Blaze Burner
+        Workshop.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -736,6 +743,7 @@ public class CreateEvenMoreRecipes {
             event.accept(Thermal.BURNER_CONTROLLER_ITEM);
             event.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
             event.accept(Thermal.BOILER_MONITOR_ITEM);
+            Workshop.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
