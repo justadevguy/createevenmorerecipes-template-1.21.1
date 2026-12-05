@@ -775,5 +775,18 @@
   "advancements.createevenmorerecipes.kinetic.friction_heater.title": "Rubbing It In",
   "advancements.createevenmorerecipes.kinetic.friction_heater.description": "Place a Friction Heater and spin it up to 64 RPM: who needs a Blaze Burner when you have friction",
   "advancements.createevenmorerecipes.kinetic.steel_bearing.title": "Twice the Spin, Twice the Fun",
-  "advancements.createevenmorerecipes.kinetic.steel_bearing.description": "Place a Steel Mechanical Bearing and watch your contraption turn double time"
+  "advancements.createevenmorerecipes.kinetic.steel_bearing.description": "Place a Steel Mechanical Bearing and watch your contraption turn double time",
+  "item.createevenmorerecipes.kinetic_goggles": "Kinetic Goggles",
+  "item.createevenmorerecipes.kinetic_goggles.tooltip.summary": "_Engineer's Goggles_ in steel. Everything Create's goggles show, plus a _power graph_ of the whole kinetic network you look at.",
+  "item.createevenmorerecipes.kinetic_goggles.tooltip.condition1": "When worn on the head",
+  "item.createevenmorerecipes.kinetic_goggles.tooltip.behaviour1": "Counts as _Engineer's Goggles_ everywhere. Looking at a kinetic block draws a panel next to the tooltip: the network's _usage over the last minute_, its stress and capacity, the _top 3 consumers_ and any stored charge.",
+  "createevenmorerecipes.kinetic_goggles.hud.title": "Power Graph",
+  "createevenmorerecipes.kinetic_goggles.hud.usage": "Usage: %s",
+  "createevenmorerecipes.kinetic_goggles.hud.stress": "Stress: %s of %s su",
+  "createevenmorerecipes.kinetic_goggles.hud.start": "-%s s",
+  "createevenmorerecipes.kinetic_goggles.hud.now": "now",
+  "createevenmorerecipes.kinetic_goggles.hud.top": "Top consumers:",
+  "createevenmorerecipes.kinetic_goggles.hud.stored": "Stored: %s (%s of %s su·min)",
+  "advancements.createevenmorerecipes.kinetic.goggles.title": "Graph Paper Not Included",
+  "advancements.createevenmorerecipes.kinetic.goggles.description": "Obtain Kinetic Goggles and watch your power grid draw its own chart"
 }

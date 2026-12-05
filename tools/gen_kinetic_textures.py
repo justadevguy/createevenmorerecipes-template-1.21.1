@@ -371,6 +371,14 @@ TEXTURES += [
 ]
 
 
+# --- goggles ---
+# Kinetic Goggles: Create's goggles in steel with amber lenses (item), and the worn 3D model's leather strap in gunmetal.
+TEXTURES += [
+    Texture("item/kinetic_goggles.png", "create:assets/create/textures/item/goggles.png", STEEL, AMBER),
+    Texture("item/kinetic_goggles_model.png", "create:assets/create/textures/item/goggles_model.png", GUNMETAL),
+]
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
