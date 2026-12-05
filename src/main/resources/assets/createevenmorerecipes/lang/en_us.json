@@ -615,6 +615,8 @@
   "advancements.createevenmorerecipes.refinery.flotation_cell.description": "Place a Flotation Cell: it runs on air, so point an Encased Fan at it",
   "advancements.createevenmorerecipes.refinery.under_pressure.title": "Under Pressure",
   "advancements.createevenmorerecipes.refinery.under_pressure.description": "Place an Autoclave on a Blaze Burner and spin it from the top: some recipes only run on an Ultra-heated Extreme Blaze Burner",
+  "advancements.createevenmorerecipes.refinery.tenfold.title": "Tenfold",
+  "advancements.createevenmorerecipes.refinery.tenfold.description": "Grow Pure Crystals in an Autoclave on Ultra heat: ten ingots from a single ore",
   "advancements.createevenmorerecipes.refinery.froth_and_fortune.title": "Froth and Fortune",
   "advancements.createevenmorerecipes.refinery.froth_and_fortune.description": "Float Ore Dust or Grit into Concentrate in a Flotation Cell",
   "advancements.createevenmorerecipes.refinery.purity.title": "Purity",

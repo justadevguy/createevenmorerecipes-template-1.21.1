@@ -176,20 +176,19 @@ def draw_porthole(x, y):
 
 
 def draw_gauge(x, y):
-    """An 8x8 plate (pixels 4 to 11): a round dial with ticks and a needle swung to the upper right."""
+    """An 8x8 plate (pixels 4 to 11): a cream dial in a dark rim, one diagonal needle from the centre to the upper
+    right and a red danger arc down the right edge. No other dark pixels, so it never reads as a face."""
     if not (4 <= x <= 11 and 4 <= y <= 11):
         return 0.12
     d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
     if d > 4.6:
         return 0.12
     if d > 3.5:
-        return 0.22 if (x + y) <= 15 else 0.12
-    if (x, y) in ((9, 6), (10, 5)):
-        return 1.0  # needle
-    if (x, y) in ((7, 7), (8, 8), (7, 8), (8, 7)):
-        return 0.0  # hub
-    if 2.4 <= d <= 3.5 and (x * 3 + y * 5) % 7 == 0:
-        return 0.0  # tick
+        return 0.05  # dark rim
+    if (x, y) in ((10, 7), (10, 8), (10, 9), (9, 10)):
+        return 1.0  # danger arc
+    if (x, y) in ((7, 8), (8, 7), (9, 6)):
+        return 0.0  # needle
     return 0.6
 
 

@@ -17,11 +17,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -253,7 +255,10 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
             return;
         }
 
-        if (complete(recipe) > 0) {
+        int runs = complete(recipe);
+        if (runs > 0) {
+            if (recipe.ultra())
+                awardUltraGrowth(recipe);
             progress = 0;
             setStalled(false);
             setRunning(true);
@@ -403,6 +408,14 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
             setChanged();
         }
         return runs;
+    }
+
+    /** Fires the Tenfold trigger for the players within 16 blocks (only when an Ultra run completes). */
+    private void awardUltraGrowth(AutoclaveRecipe recipe) {
+        ItemStack main = recipe.getRollableResults().isEmpty() ? ItemStack.EMPTY
+            : recipe.getRollableResults().get(0).getStack();
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(worldPosition).inflate(16)))
+            Autoclaves.ULTRA_GROWTH_TRIGGER.get().trigger(player, main);
     }
 
     // ---- Block entity plumbing --------------------------------------------------------------------------------

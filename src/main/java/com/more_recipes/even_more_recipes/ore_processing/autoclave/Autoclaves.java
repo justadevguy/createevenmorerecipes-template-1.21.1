@@ -8,6 +8,8 @@ import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.stress.BlockStressValues;
 
+import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
@@ -48,6 +50,12 @@ public final class Autoclaves {
     public static final DeferredHolder<DisplaySource, AutoclaveDisplaySource> DISPLAY_SOURCE =
         DISPLAY_SOURCES.register("autoclave", AutoclaveDisplaySource::new);
 
+    public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS =
+        DeferredRegister.create(Registries.TRIGGER_TYPE, CreateEvenMoreRecipes.MODID);
+    /** The Tenfold advancement's trigger: an Ultra-heat run finished with a result matching the predicate. */
+    public static final DeferredHolder<CriterionTrigger<?>, AutoclaveUltraTrigger> ULTRA_GROWTH_TRIGGER =
+        TRIGGERS.register("autoclave_ultra_growth", AutoclaveUltraTrigger::new);
+
     private Autoclaves() {}
 
     private static BlockBehaviour.Properties properties(MapColor colour) {
@@ -61,6 +69,7 @@ public final class Autoclaves {
     /** Called from the mod constructor: registers the Display Source. */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
+        TRIGGERS.register(modEventBus);
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress impact per RPM (8, and 8x that for the Compressed one), Display Link source. */

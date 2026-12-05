@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pure_iron_crystal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.refinery.tenfold.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.refinery.tenfold.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:refinery/under_pressure",
+  "criteria": {
+    "ultra_growth": {
+      "trigger": "createevenmorerecipes:autoclave_ultra_growth",
+      "conditions": {
+        "result": {
+          "items": "#createevenmorerecipes:pure_crystals"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ultra_growth"
+    ]
+  ]
+}
