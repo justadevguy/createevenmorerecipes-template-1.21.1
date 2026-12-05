@@ -1,0 +1,149 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "line": "createevenmorerecipes:block/mechanical_fisher/line",
+    "net": "createevenmorerecipes:block/mechanical_fisher/net",
+    "particle": "create:block/andesite_casing"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "name": "knot",
+      "from": [
+        7.5,
+        -2,
+        7.5
+      ],
+      "to": [
+        8.5,
+        1,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            15,
+            8.5,
+            18
+          ],
+          "texture": "#line"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            15,
+            8.5,
+            18
+          ],
+          "texture": "#line"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            15,
+            8.5,
+            18
+          ],
+          "texture": "#line"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            15,
+            8.5,
+            18
+          ],
+          "texture": "#line"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#line"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#line"
+        }
+      }
+    },
+    {
+      "name": "bag",
+      "from": [
+        5.5,
+        -7,
+        5.5
+      ],
+      "to": [
+        10.5,
+        -2,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            18,
+            10.5,
+            23
+          ],
+          "texture": "#net"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            18,
+            10.5,
+            23
+          ],
+          "texture": "#net"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            18,
+            10.5,
+            23
+          ],
+          "texture": "#net"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            18,
+            10.5,
+            23
+          ],
+          "texture": "#net"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#net"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#net"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:seeds",
+      "required": false
+    },
+    "minecraft:wheat",
+    "minecraft:bread",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:sweet_berries",
+    "minecraft:dried_kelp",
+    "minecraft:kelp"
+  ]
+}

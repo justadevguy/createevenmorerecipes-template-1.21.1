@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
 import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
+import com.more_recipes.even_more_recipes.workshop.fisher.Fishers;
 import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -34,6 +35,7 @@ public final class Workshop {
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
+        Fishers.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -52,6 +54,7 @@ public final class Workshop {
         Looms.commonSetup();
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
+        Fishers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -60,6 +63,7 @@ public final class Workshop {
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
+        Fishers.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -69,6 +73,7 @@ public final class Workshop {
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());
+        items.addAll(Fishers.tabItems());
         return items;
     }
 }

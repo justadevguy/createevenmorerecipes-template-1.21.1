@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/mechanical_fisher/spool",
+  "textures": {
+    "flange": "createevenmorerecipes:block/compressed_mechanical_fisher/flange",
+    "particle": "createevenmorerecipes:block/compressed_mechanical_fisher/casing"
+  }
+}

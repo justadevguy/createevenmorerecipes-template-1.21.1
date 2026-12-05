@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "RCN",
+    " N "
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "item": "minecraft:fishing_rod"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "N": {
+      "item": "createevenmorerecipes:netting"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mechanical_fisher"
+  }
+}

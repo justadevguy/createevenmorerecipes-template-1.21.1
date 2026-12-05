@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_mechanical_fisher/block"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_mechanical_fisher/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_mechanical_fisher/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_mechanical_fisher/block",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/compressed_mechanical_fisher/block_top"
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/compressed_mechanical_fisher/block_top",
+      "x": 180
+    }
+  }
+}
