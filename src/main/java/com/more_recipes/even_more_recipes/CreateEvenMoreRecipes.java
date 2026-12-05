@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
+import com.more_recipes.even_more_recipes.thermal.Thermal;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
@@ -560,6 +561,8 @@ public class CreateEvenMoreRecipes {
         OreProcessing.register(modEventBus);
         // Blazesteel and its Ignition Core line: loading the class adds its items and its Molten Blaze fluid
         Blazesteel.init();
+        // Forged Bronze Sheet and the Thermal Mechanism: loading the class adds their items and block
+        Thermal.init();
         // Ore refinery (Brimstone, Etching Acid, Tailings, slag blocks): loading the class adds them
         Refinery.init();
         // Centrifuge Display Source
@@ -685,6 +688,8 @@ public class CreateEvenMoreRecipes {
             event.accept(BRONZE_INGOT);
             event.accept(BRONZE_SHEET);
             event.accept(BRONZE_SHEET_BLOCK_ITEM);
+            event.accept(Thermal.FORGED_BRONZE_SHEET);
+            event.accept(Thermal.FORGED_BRONZE_SHEET_BLOCK_ITEM);
             event.accept(STEEL_INGOT);
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
@@ -711,6 +716,7 @@ public class CreateEvenMoreRecipes {
             event.accept(PACKAGER_DRIVE_ITEM);
             event.accept(ADVANCED_FACTORY_GAUGE);
             event.accept(LOGISTICS_MECHANISM);
+            event.accept(Thermal.THERMAL_MECHANISM);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

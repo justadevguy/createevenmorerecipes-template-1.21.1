@@ -1,0 +1,71 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/bronze"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:forged_bronze_sheet"
+    },
+    {
+      "chance": 8.0,
+      "id": "createevenmorerecipes:bronze_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "minecraft:lava",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "minecraft:water",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_forged_bronze_sheet"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/forged_bronze"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:forged_bronze_sheet_block"
+  }
+}
