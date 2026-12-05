@@ -16,6 +16,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -102,7 +103,7 @@ public class CrucibleSmeltingCategory extends CreateRecipeCategory<CrucibleSmelt
         HeatCondition heat = recipe.heat();
         boolean noHeat = heat == HeatCondition.NONE;
         (noHeat ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, 80);
-        Component text = Component.translatable(heat.getTranslationKey());
+        Component text = CreateLang.translateDirect(heat.getTranslationKey());
         graphics.drawString(Minecraft.getInstance().font, text, 9, 86, heat.getColor(), false);
     }
 }

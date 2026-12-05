@@ -14,6 +14,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -97,6 +98,6 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
 
         HeatCondition heat = recipe.getRequiredHeat();
         (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, 80);
-        graphics.drawString(font, Component.translatable(heat.getTranslationKey()), 9, 86, heat.getColor(), false);
+        graphics.drawString(font, CreateLang.translateDirect(heat.getTranslationKey()), 9, 86, heat.getColor(), false);
     }
 }
