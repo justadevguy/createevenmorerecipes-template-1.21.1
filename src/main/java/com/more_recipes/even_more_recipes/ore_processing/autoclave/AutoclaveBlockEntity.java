@@ -6,9 +6,11 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.foundation.item.ItemHelper;
 
 import net.minecraft.ChatFormatting;
@@ -54,7 +56,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Autoclave is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine {
+public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander {
 
     public static final int MIN_RPM = 64;
     /** Stress per RPM (like Create's Mechanical Press); the compressed one multiplies it. */
@@ -181,6 +183,17 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
     /** Progress of the current run, 0 to 100. */
     public int progressPercent() {
         return !active || recipeTime <= 0 ? 0 : Math.min(100, (int) (progress * 100 / recipeTime));
+    }
+
+    /**
+     * What a Heat Exchanger below should provide: the active recipe's heat while the Autoclave turns fast enough to
+     * work (nothing while stalled, too slow, or for an Ultra recipe, which no exchanger can serve).
+     */
+    @Override
+    public HeatCondition heatDemand() {
+        if (lastRecipe == null || stalled || lastRecipe.ultra() || Math.abs(getSpeed()) < MIN_RPM)
+            return HeatCondition.NONE;
+        return lastRecipe.heat();
     }
 
     /** Asks for a new look at the burner below (a neighbour changed). Done on the next tick. */

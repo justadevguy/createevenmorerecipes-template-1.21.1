@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:netherrack"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lava",
+      "amount": 250
+    }
+  ]
+}

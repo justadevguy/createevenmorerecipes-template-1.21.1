@@ -81,7 +81,236 @@ def recolour(img, ramp, sheen=False):
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Stage 1: Steel Crucible (+ Compressed), Heat Exchanger, Flare Stack. Block textures drawn from this mod's steel and
+# Blazesteel sheet-block textures. Everything here is deterministic (a hash, no random).
+# ---------------------------------------------------------------------------------------------------------------
+
+BLOCKS = ROOT / "src/main/resources/assets/createevenmorerecipes/textures/block"
+
+
+def steel_ramp():
+    """The five steel sheet block colours, darkest first."""
+    return [c for _, c in ramp_from_image(BLOCKS / "steel_sheet_block.png")]
+
+
+def noise(x, y, salt=0):
+    """A repeatable 0..1 value per pixel."""
+    n = (x * 73856093) ^ (y * 19349663) ^ (salt * 83492791)
+    n = (n ^ (n >> 13)) * 1274126177
+    return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
+
+
+def new_image(fill=(0, 0, 0, 0)):
+    return Image.new("RGBA", (16, 16), fill)
+
+
+def rivet(px, x, y, ramp):
+    """A raised rivet: bright head, dark shadow to the lower right."""
+    px[x, y] = ramp[4] + (255,)
+    if x + 1 < 16:
+        px[x + 1, y] = ramp[1] + (255,)
+    if y + 1 < 16:
+        px[x, y + 1] = ramp[1] + (255,)
+
+
+def crucible_base(ramp):
+    """The foot plate: the steel sheet block with rivets along the edges."""
+    img = new_image(ramp[2] + (255,))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 1)
+            px[x, y] = (ramp[1] if v < 0.25 else ramp[3] if v > 0.85 else ramp[2]) + (255,)
+    for i in range(16):  # bevel: light top-left edges, dark bottom-right
+        px[i, 0] = ramp[3] + (255,)
+        px[0, i] = ramp[3] + (255,)
+        px[i, 15] = ramp[0] + (255,)
+        px[15, i] = ramp[0] + (255,)
+    for x, y in ((2, 2), (12, 2), (2, 12), (12, 12), (7, 2), (7, 12), (2, 7), (12, 7)):
+        rivet(px, x, y, ramp)
+    return img
+
+
+def crucible_body(ramp):
+    """Riveted plate: two panels with a seam through the middle, rivets down both sides of the seam."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 2)
+            px[x, y] = (ramp[1] if v < 0.2 else ramp[3] if v > 0.9 else ramp[2]) + (255,)
+    for x in range(16):
+        px[x, 0] = ramp[3] + (255,)   # upper edge catches light
+        px[x, 7] = ramp[0] + (255,)   # the seam
+        px[x, 8] = ramp[3] + (255,)
+        px[x, 15] = ramp[0] + (255,)
+    for x in (1, 5, 9, 13):
+        rivet(px, x, 4, ramp)
+        rivet(px, x, 11, ramp)
+    return img
+
+
+def crucible_inside(ramp, ember):
+    """Soot-black inside with a few glowing ember flecks."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 3)
+            if v > 0.93:
+                c = ember[2]
+            elif v > 0.86:
+                c = ember[1]
+            elif v < 0.4:
+                c = (20, 18, 19)
+            else:
+                c = (30, 27, 27)
+            px[x, y] = c + (255,)
+    return img
+
+
+EMBER_ORANGE = [(70, 30, 18), (150, 56, 20), (240, 130, 40)]
+
+
+def exchanger_side(ramp, glow):
+    """Finned heat-exchanger wall: a steel frame round horizontal fins. `glow` is None or two colours (dim, bright)
+    that light the slits between the fins."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 4)
+            px[x, y] = (ramp[1] if v < 0.3 else ramp[2]) + (255,)
+    for i in range(16):
+        for edge in (0, 15):
+            px[i, edge] = ramp[3 if edge == 0 else 0] + (255,)
+            px[edge, i] = ramp[3 if edge == 0 else 0] + (255,)
+    for fin in range(3):          # three slots, each framed by fin lips
+        y = 3 + fin * 4
+        for x in range(2, 14):
+            px[x, y - 1] = ramp[4] + (255,)
+            px[x, y] = ((glow[0] if glow else ramp[0]) if x not in (2, 13) else ramp[0]) + (255,)
+            px[x, y + 1] = ((glow[1] if glow else ramp[0]) if 3 <= x <= 12 else ramp[0]) + (255,)
+            px[x, y + 2] = ramp[1] + (255,)
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        px[x, y] = ramp[4] + (255,)
+    return img
+
+
+def exchanger_top(ramp, glow):
+    """The top: a steel plate with a square vent grille, glowing when lit."""
+    img = new_image()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = noise(x, y, 5)
+            px[x, y] = (ramp[1] if v < 0.3 else ramp[2]) + (255,)
+    for i in range(16):
+        px[i, 0] = ramp[3] + (255,)
+        px[0, i] = ramp[3] + (255,)
+        px[i, 15] = ramp[0] + (255,)
+        px[15, i] = ramp[0] + (255,)
+    for y in range(3, 13):
+        for x in range(3, 13):
+            bar = (x % 2 == 1)
+            if bar:
+                px[x, y] = ((glow[1] if (y + x) % 3 else glow[0]) if glow else ramp[0]) + (255,)
+            else:
+                px[x, y] = ramp[1] + (255,)
+    for x in range(2, 14):
+        px[x, 2] = ramp[4] + (255,)
+        px[x, 13] = ramp[0] + (255,)
+    return img
+
+
+def flare_pipe(ramp):
+    """A cylindrical stack: shaded vertical columns (x 5 to 10 are the visible strip), flanged bands, rivets."""
+    img = new_image()
+    px = img.load()
+    shade = {5: 0, 6: 2, 7: 4, 8: 3, 9: 2, 10: 0}
+    for y in range(16):
+        for x in range(16):
+            level = shade.get(x, 1)
+            v = noise(x, y, 6)
+            if v > 0.9:
+                level = min(4, level + 1)
+            px[x, y] = ramp[level] + (255,)
+    for x in range(16):
+        for y in (3, 4, 11, 12):
+            px[x, y] = ramp[0 if y in (4, 12) else 4] + (255,)
+    for x in (6, 9):
+        px[x, 8] = ramp[4] + (255,)
+    return img
+
+
+def flare_tip(ramp):
+    """The burner grating on the top of the stack: dark with a lattice and a soot ring."""
+    img = new_image((22, 20, 20, 255))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                px[x, y] = ramp[1] + (255,)
+    for i in range(16):
+        px[i, 0] = ramp[3] + (255,)
+        px[0, i] = ramp[3] + (255,)
+        px[i, 15] = ramp[0] + (255,)
+        px[15, i] = ramp[0] + (255,)
+    return img
+
+
+def flare_flame():
+    """Four animation frames (16 x 64) of a flame: red edge, orange body, yellow core, flickering height."""
+    sheet = Image.new("RGBA", (16, 64), (0, 0, 0, 0))
+    px = sheet.load()
+    for frame in range(4):
+        top = [3, 1, 2, 0][frame]
+        for y in range(16):
+            width = max(0.0, (y - top) / (16.0 - top))     # widest at the foot
+            half = 1.0 + width * 5.0
+            sway = (noise(y, frame, 7) - 0.5) * 2.4 * (1 - width)
+            for x in range(16):
+                d = abs(x + 0.5 - 8 - sway)
+                if y < top or d > half:
+                    continue
+                f = d / half
+                if f < 0.35 and y > top + 3:
+                    c = (255, 232, 130)
+                elif f < 0.7:
+                    c = (255, 150, 40)
+                else:
+                    c = (214, 70, 24)
+                px[x, frame * 16 + y] = c + (255,)
+    return sheet
+
+
+def stage1():
+    ramp = steel_ramp()
+    ember = [c for _, c in ramp_from_image(BLOCKS / "blazesteel_sheet_block.png")]
+    # Crucible: steel, and the Compressed one in Blazesteel's ember colours (the same shapes, remapped by brightness).
+    for name, colours, flecks in (("steel_crucible", ramp, EMBER_ORANGE), ("compressed_steel_crucible", ember, EMBER_ORANGE)):
+        d = BLOCKS / name
+        d.mkdir(exist_ok=True)
+        crucible_base(colours).save(d / "base.png")
+        crucible_body(colours).save(d / "body.png")
+        crucible_inside(colours, flecks).save(d / "inside.png")
+    # Heat Exchanger: cold, Heated (lava: orange slits) and Superheated (Molten Blaze: yellow-white slits).
+    for state, glow in (("", None), ("_heated", ((196, 78, 18), (255, 170, 48))), ("_superheated", ((255, 176, 60), (255, 240, 170)))):
+        exchanger_side(ramp, glow).save(BLOCKS / ("heat_exchanger_side" + state + ".png"))
+        exchanger_top(ramp, glow).save(BLOCKS / ("heat_exchanger_top" + state + ".png"))
+    # Flare Stack.
+    d = BLOCKS / "flare_stack"
+    d.mkdir(exist_ok=True)
+    crucible_base(ramp).save(d / "base.png")
+    flare_pipe(ramp).save(d / "pipe.png")
+    flare_tip(ramp).save(d / "tip.png")
+    flare_flame().save(d / "flame.png")
+    (d / "flame.png.mcmeta").write_text('{\n  "animation": {\n    "frametime": 2\n  }\n}\n', encoding="utf-8")
+
+
 def main():
+    stage1()
     for src, dst in (("steel_sheet", "hardened_steel_sheet"), ("steel_gear", "hardened_steel_gear")):
         recolour(Image.open(ITEMS / (src + ".png")), HARDENED, sheen=True).save(ITEMS / (dst + ".png"))
     ember = ramp_from_image(ITEMS / "blazesteel_sheet.png")

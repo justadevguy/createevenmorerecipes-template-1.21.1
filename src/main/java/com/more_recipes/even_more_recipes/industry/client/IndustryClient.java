@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.industry.client;
 
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
+import com.more_recipes.even_more_recipes.industry.crucible.client.CrucibleClient;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 
@@ -19,6 +20,7 @@ public final class IndustryClient {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(IndustryClient::registerFluids);
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+        CrucibleClient.init(modEventBus);
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 

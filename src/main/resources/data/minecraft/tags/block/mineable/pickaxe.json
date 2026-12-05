@@ -191,6 +191,10 @@
     "createevenmorerecipes:steel_rope_pulley",
     "createevenmorerecipes:steel_gantry_carriage",
     "createevenmorerecipes:kinetic_transmitter",
-    "createevenmorerecipes:kinetic_receiver"
+    "createevenmorerecipes:kinetic_receiver",
+    "createevenmorerecipes:steel_crucible",
+    "createevenmorerecipes:compressed_steel_crucible",
+    "createevenmorerecipes:heat_exchanger",
+    "createevenmorerecipes:flare_stack"
   ]
 }

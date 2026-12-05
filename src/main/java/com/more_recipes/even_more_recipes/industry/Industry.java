@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.industry.crucible.Crucibles;
+import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangers;
+import com.more_recipes.even_more_recipes.industry.flare.FlareStacks;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,6 +38,9 @@ public final class Industry {
     public static void init() {
         IndustryFluids.init();
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+        Crucibles.init();
+        HeatExchangers.init();
+        FlareStacks.init();
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
@@ -48,6 +54,7 @@ public final class Industry {
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
     public static void register(IEventBus modEventBus) {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+        Crucibles.register(modEventBus);
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
@@ -61,6 +68,7 @@ public final class Industry {
     /** Common setup, inside {@code enqueueWork}: stress values, fuels, Display Sources, arm points. */
     public static void commonSetup() {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+        HeatExchangers.commonSetup();
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
@@ -73,6 +81,9 @@ public final class Industry {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+        Crucibles.registerCapabilities(event);
+        HeatExchangers.registerCapabilities(event);
+        FlareStacks.registerCapabilities(event);
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 
@@ -90,6 +101,9 @@ public final class Industry {
         items.add(HARDENED_STEEL_GEAR.toStack());
         items.add(BLAZESTEEL_ROD.toStack());
         // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+        items.addAll(Crucibles.tabItems());
+        items.addAll(HeatExchangers.tabItems());
+        items.addAll(FlareStacks.tabItems());
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
 

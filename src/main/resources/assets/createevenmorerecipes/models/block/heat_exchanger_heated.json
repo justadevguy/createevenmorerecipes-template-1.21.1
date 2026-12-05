@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/heat_exchanger_side_heated",
+    "down": "createevenmorerecipes:block/steel_sheet_block",
+    "up": "createevenmorerecipes:block/heat_exchanger_top_heated",
+    "north": "createevenmorerecipes:block/heat_exchanger_side_heated",
+    "south": "createevenmorerecipes:block/heat_exchanger_side_heated",
+    "east": "createevenmorerecipes:block/heat_exchanger_side_heated",
+    "west": "createevenmorerecipes:block/heat_exchanger_side_heated"
+  }
+}

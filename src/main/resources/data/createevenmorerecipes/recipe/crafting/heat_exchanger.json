@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "STS",
+    "SHS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "H": {
+      "item": "createevenmorerecipes:lava_heater"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:heat_exchanger"
+  }
+}
