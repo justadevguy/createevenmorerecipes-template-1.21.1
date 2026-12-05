@@ -119,6 +119,12 @@ def main():
             path = own_strict(tex)
             if path is not None and not (ASSETS / "textures" / (path + ".png")).exists():
                 errors.append("%s: texture %s (%s) does not exist" % (rel, key, tex))
+        # Display transforms must be 3-element arrays: Minecraft drops the whole model on a bare number.
+        for context, transform in (data.get("display") or {}).items():
+            for key in ("rotation", "translation", "scale"):
+                value = (transform or {}).get(key)
+                if value is not None and not (isinstance(value, list) and len(value) == 3):
+                    errors.append("%s: display.%s.%s must be a 3-element array, not %r" % (rel, context, key, value))
 
     # Loot tables: the items they drop have an item model.
     for loot in sorted((DATA / "loot_table/blocks").glob("*.json")):
