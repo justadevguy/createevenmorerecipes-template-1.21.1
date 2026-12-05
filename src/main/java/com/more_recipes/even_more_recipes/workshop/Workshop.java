@@ -3,7 +3,13 @@ package com.more_recipes.even_more_recipes.workshop;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.workshop.fisher.FisherDisplaySource;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineDisplaySource;
+import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuumDisplaySource;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
 import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
 import com.more_recipes.even_more_recipes.workshop.composter.ComposterDrums;
@@ -11,6 +17,7 @@ import com.more_recipes.even_more_recipes.workshop.fisher.Fishers;
 import com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvens;
 import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
@@ -21,6 +28,8 @@ import com.more_recipes.even_more_recipes.workshop.grinding.GrindingWheels;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Workshop update: early and mid-game Millstone-style machines on a shared base ({@code workshop/machine/}), their
@@ -31,6 +40,18 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  * machines only ever adds lines.
  */
 public final class Workshop {
+
+    // ---- Display Sources (the Coke Oven has its own, in CokeOvens) ------------------------------------------------
+
+    public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+    /** Every machine on the {@code WorkshopMachineBlockEntity} base. */
+    public static final DeferredHolder<DisplaySource, WorkshopMachineDisplaySource> MACHINE_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("workshop_machine", WorkshopMachineDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, FisherDisplaySource> FISHER_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("fisher", FisherDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, ItemVacuumDisplaySource> VACUUM_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("item_vacuum", ItemVacuumDisplaySource::new);
 
     private Workshop() {}
 
@@ -58,6 +79,7 @@ public final class Workshop {
         HoneyExtractors.register(modEventBus);
         TripHammers.register(modEventBus);
         CokeOvens.register(modEventBus);
+        DISPLAY_SOURCES.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -74,6 +96,14 @@ public final class Workshop {
         ComposterDrums.commonSetup();
         Fishers.commonSetup();
         CokeOvens.commonSetup();
+
+        for (Machine<?, ?> machine : List.of(OilPresses.PRESS, OilPresses.COMPRESSED_PRESS, Looms.LOOM, ComposterDrums.DRUM,
+            ComposterDrums.COMPRESSED_DRUM, Sifters.SIFTER, Sifters.COMPRESSED_SIFTER, HoneyExtractors.EXTRACTOR))
+            DisplaySource.BY_BLOCK.add(machine.block().get(), MACHINE_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(Fishers.FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(Fishers.COMPRESSED_FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(ItemVacuums.ANDESITE.block().get(), VACUUM_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(ItemVacuums.BRASS.block().get(), VACUUM_DISPLAY_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

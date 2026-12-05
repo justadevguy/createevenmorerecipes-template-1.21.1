@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "MS ",
+    "GMG",
     "SXS",
     " S "
   ],
@@ -15,6 +15,9 @@
     },
     "M": {
       "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:bronze_gear"
     }
   },
   "result": {

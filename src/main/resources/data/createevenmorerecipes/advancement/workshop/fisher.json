@@ -14,7 +14,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "createevenmorerecipes:workshop/root",
+  "parent": "createevenmorerecipes:workshop/loom",
   "criteria": {
     "done": {
       "trigger": "minecraft:impossible"

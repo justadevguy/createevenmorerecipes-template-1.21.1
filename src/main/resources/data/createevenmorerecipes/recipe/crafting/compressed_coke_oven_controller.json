@@ -3,7 +3,8 @@
   "category": "misc",
   "pattern": [
     "SSS",
-    "BXB"
+    "BXB",
+    "G G"
   ],
   "key": {
     "S": {
@@ -14,6 +15,9 @@
     },
     "X": {
       "item": "createevenmorerecipes:coke_oven_controller"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
     }
   },
   "result": {
