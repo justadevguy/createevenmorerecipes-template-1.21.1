@@ -802,5 +802,18 @@
   "advancements.createevenmorerecipes.kinetic.steel_harvester.title": "Wide Load of Wheat",
   "advancements.createevenmorerecipes.kinetic.steel_harvester.description": "Craft a Steel Harvester and mow three rows of crops in one pass",
   "advancements.createevenmorerecipes.kinetic.steel_plough.title": "Furrow Row Row Your Boat",
-  "advancements.createevenmorerecipes.kinetic.steel_plough.description": "Craft a Steel Plough and till a three-wide strip of farmland as you go"
+  "advancements.createevenmorerecipes.kinetic.steel_plough.description": "Craft a Steel Plough and till a three-wide strip of farmland as you go",
+  "item.createevenmorerecipes.kinetic_goggles": "Kinetic Goggles",
+  "item.createevenmorerecipes.kinetic_goggles.tooltip.summary": "_Engineer's Goggles_ in steel. Everything Create's goggles show, plus a _power graph_ of the whole kinetic network you look at.",
+  "item.createevenmorerecipes.kinetic_goggles.tooltip.condition1": "When worn on the head",
+  "item.createevenmorerecipes.kinetic_goggles.tooltip.behaviour1": "Counts as _Engineer's Goggles_ everywhere. Looking at a kinetic block draws a panel next to the tooltip: the network's _usage over the last minute_, its stress and capacity, the _top 3 consumers_ and any stored charge.",
+  "createevenmorerecipes.kinetic_goggles.hud.title": "Power Graph",
+  "createevenmorerecipes.kinetic_goggles.hud.usage": "Usage: %s",
+  "createevenmorerecipes.kinetic_goggles.hud.stress": "Stress: %s of %s su",
+  "createevenmorerecipes.kinetic_goggles.hud.start": "-%s s",
+  "createevenmorerecipes.kinetic_goggles.hud.now": "now",
+  "createevenmorerecipes.kinetic_goggles.hud.top": "Top consumers:",
+  "createevenmorerecipes.kinetic_goggles.hud.stored": "Stored: %s (%s of %s su·min)",
+  "advancements.createevenmorerecipes.kinetic.goggles.title": "Graph Paper Not Included",
+  "advancements.createevenmorerecipes.kinetic.goggles.description": "Obtain Kinetic Goggles and watch your power grid draw its own chart"
 }

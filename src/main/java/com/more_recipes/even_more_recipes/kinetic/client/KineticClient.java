@@ -5,6 +5,7 @@ import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.kinetic.actors.client.SteelActorsClient;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.goggles.client.KineticGogglesClient;
 import com.more_recipes.even_more_recipes.kinetic.heat.client.KineticHeatClient;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
@@ -83,6 +84,7 @@ public final class KineticClient {
     public static void init() {
         KineticHeatClient.init();
         SteelActorsClient.init();
+        KineticGogglesClient.init();
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
         models.register(KineticTier.STEEL_CASING.getId(), model -> new CTModel(model, new EncasedCTBehaviour(STEEL_CASING)));
         models.register(KineticTier.STEEL_ENCASED_SHAFT.getId(),
@@ -95,6 +97,7 @@ public final class KineticClient {
 
     /** Gear Oil's tinted fluid textures. */
     public static void register(IEventBus modEventBus) {
+        KineticGogglesClient.register(modEventBus);
         modEventBus.addListener((RegisterClientExtensionsEvent event) ->
             OreProcessingClient.registerTinted(event, KineticTier.GEAR_OIL));
     }
