@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_sword"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.75
+    }
+  ]
+}

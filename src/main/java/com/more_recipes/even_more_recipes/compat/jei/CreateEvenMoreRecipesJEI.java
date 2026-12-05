@@ -152,6 +152,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(CrucibleSmeltingCategory.create());
         // Industry stage 3: Cryo Chiller, Bulk Freezing
         ChillerJEI.addCategories(categories);
+        SalvagerJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

@@ -52,6 +52,8 @@ public final class Industry {
         Asphalts.init();
 
         // Stage 4: Salvager, Enchantment Extractor
+        com.more_recipes.even_more_recipes.industry.salvager.Salvagers.init();
+        com.more_recipes.even_more_recipes.industry.extractor.Extractors.init();
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
     }
@@ -82,6 +84,8 @@ public final class Industry {
         Chillers.commonSetup();
 
         // Stage 4: Salvager, Enchantment Extractor
+        com.more_recipes.even_more_recipes.industry.salvager.Salvagers.commonSetup();
+        com.more_recipes.even_more_recipes.industry.extractor.Extractors.commonSetup();
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
     }
@@ -98,6 +102,8 @@ public final class Industry {
         Chillers.registerCapabilities(event);
 
         // Stage 4: Salvager, Enchantment Extractor
+        com.more_recipes.even_more_recipes.industry.salvager.Salvagers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry.extractor.Extractors.registerCapabilities(event);
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
     }
@@ -120,6 +126,8 @@ public final class Industry {
         items.addAll(Asphalts.tabItems());
 
         // Stage 4: Salvager, Enchantment Extractor
+        items.addAll(com.more_recipes.even_more_recipes.industry.salvager.Salvagers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.extractor.Extractors.tabItems());
 
         // Stage 5: Pressure Forge, Mechanism Fabricator
         return items;

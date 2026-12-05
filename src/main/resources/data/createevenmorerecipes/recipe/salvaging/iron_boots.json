@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_boots"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 27
+    }
+  ]
+}

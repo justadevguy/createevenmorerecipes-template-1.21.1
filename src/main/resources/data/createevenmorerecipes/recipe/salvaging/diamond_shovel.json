@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_shovel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:stick"
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    }
+  ]
+}

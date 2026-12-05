@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_leggings"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 5
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:netherite_scrap",
+      "chance": 0.75
+    }
+  ]
+}

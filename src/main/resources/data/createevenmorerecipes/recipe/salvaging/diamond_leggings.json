@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_leggings"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 5
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_shovel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 6
+    },
+    {
+      "id": "minecraft:stick"
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/salvager/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_salvager/casing",
+    "vessel": "createevenmorerecipes:block/compressed_salvager/vessel",
+    "stripe": "createevenmorerecipes:block/compressed_salvager/stripe",
+    "blade": "createevenmorerecipes:block/compressed_salvager/blade",
+    "particle": "createevenmorerecipes:block/compressed_salvager/casing"
+  }
+}

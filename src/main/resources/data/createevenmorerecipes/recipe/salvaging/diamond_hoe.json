@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_hoe"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:stick"
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    }
+  ]
+}

@@ -8,6 +8,9 @@
     "createevenmorerecipes:heat_exchanger",
     "createevenmorerecipes:flare_stack",
     "createevenmorerecipes:cryo_chiller",
+    "createevenmorerecipes:salvager",
+    "createevenmorerecipes:compressed_salvager",
+    "createevenmorerecipes:enchantment_extractor",
     "createevenmorerecipes:red_hot_steel_sheet"
   ]
 }

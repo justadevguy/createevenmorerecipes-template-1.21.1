@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:detector_rail"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 6
+    },
+    {
+      "id": "minecraft:redstone",
+      "chance": 0.125
+    }
+  ]
+}

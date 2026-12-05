@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:shield"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 6
+    },
+    {
+      "id": "minecraft:oak_planks",
+      "count": 4
+    },
+    {
+      "id": "minecraft:oak_planks",
+      "chance": 0.5
+    }
+  ]
+}

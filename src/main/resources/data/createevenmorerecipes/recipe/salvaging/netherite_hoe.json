@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_hoe"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:stick"
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:netherite_scrap",
+      "chance": 0.75
+    }
+  ]
+}

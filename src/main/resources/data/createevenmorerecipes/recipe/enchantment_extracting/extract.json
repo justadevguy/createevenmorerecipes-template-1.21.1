@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:enchantment_extracting",
+  "processing_time": 800,
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:enchanted_book"
+    }
+  ]
+}

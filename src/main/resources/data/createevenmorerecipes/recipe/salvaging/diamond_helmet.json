@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_helmet"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.75
+    }
+  ]
+}
