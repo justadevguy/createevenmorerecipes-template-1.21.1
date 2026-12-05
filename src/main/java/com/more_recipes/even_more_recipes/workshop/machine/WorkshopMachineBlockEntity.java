@@ -383,7 +383,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     }
 
     /** Completes as many runs as the inputs, the output room and {@link MachineLayout#maxRuns()} allow. */
-    private int complete(R recipe) {
+    protected int complete(R recipe) {
         int runs = 0;
         while (runs < layout.maxRuns() && matches(recipe)) {
             List<ItemStack> items = new ArrayList<>(rollItemResults(recipe));
@@ -429,7 +429,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     }
 
     /** True if every stack fits into the output buffer together (nothing is inserted). */
-    private boolean itemsFit(List<ItemStack> items) {
+    protected boolean itemsFit(List<ItemStack> items) {
         if (items.isEmpty())
             return true;
         ItemStackHandler test = new ItemStackHandler(outputInv.getSlots());

@@ -8,6 +8,9 @@ import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,8 +25,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Salvager and the Compressed Salvager: break tools, armor and other equipment back into raw materials. One input
- * slot and a 9 slot output buffer (Compressed: 18, and up to 16 runs, such as a stack of rails, per cycle).
+ * The Salvager and the Compressed Salvager: break tools, armor and other equipment back into raw materials. The
+ * Salvager has one input slot and a 9 slot output buffer. The Compressed Salvager has 9 input slots (tools and armor
+ * don't stack, so each holds one) and 18 outputs, and one cycle salvages every occupied slot, up to 16 runs in all
+ * (a stack of rails gives several runs), each with its own item's recipe and durability.
  * <p>
  * The recipe's results are what a full-durability item returns. At run time every result count is multiplied by the
  * item's remaining durability, {@code (max - damage) / max} (1 for an item without durability), rounded down, and the
@@ -34,7 +39,10 @@ public class SalvagerBlockEntity extends WorkshopMachineBlockEntity<SalvagingRec
     /** Stress per RPM (Compressed: x8). */
     public static final double STRESS_IMPACT = 4;
     public static final MachineLayout LAYOUT = MachineLayout.items(1, 9);
-    public static final MachineLayout COMPRESSED_LAYOUT = LAYOUT.compressed();
+    /** Compressed: 9 input slots (one tool each), 18 outputs, 16 runs per cycle. */
+    public static final int COMPRESSED_INPUT_SLOTS = 9;
+    public static final MachineLayout COMPRESSED_LAYOUT = new MachineLayout(COMPRESSED_INPUT_SLOTS,
+        LAYOUT.compressed().outputSlots(), 0, 0, 0, MachineLayout.COMPRESSED_RUNS, 0);
 
     // Whether the roll that is about to be consumed holds netherite scrap, and whether the cycle's accepted runs did.
     private boolean pendingScrap;
@@ -75,7 +83,12 @@ public class SalvagerBlockEntity extends WorkshopMachineBlockEntity<SalvagingRec
 
     @Override
     protected List<ItemStack> rollItemResults(SalvagingRecipe recipe) {
-        double fraction = durabilityFraction(salvagedItem(recipe));
+        return rollFor(recipe, salvagedItem(recipe));
+    }
+
+    /** One run's results for {@code salvaged}, every count scaled by its remaining durability. */
+    private List<ItemStack> rollFor(SalvagingRecipe recipe, ItemStack salvaged) {
+        double fraction = durabilityFraction(salvaged);
         List<ItemStack> results = new ArrayList<>();
         pendingScrap = false;
         for (ProcessingOutput output : recipe.getRollableResults()) {
@@ -90,6 +103,62 @@ public class SalvagerBlockEntity extends WorkshopMachineBlockEntity<SalvagingRec
             results.add(rolled.copyWithCount(count));
         }
         return results;
+    }
+
+    /** The first recipe whose ingredient takes {@code stack}, or null. */
+    private SalvagingRecipe recipeFor(ItemStack stack) {
+        for (RecipeHolder<SalvagingRecipe> holder : recipes()) {
+            List<Ingredient> ingredients = holder.value().getIngredients();
+            if (ingredients.size() == 1 && ingredients.get(0).test(stack))
+                return holder.value();
+        }
+        return null;
+    }
+
+    /**
+     * Compressed: salvages every occupied input slot, one item per slot per pass (so a stack can't starve the other
+     * slots), up to {@code maxRuns} runs in all. Each run uses its slot's own recipe and item. A run whose results
+     * don't fit is skipped (the stall rule), and the cycle stalls only if no run completed at all.
+     */
+    @Override
+    protected int complete(SalvagingRecipe ignored) {
+        if (!compressed)
+            return super.complete(ignored);
+        int slots = inputInv.getSlots();
+        boolean[] blocked = new boolean[slots];
+        int runs = 0;
+        boolean progressed = true;
+        while (progressed && runs < layout.maxRuns()) {
+            progressed = false;
+            for (int slot = 0; slot < slots && runs < layout.maxRuns(); slot++) {
+                ItemStack stack = inputInv.getStackInSlot(slot);
+                if (blocked[slot] || stack.isEmpty())
+                    continue;
+                SalvagingRecipe recipe = recipeFor(stack);
+                if (recipe == null) {
+                    blocked[slot] = true;
+                    continue;
+                }
+                List<ItemStack> items = new ArrayList<>(rollFor(recipe, stack));
+                boolean scrap = pendingScrap;
+                ItemStack remainder = stack.getCraftingRemainingItem();
+                if (!remainder.isEmpty())
+                    items.add(remainder);
+                if (!itemsFit(items)) {
+                    blocked[slot] = true;
+                    continue;
+                }
+                inputInv.extractItem(slot, 1, false);
+                for (ItemStack result : items)
+                    ItemHandlerHelper.insertItemStacked(outputInv, result, false);
+                scrapThisCycle |= scrap;
+                runs++;
+                progressed = true;
+            }
+        }
+        if (runs > 0)
+            markDirty();
+        return runs;
     }
 
     @Override
