@@ -9,9 +9,6 @@ import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
-import com.simibubi.create.content.logistics.depot.DepotBehaviour;
-import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
@@ -48,9 +45,9 @@ public final class TripHammers {
             .sound(SoundType.ANVIL).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<TripAnvilItem> TRIP_ANVIL_ITEM = CreateEvenMoreRecipes.ITEMS.register("trip_anvil",
         () -> new TripAnvilItem(TRIP_ANVIL.get(), new Item.Properties()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DepotBlockEntity>> TRIP_ANVIL_BE =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TripAnvilBlockEntity>> TRIP_ANVIL_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("trip_anvil", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new DepotBlockEntity(TripHammers.TRIP_ANVIL_BE.get(), pos, state), TRIP_ANVIL.get()).build(null));
+            (pos, state) -> new TripAnvilBlockEntity(TripHammers.TRIP_ANVIL_BE.get(), pos, state), TRIP_ANVIL.get()).build(null));
 
     // ---- Trip Hammer ------------------------------------------------------------------------------------------------
 
@@ -115,10 +112,9 @@ public final class TripHammers {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_ANVIL_BE.get(), (be, side) -> {
-            DepotBehaviour depot = BlockEntityBehaviour.get(be, DepotBehaviour.TYPE);
-            return depot == null ? null : depot.itemHandler;
-        });
+        // The depot's slots plus the books slot (TripAnvilBlockEntity).
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_ANVIL_BE.get(),
+            (be, side) -> be.anvilHandler());
         TripHammerBlockEntity.registerCapabilities(event, TRIP_HAMMER_BE.get());
     }
 

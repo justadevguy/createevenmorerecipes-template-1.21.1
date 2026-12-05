@@ -86,6 +86,8 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     private FilteringBehaviour filtering;
 
     private HammerHead head = HammerHeads.HAMMER;
+    /** Experience points a head has taken but not yet turned into whole nuggets (the Grinding Wheel's). */
+    private int storedXp;
     public boolean running;
     public int runningTicks;
     public int prevRunningTicks;
@@ -167,6 +169,16 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         strikesDone = 0;
         workTarget = null;
         notifyUpdate();
+    }
+
+    /** Leftover experience points of a Grinding Wheel (under 3 once nuggets are paid out). */
+    public int storedXp() {
+        return storedXp;
+    }
+
+    public void setStoredXp(int xp) {
+        storedXp = xp;
+        setChanged();
     }
 
     /** Runs of a work done by one strike: the whole stack for batchable work on a compressed hammer, else 1. */
@@ -368,6 +380,8 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
             return;
         BlockPos anvil = worldPosition.below(2);
         double x = anvil.getX() + .5, y = anvil.getY() + 14 / 16f, z = anvil.getZ() + .5;
+        if (head.strikeEffects(server, new Vec3(x, y, z), struck, oiled))
+            return;
         server.playSound(null, anvil, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, .35f,
             1.1f + server.random.nextFloat() * .3f + (oiled ? .2f : 0));
         server.sendParticles(ParticleTypes.CRIT, x, y, z, 8, .15, .05, .15, .35);
@@ -430,6 +444,9 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     public void destroy() {
         super.destroy();
         ItemHelper.dropContents(level, worldPosition, supply);
+        ItemStack headItem = head.headItem();
+        if (!headItem.isEmpty() && level != null)
+            net.minecraft.world.level.block.Block.popResource(level, worldPosition, headItem);
     }
 
     @Override
@@ -447,6 +464,7 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         if (workKind != null)
             compound.putString("Work", workKind.name());
         compound.putString("Head", head.id());
+        compound.putInt("StoredXp", storedXp);
         compound.put("Supply", supply.serializeNBT(registries));
         compound.put("Oil", oil.writeToNBT(registries, new CompoundTag()));
         super.write(compound, registries, clientPacket);
@@ -464,6 +482,7 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
                 workKind = AnvilWork.Kind.valueOf(compound.getString("Work"));
             } catch (IllegalArgumentException ignored) {}
         head = HammerHeads.byId(compound.getString("Head"));
+        storedXp = compound.getInt("StoredXp");
         supply.deserializeNBT(registries, compound.getCompound("Supply"));
         oil.readFromNBT(registries, compound.getCompound("Oil"));
         super.read(compound, registries, clientPacket);
@@ -483,6 +502,7 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
                 Math.max(1, workStrikes)), ChatFormatting.GREEN));
         else
             tooltip.add(line(Component.translatable(key + "idle"), ChatFormatting.GRAY));
+        head.addGoggleInfo(this, tooltip);
         ItemStack inSupply = supply();
         tooltip.add(line(inSupply.isEmpty() ? Component.translatable(key + "supply_empty")
             : Component.translatable(key + "supply", inSupply.getCount(), inSupply.getHoverName()), ChatFormatting.GRAY));

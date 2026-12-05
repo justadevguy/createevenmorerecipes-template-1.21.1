@@ -16,6 +16,7 @@ import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
+import com.more_recipes.even_more_recipes.workshop.grinding.GrindingWheels;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -46,6 +47,7 @@ public final class Workshop {
         ComposterDrums.init();
         Fishers.init();
         CokeOvens.init();
+        GrindingWheels.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -101,6 +103,7 @@ public final class Workshop {
         items.addAll(ComposterDrums.tabItems());
         items.addAll(Fishers.tabItems());
         items.addAll(CokeOvens.tabItems());
+        items.addAll(GrindingWheels.tabItems());
         return items;
     }
 }

@@ -1,8 +1,13 @@
 package com.more_recipes.even_more_recipes.workshop.trip_hammer;
 
+import java.util.List;
+
 import javax.annotation.Nullable;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * What a Trip Hammer's strikes do: the "mode" of the hammer. The block entity keeps one ({@code Head} in its NBT,
@@ -21,4 +26,17 @@ public interface HammerHead {
      */
     @Nullable
     AnvilWork find(TripHammerBlockEntity hammer, ItemStack onAnvil);
+
+    /** The item that fits this head onto a hammer (given back by a wrench click, dropped when the hammer breaks). */
+    default ItemStack headItem() {
+        return ItemStack.EMPTY;
+    }
+
+    /** Server: the effects of a strike at {@code at} (the anvil face). Return true to replace the default ones. */
+    default boolean strikeEffects(ServerLevel level, Vec3 at, ItemStack struck, boolean oiled) {
+        return false;
+    }
+
+    /** Extra goggle lines (already indented by the caller's {@code line} helper style: plain components). */
+    default void addGoggleInfo(TripHammerBlockEntity hammer, List<Component> lines) {}
 }

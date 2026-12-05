@@ -40,6 +40,7 @@ public final class WorkshopJEI {
         ComposterInfo.register(registration);
         FisherInfo.register(registration);
         CokeOvenInfo.register(registration);
+        GrindingInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */
