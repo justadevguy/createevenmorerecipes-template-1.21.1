@@ -1,0 +1,16 @@
+{
+  "values": [
+    "createevenmorerecipes:iron_concentrate",
+    "createevenmorerecipes:copper_concentrate",
+    "createevenmorerecipes:gold_concentrate",
+    "createevenmorerecipes:zinc_concentrate",
+    "createevenmorerecipes:tin_concentrate",
+    "createevenmorerecipes:lead_concentrate",
+    "createevenmorerecipes:silver_concentrate",
+    "createevenmorerecipes:nickel_concentrate",
+    "createevenmorerecipes:aluminum_concentrate",
+    "createevenmorerecipes:uranium_concentrate",
+    "createevenmorerecipes:osmium_concentrate",
+    "createevenmorerecipes:netherite_concentrate"
+  ]
+}

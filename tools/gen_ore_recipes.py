@@ -528,6 +528,7 @@ def one_offs():
 
 BRIMSTONE = MOD + ":brimstone"
 ETCHING_ACID = MOD + ":etching_acid"
+FROTHING_AGENT = MOD + ":frothing_agent"
 SULFUR_TAG = {"tag": MOD + ":sulfur"}
 
 # Block sets made from Slag: (full block id, id stem of its stairs/slab/wall). The crafting and stonecutting recipes
@@ -584,6 +585,14 @@ def refinery_chemicals():
         "heat_requirement": "heated",
         "ingredients": [SULFUR_TAG, fluid("minecraft:water", 1000)],
         "results": [result(ETCHING_ACID, amount=500)],
+    })
+    # Frothing Agent: the froth flotation reagent, from sulfur and dried kelp.
+    rwrite("mixing", "frothing_agent", {
+        "type": "create:mixing",
+        "heat_requirement": "heated",
+        "ingredients": [SULFUR_TAG, item("minecraft:dried_kelp"), item("minecraft:dried_kelp"),
+                        fluid("minecraft:water", 1000)],
+        "results": [result(FROTHING_AGENT, amount=1000)],
     })
 
 

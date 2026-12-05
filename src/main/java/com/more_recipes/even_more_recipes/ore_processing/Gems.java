@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class Gems {
     private static final Map<Gem, DeferredItem<Item>> CHUNKS = new EnumMap<>(Gem.class);
     private static final Map<Gem, DeferredItem<Item>> GRITS = new EnumMap<>(Gem.class);
+    private static final Map<Gem, DeferredItem<Item>> CONCENTRATES = new EnumMap<>(Gem.class);
     private static final Map<Gem, DeferredItem<Item>> ROUGH = new EnumMap<>(Gem.class);
     private static final Map<Gem, DeferredItem<Item>> FLAWLESS = new EnumMap<>(Gem.class);
     private static final Map<Gem, OreProcessing.Slurry> SLURRIES = new EnumMap<>(Gem.class);
@@ -29,6 +30,7 @@ public final class Gems {
         for (Gem g : Gem.values()) {
             CHUNKS.put(g, CreateEvenMoreRecipes.ITEMS.registerSimpleItem(g.id + "_ore_chunk"));
             GRITS.put(g, CreateEvenMoreRecipes.ITEMS.registerSimpleItem(g.id + "_grit"));
+            CONCENTRATES.put(g, CreateEvenMoreRecipes.ITEMS.registerSimpleItem(g.id + "_concentrate"));
             ROUGH.put(g, CreateEvenMoreRecipes.ITEMS.registerSimpleItem("rough_" + g.id));
             FLAWLESS.put(g, CreateEvenMoreRecipes.ITEMS.registerSimpleItem("flawless_rough_" + g.id));
             SLURRIES.put(g, OreProcessing.slurry(g.id + "_slurry", g.slurryColor, false));
@@ -45,6 +47,10 @@ public final class Gems {
 
     public static DeferredItem<Item> grit(Gem g) {
         return GRITS.get(g);
+    }
+
+    public static DeferredItem<Item> concentrate(Gem g) {
+        return CONCENTRATES.get(g);
     }
 
     public static DeferredItem<Item> rough(Gem g) {
@@ -69,6 +75,7 @@ public final class Gems {
         for (Gem g : Gem.values()) {
             items.add(chunk(g).toStack());
             items.add(grit(g).toStack());
+            items.add(concentrate(g).toStack());
             items.add(rough(g).toStack());
             items.add(flawless(g).toStack());
         }

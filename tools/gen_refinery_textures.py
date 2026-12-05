@@ -526,6 +526,76 @@ def write_gems(mc):
             print("wrote", dest.relative_to(ROOT))
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Ore Concentrates: the metal's Ore Dust (or the gem's grit) after froth flotation, a denser, darker, wetter heap
+# --------------------------------------------------------------------------------------------------------------------
+
+CONCENTRATE_METALS = CRYSTAL_METALS
+CONCENTRATE_GEMS = ("diamond", "emerald", "lapis", "redstone", "quartz", "amethyst")
+FROTH = (238, 248, 255)
+
+
+def concentrate(img):
+    """A smaller, darker, more saturated heap than the dust: the heap is trimmed by a pixel on each side and on top,
+    the body is darkened and saturated (the dust's pale highlights become mid tones), the lit top edge gets a wet
+    sheen and a few near-white froth bubbles are dotted over it."""
+    img = img.convert("RGBA")
+    src = img.load()
+    rows = {}
+    for y in range(16):
+        xs = [x for x in range(16) if src[x, y][3]]
+        if xs:
+            rows[y] = (min(xs), max(xs))
+    top = min(rows)
+    out = Image.new("RGBA", img.size)
+    px = out.load()
+    body = []
+    for y, (x0, x1) in rows.items():
+        if y == top:
+            continue
+        if x1 - x0 + 1 >= 10:
+            x0, x1 = x0 + 1, x1 - 1
+        for x in range(x0, x1 + 1):
+            p = src[x, y]
+            lum = luminance(p)
+            if lum < 0.2:
+                # The outline and the shaded base stay dark.
+                px[x, y] = tuple(round(v * 0.8) for v in p[:3]) + (255,)
+                continue
+            grey = 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]
+            c = [grey + (v - grey) * 1.35 for v in p[:3]]
+            c = [max(0, min(255, round(v * 0.62))) for v in c]
+            px[x, y] = tuple(c) + (255,)
+            body.append((x, y))
+    first_body = min(y for _, y in body)
+    for x, y in body:
+        below_edge = (x, y - 1) not in body
+        if below_edge and y == first_body:
+            # Wet sheen along the top of the heap.
+            px[x, y] = _lift(px[x, y], 0.45, 1.1) + (255,)
+    # Froth bubbles on fixed pseudo-random spots, kept apart so they read as separate highlights.
+    picks = []
+    for x, y in sorted(body, key=lambda t: _hash(t[0], t[1], 11)):
+        if all(abs(x - a) + abs(y - b) >= 4 for a, b in picks):
+            picks.append((x, y))
+        if len(picks) == 4:
+            break
+    for i, (x, y) in enumerate(picks):
+        px[x, y] = FROTH + (255,)
+    return out
+
+
+def write_concentrates():
+    for m in CONCENTRATE_METALS:
+        dest = ASSETS / "item" / (m + "_concentrate.png")
+        concentrate(Image.open(ASSETS / "item" / (m + "_ore_dust.png"))).save(dest)
+        print("wrote", dest.relative_to(ROOT))
+    for g in CONCENTRATE_GEMS:
+        dest = ASSETS / "item" / (g + "_concentrate.png")
+        concentrate(Image.open(ASSETS / "item" / (g + "_grit.png"))).save(dest)
+        print("wrote", dest.relative_to(ROOT))
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():
@@ -553,6 +623,7 @@ def main():
     write_alloy_crystals()
     write_molds()
     write_sludge()
+    write_concentrates()
 
 
 if __name__ == "__main__":

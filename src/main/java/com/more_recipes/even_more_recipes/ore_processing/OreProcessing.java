@@ -44,6 +44,7 @@ public final class OreProcessing {
     private static final List<Slurry> MOLTEN_FLUIDS = new ArrayList<>();
     private static final Map<OreMetal, Slurry> MOLTEN = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, DeferredItem<Item>> DUSTS = new EnumMap<>(OreMetal.class);
+    private static final Map<OreMetal, DeferredItem<Item>> CONCENTRATES = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, DeferredItem<Item>> CRYSTALS = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, Slurry> DIRTY = new EnumMap<>(OreMetal.class);
     private static final Map<OreMetal, Slurry> CLEAN = new EnumMap<>(OreMetal.class);
@@ -59,6 +60,7 @@ public final class OreProcessing {
         for (OreMetal m : OreMetal.values()) {
             Item.Properties props = m.hot() ? new Item.Properties().fireResistant() : new Item.Properties();
             DUSTS.put(m, CreateEvenMoreRecipes.ITEMS.registerSimpleItem(m.id + "_ore_dust", props));
+            CONCENTRATES.put(m, CreateEvenMoreRecipes.ITEMS.registerSimpleItem(m.id + "_concentrate", props));
             CRYSTALS.put(m, CreateEvenMoreRecipes.ITEMS.registerSimpleItem(m.id + "_crystal", props));
             DIRTY.put(m, slurry("dirty_" + m.id + "_slurry", m.dirtyColor, m.hot()));
             CLEAN.put(m, slurry(m.id + "_slurry", m.cleanColor, m.hot()));
@@ -112,6 +114,10 @@ public final class OreProcessing {
 
     public static DeferredItem<Item> dust(OreMetal m) {
         return DUSTS.get(m);
+    }
+
+    public static DeferredItem<Item> concentrate(OreMetal m) {
+        return CONCENTRATES.get(m);
     }
 
     public static DeferredItem<Item> crystal(OreMetal m) {
@@ -168,6 +174,7 @@ public final class OreProcessing {
         for (OreMetal m : OreMetal.values())
             if (!m.hidden()) {
                 items.add(dust(m).toStack());
+                items.add(concentrate(m).toStack());
                 items.add(crystal(m).toStack());
                 items.add(pureCrystal(m).toStack());
                 items.add(flawlessCrystal(m).toStack());
@@ -182,6 +189,7 @@ public final class OreProcessing {
         for (OreMetal m : OreMetal.values())
             if (m.hidden()) {
                 items.add(dust(m).toStack());
+                items.add(concentrate(m).toStack());
                 items.add(crystal(m).toStack());
                 items.add(pureCrystal(m).toStack());
                 items.add(flawlessCrystal(m).toStack());

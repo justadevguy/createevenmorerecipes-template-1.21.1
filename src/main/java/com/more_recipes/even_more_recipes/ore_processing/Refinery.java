@@ -37,6 +37,8 @@ public final class Refinery {
 
     /** Sulfur dissolved in water, 1 sulfur + 1000 mB water -> 500 mB. Sickly yellow-green. */
     public static final OreProcessing.Slurry ETCHING_ACID = OreProcessing.slurry("etching_acid", 0xFFC6DB3A, false);
+    /** Froth flotation reagent, 1 sulfur + 2 dried kelp + 1000 mB water -> 1000 mB. Pale soapy cream. */
+    public static final OreProcessing.Slurry FROTHING_AGENT = OreProcessing.slurry("frothing_agent", 0xFFE8E2C8, false);
     /** The sludge left over from refining. Murky grey-brown. */
     public static final OreProcessing.Slurry TAILINGS = OreProcessing.slurry("tailings", 0xFF6E6656, false);
 
@@ -134,6 +136,6 @@ public final class Refinery {
 
     /** Fluids rendered with the tinted slurry textures (see OreProcessingClient). */
     public static List<OreProcessing.Slurry> fluids() {
-        return List.of(ETCHING_ACID, TAILINGS);
+        return List.of(ETCHING_ACID, FROTHING_AGENT, TAILINGS);
     }
 }
