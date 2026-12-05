@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "minecraft:bubble_coral_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dead_bubble_coral_block"
+    }
+  ]
+}

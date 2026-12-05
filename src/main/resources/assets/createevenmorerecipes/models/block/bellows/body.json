@@ -1,0 +1,286 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "leather": "minecraft:block/brown_wool",
+    "planks": "minecraft:block/spruce_planks",
+    "particle": "create:block/andesite_casing"
+  },
+  "elements": [
+    {
+      "name": "leather",
+      "from": [
+        3.5,
+        3.5,
+        5
+      ],
+      "to": [
+        12.5,
+        12.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            3.5,
+            11,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            5,
+            3.5,
+            13,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            5,
+            12.5,
+            13
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3,
+            12.5,
+            11
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "pleat0",
+      "from": [
+        3,
+        3,
+        6
+      ],
+      "to": [
+        13,
+        13,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "east": {
+          "uv": [
+            9,
+            3,
+            10,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "west": {
+          "uv": [
+            6,
+            3,
+            7,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "up": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#planks"
+        },
+        "down": {
+          "uv": [
+            3,
+            9,
+            13,
+            10
+          ],
+          "texture": "#planks"
+        }
+      }
+    },
+    {
+      "name": "pleat1",
+      "from": [
+        3,
+        3,
+        8.5
+      ],
+      "to": [
+        13,
+        13,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            3,
+            7.5,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            3,
+            9.5,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "up": {
+          "uv": [
+            3,
+            8.5,
+            13,
+            9.5
+          ],
+          "texture": "#planks"
+        },
+        "down": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            7.5
+          ],
+          "texture": "#planks"
+        }
+      }
+    },
+    {
+      "name": "pleat2",
+      "from": [
+        3,
+        3,
+        11
+      ],
+      "to": [
+        13,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "east": {
+          "uv": [
+            4,
+            3,
+            5,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "west": {
+          "uv": [
+            11,
+            3,
+            12,
+            13
+          ],
+          "texture": "#planks"
+        },
+        "up": {
+          "uv": [
+            3,
+            11,
+            13,
+            12
+          ],
+          "texture": "#planks"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ],
+          "texture": "#planks"
+        }
+      }
+    }
+  ]
+}

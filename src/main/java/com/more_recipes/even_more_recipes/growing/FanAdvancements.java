@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.growing;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
 import com.more_recipes.even_more_recipes.sanding.Sanding;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
@@ -47,12 +48,15 @@ public final class FanAdvancements {
             return;
         boolean growing = type == Growing.FAN_TYPE.get();
         boolean sanding = type == Sanding.FAN_TYPE.get();
-        if (!growing && !sanding)
+        boolean drying = type == Drying.FAN_TYPE.get();
+        if (!growing && !sanding && !drying)
             return;
         BlockPos origin = FanBoost.origin();
         Vec3 pos = origin != null ? Vec3.atCenterOf(origin) : itemPos;
         if (growing) {
             awardNear(server, pos, "fan/growing");
+        } else if (drying) {
+            awardNear(server, pos, "fan/drying");
         } else {
             awardNear(server, pos, "fan/sanding");
             if (Sanding.consumeGemSanded())

@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
+import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
 import com.simibubi.create.AllBlocks;
 
 import mezz.jei.api.neoforge.NeoForgeTypes;
@@ -20,6 +21,7 @@ final class WorkshopInfo {
         registration.addIngredientInfo(new FluidStack(WorkshopFluids.PLANT_OIL.source().get(), 1000), NeoForgeTypes.FLUID_STACK,
             Component.translatable(KEY + "plant_oil"));
         registration.addItemStackInfo(AllBlocks.BLAZE_BURNER.asStack(), Component.translatable(KEY + "burner_fluid_fuel"));
+        registration.addItemStackInfo(Bellows.BELLOWS.stack(), Component.translatable(KEY + "bellows"));
     }
 
     private WorkshopInfo() {}

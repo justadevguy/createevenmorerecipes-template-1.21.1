@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "minecraft:muddy_mangrove_roots"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mangrove_roots"
+    }
+  ]
+}
