@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
+import com.more_recipes.even_more_recipes.kinetic.heat.client.KineticHeatClient;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
@@ -69,6 +70,7 @@ public final class KineticClient {
 
     /** Client mod construction, before models and atlases load: the sprite shifts above exist, model swaps register. */
     public static void init() {
+        KineticHeatClient.init();
         var models = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
         models.register(KineticTier.STEEL_CASING.getId(), model -> new CTModel(model, new EncasedCTBehaviour(STEEL_CASING)));
         models.register(KineticTier.STEEL_ENCASED_SHAFT.getId(),
@@ -97,6 +99,7 @@ public final class KineticClient {
         event.registerBlockEntityRenderer(KineticTier.RATIO_GEARBOX_BE.get(), SplitShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.KINETIC_GOVERNOR_BE.get(), SplitShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.OVERLOAD_BREAKER_BE.get(), SplitShaftRenderer::new);
+        KineticHeatClient.registerRenderers(event);
     }
 
     /** The half shaft out of a Combustion Engine's back (Flywheel off). */
@@ -163,6 +166,8 @@ public final class KineticClient {
                 .factory(SplitShaftVisual::new)
                 .skipVanillaRender(be -> true)
                 .apply();
+
+        KineticHeatClient.registerVisuals();
 
         event.enqueueWork(() -> {
             var connectivity = CreateClient.CASING_CONNECTIVITY;

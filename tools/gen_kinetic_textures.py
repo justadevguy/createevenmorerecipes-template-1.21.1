@@ -195,6 +195,23 @@ TEXTURES += [
 ]
 
 
+# --- heater + bearing ---
+# Friction Heater: a blast furnace's vented sides in steel, and a glowstone-patterned heating coil on top (dark while
+# cold, an orange-to-yellow glow while kindled; the lit model also gives the face block light).
+COIL_HOT = [(0.0, (70, 14, 6)), (0.4, (200, 60, 12)), (0.75, (255, 140, 30)), (1.0, (255, 224, 110))]
+TEXTURES += [
+    Texture("block/friction_heater_side.png", "assets/minecraft/textures/block/blast_furnace_side.png", STEEL),
+    Texture("block/friction_heater_coil.png", "assets/minecraft/textures/block/glowstone.png", GUNMETAL),
+    Texture("block/friction_heater_coil_lit.png", "assets/minecraft/textures/block/glowstone.png", COIL_HOT),
+]
+# Steel Mechanical Bearing: Create's wooden-and-stone bearing in gunmetal and steel (top plate, side).
+TEXTURES += [
+    Texture("block/steel_mechanical_bearing_side.png", "create:assets/create/textures/block/mechanical_bearing_side.png",
+            GUNMETAL, STEEL),
+    Texture("block/steel_bearing_top.png", "create:assets/create/textures/block/bearing_top.png", GUNMETAL, STEEL),
+]
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():

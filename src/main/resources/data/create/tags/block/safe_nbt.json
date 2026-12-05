@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "createevenmorerecipes:advanced_redstone_link"
+    "createevenmorerecipes:advanced_redstone_link",
+    "createevenmorerecipes:steel_mechanical_bearing"
   ]
 }

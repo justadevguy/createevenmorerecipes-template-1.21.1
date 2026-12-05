@@ -141,6 +141,8 @@
     "createevenmorerecipes:treadwheel",
     "createevenmorerecipes:ratio_gearbox",
     "createevenmorerecipes:kinetic_governor",
-    "createevenmorerecipes:overload_breaker"
+    "createevenmorerecipes:overload_breaker",
+    "createevenmorerecipes:friction_heater",
+    "createevenmorerecipes:steel_mechanical_bearing"
   ]
 }
