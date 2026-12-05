@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_drill/block",
+  "textures": {
+    "4": "createevenmorerecipes:block/steel_drill_top",
+    "10": "createevenmorerecipes:block/steel_casing_very_short",
+    "gearbox_top": "createevenmorerecipes:block/steel_gearbox_top",
+    "particle": "createevenmorerecipes:block/steel_casing_opening",
+    "gearbox": "createevenmorerecipes:block/steel_casing_opening"
+  }
+}

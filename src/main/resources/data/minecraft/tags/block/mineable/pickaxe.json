@@ -141,6 +141,10 @@
     "createevenmorerecipes:treadwheel",
     "createevenmorerecipes:ratio_gearbox",
     "createevenmorerecipes:kinetic_governor",
-    "createevenmorerecipes:overload_breaker"
+    "createevenmorerecipes:overload_breaker",
+    "createevenmorerecipes:steel_drill",
+    "createevenmorerecipes:steel_saw",
+    "createevenmorerecipes:steel_harvester",
+    "createevenmorerecipes:steel_plough"
   ]
 }

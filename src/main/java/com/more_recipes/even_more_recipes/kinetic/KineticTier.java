@@ -10,6 +10,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlock;
+import com.more_recipes.even_more_recipes.kinetic.actors.SteelActors;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlock;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlockEntity;
@@ -188,7 +189,9 @@ public final class KineticTier {
     private KineticTier() {}
 
     /** Called from the mod constructor: loading the class adds the tier's entries to our registers. */
-    public static void register(IEventBus modEventBus) {}
+    public static void register(IEventBus modEventBus) {
+        SteelActors.register(modEventBus);
+    }
 
     /**
      * Called inside commonSetup's enqueueWork. Create's encased blocks have no stress impact of their own
@@ -214,9 +217,11 @@ public final class KineticTier {
         // Transmission blocks add no stress of their own, as Create's Clutch and Gearshift.
         for (var block : List.of(RATIO_GEARBOX, KINETIC_GOVERNOR, OVERLOAD_BREAKER))
             BlockStressValues.IMPACTS.register(block.get(), () -> 0);
+        SteelActors.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        SteelActors.registerCapabilities(event);
         for (BlockEntityType<CombustionEngineBlockEntity> type : List.of(COMBUSTION_ENGINE_BE.get(), COMPRESSED_COMBUSTION_ENGINE_BE.get())) {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler());
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
@@ -237,6 +242,7 @@ public final class KineticTier {
         items.add(RATIO_GEARBOX_ITEM);
         items.add(KINETIC_GOVERNOR_ITEM);
         items.add(OVERLOAD_BREAKER_ITEM);
+        items.addAll(SteelActors.tabItems());
         return items;
     }
 }

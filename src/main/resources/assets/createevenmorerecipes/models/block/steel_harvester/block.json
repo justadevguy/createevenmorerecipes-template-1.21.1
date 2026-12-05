@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_harvester/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "createevenmorerecipes:block/steel_casing_short",
+    "andesite_casing_short": "createevenmorerecipes:block/steel_casing_short"
+  }
+}
