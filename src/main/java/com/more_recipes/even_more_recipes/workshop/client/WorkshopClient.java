@@ -5,6 +5,7 @@ import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingCli
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.loom.client.LoomClient;
 import com.more_recipes.even_more_recipes.workshop.bellows.client.BellowsClient;
+import com.more_recipes.even_more_recipes.workshop.honey.client.HoneyClient;
 import com.more_recipes.even_more_recipes.workshop.oil_press.client.OilPressClient;
 
 import net.neoforged.bus.api.IEventBus;
@@ -28,6 +29,7 @@ public final class WorkshopClient {
         OilPressClient.init();
         LoomClient.init();
         BellowsClient.init();
+        HoneyClient.init();
     }
 
     /** The Workshop fluids: the shared slurry textures in their own tint. */
@@ -41,6 +43,7 @@ public final class WorkshopClient {
         OilPressClient.registerRenderers(event);
         LoomClient.registerRenderers(event);
         BellowsClient.registerRenderers(event);
+        HoneyClient.registerRenderers(event);
     }
 
     /** Moving parts when Flywheel is on. */
@@ -48,5 +51,6 @@ public final class WorkshopClient {
         OilPressClient.registerVisuals();
         LoomClient.registerVisuals();
         BellowsClient.registerVisuals();
+        HoneyClient.registerVisuals();
     }
 }

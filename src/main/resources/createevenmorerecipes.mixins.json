@@ -69,7 +69,9 @@
     "TadpoleAccessor",
     "TrainStationFrogportTargetMixin",
     "AbstractFurnaceAccessor",
-    "CampfireAccessor"
+    "CampfireAccessor",
+    "AirCurrentHoneyMixin",
+    "BeehiveBlockMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

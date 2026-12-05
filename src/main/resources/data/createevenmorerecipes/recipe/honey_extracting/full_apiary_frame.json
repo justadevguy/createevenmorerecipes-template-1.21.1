@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:honey_extracting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:full_apiary_frame"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:honey",
+      "amount": 500
+    },
+    {
+      "id": "minecraft:honeycomb",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:apiary_frame"
+    }
+  ],
+  "processing_time": 100
+}

@@ -22,12 +22,14 @@ public final class WorkshopJEI {
         categories.add(OilPressingCategory.create());
         categories.add(WeavingCategory.create());
         categories.add(FanDryingCategory.create());
+        categories.add(HoneyExtractingCategory.create());
     }
 
     /** Info pages and extra recipes (none yet). */
     static void registerRecipes(IRecipeRegistration registration) {
         WorkshopInfo.register(registration);
         LoomInfo.register(registration);
+        HoneyInfo.register(registration);
     }
 
     /** Workshop machines as catalysts on Create's own pages (none yet). */

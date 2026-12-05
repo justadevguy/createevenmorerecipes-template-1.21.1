@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
 import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
+import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
@@ -32,6 +33,7 @@ public final class Workshop {
         OilPresses.init();
         Looms.init();
         Bellows.init();
+        HoneyExtractors.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -39,6 +41,7 @@ public final class Workshop {
         WorkshopRecipeType.register(modEventBus);
         WorkshopMachines.register(modEventBus);
         Drying.register(modEventBus);
+        HoneyExtractors.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -48,6 +51,7 @@ public final class Workshop {
         OilPresses.commonSetup();
         Looms.commonSetup();
         Bellows.commonSetup();
+        HoneyExtractors.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -55,6 +59,7 @@ public final class Workshop {
         OilPresses.registerCapabilities(event);
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
+        HoneyExtractors.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -63,6 +68,7 @@ public final class Workshop {
         items.addAll(OilPresses.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
+        items.addAll(HoneyExtractors.tabItems());
         return items;
     }
 }
