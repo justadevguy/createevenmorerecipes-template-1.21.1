@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.kinetic.goggles.client.KineticGogglesC
 import com.more_recipes.even_more_recipes.kinetic.heat.client.KineticHeatClient;
 import com.more_recipes.even_more_recipes.kinetic.movers.client.SteelMoversClient;
 import com.more_recipes.even_more_recipes.kinetic.wireless.client.KineticWirelessClient;
+import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
 import com.more_recipes.even_more_recipes.kinetic.treadwheel.TreadwheelBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -84,6 +85,7 @@ public final class KineticClient {
 
     /** Client mod construction, before models and atlases load: the sprite shifts above exist, model swaps register. */
     public static void init() {
+        KineticPonder.register();
         KineticHeatClient.init();
         SteelActorsClient.init();
         KineticGogglesClient.init();
