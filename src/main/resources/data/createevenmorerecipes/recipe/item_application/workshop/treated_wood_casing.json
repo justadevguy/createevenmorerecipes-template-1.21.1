@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:treated_planks"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:treated_wood_casing"
+    }
+  ]
+}

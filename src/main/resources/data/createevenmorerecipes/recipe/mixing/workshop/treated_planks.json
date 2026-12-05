@@ -1,0 +1,40 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:creosote",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:treated_planks",
+      "count": 8
+    }
+  ]
+}

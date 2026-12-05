@@ -94,6 +94,8 @@ public final class ProductionRecipes {
         // Every Workshop machine names its own recipe type(s).
         if (be instanceof WorkshopMachineBlockEntity<?> machine)
             return machine.productionRecipeTypes();
+        if (be instanceof com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvenBlockEntity)
+            return List.of(com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvens.COKING.getType());
         if (be instanceof BlastFurnaceBlockEntity)
             return List.of(RecipeType.BLASTING);
         if (be instanceof SmokerBlockEntity)

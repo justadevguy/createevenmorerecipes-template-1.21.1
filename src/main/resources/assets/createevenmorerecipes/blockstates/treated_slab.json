@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/treated_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/treated_planks"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/treated_slab_top"
+    }
+  }
+}

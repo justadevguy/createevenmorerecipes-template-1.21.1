@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:coal_coke"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:coke_block"
+  }
+}

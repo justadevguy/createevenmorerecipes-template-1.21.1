@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:coking",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coke"
+    },
+    {
+      "id": "createevenmorerecipes:creosote",
+      "amount": 250
+    }
+  ],
+  "processing_time": 600
+}

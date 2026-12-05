@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:treated_planks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:treated_slab"
+  }
+}

@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
 import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.workshop.bellows.Bellows;
+import com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvens;
 import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -34,6 +35,7 @@ public final class Workshop {
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
+        CokeOvens.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Mechanical Arm points). */
@@ -42,6 +44,7 @@ public final class Workshop {
         WorkshopMachines.register(modEventBus);
         Drying.register(modEventBus);
         HoneyExtractors.register(modEventBus);
+        CokeOvens.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, burner fuels, Display Sources. */
@@ -52,6 +55,7 @@ public final class Workshop {
         Looms.commonSetup();
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
+        CokeOvens.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -60,6 +64,7 @@ public final class Workshop {
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
+        CokeOvens.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -69,6 +74,7 @@ public final class Workshop {
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());
+        items.addAll(CokeOvens.tabItems());
         return items;
     }
 }

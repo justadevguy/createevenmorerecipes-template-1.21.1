@@ -142,6 +142,13 @@
     "createevenmorerecipes:boiler_monitor",
     "createevenmorerecipes:seed_oil_press",
     "createevenmorerecipes:compressed_seed_oil_press",
-    "createevenmorerecipes:honey_extractor"
+    "createevenmorerecipes:honey_extractor",
+    "createevenmorerecipes:coke_oven_bricks",
+    "createevenmorerecipes:compressed_coke_oven_bricks",
+    "createevenmorerecipes:coke_oven_controller",
+    "createevenmorerecipes:compressed_coke_oven_controller",
+    "createevenmorerecipes:coke_oven_valve",
+    "createevenmorerecipes:compressed_coke_oven_valve",
+    "createevenmorerecipes:coke_block"
   ]
 }
