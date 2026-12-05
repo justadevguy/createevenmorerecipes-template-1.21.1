@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/tin"
+      }
+    }
+  ],
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pure_tin_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pure_tin_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pure_tin_crystal",
+      "count": 6
+    }
+  ]
+}

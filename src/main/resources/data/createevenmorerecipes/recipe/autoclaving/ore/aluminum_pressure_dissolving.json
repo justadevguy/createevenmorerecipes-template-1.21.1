@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/aluminum"
+      }
+    }
+  ],
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "superheated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:aluminum_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:etching_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pure_aluminum_slurry",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:tailings",
+      "amount": 25
+    }
+  ]
+}

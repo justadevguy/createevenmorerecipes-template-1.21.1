@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:quartz_slurry",
+      "amount": 800
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_quartz",
+      "count": 4
+    }
+  ]
+}

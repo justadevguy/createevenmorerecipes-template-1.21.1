@@ -22,6 +22,8 @@ Standard library only. The ore line (see CLAUDE.md, "Ore Refining"), per metal:
                                       metals)
     melt         melting      crystal -> ingot + chance (Bulk Melting fan)
     flux         fluxing      crystal -> ingot + larger chance (Bulk Fluxing fan)
+    pressure_dissolve, pure_growth   autoclaving   the Autoclave's two metal steps (see Pure tier below); the Pure
+                                      growth (Ultra heat) is what brings every metal to exactly 10x, the hard cap
 
 After writing, tools/ore_yields.py loads the generated JSON and models the yields (core = main line, full = with
 Flawless Crystals, Tailings reclamation and slag): it enforces the 10x cap (YIELD_CAP) on every metal and gem, a rank
@@ -431,6 +433,36 @@ def dissolve(m):
     }))
 
 
+AUTOCLAVE_TIME = 300
+PURE_GROWTH_SLURRY_MB = 1000
+PURE_GROWTH_CRYSTALS = 6
+
+
+def pressure_dissolve(m):
+    """autoclaving (superheated): Crystal + Etching Acid -> Pure Slurry + half the mixer's Tailings. Same yield as the
+    mixer's dissolving, less waste."""
+    write("autoclaving", m.id + "_pressure_dissolving", with_cond(cond(m), {
+        "type": MOD + ":autoclaving",
+        "heat_requirement": "superheated",
+        "processing_time": 100,
+        "ingredients": [item(m.crystal), fluid(MOD + ":etching_acid", 250)],
+        "results": [result(m.pure_slurry, amount=250), result(TAILINGS, amount=m.dissolve_tailings // 2)],
+    }))
+
+
+def pure_growth(m):
+    """autoclaving (Ultra heat): a Pure Crystal is a seed, 1000 mB of Pure Slurry makes it six (5 net, against the
+    Centrifuge's 4 from the same slurry). This is the last step that raises the metal yield: it brings every
+    non-netherite metal to exactly 10x (the cap, enforced by ore_yields.run_checks)."""
+    write("autoclaving", m.id + "_pure_growth", with_cond(cond(m), {
+        "type": MOD + ":autoclaving",
+        "ultra": True,
+        "processing_time": AUTOCLAVE_TIME,
+        "ingredients": [item(m.pure_crystal), fluid(m.pure_slurry, PURE_GROWTH_SLURRY_MB)],
+        "results": [result(m.pure_crystal, count=PURE_GROWTH_CRYSTALS)],
+    }))
+
+
 def centrifuge_pure(m):
     """centrifuging: Pure Slurry -> Pure Crystal + trace dust of another metal + a chance of a Flawless Crystal.
 
@@ -800,6 +832,23 @@ def alloy_slurries():
     })
 
 
+ALLOY_GROWTH_SLURRY_MB = 750
+ALLOY_GROWTH_CRYSTALS = 5
+
+
+def alloy_growth():
+    """autoclaving (Ultra heat): 1 alloy Crystal + 750 mB of its slurry -> 5 Crystals (4 net per 750 mB, against
+    precipitating 3 per 750). Crystal to Crystal only, so the Blazesteel gate (only Bulk Fluxing finishes it) holds."""
+    for alloy in ("bronze", "steel", "electrum", "blazesteel"):
+        awrite("autoclaving", alloy + "_crystal_growth", with_cond(ELECTRUM_CONDS if alloy == "electrum" else [], {
+            "type": MOD + ":autoclaving",
+            "ultra": True,
+            "processing_time": AUTOCLAVE_TIME,
+            "ingredients": [item(acrystal(alloy)), fluid(aslurry(alloy), ALLOY_GROWTH_SLURRY_MB)],
+            "results": [result(acrystal(alloy), count=ALLOY_GROWTH_CRYSTALS)],
+        }))
+
+
 def alloy_crystals():
     """compacting: 250 mB slurry -> Crystal; then the ways a Crystal becomes metal."""
     for alloy in ("bronze", "steel", "electrum", "blazesteel"):
@@ -926,6 +975,9 @@ def gwrite(type_, name, obj):
     write(type_, name, obj, sub=GEM)
 
 
+GEM_GROWTH_SLURRY_MB = 800
+
+
 def gem_line():
     for g in GEMS:
         # Cut: an ore block (any of its blocks) -> a chunk, a 50% second chunk and the stone it was in.
@@ -986,6 +1038,15 @@ def gem_line():
             "ingredients": [item(g.rough), fluid(g.slurry, 1000)],
             "results": [result(g.rough, count=4)],
         })
+        # Autoclave growth (Ultra heat): 800 mB per seed instead of the mixer's 1000 (3 net per 800 mB against 3 per
+        # 1000, x1.25).
+        gwrite("autoclaving", g.id + "_growth", {
+            "type": MOD + ":autoclaving",
+            "ultra": True,
+            "processing_time": AUTOCLAVE_TIME,
+            "ingredients": [item(g.rough), fluid(g.slurry, GEM_GROWTH_SLURRY_MB)],
+            "results": [result(g.rough, count=4)],
+        })
         # Polish: sandpaper (by hand or in a Deployer). A flawless rough gem gives three times as many.
         gwrite("sandpaper_polishing", "rough_" + g.id, {
             "type": "create:sandpaper_polishing",
@@ -1030,6 +1091,8 @@ def main():
         melt(m)
         flux(m)
         dissolve(m)
+        pressure_dissolve(m)
+        pure_growth(m)
         centrifuge_pure(m)
         finish_pure(m)
         melt_to_molten(m)
@@ -1042,6 +1105,7 @@ def main():
     refinery_tailings()
     alloy_slurries()
     alloy_crystals()
+    alloy_growth()
     alloy_molten()
     gem_line()
     deleted = delete_stale()

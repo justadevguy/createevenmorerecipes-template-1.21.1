@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pure_zinc_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pure_zinc_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pure_zinc_crystal",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blazesteel_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:blazesteel_slurry",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazesteel_crystal",
+      "count": 5
+    }
+  ]
+}

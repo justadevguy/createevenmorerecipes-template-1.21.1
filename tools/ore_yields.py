@@ -227,6 +227,8 @@ GROUPS = {
     "melt": (("melting",), "{m}_crystal(_[a-z0-9]+)?"),
     "flux": (("fluxing",), "{m}_crystal(_[a-z0-9]+)?"),
     "dissolve": (("mixing",), "{m}_dissolving"),
+    "pressure_dissolve": (("autoclaving",), "{m}_pressure_dissolving"),
+    "pure_growth": (("autoclaving",), "{m}_pure_growth"),
     "pure_centrifuge": (("centrifuging",), "{m}_pure(_no_[a-z]+)?"),
     "pure_melt": (("melting",), "pure_{m}_crystal(_[a-z0-9]+)?"),
     "pure_flux": (("fluxing",), "pure_{m}_crystal(_[a-z0-9]+)?"),
@@ -253,6 +255,10 @@ row("pure_melt", "Pure Crystals (melting)", "melt", "dissolve", "pure_centrifuge
 row("pure_flux", "Pure Crystals (fluxing)", "flux", "dissolve", "pure_centrifuge", "pure_flux", base="grown")
 row("cast", "molten casting", "melt", "flux", "dissolve", "pure_centrifuge", "pure_melt", "pure_flux", "molten", "cast",
     base="grown")
+# The Autoclave's Ultra growth of Pure Crystals (1 Pure Crystal + 1000 mB Pure Slurry -> 6): the final tier, 10x.
+row("auto_pure_melt", "Pure Crystals (melting, Autoclave)", "pressure_dissolve", "pure_growth", base="pure_melt")
+row("auto_pure_flux", "Pure Crystals (fluxing, Autoclave)", "pressure_dissolve", "pure_growth", base="pure_flux")
+row("auto_cast", "molten casting (Autoclave)", "pressure_dissolve", "pure_growth", base="cast")
 # The same two steps without the flotation path (the pre-flotation ladder), for the table only.
 _PLAIN = ("mill", "cook_dust", "leach", "clarify", "precipitate", "cook_crystal")
 row("crystal_plain", "Crystal (no flotation)", *_PLAIN)
@@ -393,11 +399,13 @@ def run_checks(recipes, all_recipes, metals, gems, alloys, errors):
 # {key} are ROWS keys. "%%" is a literal percent in a lang string.
 LADDER_TEXT = ("The %1$s ladder, per crushed ore: Ore Dust {dust}x, Concentrate {concentrate}x, Crystal {crystal}x, "
                "grown Crystals {grown}x, Bulk Melting {melt}x or Bulk Fluxing {flux}x, Pure Crystals {pure_melt}x or "
-               "{pure_flux}x, molten casting {cast}x (every step after Ore Dust floats the dust into Concentrate "
-               "first). Nothing turns a crystal or a Concentrate back into dust, so there are no loops.")
+               "{pure_flux}x, molten casting {cast}x; with Autoclave growth (Ultra heat) Pure Crystals {auto_pure_melt}x or "
+               "{auto_pure_flux}x, molten casting {auto_cast}x, the final tier and the 10x cap (every step after Ore Dust floats the dust "
+               "into Concentrate first). Nothing turns a crystal or a Concentrate back into dust, so there are no loops.")
 NETHERITE_TEXT = ("The Netherite ladder is flatter, per crushed Ancient Debris: Ore Dust {dust} scrap, Crystal "
                   "about {crystal}, grown Crystals about {grown}, Bulk Melting about {melt} or Bulk Fluxing about "
-                  "{flux}, Pure Crystals about {pure_melt} or {pure_flux}, molten casting about {cast} (every step "
+                  "{flux}, Pure Crystals about {pure_melt} or {pure_flux}, molten casting about {cast}; with Autoclave growth (Ultra heat) Pure Crystals about "
+                  "{auto_pure_melt} or {auto_pure_flux}, molten casting about {auto_cast} (every step "
                   "after Ore Dust floats the dust into Concentrate first, which is not smelted). Nothing turns scrap "
                   "or a Concentrate back into debris.")
 LANG_KEYS = {"metal": "createevenmorerecipes.info.metal.ladder", "netherite": "createevenmorerecipes.info.netherite.ladder"}

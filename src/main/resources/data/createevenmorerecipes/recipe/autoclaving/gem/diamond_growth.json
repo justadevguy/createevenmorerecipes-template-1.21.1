@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_diamond"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diamond_slurry",
+      "amount": 800
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_diamond",
+      "count": 4
+    }
+  ]
+}

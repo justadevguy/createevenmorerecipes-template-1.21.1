@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "ultra": true,
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rough_lapis"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lapis_slurry",
+      "amount": 800
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rough_lapis",
+      "count": 4
+    }
+  ]
+}
