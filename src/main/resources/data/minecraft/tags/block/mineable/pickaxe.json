@@ -148,6 +148,8 @@
     "createevenmorerecipes:lubricator",
     "createevenmorerecipes:kinetic_monitor",
     "createevenmorerecipes:friction_heater",
-    "createevenmorerecipes:steel_mechanical_bearing"
+    "createevenmorerecipes:steel_mechanical_bearing",
+    "createevenmorerecipes:kinetic_transmitter",
+    "createevenmorerecipes:kinetic_receiver"
   ]
 }

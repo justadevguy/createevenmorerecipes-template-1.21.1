@@ -371,6 +371,17 @@ TEXTURES += [
 ]
 
 
+# --- wireless ---
+# Kinetic Transmitter and Receiver: the antenna is Create's Redstone Link antenna in gunmetal and steel, the transmitter
+# arm / receiver dish is Create's Transmitter in steel, and the deck lamp is a redstone lamp (gunmetal, green when linked).
+TEXTURES += [
+    Texture("block/kinetic_antenna.png", "create:assets/create/textures/block/redstone_antenna.png", GUNMETAL, STEEL),
+    Texture("block/kinetic_dish.png", "create:assets/create/textures/item/transmitter.png", STEEL, GUNMETAL),
+    Texture("block/kinetic_link_lamp.png", "assets/minecraft/textures/block/redstone_lamp.png", GUNMETAL),
+    Texture("block/kinetic_link_lamp_on.png", "assets/minecraft/textures/block/redstone_lamp_on.png", LAMP_GREEN),
+]
+
+
 def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     if not jar.exists():

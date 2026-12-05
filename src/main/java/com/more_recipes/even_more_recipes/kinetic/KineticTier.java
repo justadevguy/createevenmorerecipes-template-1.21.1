@@ -22,6 +22,7 @@ import com.more_recipes.even_more_recipes.kinetic.storage.FlywheelAccumulatorBlo
 import com.more_recipes.even_more_recipes.kinetic.storage.StoredStress;
 import com.more_recipes.even_more_recipes.kinetic.combustion.CombustionEngineBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.heat.KineticHeat;
+import com.more_recipes.even_more_recipes.kinetic.wireless.KineticWireless;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlock;
 import com.more_recipes.even_more_recipes.kinetic.transmission.KineticGovernorBlockEntity;
 import com.more_recipes.even_more_recipes.kinetic.transmission.OverloadBreakerBlock;
@@ -283,6 +284,7 @@ public final class KineticTier {
         COMPONENTS.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
         KineticHeat.register();
+        KineticWireless.register();
     }
 
     /**
@@ -307,6 +309,7 @@ public final class KineticTier {
             () -> TreadwheelBlockEntity.CAPACITY[2] / (double) TreadwheelBlockEntity.RPM);
         BlockStressValues.RPM.register(TREADWHEEL.get(), new BlockStressValues.GeneratedRpm(TreadwheelBlockEntity.RPM, true));
         KineticHeat.commonSetup();
+        KineticWireless.commonSetup();
         // Transmission blocks add no stress of their own, as Create's Clutch and Gearshift.
         for (var block : List.of(RATIO_GEARBOX, KINETIC_GOVERNOR, OVERLOAD_BREAKER))
             BlockStressValues.IMPACTS.register(block.get(), () -> 0);
@@ -350,6 +353,7 @@ public final class KineticTier {
         items.add(LUBRICATOR_ITEM);
         items.add(KINETIC_MONITOR_ITEM);
         items.addAll(KineticHeat.tabItems());
+        items.addAll(KineticWireless.tabItems());
         return items;
     }
 }
