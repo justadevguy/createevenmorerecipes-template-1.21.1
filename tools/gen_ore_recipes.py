@@ -22,6 +22,12 @@ Standard library only. The ore line (see CLAUDE.md, "Ore Refining"), per metal:
     melt         melting      crystal -> ingot + chance (Bulk Melting fan)
     flux         fluxing      crystal -> ingot + larger chance (Bulk Fluxing fan)
 
+After writing, tools/ore_yields.py loads the generated JSON and models the yields (core = main line, full = with
+Flawless Crystals, Tailings reclamation and slag): it enforces the 10x cap (YIELD_CAP) on every metal and gem, a rank
+check that no recipe turns a key into a lower-rank key of the same metal/gem/alloy (no loops), and the Blazesteel
+Ultra-heat gate, and it rewrites the JEI ladder numbers in en_us.json. Failed checks exit 1; `--yields` prints every
+metal's ladder and every alloy ratio. See that module's docstring (it also says how to add a ladder row).
+
 Adding a step: write a function that calls write(type, name, obj) (and cond() for conditions), then call it from
 main(). Refinery recipes use write(..., sub=REFINERY) and live in the "Refinery" section below. Adding a metal: add a Metal(...) to METALS. Adding a one-off: write it in one_offs().
 """
@@ -30,9 +36,12 @@ import json
 import sys
 from pathlib import Path
 
+import ore_yields
+
 ROOT = Path(__file__).resolve().parent.parent
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 MOD = "createevenmorerecipes"
+LANG = ROOT / "src/main/resources/assets/createevenmorerecipes/lang/en_us.json"
 
 # The directories this script owns under each recipe type, and every file written this run as (type, sub, name);
 # used to delete stale files afterwards.
@@ -973,6 +982,9 @@ def main():
     gem_line()
     deleted = delete_stale()
     print("wrote %d recipes, deleted %d stale files" % (len(_written), deleted))
+    alloys = {"bronze": [ALLOY_INGOTS["bronze"]], "steel": [ALLOY_INGOTS["steel"]],
+              "electrum": list(ELECTRUM_INGOTS.values()), "blazesteel": [ALLOY_INGOTS["blazesteel"]]}
+    ore_yields.report(RECIPES, LANG, METALS, GEMS, alloys, OWNED_DIRS, verbose="--yields" in sys.argv)
 
 
 if __name__ == "__main__":
