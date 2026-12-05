@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    " C ",
     "SXS",
     " S "
   ],
   "key": {
+    "C": {
+      "item": "createevenmorerecipes:compressed_mechanical_press"
+    },
     "S": {
-      "item": "createevenmorerecipes:copper_sheet_block"
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
     },
     "X": {
       "item": "createevenmorerecipes:routed_mechanical_press"

@@ -209,6 +209,13 @@ public class CreateEvenMoreRecipes {
         BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
     public static final DeferredItem<BlockItem> STEEL_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(STEEL_SHEET_BLOCK);
 
+    // Block of Brass Sheet: storage block for 9 Brass Sheets, used to craft the Compressed Packager and Frogport.
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> BRASS_SHEET_BLOCK = BLOCKS.registerSimpleBlock(
+        "brass_sheet_block",
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
+
+    public static final DeferredItem<BlockItem> BRASS_SHEET_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(BRASS_SHEET_BLOCK);
+
     // Ultra Glue: Create's Super Glue (durability 99) with 20x the durability. Create's glue code checks
     // "instanceof SuperGlueItem" (plus AllItems.SUPER_GLUE in two places, see SuperGlueHandlerMixin /
     // AbstractChassisBlockMixin), so it works everywhere Super Glue does.
@@ -676,6 +683,7 @@ public class CreateEvenMoreRecipes {
             event.accept(STEEL_INGOT);
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
+            event.accept(BRASS_SHEET_BLOCK_ITEM);
             Blazesteel.tabItems().forEach(event::accept);
             Canisters.all().forEach(event::accept);
             OreProcessing.tabItems().forEach(event::accept);
