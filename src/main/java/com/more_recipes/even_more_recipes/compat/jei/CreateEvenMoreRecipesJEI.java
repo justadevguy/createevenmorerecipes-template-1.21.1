@@ -148,6 +148,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
 
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
+        // Industry stage 3: Cryo Chiller, Bulk Freezing
+        ChillerJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

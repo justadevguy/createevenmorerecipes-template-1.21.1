@@ -81,11 +81,52 @@ def recolour(img, ramp, sheen=False):
     return out
 
 
+# ---- Stage 3: Cryo Chiller, Red-hot Steel Sheet, Asphalt ---------------------------------------------------------------
+
+BLOCKS = ROOT / "src/main/resources/assets/createevenmorerecipes/textures/block"
+
+# Red-hot steel: the sheet's shading mapped onto a glowing ramp, white-hot at the highlights.
+RED_HOT = [(0.0, (60, 8, 4)), (0.35, (168, 34, 10)), (0.7, (240, 112, 24)), (1.0, (255, 226, 150))]
+# Frosted steel for the Cryo Chiller's frame, and its frozen vessel.
+FROST_STEEL = [(0.0, (22, 38, 54)), (0.5, (70, 110, 142)), (1.0, (178, 216, 238))]
+ICE_VESSEL = [(0.0, (60, 120, 176)), (0.5, (126, 190, 232)), (1.0, (226, 246, 255))]
+
+
+def stage3_textures():
+    import random
+    recolour(Image.open(ITEMS / "steel_sheet.png"), RED_HOT).save(ITEMS / "red_hot_steel_sheet.png")
+
+    out = BLOCKS / "cryo_chiller"
+    out.mkdir(parents=True, exist_ok=True)
+    steel_block = Image.open(BLOCKS / "steel_sheet_block.png")
+    recolour(steel_block, FROST_STEEL).save(out / "casing.png")
+    recolour(steel_block, ICE_VESSEL).save(out / "vessel.png")
+    recolour(Image.open(ITEMS / "steel_sheet.png"), ICE_VESSEL).save(out / "blade.png")
+
+    # Asphalt: dark grey with fine light aggregate specks (fixed seed, so a run is repeatable).
+    rng = random.Random(3030)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            base = rng.choice((34, 36, 38, 40, 42))
+            px[x, y] = (base, base, base + 2, 255)
+    for _ in range(34):
+        x, y = rng.randrange(16), rng.randrange(16)
+        v = rng.choice((96, 112, 128, 150))
+        px[x, y] = (v, v, v + 4, 255)
+    for _ in range(10):
+        x, y = rng.randrange(16), rng.randrange(16)
+        px[x, y] = (22, 22, 24, 255)
+    img.save(BLOCKS / "asphalt.png")
+
+
 def main():
     for src, dst in (("steel_sheet", "hardened_steel_sheet"), ("steel_gear", "hardened_steel_gear")):
         recolour(Image.open(ITEMS / (src + ".png")), HARDENED, sheen=True).save(ITEMS / (dst + ".png"))
     ember = ramp_from_image(ITEMS / "blazesteel_sheet.png")
     recolour(Image.open(ITEMS / "steel_rod.png"), ember).save(ITEMS / "blazesteel_rod.png")
+    stage3_textures()
 
 
 if __name__ == "__main__":

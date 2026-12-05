@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/asphalt_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/asphalt"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/asphalt_slab_top"
+    }
+  }
+}

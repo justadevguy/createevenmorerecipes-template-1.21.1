@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:gravels"
+    },
+    {
+      "tag": "c:gravels"
+    },
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "createevenmorerecipes:tar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:asphalt",
+      "count": 4
+    }
+  ],
+  "heat_requirement": "heated"
+}
