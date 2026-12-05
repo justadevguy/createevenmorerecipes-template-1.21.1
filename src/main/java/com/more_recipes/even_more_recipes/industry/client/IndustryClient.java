@@ -1,0 +1,28 @@
+package com.more_recipes.even_more_recipes.industry.client;
+
+import com.more_recipes.even_more_recipes.industry.IndustryFluids;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+/**
+ * Client side of the Industry update. Each machine adds ONE line per method (its own {@code <machine>/client/}
+ * class does the work), so parallel stages only add lines.
+ */
+public final class IndustryClient {
+
+    private IndustryClient() {}
+
+    /** From the client mod constructor: partial models must exist before models load. */
+    public static void init(IEventBus modEventBus) {
+        modEventBus.addListener(IndustryClient::registerFluids);
+    }
+
+    /** The Industry fluids: the shared slurry textures in their own tint. */
+    private static void registerFluids(RegisterClientExtensionsEvent event) {
+        for (OreProcessing.Slurry fluid : IndustryFluids.all())
+            OreProcessingClient.registerTinted(event, fluid);
+    }
+}

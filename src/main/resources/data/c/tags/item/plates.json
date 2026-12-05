@@ -3,6 +3,7 @@
     "#c:plates/bronze",
     "#c:plates/steel",
     "#c:plates/blazesteel",
-    "#c:plates/forged_bronze"
+    "#c:plates/forged_bronze",
+    "#c:plates/hardened_steel"
   ]
 }

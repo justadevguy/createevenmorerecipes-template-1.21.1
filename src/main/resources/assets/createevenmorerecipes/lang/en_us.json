@@ -1698,5 +1698,18 @@
   "createevenmorerecipes.ponder.kinetic_wireless.text_5": "Overload the receiver side and only the receiver side overstresses. The transmitter's network keeps its own capacity.",
   "createevenmorerecipes.ponder.kinetic_wireless.text_6": "A receiver that would power its own transmitter, directly or through other links, shuts down and reports \"Loop detected\" in its goggle tooltip. No perpetual motion.",
   "createevenmorerecipes.ponder.tag.kinetic": "Kinetic Tier",
-  "createevenmorerecipes.ponder.tag.kinetic.description": "Steel-clad power-grid machines which generate, store, regulate and measure Rotational Force"
+  "createevenmorerecipes.ponder.tag.kinetic.description": "Steel-clad power-grid machines which generate, store, regulate and measure Rotational Force",
+  "item.createevenmorerecipes.hardened_steel_sheet": "Hardened Steel Sheet",
+  "item.createevenmorerecipes.hardened_steel_sheet.tooltip.summary": "A Steel Sheet tempered until it takes a _blue sheen_. A part for top-tier _Industry_ machines.",
+  "item.createevenmorerecipes.hardened_steel_gear": "Hardened Steel Gear",
+  "item.createevenmorerecipes.hardened_steel_gear.tooltip.summary": "A tempered gear that shrugs off the heat. A part for top-tier _Industry_ machines.",
+  "item.createevenmorerecipes.blazesteel_rod": "Blazesteel Rod",
+  "item.createevenmorerecipes.blazesteel_rod.tooltip.summary": "A glowing rod of _Blazesteel_, fire resistant. A part for top-tier _Industry_ machines.",
+  "fluid_type.createevenmorerecipes.coolant": "Coolant",
+  "fluid_type.createevenmorerecipes.distilled_water": "Distilled Water",
+  "fluid_type.createevenmorerecipes.tar": "Tar",
+  "fluid_type.createevenmorerecipes.naphtha": "Naphtha",
+  "fluid_type.createevenmorerecipes.ethanol": "Ethanol",
+  "advancements.createevenmorerecipes.industry.root.title": "Heavy Industry",
+  "advancements.createevenmorerecipes.industry.root.description": "Get hold of an Industry part. The small stuff was a warm-up; now the factory gets a smokestack"
 }

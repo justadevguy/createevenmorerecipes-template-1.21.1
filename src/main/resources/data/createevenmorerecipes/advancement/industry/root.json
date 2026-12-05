@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hardened_steel_gear"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/polished_blackstone_bricks.png"
+  },
+  "criteria": {
+    "industry_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:industry_items"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "industry_item"
+    ]
+  ]
+}
