@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    {
+      "item": "create:spout"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:lubricator"
+  }
+}

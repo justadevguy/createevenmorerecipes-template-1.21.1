@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "SCS",
+    "PKP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "K": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:friction_heater"
+  }
+}

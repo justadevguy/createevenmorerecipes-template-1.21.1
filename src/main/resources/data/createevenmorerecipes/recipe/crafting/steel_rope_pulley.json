@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:rope_pulley"
+    },
+    {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steel_rope_pulley"
+  }
+}

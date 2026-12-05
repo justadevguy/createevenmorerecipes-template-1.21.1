@@ -1,0 +1,96 @@
+package com.more_recipes.even_more_recipes.kinetic.ponder;
+
+import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
+
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.ActorScenes;
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.GridScenes;
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.MoverScenes;
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.PowerScenes;
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.StorageScenes;
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.TransmissionScenes;
+import com.more_recipes.even_more_recipes.kinetic.ponder.scenes.WirelessScenes;
+import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
+
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * Registers every Kinetic tier scene on the registry id of the item it explains (hold W over the item to open it).
+ * <p>
+ * To add a scene:
+ * <ol>
+ * <li>Write a function in {@code tools/gen_ponder_structures.py}, add it to {@code STRUCTURES}, and run the script:
+ * it writes {@code assets/createevenmorerecipes/ponder/<name>.nbt}.</li>
+ * <li>Write the scene as a method in {@code scenes/} (or a new class there): {@code scene.title("scene_id", "Title")}
+ * first, then the instructions. Put every message in a literal {@code .text("...")} call inside the method itself.</li>
+ * <li>Register it below, with {@code forComponents(...)} for several items sharing a scene, and add the item id to
+ * {@link KineticPonderTags#KINETIC_ITEMS} (and to a Create tag there, if it fits).</li>
+ * <li>Run {@code python3 tools/gen_ponder_lang.py} to regenerate the lang block.</li>
+ * </ol>
+ */
+public final class KineticPonderScenes {
+
+    private KineticPonderScenes() {}
+
+    public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        ResourceLocation tier = KineticPonderTags.KINETIC;
+
+        // Generators
+        helper.forComponents(id("combustion_engine"), id("compressed_combustion_engine"))
+            .addStoryBoard("combustion_engine", PowerScenes::combustionEngine, AllCreatePonderTags.KINETIC_SOURCES, tier);
+        helper.addStoryBoard(id("treadwheel"), "treadwheel", PowerScenes::treadwheel,
+            AllCreatePonderTags.KINETIC_SOURCES, tier);
+        helper.addStoryBoard(id("steel_sail"), "steel_sails", PowerScenes::steelSails, AllCreatePonderTags.SAILS, tier);
+
+        // Transmission
+        helper.addStoryBoard(id("ratio_gearbox"), "ratio_gearbox", TransmissionScenes::ratioGearbox,
+            AllCreatePonderTags.KINETIC_RELAYS, tier);
+        helper.addStoryBoard(id("kinetic_governor"), "kinetic_governor", TransmissionScenes::kineticGovernor,
+            AllCreatePonderTags.KINETIC_RELAYS, tier);
+        helper.addStoryBoard(id("overload_breaker"), "overload_breaker", TransmissionScenes::overloadBreaker,
+            AllCreatePonderTags.KINETIC_RELAYS, tier);
+
+        // Stress storage
+        helper.forComponents(id("flywheel_accumulator"), id("compressed_flywheel_accumulator"))
+            .addStoryBoard("flywheel_accumulator", StorageScenes::flywheelAccumulator,
+                AllCreatePonderTags.KINETIC_SOURCES, tier);
+        helper.addStoryBoard(id("clockwork_spring"), "clockwork_spring", StorageScenes::clockworkSpring,
+            AllCreatePonderTags.KINETIC_SOURCES, tier);
+
+        // Network tools and heat
+        helper.addStoryBoard(id("lubricator"), "lubricator", GridScenes::lubricator, tier);
+        helper.addStoryBoard(id("kinetic_monitor"), "kinetic_monitor", GridScenes::kineticMonitor,
+            AllCreatePonderTags.DISPLAY_SOURCES, tier);
+        helper.addStoryBoard(id("kinetic_goggles"), "kinetic_goggles", GridScenes::kineticGoggles, tier);
+        helper.addStoryBoard(id("friction_heater"), "friction_heater", GridScenes::frictionHeater,
+            AllCreatePonderTags.KINETIC_APPLIANCES, tier);
+
+        // Movement
+        helper.addStoryBoard(id("steel_mechanical_bearing"), "steel_bearing", ActorScenes::steelBearing,
+            AllCreatePonderTags.MOVEMENT_ANCHOR, tier);
+        helper.addStoryBoard(id("steel_drill"), "steel_drill", ActorScenes::steelDrill,
+            AllCreatePonderTags.CONTRAPTION_ACTOR, tier);
+        helper.addStoryBoard(id("steel_harvester"), "steel_harvester", ActorScenes::steelHarvester,
+            AllCreatePonderTags.CONTRAPTION_ACTOR, tier);
+        helper.addStoryBoard(id("steel_plough"), "steel_plough", ActorScenes::steelPlough,
+            AllCreatePonderTags.CONTRAPTION_ACTOR, tier);
+
+        helper.forComponents(id("steel_mechanical_piston"), id("sticky_steel_mechanical_piston"))
+            .addStoryBoard("steel_piston", MoverScenes::steelPiston, AllCreatePonderTags.MOVEMENT_ANCHOR, tier);
+        helper.addStoryBoard(id("steel_rope_pulley"), "steel_rope_pulley", MoverScenes::steelPulley,
+            AllCreatePonderTags.MOVEMENT_ANCHOR, tier);
+        helper.addStoryBoard(id("steel_gantry_carriage"), "steel_gantry", MoverScenes::steelGantry,
+            AllCreatePonderTags.MOVEMENT_ANCHOR, tier);
+        helper.addStoryBoard(id("steel_saw"), "steel_saw", ActorScenes::steelSaw,
+            AllCreatePonderTags.CONTRAPTION_ACTOR, tier);
+
+        // Wireless rotation
+        helper.forComponents(id("kinetic_transmitter"), id("kinetic_receiver"))
+            .addStoryBoard("kinetic_wireless", WirelessScenes::wireless, AllCreatePonderTags.KINETIC_RELAYS, tier);
+
+        // Casing
+        helper.forComponents(id("steel_casing"), id("steel_encased_shaft"), id("steel_encased_cogwheel"),
+                id("steel_encased_large_cogwheel"))
+            .addStoryBoard("steel_casing", ActorScenes::steelCasing, tier);
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/flywheel_accumulator/frame",
+  "textures": {
+    "casing": "createevenmorerecipes:block/steel_casing",
+    "lamp": "createevenmorerecipes:block/flywheel_accumulator_lamp_4",
+    "particle": "createevenmorerecipes:block/steel_casing"
+  }
+}

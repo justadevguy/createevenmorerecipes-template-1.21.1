@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,linked=false": {
+      "model": "createevenmorerecipes:block/kinetic_transmitter/block"
+    },
+    "axis=x,linked=true": {
+      "model": "createevenmorerecipes:block/kinetic_transmitter/block_linked"
+    },
+    "axis=z,linked=false": {
+      "model": "createevenmorerecipes:block/kinetic_transmitter/block",
+      "y": 90
+    },
+    "axis=z,linked=true": {
+      "model": "createevenmorerecipes:block/kinetic_transmitter/block_linked",
+      "y": 90
+    }
+  }
+}

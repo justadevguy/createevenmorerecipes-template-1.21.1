@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    {
+      "item": "create:transmitter"
+    },
+    {
+      "item": "create:shaft"
+    },
+    {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    {
+      "item": "create:cogwheel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:kinetic_receiver"
+  }
+}

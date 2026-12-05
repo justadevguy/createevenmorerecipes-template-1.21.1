@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    {
+      "item": "create:adjustable_chain_gearshift"
+    },
+    {
+      "item": "create:stressometer"
+    },
+    {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:kinetic_governor"
+  }
+}

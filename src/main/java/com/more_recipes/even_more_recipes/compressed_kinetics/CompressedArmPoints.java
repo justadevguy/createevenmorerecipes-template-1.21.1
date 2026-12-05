@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compressed_kinetics;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.Autoclaves;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
@@ -112,6 +113,13 @@ public final class CompressedArmPoints {
             @Override
             public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
                 return state.is(Autoclaves.COMPRESSED_AUTOCLAVE.get());
+            }
+        });
+        // Kinetic tier: the arm feeds fuel into both Combustion Engines' item slot (insert only, nothing comes out).
+        TYPES.register("combustion_engine", () -> new AllArmInteractionPointTypes.MillstoneType() {
+            @Override
+            public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+                return state.is(KineticTier.COMBUSTION_ENGINE.get()) || state.is(KineticTier.COMPRESSED_COMBUSTION_ENGINE.get());
             }
         });
         TYPES.register("compressed_crushing_wheels", () -> new AllArmInteractionPointTypes.CrushingWheelsType() {

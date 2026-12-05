@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bearing/item",
+  "textures": {
+    "back": "createevenmorerecipes:block/steel_casing_opening",
+    "side": "createevenmorerecipes:block/steel_mechanical_bearing_side",
+    "top": "createevenmorerecipes:block/steel_bearing_top"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_flywheel_accumulator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.power_grid.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.power_grid.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/goggles",
+  "criteria": {
+    "accumulator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_flywheel_accumulator"
+          }
+        ]
+      }
+    },
+    "receiver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kinetic_receiver"
+          }
+        ]
+      }
+    },
+    "goggles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:kinetic_goggles"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "accumulator"
+    ],
+    [
+      "receiver"
+    ],
+    [
+      "goggles"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/rope_pulley/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "1": "createevenmorerecipes:block/steel_rope_pulley",
+    "particle": "createevenmorerecipes:block/steel_casing_opening"
+  }
+}

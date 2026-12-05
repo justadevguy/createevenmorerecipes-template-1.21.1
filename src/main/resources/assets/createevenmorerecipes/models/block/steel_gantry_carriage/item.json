@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/gantry_carriage/item",
+  "textures": {
+    "3": "createevenmorerecipes:block/steel_gantry_cogwheel",
+    "8": "createevenmorerecipes:block/steel_bearing_top",
+    "9": "createevenmorerecipes:block/steel_gantry_carriage_side",
+    "10": "createevenmorerecipes:block/steel_gantry_pinion",
+    "12": "createevenmorerecipes:block/steel_gantry_pinion_bottom",
+    "opening": "createevenmorerecipes:block/steel_casing_opening",
+    "particle": "createevenmorerecipes:block/steel_casing"
+  }
+}

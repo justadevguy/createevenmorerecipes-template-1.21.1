@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_drill/item",
+  "textures": {
+    "2": "createevenmorerecipes:block/steel_anvil",
+    "7": "createevenmorerecipes:block/steel_polished",
+    "8": "createevenmorerecipes:block/steel_drill_top",
+    "10": "createevenmorerecipes:block/steel_casing_very_short",
+    "particle": "createevenmorerecipes:block/steel_anvil",
+    "gearbox": "createevenmorerecipes:block/steel_casing_opening"
+  }
+}

@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Writes the Ponder lang entries of the Kinetic tier into en_us.json (stdlib only).
+
+Usage (from the repo root):
+
+    python3 tools/gen_ponder_lang.py
+
+Ponder reads scene text from the lang file (`<modid>.ponder.<scene id>.header`, `.text_N`, and
+`<modid>.ponder.tag.<tag>` / `.description`); Create generates those lines with datagen, this mod writes them from the
+Java sources instead. It reads kinetic/ponder/scenes/*.java in file-name order: `scene.title("id", "Title")` starts a
+scene and each `.text("...")` call after it is `text_1`, `text_2`, ... in source order (which is the order Ponder
+numbers them in when the scene runs, so scene text has to be written inline, in order, never in loops or helpers).
+`.text` calls may use "a" + "b" concatenation. It also reads the Ponder tag's title and description from
+KineticPonderTags.java.
+
+All keys starting with `createevenmorerecipes.ponder.` are removed from en_us.json and rewritten as one block at the
+end of the file; everything else in the file is left byte for byte as it was. A second run changes nothing.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MOD = "createevenmorerecipes"
+PONDER = ROOT / "src/main/java/com/more_recipes/even_more_recipes/kinetic/ponder"
+LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
+
+STR = r'"(?:[^"\\]|\\.)*"'
+CONCAT = rf"{STR}(?:\s*\+\s*{STR})*"
+TITLE = re.compile(rf'\.title\(\s*"([a-z0-9_/]+)"\s*,\s*({CONCAT})\s*\)')
+TEXT = re.compile(rf"\.text\(\s*({CONCAT})\s*[,)]")
+TAG_TITLE = re.compile(rf"\.title\(\s*({CONCAT})\s*\)")
+TAG_DESC = re.compile(rf"\.description\(\s*({CONCAT})\s*\)")
+TAG_ID = re.compile(r'public static final ResourceLocation (\w+) = KineticPonder\.id\("([a-z0-9_]+)"\)')
+TAG_REG = re.compile(r"registerTag\((\w+)\)")
+
+
+def unjava(literal):
+    """The value of a Java string literal, or of several joined with +."""
+    out = []
+    for part in re.findall(STR, literal):
+        out.append(re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t"}.get(m.group(1), m.group(1)), part[1:-1]))
+    return "".join(out)
+
+
+def jstr(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+
+
+def scene_entries():
+    entries = []
+    for path in sorted((PONDER / "scenes").glob("*.java")):
+        source = path.read_text(encoding="utf-8")
+        events = sorted([(m.start(), "title", m) for m in TITLE.finditer(source)]
+                        + [(m.start(), "text", m) for m in TEXT.finditer(source)], key=lambda e: e[0])
+        scene, index = None, 0
+        for _, kind, m in events:
+            if kind == "title":
+                scene, index = m.group(1), 0
+                entries.append((f"{MOD}.ponder.{scene}.header", unjava(m.group(2))))
+            else:
+                if scene is None:
+                    sys.exit(f"{path.name}: .text(...) before any scene.title(...)")
+                index += 1
+                entries.append((f"{MOD}.ponder.{scene}.text_{index}", unjava(m.group(1))))
+    return entries
+
+
+def tag_entries():
+    source = (PONDER / "KineticPonderTags.java").read_text(encoding="utf-8")
+    ids = dict(TAG_ID.findall(source))
+    entries = []
+    for m in TAG_REG.finditer(source):
+        chunk = source[m.end():]
+        end = chunk.find(".register()")
+        chunk = chunk[:end]
+        title, desc = TAG_TITLE.search(chunk), TAG_DESC.search(chunk)
+        if not (title and desc and m.group(1) in ids):
+            sys.exit("KineticPonderTags: a registerTag needs a constant, .title(...) and .description(...)")
+        key = f"{MOD}.ponder.tag.{ids[m.group(1)]}"
+        entries.append((key, unjava(title.group(1))))
+        entries.append((key + ".description", unjava(desc.group(1))))
+    return entries
+
+
+def main():
+    entries = scene_entries() + tag_entries()
+    keys = [k for k, _ in entries]
+    if len(set(keys)) != len(keys):
+        sys.exit("duplicate ponder lang keys: " + ", ".join(sorted({k for k in keys if keys.count(k) > 1})))
+
+    lines = LANG.read_text(encoding="utf-8").rstrip().split("\n")
+    assert lines[-1] == "}", "en_us.json should end with a closing brace"
+    body = [l for l in lines[:-1] if not l.lstrip().startswith(f'"{MOD}.ponder.')]
+    while body and not body[-1].strip():
+        body.pop()
+    body[-1] = body[-1].rstrip().rstrip(",") + ","
+    block = [f"  {jstr(k)}: {jstr(v)}," for k, v in entries]
+    block[-1] = block[-1].rstrip(",")
+    LANG.write_text("\n".join(body + block + ["}"]) + "\n", encoding="utf-8")
+    print(f"wrote {len(entries)} ponder lang entries")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "axis=x,tripped=false": {
+      "model": "createevenmorerecipes:block/overload_breaker",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,tripped=true": {
+      "model": "createevenmorerecipes:block/overload_breaker_tripped",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,tripped=false": {
+      "model": "createevenmorerecipes:block/overload_breaker"
+    },
+    "axis=y,tripped=true": {
+      "model": "createevenmorerecipes:block/overload_breaker_tripped"
+    },
+    "axis=z,tripped=false": {
+      "model": "createevenmorerecipes:block/overload_breaker",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,tripped=true": {
+      "model": "createevenmorerecipes:block/overload_breaker_tripped",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

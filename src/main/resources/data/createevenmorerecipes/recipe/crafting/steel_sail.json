@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WWW",
+    "WMW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "create:white_sail"
+    },
+    "M": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:steel_sail"
+  }
+}

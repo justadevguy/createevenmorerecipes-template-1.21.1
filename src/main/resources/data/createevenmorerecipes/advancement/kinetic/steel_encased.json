@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_encased_cogwheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.steel_encased.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.steel_encased.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/root",
+  "criteria": {
+    "encased": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "create:shaft",
+                  "create:cogwheel",
+                  "create:large_cogwheel",
+                  "createevenmorerecipes:steel_encased_shaft",
+                  "createevenmorerecipes:steel_encased_cogwheel",
+                  "createevenmorerecipes:steel_encased_large_cogwheel"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "createevenmorerecipes:steel_casing"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "encased"
+    ]
+  ]
+}

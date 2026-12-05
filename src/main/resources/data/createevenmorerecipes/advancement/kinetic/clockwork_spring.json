@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:clockwork_spring"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.clockwork_spring.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.clockwork_spring.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/accumulator",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:clockwork_spring"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

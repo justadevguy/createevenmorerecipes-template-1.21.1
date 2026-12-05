@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "createevenmorerecipes:block/ratio_gearbox_side_reversed",
+    "1": "createevenmorerecipes:block/steel_casing_opening",
+    "2": "createevenmorerecipes:block/steel_casing",
+    "particle": "createevenmorerecipes:block/ratio_gearbox_side_reversed"
+  }
+}

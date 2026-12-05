@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "createevenmorerecipes:block/overload_breaker_side",
+    "1": "createevenmorerecipes:block/steel_casing_opening",
+    "2": "createevenmorerecipes:block/steel_casing",
+    "particle": "createevenmorerecipes:block/overload_breaker_side"
+  }
+}

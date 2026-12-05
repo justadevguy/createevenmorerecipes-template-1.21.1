@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/clutch/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/overload_breaker_side",
+    "1": "createevenmorerecipes:block/steel_casing_opening",
+    "4": "createevenmorerecipes:block/steel_casing"
+  }
+}

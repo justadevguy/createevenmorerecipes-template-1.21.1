@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:kinetic_transmitter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.wireless_loop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.wireless_loop.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/wireless",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "createevenmorerecipes:block/treadwheel/frame"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/treadwheel/frame",
+      "y": 90
+    }
+  }
+}

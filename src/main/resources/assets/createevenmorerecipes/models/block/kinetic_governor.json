@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "createevenmorerecipes:block/kinetic_governor_side",
+    "1": "createevenmorerecipes:block/steel_casing_opening",
+    "2": "createevenmorerecipes:block/steel_casing",
+    "particle": "createevenmorerecipes:block/kinetic_governor_side"
+  }
+}

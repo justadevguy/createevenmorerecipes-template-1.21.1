@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_harvester/item",
+  "textures": {
+    "harvester": "createevenmorerecipes:block/steel_harvester",
+    "anvil": "createevenmorerecipes:block/steel_anvil",
+    "particle": "createevenmorerecipes:block/steel_casing_short",
+    "andesite_casing_short": "createevenmorerecipes:block/steel_casing_short"
+  }
+}

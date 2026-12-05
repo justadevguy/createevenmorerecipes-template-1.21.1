@@ -24,6 +24,7 @@ import com.more_recipes.even_more_recipes.ore_processing.centrifuge.Centrifuges;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.Autoclaves;
 import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationCells;
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
+import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlock;
@@ -580,6 +581,8 @@ public class CreateEvenMoreRecipes {
         LogisticsNodes.register(modEventBus);
         // Network tier (Network Mechanism): loading the class adds its blocks, items and block entities
         NetworkTier.register(modEventBus);
+        // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
+        KineticTier.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -646,6 +649,7 @@ public class CreateEvenMoreRecipes {
             AdvancedLogistics.commonSetup();
             Thermal.commonSetup();
             NetworkTier.commonSetup();
+            KineticTier.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
             Centrifuges.commonSetup();
             // Flotation Cells: Display Source (no stress, they run on air).
@@ -682,6 +686,7 @@ public class CreateEvenMoreRecipes {
         Canisters.registerCapabilities(event);
         ParallelMachines.registerCapabilities(event);
         NetworkTier.registerCapabilities(event);
+        KineticTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
         FlotationCells.registerCapabilities(event);
         Autoclaves.registerCapabilities(event);
@@ -745,6 +750,7 @@ public class CreateEvenMoreRecipes {
             event.accept(LogisticsNodes.FILTER);
             AdvancedLogistics.tabItems().forEach(event::accept);
             NetworkTier.tabItems().forEach(event::accept);
+            KineticTier.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);
