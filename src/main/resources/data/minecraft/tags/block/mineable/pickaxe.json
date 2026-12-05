@@ -156,6 +156,8 @@
     "createevenmorerecipes:steel_mechanical_piston",
     "createevenmorerecipes:sticky_steel_mechanical_piston",
     "createevenmorerecipes:steel_rope_pulley",
-    "createevenmorerecipes:steel_gantry_carriage"
+    "createevenmorerecipes:steel_gantry_carriage",
+    "createevenmorerecipes:kinetic_transmitter",
+    "createevenmorerecipes:kinetic_receiver"
   ]
 }

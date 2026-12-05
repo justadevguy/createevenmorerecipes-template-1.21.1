@@ -5,6 +5,8 @@
     "createevenmorerecipes:steel_mechanical_bearing",
     "createevenmorerecipes:steel_mechanical_piston",
     "createevenmorerecipes:sticky_steel_mechanical_piston",
-    "createevenmorerecipes:steel_rope_pulley"
+    "createevenmorerecipes:steel_rope_pulley",
+    "createevenmorerecipes:kinetic_transmitter",
+    "createevenmorerecipes:kinetic_receiver"
   ]
 }
