@@ -582,6 +582,7 @@ public class CreateEvenMoreRecipes {
         Workshop.register(modEventBus);
         // Industry update: its shared parts and fluids (loading the holders)
         Industry.init();
+        Industry.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -656,6 +657,7 @@ public class CreateEvenMoreRecipes {
             AdvancedLogistics.commonSetup();
             Thermal.commonSetup();
             Workshop.commonSetup();
+            Industry.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
@@ -701,6 +703,7 @@ public class CreateEvenMoreRecipes {
         Thermal.registerCapabilities(event);
         // Workshop machines, and liquid fuel into Create's Blaze Burner
         Workshop.registerCapabilities(event);
+        Industry.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab

@@ -18,6 +18,15 @@ public final class IndustryClient {
     /** From the client mod constructor: partial models must exist before models load. */
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(IndustryClient::registerFluids);
+        // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+
+        // Stage 2: Distillation Column, fuels, boiler and engine boosts
+
+        // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+
+        // Stage 4: Salvager, Enchantment Extractor
+
+        // Stage 5: Pressure Forge, Mechanism Fabricator
     }
 
     /** The Industry fluids: the shared slurry textures in their own tint. */

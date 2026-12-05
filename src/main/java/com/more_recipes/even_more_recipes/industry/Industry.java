@@ -7,6 +7,8 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
@@ -32,6 +34,53 @@ public final class Industry {
     /** Called from the mod constructor: loading the holders adds their fluids, blocks, items and block entities. */
     public static void init() {
         IndustryFluids.init();
+        // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+
+        // Stage 2: Distillation Column, fuels, boiler and engine boosts
+
+        // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+
+        // Stage 4: Salvager, Enchantment Extractor
+
+        // Stage 5: Pressure Forge, Mechanism Fabricator
+    }
+
+    /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
+    public static void register(IEventBus modEventBus) {
+        // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+
+        // Stage 2: Distillation Column, fuels, boiler and engine boosts
+
+        // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+
+        // Stage 4: Salvager, Enchantment Extractor
+
+        // Stage 5: Pressure Forge, Mechanism Fabricator
+    }
+
+    /** Common setup, inside {@code enqueueWork}: stress values, fuels, Display Sources, arm points. */
+    public static void commonSetup() {
+        // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+
+        // Stage 2: Distillation Column, fuels, boiler and engine boosts
+
+        // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+
+        // Stage 4: Salvager, Enchantment Extractor
+
+        // Stage 5: Pressure Forge, Mechanism Fabricator
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+
+        // Stage 2: Distillation Column, fuels, boiler and engine boosts
+
+        // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+
+        // Stage 4: Salvager, Enchantment Extractor
+
+        // Stage 5: Pressure Forge, Mechanism Fabricator
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -40,6 +89,15 @@ public final class Industry {
         items.add(HARDENED_STEEL_SHEET.toStack());
         items.add(HARDENED_STEEL_GEAR.toStack());
         items.add(BLAZESTEEL_ROD.toStack());
+        // Stage 1: Steel Crucible, Heat Exchanger, Flare Stack
+
+        // Stage 2: Distillation Column, fuels, boiler and engine boosts
+
+        // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
+
+        // Stage 4: Salvager, Enchantment Extractor
+
+        // Stage 5: Pressure Forge, Mechanism Fabricator
         return items;
     }
 }
