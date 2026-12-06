@@ -21,6 +21,7 @@ public final class FrontierClient {
         modEventBus.addListener(FrontierClient::registerFluids);
         // FR1 Materials
         // FR2 Jaw Crusher
+        com.more_recipes.even_more_recipes.frontier.jaw_crusher.client.JawCrusherClient.init(modEventBus);
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin

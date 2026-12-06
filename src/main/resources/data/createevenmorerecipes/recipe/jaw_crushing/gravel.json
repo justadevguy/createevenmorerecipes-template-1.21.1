@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sand"
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 80
+}

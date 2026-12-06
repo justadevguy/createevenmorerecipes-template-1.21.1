@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_zinc"
+    },
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "processing_time": 250
+}

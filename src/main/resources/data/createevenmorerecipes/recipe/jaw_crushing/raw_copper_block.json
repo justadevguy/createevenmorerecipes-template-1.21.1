@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_copper",
+      "count": 9
+    }
+  ],
+  "processing_time": 1600
+}

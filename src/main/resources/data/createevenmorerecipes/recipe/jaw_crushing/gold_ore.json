@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_gold"
+    },
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "processing_time": 250
+}

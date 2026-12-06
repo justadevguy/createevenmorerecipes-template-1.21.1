@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "processing_time": 60
+}

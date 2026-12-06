@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:cobblestones/normal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel"
+    }
+  ],
+  "processing_time": 80
+}

@@ -20,6 +20,7 @@ public final class FrontierJEI {
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // FR1 Materials
         // FR2 Jaw Crusher
+        categories.add(JawCrushingCategory.create());
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin

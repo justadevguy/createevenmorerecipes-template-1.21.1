@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/tin"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_tin"
+    },
+    {
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "processing_time": 250
+}

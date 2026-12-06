@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_gold"
+    }
+  ],
+  "processing_time": 200
+}
