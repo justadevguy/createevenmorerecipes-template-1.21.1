@@ -45,8 +45,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * Irrigation Sprinkler: a copper head on a {@value #CAPACITY} mB tank that sprays a square area around itself
  * (the block's own layer and the two below it, so farmland under crops is reached).
  * <p>
- * <b>Reach</b>: radius {@code r = clamp(2 + |rpm| / 32, 2, 7)} rounded down ({@link #radiusFor}): 2 blocks up to
- * 63 RPM, 7 from 160 RPM, so at most a 15 x 15 x 3 area. Below {@value #MIN_RPM} RPM, or with an empty tank, it does
+ * <b>Reach</b>: radius {@code r = clamp(2 + |rpm| / 32, 2, 7)} rounded down ({@link #radiusFor}): 2 blocks below
+ * 32 RPM, one more every 32 RPM, 7 from 160 RPM, so at most a 15 x 15 x 3 area. Below {@value #MIN_RPM} RPM, or with an empty tank, it does
  * nothing.
  * <p>
  * <b>Every {@value #INTERVAL} ticks</b> it hydrates every farmland in the area (moisture 7, {@value #HYDRATE_COST} mB per
@@ -93,7 +93,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         }
     }
 
-    /** Radius in blocks for a speed: 2 up to 63 RPM, 7 from 160 RPM; 0 when too slow. */
+    /** Radius in blocks for a speed: 2 below 32 RPM, +1 every 32 RPM, 7 from 160 RPM; 0 when too slow. */
     public static int radiusFor(float rpm) {
         rpm = Math.abs(rpm);
         if (rpm < MIN_RPM)
