@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " P ",
+    " S ",
     "IMI",
     "PHP"
   ],
@@ -18,6 +18,9 @@
     },
     "H": {
       "item": "create:shaft"
+    },
+    "S": {
+      "tag": "c:springs/steel"
     }
   },
   "result": {

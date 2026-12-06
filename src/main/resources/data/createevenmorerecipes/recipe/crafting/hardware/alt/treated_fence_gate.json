@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "SPS",
+    "SPN"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:treated_planks"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:treated_fence_gate"
+  }
+}

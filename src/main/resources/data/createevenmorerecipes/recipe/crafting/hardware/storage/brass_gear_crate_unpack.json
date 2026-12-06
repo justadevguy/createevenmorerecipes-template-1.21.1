@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brass_gear_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:brass_gear"
+  }
+}

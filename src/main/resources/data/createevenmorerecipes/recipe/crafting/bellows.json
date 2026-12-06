@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "NSN",
     "LCL",
     "PPP"
   ],
@@ -18,6 +18,9 @@
     },
     "P": {
       "tag": "minecraft:planks"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
     }
   },
   "result": {

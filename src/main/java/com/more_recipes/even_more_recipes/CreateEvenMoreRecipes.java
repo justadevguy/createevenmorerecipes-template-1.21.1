@@ -8,6 +8,7 @@ import com.mojang.logging.LogUtils;
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.thermal.Thermal;
 import com.more_recipes.even_more_recipes.fabrication.Fabrication;
+import com.more_recipes.even_more_recipes.hardware.Hardware;
 import com.more_recipes.even_more_recipes.industry.Industry;
 import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
@@ -588,6 +589,8 @@ public class CreateEvenMoreRecipes {
         // Fabrication update: its machines and recipe types (loading the holders), and its own registers
         Fabrication.init();
         Fabrication.register(modEventBus);
+        Hardware.init();
+        Hardware.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -666,6 +669,7 @@ public class CreateEvenMoreRecipes {
             Workshop.commonSetup();
             Industry.commonSetup();
             Fabrication.commonSetup();
+            Hardware.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
             Nozzles.commonSetup();
@@ -714,6 +718,7 @@ public class CreateEvenMoreRecipes {
         Workshop.registerCapabilities(event);
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
+        Hardware.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -768,6 +773,7 @@ public class CreateEvenMoreRecipes {
             Workshop.tabItems().forEach(event::accept);
             Industry.tabItems().forEach(event::accept);
             Fabrication.tabItems().forEach(event::accept);
+            Hardware.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PNP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:dark_oak_trapdoor"
+  }
+}

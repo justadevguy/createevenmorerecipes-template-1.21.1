@@ -1,0 +1,56 @@
+package com.more_recipes.even_more_recipes.hardware;
+
+import java.util.Collections;
+import java.util.Map;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Which material repairs which tool at the Trip Anvil. {@code HammerHeads} asks {@code Item.isValidRepairItem}, and the
+ * dies, hobs and meshes override it to call {@link #isRepairMaterial} first. Each strike uses one material and restores
+ * a quarter of max durability (see {@code guide/systems/hardware.md}).
+ */
+public final class HardwareRepairs {
+
+    private static final Map<ResourceLocation, ResourceLocation> REPAIRS = Map.ofEntries(
+        // Fabrication dies
+        Map.entry(mod("frame_die"), mod("iron_offcuts")),
+        Map.entry(mod("plate_die"), mod("iron_offcuts")),
+        Map.entry(mod("rail_die"), mod("iron_offcuts")),
+        Map.entry(mod("shell_die"), mod("iron_offcuts")),
+        // Gear Hobber hobs
+        Map.entry(mod("iron_hob"), mod("iron_offcuts")),
+        Map.entry(mod("bronze_hob"), mod("bronze_rivets")),
+        Map.entry(mod("steel_hob"), mod("steel_bolts")),
+        Map.entry(mod("blazesteel_hob"), mod("blazesteel_rod")),
+        // Kinetic Sifter meshes
+        Map.entry(mod("string_mesh"), ResourceLocation.withDefaultNamespace("string")),
+        Map.entry(mod("netting_mesh"), mod("netting")),
+        Map.entry(mod("iron_mesh"), mod("iron_nails")),
+        Map.entry(mod("bronze_mesh"), mod("bronze_rivets")),
+        Map.entry(mod("steel_mesh"), mod("steel_wire")),
+        Map.entry(mod("blazesteel_mesh"), mod("blazesteel_rod")));
+
+    private HardwareRepairs() {}
+
+    private static ResourceLocation mod(String id) {
+        return ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, id);
+    }
+
+    /** True when {@code material} is the repair part of {@code tool} (an empty or unknown tool is never repaired). */
+    public static boolean isRepairMaterial(ItemStack tool, ItemStack material) {
+        if (tool.isEmpty() || material.isEmpty())
+            return false;
+        ResourceLocation repair = REPAIRS.get(BuiltInRegistries.ITEM.getKey(tool.getItem()));
+        return repair != null && repair.equals(BuiltInRegistries.ITEM.getKey(material.getItem()));
+    }
+
+    /** Tool item id to repair material item id, for JEI. */
+    public static Map<ResourceLocation, ResourceLocation> all() {
+        return Collections.unmodifiableMap(REPAIRS);
+    }
+}

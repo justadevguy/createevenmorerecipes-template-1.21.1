@@ -30,7 +30,10 @@ offcuts and any other metal results subtracted (expected value, `chance` applied
 `baseline` is the reference the yield ladder (1.5x / 2x / 2.25x / 2.5x) is measured against, ONE rule for every machine:
 the item's CRAFTING recipe (crafting table, stonecutting, item application, ...; never Create's saw, Mechanical Crafting
 bulk recipes or a Fabrication route), with every input priced at ITS OWN raw crafting cost, recursively. Only an item with
-no crafting recipe (this mod's rods, gears, nails, rivets, wire) takes the Trip Hammer's `hammering` recipe as baseline.
+no crafting recipe (this mod's rods, gears, nails, rivets, wire, and the Hardware parts: copper/gold wire, springs, bushing, ball bearing,
+bolts, brass gear) takes the Trip Hammer's `hammering` recipe as baseline.
+Hardware alternatives (hand recipes under `recipe/crafting/hardware/alt/` and any `recipe/<type>/hardware/` hammering
+recipe, written by tools/hardware/gen_hardware_recipes.py) are routes for `cheapest` only, never a baseline.
 `raw_cost` is that price; a Fabrication recipe's inputs are priced the same way (`raw_json_routes`), so a recipe's ratio is
 (its parts x the part's baseline) / (its inputs at raw crafting cost). Machines chained by hand compound by design.
 """
@@ -46,9 +49,14 @@ MODID = "createevenmorerecipes"
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 
 METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazesteel", "netherite")
-FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting")
+FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting", "coiling")
 #: Recipe types (dirs) a part can be made by besides crafting, read from JSON.
 ROUTE_DIRS = ("hammering",) + FAB_DIRS
+#: Hand "hardware" alternatives (tools/hardware/gen_hardware_recipes.py): a recipe file under a dir named `hardware` of a
+#: ROUTE_DIRS type (the Offcut -> part Trip Hammer recipes) and the crafting alternatives in `crafting/hardware/alt`.
+#: They are real routes (`cheapest`, the loop checks and the Salvager see them) but NEVER a baseline: `baseline` /
+#: `raw_cost` / `raw_json_routes` ignore them, so the yield ladder stays measured against the plain crafting recipe.
+HARDWARE_ALT_CRAFTING = "crafting/hardware/alt"
 
 F = Fraction
 
@@ -193,6 +201,10 @@ ACASE, CCASE, BCASE = "create:andesite_casing", "create:copper_casing", "create:
 SCASE = "createevenmorerecipes:steel_casing"
 PLANK, STICK, KELP, REDSTONE = "minecraft:planks", "minecraft:stick", "minecraft:dried_kelp", "minecraft:redstone"
 
+# ---- Hardware: early crafting for Iron Nails and the Iron Gear (same cost as the Trip Hammer recipes) ------------
+craft("createevenmorerecipes:iron_nails", 4, {IN: 3}, note="Hardware early crafting: 3 iron nuggets -> 4")
+craft("createevenmorerecipes:iron_gear", 1, {ISH: 2}, note="Hardware early crafting: 2 iron sheets -> 1")
+
 # ---- Create: shafts, gears, casings, kinetic parts -------------------------------------------------------------
 craft(SHAFT, 8, {AA: 2}, note="Create crafting: 4 per alloy")
 craft(SHAFT, 6, {AA: 1}, kind="cutting", note="Mechanical Saw: 6 per alloy")
@@ -313,8 +325,8 @@ NONMETAL.update({"minecraft:diamond"})
 # Tags and recipe-JSON parsing
 # --------------------------------------------------------------------------------------------------------------
 _TAG_RE = re.compile(r"^c:(ingots|plates|nuggets|storage_blocks)/([a-z_]+)$")
-_PART_TAG_RE = re.compile(r"^c:(gears|rods|wires)/([a-z_]+)$")
-_PART_NAME = {"gears": "gear", "rods": "rod", "wires": "wire"}
+_PART_TAG_RE = re.compile(r"^c:(gears|rods|wires|springs|bolts)/([a-z_]+)$")
+_PART_NAME = {"gears": "gear", "rods": "rod", "wires": "wire", "springs": "spring", "bolts": "bolts"}
 #: tags that stand for one specific item of this mod / Create
 TAG_ITEMS = {"c:barrels/wooden": "minecraft:barrel", "c:dusts/redstone": REDSTONE, "minecraft:planks": PLANK}
 
@@ -443,8 +455,8 @@ def _load_json_routes():
     if _json_routes is not None:
         return _json_routes
     raw = {}
-    for d in ROUTE_DIRS:
-        base = RECIPES / d
+    sources = [(d, RECIPES / d) for d in ROUTE_DIRS] + [("crafting", RECIPES / HARDWARE_ALT_CRAFTING)]
+    for d, base in sources:
         if not base.is_dir():
             continue
         for path in sorted(base.rglob("*.json")):
@@ -454,9 +466,10 @@ def _load_json_routes():
             if len(products) != 1:
                 continue  # several products: not a single-part recipe
             prod = products[0]
+            hw = d == "crafting" or "hardware" in path.relative_to(base).parts
             raw.setdefault(prod[0], []).append(
                 (d, str(path.relative_to(RECIPES)), prod[1] * prod[2], recipe_inputs(data),
-                 [r for r in results if is_metal_result(r[0])]))
+                 [r for r in results if is_metal_result(r[0])], hw))
     _json_routes = raw
     return raw
 
@@ -465,7 +478,9 @@ def _json_route_costs(item, raw=False):
     """The Routes of `item` that come from JSON recipes, priced (`raw`: every input at its raw crafting cost)."""
     out = []
     alt_cost = _raw_alt_cost if raw else _alt_cost
-    for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
+    for d, source, count, inputs, metal_results, hw in _load_json_routes().get(item, []):
+        if raw and hw:
+            continue  # hardware alternatives are never a baseline
         total = ZERO
         for alts in inputs:
             total = total + alt_cost(alts)
@@ -612,8 +627,8 @@ def baseline_routes(item):
             total = total + raw_cost(ing) * cnt
         out.append((total / n, (kind, n, [("item", ing, F(cnt)) for ing, cnt in ings.items()])))
     if not out:  # no crafting recipe: the Trip Hammer is the baseline
-        for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
-            if d != "hammering":
+        for d, source, count, inputs, metal_results, hw in _load_json_routes().get(item, []):
+            if d != "hammering" or hw:
                 continue
             r = [r for r in raw_json_routes(item, {"hammering"}) if r.source == source][0]
             ins = {}

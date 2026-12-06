@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bronze_rivet_keg"
+  }
+}

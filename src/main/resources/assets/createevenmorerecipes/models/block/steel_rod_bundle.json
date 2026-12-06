@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/hardware_storage/steel_rod_bundle_end",
+    "side": "createevenmorerecipes:block/hardware_storage/steel_rod_bundle_side"
+  }
+}

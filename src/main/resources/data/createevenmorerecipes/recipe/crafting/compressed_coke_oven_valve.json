@@ -10,6 +10,9 @@
     },
     {
       "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    {
+      "tag": "c:bolts/steel"
     }
   ],
   "result": {

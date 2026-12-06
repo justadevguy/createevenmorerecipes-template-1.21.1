@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PNP",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:acacia_planks"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  },
+  "result": {
+    "count": 5,
+    "id": "minecraft:acacia_door"
+  }
+}

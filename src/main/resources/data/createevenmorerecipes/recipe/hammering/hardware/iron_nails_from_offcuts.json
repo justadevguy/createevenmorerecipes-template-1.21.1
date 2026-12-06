@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:iron_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_nails",
+      "count": 4
+    }
+  ],
+  "processing_time": 2
+}

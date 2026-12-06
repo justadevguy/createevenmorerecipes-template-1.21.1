@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "KHK",
-    "A A",
+    "AGA",
     "KCK"
   ],
   "key": {
@@ -18,6 +18,9 @@
     },
     "C": {
       "item": "create:andesite_casing"
+    },
+    "G": {
+      "tag": "c:gears/iron"
     }
   },
   "result": {

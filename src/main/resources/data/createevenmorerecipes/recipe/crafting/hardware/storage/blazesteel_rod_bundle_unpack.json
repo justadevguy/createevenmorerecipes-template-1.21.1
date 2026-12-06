@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blazesteel_rod_bundle"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:blazesteel_rod"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:railway_casing"
+    },
+    {
+      "tag": "minecraft:wooden_pressure_plates"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "create:track_observer"
+  }
+}

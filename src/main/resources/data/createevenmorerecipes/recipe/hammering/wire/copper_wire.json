@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:copper_wire",
+      "count": 4
+    }
+  ],
+  "processing_time": 3
+}

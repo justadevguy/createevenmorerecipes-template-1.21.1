@@ -7,6 +7,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -83,6 +84,9 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public final List<FluidTank> outputTanks;
     private final IItemHandler itemHandler;
     private final @Nullable IFluidHandler fluidHandler;
+
+    /** Fitted Machine Upgrades (bearing kits, gearsets, spring loaders): see {@link MachineUpgradeState}. */
+    public final MachineUpgradeState upgrades = new MachineUpgradeState(this);
 
     protected float progress;
     protected boolean stalled;
@@ -340,6 +344,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             sendData();
         }
 
+        upgrades.serverTick();
+
         R recipe = activeRecipe();
         if (recipe == null) {
             progress = 0;
@@ -352,7 +358,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         int time = processingTime(recipe);
         if (progress < time) {
-            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier());
+            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor());
             // Keep the goggles' percentage roughly current.
             if (level.getGameTime() % 10 == 0)
                 dirty = true;
@@ -496,9 +502,27 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         invalidateCapabilities();
     }
 
+    /** The fitted upgrades changed (server): save, sync, and make the network count the new stress. */
+    public void onUpgradesChanged() {
+        markDirty();
+        if (level != null && !level.isClientSide && hasNetwork())
+            getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
+    }
+
+    /** Stress per RPM of the machine's block, times the fitted upgrades' factors. */
+    @Override
+    public float calculateStressApplied() {
+        float impact = super.calculateStressApplied() * upgrades.stressFactor();
+        this.lastStressApplied = impact;
+        return impact;
+    }
+
     @Override
     public void destroy() {
         super.destroy();
+        for (ItemStack upgrade : upgrades.drops())
+            net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, upgrade);
         ItemHelper.dropContents(level, worldPosition, inputInv);
         ItemHelper.dropContents(level, worldPosition, outputInv);
     }
@@ -509,6 +533,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         compound.putBoolean("Stalled", stalled);
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
+        upgrades.write(compound);
         if (inputTank != null)
             compound.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
         for (int i = 0; i < outputTanks.size(); i++)
@@ -526,6 +551,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         stalled = compound.getBoolean("Stalled");
         readInventory(inputInv, compound.getCompound("Inputs"), registries);
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
+        upgrades.read(compound, registries);
         if (inputTank != null)
             inputTank.readFromNBT(registries, compound.getCompound("InputTank"));
         for (int i = 0; i < outputTanks.size(); i++)
@@ -569,6 +595,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 "createevenmorerecipes.workshop.batch", layout.maxRuns())).withStyle(ChatFormatting.DARK_GRAY));
         if (fluidHandler != null)
             containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
+        upgrades.addGoggleLines(tooltip);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

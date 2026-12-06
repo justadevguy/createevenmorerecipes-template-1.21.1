@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H H",
+    " S ",
+    "H H"
+  ],
+  "key": {
+    "H": {
+      "tag": "c:gears/hardened_steel"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_gearset"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hardened_gearset"
+  }
+}

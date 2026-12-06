@@ -1001,11 +1001,11 @@
         }
       ],
       "baseline": {
-        "kind": "hammering",
+        "kind": "crafting",
         "output_count": 4,
         "inputs": [
           {
-            "tag": "c:nuggets/iron",
+            "item": "minecraft:iron_nugget",
             "count": 3
           }
         ]
@@ -1119,6 +1119,32 @@
           {
             "item": "create:andesite_alloy",
             "count": 2
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/steel_bolts",
+      "output": {
+        "id": "createevenmorerecipes:steel_bolts",
+        "count": 12
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 6,
+        "inputs": [
+          {
+            "tag": "c:ingots/steel",
+            "count": 1
           }
         ]
       },
@@ -1281,6 +1307,31 @@
           {
             "item": "create:electron_tube",
             "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/brass_gear",
+      "output": {
+        "id": "createevenmorerecipes:brass_gear",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "c:plates/brass",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "c:plates/brass",
+            "count": 2
           }
         ]
       },
@@ -1572,11 +1623,11 @@
         }
       ],
       "baseline": {
-        "kind": "hammering",
+        "kind": "crafting",
         "output_count": 1,
         "inputs": [
           {
-            "tag": "c:plates/iron",
+            "item": "create:iron_sheet",
             "count": 2
           }
         ]
@@ -1939,6 +1990,30 @@
       "fluid": {
         "id": "createevenmorerecipes:molten_copper",
         "amount": 90
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/bronze_bushing",
+      "output": {
+        "id": "createevenmorerecipes:bronze_bushing",
+        "count": 1
+      },
+      "inputs": [],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:plates/bronze",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_bronze",
+        "amount": 20
       }
     },
     {
@@ -2411,6 +2486,30 @@
     },
     {
       "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/steel_ball_bearing",
+      "output": {
+        "id": "createevenmorerecipes:steel_ball_bearing",
+        "count": 1
+      },
+      "inputs": [],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:plates/steel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_steel",
+        "amount": 20
+      }
+    },
+    {
+      "machine": "die_caster",
       "recipe": "createevenmorerecipes:die_casting/steel_casing",
       "output": {
         "id": "createevenmorerecipes:steel_casing",
@@ -2441,6 +2540,106 @@
         "id": "createevenmorerecipes:molten_steel",
         "amount": 180
       }
+    },
+    {
+      "machine": "coil_winder",
+      "recipe": "createevenmorerecipes:coiling/copper_wire",
+      "output": {
+        "id": "createevenmorerecipes:copper_wire",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 4,
+        "inputs": [
+          {
+            "tag": "c:plates/copper",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0
+    },
+    {
+      "machine": "coil_winder",
+      "recipe": "createevenmorerecipes:coiling/gold_wire",
+      "output": {
+        "id": "createevenmorerecipes:gold_wire",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/gold",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 4,
+        "inputs": [
+          {
+            "tag": "c:plates/gold",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0
+    },
+    {
+      "machine": "coil_winder",
+      "recipe": "createevenmorerecipes:coiling/iron_spring",
+      "output": {
+        "id": "createevenmorerecipes:iron_spring",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:iron_rod",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:ingots/iron",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0
+    },
+    {
+      "machine": "coil_winder",
+      "recipe": "createevenmorerecipes:coiling/steel_spring",
+      "output": {
+        "id": "createevenmorerecipes:steel_spring",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:steel_wire",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:ingots/steel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0
     }
   ]
 }

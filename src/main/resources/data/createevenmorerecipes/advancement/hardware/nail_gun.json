@@ -1,0 +1,19 @@
+{
+  "parent": "createevenmorerecipes:hardware/root",
+  "display": {
+    "icon": { "id": "createevenmorerecipes:nail_gun" },
+    "title": { "translate": "advancements.createevenmorerecipes.hardware.nail_gun.title" },
+    "description": { "translate": "advancements.createevenmorerecipes.hardware.nail_gun.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "nail_gun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": "createevenmorerecipes:nail_gun" } ] }
+    }
+  },
+  "requirements": [ [ "nail_gun" ] ]
+}

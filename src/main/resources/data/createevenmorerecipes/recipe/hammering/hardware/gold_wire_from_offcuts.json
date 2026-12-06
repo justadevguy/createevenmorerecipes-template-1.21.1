@@ -1,0 +1,39 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_wire",
+      "count": 4
+    }
+  ],
+  "processing_time": 3
+}

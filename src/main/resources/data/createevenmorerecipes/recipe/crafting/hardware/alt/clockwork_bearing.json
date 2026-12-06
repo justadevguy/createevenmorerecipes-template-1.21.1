@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "createevenmorerecipes:iron_spring"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "create:clockwork_bearing"
+  }
+}

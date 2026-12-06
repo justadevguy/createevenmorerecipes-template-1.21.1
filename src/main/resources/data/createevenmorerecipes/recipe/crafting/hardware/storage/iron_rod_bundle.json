@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:iron_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:iron_rod_bundle"
+  }
+}

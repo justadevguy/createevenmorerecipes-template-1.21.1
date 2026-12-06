@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:gold_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gold_wire_spool"
+  }
+}

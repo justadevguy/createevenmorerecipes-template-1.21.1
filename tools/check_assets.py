@@ -32,8 +32,10 @@ warnings = []
 # Blocks that are deliberately not items (and so need no item model), or deliberately have no loot table of their
 # own. Suffixes match the encased and glass pipe variants of every fluid tier.
 NO_ITEM_SUFFIXES = ("_encased_fluid_pipe", "_glass_fluid_pipe")
-NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part"}
-NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part"}
+NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part",
+           "parallel_coil_winder_lane", "routed_coil_winder_lane"}
+NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part",
+           "parallel_coil_winder_lane", "routed_coil_winder_lane"}
 
 
 def load(path):

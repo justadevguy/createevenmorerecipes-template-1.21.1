@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "create:analog_lever"
+  }
+}

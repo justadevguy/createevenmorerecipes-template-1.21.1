@@ -1,0 +1,93 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:precision_mechanism"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "chance": 120.0,
+      "id": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "chance": 10.0,
+      "id": "create:precision_mechanism"
+    },
+    {
+      "chance": 6.0,
+      "id": "createevenmorerecipes:forged_bronze_sheet"
+    },
+    {
+      "chance": 4.0,
+      "id": "createevenmorerecipes:bronze_ingot"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_thermal_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:bronze_rivets"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_thermal_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_thermal_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:bronze_bushing"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_thermal_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_thermal_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "minecraft:lava",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_thermal_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_thermal_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_thermal_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_thermal_mechanism"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "CXC",
+    "NRN"
+  ],
+  "key": {
+    "T": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "X": {
+      "item": "createevenmorerecipes:iron_spring"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:piston"
+  }
+}

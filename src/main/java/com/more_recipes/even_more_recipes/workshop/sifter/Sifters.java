@@ -51,7 +51,7 @@ public final class Sifters {
     public static final DeferredItem<Item> BRONZE_MESH = mesh("bronze_mesh", BRONZE_USES);
     public static final DeferredItem<Item> STEEL_MESH = mesh("steel_mesh", STEEL_USES);
     public static final DeferredItem<Item> BLAZESTEEL_MESH = CreateEvenMoreRecipes.ITEMS.registerItem("blazesteel_mesh",
-        Item::new, new Item.Properties().durability(BLAZESTEEL_USES).fireResistant());
+        MeshItem::new, new Item.Properties().durability(BLAZESTEEL_USES).fireResistant());
 
     /** Every mesh (also for other mods' meshes: add them here). */
     public static final TagKey<Item> MESHES = TagKey.create(Registries.ITEM,
@@ -78,7 +78,7 @@ public final class Sifters {
     private Sifters() {}
 
     private static DeferredItem<Item> mesh(String id, int uses) {
-        return CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties().durability(uses));
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, MeshItem::new, new Item.Properties().durability(uses));
     }
 
     /** Called from {@code Workshop.init()}: loading the class registers everything above. */

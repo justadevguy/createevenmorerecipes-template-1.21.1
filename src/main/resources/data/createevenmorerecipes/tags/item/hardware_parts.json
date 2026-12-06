@@ -1,0 +1,28 @@
+{
+  "values": [
+    "createevenmorerecipes:iron_nails",
+    "createevenmorerecipes:bronze_rivets",
+    "createevenmorerecipes:steel_bolts",
+    "createevenmorerecipes:iron_rod",
+    "createevenmorerecipes:bronze_rod",
+    "createevenmorerecipes:steel_rod",
+    "createevenmorerecipes:blazesteel_rod",
+    "createevenmorerecipes:copper_wire",
+    "createevenmorerecipes:gold_wire",
+    "createevenmorerecipes:steel_wire",
+    "createevenmorerecipes:iron_spring",
+    "createevenmorerecipes:steel_spring",
+    "createevenmorerecipes:iron_gear",
+    "createevenmorerecipes:bronze_gear",
+    "createevenmorerecipes:steel_gear",
+    "createevenmorerecipes:hardened_steel_gear",
+    "createevenmorerecipes:brass_gear",
+    "createevenmorerecipes:bronze_bushing",
+    "createevenmorerecipes:steel_ball_bearing",
+    "createevenmorerecipes:reinforced_chain",
+    "createevenmorerecipes:iron_offcuts",
+    "createevenmorerecipes:copper_offcuts",
+    "createevenmorerecipes:gold_offcuts",
+    "createevenmorerecipes:brass_offcuts"
+  ]
+}

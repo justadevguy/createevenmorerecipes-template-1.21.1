@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_steel",
+      "amount": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_ball_bearing"
+    }
+  ]
+}
