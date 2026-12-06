@@ -3836,5 +3836,17 @@
   "createevenmorerecipes.ponder.tag.foundry": "Foundry",
   "createevenmorerecipes.ponder.tag.foundry.description": "Firebrick furnaces, hot blast and converters which smelt Cast Iron and blow it into Steel",
   "createevenmorerecipes.ponder.tag.frontier": "Frontier",
-  "createevenmorerecipes.ponder.tag.frontier.description": "Andesite, copper, galvanized iron and brass machines that come before the first Bronze"
+  "createevenmorerecipes.ponder.tag.frontier.description": "Andesite, copper, galvanized iron and brass machines that come before the first Bronze",
+  "block.createevenmorerecipes.brass_lathe.tooltip.condition3": "When an input can make several things",
+  "block.createevenmorerecipes.brass_lathe.tooltip.behaviour3": "Set the _filter_ on the west side of the bed to pick the product. Without one it makes _bowls_ from planks and _sticks_ from logs.",
+  "createevenmorerecipes.lathe.any": "Making: bowls or sticks",
+  "createevenmorerecipes.lathe.making": "Making: %s",
+  "createevenmorerecipes.ponder.frontier/brass_lathe.text_5": "Results collect in a 9-slot buffer: an empty hand, a funnel or a Mechanical Arm takes them, and a full buffer stalls the Lathe. It never gives more than 1.5 times what crafting gets out of the same wood. Every recipe is listed in JEI.",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.header": "Crafting by Itself with the Brass Crafting Bench",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.text_1": "The Brass Crafting Bench is a crafting table that works by itself. It is powered by a shaft from below and needs 4 stress units per RPM.",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.text_2": "Click it with an empty hand to open a 3x3 grid and lay out any crafting table recipe, here a Pickaxe. A craft takes 1 item from each used slot.",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.text_3": "Click an empty slot to disable it, so nothing can fill it, as in the Crafter. The padlock locks the pattern: one item stays in each used slot, so the pattern survives an empty grid, and a slot needs 2 items to take part in a craft.",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.text_4": "Funnels, chutes, belts and arms fill it from every side but the bottom. An item goes to the slot that already holds the same item and has the fewest, so Iron Ingots spread over the three top slots. A locked bench never fills an empty slot.",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.text_5": "A craft takes 2 seconds at 16 RPM, and faster the faster it turns: 256 RPM makes one every 2.5 ticks. It never crafts more than once every 2 ticks.",
+  "createevenmorerecipes.ponder.frontier/crafting_bench.text_6": "The results and the leftovers, such as empty buckets, go to a 9-slot buffer that an empty hand, funnels and arms empty. When it is full the bench waits. A redstone signal pauses it without losing progress, and a comparator reads the buffer."
 }

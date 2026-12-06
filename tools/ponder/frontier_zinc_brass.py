@@ -1,6 +1,6 @@
 """Ponder structures of the Frontier update, Zinc and Brass group (read by tools/gen_ponder_structures.py).
 
-Scenes: frontier/ponder/scenes/ZincBrassScenes (galvanizing_vat, galvanized_fluids, glassworks, brass_lathe). Structure
+Scenes: frontier/ponder/scenes/ZincBrassScenes (galvanizing_vat, galvanized_fluids, glassworks, brass_lathe, crafting_bench). Structure
 names carry the `frontier/` folder, so the files are `ponder/frontier/<name>.nbt`.
 
 Galvanizing Vat: a Blaze Burner (Heated) at (2, 1, 3) with the Vat above it at y = 2, a pipe west of it into a tank (on
@@ -13,6 +13,9 @@ Glassworks: two rows, z = 2 (Glassworks) and z = 6 (Compressed Glassworks, shown
 (4, 1, z), the machine above it at (4, 2, z) with its shaft along X, a shaft at (3, 2, z) and a motor at (2, 2, z).
 
 Brass Lathe: the Lathe at (2, 1, 2) on a motor set into the base plate.
+
+Brass Crafting Bench: the bench at (3, 1, 3) on a motor, an inserting Andesite Funnel west of it (2, 1, 3), an extracting
+one east (4, 1, 3) with a depot in front (5, 1, 3), on a 7x7 plate.
 """
 
 from gen_ponder_structures import Structure, burner, motor, ours, pipe, tank
@@ -66,4 +69,14 @@ def brass_lathe():
     return s
 
 
-STRUCTURES = [galvanizing_vat, galvanized_fluids, glassworks, brass_lathe]
+def crafting_bench():
+    s = Structure("frontier/crafting_bench", 7, 3, 7)
+    motor(s, 3, 0, 3, "up")
+    s.put(3, 1, 3, ours("brass_crafting_bench"))
+    s.put(2, 1, 3, "create:andesite_funnel", facing="west", extracting=False)
+    s.put(4, 1, 3, "create:andesite_funnel", facing="east", extracting=True)
+    s.put(5, 1, 3, "create:depot")
+    return s
+
+
+STRUCTURES = [galvanizing_vat, galvanized_fluids, glassworks, brass_lathe, crafting_bench]
