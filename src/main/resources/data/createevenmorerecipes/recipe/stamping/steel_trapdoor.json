@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_trapdoor",
+      "count": 3
+    }
+  ]
+}

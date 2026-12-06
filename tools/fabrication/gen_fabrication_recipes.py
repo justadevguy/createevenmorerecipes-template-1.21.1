@@ -207,6 +207,17 @@ _stamp("rail_die", 1, "minecraft:detector_rail", {IRON_I: 1}, nonmetal={"minecra
 _stamp("rail_die", 1, "minecraft:activator_rail", {IRON_I: 1}, nonmetal={"minecraft:redstone_torch": F(1, 6)})
 
 
+# Infrastructure decor (I11): Bronze and Steel plating, doors, trapdoors, shutter and bars. No Offcut (there is no Bronze or
+# Steel Offcut), the ingot is the unit and the picker finds the batch at the press's 1.5x. Plate Die: plating, doors,
+# trapdoors; Frame Die: bars and the shutter.
+for _mat in ("bronze", "steel"):
+    _ing = "#c:ingots/" + _mat
+    for _out, _die in (("riveted_bronze_plating" if _mat == "bronze" else "steel_plating", "plate_die"),
+                       (_mat + "_door", "plate_die"), (_mat + "_trapdoor", "plate_die"), (_mat + "_bars", "frame_die")):
+        STAMPING.parts.append(Part(out=_T + _out, inputs={_ing: 1}, extra={"die": _T + _die, "processing_time": 1}))
+STAMPING.parts.append(Part(out=_T + "steel_shutter", inputs={"#c:ingots/steel": 1}, extra={"die": _T + "frame_die", "processing_time": 1}))
+
+
 # --- Gear Hobber (Steel, stage 4) ------------------------------------------------------------------------------------
 # Inputs are the crafting inputs of each part (shafts + planks for cogs, a casing + cogwheels for boxes). The Hob is not an
 # ingredient. `processing_time` is in ticks at 16 RPM (half with Coolant).
@@ -266,6 +277,15 @@ EXTRUDING.parts += [
     Part("create:belt_connector", {"minecraft:dried_kelp": 1}, extra=_EX),
 ]
 
+# Infrastructure decor (I11): chains of the three metals, the Steel I-Beam and the Pipe Rack, one ingot a unit.
+EXTRUDING.parts += [
+    Part(_T + "bronze_chain", {"#c:ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_chain", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "cast_iron_chain", {"#c:ingots/cast_iron": 1}, extra=_EX),
+    Part(_T + "steel_i_beam", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "pipe_rack", {"#c:ingots/steel": 1}, extra=_EX),
+]
+
 
 # --- Sand Caster (Foundry, Cast Iron tier): molten Cast Iron / Steel + 1 Casting Sand per run -> parts at 2.1x ---------------
 # `fluid` = (molten fluid, mB per UNIT of the batch); `nonmetal` is per PART made; `flask` is used once per run and is
@@ -286,6 +306,12 @@ SAND_CASTING.parts += [
     Part(_T + "steel_gear", {}, fluid=(_MS, 90), flask=_SAND, batch=20, extra=_SC),
     # Steel Casing: an Andesite Alloy (the casing's Andesite Casing without its wood, as in the Die Caster) + molten Steel.
     Part(_T + "steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90), flask=_SAND, extra=_SC),
+]
+
+# Infrastructure decor (I11): Cast Iron checker plate, pillar, bollard and door, cast from molten Cast Iron (an ingot's 90 mB a unit).
+SAND_CASTING.parts += [
+    Part(_T + n, {}, fluid=(_MCI, 90), flask=_SAND, extra=_SC)
+    for n in ("cast_iron_checker_plate", "cast_iron_pillar", "cast_iron_bollard", "cast_iron_door")
 ]
 
 

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/bronze"
+    },
+    {
+      "tag": "c:ingots/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:riveted_bronze_plating",
+      "count": 5
+    }
+  ]
+}

@@ -189,6 +189,81 @@
     },
     {
       "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/bronze_bars",
+      "output": {
+        "id": "createevenmorerecipes:bronze_bars",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 16,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/bronze_door",
+      "output": {
+        "id": "createevenmorerecipes:bronze_door",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_sheet",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/bronze_trapdoor",
+      "output": {
+        "id": "createevenmorerecipes:bronze_trapdoor",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_sheet",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
       "recipe": "createevenmorerecipes:stamping/bucket",
       "output": {
         "id": "minecraft:bucket",
@@ -748,6 +823,168 @@
       "ratio": 1.38
     },
     {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/riveted_bronze_plating",
+      "output": {
+        "id": "createevenmorerecipes:riveted_bronze_plating",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_sheet",
+            "count": 2
+          },
+          {
+            "item": "createevenmorerecipes:bronze_rivets",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 1.458
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/steel_bars",
+      "output": {
+        "id": "createevenmorerecipes:steel_bars",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 16,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/steel_door",
+      "output": {
+        "id": "createevenmorerecipes:steel_door",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/steel_plating",
+      "output": {
+        "id": "createevenmorerecipes:steel_plating",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 2
+          },
+          {
+            "item": "createevenmorerecipes:steel_bolts",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 1.458
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/steel_shutter",
+      "output": {
+        "id": "createevenmorerecipes:steel_shutter",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 4
+          },
+          {
+            "item": "createevenmorerecipes:steel_rod",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/steel_trapdoor",
+      "output": {
+        "id": "createevenmorerecipes:steel_trapdoor",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
       "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/belt_connector",
       "output": {
@@ -801,6 +1038,32 @@
           {
             "item": "createevenmorerecipes:blazesteel_sheet",
             "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/bronze_chain",
+      "output": {
+        "id": "createevenmorerecipes:bronze_chain",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_rod",
+            "count": 2
           }
         ]
       },
@@ -892,6 +1155,36 @@
       },
       "ratio": 2.0,
       "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/cast_iron_chain",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_chain",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/cast_iron",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_nugget",
+            "count": 2
+          },
+          {
+            "item": "createevenmorerecipes:cast_iron_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.833,
+      "ratio_lubricated": 2.062
     },
     {
       "machine": "extruder",
@@ -1101,6 +1394,36 @@
     },
     {
       "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/pipe_rack",
+      "output": {
+        "id": "createevenmorerecipes:pipe_rack",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_rod",
+            "count": 4
+          },
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 1.875,
+      "ratio_lubricated": 2.109
+    },
+    {
+      "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/piston_extension_pole",
       "output": {
         "id": "create:piston_extension_pole",
@@ -1187,6 +1510,32 @@
     },
     {
       "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/steel_chain",
+      "output": {
+        "id": "createevenmorerecipes:steel_chain",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_rod",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/steel_fluid_pipe",
       "output": {
         "id": "createevenmorerecipes:steel_fluid_pipe",
@@ -1218,6 +1567,36 @@
       },
       "ratio": 2.0,
       "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/steel_i_beam",
+      "output": {
+        "id": "createevenmorerecipes:steel_i_beam",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 6,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 6
+          },
+          {
+            "item": "createevenmorerecipes:steel_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.944,
+      "ratio_lubricated": 2.188
     },
     {
       "machine": "extruder",
@@ -1315,6 +1694,97 @@
     },
     {
       "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cast_iron_bollard",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_bollard",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_flange",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:cast_iron_ingot",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.028,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 180
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cast_iron_checker_plate",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_checker_plate",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 90
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cast_iron_door",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_door",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 90
+      }
+    },
+    {
+      "machine": "sand_caster",
       "recipe": "createevenmorerecipes:sand_casting/cast_iron_flange",
       "output": {
         "id": "createevenmorerecipes:cast_iron_flange",
@@ -1373,6 +1843,39 @@
       "fluid": {
         "id": "createevenmorerecipes:molten_cast_iron",
         "amount": 1800
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cast_iron_pillar",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_pillar",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 2
+          },
+          {
+            "item": "createevenmorerecipes:cast_iron_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 90
       }
     },
     {
