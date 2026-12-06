@@ -79,6 +79,7 @@ public final class Workshop {
     public static void register(IEventBus modEventBus) {
         WorkshopRecipeType.register(modEventBus);
         WorkshopMachines.register(modEventBus);
+        Sifters.register(modEventBus);
         Drying.register(modEventBus);
         HoneyExtractors.register(modEventBus);
         TripHammers.register(modEventBus);

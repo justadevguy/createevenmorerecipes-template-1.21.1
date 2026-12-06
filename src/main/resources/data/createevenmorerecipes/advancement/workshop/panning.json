@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.panning.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.panning.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/gold_rush",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:wet_sifting",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blazesteel_mesh"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.blazesteel_mesh.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.blazesteel_mesh.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/steel_mesh",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_mesh"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

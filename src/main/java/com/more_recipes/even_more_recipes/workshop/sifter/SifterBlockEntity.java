@@ -22,6 +22,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -79,6 +80,7 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
     /** One run: 1 material (and the recipe's fluid, if wet), and the mesh loses 1 durability (it breaks at 0). No crafting remainders. */
     @Override
     protected List<ItemStack> consume(SiftingRecipe recipe) {
+        goldThisCycle |= lastRollHadGold;
         inputInv.extractItem(MATERIAL_SLOT, 1, false);
         if (recipe.isWet() && inputTank != null)
             inputTank.drain(recipe.getFluidIngredients().get(0).amount(), IFluidHandler.FluidAction.EXECUTE);
@@ -86,15 +88,22 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         return List.of();
     }
 
+    /** Advancement bookkeeping: the last rolled run had a gold nugget; a run of the current cycle that was consumed had one. */
+    private boolean lastRollHadGold, goldThisCycle;
+
     /** The normal results plus the tag results (each rolled, then resolved to one item of its tag; an empty tag gives nothing). */
     @Override
     protected List<ItemStack> rollItemResults(SiftingRecipe recipe) {
         List<ItemStack> results = new ArrayList<>(super.rollItemResults(recipe));
+        lastRollHadGold = false;
         for (TagResult tagResult : recipe.tagResults()) {
             if (tagResult.chance() < 1 && level.random.nextFloat() >= tagResult.chance())
                 continue;
             SiftingRecipe.resolveTag(tagResult.tag()).ifPresent(item -> results.add(new ItemStack(item, tagResult.count())));
         }
+        for (ItemStack result : results)
+            if (result.is(Items.GOLD_NUGGET))
+                lastRollHadGold = true;
         return results;
     }
 
@@ -156,6 +165,11 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
 
     @Override
     protected void onRunsCompleted(SiftingRecipe recipe, int runs) {
+        if (goldThisCycle)
+            Sifters.SIFTED_GOLD_TRIGGER.get().triggerNear(level, worldPosition);
+        goldThisCycle = false;
+        if (recipe.isWet())
+            Sifters.WET_SIFTING_TRIGGER.get().triggerNear(level, worldPosition);
         if (level != null)
             level.playSound(null, worldPosition, SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 0.5f, 0.9f + level.random.nextFloat() * 0.3f);
     }

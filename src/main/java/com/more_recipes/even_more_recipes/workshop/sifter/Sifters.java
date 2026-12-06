@@ -8,14 +8,20 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 
+import com.more_recipes.even_more_recipes.industry.distillation.PlayerTrigger;
+
+import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Registration of the Kinetic Sifter and the Compressed Kinetic Sifter, their recipe type ({@code sifting}) and the four
@@ -51,6 +57,15 @@ public final class Sifters {
     public static final TagKey<Item> MESHES = TagKey.create(Registries.ITEM,
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "meshes"));
 
+    public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS =
+        DeferredRegister.create(Registries.TRIGGER_TYPE, CreateEvenMoreRecipes.MODID);
+    /** {@code workshop/gold_rush}: a sifter run gave at least one gold nugget (fired for the players near the Sifter). */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> SIFTED_GOLD_TRIGGER =
+        TRIGGERS.register("sifted_gold", PlayerTrigger::new);
+    /** {@code workshop/panning}: a wet sifting recipe (one with a fluid ingredient) completed a run. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> WET_SIFTING_TRIGGER =
+        TRIGGERS.register("wet_sifting", PlayerTrigger::new);
+
     static {
         WorkshopMachines.armPoint("kinetic_sifter", SIFTER.block());
         WorkshopMachines.armPoint("compressed_kinetic_sifter", COMPRESSED_SIFTER.block());
@@ -64,6 +79,11 @@ public final class Sifters {
 
     /** Called from {@code Workshop.init()}: loading the class registers everything above. */
     public static void init() {}
+
+    /** From {@code Workshop.register}: the advancement triggers. */
+    public static void register(IEventBus modEventBus) {
+        TRIGGERS.register(modEventBus);
+    }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: 4 SU per RPM, 32 for the Compressed sifter. */
     public static void commonSetup() {
