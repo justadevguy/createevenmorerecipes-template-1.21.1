@@ -166,6 +166,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
+        NozzleInfo.register(registration);
         IndustryInfo.register(registration);
         WorkshopJEI.registerRecipes(registration);
         KineticInfo.register(registration);
@@ -178,6 +179,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         categories.forEach(c -> c.registerCatalysts(registration));
         WorkshopJEI.registerCatalysts(registration);
+        NozzleInfo.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());
