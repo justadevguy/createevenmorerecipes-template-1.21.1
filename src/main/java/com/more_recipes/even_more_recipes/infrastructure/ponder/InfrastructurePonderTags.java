@@ -24,6 +24,7 @@ public final class InfrastructurePonderTags {
         // P1 Fluid instruments, Faucet
 
         // P2 Water, fire safety, Steam Vent, Incinerator, E-Stop
+        "sprinkler", "steel_sprinkler", "smoke_detector", "fire_hydrant", "factory_siren", "steam_vent", "incinerator", "emergency_stop",
 
         // P3 Smokestacks, Blast Door, Silo, Drum, Weighbridge
 
