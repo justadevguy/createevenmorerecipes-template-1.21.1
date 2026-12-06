@@ -22,6 +22,7 @@ public final class InfrastructurePonderTags {
     /** Every item with an Infrastructure scene: add new ones here as well as in {@link InfrastructurePonderScenes}. */
     public static final String[] ITEMS = {
         // P1 Fluid instruments, Faucet
+        "pressure_gauge", "flow_meter", "relief_valve", "fluid_manifold", "faucet",
 
         // P2 Water, fire safety, Steam Vent, Incinerator, E-Stop
         "sprinkler", "steel_sprinkler", "smoke_detector", "fire_hydrant", "factory_siren", "steam_vent", "incinerator", "emergency_stop",

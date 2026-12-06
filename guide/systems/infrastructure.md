@@ -139,6 +139,14 @@ Tree `advancement/infrastructure/` (32 files, lang block at the end of `en_us.js
 ### I13 Ponder — Spec (after the stage it shows)
 Scenes for: Pressure Gauge + Flow Meter + Relief Valve + Manifold; Sprinkler / Steel Sprinkler + Smoke Detector + Fire Hydrant; Faucet; Steam Vent; Smokestack draft; Blast Door; Silo; Incinerator; E-Stop. Same structure as `foundry/ponder/` (scene ids `infrastructure/<name>`, structures via `tools/ponder/infrastructure_*.py` + `tools/gen_ponder_structures.py`, text through `tools/gen_ponder_lang.py`), hooked from `KineticPonderScenes.register` with one line, own Ponder tag `infrastructure`.
 
+**Built, P1** (`infrastructure/ponder/scenes/InstrumentScenes`, structures `tools/ponder/infrastructure_instruments.py`; needles, valve / faucet states and tank contents are set by hand, since the instruments tick on the server only):
+- `infrastructure/pressure_gauge` (Pressure Gauge): gauge on a tank filling up (needle, Comparator + lamp, Display Link), then on a Create pipe with a pump at 128 / 256 RPM.
+- `infrastructure/flow_meter` (Flow Meter): Steel pump, Steel pipes, meter inline; pump at 64 / 128 / 256 RPM raises the reading.
+- `infrastructure/relief_valve` (Relief Valve): tank, valve, Steel pump, overflow tank; threshold scroll, closed below it, opens above it.
+- `infrastructure/fluid_manifold` (Fluid Manifold): pump and pipes into the manifold, even split into four tanks.
+- `infrastructure/faucet` (Faucet): toggle, Basin, Cauldron, redstone, Bucket / Bottle.
+- Not checked by eye: pump drive side (the motor sits beside the pump), pipe flow animation of the Steel line, Basin pour (no basin fluid set).
+
 **Built scenes (P2, `infrastructure/ponder/scenes/SafetyScenes`, structures `tools/ponder/infrastructure_safety.py`; never seen in a client):**
 - `infrastructure/sprinkler` (Sprinkler, Steel Sprinkler): ceiling Sprinkler on a pipe and tank over a wheat field: moisture 7, crop growth, fire out, potion note; then the Steel Sprinkler (reach 5, every second, 2000 mB) and its Always / Redstone / Fire modes.
 - `infrastructure/fire_safety` (Smoke Detector, Fire Hydrant, Factory Siren): detector sees a campfire, redstone dust (stepped down by hand-set blockstates) powers the siren and a hydrant on a pipe and tank, the cone puts the fire out.
