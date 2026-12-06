@@ -24,8 +24,8 @@ Built in stages I1 to I14, each in its own sub-package with its own holder. This
 
 Everything is `createevenmorerecipes:` unless it says otherwise. Shapeless recipes list each ingredient with its count; shaped ones give the pattern and key.
 
-### I1 Bronze Casing (`infrastructure/casing/`, holder `BronzeCasing`) — Spec
-A copy of `foundry/casing/CastIronCasing` (+ `casing/client/CastIronCasingClient`, its connected textures and renderers) in Bronze. Ids: `bronze_casing`, `bronze_encased_shaft`, `bronze_encased_cogwheel`, `bronze_encased_large_cogwheel` (the encased Bronze fluid pipe already exists: `bronze_encased_fluid_pipe`). Encasing registered in `commonSetup`. Textures: `tools/infrastructure/gen_bronze_casing.py`, a bronze recolour of the Cast Iron casing textures (copy `tools/foundry/gen_cast_iron_casing.py`).
+### I1 Bronze Casing (`infrastructure/casing/`, holder `BronzeCasing`) - built
+A copy of `foundry/casing/CastIronCasing` in Bronze: `BronzeCasing` (map colour orange; properties copied from the Iron Block like the original), `BronzeEncasedShaftBlock`, `BronzeEncasedCogwheelBlock`, client `casing/client/BronzeCasingClient` (connected textures, renderers). Ids: `bronze_casing`, `bronze_encased_shaft`, `bronze_encased_cogwheel`, `bronze_encased_large_cogwheel` (BE types share the block ids). The encased Bronze fluid pipe already existed (`bronze_encased_fluid_pipe`). Encasing registered in `commonSetup`; `bronze_casing` is in `create:casing` (block and item). Textures `textures/block/infrastructure/bronze_casing{,_connected,_end,_opening}.png`, `bronze_encased_cogwheel_side{,_connected}.png` from `tools/infrastructure/gen_bronze_casing.py` (bronze gradient map of the Cast Iron casing textures).
 Recipe `item_application/infrastructure/bronze_casing.json`: `create:andesite_casing` + `#c:plates/bronze` → 1 `bronze_casing`.
 
 ### I2 Fluid Instruments (`infrastructure/instruments/`, holder `Instruments`) — Spec
