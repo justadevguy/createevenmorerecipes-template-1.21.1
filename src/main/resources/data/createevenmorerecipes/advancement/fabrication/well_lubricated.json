@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:extruder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fabrication.well_lubricated.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fabrication.well_lubricated.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fabrication/extruder",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

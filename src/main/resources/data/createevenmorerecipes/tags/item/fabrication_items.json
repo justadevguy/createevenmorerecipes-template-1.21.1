@@ -11,6 +11,7 @@
     "createevenmorerecipes:brass_offcuts",
     "createevenmorerecipes:gear_hobber",
     "#createevenmorerecipes:hobs",
-    "createevenmorerecipes:die_caster"
+    "createevenmorerecipes:die_caster",
+    "createevenmorerecipes:extruder"
   ]
 }

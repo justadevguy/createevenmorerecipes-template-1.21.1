@@ -33,6 +33,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.init();
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.init();
         DieCasters.init();
+        com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -48,6 +49,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.commonSetup();
         DieCasters.commonSetup();
+        com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -55,6 +57,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.registerCapabilities(event);
         DieCasters.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order, after the Industry's. */
@@ -64,6 +67,7 @@ public final class Fabrication {
         items.addAll(com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.tabItems());
         items.addAll(DieCasters.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.tabItems());
         return items;
     }
 }

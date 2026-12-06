@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.thermal.heater;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.thermal.HeatDemand;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.tiered_fluids.TieredBoiler;
@@ -117,7 +118,9 @@ public class LavaHeaterBlockEntity extends SmartBlockEntity implements IHaveGogg
             }
             return Work.IDLE;
         }
-        HeatCondition demand = HeatDemand.required(level, worldPosition);
+        // A machine above that can say what it needs (the Extruder) is asked; otherwise a Basin and its operator are.
+        HeatCondition demand = level.getBlockEntity(worldPosition.above()) instanceof HeatDemander machine
+            ? machine.heatDemand() : HeatDemand.required(level, worldPosition);
         if (demand == HeatCondition.HEATED)
             return Work.BASIN;
         return demand == HeatCondition.SUPERHEATED ? Work.BLOCKED : Work.IDLE;

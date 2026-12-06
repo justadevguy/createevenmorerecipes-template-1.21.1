@@ -23,6 +23,7 @@ public final class FabricationJEI {
         categories.add(StampingCategory.create());
         categories.add(HobbingCategory.create());
         categories.add(DieCastingCategory.create());
+        categories.add(ExtrudingCategory.create());
     }
 
     /** Info pages and extra recipes. */
@@ -31,6 +32,8 @@ public final class FabricationJEI {
         StampingInfo.register(registration);
         HobberInfo.register(registration);
         DieCastingCategory.registerInfo(registration);
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.EXTRUDER.stack(),
+            net.minecraft.network.chat.Component.translatable("createevenmorerecipes.info.fabrication.extruder"));
     }
 
     /** Fabrication machines as catalysts on Create's own pages. */

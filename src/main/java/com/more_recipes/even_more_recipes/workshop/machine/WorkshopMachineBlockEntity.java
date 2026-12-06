@@ -251,6 +251,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     /** Called every client tick (particles); {@link #clientState()} says what the server is doing. */
     protected void clientTick() {}
 
+    /** The goggles line for {@link State#NEEDS_HEAT} (default: the Pressure Forge's "Needs Ultra heat"). */
+    protected net.minecraft.network.chat.MutableComponent needsHeatText() {
+        return Component.translatable("createevenmorerecipes.workshop.status.needs_heat");
+    }
+
     // ---- Public API ---------------------------------------------------------------------------------------------
 
     @Override
@@ -556,7 +561,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) layout.minRpm())
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
-            case NEEDS_HEAT -> Component.translatable("createevenmorerecipes.workshop.status.needs_heat").withStyle(ChatFormatting.RED);
+            case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
         };
         tooltip.add(Component.literal("    ").append(status));
         if (compressed && layout.maxRuns() > 1)

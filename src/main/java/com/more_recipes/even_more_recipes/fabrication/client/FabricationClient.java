@@ -22,6 +22,7 @@ public final class FabricationClient {
         com.more_recipes.even_more_recipes.fabrication.stamping.client.StampingClient.init();
         com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.init();
         CasterClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fabrication.extruder.client.ExtruderClient.init(modEventBus);
     }
 
     /** Moving parts when Flywheel is off. */
