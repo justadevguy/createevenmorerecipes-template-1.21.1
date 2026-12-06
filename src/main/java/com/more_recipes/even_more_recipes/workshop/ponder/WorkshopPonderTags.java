@@ -26,6 +26,8 @@ public final class WorkshopPonderTags {
         "compressed_coke_oven_controller", "compressed_coke_oven_bricks", "compressed_coke_oven_valve",
         "treated_planks", "treated_stairs", "treated_slab", "treated_fence", "treated_fence_gate", "treated_wood_casing",
         // B. Textiles and farming
+        "mechanical_loom", "canvas", "waterproof_canvas", "netting", "rope", "composter_drum", "compressed_composter_drum",
+        "rich_compost", "composted_soil", "peat", "dried_peat",
         // C. Metalwork
         // D. Collection
     };
@@ -77,6 +79,21 @@ public final class WorkshopPonderTags {
             .add(KineticPonder.id("treated_fence_gate"))
             .add(KineticPonder.id("treated_wood_casing"));
         // B. Textiles and farming
+        helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
+            .add(KineticPonder.id("mechanical_loom"))
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
+        helper.addToTag(AllCreatePonderTags.ARM_TARGETS)
+            .add(KineticPonder.id("mechanical_loom"))
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
+        helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
+            .add(KineticPonder.id("mechanical_loom"))
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
+        helper.addToTag(AllCreatePonderTags.FLUIDS)
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
         // C. Metalwork
         // D. Collection
     }
