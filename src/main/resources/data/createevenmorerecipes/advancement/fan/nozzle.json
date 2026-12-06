@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:extension_nozzle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fan.nozzle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fan.nozzle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fan/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
