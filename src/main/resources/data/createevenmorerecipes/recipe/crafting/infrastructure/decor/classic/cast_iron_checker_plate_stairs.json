@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:cast_iron_checker_plate"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:cast_iron_checker_plate_stairs"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_pillar_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_pillar_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_pillar_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_pillar_top"
+    }
+  }
+}

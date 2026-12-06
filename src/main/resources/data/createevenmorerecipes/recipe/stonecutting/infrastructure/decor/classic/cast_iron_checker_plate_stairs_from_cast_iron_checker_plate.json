@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:cast_iron_checker_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_checker_plate_stairs"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "N",
+    "I",
+    "N"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/cast_iron"
+    },
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_chain"
+  }
+}

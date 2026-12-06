@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:bronze_door"
+  }
+}

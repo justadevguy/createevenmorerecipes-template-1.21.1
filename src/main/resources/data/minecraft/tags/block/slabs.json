@@ -21,6 +21,8 @@
     "createevenmorerecipes:brown_painted_steel_plating_slab",
     "createevenmorerecipes:green_painted_steel_plating_slab",
     "createevenmorerecipes:red_painted_steel_plating_slab",
-    "createevenmorerecipes:black_painted_steel_plating_slab"
+    "createevenmorerecipes:black_painted_steel_plating_slab",
+    "createevenmorerecipes:riveted_bronze_plating_slab",
+    "createevenmorerecipes:cast_iron_checker_plate_slab"
   ]
 }

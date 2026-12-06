@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/chain",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/bronze_chain",
+    "all": "createevenmorerecipes:block/infrastructure/bronze_chain"
+  }
+}
