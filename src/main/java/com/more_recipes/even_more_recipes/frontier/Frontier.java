@@ -48,6 +48,7 @@ public final class Frontier {
         // FR10 Galvanizing Vat
         com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.init();
         // FR11 Galvanized Casing and Decor
+        com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.init();
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
@@ -107,6 +108,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.sprinkler.Sprinklers.commonSetup();
         // FR10 Galvanizing Vat
         // FR11 Galvanized Casing and Decor
+        com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.commonSetup();
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
@@ -170,6 +172,7 @@ public final class Frontier {
         // FR10 Galvanizing Vat
         items.addAll(com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.tabItems());
         // FR11 Galvanized Casing and Decor
+        items.addAll(com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.tabItems());
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe

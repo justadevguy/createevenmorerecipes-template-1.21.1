@@ -1,0 +1,116 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "createevenmorerecipes:block/galvanized_lamp_on",
+    "bulb": "createevenmorerecipes:block/galvanized_lamp_on",
+    "cage": "createevenmorerecipes:block/galvanized_lamp_cage"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bulb",
+          "light_emission": 15
+        },
+        "east": {
+          "texture": "#bulb",
+          "light_emission": 15
+        },
+        "south": {
+          "texture": "#bulb",
+          "light_emission": 15
+        },
+        "west": {
+          "texture": "#bulb",
+          "light_emission": 15
+        },
+        "up": {
+          "texture": "#bulb",
+          "light_emission": 15
+        },
+        "down": {
+          "texture": "#bulb",
+          "light_emission": 15
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cage"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cage"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cage"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cage"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cage"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cage"
+        }
+      }
+    }
+  ]
+}

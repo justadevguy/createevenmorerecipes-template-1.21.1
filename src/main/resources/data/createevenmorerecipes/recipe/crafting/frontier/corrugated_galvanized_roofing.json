@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/galvanized_iron"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:corrugated_galvanized_roofing"
+  }
+}

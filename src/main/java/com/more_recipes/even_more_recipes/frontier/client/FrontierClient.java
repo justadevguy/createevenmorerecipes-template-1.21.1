@@ -35,6 +35,7 @@ public final class FrontierClient {
         // FR10 Galvanizing Vat
         com.more_recipes.even_more_recipes.frontier.galvanizing.client.GalvanizingVatClient.init(modEventBus);
         // FR11 Galvanized Casing and Decor
+        com.more_recipes.even_more_recipes.frontier.galvanized.client.GalvanizedCasingClient.init(modEventBus);
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe

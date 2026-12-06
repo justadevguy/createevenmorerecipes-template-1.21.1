@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/galvanized_iron"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:galvanized_duct"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/galvanized_gutter",
+    "t": "createevenmorerecipes:block/galvanized_gutter"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        1
+      ],
+      "to": [
+        1,
+        15,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            1,
+            16,
+            6
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            12,
+            1,
+            15,
+            6
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            1,
+            6
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            6
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            1,
+            4
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            1,
+            15
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

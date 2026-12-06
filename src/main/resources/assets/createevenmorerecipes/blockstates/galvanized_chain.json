@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/galvanized_chain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/galvanized_chain"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/galvanized_chain",
+      "x": 90
+    }
+  }
+}

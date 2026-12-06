@@ -33,6 +33,18 @@
     "createevenmorerecipes:glaze_black",
     "createevenmorerecipes:pot_still",
     "createevenmorerecipes:compressed_pot_still",
-    "createevenmorerecipes:spent_grain"
+    "createevenmorerecipes:spent_grain",
+    "createevenmorerecipes:galvanized_casing",
+    "createevenmorerecipes:galvanized_encased_shaft",
+    "createevenmorerecipes:galvanized_encased_cogwheel",
+    "createevenmorerecipes:galvanized_encased_large_cogwheel",
+    "createevenmorerecipes:galvanized_iron_bars",
+    "createevenmorerecipes:galvanized_chain",
+    "createevenmorerecipes:corrugated_galvanized_roofing",
+    "createevenmorerecipes:corrugated_galvanized_roofing_stairs",
+    "createevenmorerecipes:corrugated_galvanized_roofing_slab",
+    "createevenmorerecipes:galvanized_gutter",
+    "createevenmorerecipes:galvanized_duct",
+    "createevenmorerecipes:galvanized_lamp"
   ]
 }
