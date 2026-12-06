@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:drum_composting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:spent_grain"
+    },
+    {
+      "item": "createevenmorerecipes:spent_grain"
+    },
+    {
+      "item": "createevenmorerecipes:spent_grain"
+    },
+    {
+      "item": "createevenmorerecipes:spent_grain"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rich_compost"
+    },
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 25
+    }
+  ],
+  "processing_time": 80
+}

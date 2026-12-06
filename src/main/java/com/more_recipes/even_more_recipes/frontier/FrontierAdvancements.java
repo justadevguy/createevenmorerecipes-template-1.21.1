@@ -7,6 +7,7 @@ import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
@@ -23,6 +24,10 @@ public final class FrontierAdvancements {
 
     // FR5 Horse Gin
     // FR6 Copper Kettle
+    // FR7 Pot Still
+    /** {@code frontier/pot_still}: a Pot Still finished a run. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> POT_STILL =
+        TRIGGERS.register("frontier_pot_still", PlayerTrigger::new);
     // FR13 Brass Crafting Bench
     // FR16 Storm Collector
 

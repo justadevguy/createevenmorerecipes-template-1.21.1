@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.frontier;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.frontier.still.PotStills;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -30,6 +32,7 @@ public final class Frontier {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        PotStills.init();
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
@@ -55,6 +58,7 @@ public final class Frontier {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        PotStills.register(modEventBus);
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
@@ -79,6 +83,7 @@ public final class Frontier {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        PotStills.commonSetup();
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
@@ -102,6 +107,7 @@ public final class Frontier {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        PotStills.registerCapabilities(event);
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
@@ -127,6 +133,7 @@ public final class Frontier {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        items.addAll(PotStills.tabItems());
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat

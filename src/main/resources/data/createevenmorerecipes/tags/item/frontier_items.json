@@ -1,3 +1,7 @@
 {
-  "values": []
+  "values": [
+    "createevenmorerecipes:pot_still",
+    "createevenmorerecipes:compressed_pot_still",
+    "createevenmorerecipes:spent_grain"
+  ]
 }
