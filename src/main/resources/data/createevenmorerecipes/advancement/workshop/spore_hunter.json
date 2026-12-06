@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:spore_blossom"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.spore_hunter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.spore_hunter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/sifter",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:spore_blossom"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

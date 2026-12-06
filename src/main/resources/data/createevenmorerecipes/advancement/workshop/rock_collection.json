@@ -95,6 +95,106 @@
           }
         ]
       }
+    },
+    "granite_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:granite_gravel"
+          }
+        ]
+      }
+    },
+    "diorite_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:diorite_gravel"
+          }
+        ]
+      }
+    },
+    "andesite_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:andesite_gravel"
+          }
+        ]
+      }
+    },
+    "dripstone_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dripstone_gravel"
+          }
+        ]
+      }
+    },
+    "limestone_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:limestone_gravel"
+          }
+        ]
+      }
+    },
+    "scoria_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scoria_gravel"
+          }
+        ]
+      }
+    },
+    "scorchia_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:scorchia_gravel"
+          }
+        ]
+      }
+    },
+    "netherrack_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:netherrack_gravel"
+          }
+        ]
+      }
+    },
+    "basalt_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:basalt_gravel"
+          }
+        ]
+      }
+    },
+    "end_stone_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:end_stone_gravel"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -121,6 +221,36 @@
     ],
     [
       "crimsite_gravel"
+    ],
+    [
+      "granite_gravel"
+    ],
+    [
+      "diorite_gravel"
+    ],
+    [
+      "andesite_gravel"
+    ],
+    [
+      "dripstone_gravel"
+    ],
+    [
+      "limestone_gravel"
+    ],
+    [
+      "scoria_gravel"
+    ],
+    [
+      "scorchia_gravel"
+    ],
+    [
+      "netherrack_gravel"
+    ],
+    [
+      "basalt_gravel"
+    ],
+    [
+      "end_stone_gravel"
     ]
   ],
   "rewards": {

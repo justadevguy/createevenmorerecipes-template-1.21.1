@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dripstone_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.45
+    },
+    {
+      "id": "minecraft:pointed_dripstone",
+      "chance": 0.06
+    },
+    {
+      "id": "create:copper_nugget",
+      "count": 2,
+      "chance": 0.12
+    }
+  ],
+  "processing_time": 40
+}

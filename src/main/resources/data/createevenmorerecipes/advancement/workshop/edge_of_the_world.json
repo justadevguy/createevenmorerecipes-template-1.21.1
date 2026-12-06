@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:end_stone_gravel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.edge_of_the_world.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.edge_of_the_world.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/rock_collection",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:end_stone_gravel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

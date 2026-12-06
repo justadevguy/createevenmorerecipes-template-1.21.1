@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:limestone_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.18
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.094
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/aluminum",
+      "chance": 0.094
+    }
+  ],
+  "processing_time": 40
+}

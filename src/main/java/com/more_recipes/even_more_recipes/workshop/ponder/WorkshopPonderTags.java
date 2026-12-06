@@ -35,6 +35,8 @@ public final class WorkshopPonderTags {
         "kinetic_sifter", "compressed_kinetic_sifter", "string_mesh", "netting_mesh", "iron_mesh", "bronze_mesh",
         "steel_mesh", "blazesteel_mesh", "tuff_gravel", "deepslate_gravel", "blackstone_gravel", "calcite_gravel",
         "ochrum_gravel", "veridium_gravel", "asurine_gravel", "crimsite_gravel",
+        "granite_gravel", "diorite_gravel", "andesite_gravel", "dripstone_gravel", "limestone_gravel", "scoria_gravel",
+        "scorchia_gravel", "netherrack_gravel", "basalt_gravel", "end_stone_gravel",
         "honey_extractor", "apiary_frame", "full_apiary_frame",
         "andesite_item_vacuum", "brass_item_vacuum", "mechanical_fisher", "compressed_mechanical_fisher",
     };

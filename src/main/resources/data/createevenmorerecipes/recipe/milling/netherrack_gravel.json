@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:netherrack"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "createevenmorerecipes:netherrack_gravel"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:scorchia_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.18
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/lead",
+      "chance": 0.06
+    },
+    {
+      "tag": "c:nuggets/silver",
+      "chance": 0.045
+    }
+  ],
+  "processing_time": 48
+}

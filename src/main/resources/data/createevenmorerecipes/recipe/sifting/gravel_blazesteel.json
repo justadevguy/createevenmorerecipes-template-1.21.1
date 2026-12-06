@@ -51,6 +51,34 @@
       "chance": 0.2
     },
     {
+      "id": "minecraft:angler_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:shelter_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:snort_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:blade_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:explorer_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:mourner_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:plenty_pottery_sherd",
+      "chance": 0.005
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.24
     },

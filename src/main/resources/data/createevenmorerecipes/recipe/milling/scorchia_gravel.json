@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "create:scorchia"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "createevenmorerecipes:scorchia_gravel"
+    }
+  ]
+}

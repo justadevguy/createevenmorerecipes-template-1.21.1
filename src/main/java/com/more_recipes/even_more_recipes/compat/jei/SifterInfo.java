@@ -22,7 +22,8 @@ final class SifterInfo {
     static void register(IRecipeRegistration registration) {
         registration.addItemStackInfo(List.of(Sifters.SIFTER.stack(), Sifters.COMPRESSED_SIFTER.stack()),
             Component.translatable(KEY + "sifter"), Component.translatable(KEY + "sifter_loot"),
-            Component.translatable(KEY + "sifter_metals"), Component.translatable(KEY + "sifter_wet"));
+            Component.translatable(KEY + "sifter_metals"), Component.translatable(KEY + "sifter_organics"),
+            Component.translatable(KEY + "sifter_wet"), Component.translatable(KEY + "sifter_hot_wash"));
         registration.addItemStackInfo(Gravels.tabItems(), Component.translatable(KEY + "sifter_metals"));
         registration.addItemStackInfo(List.<ItemStack>of(Sifters.STRING_MESH.toStack(), Sifters.NETTING_MESH.toStack(),
             Sifters.IRON_MESH.toStack(), Sifters.BRONZE_MESH.toStack(), Sifters.STEEL_MESH.toStack(),
