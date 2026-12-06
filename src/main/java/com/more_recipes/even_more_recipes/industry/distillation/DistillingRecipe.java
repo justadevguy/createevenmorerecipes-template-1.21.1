@@ -2,9 +2,14 @@ package com.more_recipes.even_more_recipes.industry.distillation;
 
 import java.util.List;
 
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
-import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
+import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -12,18 +17,25 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
  * Distilling ({@code createevenmorerecipes:distilling}): Create's standard processing JSON with exactly one fluid
- * ingredient, no item ingredients, 1 to 3 fluid results and up to 2 item results, {@code processing_time} in ticks
- * (progress is 1 per tick) and a {@code heat_requirement}. The fluid results are ordered by tower level: result k goes
- * to the k-th Distillation Segment above the column base, and a result whose level has no segment is not produced.
+ * ingredient, no item ingredients, 1 to {@value #MAX_LEVELS} fluid results and up to 2 item results,
+ * {@code processing_time} in ticks (progress is 1 per tick at base speed) and a {@code heat_requirement}.
+ * <p>
+ * <b>Levels.</b> Each fluid result condenses at a tower level (1 = the segment just above the base) named by the
+ * optional top-level {@code "levels"} list (one per fluid result, strictly increasing; default result i -> level
+ * i + 1). A result whose level has no segment is not produced. The optional {@code "item_levels"} list gives each
+ * item result the tower height it needs (0 or absent = always produced). The optional {@code "ultra": true} asks for
+ * an Ultra-heated Extreme Blaze Burner (see {@link DistillingParams}).
+ * <p>
  * The Distillation Column matches it by its input tank ({@link #matches(FluidStack)}), not through the item-based
  * {@code matches}.
  */
-public class DistillingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
+public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, DistillingParams> {
 
     public static final int DEFAULT_TIME = 200;
-    public static final int MAX_LEVELS = 3;
+    /** The tallest tower: the number of levels a recipe can name. */
+    public static final int MAX_LEVELS = 8;
 
-    public DistillingRecipe(ProcessingRecipeParams params) {
+    public DistillingRecipe(DistillingParams params) {
         super(Distillation.DISTILLING, params);
     }
 
@@ -46,9 +58,52 @@ public class DistillingRecipe extends StandardProcessingRecipe<SingleRecipeInput
         return processingDuration > 0 ? processingDuration : DEFAULT_TIME;
     }
 
-    /** The lowest tower level (segment count) at which every fluid result is produced. */
-    public int fullHeight() {
-        return fluidResults.size();
+    /** The tower level fluid result i condenses at (1-based; {@code "levels"}, default i + 1). */
+    public int levelOf(int fluidResultIndex) {
+        List<Integer> levels = params.levels;
+        return levels.isEmpty() ? fluidResultIndex + 1 : levels.get(fluidResultIndex);
+    }
+
+    /** The tower height item result j needs; 0 = always produced. */
+    public int itemLevelOf(int itemResultIndex) {
+        List<Integer> levels = params.itemLevels;
+        return levels.isEmpty() ? 0 : levels.get(itemResultIndex);
+    }
+
+    /** The highest level any fluid result condenses at: the height at which every fluid is produced. */
+    public int topLevel() {
+        return fluidResults.isEmpty() ? 0 : levelOf(fluidResults.size() - 1);
+    }
+
+    /** True if the recipe needs an Ultra-heated Extreme Blaze Burner. */
+    public boolean ultra() {
+        return params.ultra;
+    }
+
+    /** True for a cracking recipe: Ultra heat or a superheated requirement. */
+    public boolean isCracking() {
+        return ultra() || requiredHeat == HeatCondition.SUPERHEATED;
+    }
+
+    /** The heat condition to show and test: Ultra implies superheated. */
+    public HeatCondition heat() {
+        return ultra() ? HeatCondition.SUPERHEATED : requiredHeat;
+    }
+
+    /** True if the burner heat under the column is enough to run the recipe. */
+    public boolean heatSatisfied(AutoclaveHeat heat) {
+        return ultra() ? heat.ultra() : heat.satisfies(requiredHeat);
+    }
+
+    /** How hot the recipe runs, for preferring the hottest one a burner satisfies: ultra 3, superheated 2, heated 1, none 0. */
+    public int heatRank() {
+        if (ultra())
+            return 3;
+        return switch (requiredHeat) {
+            case SUPERHEATED -> 2;
+            case HEATED -> 1;
+            default -> 0;
+        };
     }
 
     @Override
@@ -63,6 +118,27 @@ public class DistillingRecipe extends StandardProcessingRecipe<SingleRecipeInput
             errors.add("Distilling needs exactly one fluid ingredient, not " + fluidIngredients.size() + ".");
         if (fluidResults.isEmpty())
             errors.add("Distilling needs at least one fluid result.");
+        List<Integer> levels = params.levels;
+        if (!levels.isEmpty()) {
+            if (levels.size() != fluidResults.size())
+                errors.add("Distilling has " + levels.size() + " levels for " + fluidResults.size() + " fluid results.");
+            int previous = 0;
+            for (int level : levels) {
+                if (level < 1 || level > MAX_LEVELS)
+                    errors.add("Distilling level " + level + " is not in 1 to " + MAX_LEVELS + ".");
+                if (level <= previous)
+                    errors.add("Distilling levels must be strictly increasing, but " + level + " follows " + previous + ".");
+                previous = level;
+            }
+        }
+        List<Integer> itemLevels = params.itemLevels;
+        if (!itemLevels.isEmpty()) {
+            if (itemLevels.size() != results.size())
+                errors.add("Distilling has " + itemLevels.size() + " item_levels for " + results.size() + " item results.");
+            for (int level : itemLevels)
+                if (level < 0 || level > MAX_LEVELS)
+                    errors.add("Distilling item level " + level + " is not in 0 to " + MAX_LEVELS + ".");
+        }
         return errors;
     }
 
@@ -94,5 +170,23 @@ public class DistillingRecipe extends StandardProcessingRecipe<SingleRecipeInput
     @Override
     protected boolean canSpecifyDuration() {
         return true;
+    }
+
+    /** Create's serializer with our params (the level lists and the {@code ultra} flag ride along in the JSON and the packet). */
+    public static class Serializer implements RecipeSerializer<DistillingRecipe> {
+
+        private final MapCodec<DistillingRecipe> codec = ProcessingRecipe.codec(DistillingRecipe::new, DistillingParams.CODEC);
+        private final StreamCodec<RegistryFriendlyByteBuf, DistillingRecipe> streamCodec =
+            ProcessingRecipe.streamCodec(DistillingRecipe::new, DistillingParams.STREAM_CODEC);
+
+        @Override
+        public MapCodec<DistillingRecipe> codec() {
+            return codec;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, DistillingRecipe> streamCodec() {
+            return streamCodec;
+        }
     }
 }

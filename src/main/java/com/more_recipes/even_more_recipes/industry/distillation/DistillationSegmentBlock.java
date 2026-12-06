@@ -27,6 +27,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * ({@link DistillationSegmentBlockEntity}). Its {@code shape} joins it to the blocks above and below so a stack reads
  * as one column: {@code top} (joined below only, the cap of the tower), {@code middle} (joined both ways),
  * {@code bottom} (joined above only) and {@code single} (on its own).
+ * <p>
+ * Meant to be subclassed by the other tower levels: any {@code DistillationSegmentBlock} (and the column base) joins
+ * visually, and a subclass supplies its own block entity through {@link #getBlockEntityType()} and
+ * {@link #getBlockEntityClass()}. The comparator output is the level's own tank fill.
  */
 public class DistillationSegmentBlock extends Block implements IBE<DistillationSegmentBlockEntity>, IWrenchable {
 
@@ -68,12 +72,12 @@ public class DistillationSegmentBlock extends Block implements IBE<DistillationS
         super.createBlockStateDefinition(builder);
     }
 
-    /** A segment joins down onto another segment or the column base. */
-    private static boolean joinsBelow(BlockState below) {
+    /** A segment joins down onto another segment (of any kind) or the column base. */
+    protected static boolean joinsBelow(BlockState below) {
         return below.getBlock() instanceof DistillationSegmentBlock || below.getBlock() instanceof DistillationColumnBlock;
     }
 
-    private static boolean joinsAbove(BlockState above) {
+    protected static boolean joinsAbove(BlockState above) {
         return above.getBlock() instanceof DistillationSegmentBlock;
     }
 
@@ -104,6 +108,31 @@ public class DistillationSegmentBlock extends Block implements IBE<DistillationS
     }
 
     @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+        if (level.isClientSide)
+            return;
+        // The tower may have changed shape: forget the cached base and have the base look again.
+        if (level.getBlockEntity(pos) instanceof DistillationSegmentBlockEntity segment) {
+            segment.clearBaseCache();
+            DistillationColumnBlockEntity base = segment.base();
+            if (base != null)
+                base.requestScan();
+        }
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof DistillationLevel tower
+            ? DistillationColumnBlock.fillSignal(tower.outputTank()) : 0;
+    }
+
+    @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         IBE.onRemove(state, level, pos, newState);
     }
@@ -113,6 +142,7 @@ public class DistillationSegmentBlock extends Block implements IBE<DistillationS
         return DistillationSegmentBlockEntity.class;
     }
 
+    /** The block entity type of this block: a subclass returns its own (the type decides which class is created). */
     @Override
     public BlockEntityType<? extends DistillationSegmentBlockEntity> getBlockEntityType() {
         return Distillation.SEGMENT_BE.get();

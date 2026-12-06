@@ -19,9 +19,10 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 /**
  * What a Display Link on a Distillation Column's base shows. Its Show setting picks one of:
  * <ul>
- * <li>Everything: status, the heat under the base, the tower height, the input tank, then one line per segment;</li>
+ * <li>Everything: status, the heat under the base, the tower height ({@code n / 8}), the reflux bonus, the input tank,
+ * then one line per level;</li>
  * <li>Status: a single line, "Distilling 40%", "Stalled: a level is full", "Needs heat" or "Idle";</li>
- * <li>Tanks: the input tank and the tank of every segment (level 1 is the one just above the base).</li>
+ * <li>Tanks: the input tank and the tank of every level (level 1 is the one just above the base).</li>
  * </ul>
  */
 public class DistillationDisplaySource extends DisplaySource {
@@ -40,6 +41,7 @@ public class DistillationDisplaySource extends DisplaySource {
             lines.add(Component.translatable(KEY + "heat", Component.translatable(
                 "createevenmorerecipes.autoclave.heat." + column.heat().key())));
             lines.add(Component.translatable(KEY + "height", column.levels(), DistillingRecipe.MAX_LEVELS));
+            lines.add(Component.translatable(KEY + "reflux", Math.round(column.refluxBonus() * 100)));
         }
         if (mode != 1) {
             lines.add(Component.translatable(KEY + "input").append(" ").append(fluid(column.input.getFluid())));

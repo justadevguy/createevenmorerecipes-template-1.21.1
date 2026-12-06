@@ -29,15 +29,27 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * JEI page for distilling: the input fluid at the bottom left, an arrow into a drawn tower (base plus one segment per fluid
- * result), the fluid results stacked by level (level 1 at the bottom) each labelled with the tower height it needs
- * ("Level 2+"), the item results on the right, and Create's heat bar at the bottom as on its Mixer page.
+ * JEI page for distilling: the input fluid at the bottom left, an arrow into a drawn tower (base plus one segment per
+ * level up to the tallest output), the fluid results in two columns of four (level 1 at the bottom of the first
+ * column) each labelled with the level it condenses at ("Level 2+"), the item results on the right (labelled with
+ * their level requirement when they have one), a line explaining reflux, and Create's heat bar at the bottom as on its
+ * Mixer page. Ultra recipes show the Extreme Blaze Burner and "Requires Ultra heat" like the Autoclave's page.
  */
 @ParametersAreNonnullByDefault
 public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
 
-    private static final int LEVEL_Y = 52;
-    private static final int LEVEL_STEP = 22;
+    /** The purple of the Ultra flames, for the heat text. */
+    private static final int ULTRA_COLOR = 0xB07CFF;
+    private static final int WIDTH = 250;
+    /** Top of the bottom row of outputs; each row up is {@link #ROW_STEP} higher. */
+    private static final int BOTTOM_Y = 92;
+    private static final int ROW_STEP = 22;
+    private static final int ROWS = 4;
+    private static final int COLUMN_X = 88;
+    private static final int COLUMN_STEP = 62;
+    private static final int ITEM_X = 214;
+    private static final int ITEM_STEP = 30;
+    private static final int HEAT_Y = 112;
 
     public DistillingCategory(Info<DistillingRecipe> info) {
         super(info);
@@ -50,54 +62,78 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
             .catalyst(Distillation.COLUMN::get)
             .catalyst(Distillation.SEGMENT::get)
             .itemIcon(Distillation.COLUMN.get())
-            .emptyBackground(178, 103)
+            .emptyBackground(WIDTH, HEAT_Y + 23)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "distilling"), DistillingCategory::new);
+    }
+
+    private static int fluidX(int index) {
+        return COLUMN_X + (index / ROWS) * COLUMN_STEP;
+    }
+
+    private static int fluidY(int index) {
+        return BOTTOM_Y - (index % ROWS) * ROW_STEP;
     }
 
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, DistillingRecipe recipe, IFocusGroup focuses) {
-        addFluidSlot(builder, 4, LEVEL_Y, recipe.input());
+        addFluidSlot(builder, 4, BOTTOM_Y, recipe.input());
 
         List<FluidStack> fluids = recipe.getFluidResults();
         for (int k = 0; k < fluids.size(); k++)
-            addFluidSlot(builder, 92, LEVEL_Y - k * LEVEL_STEP, fluids.get(k));
+            addFluidSlot(builder, fluidX(k), fluidY(k), fluids.get(k));
 
         List<ProcessingOutput> items = recipe.getRollableResults();
         for (int i = 0; i < items.size(); i++) {
             ProcessingOutput output = items.get(i);
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 154, LEVEL_Y - i * 19)
+            builder.addSlot(RecipeIngredientRole.OUTPUT, ITEM_X, BOTTOM_Y - i * ITEM_STEP)
                 .setBackground(getRenderedSlot(output), -1, -1)
                 .addItemStack(output.getStack())
                 .addRichTooltipCallback(addStochasticTooltip(output));
         }
 
-        HeatCondition heat = recipe.getRequiredHeat();
+        HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))
-            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, 81).addItemStack(AllBlocks.BLAZE_BURNER.asStack());
+            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, HEAT_Y + 1)
+                .addItemStack(recipe.ultra() ? CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance()
+                    : AllBlocks.BLAZE_BURNER.asStack());
         if (!heat.testBlazeBurner(HeatLevel.KINDLED))
-            builder.addSlot(RecipeIngredientRole.CATALYST, 153, 81).addItemStack(AllItems.BLAZE_CAKE.asStack());
+            builder.addSlot(RecipeIngredientRole.CATALYST, 153, HEAT_Y + 1).addItemStack(AllItems.BLAZE_CAKE.asStack());
     }
 
     @Override
     protected void draw(DistillingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
-        AllGuiTextures.JEI_ARROW.render(graphics, 23, LEVEL_Y + 4);
+        Font font = Minecraft.getInstance().font;
+        graphics.drawWordWrap(font, Component.translatable("createevenmorerecipes.recipe.distilling.reflux"), 4, 0,
+            WIDTH - 8, 0x404040);
 
-        // The tower: the base under the arrow's end, one segment per fluid result above it.
-        int levels = recipe.fullHeight();
-        int x = 68;
-        int baseY = LEVEL_Y + 2;
+        AllGuiTextures.JEI_ARROW.render(graphics, 23, BOTTOM_Y + 4);
+
+        // The tower: the base under the arrow's end, one segment per level up to the tallest output.
+        int levels = recipe.topLevel();
+        for (int j = 0; j < recipe.getRollableResults().size(); j++)
+            levels = Math.max(levels, recipe.itemLevelOf(j));
+        int step = Math.min(14, 66 / Math.max(levels, 1));
+        int x = 62;
+        int baseY = BOTTOM_Y + 2;
         GuiGameElement.of(Distillation.COLUMN_ITEM.get()).at(x, baseY).render(graphics);
         for (int k = 1; k <= levels; k++)
-            GuiGameElement.of(Distillation.SEGMENT_ITEM.get()).at(x, baseY - k * 14).render(graphics);
+            GuiGameElement.of(Distillation.SEGMENT_ITEM.get()).at(x, baseY - k * step).render(graphics);
 
-        Font font = Minecraft.getInstance().font;
         List<FluidStack> fluids = recipe.getFluidResults();
         for (int k = 0; k < fluids.size(); k++)
-            graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.distilling.level", k + 1),
-                112, LEVEL_Y - k * LEVEL_STEP + 5, 0x404040, false);
+            graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.distilling.level", recipe.levelOf(k)),
+                fluidX(k) + 22, fluidY(k) + 5, 0x404040, false);
+        for (int j = 0; j < recipe.getRollableResults().size(); j++) {
+            int itemLevel = recipe.itemLevelOf(j);
+            if (itemLevel > 0)
+                graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.distilling.level", itemLevel),
+                    ITEM_X - 7, BOTTOM_Y - j * ITEM_STEP + 20, 0x404040, false);
+        }
 
-        HeatCondition heat = recipe.getRequiredHeat();
-        (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, 80);
-        graphics.drawString(font, CreateLang.translateDirect(heat.getTranslationKey()), 9, 86, heat.getColor(), false);
+        HeatCondition heat = recipe.heat();
+        (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, HEAT_Y);
+        Component text = recipe.ultra() ? Component.translatable("createevenmorerecipes.recipe.autoclaving.ultra")
+            : CreateLang.translateDirect(heat.getTranslationKey());
+        graphics.drawString(font, text, 9, HEAT_Y + 6, recipe.ultra() ? ULTRA_COLOR : heat.getColor(), false);
     }
 }
