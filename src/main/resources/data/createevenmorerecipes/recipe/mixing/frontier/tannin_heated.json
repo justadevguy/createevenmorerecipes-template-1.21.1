@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tannin",
+      "amount": 500
+    }
+  ]
+}

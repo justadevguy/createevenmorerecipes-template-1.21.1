@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:debarking",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_wood"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stripped_cherry_wood"
+    },
+    {
+      "id": "createevenmorerecipes:bark",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

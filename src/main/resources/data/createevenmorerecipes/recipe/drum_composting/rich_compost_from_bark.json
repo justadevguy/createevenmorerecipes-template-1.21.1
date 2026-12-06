@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:drum_composting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rich_compost"
+    },
+    {
+      "id": "createevenmorerecipes:biogas",
+      "amount": 25
+    }
+  ],
+  "processing_time": 80
+}

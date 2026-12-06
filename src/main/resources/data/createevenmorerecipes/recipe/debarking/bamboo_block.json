@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:debarking",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stripped_bamboo_block"
+    },
+    {
+      "id": "createevenmorerecipes:bark",
+      "count": 1
+    }
+  ],
+  "processing_time": 60
+}

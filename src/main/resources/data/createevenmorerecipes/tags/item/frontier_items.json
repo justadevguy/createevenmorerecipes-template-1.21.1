@@ -1,3 +1,8 @@
 {
-  "values": []
+  "values": [
+    "createevenmorerecipes:debarker",
+    "createevenmorerecipes:tanning_vat",
+    "createevenmorerecipes:bark",
+    "createevenmorerecipes:bark_mulch"
+  ]
 }

@@ -22,6 +22,7 @@ public final class FrontierClient {
         // FR1 Materials
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
+        com.more_recipes.even_more_recipes.frontier.tanning.client.TanningClient.init(modEventBus);
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle

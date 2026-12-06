@@ -1,6 +1,7 @@
 {
   "values": [
     "createevenmorerecipes:extreme_blaze_burner",
-    "minecraft:hay_block"
+    "minecraft:hay_block",
+    "createevenmorerecipes:bark_mulch"
   ]
 }

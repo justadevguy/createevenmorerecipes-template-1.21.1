@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:debarking",
+  "ingredients": [
+    {
+      "item": "minecraft:crimson_stem"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stripped_crimson_stem"
+    },
+    {
+      "id": "createevenmorerecipes:bark",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}
