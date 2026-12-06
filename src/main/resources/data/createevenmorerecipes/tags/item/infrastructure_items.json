@@ -65,6 +65,10 @@
     "createevenmorerecipes:steel_trapdoor",
     "createevenmorerecipes:steel_shutter",
     "createevenmorerecipes:steel_i_beam",
-    "createevenmorerecipes:pipe_rack"
+    "createevenmorerecipes:pipe_rack",
+    "createevenmorerecipes:floor_drain",
+    "createevenmorerecipes:cast_iron_anvil",
+    "createevenmorerecipes:incinerator",
+    "createevenmorerecipes:steam_vent"
   ]
 }

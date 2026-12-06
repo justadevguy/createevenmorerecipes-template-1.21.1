@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/cast_iron_anvil_body",
+    "body": "createevenmorerecipes:block/infrastructure/cast_iron_anvil_body",
+    "top": "createevenmorerecipes:block/infrastructure/cast_iron_anvil_top"
+  }
+}
