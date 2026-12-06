@@ -28,6 +28,7 @@ public final class FoundryClient {
         com.more_recipes.even_more_recipes.foundry.bessemer.client.BessemerClient.init(modEventBus);
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
+        com.more_recipes.even_more_recipes.foundry.casing.client.CastIronCasingClient.init(modEventBus);
         // F10 Pyrometer
     }
 

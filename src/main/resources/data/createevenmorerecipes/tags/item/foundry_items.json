@@ -19,6 +19,10 @@
     "createevenmorerecipes:compressed_firebricks",
     "createevenmorerecipes:coke_firebox",
     "createevenmorerecipes:hot_blast_stove",
-    "createevenmorerecipes:bessemer_converter"
+    "createevenmorerecipes:bessemer_converter",
+    "createevenmorerecipes:cast_iron_casing",
+    "createevenmorerecipes:cast_iron_encased_shaft",
+    "createevenmorerecipes:cast_iron_encased_cogwheel",
+    "createevenmorerecipes:cast_iron_encased_large_cogwheel"
   ]
 }
