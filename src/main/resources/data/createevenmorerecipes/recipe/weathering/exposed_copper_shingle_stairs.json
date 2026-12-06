@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "create:copper_shingle_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:exposed_copper_shingle_stairs"
+    }
+  ]
+}

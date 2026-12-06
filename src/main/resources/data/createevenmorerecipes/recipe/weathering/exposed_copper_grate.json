@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_grate"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:exposed_copper_grate"
+    }
+  ]
+}

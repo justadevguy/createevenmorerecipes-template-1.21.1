@@ -82,6 +82,7 @@ These hold everywhere, whether or not you read a guide:
 - **Generated files: never hand-edit.** Edit the script and rerun it; a run must leave `git status` clean.
   - `recipe/<type>/{ore,refinery,alloy,gem}/` and the ladder numbers in `en_us.json`: `python3 tools/gen_ore_recipes.py` (it also runs the yield checks in `tools/ore_yields.py`, which exit 1 on a violation).
   - `recipe/sanding/copper/`: `tools/gen_fan_recipes.py`.
+  - `recipe/weathering/`: `tools/frontier/gen_weathering_recipes.py`.
   - `recipe/weaving/` carpet/banner/bed colour families: `tools/workshop/gen_loom_recipes.py`.
   - All of `recipe/sifting/` (dry, `_wet` and `_blazesteel_lava` recipes, with the nugget-only rule checks and the datapack scan; it also writes the 18 gravels' `block.*_gravel.tooltip.*` lang keys): `tools/workshop/gen_sifter_recipes.py`.
   - Coke Oven stage files (`recipe/coking/`, the Coke Oven / valve / Treated Wood crafting recipes, its Coke and Treated Wood recipes under `recipe/{mixing,filling,item_application,cutting}/workshop/`, `data/neoforge/data_maps/item/furnace_fuels.json`, and the stage's models, textures, blockstates and loot tables): `tools/workshop/gen_coke_oven.py`.

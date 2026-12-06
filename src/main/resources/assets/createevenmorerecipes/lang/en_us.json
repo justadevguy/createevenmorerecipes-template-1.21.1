@@ -3259,5 +3259,11 @@
   "block.createevenmorerecipes.galvanized_sheet_block": "Galvanized Sheet Block",
   "item.createevenmorerecipes.andesite_mechanism.tooltip.summary": "The crafting part of the _Andesite tier_: the Frontier machines before Bronze are built around it. Craft two from nails, andesite alloy, iron gears and a cogwheel, or assemble one by _Sequenced Assembly_ with deployers.",
   "advancements.createevenmorerecipes.frontier.andesite_mechanism.title": "Cog in the Machine",
-  "advancements.createevenmorerecipes.frontier.andesite_mechanism.description": "Get an Andesite Mechanism. Every andesite-age machine of the Frontier starts with it"
+  "advancements.createevenmorerecipes.frontier.andesite_mechanism.description": "Get an Andesite Mechanism. Every andesite-age machine of the Frontier starts with it",
+  "createevenmorerecipes.recipe.fan_weathering": "Bulk Weathering",
+  "createevenmorerecipes.recipe.fan_weathering.fan": "Fan behind an Oxidized Copper Grate",
+  "createevenmorerecipes.nozzle.type.createevenmorerecipes.weathering": "Bulk Weathering",
+  "advancements.createevenmorerecipes.frontier.bulk_weathering.title": "Patina Wind",
+  "advancements.createevenmorerecipes.frontier.bulk_weathering.description": "Weather copper with a fan blowing through an oxidized copper grate",
+  "createevenmorerecipes.weathering.description": "Blow air through an oxidized copper grate to age copper, grow moss on stone and soak sponges"
 }

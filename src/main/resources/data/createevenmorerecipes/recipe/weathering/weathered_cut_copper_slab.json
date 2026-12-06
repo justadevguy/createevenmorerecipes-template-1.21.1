@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "minecraft:exposed_cut_copper_slab"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:weathered_cut_copper_slab"
+    }
+  ]
+}

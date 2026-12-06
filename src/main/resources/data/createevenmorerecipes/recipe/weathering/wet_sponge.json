@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "minecraft:sponge"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:wet_sponge"
+    }
+  ]
+}

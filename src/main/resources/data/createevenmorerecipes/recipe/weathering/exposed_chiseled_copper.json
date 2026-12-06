@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "minecraft:chiseled_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:exposed_chiseled_copper"
+    }
+  ]
+}
