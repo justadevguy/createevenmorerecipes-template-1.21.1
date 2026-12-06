@@ -10,13 +10,9 @@
     }
   ],
   "results": [
-    {
-      "id": "createevenmorerecipes:ethanol",
-      "amount": 400
-    },
-    {
-      "id": "createevenmorerecipes:distilled_water",
-      "amount": 200
-    }
-  ]
+    { "id": "createevenmorerecipes:distilled_water", "amount": 200 },
+    { "id": "createevenmorerecipes:ethanol", "amount": 400 },
+    { "id": "createevenmorerecipes:fuel_gas", "amount": 300 }
+  ],
+  "levels": [4, 7, 8]
 }
