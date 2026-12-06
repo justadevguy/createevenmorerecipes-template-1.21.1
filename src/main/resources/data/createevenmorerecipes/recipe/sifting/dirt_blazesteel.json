@@ -1,0 +1,78 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/dirt"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:blazesteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:wheat_seeds",
+      "chance": 0.28
+    },
+    {
+      "id": "minecraft:beetroot_seeds",
+      "chance": 0.28
+    },
+    {
+      "id": "minecraft:melon_seeds",
+      "chance": 0.28
+    },
+    {
+      "id": "minecraft:pumpkin_seeds",
+      "chance": 0.28
+    },
+    {
+      "id": "minecraft:oak_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:birch_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:spruce_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:jungle_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:acacia_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:dark_oak_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:cherry_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:mangrove_propagule",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.39
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.31
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.13
+    }
+  ],
+  "processing_time": 16
+}

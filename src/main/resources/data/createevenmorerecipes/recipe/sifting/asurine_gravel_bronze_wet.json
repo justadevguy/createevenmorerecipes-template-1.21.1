@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:asurine_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "create:zinc_nugget",
+      "count": 2,
+      "chance": 0.469
+    }
+  ],
+  "processing_time": 48
+}

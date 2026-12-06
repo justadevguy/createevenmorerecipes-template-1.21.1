@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:veridium_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:steel_mesh"
+  },
+  "results": [
+    {
+      "id": "create:copper_nugget",
+      "count": 2
+    }
+  ],
+  "processing_time": 36
+}

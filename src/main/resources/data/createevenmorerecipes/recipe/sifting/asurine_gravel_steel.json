@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:asurine_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:steel_mesh"
+  },
+  "results": [
+    {
+      "id": "create:zinc_nugget",
+      "count": 2,
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 36
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:blackstone"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "createevenmorerecipes:blackstone_gravel"
+    }
+  ]
+}

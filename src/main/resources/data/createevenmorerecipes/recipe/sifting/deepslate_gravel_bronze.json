@@ -1,0 +1,45 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:deepslate_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 2,
+      "chance": 0.65
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.15
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.06
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.045
+    },
+    {
+      "tag": "c:nuggets/silver",
+      "chance": 0.03
+    },
+    {
+      "tag": "c:nuggets/osmium",
+      "chance": 0.045
+    },
+    {
+      "tag": "c:nuggets/uranium",
+      "chance": 0.015
+    }
+  ],
+  "processing_time": 40
+}

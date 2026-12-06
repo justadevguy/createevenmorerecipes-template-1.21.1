@@ -1,0 +1,72 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:steel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 2,
+      "chance": 0.78
+    },
+    {
+      "id": "minecraft:sand",
+      "chance": 0.78
+    },
+    {
+      "id": "minecraft:wheat_seeds",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:beetroot_seeds",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:melon_seeds",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:pumpkin_seeds",
+      "chance": 0.11
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.18
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.17
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.2
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.075
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.075
+    }
+  ],
+  "processing_time": 30
+}

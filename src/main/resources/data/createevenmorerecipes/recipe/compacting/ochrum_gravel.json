@@ -38,7 +38,7 @@
       "item": "minecraft:clay_ball"
     },
     {
-      "item": "minecraft:blue_dye"
+      "item": "minecraft:yellow_dye"
     },
     {
       "type": "neoforge:single",
@@ -48,7 +48,8 @@
   ],
   "results": [
     {
-      "id": "create:asurine"
+      "id": "createevenmorerecipes:ochrum_gravel",
+      "count": 2
     }
   ]
 }

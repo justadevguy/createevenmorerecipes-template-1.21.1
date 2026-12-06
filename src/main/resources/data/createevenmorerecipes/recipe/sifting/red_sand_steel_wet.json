@@ -1,0 +1,49 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/red_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:steel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 2,
+      "chance": 0.84
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.14
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.07
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.32
+    }
+  ],
+  "processing_time": 30
+}
