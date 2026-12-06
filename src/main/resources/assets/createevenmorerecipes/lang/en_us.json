@@ -1689,6 +1689,8 @@
   "advancements.createevenmorerecipes.industry.cool_running.description": "Run a Combustion Engine with Coolant in its tank. Half again the power, none of the sweat",
   "advancements.createevenmorerecipes.industry.root.title": "Heavy Industry",
   "advancements.createevenmorerecipes.industry.root.description": "Get hold of an Industry part. The small stuff was a warm-up; now the factory gets a smokestack",
+  "advancements.createevenmorerecipes.fabrication.root.title": "Boilerplate Made Easy",
+  "advancements.createevenmorerecipes.fabrication.root.description": "Get hold of a Fabrication machine. Stop crafting shafts by the handful; let a press, a die and a little heat do the stamping",
   "block.createevenmorerecipes.pressure_forge": "Pressure Forge",
   "block.createevenmorerecipes.pressure_forge.tooltip.summary": "A forge that slams _Hardened Steel_ into _gears_ and _Blazesteel_ into _rods_. It only works on _Ultra_ heat.",
   "block.createevenmorerecipes.pressure_forge.tooltip.condition1": "When powered from the top, with an Ultra Extreme Blaze Burner directly below",

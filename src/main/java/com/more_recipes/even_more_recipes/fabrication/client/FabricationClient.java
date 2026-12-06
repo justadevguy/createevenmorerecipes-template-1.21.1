@@ -1,0 +1,31 @@
+package com.more_recipes.even_more_recipes.fabrication.client;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+/**
+ * Client side of the Fabrication update. Each machine adds ONE line per method (its own {@code <machine>/client/}
+ * class does the work), so parallel stages only add lines.
+ */
+public final class FabricationClient {
+
+    private FabricationClient() {}
+
+    /** From the client mod constructor: partial models must exist before models load. */
+    public static void init(IEventBus modEventBus) {
+        modEventBus.addListener(FabricationClient::registerRenderers);
+        modEventBus.addListener(FabricationClient::registerVisuals);
+        // stage hooks: one line per machine
+    }
+
+    /** Moving parts when Flywheel is off. */
+    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        // stage hooks: one line per machine
+    }
+
+    /** Flywheel visuals. */
+    private static void registerVisuals(FMLClientSetupEvent event) {
+        // stage hooks: one line per machine
+    }
+}

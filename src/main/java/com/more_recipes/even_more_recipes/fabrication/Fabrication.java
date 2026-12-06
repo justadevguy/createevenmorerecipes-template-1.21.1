@@ -1,0 +1,55 @@
+package com.more_recipes.even_more_recipes.fabrication;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
+
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The Fabrication update: one machine per metal tier that turns metal into boilerplate parts at better yields than
+ * crafting (Stamping Press, Extruder, Gear Hobber, Die Caster). This holder owns the hook points only; every machine
+ * gets its own sub-package with a sub-holder, hooked in with ONE line in each method below (and one in
+ * {@code client/FabricationClient}), as in the Industry. See {@code guide/systems/fabrication.md}.
+ */
+public final class Fabrication {
+
+    /** The Fabrication machines' Display Sources (lang {@code createevenmorerecipes.display_source.<id>.*}); bound in {@link #commonSetup}. */
+    public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+
+    private Fabrication() {}
+
+    /** Called from the mod constructor: loading the holders adds their blocks, items, block entities and recipe types. */
+    public static void init() {
+        // stage hooks: one line per machine
+    }
+
+    /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
+    public static void register(IEventBus modEventBus) {
+        DISPLAY_SOURCES.register(modEventBus);
+        // stage hooks: one line per machine
+    }
+
+    /** Common setup, inside {@code enqueueWork}: stress values, Display Sources, arm points. */
+    public static void commonSetup() {
+        // stage hooks: one line per machine
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // stage hooks: one line per machine
+    }
+
+    /** Creative tab entries (Create's base tab), in order, after the Industry's. */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        // stage hooks: one line per machine
+        return items;
+    }
+}

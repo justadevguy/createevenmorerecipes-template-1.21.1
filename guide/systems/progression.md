@@ -71,6 +71,7 @@ Steel is made in a superheated mixer. The Industry update adds:
 - **Compressed machines** are graded by sheet block: Bronze, Steel and Blazesteel. Each is built from its base machine, three sheet blocks, a Thermal Mechanism and two gears. The Compressed Parallel factory gauge needs four Blazesteel Sheet Blocks. See `guide/systems/compressed.md` and `guide/systems/parallel.md`.
 - **Network tier** adds the Smart Logistics Node, which has a route cost and smart filtering. The Dispatch Core is a later phase. See `guide/systems/network.md`.
 - **TaCZ automation** (needs TaCZ): the Mechanical Gunsmith, an ammo line (Mechanical Saw, then Sequenced Assembly into cartridge packs), and Deployers that load and fire guns. See `guide/systems/tacz.md`.
+- **Fabrication** (planned, stage 0 foundation built): one boilerplate-part machine per metal tier (Stamping Press early, Extruder with Bronze and Heated, Gear Hobber with Steel, Die Caster with Blazesteel and Ultra heat), each at a better yield than crafting and capped at 2.5x. See `guide/systems/fabrication.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
 ## Caveats

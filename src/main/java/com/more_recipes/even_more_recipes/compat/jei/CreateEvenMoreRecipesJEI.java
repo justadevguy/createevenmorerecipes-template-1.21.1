@@ -157,6 +157,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Industry stage 4: Salvager, Enchantment Extractor
         SalvagerJEI.addCategories(categories);
         ForgeJEI.addCategories(categories);
+        // Fabrication: Stamping Press, Extruder, Gear Hobber, Die Caster
+        FabricationJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -167,6 +169,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
         IndustryInfo.register(registration);
+        FabricationJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
@@ -178,6 +181,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         categories.forEach(c -> c.registerCatalysts(registration));
         WorkshopJEI.registerCatalysts(registration);
+        FabricationJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());
