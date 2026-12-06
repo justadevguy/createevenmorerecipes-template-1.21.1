@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:treated_planks"
+    },
+    {
+      "item": "createevenmorerecipes:treated_planks"
+    },
+    {
+      "item": "createevenmorerecipes:treated_planks"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:treated_slab"
+  }
+}

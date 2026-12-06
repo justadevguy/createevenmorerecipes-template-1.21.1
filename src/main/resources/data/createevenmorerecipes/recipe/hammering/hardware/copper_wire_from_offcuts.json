@@ -1,0 +1,39 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:copper_wire",
+      "count": 4
+    }
+  ],
+  "processing_time": 3
+}

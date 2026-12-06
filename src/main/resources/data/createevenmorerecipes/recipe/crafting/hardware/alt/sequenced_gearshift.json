@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:sequenced_gearshift"
+  }
+}

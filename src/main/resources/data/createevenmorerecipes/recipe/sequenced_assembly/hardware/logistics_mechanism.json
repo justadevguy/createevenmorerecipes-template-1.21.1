@@ -1,0 +1,107 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:precision_mechanism"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "chance": 120.0,
+      "id": "createevenmorerecipes:logistics_mechanism"
+    },
+    {
+      "chance": 10.0,
+      "id": "create:precision_mechanism"
+    },
+    {
+      "chance": 6.0,
+      "id": "create:electron_tube"
+    },
+    {
+      "chance": 4.0,
+      "id": "create:golden_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
+        },
+        {
+          "item": "create:electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
+        },
+        {
+          "tag": "c:plates/gold"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:copper_wire"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_logistics_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:copper_wire"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_logistics_mechanism"
+  }
+}
