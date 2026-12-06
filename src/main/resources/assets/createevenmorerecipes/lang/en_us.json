@@ -2192,5 +2192,18 @@
   "createevenmorerecipes.ponder.tag.industry": "Industry",
   "createevenmorerecipes.ponder.tag.industry.description": "Steel and Blazesteel machines which melt, distil, quench, salvage and forge",
   "createevenmorerecipes.ponder.tag.workshop": "Workshop",
-  "createevenmorerecipes.ponder.tag.workshop.description": "Early and mid-game machines which press, weave, sift, compost, fish, forge and bake"
+  "createevenmorerecipes.ponder.tag.workshop.description": "Early and mid-game machines which press, weave, sift, compost, fish, forge and bake",
+  "advancements.createevenmorerecipes.fabrication.extruder.title": "Squeeze Play",
+  "advancements.createevenmorerecipes.fabrication.extruder.description": "Place an Extruder. Shafts by the handful, if you keep it warm",
+  "advancements.createevenmorerecipes.fabrication.well_lubricated.title": "Well Lubricated",
+  "advancements.createevenmorerecipes.fabrication.well_lubricated.description": "Finish an extruding run with Gear Oil or Plant Oil in the Extruder's tank",
+  "createevenmorerecipes.recipe.extruding": "Extruding",
+  "createevenmorerecipes.recipe.extruding.heat": "Requires Heated",
+  "createevenmorerecipes.recipe.extruding.lubricant": "Gear Oil or Plant Oil: 12.5%% more items",
+  "createevenmorerecipes.extruder.needs_heat": "Needs a heater below",
+  "createevenmorerecipes.extruder.lubricated": "Lubricant: %s mB of %s",
+  "createevenmorerecipes.extruder.dry": "Not lubricated",
+  "createevenmorerecipes.extruder.any": "Making: whatever fits",
+  "createevenmorerecipes.extruder.making": "Making: %s",
+  "createevenmorerecipes.info.fabrication.extruder": "The Extruder squeezes metal into parts at twice what crafting gives: 8 Shafts from one Andesite Alloy instead of 4, 4 Iron, Bronze or Steel Rods from an ingot, 24 Iron Nails, 12 Bronze Rivets, 8 Steel Wire, Chains, Lightning Rods, Tripwire Hooks, Belt Connectors, Piston Extension Poles, Fluid Pipes from copper ingots, and 16 Iron, Bronze, Steel or Blazesteel Fluid Pipes from 8 pipes of the tier below and one ingot. It is turned from above (8 SU per RPM, a recipe's time is for 16 RPM) and needs a heater directly below: a Blaze Burner, Lava Heater or Extreme Blaze Burner that is at least Heated. Without heat it waits and uses nothing. Funnels, chutes, belts and arms fill the 3 input slots and empty the 4 output slots. When several recipes fit what is inside, the filter slot on its side picks the product; with no filter the first by name runs. Its tank takes Gear Oil or Plant Oil from a pipe and uses 1 mB per run. A lubricated run gives 12.5%% more items (the extras are rolled), and Gear Oil also makes it 1.25 times faster."
 }

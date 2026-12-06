@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:extruding",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:belt_connector"
+    }
+  ]
+}

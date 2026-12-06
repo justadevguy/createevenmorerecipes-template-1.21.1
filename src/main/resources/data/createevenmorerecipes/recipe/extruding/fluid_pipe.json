@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:extruding",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:fluid_pipe",
+      "count": 5
+    }
+  ]
+}

@@ -54,6 +54,9 @@ DATA = ROOT / "src/main/resources/data"
 CAP = F(5, 2)                 # no part from any machine is cheaper than 1/2.5 of its baseline
 WINDOW = F(9, 10)             # the picked ratio is at least this fraction of the target
 MAX_BATCH = 64
+#: Expected output multiplier of a machine's bonus (the Extruder's lubrication gives 12.5% more items), counted against
+#: the cap by check_ratios: 2x x 1.125 = 2.25x.
+BONUS = {"extruding": F(9, 8)}
 #: Directories (under recipe/) of recipes this script writes besides the machine dirs (Offcut recipes, from stage 1).
 EXTRA_OWNED_DIRS = []
 
@@ -93,6 +96,32 @@ DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap
 MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
 #   STAMPING.parts += [Part(out="create:metal_bracket", inputs={...}, extra={"die": "createevenmorerecipes:plate_die"}), ...]
+
+
+# --- Extruder (Bronze, stage 3): 2x; the Extruder adds 12.5% more items when lubricated (2.25x, under the 2.5x cap).
+# One unit of `inputs` per batch; `processing_time` is in ticks at 16 RPM. Tiered pipes: crafting is 8 lower pipes + 1
+# sheet for 8, so 8 lower pipes + 1 ingot (the same 9 nuggets) give 16 here.
+_EX = {"processing_time": 80}
+_T = "createevenmorerecipes:"
+EXTRUDING.parts += [
+    Part("create:shaft", {"create:andesite_alloy": 1}, extra=_EX),
+    Part("create:piston_extension_pole", {"create:andesite_alloy": 1}, nonmetal={"#minecraft:planks": F(1, 4)}, extra=_EX),
+    Part("create:fluid_pipe", {"minecraft:copper_ingot": 1}, extra=_EX),
+    Part(_T + "iron_fluid_pipe", {"create:fluid_pipe": 8, "minecraft:iron_ingot": 1}, extra=_EX),
+    Part(_T + "bronze_fluid_pipe", {_T + "iron_fluid_pipe": 8, "#c:ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_fluid_pipe", {_T + "bronze_fluid_pipe": 8, "#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "blazesteel_fluid_pipe", {_T + "steel_fluid_pipe": 8, "#c:ingots/blazesteel": 1}, extra=_EX),
+    Part(_T + "iron_rod", {"minecraft:iron_ingot": 1}, extra=_EX),
+    Part(_T + "bronze_rod", {"#c:ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_rod", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "steel_wire", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "iron_nails", {"minecraft:iron_ingot": 1}, extra=_EX),
+    Part(_T + "bronze_rivets", {"#c:ingots/bronze": 1}, extra=_EX),
+    Part("minecraft:chain", {"minecraft:iron_ingot": 1}, extra=_EX),
+    Part("minecraft:lightning_rod", {"minecraft:copper_ingot": 1}, extra=_EX),
+    Part("minecraft:tripwire_hook", {"minecraft:iron_ingot": 1}, nonmetal={"minecraft:stick": F(1, 2), "#minecraft:planks": F(1, 2)}, extra=_EX),
+    Part("create:belt_connector", {"minecraft:dried_kelp": 1}, extra=_EX),
+]
 
 
 # --- ingredient helpers ----------------------------------------------------------------------------------------------
@@ -238,6 +267,7 @@ def check_ratios(errors):
             per = r.total / r.out
             cost = _measure(per, use_metal)
             ratio = cb / cost if cost > 0 else F(10 ** 6)
+            ratio *= BONUS.get(r.kind, 1)
             rows.append((item, r.kind, r.source, ratio))
             if ratio > CAP:
                 errors.append("ratio %.3f > 2.5: %s (%s)" % (float(ratio), item, r.source))

@@ -1,0 +1,217 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ram": "createevenmorerecipes:block/extruder/ram",
+    "casing": "createevenmorerecipes:block/extruder/casing",
+    "particle": "createevenmorerecipes:block/extruder/casing"
+  },
+  "elements": [
+    {
+      "name": "head",
+      "from": [
+        5.25,
+        9,
+        5.25
+      ],
+      "to": [
+        10.75,
+        11,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.25,
+            5,
+            10.75,
+            7
+          ],
+          "texture": "#ram"
+        },
+        "east": {
+          "uv": [
+            5.25,
+            5,
+            10.75,
+            7
+          ],
+          "texture": "#ram"
+        },
+        "south": {
+          "uv": [
+            5.25,
+            5,
+            10.75,
+            7
+          ],
+          "texture": "#ram"
+        },
+        "west": {
+          "uv": [
+            5.25,
+            5,
+            10.75,
+            7
+          ],
+          "texture": "#ram"
+        },
+        "up": {
+          "uv": [
+            5.25,
+            5.25,
+            10.75,
+            10.75
+          ],
+          "texture": "#ram"
+        },
+        "down": {
+          "uv": [
+            5.25,
+            5.25,
+            10.75,
+            10.75
+          ],
+          "texture": "#ram"
+        }
+      }
+    },
+    {
+      "name": "stem_w",
+      "from": [
+        5.75,
+        11,
+        7
+      ],
+      "to": [
+        7.25,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.75,
+            2,
+            10.25,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "east": {
+          "uv": [
+            7,
+            2,
+            9,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "south": {
+          "uv": [
+            5.75,
+            2,
+            7.25,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "west": {
+          "uv": [
+            7,
+            2,
+            9,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "up": {
+          "uv": [
+            5.75,
+            7,
+            7.25,
+            9
+          ],
+          "texture": "#ram"
+        },
+        "down": {
+          "uv": [
+            5.75,
+            7,
+            7.25,
+            9
+          ],
+          "texture": "#ram"
+        }
+      }
+    },
+    {
+      "name": "stem_e",
+      "from": [
+        8.75,
+        11,
+        7
+      ],
+      "to": [
+        10.25,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.75,
+            2,
+            7.25,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "east": {
+          "uv": [
+            7,
+            2,
+            9,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "south": {
+          "uv": [
+            8.75,
+            2,
+            10.25,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "west": {
+          "uv": [
+            7,
+            2,
+            9,
+            5
+          ],
+          "texture": "#ram"
+        },
+        "up": {
+          "uv": [
+            8.75,
+            7,
+            10.25,
+            9
+          ],
+          "texture": "#ram"
+        },
+        "down": {
+          "uv": [
+            8.75,
+            7,
+            10.25,
+            9
+          ],
+          "texture": "#ram"
+        }
+      }
+    }
+  ]
+}

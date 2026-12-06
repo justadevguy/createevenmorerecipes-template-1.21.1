@@ -20,11 +20,14 @@ public final class FabricationJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // stage hooks: one line per machine (a category per recipe type)
+        categories.add(ExtrudingCategory.create());
     }
 
     /** Info pages and extra recipes. */
     static void registerRecipes(IRecipeRegistration registration) {
         // stage hooks: one line per machine (info pages; the Part Yields category in the last stage)
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.EXTRUDER.stack(),
+            net.minecraft.network.chat.Component.translatable("createevenmorerecipes.info.fabrication.extruder"));
     }
 
     /** Fabrication machines as catalysts on Create's own pages. */

@@ -17,6 +17,7 @@ public final class FabricationClient {
         modEventBus.addListener(FabricationClient::registerRenderers);
         modEventBus.addListener(FabricationClient::registerVisuals);
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.extruder.client.ExtruderClient.init(modEventBus);
     }
 
     /** Moving parts when Flywheel is off. */
