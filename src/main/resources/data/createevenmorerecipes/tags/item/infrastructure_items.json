@@ -3,6 +3,10 @@
     "createevenmorerecipes:bronze_casing",
     "createevenmorerecipes:bronze_encased_shaft",
     "createevenmorerecipes:bronze_encased_cogwheel",
-    "createevenmorerecipes:bronze_encased_large_cogwheel"
+    "createevenmorerecipes:bronze_encased_large_cogwheel",
+    "createevenmorerecipes:faucet",
+    "createevenmorerecipes:sprinkler",
+    "createevenmorerecipes:steel_sprinkler",
+    "createevenmorerecipes:fire_hydrant"
   ]
 }

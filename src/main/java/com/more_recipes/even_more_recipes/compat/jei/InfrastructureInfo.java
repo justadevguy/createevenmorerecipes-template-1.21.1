@@ -17,6 +17,14 @@ final class InfrastructureInfo {
         // I2 Fluid Instruments
 
         // I3 Water Devices
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.FAUCET_ITEM.toStack(),
+            net.minecraft.network.chat.Component.translatable(KEY + "faucet"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.SPRINKLER_ITEM.toStack(),
+            net.minecraft.network.chat.Component.translatable(KEY + "sprinkler"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.STEEL_SPRINKLER_ITEM.toStack(),
+            net.minecraft.network.chat.Component.translatable(KEY + "steel_sprinkler"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.FIRE_HYDRANT_ITEM.toStack(),
+            net.minecraft.network.chat.Component.translatable(KEY + "fire_hydrant"));
 
         // I4 Signals
 

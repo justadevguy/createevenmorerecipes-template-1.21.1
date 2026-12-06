@@ -277,6 +277,10 @@
     "createevenmorerecipes:blast_furnace_controller",
     "createevenmorerecipes:compressed_blast_furnace_controller",
     "createevenmorerecipes:blast_furnace_tuyere",
-    "createevenmorerecipes:blast_furnace_tap"
+    "createevenmorerecipes:blast_furnace_tap",
+    "createevenmorerecipes:faucet",
+    "createevenmorerecipes:sprinkler",
+    "createevenmorerecipes:steel_sprinkler",
+    "createevenmorerecipes:fire_hydrant"
   ]
 }
