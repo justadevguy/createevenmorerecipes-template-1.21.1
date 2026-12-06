@@ -206,3 +206,4 @@ A third Item Vacuum tier: `galvanized_item_vacuum`. Replace the vacuum's `brass`
 
 ### FR21 Ponder and Advancements - planned
 Ponder scenes for the machines, the advancement tree tidied (andesite -> copper -> zinc -> brass branches), `guide/systems/progression.md` (a Stage 1.5 section), CLAUDE.md row, `thermal.md` gate list (the four Compressed machines contain a Thermal Mechanism already).
+Ponder (Andesite group, `frontier/ponder/scenes/AndesiteScenes`, helpers `AndesiteSceneKit`, structures `tools/ponder/frontier_andesite.py`): `frontier/andesite_mechanism` (hand craft vs sequenced assembly line, gating), `frontier/jaw_crusher` (+ Compressed), `frontier/debarking` (Debarker, Bark, Bark Mulch), `frontier/tanning_vat`, `frontier/pottery_kiln` (+ Compressed); Horse Gin's scene is added with FR5.
