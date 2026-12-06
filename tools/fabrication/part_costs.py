@@ -49,7 +49,7 @@ MODID = "createevenmorerecipes"
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 
 METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazesteel", "netherite")
-FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting", "coiling")
+FAB_DIRS = ("stamping", "extruding", "sand_casting", "hobbing", "die_casting", "coiling")
 #: Recipe types (dirs) a part can be made by besides crafting, read from JSON.
 ROUTE_DIRS = ("hammering",) + FAB_DIRS
 #: Hand "hardware" alternatives (tools/hardware/gen_hardware_recipes.py): a recipe file under a dir named `hardware` of a
@@ -132,7 +132,12 @@ def _metal(name, nugget, ids):
 _metal("iron", IRON_N, {"minecraft:iron_nugget": 1, "minecraft:iron_ingot": 9, "create:iron_sheet": 9,
                         "minecraft:iron_block": 81, "createevenmorerecipes:iron_sheet_block": 81,
                         "createevenmorerecipes:iron_offcuts": 1, "create:andesite_alloy": 1,
-                        "create:andesite_alloy_block": 9})
+                        "create:andesite_alloy_block": 9,
+                        # Cast Iron (Foundry update) is priced as iron, nugget for nugget: the Blast Furnace makes it only
+                        # from iron ingots (1 ingot -> 1 cast iron ingot) and the coke and flux it also burns carry no
+                        # metal in this model, so nothing here may turn Cast Iron into more iron than went in.
+                        "createevenmorerecipes:cast_iron_nugget": 1, "createevenmorerecipes:cast_iron_ingot": 9,
+                        "createevenmorerecipes:cast_iron_sheet": 9, "createevenmorerecipes:cast_iron_sheet_block": 81})
 _metal("gold", GOLD_N, {"minecraft:gold_nugget": 1, "minecraft:gold_ingot": 9, "create:golden_sheet": 9,
                         "minecraft:gold_block": 81, "createevenmorerecipes:gold_sheet_block": 81,
                         "createevenmorerecipes:gold_offcuts": 1})
@@ -157,12 +162,12 @@ BASE["minecraft:netherite_ingot"] = NETHERITE_N * 9 + GOLD_N * 36
 BASE["minecraft:netherite_scrap"] = NETHERITE_N * F(9, 4)
 
 #: metal -> (nugget vector, ids of this metal's gear/rod tags) for tag resolution
-METAL_NUGGET = {"iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "brass": BRASS_N,
+METAL_NUGGET = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "brass": BRASS_N,
                 "bronze": BRONZE_N, "steel": STEEL_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
 TAG_UNITS = {"ingots": 9, "plates": 9, "nuggets": 1, "storage_blocks": 81}
 
 #: Molten fluids: id suffix -> nugget vector. 10 mB = 1 nugget.
-MOLTEN = {"iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "bronze": BRONZE_N, "steel": STEEL_N,
+MOLTEN = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "bronze": BRONZE_N, "steel": STEEL_N,
           "netherite": NETHERITE_N}
 
 #: Items that are not metal and not a part: ingredients that carry no metal cost. Every ingredient id written in
@@ -204,6 +209,12 @@ PLANK, STICK, KELP, REDSTONE = "minecraft:planks", "minecraft:stick", "minecraft
 # ---- Hardware: early crafting for Iron Nails and the Iron Gear (same cost as the Trip Hammer recipes) ------------
 craft("createevenmorerecipes:iron_nails", 4, {IN: 3}, note="Hardware early crafting: 3 iron nuggets -> 4")
 craft("createevenmorerecipes:iron_gear", 1, {ISH: 2}, note="Hardware early crafting: 2 iron sheets -> 1")
+
+# ---- Foundry: Cast Iron parts. The Cast Iron Gear has NO crafting recipe (the Sand Caster is its only source), so its
+# baseline is priced like the Iron Gear (2 sheets -> 1), which makes the Sand Caster's ratio exact by construction.
+CIS = "createevenmorerecipes:cast_iron_sheet"
+craft("createevenmorerecipes:cast_iron_gear", 1, {CIS: 2}, kind="priced", note="no recipe: priced like the Iron Gear, 2 sheets")
+craft("createevenmorerecipes:cast_iron_flange", 3, {CIS: 2, IN: 1}, note="Foundry crafting: 2 cast iron sheets + 1 iron nugget -> 3")
 
 # ---- Create: shafts, gears, casings, kinetic parts -------------------------------------------------------------
 craft(SHAFT, 8, {AA: 2}, note="Create crafting: 4 per alloy")

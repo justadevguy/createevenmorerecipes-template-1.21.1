@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Fabrication update: one machine per metal tier that turns metal into boilerplate parts at better yields than
- * crafting (Stamping Press, Extruder, Gear Hobber, Die Caster). This holder owns the hook points only; every machine
+ * crafting (Stamping Press, Extruder, Sand Caster, Gear Hobber, Die Caster). This holder owns the hook points only; every machine
  * gets its own sub-package with a sub-holder, hooked in with ONE line in each method below (and one in
  * {@code client/FabricationClient}), as in the Industry. See {@code guide/systems/fabrication.md}.
  */
@@ -34,6 +34,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.init();
         DieCasters.init();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.init();
+        com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.init();
         FabricationDisplaySources.init();
     }
 
@@ -51,6 +52,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.commonSetup();
         DieCasters.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.commonSetup();
+        com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.commonSetup();
         FabricationDisplaySources.commonSetup();
     }
 
@@ -60,6 +62,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.registerCapabilities(event);
         DieCasters.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order, after the Industry's. */
@@ -70,6 +73,7 @@ public final class Fabrication {
         items.addAll(com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.tabItems());
         items.addAll(DieCasters.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.tabItems());
         return items;
     }
 }

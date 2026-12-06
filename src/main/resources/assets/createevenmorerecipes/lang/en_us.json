@@ -2897,5 +2897,17 @@
   "createevenmorerecipes.temperature.warm": "Warm",
   "createevenmorerecipes.temperature.hot": "Hot",
   "createevenmorerecipes.temperature.blasting": "Blasting",
-  "createevenmorerecipes.temperature.white_hot": "White-hot"
+  "createevenmorerecipes.temperature.white_hot": "White-hot",
+  "block.createevenmorerecipes.sand_caster": "Sand Caster",
+  "block.createevenmorerecipes.sand_caster.tooltip.summary": "Pours molten _Cast Iron_ or _Steel_ into a sand mould and breaks out _gears_, _flanges_, _cogwheels_ and more, about _2.1 times_ what crafting gives.",
+  "block.createevenmorerecipes.sand_caster.tooltip.condition1": "When powered from the top, with a Heated burner, Lava Heater, Heat Exchanger or Coke Firebox directly below",
+  "block.createevenmorerecipes.sand_caster.tooltip.behaviour1": "Takes molten metal by pipe, items and _Casting Sand_ from funnels, belts or arms. Every cast uses _1 Casting Sand_. Set the _filter_ to pick the part when the inputs can make several.",
+  "createevenmorerecipes.recipe.sand_casting": "Sand Casting",
+  "createevenmorerecipes.recipe.sand_casting.heat": "Requires Heated",
+  "createevenmorerecipes.sand_caster.needs_heat": "Needs a heater below",
+  "createevenmorerecipes.sand_caster.sand": "Casting Sand: %s",
+  "createevenmorerecipes.sand_caster.any": "Making: whatever fits",
+  "createevenmorerecipes.sand_caster.making": "Making: %s",
+  "createevenmorerecipes.display_source.fabrication_machine.sand": "Sand: %s",
+  "createevenmorerecipes.info.fabrication.sand_caster": "The Sand Caster is turned from above (12 SU per RPM, 16 RPM for full speed) and needs Heated or hotter directly below: a Blaze Burner, Lava Heater, Heat Exchanger or Coke Firebox. Without a heater it waits and uses nothing, and a Lava Heater or Firebox burns only while it has work. A 2,000 mB tank takes molten Cast Iron or Steel, and a separate slot takes Casting Sand: every cast uses 1, the mould is broken to get the parts out. It casts at 2.1 times what crafting gives: 21 Cast Iron Gears from 1,800 mB of molten Cast Iron (the only way to make them), 6 Cast Iron Flanges from 190 mB, 8 Cogwheels or Large Cogwheels from 10 mB and a stack of planks for the pattern, a Cauldron from 300 mB, and 21 Steel Gears from 1,800 mB of molten Steel or 2 Steel Casings from 90 mB and an Andesite Alloy. The filter on a side face picks the part when the inputs can make several."
 }

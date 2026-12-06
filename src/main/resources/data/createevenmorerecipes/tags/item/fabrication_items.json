@@ -14,6 +14,7 @@
     "createevenmorerecipes:gear_hobber",
     "#createevenmorerecipes:hobs",
     "createevenmorerecipes:die_caster",
-    "createevenmorerecipes:extruder"
+    "createevenmorerecipes:extruder",
+    "createevenmorerecipes:sand_caster"
   ]
 }

@@ -1,0 +1,217 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ladle": "createevenmorerecipes:block/sand_caster/ladle",
+    "melt": "createevenmorerecipes:block/sand_caster/melt",
+    "particle": "createevenmorerecipes:block/sand_caster/casing"
+  },
+  "elements": [
+    {
+      "name": "bowl",
+      "from": [
+        10,
+        11.5,
+        5.5
+      ],
+      "to": [
+        13.5,
+        13.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            2.5,
+            6,
+            4.5
+          ],
+          "texture": "#ladle"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            2.5,
+            10.5,
+            4.5
+          ],
+          "texture": "#ladle"
+        },
+        "south": {
+          "uv": [
+            10,
+            2.5,
+            13.5,
+            4.5
+          ],
+          "texture": "#ladle"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            2.5,
+            10.5,
+            4.5
+          ],
+          "texture": "#ladle"
+        },
+        "up": {
+          "uv": [
+            10,
+            5.5,
+            13.5,
+            10.5
+          ],
+          "texture": "#melt"
+        },
+        "down": {
+          "uv": [
+            10,
+            5.5,
+            13.5,
+            10.5
+          ],
+          "texture": "#ladle"
+        }
+      }
+    },
+    {
+      "name": "arm",
+      "from": [
+        9.5,
+        12.5,
+        7.25
+      ],
+      "to": [
+        10,
+        13.5,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2.5,
+            6.5,
+            3.5
+          ],
+          "texture": "#ladle"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            2.5,
+            8.75,
+            3.5
+          ],
+          "texture": "#ladle"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            2.5,
+            10,
+            3.5
+          ],
+          "texture": "#ladle"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            2.5,
+            8.75,
+            3.5
+          ],
+          "texture": "#ladle"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            7.25,
+            10,
+            8.75
+          ],
+          "texture": "#ladle"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            7.25,
+            10,
+            8.75
+          ],
+          "texture": "#ladle"
+        }
+      }
+    },
+    {
+      "name": "grip",
+      "from": [
+        8,
+        13,
+        7.5
+      ],
+      "to": [
+        10,
+        14,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2,
+            8,
+            3
+          ],
+          "texture": "#ladle"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            3
+          ],
+          "texture": "#ladle"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            3
+          ],
+          "texture": "#ladle"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            3
+          ],
+          "texture": "#ladle"
+        },
+        "up": {
+          "uv": [
+            8,
+            7.5,
+            10,
+            8.5
+          ],
+          "texture": "#ladle"
+        },
+        "down": {
+          "uv": [
+            8,
+            7.5,
+            10,
+            8.5
+          ],
+          "texture": "#ladle"
+        }
+      }
+    }
+  ]
+}

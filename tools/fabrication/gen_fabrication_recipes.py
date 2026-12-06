@@ -7,7 +7,7 @@ Usage (from the repo root, stdlib only):
     python3 tools/fabrication/gen_fabrication_recipes.py --yields   # also print the part / yield table
     python3 tools/fabrication/gen_fabrication_recipes.py --selftest # test the batch picker on sample parts, write nothing
 
-Owns `recipe/{stamping,extruding,hobbing,die_casting,coiling}/` (and, from the Stamping stage, the Offcut recipes; list them
+Owns `recipe/{stamping,extruding,sand_casting,hobbing,die_casting,coiling}/` (and, from the Stamping stage, the Offcut recipes; list them
 in EXTRA_OWNED_DIRS): never hand-edit them. A run rewrites every file it owns and deletes stale ones, so `git status`
 stays clean when nothing changed. `tools/gen_salvage_recipes.py` prices its returns from `part_costs.cheapest`, which
 READS the recipes this script writes: run THIS script first, then the salvage script, then this one again if the
@@ -27,7 +27,7 @@ inputs instead.
 
 Checks (a violation prints a line and exits 1):
   1. every Fabrication recipe's ratio against the part's baseline is at most its machine's target (Stamping 1.5,
-     Extruder 2, Hobber 2.25, Die Caster 2.5) and with the machine's bonus (Extruder lubrication) at most 2.5 (the hard
+     Extruder 2, Sand Caster 2.1, Hobber 2.25, Die Caster 2.5) and with the machine's bonus (Extruder lubrication) at most 2.5 (the hard
      cap, offcuts and any other metal returned included);
   2. no loops: for EVERY recipe in this mod's data dir that takes a costed part (any part in `part_costs`) and returns
      metal (nuggets, ingots, sheets, blocks, scrap, offcuts, molten metal), the metal returned (expected value) is
@@ -55,7 +55,7 @@ RECIPES = pc.RECIPES
 DATA = ROOT / "src/main/resources/data"
 #: The Part Yields JEI category reads this on the client; this script owns it (never hand-edit).
 YIELDS_JSON = ROOT / "src/main/resources/assets/createevenmorerecipes/fabrication/yields.json"
-MACHINE_IDS = {"stamping": "stamping_press", "extruding": "extruder", "hobbing": "gear_hobber", "die_casting": "die_caster", "coiling": "coil_winder"}
+MACHINE_IDS = {"stamping": "stamping_press", "extruding": "extruder", "sand_casting": "sand_caster", "hobbing": "gear_hobber", "die_casting": "die_caster", "coiling": "coil_winder"}
 #: Crafting-table stand-ins in `part_costs.CRAFT` that are tags (or not real items) in game.
 BASELINE_TAGS = {"minecraft:planks": "minecraft:planks", "minecraft:log": "minecraft:logs", "minecraft:wool": "minecraft:wool",
                  "minecraft:obsidian_sheet": "c:plates/obsidian"}
@@ -92,6 +92,8 @@ class Part:
     offcut: tuple = None                       # (offcut item id, chance per run) added as an extra result
     extra: dict = field(default_factory=dict)  # machine-specific JSON keys (die, filter, processing_time, ...)
     target: F = None                           # overrides the machine's target ratio (never above CAP)
+    flask: dict = field(default_factory=dict)  # Sand Caster: {item id: count} used ONCE per run whatever the batch (Casting Sand); never priced
+    batch: int = 0                             # a fixed batch k (0 = let the batch picker choose)
 
     def file_name(self):
         return self.name or self.out.split(":")[1]
@@ -103,6 +105,7 @@ class Machine:
     target: F                                  # the tier's target ratio
     parts: list = field(default_factory=list)
     max_inputs: int = 0                        # most item ingredient entries a recipe may have (0 = no limit; Stamping: 9)
+    window: F = WINDOW                         # the picked ratio is at least this fraction of the target
 
     @property
     def type(self):
@@ -112,6 +115,7 @@ class Machine:
 # --- the tables: one per machine, filled by the machine's stage ------------------------------------------------------
 STAMPING = Machine("stamping", F(3, 2), max_inputs=9)        # Iron: Stamping Press (+ Parallel, Routed)
 EXTRUDING = Machine("extruding", F(2))         # Bronze: Extruder (lubrication adds expected +12.5% on top, not in the recipe)
+SAND_CASTING = Machine("sand_casting", F(21, 10), window=F(19, 20))  # Cast Iron: Sand Caster (molten Cast Iron / Steel + 1 Casting Sand per run)
 HOBBING = Machine("hobbing", F(9, 4))          # Steel: Gear Hobber
 DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap)
 COILING = Machine("coiling", F(2))             # Hardware: Coil Winder (wire and springs)
@@ -154,7 +158,7 @@ DIE_CASTING.parts += [
     Part("minecraft:lantern", {}, nonmetal={"minecraft:torch": 1}, fluid=(_MI, 80)),
     Part("minecraft:soul_lantern", {}, nonmetal={"minecraft:soul_torch": 1}, fluid=(_MI, 80)),
 ]
-MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING, COILING]
+MACHINES = [STAMPING, EXTRUDING, SAND_CASTING, HOBBING, DIE_CASTING, COILING]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
 #   STAMPING.parts += [Part(out="create:metal_bracket", inputs={...}, extra={"die": "createevenmorerecipes:plate_die"}), ...]
 
@@ -260,6 +264,28 @@ EXTRUDING.parts += [
 ]
 
 
+# --- Sand Caster (Foundry, Cast Iron tier): molten Cast Iron / Steel + 1 Casting Sand per run -> parts at 2.1x ---------------
+# `fluid` = (molten fluid, mB per UNIT of the batch); `nonmetal` is per PART made; `flask` is used once per run and is
+# never priced (Casting Sand carries no metal). Cast Iron is priced as iron (part_costs), the Cast Iron Gear's baseline as
+# the Iron Gear's (2 sheets), so the Gear is exactly 2.1x by construction: 1800 mB (20 x 90) -> 21 gears. Parts only: no
+# ingot, nugget, sheet or block, no mechanism, nothing Thermal-gated that does not contain Cast Iron. Processing time is
+# in ticks at 16 RPM.
+_MCI = "createevenmorerecipes:molten_cast_iron"
+_SAND = {"createevenmorerecipes:casting_sand": 1}
+_SC = {"processing_time": 100}
+SAND_CASTING.parts += [
+    Part(_T + "cast_iron_gear", {}, fluid=(_MCI, 90), flask=_SAND, batch=20, extra=_SC),
+    Part(_T + "cast_iron_flange", {}, fluid=(_MCI, 10), flask=_SAND, extra=_SC),
+    # Wooden patterns: the planks are the pattern wood, one per cogwheel / two per large cogwheel as in crafting.
+    Part("create:cogwheel", {}, nonmetal={"#minecraft:planks": 1}, fluid=(_MCI, 10), flask=_SAND, extra=_SC),
+    Part("create:large_cogwheel", {}, nonmetal={"#minecraft:planks": 2}, fluid=(_MCI, 10), flask=_SAND, extra=_SC),
+    Part("minecraft:cauldron", {}, fluid=(_MCI, 10), flask=_SAND, extra=_SC),
+    Part(_T + "steel_gear", {}, fluid=(_MS, 90), flask=_SAND, batch=20, extra=_SC),
+    # Steel Casing: an Andesite Alloy (the casing's Andesite Casing without its wood, as in the Die Caster) + molten Steel.
+    Part(_T + "steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90), flask=_SAND, extra=_SC),
+]
+
+
 # --- Coil Winder (Hardware): wire and springs at 2x; `processing_time` in ticks at 16 RPM ---------------------------------
 COILING.parts += [
     Part(_T + "copper_wire", {"#c:ingots/copper": 1}, extra={"processing_time": 80}),
@@ -309,7 +335,7 @@ def _measure(v, use_metal):
     return v.total() if use_metal else v.misc_total()
 
 
-def pick_batch(part, target, max_inputs=0):
+def pick_batch(part, target, max_inputs=0, window=WINDOW):
     """(k, n, ratio): the smallest batch k of unit inputs whose ratio is <= target and within 10% of it. With
     `max_inputs` (the machine's ingredient entry limit) only batches that fit are tried; when none is within 10% the best
     one is used if it is at least 80% of the target (a warning says so), else the part cannot be made."""
@@ -326,7 +352,7 @@ def pick_batch(part, target, max_inputs=0):
     units = sum(part.inputs.values())
     limit = MAX_BATCH if not max_inputs else min(MAX_BATCH, int(max_inputs // units))
     assert limit >= 1, "%s: one unit already has more than %d ingredient entries" % (part.out, max_inputs)
-    for k in range(1, limit + 1):
+    for k in ([part.batch] if part.batch else range(1, limit + 1)):
         cost = k * u - ret                    # what one run costs after the expected offcut
         if cost <= 0:
             continue
@@ -334,7 +360,7 @@ def pick_batch(part, target, max_inputs=0):
         if n < 1:
             continue
         ratio = n * cb / cost
-        if ratio >= target * WINDOW:
+        if ratio >= target * window or part.batch:
             return k, n, ratio
         if best is None or ratio > best[2]:
             best = (k, n, ratio)
@@ -362,6 +388,8 @@ def recipe_json(machine, part, k, n):
         assert not part.supply, "%s: supply is for the Stamping Press" % part.out
         for key, per_part in part.nonmetal.items():
             ingredients += [ing_json(key)] * math.ceil(F(per_part) * n)
+    for key, count in part.flask.items():
+        ingredients += [ing_json(key)] * int(count)
     results = [{"id": part.out, "count": n} if n != 1 else {"id": part.out}]
     if part.offcut:
         results.append({"id": part.offcut[0], "chance": float(part.offcut[1])})
@@ -400,7 +428,7 @@ def write_all():
     for machine in MACHINES:
         names = set()
         for part in machine.parts:
-            k, n, ratio = pick_batch(part, part.target or machine.target, machine.max_inputs)
+            k, n, ratio = pick_batch(part, part.target or machine.target, machine.max_inputs, machine.window)
             name = part.file_name()
             assert name not in names, "%s: duplicate recipe name %s" % (machine.dir, name)
             names.add(name)

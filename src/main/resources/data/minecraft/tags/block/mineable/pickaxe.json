@@ -217,6 +217,7 @@
     "createevenmorerecipes:parallel_stamping_press",
     "createevenmorerecipes:routed_stamping_press",
     "createevenmorerecipes:extruder",
+    "createevenmorerecipes:sand_caster",
     "createevenmorerecipes:gear_hobber",
     "createevenmorerecipes:die_caster",
     "createevenmorerecipes:coil_winder",
