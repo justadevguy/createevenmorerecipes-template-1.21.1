@@ -46,6 +46,7 @@
     "createevenmorerecipes:galvanized_gutter",
     "createevenmorerecipes:galvanized_duct",
     "createevenmorerecipes:galvanized_lamp",
-    "createevenmorerecipes:brass_lathe"
+    "createevenmorerecipes:brass_lathe",
+    "createevenmorerecipes:galvanized_item_vacuum"
   ]
 }

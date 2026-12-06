@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    " V ",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/galvanized_iron"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "V": {
+      "item": "createevenmorerecipes:brass_item_vacuum"
+    },
+    "C": {
+      "item": "createevenmorerecipes:galvanized_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:galvanized_item_vacuum"
+  }
+}

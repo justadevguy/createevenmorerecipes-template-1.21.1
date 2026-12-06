@@ -3529,5 +3529,14 @@
   "block.createevenmorerecipes.brass_lathe.tooltip.behaviour2": "It _stalls_ until there is room: pull the results out with an empty hand, funnels or arms.",
   "createevenmorerecipes.recipe.turning": "Turning",
   "advancements.createevenmorerecipes.frontier.brass_lathe.title": "Turn of Phrase",
-  "advancements.createevenmorerecipes.frontier.brass_lathe.description": "Place a Brass Lathe and spin a log into a pile of sticks"
+  "advancements.createevenmorerecipes.frontier.brass_lathe.description": "Place a Brass Lathe and spin a log into a pile of sticks",
+  "block.createevenmorerecipes.galvanized_item_vacuum": "Galvanized Item Vacuum",
+  "block.createevenmorerecipes.galvanized_item_vacuum.tooltip.summary": "A _Brass Item Vacuum_ with a longer reach and an _18 slot_ buffer. Its _filter_ decides what it collects.",
+  "block.createevenmorerecipes.galvanized_item_vacuum.tooltip.condition1": "When powered from below",
+  "block.createevenmorerecipes.galvanized_item_vacuum.tooltip.behaviour1": "Pulls in everything within a sphere, _3 blocks_ wide at 16 RPM up to _12 blocks_ at 256 RPM, and takes up to _8 stacks_ per tick. Takes _6 SU_ per RPM.",
+  "block.createevenmorerecipes.galvanized_item_vacuum.tooltip.condition2": "When a filter is set on top",
+  "block.createevenmorerecipes.galvanized_item_vacuum.tooltip.behaviour2": "Only matching items are pulled in; an empty filter takes everything. Experience is always collected.",
+  "createevenmorerecipes.info.workshop.galvanized_item_vacuum": "The third Item Vacuum tier: a Brass Item Vacuum with a bigger sphere and buffer. The radius is 3 blocks at 16 RPM and grows with speed to 12 blocks at 256 RPM (nothing below 8 RPM). It swallows up to 8 whole stacks per tick into an 18 slot buffer, and has a filter slot on top (any Create filter): only matching items are pulled in, an empty filter takes everything, experience is always collected (3 points per Nugget of Experience). 6 SU per RPM.",
+  "advancements.createevenmorerecipes.frontier.galvanized_vacuum.title": "Wide Load",
+  "advancements.createevenmorerecipes.frontier.galvanized_vacuum.description": "Get a Galvanized Item Vacuum: a long reach, an 18 slot buffer and a filter, so the loot comes to you"
 }

@@ -18,20 +18,20 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The Andesite and Brass Item Vacuum (see {@link ItemVacuumBlockEntity}): a kinetic block turned by a shaft from
+ * The Andesite, Brass and Galvanized Item Vacuum (see {@link ItemVacuumBlockEntity}): a kinetic block turned by a shaft from
  * below, like the Millstone. An empty-handed click empties its buffer into the player's inventory.
  */
 public class ItemVacuumBlock extends KineticBlock implements IBE<ItemVacuumBlockEntity> {
 
-    private final boolean brass;
+    private final VacuumTier tier;
 
-    public ItemVacuumBlock(Properties properties, boolean brass) {
+    public ItemVacuumBlock(Properties properties, VacuumTier tier) {
         super(properties);
-        this.brass = brass;
+        this.tier = tier;
     }
 
-    public boolean isBrass() {
-        return brass;
+    public VacuumTier tier() {
+        return tier;
     }
 
     @Override
@@ -62,7 +62,7 @@ public class ItemVacuumBlock extends KineticBlock implements IBE<ItemVacuumBlock
 
     @Override
     public BlockEntityType<? extends ItemVacuumBlockEntity> getBlockEntityType() {
-        return brass ? ItemVacuums.BRASS.type().get() : ItemVacuums.ANDESITE.type().get();
+        return ItemVacuums.machine(tier).type().get();
     }
 
     @Override
