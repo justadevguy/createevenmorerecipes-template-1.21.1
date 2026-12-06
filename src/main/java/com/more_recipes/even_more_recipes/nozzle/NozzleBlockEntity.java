@@ -8,7 +8,6 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
@@ -115,13 +114,17 @@ public class NozzleBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     private void recompute() {
         NozzleTier tier = tier();
         NozzleFeed best = null;
-        int mask = 0;
-        for (NozzleFeed feed : feeds.values()) {
-            mask |= 1 << feed.side().ordinal();
+        for (NozzleFeed feed : feeds.values())
             if (best == null || feed.outletRange(tier) > best.outletRange(tier)
                 || (feed.outletRange(tier) == best.outletRange(tier) && feed.speed() > best.speed()))
                 best = feed;
-        }
+        // Fed sides get no outlet: the best feed's side and every side a fan blows into. A weaker feed from another
+        // nozzle's outlet leaves the side open: two nozzles blowing at each other would otherwise shut each other's
+        // vent, drop the feed, reopen and flicker forever.
+        int mask = 0;
+        for (NozzleFeed feed : feeds.values())
+            if (feed == best || !(feed.source() instanceof NozzleOutlet))
+                mask |= 1 << feed.side().ordinal();
         float newSpeed = best == null ? 0 : best.speed();
         boolean newPushing = best == null || best.pushing();
         float newRange = best == null ? 0 : best.outletRange(tier);
