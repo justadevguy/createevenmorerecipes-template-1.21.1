@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fuel_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    { "id": "createevenmorerecipes:kerosene", "amount": 400 },
+    { "id": "createevenmorerecipes:naphtha", "amount": 300 },
+    { "id": "createevenmorerecipes:fuel_gas", "amount": 200 }
+  ],
+  "levels": [5, 6, 8]
+}

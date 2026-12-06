@@ -10,13 +10,10 @@
     }
   ],
   "results": [
-    {
-      "id": "createevenmorerecipes:gear_oil",
-      "amount": 600
-    },
-    {
-      "id": "createevenmorerecipes:naphtha",
-      "amount": 200
-    }
-  ]
+    { "id": "createevenmorerecipes:gear_oil", "amount": 500 },
+    { "id": "createevenmorerecipes:glycerin", "amount": 150 },
+    { "id": "createevenmorerecipes:naphtha", "amount": 200 },
+    { "id": "createevenmorerecipes:fuel_gas", "amount": 50 }
+  ],
+  "levels": [3, 4, 6, 8]
 }
