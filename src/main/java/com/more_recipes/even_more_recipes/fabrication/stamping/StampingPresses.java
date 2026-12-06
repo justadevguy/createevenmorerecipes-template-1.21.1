@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fabrication.stamping;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
@@ -93,25 +94,33 @@ public final class StampingPresses {
     }
 
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        StampingTiers.init();
+    }
 
     /** Called from {@code Fabrication.register}: the arm point register. */
     public static void register(IEventBus modEventBus) {
         ARM_POINTS.register(modEventBus);
+        StampingTiers.register(modEventBus);
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}. */
     public static void commonSetup() {
         WorkshopMachines.stress(STAMPING_PRESS, STRESS_IMPACT, false);
+        StampingTiers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         StampingPressBlockEntity.registerCapabilities(event, STAMPING_PRESS_BE.get());
+        StampingTiers.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(STAMPING_PRESS_ITEM.toStack(), PLATE_DIE.toStack(), FRAME_DIE.toStack(), SHELL_DIE.toStack(),
-            RAIL_DIE.toStack(), IRON_OFFCUTS.toStack(), COPPER_OFFCUTS.toStack(), GOLD_OFFCUTS.toStack(),
-            BRASS_OFFCUTS.toStack());
+        List<ItemStack> items = new ArrayList<>();
+        items.add(STAMPING_PRESS_ITEM.toStack());
+        items.addAll(StampingTiers.tabItems());
+        items.addAll(List.of(PLATE_DIE.toStack(), FRAME_DIE.toStack(), SHELL_DIE.toStack(), RAIL_DIE.toStack(),
+            IRON_OFFCUTS.toStack(), COPPER_OFFCUTS.toStack(), GOLD_OFFCUTS.toStack(), BRASS_OFFCUTS.toStack()));
+        return items;
     }
 }

@@ -7,6 +7,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses;
 import com.more_recipes.even_more_recipes.fabrication.stamping.StampingRecipe;
+import com.more_recipes.even_more_recipes.fabrication.stamping.StampingTiers;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -38,6 +39,8 @@ public class StampingCategory extends CreateRecipeCategory<StampingRecipe> {
         return new CreateRecipeCategory.Builder<StampingRecipe>(StampingRecipe.class)
             .addTypedRecipes(StampingPresses.STAMPING)
             .catalyst(StampingPresses.STAMPING_PRESS::get)
+            .catalyst(StampingTiers.PARALLEL_STAMPING_PRESS::get)
+            .catalyst(StampingTiers.ROUTED_STAMPING_PRESS::get)
             .itemIcon(StampingPresses.STAMPING_PRESS.get())
             .emptyBackground(178, 72)
             .build(FabricationJEI.id("stamping"), StampingCategory::new);

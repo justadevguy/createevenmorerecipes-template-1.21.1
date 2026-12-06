@@ -32,7 +32,7 @@ public class StampingPressVisual extends ShaftVisual<StampingPressBlockEntity> i
         Quaternionf facing = Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(blockState.getValue(StampingPressBlock.HORIZONTAL_FACING)));
         for (int lane = 0; lane < lanes; lane++) {
             offsets[lane] = blockEntity.laneOffset(lane);
-            heads[lane] = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(StampingClient.HEAD))
+            heads[lane] = instancerProvider().instancer(InstanceTypes.ORIENTED, Models.partial(StampingClient.headFor(blockState)))
                 .createInstance();
             heads[lane].rotation(facing);
         }
