@@ -2890,5 +2890,12 @@
   "createevenmorerecipes.ponder.tag.fabrication": "Fabrication",
   "createevenmorerecipes.ponder.tag.fabrication.description": "Machines which stamp, extrude, hob and cast metal into boilerplate parts at better yields than crafting",
   "createevenmorerecipes.ponder.tag.hardware": "Hardware",
-  "createevenmorerecipes.ponder.tag.hardware.description": "Small parts at work: coil wire and springs, machine upgrades, nail guns and tool repairs"
+  "createevenmorerecipes.ponder.tag.hardware.description": "Small parts at work: coil wire and springs, machine upgrades, nail guns and tool repairs",
+  "fluid_type.createevenmorerecipes.molten_cast_iron": "Molten Cast Iron",
+  "fluid_type.createevenmorerecipes.coke_oven_gas": "Coke Oven Gas",
+  "createevenmorerecipes.temperature.cold": "Cold",
+  "createevenmorerecipes.temperature.warm": "Warm",
+  "createevenmorerecipes.temperature.hot": "Hot",
+  "createevenmorerecipes.temperature.blasting": "Blasting",
+  "createevenmorerecipes.temperature.white_hot": "White-hot"
 }
