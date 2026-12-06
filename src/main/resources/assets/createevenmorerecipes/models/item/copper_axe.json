@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/copper_axe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 1
+      },
+      "model": "createevenmorerecipes:item/copper_tools/axe_exposed"
+    },
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 2
+      },
+      "model": "createevenmorerecipes:item/copper_tools/axe_weathered"
+    },
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 3
+      },
+      "model": "createevenmorerecipes:item/copper_tools/axe_oxidized"
+    }
+  ]
+}

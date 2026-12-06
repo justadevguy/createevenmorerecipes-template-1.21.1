@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/copper_shovel"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 1
+      },
+      "model": "createevenmorerecipes:item/copper_tools/shovel_exposed"
+    },
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 2
+      },
+      "model": "createevenmorerecipes:item/copper_tools/shovel_weathered"
+    },
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 3
+      },
+      "model": "createevenmorerecipes:item/copper_tools/shovel_oxidized"
+    }
+  ]
+}

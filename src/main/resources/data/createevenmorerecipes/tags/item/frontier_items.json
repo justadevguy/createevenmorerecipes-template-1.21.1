@@ -75,6 +75,11 @@
     "createevenmorerecipes:brass_crafting_bench",
     "createevenmorerecipes:galvanized_item_vacuum",
     "createevenmorerecipes:storm_collector",
-    "createevenmorerecipes:fulgurite"
+    "createevenmorerecipes:fulgurite",
+    "createevenmorerecipes:copper_sword",
+    "createevenmorerecipes:copper_pickaxe",
+    "createevenmorerecipes:copper_axe",
+    "createevenmorerecipes:copper_shovel",
+    "createevenmorerecipes:copper_hoe"
   ]
 }
