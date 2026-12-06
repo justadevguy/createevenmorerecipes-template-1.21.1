@@ -1797,6 +1797,8 @@
   "item.createevenmorerecipes.steel_ball_bearing.tooltip.summary": "A ring of steel balls for _bearings, turntables and gantries_.",
   "item.createevenmorerecipes.steel_bolts": "Steel Bolts",
   "item.createevenmorerecipes.steel_bolts.tooltip.summary": "Steel-tier fasteners, after _nails_ and _rivets_.",
+  "createevenmorerecipes.hardware.used_in": "Used in:",
+  "createevenmorerecipes.hardware.used_in.more": "  ...and %s more",
   "item.createevenmorerecipes.brass_gear": "Brass Gear",
   "item.createevenmorerecipes.brass_gear.tooltip.summary": "A precise brass gear for _brass-tier_ machines.",
   "advancements.createevenmorerecipes.hardware.root.title": "Nuts and Bolts",
