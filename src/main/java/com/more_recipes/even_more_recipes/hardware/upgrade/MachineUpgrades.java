@@ -3,24 +3,127 @@ package com.more_recipes.even_more_recipes.hardware.upgrade;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.growing.FanAdvancements;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeItem.Kind;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
 
-/** Machine Upgrade items (bearing kits, gearsets and spring loaders) fitted to Workshop machines. */
+/**
+ * Machine Upgrade items (bearing kits, gearsets and spring loaders) fitted to Workshop machines. Fitting and removal
+ * are a high-priority right-click event, so they win over every machine's own click behaviour (the Hobber's Hob, the
+ * Sifter's mesh, fluid containers) for upgrade items only; the sneak-click with an empty hand takes the last upgrade
+ * back first and only then lets the machine's own sneak-click through.
+ */
 public final class MachineUpgrades {
+
+    /** Stress x0.85. */
+    public static final DeferredItem<MachineUpgradeItem> BRONZE_BEARING_KIT = upgrade("bronze_bearing_kit", Kind.BEARING, 1, 0.85f, 0, false);
+    /** Stress x0.70. */
+    public static final DeferredItem<MachineUpgradeItem> STEEL_BEARING_KIT = upgrade("steel_bearing_kit", Kind.BEARING, 1, 0.70f, 0, false);
+    /** Speed x1.5, stress x1.25. */
+    public static final DeferredItem<MachineUpgradeItem> STEEL_GEARSET = upgrade("steel_gearset", Kind.GEARSET, 1.5f, 1.25f, 0, false);
+    /** Speed x2, stress x1.25. */
+    public static final DeferredItem<MachineUpgradeItem> HARDENED_GEARSET = upgrade("hardened_gearset", Kind.GEARSET, 2f, 1.25f, 0, false);
+    /** Pushes 16 items per 8 ticks. */
+    public static final DeferredItem<MachineUpgradeItem> SPRING_LOADER = upgrade("spring_loader", Kind.LOADER, 1, 1, 16, false);
+    /** Pushes 64 and pulls 16 items per 8 ticks. */
+    public static final DeferredItem<MachineUpgradeItem> ADVANCED_SPRING_LOADER = upgrade("advanced_spring_loader", Kind.LOADER, 1, 1, 64, true);
 
     private MachineUpgrades() {}
 
+    private static DeferredItem<MachineUpgradeItem> upgrade(String id, Kind kind, float speed, float stress, int push, boolean pulls) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id,
+            props -> new MachineUpgradeItem(props.stacksTo(16), kind, speed, stress, push, pulls));
+    }
+
     public static void init() {}
 
-    public static void register(IEventBus modEventBus) {}
+    public static void register(IEventBus modEventBus) {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MachineUpgrades::onRightClickBlock);
+    }
 
     public static void commonSetup() {}
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {}
 
     public static List<ItemStack> tabItems() {
-        return new ArrayList<>();
+        List<ItemStack> items = new ArrayList<>();
+        items.add(BRONZE_BEARING_KIT.toStack());
+        items.add(STEEL_BEARING_KIT.toStack());
+        items.add(STEEL_GEARSET.toStack());
+        items.add(HARDENED_GEARSET.toStack());
+        items.add(SPRING_LOADER.toStack());
+        items.add(ADVANCED_SPRING_LOADER.toStack());
+        return items;
+    }
+
+    private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+        if (player.isSpectator())
+            return;
+        BlockEntity be = event.getLevel().getBlockEntity(event.getPos());
+        if (!(be instanceof WorkshopMachineBlockEntity<?> machine))
+            return;
+        ItemStack stack = event.getItemStack();
+        InteractionResult result = null;
+        if (stack.getItem() instanceof MachineUpgradeItem item) {
+            if (!player.isShiftKeyDown())
+                result = tryFit(player, event.getHand(), machine, item, event.getFace());
+        } else if (stack.isEmpty() && player.isShiftKeyDown() && event.getHand() == InteractionHand.MAIN_HAND
+            && !machine.upgrades.isEmpty()) {
+            result = tryRemove(player, machine);
+        }
+        if (result != null) {
+            event.setCanceled(true);
+            event.setCancellationResult(result);
+        }
+    }
+
+    /** Fits the item in {@code hand} (server) and awards the advancement; the client just swings. */
+    public static InteractionResult tryFit(Player player, InteractionHand hand, WorkshopMachineBlockEntity<?> machine,
+                                           MachineUpgradeItem item, net.minecraft.core.Direction face) {
+        if (player.level().isClientSide)
+            return InteractionResult.SUCCESS;
+        MachineUpgradeState.Refusal refusal = machine.upgrades.check(item);
+        if (refusal != null) {
+            player.displayClientMessage(Component.translatable(refusal == MachineUpgradeState.Refusal.FULL
+                ? "createevenmorerecipes.upgrade.full" : "createevenmorerecipes.upgrade.duplicate"), true);
+            return InteractionResult.FAIL;
+        }
+        machine.upgrades.fit(item, face);
+        if (!player.getAbilities().instabuild)
+            player.getItemInHand(hand).shrink(1);
+        player.displayClientMessage(Component.translatable("createevenmorerecipes.upgrade.fitted", item.getDescription()), true);
+        BlockPos pos = machine.getBlockPos();
+        if (machine.getLevel() instanceof ServerLevel server)
+            FanAdvancements.awardNear(server, pos.getCenter(), "hardware/machine_upgrade");
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Gives the last fitted upgrade back to the player. */
+    public static InteractionResult tryRemove(Player player, WorkshopMachineBlockEntity<?> machine) {
+        if (player.level().isClientSide)
+            return InteractionResult.SUCCESS;
+        ItemStack back = machine.upgrades.removeLast();
+        if (back.isEmpty())
+            return InteractionResult.PASS;
+        player.displayClientMessage(Component.translatable("createevenmorerecipes.upgrade.removed", back.getHoverName()), true);
+        player.getInventory().placeItemBackInInventory(back);
+        return InteractionResult.SUCCESS;
     }
 }

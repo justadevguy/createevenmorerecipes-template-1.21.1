@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    " K ",
+    "BPB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "K": {
+      "item": "createevenmorerecipes:bronze_bearing_kit"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steel_bearing_kit"
+  }
+}
