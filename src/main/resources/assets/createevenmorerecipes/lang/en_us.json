@@ -3247,5 +3247,21 @@
   "createevenmorerecipes.ponder.tag.hardware": "Hardware",
   "createevenmorerecipes.ponder.tag.hardware.description": "Small parts at work: coil wire and springs, machine upgrades, nail guns and tool repairs",
   "createevenmorerecipes.ponder.tag.foundry": "Foundry",
-  "createevenmorerecipes.ponder.tag.foundry.description": "Firebrick furnaces, hot blast and converters which smelt Cast Iron and blow it into Steel"
+  "createevenmorerecipes.ponder.tag.foundry.description": "Firebrick furnaces, hot blast and converters which smelt Cast Iron and blow it into Steel",
+  "block.createevenmorerecipes.bronze_casing": "Bronze Casing",
+  "block.createevenmorerecipes.bronze_casing.tooltip.summary": "A bronze casing made by applying a _Bronze Sheet_ to an _Andesite Casing_. Its textures _join up_ with neighbouring Bronze Casings.",
+  "block.createevenmorerecipes.bronze_casing.tooltip.condition1": "When used on a Shaft or Cogwheel",
+  "block.createevenmorerecipes.bronze_casing.tooltip.behaviour1": "Encases it, just as an Andesite Casing would. A _Wrench_ takes the casing off again.",
+  "block.createevenmorerecipes.bronze_encased_shaft": "Bronze Encased Shaft",
+  "block.createevenmorerecipes.bronze_encased_shaft.tooltip.summary": "A _Shaft_ inside a _Bronze Casing_. It carries rotation exactly like a Shaft and never connects sideways.",
+  "block.createevenmorerecipes.bronze_encased_shaft.tooltip.condition1": "When sneak-wrenched",
+  "block.createevenmorerecipes.bronze_encased_shaft.tooltip.behaviour1": "Turns back into a plain _Shaft_. The Bronze Casing is lost.",
+  "block.createevenmorerecipes.bronze_encased_cogwheel": "Bronze Encased Cogwheel",
+  "block.createevenmorerecipes.bronze_encased_cogwheel.tooltip.summary": "A _Cogwheel_ inside a _Bronze Casing_. It meshes with neighbouring cogwheels like a Cogwheel, and a _Wrench_ on an end face adds or removes a shaft there.",
+  "block.createevenmorerecipes.bronze_encased_cogwheel.tooltip.condition1": "When sneak-wrenched",
+  "block.createevenmorerecipes.bronze_encased_cogwheel.tooltip.behaviour1": "Turns back into a plain _Cogwheel_. The Bronze Casing is lost.",
+  "block.createevenmorerecipes.bronze_encased_large_cogwheel": "Bronze Encased Large Cogwheel",
+  "block.createevenmorerecipes.bronze_encased_large_cogwheel.tooltip.summary": "A _Large Cogwheel_ inside a _Bronze Casing_. It meshes with small cogwheels like a Large Cogwheel, and a _Wrench_ on an end face adds or removes a shaft there.",
+  "block.createevenmorerecipes.bronze_encased_large_cogwheel.tooltip.condition1": "When sneak-wrenched",
+  "block.createevenmorerecipes.bronze_encased_large_cogwheel.tooltip.behaviour1": "Turns back into a plain _Large Cogwheel_. The Bronze Casing is lost."
 }

@@ -22,6 +22,7 @@ public final class Infrastructure {
     /** Called from the mod constructor: loading the holders adds their blocks, items and block entities. */
     public static void init() {
         // I1 Bronze Casing
+        com.more_recipes.even_more_recipes.infrastructure.casing.BronzeCasing.init();
 
         // I2 Fluid Instruments
 
@@ -86,6 +87,7 @@ public final class Infrastructure {
     /** Common setup, inside {@code enqueueWork}: stress values, BoilerHeater, Display Sources, mounted storage. */
     public static void commonSetup() {
         // I1 Bronze Casing
+        com.more_recipes.even_more_recipes.infrastructure.casing.BronzeCasing.commonSetup();
 
         // I2 Fluid Instruments
 
@@ -150,6 +152,7 @@ public final class Infrastructure {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         // I1 Bronze Casing
+        com.more_recipes.even_more_recipes.infrastructure.casing.BronzeCasing.tabItems(items);
 
         // I2 Fluid Instruments
 

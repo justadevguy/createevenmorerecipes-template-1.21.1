@@ -14,6 +14,7 @@ public final class InfrastructureClient {
     /** From the client mod constructor: partial models must exist before models load. */
     public static void init(IEventBus modEventBus) {
         // I1 Bronze Casing
+        com.more_recipes.even_more_recipes.infrastructure.casing.client.BronzeCasingClient.init(modEventBus);
 
         // I2 Fluid Instruments
 
