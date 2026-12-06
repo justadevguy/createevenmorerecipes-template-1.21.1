@@ -31,6 +31,7 @@ public final class FrontierJEI {
         categories.add(FanWeatheringCategory.create());
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
+        categories.add(GalvanizingCategory.create());
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
@@ -56,6 +57,7 @@ public final class FrontierJEI {
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
+        GalvanizingCategory.registerInfo(registration);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks

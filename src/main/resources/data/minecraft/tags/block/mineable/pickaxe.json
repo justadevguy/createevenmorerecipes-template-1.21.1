@@ -294,6 +294,7 @@
     "createevenmorerecipes:jaw_crusher",
     "createevenmorerecipes:compressed_jaw_crusher",
     "createevenmorerecipes:debarker",
-    "createevenmorerecipes:tanning_vat"
+    "createevenmorerecipes:tanning_vat",
+    "createevenmorerecipes:galvanizing_vat"
   ]
 }
