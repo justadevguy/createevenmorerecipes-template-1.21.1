@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/connection/north",
+  "textures": {
+    "0": "createevenmorerecipes:block/galvanized_fluid_pipe/pipes",
+    "particle": "createevenmorerecipes:block/galvanized_fluid_pipe/pipes"
+  }
+}

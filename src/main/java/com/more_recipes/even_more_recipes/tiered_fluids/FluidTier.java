@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * merge with each other, and its engines only run on its own tanks.
  *
  * A tier is a material plus whether it is compressed. Every stat is the material's grade (copper/iron 1,
- * bronze 2, cast iron 3, steel 4, blazesteel 8) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
+ * galvanized 1.5, bronze 2, cast iron 3, steel 4, blazesteel 8) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
  * holds 4 x 10 = 40x Create's tank.
  */
 public enum FluidTier implements StringRepresentable {
@@ -32,7 +32,10 @@ public enum FluidTier implements StringRepresentable {
     COMPRESSED_BLAZESTEEL("compressed_blazesteel_", Material.BLAZESTEEL, true),
     // Foundry update: between Bronze and Steel in grade and in the upgrade chain, appended so ordinals don't move.
     CAST_IRON("cast_iron_", Material.CAST_IRON, false),
-    COMPRESSED_CAST_IRON("compressed_cast_iron_", Material.CAST_IRON, true);
+    COMPRESSED_CAST_IRON("compressed_cast_iron_", Material.CAST_IRON, true),
+    // Frontier update: Galvanized Iron (grade 1.5) between Iron and Bronze, appended so ordinals don't move.
+    GALVANIZED("galvanized_", Material.GALVANIZED, false),
+    COMPRESSED_GALVANIZED("compressed_galvanized_", Material.GALVANIZED, true);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -54,16 +57,18 @@ public enum FluidTier implements StringRepresentable {
     public enum Material {
         COPPER(1, Blocks.COPPER_BLOCK, false),
         IRON(1, Blocks.IRON_BLOCK, false),
+        GALVANIZED(1.5, Blocks.IRON_BLOCK, false),
         BRONZE(2, Blocks.COPPER_BLOCK, false),
         CAST_IRON(3, Blocks.IRON_BLOCK, false),
         STEEL(4, Blocks.IRON_BLOCK, false),
         BLAZESTEEL(8, Blocks.IRON_BLOCK, true);
 
-        public final int grade;
+        /** Multiplies every stat; fractional (Galvanized 1.5), so int stats are rounded at their call sites. */
+        public final double grade;
         public final Block baseBlock;
         public final boolean ultraHeat;
 
-        Material(int grade, Block baseBlock, boolean ultraHeat) {
+        Material(double grade, Block baseBlock, boolean ultraHeat) {
             this.grade = grade;
             this.baseBlock = baseBlock;
             this.ultraHeat = ultraHeat;
@@ -91,11 +96,11 @@ public enum FluidTier implements StringRepresentable {
         return compressed || material.ultraHeat;
     }
 
-    public int tankCapacityMultiplier() {
+    public double tankCapacityMultiplier() {
         return material.grade * (compressed ? COMPRESSED_TANK_CAPACITY : 1);
     }
 
-    public int boilerWaterMultiplier() {
+    public double boilerWaterMultiplier() {
         return material.grade * (compressed ? COMPRESSED_BOILER_WATER : 1);
     }
 
@@ -104,7 +109,7 @@ public enum FluidTier implements StringRepresentable {
     }
 
     public float pumpPressureMultiplier() {
-        return material.grade * (compressed ? COMPRESSED_PUMP_PRESSURE : 1);
+        return (float) material.grade * (compressed ? COMPRESSED_PUMP_PRESSURE : 1);
     }
 
     public double pumpStressMultiplier() {
@@ -113,7 +118,7 @@ public enum FluidTier implements StringRepresentable {
 
     /** Tank capacity per block for this tier, from Create's configured capacity (8 buckets by default). */
     public int scaleTankCapacity(int createCapacity) {
-        return (int) Math.min((long) createCapacity * tankCapacityMultiplier(), Integer.MAX_VALUE);
+        return (int) Math.min(Math.round(createCapacity * tankCapacityMultiplier()), Integer.MAX_VALUE);
     }
 
     /** The tier of one of our fluid blocks, or null for anything else (including Create's own blocks). */

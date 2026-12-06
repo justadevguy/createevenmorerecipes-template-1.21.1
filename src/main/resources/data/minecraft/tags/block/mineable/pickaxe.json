@@ -273,6 +273,22 @@
     "createevenmorerecipes:blast_furnace_controller",
     "createevenmorerecipes:compressed_blast_furnace_controller",
     "createevenmorerecipes:blast_furnace_tuyere",
-    "createevenmorerecipes:blast_furnace_tap"
+    "createevenmorerecipes:blast_furnace_tap",
+    "createevenmorerecipes:galvanized_fluid_tank",
+    "createevenmorerecipes:galvanized_steam_engine",
+    "createevenmorerecipes:galvanized_fluid_pipe",
+    "createevenmorerecipes:galvanized_encased_fluid_pipe",
+    "createevenmorerecipes:galvanized_glass_fluid_pipe",
+    "createevenmorerecipes:galvanized_mechanical_pump",
+    "createevenmorerecipes:galvanized_smart_fluid_pipe",
+    "createevenmorerecipes:galvanized_fluid_valve",
+    "createevenmorerecipes:compressed_galvanized_fluid_tank",
+    "createevenmorerecipes:compressed_galvanized_steam_engine",
+    "createevenmorerecipes:compressed_galvanized_fluid_pipe",
+    "createevenmorerecipes:compressed_galvanized_encased_fluid_pipe",
+    "createevenmorerecipes:compressed_galvanized_glass_fluid_pipe",
+    "createevenmorerecipes:compressed_galvanized_mechanical_pump",
+    "createevenmorerecipes:compressed_galvanized_smart_fluid_pipe",
+    "createevenmorerecipes:compressed_galvanized_fluid_valve"
   ]
 }

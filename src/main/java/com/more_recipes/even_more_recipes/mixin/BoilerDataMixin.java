@@ -54,7 +54,7 @@ public abstract class BoilerDataMixin implements TieredBoiler {
     /** Create's waterSupplyPerLevel (10) is compiled into this method as a plain number. */
     @ModifyConstant(method = "getMaxHeatLevelForWaterSupply", constant = @Constant(intValue = 10), remap = false)
     private int createevenmorerecipes$waterPerLevel(int waterPerLevel) {
-        return createevenmorerecipes$tier != null ? waterPerLevel * createevenmorerecipes$tier.boilerWaterMultiplier() : waterPerLevel;
+        return createevenmorerecipes$tier != null ? (int) Math.round(waterPerLevel * createevenmorerecipes$tier.boilerWaterMultiplier()) : waterPerLevel;
     }
 
     /** The "needs X mB per tick per level" hint in the goggle tooltip. */
