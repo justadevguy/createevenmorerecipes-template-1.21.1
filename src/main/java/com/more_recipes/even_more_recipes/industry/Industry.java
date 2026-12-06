@@ -73,6 +73,7 @@ public final class Industry {
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.init();
         Asphalts.init();
+        com.more_recipes.even_more_recipes.industry.paraffin.Paraffin.init();
 
         // Stage 4: Salvager, Enchantment Extractor
         com.more_recipes.even_more_recipes.industry.salvager.Salvagers.init();
@@ -163,6 +164,7 @@ public final class Industry {
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         items.addAll(Chillers.tabItems());
         items.addAll(Asphalts.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.paraffin.Paraffin.tabItems());
 
         // Stage 4: Salvager, Enchantment Extractor
         items.addAll(com.more_recipes.even_more_recipes.industry.salvager.Salvagers.tabItems());
