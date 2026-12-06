@@ -20,12 +20,22 @@ The **Fan Extension** is also early. Its types are Sweetening, Growing, Sanding 
 
 **Ore refining** starts here as well. Metals run Ore → Dust → Flotation Concentrate → Slurry → Ingot. Bronze is iron plus copper in a heated Mechanical Mixer; there is no tin. The **Flotation Cell** has its own advancement (`refinery/flotation_cell`).
 
+## Stage 1.5: Frontier (pre-Bronze)
+
+The Frontier update fills the gap between the Workshop machines and the Thermal gate with Create's own early tiers. Advancement root: `frontier/root`. Details in `guide/systems/frontier.md`. Nothing here needs Bronze or a Thermal Mechanism; only the four Compressed versions (Jaw Crusher, Pottery Kiln, Pot Still, Glassworks) are Bronze-graded and Thermal-gated.
+
+- **Andesite** (gate: the **Andesite Mechanism**, crafted by hand from Andesite Alloy, Iron Gears, Iron Nails and a Cogwheel, or by sequenced assembly): Jaw Crusher (1 crushed ore per raw ore, no bonus), Debarker (Bark: Tannin, Bark Mulch for Bulk Growing, fuel), Tanning Vat (leather from Rotten Flesh, saddles), Pottery Kiln (bulk firing, glazes, charcoal + Creosote; Bellows-boosted), Horse Gin (animal power, harness bonuses), Andesite Alloy decor.
+- **Copper**: Copper Kettle (a one-block steam generator, 4096 SU), Pot Still (Mash -> Ethanol, Distilled Water), Bulk Weathering (fan through an oxidized copper grate), Irrigation Sprinkler (Liquid Fertilizer), Storm Collector (lightning charge, un-oxidising, Fulgurite), Copper Tools (oxidise unless waxed).
+- **Zinc**: the Galvanizing Vat dips iron in a Molten Zinc bath -> Galvanized Iron: casing, roofing / gutters / ducts / bars / chain / lamp, and the **Galvanized fluid tier** (1.5x). The fluid chain is now Iron -> Galvanized -> Bronze for tanks, valves, pumps, smart pipes and steam engines (pipes still go Iron -> Bronze).
+- **Brass** (Create's Precision Mechanism): Brass Crafting Bench (kinetic autocrafter), Glassworks (bulk glass work on a heater), Brass Lathe (wood turning), Galvanized Item Vacuum (third vacuum tier with a filter).
+- Catwalks in Andesite, Copper, Brass and Galvanized run through every stage.
+
 ## Stage 2: Thermal gate (first real milestone)
 
 The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechanism, using Forged Bronze Sheets (lava and water). It unlocks:
 
 - The Lava Heater, the Burner Controller, the Boiler Monitor and the Thermal Fan Extension.
-- The Bronze tier of tanks, pumps and steam engines.
+- The Bronze tier of tanks, pumps and steam engines (built from the Galvanized ones of Stage 1.5).
 - The **Extruder** (Fabrication, Bronze tier): shafts, rods, pipes, nails and chains at about 2x crafting. It needs a Heated burner below it, and Plant Oil or Gear Oil lubricates it.
 - The **Coil Winder** (Hardware, Bronze tier: Thermal Mechanism, Copper Casing, Bronze Gears and Bushings): wire and springs at 2x. Its Compressed tier takes Steel; the Parallel Coil Winder (three Coil Winders + a Parallel Mechanism) and the Routed one follow the Parallel and Logistics Mechanisms (stage 3).
 - Cast Iron (Stage 2.5), then Steel, and later the Blazesteel gate.
