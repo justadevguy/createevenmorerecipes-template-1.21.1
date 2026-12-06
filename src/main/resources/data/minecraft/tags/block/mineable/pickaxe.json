@@ -264,6 +264,11 @@
     "createevenmorerecipes:firebrick_wall",
     "createevenmorerecipes:compressed_firebricks",
     "createevenmorerecipes:hot_blast_stove",
-    "createevenmorerecipes:bessemer_converter"
+    "createevenmorerecipes:bessemer_converter",
+    "createevenmorerecipes:cast_iron_bars",
+    "createevenmorerecipes:cast_iron_fence",
+    "createevenmorerecipes:cast_iron_lamp_post",
+    "createevenmorerecipes:cast_iron_manhole_cover",
+    "createevenmorerecipes:cast_iron_radiator"
   ]
 }

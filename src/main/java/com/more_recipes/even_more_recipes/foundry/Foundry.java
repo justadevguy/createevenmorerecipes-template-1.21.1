@@ -30,6 +30,7 @@ public final class Foundry {
         // F3 Coke Firebox
         com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.init();
         // F4 Decor, Skillet, Slag
+        com.more_recipes.even_more_recipes.foundry.decor.FoundryDecor.init();
         // F5 Blast Furnace
         // F6 Hot Blast Stove
         HotBlastStoves.init();
@@ -62,6 +63,7 @@ public final class Foundry {
         // F3 Coke Firebox
         com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.commonSetup();
         // F4 Decor, Skillet, Slag
+        com.more_recipes.even_more_recipes.foundry.decor.FoundryDecor.commonSetup();
         // F5 Blast Furnace
         // F6 Hot Blast Stove
         // F7 Bessemer Converter
@@ -94,6 +96,7 @@ public final class Foundry {
         // F3 Coke Firebox
         com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.tabItems(items);
         // F4 Decor, Skillet, Slag
+        items.addAll(com.more_recipes.even_more_recipes.foundry.decor.FoundryDecor.tabItems());
         // F5 Blast Furnace
         // F6 Hot Blast Stove
         items.addAll(HotBlastStoves.tabItems());

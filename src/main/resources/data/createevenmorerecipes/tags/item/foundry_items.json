@@ -25,6 +25,13 @@
     "createevenmorerecipes:cast_iron_encased_cogwheel",
     "createevenmorerecipes:cast_iron_encased_large_cogwheel",
     "createevenmorerecipes:sand_caster",
-    "createevenmorerecipes:pyrometer"
+    "createevenmorerecipes:pyrometer",
+    "createevenmorerecipes:cast_iron_bars",
+    "createevenmorerecipes:cast_iron_fence",
+    "createevenmorerecipes:cast_iron_lamp_post",
+    "createevenmorerecipes:cast_iron_manhole_cover",
+    "createevenmorerecipes:cast_iron_radiator",
+    "createevenmorerecipes:slag_wool",
+    "createevenmorerecipes:cast_iron_skillet"
   ]
 }
