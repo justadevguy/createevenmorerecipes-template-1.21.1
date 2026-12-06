@@ -33,6 +33,7 @@ public final class Frontier {
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
+        com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.init();
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
@@ -58,6 +59,7 @@ public final class Frontier {
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
+        com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.register(modEventBus);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
@@ -105,6 +107,7 @@ public final class Frontier {
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
+        com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.registerCapabilities(event);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
@@ -130,6 +133,7 @@ public final class Frontier {
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
+        items.addAll(com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.tabItems());
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks

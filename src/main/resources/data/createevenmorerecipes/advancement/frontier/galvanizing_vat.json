@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:frontier/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:galvanizing_vat"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.galvanizing_vat.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.galvanizing_vat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "galvanized": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_iron_sheet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "galvanized"
+    ]
+  ]
+}

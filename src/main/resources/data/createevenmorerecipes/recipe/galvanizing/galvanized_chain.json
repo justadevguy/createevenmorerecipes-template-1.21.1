@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:galvanizing",
+  "processing_time": 20,
+  "ingredients": [
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_zinc",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:galvanized_chain",
+      "count": 1
+    }
+  ]
+}
