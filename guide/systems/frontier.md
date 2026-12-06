@@ -248,3 +248,4 @@ New advancements of a Frontier block hang off the branch of its material; the ro
 
 **Ponder** (tag `frontier`, holder `frontier/ponder/FrontierPonderScenes`; scenes in `frontier/ponder/scenes/`, structures from `tools/ponder/frontier_*.py`). The Galvanized Item Vacuum shares Workshop's `item_vacuum` storyboard (`WorkshopPonderScenes`).
 - Andesite (`AndesiteScenes`, helpers `AndesiteSceneKit`, `tools/ponder/frontier_andesite.py`): `frontier/andesite_mechanism` (hand craft vs sequenced assembly, what it gates), `frontier/jaw_crusher` (+ Compressed), `frontier/debarking` (Debarker, Bark, Bark Mulch), `frontier/tanning_vat`, `frontier/pottery_kiln` (+ Compressed).
+- Zinc and Brass (`frontier/ponder/scenes/ZincBrassScenes.java`, structures `tools/ponder/frontier_zinc_brass.py`): `frontier/galvanizing_vat`, `frontier/galvanized_fluids`, `frontier/glassworks` (with Compressed), `frontier/brass_lathe`.

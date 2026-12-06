@@ -25,6 +25,7 @@ public final class FrontierPonderTags {
         "copper_kettle", "pot_still", "compressed_pot_still", "irrigation_sprinkler", "storm_collector",
         "galvanizing_vat", "galvanized_iron_sheet", "glassworks", "compressed_glassworks", "brass_lathe",
         "brass_crafting_bench", "galvanized_item_vacuum",
+        "galvanized_casing", "galvanized_fluid_tank", "galvanized_mechanical_pump", "galvanized_canister",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
