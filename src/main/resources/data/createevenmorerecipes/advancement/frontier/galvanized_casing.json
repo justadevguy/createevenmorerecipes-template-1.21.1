@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:galvanized_casing"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.galvanized_casing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.galvanized_casing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_casing"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier/galvanized_fluids"
+}

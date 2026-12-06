@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/corrugated_galvanized_roofing_slab"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/corrugated_galvanized_roofing_slab_top"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/corrugated_galvanized_roofing"
+    }
+  }
+}

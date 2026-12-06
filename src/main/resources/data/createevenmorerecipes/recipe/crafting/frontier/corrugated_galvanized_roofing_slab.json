@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:corrugated_galvanized_roofing"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:corrugated_galvanized_roofing_slab"
+  }
+}

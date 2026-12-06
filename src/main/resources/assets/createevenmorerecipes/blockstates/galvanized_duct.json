@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis=x,neg=true,pos=true": {
+      "model": "createevenmorerecipes:block/galvanized_duct",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,neg=true,pos=false": {
+      "model": "createevenmorerecipes:block/galvanized_duct_top",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,neg=false,pos=true": {
+      "model": "createevenmorerecipes:block/galvanized_duct_bottom",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,neg=false,pos=false": {
+      "model": "createevenmorerecipes:block/galvanized_duct_both",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,neg=true,pos=true": {
+      "model": "createevenmorerecipes:block/galvanized_duct"
+    },
+    "axis=y,neg=true,pos=false": {
+      "model": "createevenmorerecipes:block/galvanized_duct_top"
+    },
+    "axis=y,neg=false,pos=true": {
+      "model": "createevenmorerecipes:block/galvanized_duct_bottom"
+    },
+    "axis=y,neg=false,pos=false": {
+      "model": "createevenmorerecipes:block/galvanized_duct_both"
+    },
+    "axis=z,neg=true,pos=true": {
+      "model": "createevenmorerecipes:block/galvanized_duct",
+      "x": 90
+    },
+    "axis=z,neg=true,pos=false": {
+      "model": "createevenmorerecipes:block/galvanized_duct_bottom",
+      "x": 90
+    },
+    "axis=z,neg=false,pos=true": {
+      "model": "createevenmorerecipes:block/galvanized_duct_top",
+      "x": 90
+    },
+    "axis=z,neg=false,pos=false": {
+      "model": "createevenmorerecipes:block/galvanized_duct_both",
+      "x": 90
+    }
+  }
+}

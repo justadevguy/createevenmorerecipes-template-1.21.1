@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:galvanized_sheet_block"
+  },
+  "result": {
+    "id": "createevenmorerecipes:corrugated_galvanized_roofing_slab",
+    "count": 24
+  }
+}
