@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:basic_slag"
+    },
+    {
+      "id": "createevenmorerecipes:basic_slag",
+      "chance": 0.5
+    }
+  ]
+}

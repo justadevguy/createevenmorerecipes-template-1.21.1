@@ -2,6 +2,7 @@
   "values": [
     "#c:ingots/bronze",
     "#c:ingots/steel",
-    "#c:ingots/blazesteel"
+    "#c:ingots/blazesteel",
+    "#c:ingots/cast_iron"
   ]
 }

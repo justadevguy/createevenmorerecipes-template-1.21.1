@@ -4,6 +4,7 @@
     "#c:gears/bronze",
     "#c:gears/steel",
     "#c:gears/hardened_steel",
-    "#c:gears/brass"
+    "#c:gears/brass",
+    "#c:gears/cast_iron"
   ]
 }

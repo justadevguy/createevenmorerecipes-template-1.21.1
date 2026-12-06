@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:firebricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:firebrick_stairs"
+  }
+}
