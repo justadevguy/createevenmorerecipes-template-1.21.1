@@ -33,7 +33,7 @@ Rules (the generator enforces all of them and exits 1 on a violation):
 - Counts are integers: the generator picks the smallest batch whose ratio is at most the tier's target and within about 10% of it. Non-metal inputs (planks, sticks, kelp, redstone, chests, barrels, torches, electron tubes) scale with the batch.
 - Never multiply a mechanism or anything with a mechanism in it. No Thermal-gated item (see `thermal.md`) is made without a gated input, so the Die Caster makes Create's and the Iron tier's fluid hardware only, not Bronze/Steel/Blazesteel tanks, pumps, valves or smart pipes. Tiered fluid **pipes** are not gated.
 - Fabrication outputs are never inputs to the ore line, and offcuts are not `c:nuggets`.
-- The generator owns `recipe/{stamping,extruding,hobbing,die_casting}/` and the offcut recipes it writes; never hand-edit them.
+- The generator owns `recipe/{stamping,extruding,hobbing,die_casting,coiling}/` and the offcut recipes it writes; never hand-edit them.
 
 ## Stamping Press (Iron, stages 1 and 2, built)
 
