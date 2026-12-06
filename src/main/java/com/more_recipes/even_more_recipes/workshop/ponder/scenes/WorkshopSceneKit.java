@@ -86,6 +86,14 @@ final class WorkshopSceneKit {
         });
     }
 
+    /** Sets a Workshop machine's input tank to exactly this fluid (machines without one ignore it). */
+    static void setInputFluid(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
+        scene.world().modifyBlockEntity(pos, MACHINE, be -> {
+            if (be.inputTank != null)
+                be.inputTank.setFluid(fluid.copy());
+        });
+    }
+
     /** Fills a Create Fluid Tank (the fluid shows in the window). */
     static void tank(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
         scene.world().modifyBlockEntity(pos, FluidTankBlockEntity.class,

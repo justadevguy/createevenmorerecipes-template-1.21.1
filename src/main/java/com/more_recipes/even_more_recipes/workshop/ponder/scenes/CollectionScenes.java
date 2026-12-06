@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherBlock;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.fisher.Fishers;
+import com.more_recipes.even_more_recipes.workshop.gravel.Gravels;
 import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
@@ -11,6 +12,9 @@ import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuumBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 import com.simibubi.create.AllFluids;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+import com.simibubi.create.content.kinetics.press.PressingBehaviour.Mode;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -20,6 +24,7 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -28,13 +33,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /**
- * Workshop scenes, group D (collection): Kinetic Sifter, Honey Extractor, Apiary Frames, Item Vacuums, Mechanical
+ * Workshop scenes, group D (collection): Kinetic Sifter (with wet sifting and the gravels), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical
  * Fisher. Structures: {@code tools/ponder/workshop_collect.py}. Text: inline literals, numbered by
  * {@code tools/gen_ponder_lang.py}.
  */
@@ -167,8 +173,27 @@ public class CollectionScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(sifterPos))
-            .text("Sifting never gives metal, ore or gems: dirt gives seeds, saplings and bone meal, sand gives clay, soul sand gives bone meal, Brimstone and nether wart. Nothing sifted turns back into gravel, sand or dirt.");
-        scene.idle(120);
+            .text("Sifting never gives ore or gems, and only gives metal nuggets with an Iron Mesh or better: gravel gives iron, copper and zinc, sand copper and zinc, red sand and soul soil gold. The metal odds are x1 with Iron, x1.5 Bronze, x2 Steel and x3 Blazesteel. Dirt gives seeds, saplings and bone meal; nothing sifted turns back into gravel, sand or dirt.");
+        scene.idle(130);
+
+        scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Sifters.STEEL_MESH.get()));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.STEEL_MESH.get()));
+        scene.idle(30);
+        scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Sifters.BLAZESTEEL_MESH.get()));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.BLAZESTEEL_MESH.get()));
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("The Steel Mesh lasts 6,144 runs at 30% of the time, and the Blazesteel Mesh, the top tier, lasts 16,384 runs at 20% of the time and does not burn.");
+        scene.idle(130);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.BRONZE_MESH.get()));
+        scene.idle(10);
 
         // Automation.
         scene.world().showSection(feedFunnel, Direction.EAST);
@@ -204,6 +229,240 @@ public class CollectionScenes {
             .placeNearTarget()
             .pointAt(util.vector().topOf(sifterPos))
             .text("The Compressed Kinetic Sifter works twice as fast and sifts up to 16 items per cycle, with 24 output slots. Each run still wears the mesh, so a cycle of 16 wears it by 16. It needs 8x the stress.");
+        scene.idle(140);
+        scene.markAsFinished();
+    }
+
+    // ---- Wet sifting -----------------------------------------------------------------------------------------------
+
+    public static void wetSifting(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("wet_sifting", "Wet Sifting with Water");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.85f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos sifterPos = util.grid().at(3, 1, 3);
+        BlockPos tankPos = util.grid().at(0, 1, 3);
+        BlockPos outPos = util.grid().at(4, 1, 3);
+        BlockPos depotPos = util.grid().at(5, 1, 3);
+        Selection sifter = util.select().position(sifterPos);
+        Selection kinetics = util.select().position(3, 0, 3).add(sifter);
+        Selection feed = util.select().fromTo(0, 1, 3, 2, 1, 3);
+        Selection outFunnel = util.select().fromTo(4, 1, 3, 5, 1, 3);
+
+        scene.idle(10);
+        scene.world().showSection(sifter, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.IRON_MESH.get()));
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("The Sifter has an optional 4,000 mB water tank (32,000 mB in the Compressed Sifter). Without water it sifts dry, as usual; with water it can run wet recipes, which use 100 mB of water per run.");
+        scene.idle(120);
+
+        // A bucket.
+        scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Items.WATER_BUCKET));
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.WATER, 1000));
+        scene.overlay().showText(100)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Click with a water bucket, or another container of water, to pour it in. The tank only takes fluids a recipe uses.");
+        scene.idle(110);
+
+        // Pipes.
+        scene.world().showSection(feed, Direction.EAST);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, tankPos, new FluidStack(Fluids.WATER, 4000));
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.WATER, 4000));
+        scene.overlay().showText(100)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(2, 1, 3))
+            .text("Pipes fill it too, from any side but the bottom, so a pump and a tank keep it topped up.");
+        scene.idle(110);
+
+        // Wet run.
+        scene.world().showSection(outFunnel, Direction.WEST);
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, sifterPos, 0, new ItemStack(Items.GRAVEL, 16));
+        WorkshopSceneKit.machineState(scene, sifterPos, State.RUNNING);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("A wet recipe always takes priority over the dry one for the same material and mesh: while there is water, gravel is sifted wet. Every run drains 100 mB of it.");
+        scene.idle(130);
+
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.WATER, 3800));
+        WorkshopSceneKit.output(scene, sifterPos, 0, new ItemStack(Items.IRON_NUGGET, 3));
+        WorkshopSceneKit.output(scene, sifterPos, 1, new ItemStack(AllItems.COPPER_NUGGET.get(), 2));
+        WorkshopSceneKit.output(scene, sifterPos, 2, new ItemStack(AllItems.ZINC_NUGGET.get(), 2));
+        scene.world().flapFunnel(outPos, true);
+        scene.world().createItemOnBeltLike(depotPos, Direction.WEST, new ItemStack(AllItems.COPPER_NUGGET.get(), 2));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Wet sifting is luckier with metal. Nuggets of the heavy metals (gold, silver, lead, uranium and osmium) come twice as often, and all other metals 1.25 times as often, on top of the mesh bonus. Metal still needs an Iron Mesh or better.");
+        scene.idle(140);
+
+        // Running dry.
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.WATER, 50));
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("When the tank holds less than one run's worth, the Sifter does not stop: it falls back to the dry recipe until water is back. A Compressed Sifter stops its wet runs at that point and finishes the cycle dry.");
+        scene.idle(130);
+        scene.markAsFinished();
+    }
+
+    // ---- Sifting gravels ----------------------------------------------------------------------------------------------
+
+    public static void siftingGravels(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("sifting_gravels", "Making Gravels to Sift for Metal");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.6f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos millPos = util.grid().at(1, 1, 2);
+        BlockPos wheelsPos = util.grid().at(5, 2, 2);
+        BlockPos depotPos = util.grid().at(5, 1, 2);
+        BlockPos basinPos = util.grid().at(1, 1, 6);
+        BlockPos pressPos = util.grid().at(1, 3, 6);
+        BlockPos sifterPos = util.grid().at(6, 1, 6);
+        BlockPos sifterDepot = util.grid().at(8, 1, 6);
+        Selection mill = util.select().fromTo(1, 1, 2, 2, 1, 2);
+        Selection millKinetics = util.select().position(2, 0, 2).add(util.select().position(2, 1, 2));
+        Selection millstone = util.select().position(millPos);
+        Selection westWheel = util.select().fromTo(4, 2, 2, 4, 2, 3);
+        Selection eastWheel = util.select().fromTo(6, 2, 2, 6, 2, 3);
+        Selection wheels = util.select().fromTo(4, 1, 2, 6, 2, 3);
+        Selection basin = util.select().position(basinPos);
+        Selection pedestal = util.select().fromTo(3, 1, 6, 3, 2, 6);
+        Selection pressRig = util.select().fromTo(1, 3, 6, 3, 3, 6);
+        Selection sifter = util.select().position(sifterPos);
+        Selection sifterKinetics = util.select().position(6, 0, 6).add(sifter);
+        Selection outFunnel = util.select().fromTo(7, 1, 6, 8, 1, 6);
+
+        // The Millstone.
+        scene.idle(10);
+        scene.world().showSection(mill, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(millKinetics, 32);
+        scene.world().setKineticSpeed(millstone, -32);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(millPos))
+            .text("Gravels are made by grinding stone, and their only use is sifting. A Millstone grinds Tuff into Tuff Gravel, Deepslate or Cobbled Deepslate into Deepslate Gravel, and Blackstone into Blackstone Gravel.");
+        scene.idle(60);
+        scene.overlay().showControls(util.vector().topOf(millPos), Pointing.DOWN, 30).rightClick()
+            .withItem(new ItemStack(Items.TUFF));
+        scene.idle(10);
+        scene.world().modifyBlockEntity(millPos, MillstoneBlockEntity.class,
+            be -> be.inputInv.setStackInSlot(0, new ItemStack(Items.TUFF)));
+        scene.idle(50);
+        scene.world().modifyBlockEntity(millPos, MillstoneBlockEntity.class, be -> {
+            be.inputInv.setStackInSlot(0, ItemStack.EMPTY);
+            be.outputInv.setStackInSlot(0, new ItemStack(Gravels.TUFF_GRAVEL_ITEM.get()));
+        });
+        scene.overlay().showControls(util.vector().topOf(millPos), Pointing.UP, 40)
+            .withItem(new ItemStack(Gravels.TUFF_GRAVEL_ITEM.get()));
+        scene.idle(60);
+        scene.world().modifyBlockEntity(millPos, MillstoneBlockEntity.class,
+            be -> be.outputInv.setStackInSlot(0, ItemStack.EMPTY));
+
+        // The Crushing Wheels.
+        scene.world().showSection(wheels, Direction.DOWN);
+        scene.idle(15);
+        scene.world().setKineticSpeed(westWheel, -16);
+        scene.world().setKineticSpeed(eastWheel, 16);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(wheelsPos))
+            .text("A pair of Crushing Wheels crushes Calcite into Calcite Gravel.");
+        scene.idle(50);
+        scene.world().createItemEntity(util.vector().topOf(wheelsPos).add(0, 1.5, 0), util.vector().of(0, 0, 0),
+            new ItemStack(Items.CALCITE));
+        scene.idle(25);
+        scene.world().modifyEntities(ItemEntity.class, ItemEntity::discard);
+        scene.effects().emitParticles(util.vector().centerOf(wheelsPos).add(0, -0.2, 0),
+            scene.effects().particleEmitterWithinBlockSpace(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.CALCITE)),
+                util.vector().of(0, 0, 0)), 3, 20);
+        scene.idle(30);
+        scene.world().createItemOnBeltLike(depotPos, Direction.UP, new ItemStack(Gravels.CALCITE_GRAVEL_ITEM.get()));
+        scene.overlay().showControls(util.vector().topOf(depotPos), Pointing.UP, 40)
+            .withItem(new ItemStack(Gravels.CALCITE_GRAVEL_ITEM.get()));
+        scene.idle(60);
+
+        // Basin and Mechanical Press.
+        scene.world().showSection(basin, Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(pedestal, Direction.DOWN);
+        scene.world().showSection(pressRig, Direction.DOWN);
+        scene.world().setKineticSpeed(pressRig, 32);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(basinPos))
+            .text("The gravels of Create's coloured stones are pressed: Flint, a Clay Ball, a dye and water in a Basin under a Mechanical Press give 2 gravel. Green Dye makes Veridium Gravel, Blue Dye Asurine Gravel, Yellow Dye Ochrum Gravel and Red Dye Crimsite Gravel.");
+        scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.DOWN, 30).rightClick()
+            .withItem(new ItemStack(Items.FLINT));
+        scene.idle(30);
+        scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.DOWN, 30).rightClick()
+            .withItem(new ItemStack(Items.CLAY_BALL));
+        scene.idle(30);
+        scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.DOWN, 30).rightClick()
+            .withItem(new ItemStack(Items.GREEN_DYE));
+        scene.idle(30);
+        scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.DOWN, 30).rightClick()
+            .withItem(new ItemStack(Items.WATER_BUCKET));
+        scene.idle(30);
+        scene.world().modifyBlockEntity(pressPos, MechanicalPressBlockEntity.class,
+            be -> be.getPressingBehaviour().start(Mode.BASIN));
+        scene.idle(35);
+        scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.DOWN, 50)
+            .withItem(new ItemStack(Gravels.VERIDIUM_GRAVEL_ITEM.get(), 2));
+        scene.idle(60);
+
+        // The Sifter.
+        scene.world().showSection(sifter, Direction.DOWN);
+        scene.world().showSection(outFunnel, Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(sifterKinetics, 32);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.IRON_MESH.get()));
+        scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Gravels.VERIDIUM_GRAVEL_ITEM.get()));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, sifterPos, 0, new ItemStack(Gravels.VERIDIUM_GRAVEL_ITEM.get(), 2));
+        WorkshopSceneKit.machineState(scene, sifterPos, State.RUNNING);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Put a gravel in a Kinetic Sifter with an Iron Mesh or better and it sifts into metal nuggets. Veridium Gravel gives copper.");
+        scene.idle(130);
+        WorkshopSceneKit.output(scene, sifterPos, 0, new ItemStack(AllItems.COPPER_NUGGET.get(), 4));
+        scene.world().flapFunnel(util.grid().at(7, 1, 6), true);
+        scene.world().createItemOnBeltLike(sifterDepot, Direction.WEST, new ItemStack(AllItems.COPPER_NUGGET.get(), 4));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("The other gravels are richer in their own metals: Asurine gives zinc, Ochrum gold, Crimsite iron, Calcite zinc, Blackstone gold, Deepslate iron and gold, and Tuff a mix. Wet sifting and better meshes give even more.");
         scene.idle(140);
         scene.markAsFinished();
     }
