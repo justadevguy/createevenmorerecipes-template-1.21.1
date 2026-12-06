@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "item": "minecraft:barrel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 360
+    }
+  ],
+  "results": [
+    {
+      "id": "create:item_vault",
+      "count": 5
+    }
+  ]
+}

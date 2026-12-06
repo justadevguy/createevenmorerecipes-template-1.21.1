@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "create:zinc_ingot"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "create:brass_casing",
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 160
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lantern",
+      "count": 5
+    }
+  ]
+}

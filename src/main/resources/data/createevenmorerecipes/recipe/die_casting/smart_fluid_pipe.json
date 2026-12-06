@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 135
+    }
+  ],
+  "results": [
+    {
+      "id": "create:smart_fluid_pipe",
+      "count": 5
+    }
+  ]
+}

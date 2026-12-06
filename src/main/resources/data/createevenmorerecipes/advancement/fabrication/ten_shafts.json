@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "create:shaft"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fabrication.ten_shafts.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fabrication.ten_shafts.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fabrication/die_caster",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

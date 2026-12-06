@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "create:zinc_ingot"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "create:railway_casing",
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 30
+    }
+  ],
+  "results": [
+    {
+      "id": "create:fluid_pipe"
+    }
+  ]
+}

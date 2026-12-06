@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    " P ",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "P": {
+      "item": "create:basin"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:die_caster"
+  }
+}

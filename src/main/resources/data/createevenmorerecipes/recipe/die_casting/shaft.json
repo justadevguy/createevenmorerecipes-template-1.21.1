@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "create:shaft",
+      "count": 10
+    }
+  ]
+}
