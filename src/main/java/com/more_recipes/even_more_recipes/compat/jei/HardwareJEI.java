@@ -21,6 +21,7 @@ public final class HardwareJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // stage hooks: one line per sub-system (a category per recipe type)
+        categories.add(CoilingCategory.create());
     }
 
     /** Info pages and extra recipes. */
@@ -30,6 +31,7 @@ public final class HardwareJEI {
         registration.addItemStackInfo(
             HardwareRepairs.all().keySet().stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.get(id))).toList(),
             Component.translatable("createevenmorerecipes.info.hardware.repair"));
+        CoilingCategory.registerInfo(registration);
     }
 
     /** Hardware machines as catalysts on Create's own pages. */
