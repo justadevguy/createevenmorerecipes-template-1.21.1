@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.frontier.glassworks.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+
 import com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks;
 import com.more_recipes.even_more_recipes.frontier.glassworks.GlassworksBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
@@ -52,7 +56,7 @@ public final class GlassworksClient {
     private static void visual(BlockEntityType<GlassworksBlockEntity> type, PartialModel part) {
         SimpleBlockEntityVisualizer.builder(type)
             .factory(SingleAxisRotatingVisual.ofZ(part))
-            .skipVanillaRender(be -> true)
+            .skipVanillaRender(be -> false) // the filter item is drawn by the renderer; Create's kinetic part stops with Flywheel on
             .apply();
     }
 
@@ -70,6 +74,13 @@ public final class GlassworksClient {
         protected SuperByteBuffer getRotatedModel(GlassworksBlockEntity be, BlockState state) {
             Direction facing = Direction.get(AxisDirection.POSITIVE, state.getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS));
             return CachedBuffers.partialFacing(part, state, facing);
+        }
+
+        @Override
+        protected void renderSafe(GlassworksBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
+                                  int light, int overlay) {
+            FilteringRenderer.renderOnBlockEntity(be, partialTicks, ms, buffer, light, overlay);
+            super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
         }
     }
 }

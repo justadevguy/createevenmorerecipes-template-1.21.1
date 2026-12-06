@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.entity.Entity;
+import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -43,6 +44,8 @@ public class HorseGinRenderer extends KineticBlockEntityRenderer<HorseGinBlockEn
         if (!be.hasMob() || be.getLevel() == null)
             return;
         Entity animal = be.getLevel().getEntity(be.mobId());
+        if (animal == null && be.getLevel() instanceof SchematicLevel schematic)
+            animal = ponderAnimal(schematic, be.mobId()); // Ponder: SchematicLevel.getEntity(int) always returns null
         if (animal == null || !animal.isAlive())
             return;
 
@@ -74,5 +77,12 @@ public class HorseGinRenderer extends KineticBlockEntityRenderer<HorseGinBlockEn
         nz /= length;
         consumer.addVertex(matrix, (float) a.x + ox, (float) a.y + oy, (float) a.z).setColor(139, 90, 43, 255).setNormal(pose, nx, ny, nz);
         consumer.addVertex(matrix, (float) b.x + ox, (float) b.y + oy, (float) b.z).setColor(139, 90, 43, 255).setNormal(pose, nx, ny, nz);
+    }
+
+    private static @org.jetbrains.annotations.Nullable Entity ponderAnimal(SchematicLevel level, int id) {
+        for (Entity entity : level.getEntityList())
+            if (entity.getId() == id)
+                return entity;
+        return null;
     }
 }
