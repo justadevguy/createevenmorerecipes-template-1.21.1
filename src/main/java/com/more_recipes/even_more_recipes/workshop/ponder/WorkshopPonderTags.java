@@ -29,6 +29,8 @@ public final class WorkshopPonderTags {
         "mechanical_loom", "canvas", "waterproof_canvas", "netting", "rope", "composter_drum", "compressed_composter_drum",
         "rich_compost", "composted_soil", "peat", "dried_peat",
         // C. Metalwork
+        "trip_anvil", "trip_hammer", "compressed_trip_hammer", "parallel_trip_hammer", "routed_trip_hammer",
+        "compressed_parallel_trip_hammer", "grinding_wheel",
         // D. Collection
     };
 
@@ -95,6 +97,12 @@ public final class WorkshopPonderTags {
             .add(KineticPonder.id("composter_drum"))
             .add(KineticPonder.id("compressed_composter_drum"));
         // C. Metalwork
+        for (String hammer : new String[] {"trip_hammer", "compressed_trip_hammer", "parallel_trip_hammer", "routed_trip_hammer",
+            "compressed_parallel_trip_hammer"}) {
+            helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES).add(KineticPonder.id(hammer));
+            helper.addToTag(AllCreatePonderTags.ARM_TARGETS).add(KineticPonder.id(hammer));
+        }
+        helper.addToTag(AllCreatePonderTags.ARM_TARGETS).add(KineticPonder.id("trip_anvil"));
         // D. Collection
     }
 }
