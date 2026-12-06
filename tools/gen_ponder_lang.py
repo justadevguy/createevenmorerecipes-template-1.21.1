@@ -7,7 +7,7 @@ Usage (from the repo root):
 
 Ponder reads scene text from the lang file (`<modid>.ponder.<scene id>.header`, `.text_N`, and
 `<modid>.ponder.tag.<tag>` / `.description`); Create generates those lines with datagen, this mod writes them from the
-Java sources instead. It reads the scenes/*.java of every package in PONDERS (kinetic, industry, workshop) in file-name order: `scene.title("id", "Title")` starts a
+Java sources instead. It reads the scenes/*.java of every package in PONDERS (kinetic, industry, workshop, fabrication) in file-name order: `scene.title("id", "Title")` starts a
 scene and each `.text("...")` call after it is `text_1`, `text_2`, ... in source order (which is the order Ponder
 numbers them in when the scene runs, so scene text has to be written inline, in order, never in loops or helpers).
 `.text` calls may use "a" + "b" concatenation. It also reads each Ponder tag's title and description from
