@@ -187,7 +187,7 @@ public class SandCasterBlockEntity extends WorkshopMachineBlockEntity<SandCastin
     /** A burning heater under the caster burns only while this says Heated: when there is something to cast and it turns. */
     @Override
     public HeatCondition heatDemand() {
-        if (currentRecipe == null || stalled || Math.abs(getSpeed()) == 0)
+        if (currentRecipe == null || stalled || workingSpeed() == 0)
             return HeatCondition.NONE;
         return HeatCondition.HEATED;
     }

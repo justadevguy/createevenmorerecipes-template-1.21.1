@@ -41,7 +41,7 @@ public class BlastSmeltingCategory extends CreateRecipeCategory<BlastSmeltingRec
             .catalyst(BlastFurnaces.CONTROLLER.block()::get)
             .catalyst(BlastFurnaces.COMPRESSED_CONTROLLER.block()::get)
             .itemIcon(BlastFurnaces.CONTROLLER.block().get())
-            .emptyBackground(178, 84)
+            .emptyBackground(178, 96)
             .build(WorkshopJEI.id("blast_smelting"), BlastSmeltingCategory::new);
     }
 
@@ -86,5 +86,7 @@ public class BlastSmeltingCategory extends CreateRecipeCategory<BlastSmeltingRec
             Component.translatable(TemperatureBand.of(min).langKey())), 5, 56, 0xB05020, false);
         int seconds = Math.max(1, recipe.time() / 20);
         graphics.drawString(font, Component.translatable("createevenmorerecipes.jei.blast_smelting.time", seconds), 5, 68, 0x808080, false);
+        if (!recipe.fluidResult().isEmpty())
+            graphics.drawString(font, Component.translatable("createevenmorerecipes.jei.blast_smelting.tap"), 5, 80, 0x808080, false);
     }
 }

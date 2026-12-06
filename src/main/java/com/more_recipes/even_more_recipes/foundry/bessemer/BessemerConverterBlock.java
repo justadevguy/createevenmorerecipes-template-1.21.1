@@ -77,6 +77,8 @@ public class BessemerConverterBlock extends Block implements IBE<BessemerConvert
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!level.isClientSide) {
                 converter.reline();
+                if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+                    com.more_recipes.even_more_recipes.foundry.FoundryAdvancements.BESSEMER_RELINE.get().trigger(serverPlayer);
                 if (!player.getAbilities().instabuild)
                     stack.shrink(1);
                 SoundType sound = SoundType.STONE;

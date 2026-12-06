@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureBand;
@@ -316,9 +317,15 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
             formed = now;
             reselect = true;
             markDirty();
+            if (now)
+                (compressed ? FoundryAdvancements.COMPRESSED_BLAST_FURNACE_FORMED : FoundryAdvancements.BLAST_FURNACE_FORMED)
+                    .get().triggerNear(level, worldPosition);
         }
         tuyeres = now ? List.copyOf(report.tuyeres()) : List.of();
-        taps = now ? report.taps() : 0;
+        int newTaps = now ? report.taps() : 0;
+        if (newTaps != taps)
+            reselect = true;
+        taps = newTaps;
         insulationBlocks = now ? report.insulation() : 0;
         insulationCut = Math.min(MAX_INSULATION_CUT, insulationBlocks * INSULATION_STEP);
         BlockState state = getBlockState();
@@ -353,6 +360,10 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         target = goal;
         int next = Temperature.step(temperature, goal);
         if (next != temperature) {
+            if (next >= Temperature.BLASTING && temperature < Temperature.BLASTING)
+                FoundryAdvancements.BLASTING.get().triggerNear(level, worldPosition);
+            if (next >= Temperature.WHITE_HOT && temperature < Temperature.WHITE_HOT)
+                FoundryAdvancements.WHITE_HOT.get().triggerNear(level, worldPosition);
             temperature = next;
             changed = true;
         }
@@ -419,6 +430,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
             BlastSmeltingRecipe recipe = holder.value();
             if (recipe.maxRuns(slots, 1) < 1)
                 continue;
+            if (taps == 0 && !recipe.fluidResult().isEmpty())
+                continue; // molten output needs a Tap, or a white-hot furnace could never make ingots
             boolean satisfied = temperature >= recipe.minTemperature();
             boolean better;
             if (best == null)
@@ -656,6 +669,9 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
                 .withStyle(fuel.isEmpty() ? ChatFormatting.RED : ChatFormatting.GRAY));
         if (!fuel.isEmpty())
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "fuel", fuel.getHoverName(), fuel.getCount()))
+                .withStyle(ChatFormatting.DARK_GRAY));
+        if (taps == 0)
+            tooltip.add(Component.literal("    ").append(Component.translatable(key + "no_tap"))
                 .withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal("    ").append(Component.translatable(key + "air", String.format("%.1f", air)))
             .withStyle(air > 0 ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));

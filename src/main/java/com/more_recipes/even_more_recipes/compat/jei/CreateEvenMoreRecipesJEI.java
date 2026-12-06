@@ -175,6 +175,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         ThermalInfo.register(registration);
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
+        FoundryInfo.register(registration);
         FabricationJEI.registerRecipes(registration);
         HardwareJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);

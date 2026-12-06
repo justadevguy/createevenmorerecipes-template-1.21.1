@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.foundry.firebox;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
@@ -209,6 +210,8 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
         if (!(state.getBlock() instanceof CokeFireboxBlock) || state.getValue(BlazeBurnerBlock.HEAT_LEVEL) == heat)
             return;
         level.setBlock(worldPosition, state.setValue(BlazeBurnerBlock.HEAT_LEVEL, heat), 3);
+        if (heat == HeatLevel.SEETHING)
+            FoundryAdvancements.FIREBOX_SEETHING.get().triggerNear(level, worldPosition);
     }
 
     @Override

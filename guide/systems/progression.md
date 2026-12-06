@@ -28,9 +28,19 @@ The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechani
 - The Bronze tier of tanks, pumps and steam engines.
 - The **Extruder** (Fabrication, Bronze tier): shafts, rods, pipes, nails and chains at about 2x crafting. It needs a Heated burner below it, and Plant Oil or Gear Oil lubricates it.
 - The **Coil Winder** (Hardware, Bronze tier: Thermal Mechanism, Copper Casing, Bronze Gears and Bushings): wire and springs at 2x. Its Compressed tier takes Steel; the Parallel Coil Winder (three Coil Winders + a Parallel Mechanism) and the Routed one follow the Parallel and Logistics Mechanisms (stage 3).
-- Steel, and later the Blazesteel gate.
+- Cast Iron (Stage 2.5), then Steel, and later the Blazesteel gate.
 
 Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the Extreme Blaze Burner and the Steel Canister each contain one. The rule is in `guide/systems/thermal.md`.
+
+## Stage 2.5: Foundry (Cast Iron)
+
+The middle heat step, between the Thermal gate and Stage 3. Create's heat levels stop at Heated and Superheated, so the Foundry adds a **temperature** inside its own machines (Cold 0, Warm 400, Hot 800, Blasting 1100, White-hot 1400, top 1700). Advancement root: `foundry/root`. Details in `guide/systems/foundry.md`.
+
+- **Firebricks and Coke.** Fireclay Balls (clay, sand, gravel) bake into Firebricks. The Coke Oven (Stage 1) makes the Coke, and now also Coke Oven Gas. A **Coke Firebox** burns Coke as a Heated heater; it only goes Superheated with a hot blast.
+- **Blast Furnace** (Thermal Mechanism, Firebricks, Bronze Plates): a 3x3x4 shell of Firebricks with Tuyeres (air in) and Taps (output out). Coke and Bellows heat it toward Blasting; a **Hot Blast Stove** takes it to White-hot. Iron ingots, Coke and flux (Calcite or Limestone) make **Cast Iron**, and only the Blast Furnace makes it: nothing smelts it from ore, so the ore cap is untouched and every Cast Iron item is Thermal-gated through the furnace. Molten output needs a Tap. A **Pyrometer** reads any of these temperatures.
+- **Cast Iron** is fluid grade 3 (Bronze 2, Steel 4): Cast Iron tanks, pumps, valves, pipes, Steam Engines and the Canister, and the Cast Iron Casing and decor. It is brittle: the Trip Hammer cracks it into Offcuts instead of parts, so parts are **cast** in the **Sand Caster** (Fabrication, 2.1x, Heated, Casting Sand per run).
+- **The hard Steel route.** Steel Fluid blocks are now built from Cast Iron blocks, so Steel sits above Stage 2.5. Besides the Superheated Mixer route (Stage 5), the **Bessemer Converter** (four Bellows at full speed, a Hot Blast Stove, flux and a Refractory Lining that wears out) blows 900 mB of Molten Cast Iron into 540 mB of Molten Steel: 0.6 Steel per iron against 0.75, so it is the hard way, not the cheap one.
+- **Extras:** Flywheel Upgrade (Machine Upgrade: keeps a machine working 5 s after the shaft stops), Cast Iron Hobs, Dies and Mesh, Slag Wool insulation for the furnace, Basic Slag (a Bone Meal), the Cast Iron Skillet.
 
 ## Stage 3: Logistics and Parallel
 
@@ -52,7 +62,7 @@ The **Kinetic Mechanism** is built on a Parallel Mechanism. It needs Steel Sheet
 
 ## Stage 5: Industry (Steel and mid-game machines)
 
-Steel is made in a superheated mixer. The Industry update adds:
+Steel is made in a superheated mixer (or, the hard way, in the Bessemer Converter from Stage 2.5). Steel fluid blocks (tank, pump, valve, pipe, Steam Engine) are built from Cast Iron blocks plus Steel Sheets, so they sit above the Foundry. The Industry update adds:
 
 - **Steel Crucible**, then the Cheap Steel advancement.
 - **Heat Exchanger** and **Flare Stack**.
@@ -80,13 +90,14 @@ Steel is made in a superheated mixer. The Industry update adds:
 - **Compressed machines** are graded by sheet block: Bronze, Steel and Blazesteel. Each is built from its base machine, three sheet blocks, a Thermal Mechanism and two gears. The Compressed Parallel factory gauge needs four Blazesteel Sheet Blocks. See `guide/systems/compressed.md` and `guide/systems/parallel.md`.
 - **Network tier** adds the Smart Logistics Node, which has a route cost and smart filtering. The Dispatch Core is a later phase. See `guide/systems/network.md`.
 - **TaCZ automation** (needs TaCZ): the Mechanical Gunsmith, an ammo line (Mechanical Saw, then Sequenced Assembly into cartridge packs), and Deployers that load and fire guns. See `guide/systems/tacz.md`.
-- **Fabrication** (built): one boilerplate-part machine per metal tier, each at a better yield than crafting and capped at 2.5x. They sit in the stages above: Stamping Press early (stage 1), Extruder after the Thermal gate (stage 2), Gear Hobber with the Kinetic tier and Steel (stage 4), Die Caster at Blazesteel and Ultra heat (stage 6). The Parallel and Routed Stamping Presses follow the Parallel and Logistics Mechanisms (stage 3). See `guide/systems/fabrication.md`.
+- **Fabrication** (built): one boilerplate-part machine per metal tier, each at a better yield than crafting and capped at 2.5x. They sit in the stages above: Stamping Press early (stage 1), Extruder after the Thermal gate (stage 2), Sand Caster with Cast Iron (stage 2.5, 2.1x), Gear Hobber with the Kinetic tier and Steel (stage 4), Die Caster at Blazesteel and Ultra heat (stage 6). The Parallel and Routed Stamping Presses follow the Parallel and Logistics Mechanisms (stage 3). See `guide/systems/fabrication.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
 ## Caveats
 
 - The Hardware update (Coil Winders, Machine Upgrades, Nail Guns, repairs, storage blocks, hardware recipes, Ponder scenes) has not been checked in game.
 - The Fabrication machines (models, Ponder scenes, JEI layout) have not been checked in game.
+- The Foundry (Blast Furnace, Hot Blast Stove, Coke Firebox, Bessemer Converter, Sand Caster, Pyrometer: models, JEI layout, advancements) has not been checked in game.
 - The Industry tier has not been checked in game. Its visuals and behaviour may still need fixes.
 - The advancement names here come from the advancement tree, not from a playthrough.
 - The stage order is the intended path, not a hard lock.

@@ -58,6 +58,8 @@ public final class Foundry {
         // F9 Hardware, Casing, Dies
         // F10 Pyrometer
         com.more_recipes.even_more_recipes.foundry.pyrometer.Pyrometers.register(modEventBus);
+        // F12 Advancements
+        FoundryAdvancements.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, BoilerHeater, fuels, Display Sources. */

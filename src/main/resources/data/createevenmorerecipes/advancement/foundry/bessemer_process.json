@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bessemer_converter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.bessemer_process.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.bessemer_process.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/tap_molten",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_bessemer_blow",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

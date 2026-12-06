@@ -83,7 +83,7 @@ public class HoneyExtractorBlockEntity extends WorkshopMachineBlockEntity<HoneyE
 
     /** How far, in blocks, the extractor reaches for hives at its current speed. */
     public int reach() {
-        return Math.min(MAX_REACH, BASE_REACH + (int) (Math.abs(getSpeed()) / 64));
+        return Math.min(MAX_REACH, BASE_REACH + (int) (workingSpeed() / 64));
     }
 
     // ---- Remote harvesting ----------------------------------------------------------------------------------------
@@ -91,7 +91,7 @@ public class HoneyExtractorBlockEntity extends WorkshopMachineBlockEntity<HoneyE
     @Override
     public void tick() {
         super.tick();
-        if (level == null || level.isClientSide || Math.abs(getSpeed()) < MIN_RPM)
+        if (level == null || level.isClientSide || workingSpeed() < MIN_RPM)
             return;
         if (scanCooldown-- > 0)
             return;
