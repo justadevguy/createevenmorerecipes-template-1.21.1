@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.workshop.ponder;
 
 import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
 
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.MetalworkScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.OilScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
@@ -42,6 +43,15 @@ public final class WorkshopPonderScenes {
         // ---- B. Textiles and farming (FarmScenes) ----
 
         // ---- C. Metalwork (MetalworkScenes) ----
+        helper.forComponents(id("trip_anvil"))
+            .addStoryBoard("trip_anvil", MetalworkScenes::tripAnvil, tag);
+        helper.forComponents(id("trip_hammer"), vanilla("anvil"))
+            .addStoryBoard("trip_hammer", MetalworkScenes::tripHammer, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("compressed_trip_hammer"), id("parallel_trip_hammer"), id("routed_trip_hammer"),
+                id("compressed_parallel_trip_hammer"))
+            .addStoryBoard("trip_hammer_tiers", MetalworkScenes::tripHammerTiers, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("grinding_wheel"))
+            .addStoryBoard("grinding_wheel", MetalworkScenes::grindingWheel, tag);
 
         // ---- D. Collection (CollectionScenes) ----
     }
