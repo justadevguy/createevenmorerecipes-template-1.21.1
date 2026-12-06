@@ -111,6 +111,8 @@
     "createevenmorerecipes:pressure_gauge",
     "createevenmorerecipes:flow_meter",
     "createevenmorerecipes:relief_valve",
-    "createevenmorerecipes:fluid_manifold"
+    "createevenmorerecipes:fluid_manifold",
+    "createevenmorerecipes:smokestack",
+    "createevenmorerecipes:compressed_smokestack"
   ]
 }

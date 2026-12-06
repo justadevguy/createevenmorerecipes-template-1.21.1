@@ -43,6 +43,7 @@ public final class Infrastructure {
         com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.init();
 
         // I8 Smokestacks
+        com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.init();
 
         // I9 Classic Decor (Bronze, Cast Iron)
         com.more_recipes.even_more_recipes.infrastructure.decor.classic.ClassicDecor.init();
@@ -193,6 +194,7 @@ public final class Infrastructure {
         com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.tabItems(items);
 
         // I8 Smokestacks
+        com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.tabItems(items);
 
         // I9 Classic Decor (Bronze, Cast Iron)
         items.addAll(com.more_recipes.even_more_recipes.infrastructure.decor.classic.ClassicDecor.tabItems());

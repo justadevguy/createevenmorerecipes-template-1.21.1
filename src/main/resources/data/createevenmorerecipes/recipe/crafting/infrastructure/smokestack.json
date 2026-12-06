@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "P P",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/cast_iron"
+    },
+    "F": {
+      "tag": "c:flanges/cast_iron"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:smokestack"
+  }
+}

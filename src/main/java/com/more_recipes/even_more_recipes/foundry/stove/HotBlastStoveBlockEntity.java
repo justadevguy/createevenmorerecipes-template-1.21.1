@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureSource;
+import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.workshop.bellows.BellowsTarget;
 import com.more_recipes.even_more_recipes.workshop.coke_oven.CokeOvens;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -102,6 +103,9 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
     private float airShown;
     private long lastBurn = Long.MIN_VALUE / 2;
     private int updateTimer;
+    /** I8 Smokestacks: the column above (recounted every {@link #TARGET_REFRESH} ticks, synced for goggles). */
+    private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
+    private long nextDraftCheck;
 
     // The cached block entity in front (server only).
     private @Nullable BlockEntity targetBE;
@@ -183,7 +187,8 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
             if (gasGrade != null) {
                 int drained = gas().drain(GAS_MB, IFluidHandler.FluidAction.EXECUTE).getAmount();
                 if (drained > 0) {
-                    gasLeft = Math.max(1, Math.round((float) GAS_TICKS * drained / GAS_MB));
+                    // I8 Smokestacks: the draft cuts fuel use, so the same gas burns longer.
+                    gasLeft = Math.max(1, Math.round((float) GAS_TICKS * drained / GAS_MB / draft.fuel()));
                     grade = gasGrade;
                 }
             }
@@ -202,7 +207,7 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
     private boolean startCoke() {
         if (reserve > 0) {
             reserve--;
-            cokeLeft = COKE_TICKS;
+            cokeLeft = Math.round(COKE_TICKS / draft.fuel()); // I8 Smokestacks
             setChanged();
             return true;
         }
@@ -212,7 +217,7 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
         boolean block = stack.is(CokeOvens.COKE_BLOCK_ITEM.get());
         inv.extractItem(0, 1, false);
         reserve = block ? COKE_BLOCK_UNITS - 1 : 0;
-        cokeLeft = COKE_TICKS;
+        cokeLeft = Math.round(COKE_TICKS / draft.fuel()); // I8 Smokestacks
         return true;
     }
 
@@ -267,6 +272,8 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
             refreshTarget(now);
         HotBlastTarget target = targetBE instanceof HotBlastTarget t ? t : null;
 
+        if (now >= nextDraftCheck)
+            refreshDraft(now);
         float air = airStrength(now);
         boolean burned = false;
         if (air > 0 && (target != null || temperature < Temperature.HOT))
@@ -282,11 +289,22 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
         }
     }
 
+    /** I8 Smokestacks: counts the column straight above the stove. */
+    private void refreshDraft(long now) {
+        nextDraftCheck = now + TARGET_REFRESH;
+        SmokestackDraft.Draft found = SmokestackDraft.of(level, worldPosition.above(), false);
+        if (!found.equals(draft)) {
+            draft = found;
+            sendData();
+        }
+    }
+
     /** Every {@link Temperature#UPDATE_INTERVAL} ticks: moves the temperature and syncs what changed. */
     private void update(long now, float air) {
         boolean wasBurning = burning;
         burning = now - lastBurn < Temperature.UPDATE_INTERVAL;
-        int newTemperature = Temperature.step(temperature, targetTemperature());
+        // I8 Smokestacks: the draft speeds up heating (not cooling).
+        int newTemperature = SmokestackDraft.stepTemperature(temperature, targetTemperature(), draft.heat());
         float shown = Math.round(Math.min(air, 1f) * 100) / 100f;
         boolean changed = newTemperature != temperature || wasBurning != burning || shown != airShown;
         temperature = newTemperature;
@@ -335,6 +353,7 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
         compound.putInt("Temperature", temperature);
         compound.putBoolean("Burning", burning);
         compound.putFloat("Air", airShown);
+        compound.putInt("Draft", draft.pack());
     }
 
     @Override
@@ -348,6 +367,7 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
         temperature = compound.contains("Temperature") ? compound.getInt("Temperature") : Temperature.AMBIENT;
         burning = compound.getBoolean("Burning");
         airShown = compound.getFloat("Air");
+        draft = SmokestackDraft.Draft.unpack(compound.getInt("Draft"));
         targetDirty = true;
     }
 
@@ -388,6 +408,7 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
             status = Component.translatable(key + "blowing_into", level.getBlockState(frontPos).getBlock().getName())
                 .withStyle(ChatFormatting.GREEN);
         line(tooltip, status);
+        draft.addGoggles(tooltip, true, true);
         return true;
     }
 
