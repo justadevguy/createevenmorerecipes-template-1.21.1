@@ -1,6 +1,8 @@
 {
   "values": [
     "createevenmorerecipes:stamping_press",
+    "createevenmorerecipes:parallel_stamping_press",
+    "createevenmorerecipes:routed_stamping_press",
     "createevenmorerecipes:plate_die",
     "createevenmorerecipes:frame_die",
     "createevenmorerecipes:shell_die",

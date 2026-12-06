@@ -1,0 +1,14 @@
+{
+  "parent": "createevenmorerecipes:block/stamping_press/item",
+  "textures": {
+    "particle": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_side",
+    "gearbox_top": "createevenmorerecipes:block/parallel_kinetics/gearbox_top",
+    "gearbox": "createevenmorerecipes:block/parallel_kinetics/gearbox",
+    "mechanical_press_top": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_bottom",
+    "0": "createevenmorerecipes:block/parallel_kinetics/axis",
+    "1": "createevenmorerecipes:block/parallel_kinetics/axis_top",
+    "8": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_side",
+    "mechanical_press_pole": "createevenmorerecipes:block/parallel_kinetics/mechanical_press_pole"
+  }
+}

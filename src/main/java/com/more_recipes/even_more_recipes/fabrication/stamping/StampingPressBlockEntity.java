@@ -240,9 +240,53 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
 
     // ---- Work -----------------------------------------------------------------------------------------------------
 
-    /** The recipe for the stack on lane {@code lane}'s belt (the Routed presses add packages), or null. */
-    protected @Nullable RecipeHolder<StampingRecipe> findWork(int lane, ItemStack onBelt) {
-        return findRecipe(onBelt);
+    /** What a lane does to the item on its belt: a stamping recipe, or (Routed presses) one stroke on a package. */
+    protected interface StampingWork {
+        /** Strikes the run needs (1 or more). */
+        int strikes();
+
+        /** Items taken from the belt stack per run. */
+        int inputCount();
+
+        /**
+         * Does the work once its last strike landed (takes the supply, wears the die) and returns the results that
+         * replace {@code taken}, or null if it can't (the supply was emptied under us). Server only.
+         */
+        @Nullable List<ItemStack> apply(ItemStack taken);
+    }
+
+    /** One run of a stamping recipe. */
+    private final class RecipeWork implements StampingWork {
+        private final StampingRecipe recipe;
+
+        RecipeWork(StampingRecipe recipe) {
+            this.recipe = recipe;
+        }
+
+        @Override
+        public int strikes() {
+            return recipe.strikes();
+        }
+
+        @Override
+        public int inputCount() {
+            return recipe.inputCount();
+        }
+
+        @Override
+        public @Nullable List<ItemStack> apply(ItemStack taken) {
+            if (recipe.supply() != null && takeSupply(recipe.supplyCount()).getCount() < recipe.supplyCount())
+                return null;
+            List<ItemStack> results = stamp(recipe);
+            wearDie(1);
+            return results;
+        }
+    }
+
+    /** The work for the stack on lane {@code lane}'s belt (the Routed presses add packages), or null. */
+    protected @Nullable StampingWork findWork(int lane, ItemStack onBelt) {
+        RecipeHolder<StampingRecipe> holder = findRecipe(onBelt);
+        return holder == null ? null : new RecipeWork(holder.value());
     }
 
     /** The stamping recipe for this belt stack, the fitted die and the supply (filtered, else first by id). Cached. */
@@ -295,7 +339,7 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
         int lane = laneOf(handler);
         if (getSpeed() == 0 || lane < 0)
             return ProcessingResult.PASS;
-        RecipeHolder<StampingRecipe> work = findWork(lane, transported.stack);
+        StampingWork work = findWork(lane, transported.stack);
         if (work == null)
             return ProcessingResult.PASS;
         if (!running)
@@ -308,7 +352,7 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
         if (getSpeed() == 0 || index < 0)
             return ProcessingResult.PASS;
         Lane lane = lanes()[index];
-        RecipeHolder<StampingRecipe> work = findWork(index, transported.stack);
+        StampingWork work = findWork(index, transported.stack);
         if (work == null) {
             if (transported == lane.target)
                 lane.clear(); // finished: the lane is free for the next item
@@ -320,7 +364,7 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
         }
         if (lane.target == null) {
             lane.target = transported;
-            lane.workStrikes = work.value().strikes();
+            lane.workStrikes = work.strikes();
             lane.working = true;
         }
         if (transported != lane.target || runningTicks != CYCLE / 2)
@@ -329,13 +373,13 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
         return ProcessingResult.HOLD;
     }
 
-    protected void start(int index, TransportedItemStack transported, RecipeHolder<StampingRecipe> work) {
+    protected void start(int index, TransportedItemStack transported, StampingWork work) {
         Lane lane = lanes()[index];
         if (transported != lane.target) {
             lane.target = transported;
             lane.strikesDone = 0;
         }
-        lane.workStrikes = work.value().strikes();
+        lane.workStrikes = work.strikes();
         lane.working = true;
         running = true;
         runningTicks = 0;
@@ -344,26 +388,22 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
     }
 
     protected void strike(int index, TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler,
-                          RecipeHolder<StampingRecipe> work) {
+                          StampingWork work) {
         Lane lane = lanes()[index];
-        StampingRecipe recipe = work.value();
         lane.strikesDone++;
-        lane.workStrikes = recipe.strikes();
+        lane.workStrikes = work.strikes();
         lane.working = true;
         strikeEffects(index, transported.stack);
-        if (lane.strikesDone < recipe.strikes()) {
+        if (lane.strikesDone < work.strikes()) {
             sendData();
             return;
         }
         lane.strikesDone = 0;
 
-        int take = Math.min(transported.stack.getCount(), recipe.inputCount());
-        if (recipe.supply() != null) {
-            if (takeSupply(recipe.supplyCount()).getCount() < recipe.supplyCount())
-                return; // the supply was emptied under us: findWork says no next tick
-        }
-        List<ItemStack> results = stamp(recipe);
-        wearDie(1);
+        int take = Math.min(transported.stack.getCount(), work.inputCount());
+        List<ItemStack> results = work.apply(transported.stack.copyWithCount(take));
+        if (results == null)
+            return; // the supply was emptied under us: findWork says no next tick
 
         transported.clearFanProcessingData();
         List<TransportedItemStack> outputs = new ArrayList<>();

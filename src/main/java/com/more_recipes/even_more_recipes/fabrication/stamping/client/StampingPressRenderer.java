@@ -43,7 +43,7 @@ public class StampingPressRenderer extends KineticBlockEntityRenderer<StampingPr
         float drop = be.headOffset(partialTicks) * StampingPressBlockEntity.HEAD_DROP;
         for (int lane = 0; lane < be.laneCount(); lane++) {
             BlockPos offset = be.laneOffset(lane);
-            CachedBuffers.partialFacing(StampingClient.HEAD, state, facing)
+            CachedBuffers.partialFacing(StampingClient.headFor(state), state, facing)
                 .translate(offset.getX(), offset.getY() - drop, offset.getZ())
                 .light(light)
                 .renderInto(ms, buffer.getBuffer(RenderType.solid()));

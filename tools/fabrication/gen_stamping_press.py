@@ -7,11 +7,16 @@ Writes (a run leaves `git status` clean):
   blockstates/stamping_press.json, data loot_table/blocks/stamping_press.json
   models/block/stamping_press/{block,item,head}.json   Create's Mechanical Press models (child models) in gunmetal
   models/item/stamping_press.json
+  blockstates/{parallel,routed}_stamping_press.json, models/block/{parallel,routed}_stamping_press/{block,item,head}.json,
+  models/item/{parallel,routed}_stamping_press.json   the Parallel (red) and Routed (magenta) tiers: texture-swapping
+      children of the press's models, reusing the Parallel Press's textures (textures/block/parallel_kinetics/ and
+      routed_parallel_kinetics/) for the frame, and their pole for the head (the plate stays gunmetal); no new PNGs
   textures/block/stamping_press/{side,top,bottom,pole,head}.png   dark iron / gunmetal recolours of Create's press
   models/item/{plate,frame,shell,rail}_die.json and {iron,copper,gold,brass}_offcuts.json, with their textures:
       each Die is a bevelled steel block with a different engraving (plate: flat panel, frame: hollow square, shell:
       dome, rail: two rails and ties); Offcuts are a little heap of stamped-out scrap in the metal's colours.
 The mineable/pickaxe tag entry, lang, recipes and advancements are hand-written (recipes: gen_fabrication_recipes.py).
+The tiers' loot tables are hand-written too (the single press's is written here).
 """
 
 import json
@@ -74,6 +79,35 @@ def block_assets():
         "random_sequence": "%s:blocks/stamping_press" % MOD})
     for name in ("side", "top", "bottom", "pole", "head"):
         save_texture("block/stamping_press/" + name, recolour(create_texture("block/mechanical_press_" + name), GUNMETAL))
+
+
+TIERS = {  # block id -> the folder of the Parallel Press's textures in the tier's colour
+    "parallel_stamping_press": "parallel_kinetics",
+    "routed_stamping_press": "routed_parallel_kinetics",
+}
+
+
+def tier_assets():
+    for block, folder in TIERS.items():
+        t = lambda name: "%s:block/%s/%s" % (MOD, folder, name)
+        frame = {"4": t("mechanical_press_side"), "particle": t("mechanical_press_side"),
+                 "gearbox_top": t("gearbox_top"), "gearbox": t("gearbox"),
+                 "mechanical_press_top": t("mechanical_press_top"), "mechanical_press_bottom": t("mechanical_press_bottom")}
+        variants = {}
+        for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+            v = {"model": "%s:block/%s/block" % (MOD, block)}
+            if y:
+                v["y"] = y
+            variants["facing=" + facing] = v
+        write_json(ASSETS / ("blockstates/%s.json" % block), {"variants": variants})
+        write_model("block/%s/block" % block, {"parent": "%s:block/stamping_press/block" % MOD, "textures": frame})
+        item = {k: v for k, v in frame.items() if k != "4"}
+        item.update({"0": t("axis"), "1": t("axis_top"), "8": t("mechanical_press_side"),
+                     "mechanical_press_pole": t("mechanical_press_pole")})
+        write_model("block/%s/item" % block, {"parent": "%s:block/stamping_press/item" % MOD, "textures": item})
+        write_model("block/%s/head" % block, {"parent": "%s:block/stamping_press/head" % MOD,
+                                              "textures": {"mechanical_press_pole": t("mechanical_press_pole")}})
+        write_json(MODELS / ("item/%s.json" % block), {"parent": "%s:block/%s/item" % (MOD, block)})
 
 
 # ---- Item textures (luminance maps through a ramp) --------------------------------------------------------------------
@@ -184,6 +218,7 @@ def offcut_textures():
 
 if __name__ == "__main__":
     block_assets()
+    tier_assets()
     die_textures()
     offcut_textures()
-    print("Stamping Press, Die and Offcut assets written.")
+    print("Stamping Press (and tiers), Die and Offcut assets written.")
