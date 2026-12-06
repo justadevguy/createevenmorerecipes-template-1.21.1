@@ -25,6 +25,7 @@ public final class FoundryClient {
         // F5 Blast Furnace
         // F6 Hot Blast Stove
         // F7 Bessemer Converter
+        com.more_recipes.even_more_recipes.foundry.bessemer.client.BessemerClient.init(modEventBus);
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
         // F10 Pyrometer
