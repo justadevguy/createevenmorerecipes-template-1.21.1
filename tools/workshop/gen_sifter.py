@@ -4,11 +4,13 @@
 Usage (from the repo root): python3 tools/workshop/gen_sifter.py
 
 Models (models/block/kinetic_sifter/): block.json is the static frame drawn by the game (andesite plinth with a catch
-tray, four spruce posts and a top rim), sieve.json the partial that spins with the shaft (a Create shaft, an octagonal
-mesh tray with a rim and a hub), item.json both together. The Compressed models are children that swap in the textures
-written to textures/block/compressed_kinetic_sifter/ (dark copper casing, bronze frame and mesh). The base sifter uses
-Create's andesite casing and vanilla spruce; only the woven tray texture (textures/block/kinetic_sifter/mesh.png) is
-drawn. Items (textures/item/): the six meshes, steel_wire, a wooden/metal frame around a woven grid.
+tray, four spruce posts and a top rim), sieve.json the partial that spins with the shaft (a Create shaft, a thin rim and a hub), tray_<mesh>.json the
+octagonal woven tray that spins with it (one partial per mesh item, tray_default for any other item of the meshes tag),
+item.json all of it together. The Compressed models are children that swap in the textures
+written to textures/block/compressed_kinetic_sifter/ (dark copper casing, bronze frame, and a mesh for its item model;
+the trays are shared by both sifters). The base sifter uses
+Create's andesite casing and vanilla spruce; the woven tray textures are textures/block/kinetic_sifter/mesh_<mesh>.png (a weave style and the mesh item's wire
+colours per tier, see TRAYS) and mesh.png (default, and the item model). Items (textures/item/): the six meshes, steel_wire, a wooden/metal frame around a woven grid.
 """
 
 import sys
@@ -64,14 +66,20 @@ def sieve():
         # The shaft up through the tray to just under the rim.
         box([7, 4, 7], [9, 13, 9], {f: "#axis" for f in ("north", "east", "south", "west")} | {"up": "#axis_top", "down": "#axis_top"},
             uv={"north": side, "east": side, "south": side, "west": side, "up": end, "down": end}, name="shaft"),
-        # Octagonal woven tray: two overlapping rectangles, a thin rim and a hub on the shaft.
-        box([3, 8, 4.5], [13, 9, 11.5], "#mesh", name="tray_x"),
-        box([4.5, 8, 3], [11.5, 9, 13], "#mesh", name="tray_z"),
+        # A thin rim and a hub on the shaft round the tray (the woven tray itself is tray(), a separate partial).
         box([3, 9, 4.5], [13, 10, 5.3], "#frame", name="rim_n"),
         box([3, 9, 10.7], [13, 10, 11.5], "#frame", name="rim_s"),
         box([3, 9, 5.3], [3.8, 10, 10.7], "#frame", name="rim_w"),
         box([12.2, 9, 5.3], [13, 10, 10.7], "#frame", name="rim_e"),
         box([6, 8, 6], [10, 10, 10], "#casing", name="hub"),
+    ]
+
+
+def tray():
+    """The octagonal woven tray (two overlapping rectangles): a partial of its own, one per fitted mesh."""
+    return [
+        box([3, 8, 4.5], [13, 9, 11.5], "#mesh", name="tray_x"),
+        box([4.5, 8, 3], [11.5, 9, 13], "#mesh", name="tray_z"),
     ]
 
 
@@ -85,18 +93,60 @@ def model(elements, keys):
 
 # ---- Textures --------------------------------------------------------------------------------------------------------
 
-def weave(thread, gap, thread2):
-    """A 16x16 opaque woven grid: threads every 4 pixels both ways, over a darker gap colour."""
+def weave(thread, gap, thread2, style="plain", pitch=4):
+    """A 16x16 opaque woven tray texture over a darker gap colour. Styles:
+    plain: basket weave, threads every `pitch` pixels both ways (4 = Iron and Bronze, the original pattern);
+    sparse: 2px threads every `pitch` pixels with wide gaps between them (String);
+    net: diagonal threads every `pitch` pixels with a brighter knot where two cross (Netting);
+    tight: 2px threads with a 1px gap every 3 pixels, over/under by cell (Steel, Blazesteel)."""
     from PIL import Image
     img = Image.new("RGBA", (16, 16), gap + (255,))
     px = img.load()
+    half = pitch // 2
     for y in range(16):
         for x in range(16):
-            if x % 4 in (0, 1) and y % 4 in (2, 3) or x % 4 in (2, 3) and y % 4 in (0, 1):
-                px[x, y] = thread + (255,)       # over
-            elif x % 4 in (0, 1) or y % 4 in (0, 1):
-                px[x, y] = thread2 + (255,)      # under
+            if style == "plain":
+                if x % pitch < half and y % pitch >= half or x % pitch >= half and y % pitch < half:
+                    px[x, y] = thread + (255,)       # over
+                elif x % pitch < half or y % pitch < half:
+                    px[x, y] = thread2 + (255,)      # under
+            elif style == "sparse":
+                across, along = x % pitch < 2, y % pitch < 2
+                if across and along:
+                    px[x, y] = thread + (255,)       # crossing
+                elif across:
+                    px[x, y] = thread2 + (255,)
+                elif along:
+                    px[x, y] = thread + (255,)
+            elif style == "net":
+                d1, d2 = (x + y) % pitch < 2, (x - y) % pitch < 2
+                if d1 and d2:
+                    px[x, y] = thread + (255,)       # knot
+                elif d1:
+                    px[x, y] = thread2 + (255,)
+                elif d2:
+                    px[x, y] = thread2 + (255,)
+            elif style == "tight":
+                gx, gy = x % 3 == 2, y % 3 == 2
+                if gx and gy:
+                    continue
+                over = (x // 3 + y // 3) % 2 == 0
+                if not gx and not gy:
+                    px[x, y] = (thread if over else thread2) + (255,)
+                else:
+                    px[x, y] = (thread2 if over else thread) + (255,)
     return img
+
+
+# Fitted mesh item -> (tray texture style, thread, under-thread, gap): the threads are the mesh item's wire colours.
+TRAYS = {
+    "string": dict(style="sparse", pitch=8, thread=(236, 236, 232), thread2=(170, 170, 166), gap=(34, 26, 18)),
+    "netting": dict(style="net", pitch=8, thread=(226, 196, 138), thread2=(150, 122, 78), gap=(40, 30, 16)),
+    "iron": dict(style="plain", pitch=4, thread=(216, 216, 222), thread2=(140, 140, 148), gap=(46, 46, 52)),
+    "bronze": dict(style="plain", pitch=4, thread=(232, 170, 90), thread2=(160, 96, 34), gap=(50, 30, 12)),
+    "steel": dict(style="tight", thread=(206, 216, 230), thread2=(118, 130, 148), gap=(40, 46, 58)),
+    "blazesteel": dict(style="tight", thread=(255, 150, 50), thread2=(214, 66, 22), gap=(12, 7, 6)),
+}
 
 
 def item_mesh(name, frame_colour, frame_dark, wire, wire_dark):
@@ -147,18 +197,29 @@ def write_item_model(name):
 
 def main():
     frame_keys = ("casing", "frame")
-    sieve_keys = ("axis", "axis_top", "mesh", "frame", "casing")
+    sieve_keys = ("axis", "axis_top", "frame", "casing")
+    item_keys = frame_keys + ("axis", "axis_top", "mesh")
     write_model("block/%s/block" % BASE, model(frame(), frame_keys))
     write_model("block/%s/sieve" % BASE, model(sieve(), sieve_keys))
-    write_model("block/%s/item" % BASE, model(frame() + sieve(), frame_keys + tuple(k for k in sieve_keys if k not in frame_keys)))
+    write_model("block/%s/item" % BASE, model(frame() + sieve() + tray(), item_keys))
+    # One tray partial per mesh (drawn on the spinning sieve by SifterRenderer / SifterVisual), a default for other meshes.
+    for mesh in TRAYS:
+        write_model("block/%s/tray_%s" % (BASE, mesh), {
+            "parent": "minecraft:block/block",
+            "textures": {"mesh": "%s:block/%s/mesh_%s" % (MOD, BASE, mesh), "particle": TEXTURES["particle"]},
+            "elements": tray(),
+        })
+    write_model("block/%s/tray_default" % BASE, model(tray(), ("mesh",)))
 
     def swap(keys):
         return {k: COMPRESSED_TEXTURES[k] for k in keys if k in COMPRESSED_TEXTURES} | {"particle": COMPRESSED_TEXTURES["particle"]}
 
-    for part, keys in (("block", frame_keys), ("sieve", sieve_keys), ("item", frame_keys + sieve_keys)):
+    for part, keys in (("block", frame_keys), ("sieve", sieve_keys), ("item", item_keys)):
         write_model("block/%s/%s" % (COMPRESSED, part), child_model("%s:block/%s/%s" % (MOD, BASE, part), swap(keys)))
 
     save_texture("block/%s/mesh" % BASE, weave((196, 184, 150), (58, 48, 36), (150, 138, 108)))
+    for mesh, t in TRAYS.items():
+        save_texture("block/%s/mesh_%s" % (BASE, mesh), weave(t["thread"], t["gap"], t["thread2"], t["style"], t.get("pitch", 4)))
     save_texture("block/%s/mesh" % COMPRESSED, weave((210, 150, 70), (50, 30, 12), (150, 96, 40)))
     save_texture("block/%s/casing" % COMPRESSED, recolour(create_texture("block/andesite_casing"), DARK_COPPER))
     save_texture("block/%s/frame" % COMPRESSED, recolour(create_texture("block/andesite_casing"), BRONZE))
