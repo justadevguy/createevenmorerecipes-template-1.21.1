@@ -31,6 +31,7 @@ public final class FrontierJEI {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        categories.add(GlassblowingCategory.create());
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks
@@ -55,6 +56,7 @@ public final class FrontierJEI {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        GlassblowingCategory.registerInfo(registration);
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks

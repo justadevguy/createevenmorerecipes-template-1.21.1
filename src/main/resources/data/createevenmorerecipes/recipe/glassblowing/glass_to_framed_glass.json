@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:framed_glass"
+    }
+  ]
+}

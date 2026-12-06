@@ -36,6 +36,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.init();
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks
@@ -61,6 +62,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.register(modEventBus);
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks
@@ -85,6 +87,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.commonSetup();
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks
@@ -108,6 +111,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.registerCapabilities(event);
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks
@@ -133,6 +137,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        items.addAll(com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.tabItems());
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks

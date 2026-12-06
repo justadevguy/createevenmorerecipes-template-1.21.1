@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "createevenmorerecipes:block/glassworks/block"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/glassworks/block",
+      "y": 90
+    }
+  }
+}

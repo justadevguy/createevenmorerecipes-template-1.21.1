@@ -170,6 +170,8 @@
     "createevenmorerecipes:pyrometer",
     "createevenmorerecipes:seed_oil_press",
     "createevenmorerecipes:compressed_seed_oil_press",
+    "createevenmorerecipes:glassworks",
+    "createevenmorerecipes:compressed_glassworks",
     "createevenmorerecipes:cryo_chiller",
     "createevenmorerecipes:pressure_forge",
     "createevenmorerecipes:mechanism_fabricator",
