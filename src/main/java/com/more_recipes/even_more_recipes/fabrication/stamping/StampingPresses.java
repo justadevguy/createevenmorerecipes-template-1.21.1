@@ -85,7 +85,7 @@ public final class StampingPresses {
     private StampingPresses() {}
 
     private static DeferredItem<Item> die(String id) {
-        return CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties().durability(DIE_USES));
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, DieItem::new, new Item.Properties().durability(DIE_USES));
     }
 
     /** True for any of the four dies. */

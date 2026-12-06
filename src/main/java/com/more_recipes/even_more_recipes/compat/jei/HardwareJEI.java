@@ -2,10 +2,14 @@ package com.more_recipes.even_more_recipes.compat.jei;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.hardware.HardwareRepairs;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * JEI pages of the Hardware update. {@link CreateEvenMoreRecipesJEI} calls each method once; every sub-system adds
@@ -22,6 +26,10 @@ public final class HardwareJEI {
     /** Info pages and extra recipes. */
     static void registerRecipes(IRecipeRegistration registration) {
         // stage hooks: one line per sub-system (info pages)
+        // Repairs: the 14 Dies, Hobs and Meshes that a Trip Hammer on a Trip Anvil repairs with their part
+        registration.addItemStackInfo(
+            HardwareRepairs.all().keySet().stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.get(id))).toList(),
+            Component.translatable("createevenmorerecipes.info.hardware.repair"));
     }
 
     /** Hardware machines as catalysts on Create's own pages. */
