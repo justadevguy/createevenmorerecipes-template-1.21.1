@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "GMG",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "G": {
+      "tag": "c:gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gear_hobber"
+  }
+}

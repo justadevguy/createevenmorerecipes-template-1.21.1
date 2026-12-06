@@ -426,11 +426,13 @@ _json_routes = None
 
 
 def _load_json_routes():
-    """item id -> [Route] from recipe/hammering and the four Fabrication dirs (read every call of reload())."""
+    """item id -> [raw route] from recipe/hammering and the four Fabrication dirs (read every call of reload()). Only the
+    JSON is parsed here; the costs are worked out per item by `_json_route_costs` (pricing needs `item_cost`, and doing it
+    while loading made the first `item_cost` call see its own item as a cycle)."""
     global _json_routes
     if _json_routes is not None:
         return _json_routes
-    _json_routes = {}
+    raw = {}
     for d in ROUTE_DIRS:
         base = RECIPES / d
         if not base.is_dir():
@@ -442,16 +444,24 @@ def _load_json_routes():
             if len(products) != 1:
                 continue  # several products: not a single-part recipe
             prod = products[0]
-            total = ZERO
-            for alts in recipe_inputs(data):
-                total = total + _alt_cost(alts)
-            for item, count, chance, fl in results:
-                if not is_metal_result(item):
-                    continue
-                total = total - result_value(item, count, chance, fl)  # offcuts and other metal handed back
-            out = prod[1] * prod[2]
-            _json_routes.setdefault(prod[0], []).append(Route(d, str(path.relative_to(RECIPES)), out, total, ""))
-    return _json_routes
+            raw.setdefault(prod[0], []).append(
+                (d, str(path.relative_to(RECIPES)), prod[1] * prod[2], recipe_inputs(data),
+                 [r for r in results if is_metal_result(r[0])]))
+    _json_routes = raw
+    return raw
+
+
+def _json_route_costs(item):
+    """The Routes of `item` that come from JSON recipes, priced."""
+    out = []
+    for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
+        total = ZERO
+        for alts in inputs:
+            total = total + _alt_cost(alts)
+        for r_item, r_count, chance, fl in metal_results:
+            total = total - result_value(r_item, r_count, chance, fl)  # offcuts and other metal handed back
+        out.append(Route(d, source, count, total, ""))
+    return out
 
 
 def reload():
@@ -495,7 +505,7 @@ def routes(item, kinds=None):
         for ing, cnt in ings.items():
             total = total + _ingredient_cost(ing) * cnt
         out.append(Route(kind, "CRAFT", n, total, note))
-    out += _load_json_routes().get(item, [])
+    out += _json_route_costs(item)
     if kinds is not None:
         out = [r for r in out if r.kind in kinds]
     return out

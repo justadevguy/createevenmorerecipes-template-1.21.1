@@ -17,15 +17,18 @@ public final class FabricationClient {
         modEventBus.addListener(FabricationClient::registerRenderers);
         modEventBus.addListener(FabricationClient::registerVisuals);
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.init();
     }
 
     /** Moving parts when Flywheel is off. */
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.registerRenderers(event);
     }
 
     /** Flywheel visuals. */
     private static void registerVisuals(FMLClientSetupEvent event) {
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.registerVisuals();
     }
 }

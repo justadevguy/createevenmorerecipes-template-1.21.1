@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:hobbing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:encased_chain_drive"
+    },
+    {
+      "item": "create:encased_chain_drive"
+    },
+    {
+      "item": "create:encased_chain_drive"
+    },
+    {
+      "item": "create:encased_chain_drive"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:adjustable_chain_gearshift",
+      "count": 9
+    }
+  ]
+}
