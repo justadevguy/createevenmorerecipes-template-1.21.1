@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_wire_spool"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:copper_wire"
+  }
+}
