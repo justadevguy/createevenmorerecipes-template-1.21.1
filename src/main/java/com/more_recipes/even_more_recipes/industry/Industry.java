@@ -69,6 +69,7 @@ public final class Industry {
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         com.more_recipes.even_more_recipes.industry.distillation.Distillation.init();
+        com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers.init();
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.init();
@@ -135,6 +136,7 @@ public final class Industry {
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         com.more_recipes.even_more_recipes.industry.distillation.Distillation.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers.registerCapabilities(event);
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.registerCapabilities(event);
@@ -161,6 +163,7 @@ public final class Industry {
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         items.addAll(com.more_recipes.even_more_recipes.industry.distillation.Distillation.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers.tabItems());
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         items.addAll(Chillers.tabItems());
