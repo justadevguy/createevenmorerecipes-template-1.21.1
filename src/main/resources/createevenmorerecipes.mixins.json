@@ -46,6 +46,7 @@
     "FluidTankBlockEntityMixin",
     "FluidTankItemMixin",
     "FrogportBlockEntityMixin",
+    "GeneratingKineticEStopMixin",
     "GlobalPackagePortMixin",
     "GlobalStationMixin",
     "ItemDrainBlockEntityAccessor",
