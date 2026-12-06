@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RWR",
+    "R R",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "W": {
+      "tag": "c:wires/steel"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:steel_scaffolding"
+  }
+}

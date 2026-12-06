@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "PCP",
+    "SHS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "H": {
+      "item": "create:mechanical_piston"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blast_door"
+  }
+}

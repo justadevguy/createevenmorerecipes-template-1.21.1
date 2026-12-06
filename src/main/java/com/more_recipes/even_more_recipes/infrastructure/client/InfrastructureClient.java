@@ -24,6 +24,7 @@ public final class InfrastructureClient {
         // I5 Cast Iron Utilities
 
         // I6 Heavy Steel
+        com.more_recipes.even_more_recipes.infrastructure.heavy.client.HeavySteelClient.init(modEventBus);
 
         // I7 Storage
 

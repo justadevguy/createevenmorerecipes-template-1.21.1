@@ -23,6 +23,9 @@ final class InfrastructureInfo {
         // I5 Cast Iron Utilities
 
         // I6 Heavy Steel
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.BLAST_DOOR_ITEM.toStack(), net.minecraft.network.chat.Component.translatable(KEY + "blast_door"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.STEEL_SCAFFOLDING_ITEM.toStack(), net.minecraft.network.chat.Component.translatable(KEY + "steel_scaffolding"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.WEIGHBRIDGE_ITEM.toStack(), net.minecraft.network.chat.Component.translatable(KEY + "weighbridge"));
 
         // I7 Storage
 
