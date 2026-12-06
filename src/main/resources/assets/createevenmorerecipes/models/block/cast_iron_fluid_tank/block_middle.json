@@ -1,0 +1,12 @@
+{
+  "parent": "create:block/fluid_tank/block_middle",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "0": "createevenmorerecipes:block/cast_iron_fluid_tank/fluid_tank_top",
+    "1": "createevenmorerecipes:block/cast_iron_fluid_tank/fluid_tank",
+    "3": "createevenmorerecipes:block/cast_iron_fluid_tank/fluid_tank_window",
+    "4": "createevenmorerecipes:block/cast_iron_fluid_tank/fluid_tank_inner",
+    "5": "createevenmorerecipes:block/cast_iron_fluid_tank/fluid_tank_window_single",
+    "particle": "createevenmorerecipes:block/cast_iron_fluid_tank/fluid_tank"
+  }
+}

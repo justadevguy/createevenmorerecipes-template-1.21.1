@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_cast_iron_fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    {
+      "tag": "c:bolts/steel"
+    },
+    {
+      "tag": "c:bolts/steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_steel_fluid_tank"
+  }
+}
