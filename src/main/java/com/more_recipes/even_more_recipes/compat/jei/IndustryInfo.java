@@ -8,6 +8,9 @@ import com.more_recipes.even_more_recipes.industry.asphalt.Asphalts;
 import com.more_recipes.even_more_recipes.industry.chiller.Chillers;
 import com.more_recipes.even_more_recipes.industry.crucible.Crucibles;
 import com.more_recipes.even_more_recipes.industry.distillation.Distillation;
+import com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation;
+import com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers;
+import com.more_recipes.even_more_recipes.industry.distillation.valve.DrawOffValves;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangers;
 import com.more_recipes.even_more_recipes.industry.extractor.Extractors;
 import com.more_recipes.even_more_recipes.industry.fabricator.Fabricators;
@@ -39,6 +42,10 @@ final class IndustryInfo {
         registration.addItemStackInfo(FlareStacks.FLARE_STACK_ITEM.toStack(), Component.translatable(KEY + "flare_stack"));
         registration.addItemStackInfo(Distillation.COLUMN_ITEM.toStack(), Component.translatable(KEY + "distillation_column"));
         registration.addItemStackInfo(Distillation.SEGMENT_ITEM.toStack(), Component.translatable(KEY + "distillation_segment"));
+        registration.addItemStackInfo(Condensers.CONDENSER_ITEM.toStack(), Component.translatable(KEY + "distillation_condenser"));
+        registration.addItemStackInfo(DrawOffValves.VALVE_ITEM.toStack(), Component.translatable(KEY + "distillation_valve"));
+        registration.addItemStackInfo(List.of(CompressedDistillation.COLUMN_ITEM.toStack(), CompressedDistillation.SEGMENT_ITEM.toStack()),
+            Component.translatable(KEY + "compressed_distillation"));
         registration.addItemStackInfo(Chillers.CHILLER.stack(), Component.translatable(KEY + "cryo_chiller"));
         registration.addItemStackInfo(Salvagers.SALVAGER.stack(), Component.translatable(KEY + "salvager"));
         registration.addItemStackInfo(Salvagers.COMPRESSED_SALVAGER.stack(), Component.translatable(KEY + "compressed_salvager"));
