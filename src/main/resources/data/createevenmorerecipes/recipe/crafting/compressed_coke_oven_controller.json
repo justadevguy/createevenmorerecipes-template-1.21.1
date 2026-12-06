@@ -4,11 +4,14 @@
   "pattern": [
     "SSS",
     "BXB",
-    "G G"
+    "GTG"
   ],
   "key": {
     "S": {
       "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "T": {
+      "tag": "c:bolts/steel"
     },
     "B": {
       "item": "createevenmorerecipes:compressed_coke_oven_bricks"

@@ -4,7 +4,7 @@
   "pattern": [
     " L ",
     "SAS",
-    " C "
+    " G "
   ],
   "key": {
     "L": {
@@ -16,8 +16,8 @@
     "A": {
       "item": "create:andesite_casing"
     },
-    "C": {
-      "item": "create:cogwheel"
+    "G": {
+      "tag": "c:gears/iron"
     }
   },
   "result": {

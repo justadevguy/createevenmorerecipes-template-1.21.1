@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     " E ",
-    "BFB",
+    "BFW",
     " E "
   ],
   "key": {
@@ -15,6 +15,9 @@
     },
     "F": {
       "item": "create:package_filter"
+    },
+    "W": {
+      "tag": "c:wires/copper"
     }
   },
   "result": {
