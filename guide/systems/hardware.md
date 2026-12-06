@@ -7,7 +7,7 @@ Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushing
 - **Two kinds of part recipes.** Create and vanilla blocks get OPTIONAL "hardware" alternatives (originals kept) at about **1.5x** the normal crafting yield. This mod's own blocks REQUIRE parts (their recipe is replaced): see "Required parts".
 - **Machines stay better than hand recipes.** Hardware recipes are never a Fabrication **baseline** (the baseline stays the plain crafting recipe), but they ARE routes for the cheapest-cost checks (loops, salvage). 2.5x stays the hard cap on any part.
 - **No infinite metal.** Every route that makes or consumes a part goes through `tools/fabrication/part_costs.py`, the Fabrication loop checker and `gen_salvage_recipes.py`. No upgrade, tool or recipe adds output to a machine that makes metal.
-- **Trip Hammer recipes** for the new parts live in `recipe/hammering/parts_hardware/` (the id sorts after `parts/` and before `vanilla/`, so an ingot on a depot still defaults to a rod). No hammering recipe takes another hammering recipe's output.
+- **Trip Hammer recipes** for the new parts live in `recipe/hammering/parts_hardware/` (the id sorts after `parts/` and before `vanilla/`, so an ingot on a depot still defaults to a rod). Copper and Gold Wire are in `recipe/hammering/wire/` instead, which sorts after `vanilla/`, because copper and gold sheets already default to the copper door / light pressure plate there. No hammering recipe takes another hammering recipe's output.
 - **Thermal gate.** The Coil Winder tiers and every Bronze/Steel fluid block recipe keep a Thermal Mechanism (or a gated input).
 
 ## Ids (fixed before Wave 1; do not rename)
@@ -27,7 +27,7 @@ Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushing
 
 ## New parts (Stage 0)
 
-| Part | Trip Hammer (`hammering/parts_hardware/`) | Better routes |
+| Part | Trip Hammer (`hammering/parts_hardware/`, wires `hammering/wire/`) | Better routes |
 |---|---|---|
 | Copper Wire | 1 `c:plates/copper` -> 4, 3 strikes | Coil Winder (2x) |
 | Gold Wire | 1 `c:plates/gold` -> 4, 3 strikes | Coil Winder (2x) |
