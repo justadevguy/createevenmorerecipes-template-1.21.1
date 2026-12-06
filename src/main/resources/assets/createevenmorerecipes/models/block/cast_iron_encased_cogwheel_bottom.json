@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_cogwheel/block_bottom",
+  "textures": {
+    "1": "createevenmorerecipes:block/cast_iron_casing_end",
+    "4": "createevenmorerecipes:block/cast_iron_casing_opening",
+    "casing": "createevenmorerecipes:block/cast_iron_casing",
+    "particle": "createevenmorerecipes:block/cast_iron_casing",
+    "side": "createevenmorerecipes:block/cast_iron_encased_cogwheel_side"
+  }
+}

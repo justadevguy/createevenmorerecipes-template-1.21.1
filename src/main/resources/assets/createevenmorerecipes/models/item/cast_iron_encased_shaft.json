@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/cast_iron_casing",
+    "opening": "createevenmorerecipes:block/cast_iron_casing_opening"
+  }
+}

@@ -33,6 +33,7 @@ public final class Foundry {
         // F7 Bessemer Converter
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
+        com.more_recipes.even_more_recipes.foundry.casing.CastIronCasing.init();
         // F10 Pyrometer
         // F11 Coke Oven Gas
     }
@@ -60,6 +61,7 @@ public final class Foundry {
         // F7 Bessemer Converter
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
+        com.more_recipes.even_more_recipes.foundry.casing.CastIronCasing.commonSetup();
         // F10 Pyrometer
         // F11 Coke Oven Gas
         com.more_recipes.even_more_recipes.foundry.gas.CokeOvenGas.commonSetup();
@@ -88,6 +90,7 @@ public final class Foundry {
         // F7 Bessemer Converter
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
+        com.more_recipes.even_more_recipes.foundry.casing.CastIronCasing.tabItems(items);
         // F10 Pyrometer
         return items;
     }
