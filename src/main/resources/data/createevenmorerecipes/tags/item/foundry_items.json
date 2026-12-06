@@ -1,0 +1,21 @@
+{
+  "values": [
+    "createevenmorerecipes:cast_iron_ingot",
+    "createevenmorerecipes:cast_iron_nugget",
+    "createevenmorerecipes:cast_iron_sheet",
+    "createevenmorerecipes:cast_iron_gear",
+    "createevenmorerecipes:cast_iron_flange",
+    "createevenmorerecipes:cast_iron_offcuts",
+    "createevenmorerecipes:fireclay_ball",
+    "createevenmorerecipes:firebrick",
+    "createevenmorerecipes:refractory_lining",
+    "createevenmorerecipes:casting_sand",
+    "createevenmorerecipes:basic_slag",
+    "createevenmorerecipes:cast_iron_sheet_block",
+    "createevenmorerecipes:firebricks",
+    "createevenmorerecipes:firebrick_stairs",
+    "createevenmorerecipes:firebrick_slab",
+    "createevenmorerecipes:firebrick_wall",
+    "createevenmorerecipes:compressed_firebricks"
+  ]
+}

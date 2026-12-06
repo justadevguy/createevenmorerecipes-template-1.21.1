@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "BSB",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:firebrick"
+    },
+    "C": {
+      "item": "createevenmorerecipes:fireclay_ball"
+    },
+    "B": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "S": {
+      "tag": "c:plates/cast_iron"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:refractory_lining"
+  }
+}

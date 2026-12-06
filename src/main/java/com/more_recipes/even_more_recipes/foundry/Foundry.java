@@ -23,6 +23,7 @@ public final class Foundry {
     public static void init() {
         FoundryFluids.init();
         // F1 Materials
+        com.more_recipes.even_more_recipes.foundry.materials.FoundryMaterials.init();
         // F2 Cast Iron fluid tier
         // F3 Coke Firebox
         // F4 Decor, Skillet, Slag
@@ -73,6 +74,7 @@ public final class Foundry {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         // F1 Materials
+        items.addAll(com.more_recipes.even_more_recipes.foundry.materials.FoundryMaterials.tabItems());
         // F2 Cast Iron fluid tier (its blocks go in the tiered fluids' own tab code)
         // F3 Coke Firebox
         // F4 Decor, Skillet, Slag

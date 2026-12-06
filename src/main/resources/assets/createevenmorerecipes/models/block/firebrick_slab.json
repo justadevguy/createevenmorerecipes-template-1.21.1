@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/firebricks",
+    "top": "createevenmorerecipes:block/firebricks",
+    "side": "createevenmorerecipes:block/firebricks"
+  }
+}

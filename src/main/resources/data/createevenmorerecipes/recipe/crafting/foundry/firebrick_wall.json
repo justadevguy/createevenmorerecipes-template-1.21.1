@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:firebricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:firebrick_wall"
+  }
+}

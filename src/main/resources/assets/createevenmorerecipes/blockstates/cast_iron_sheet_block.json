@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/cast_iron_sheet_block"
+    }
+  }
+}
