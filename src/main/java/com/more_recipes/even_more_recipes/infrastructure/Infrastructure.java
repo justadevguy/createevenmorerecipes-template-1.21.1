@@ -27,6 +27,7 @@ public final class Infrastructure {
         // I2 Fluid Instruments
 
         // I3 Water Devices
+        com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.init();
 
         // I4 Signals
         com.more_recipes.even_more_recipes.infrastructure.signals.Signals.init();
@@ -129,6 +130,7 @@ public final class Infrastructure {
         // I2 Fluid Instruments
 
         // I3 Water Devices
+        com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.registerCapabilities(event);
 
         // I4 Signals
 
@@ -164,6 +166,7 @@ public final class Infrastructure {
         // I2 Fluid Instruments
 
         // I3 Water Devices
+        com.more_recipes.even_more_recipes.infrastructure.water.WaterDevices.tabItems(items);
 
         // I4 Signals
         com.more_recipes.even_more_recipes.infrastructure.signals.Signals.tabItems(items);

@@ -372,6 +372,10 @@
     "createevenmorerecipes:warning_beacon",
     "createevenmorerecipes:floodlight",
     "createevenmorerecipes:smoke_detector",
-    "createevenmorerecipes:emergency_stop"
+    "createevenmorerecipes:emergency_stop",
+    "createevenmorerecipes:faucet",
+    "createevenmorerecipes:sprinkler",
+    "createevenmorerecipes:steel_sprinkler",
+    "createevenmorerecipes:fire_hydrant"
   ]
 }
