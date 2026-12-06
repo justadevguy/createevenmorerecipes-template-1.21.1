@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:blast_smelting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    },
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:firebrick",
+      "count": 4
+    }
+  ],
+  "processing_time": 80,
+  "min_temperature": 800
+}

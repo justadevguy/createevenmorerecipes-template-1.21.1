@@ -233,6 +233,10 @@
     "createevenmorerecipes:steel_catwalk_stairs",
     "createevenmorerecipes:steel_railing",
     "createevenmorerecipes:steel_ladder",
-    "createevenmorerecipes:steel_grating"
+    "createevenmorerecipes:steel_grating",
+    "createevenmorerecipes:blast_furnace_controller",
+    "createevenmorerecipes:compressed_blast_furnace_controller",
+    "createevenmorerecipes:blast_furnace_tuyere",
+    "createevenmorerecipes:blast_furnace_tap"
   ]
 }

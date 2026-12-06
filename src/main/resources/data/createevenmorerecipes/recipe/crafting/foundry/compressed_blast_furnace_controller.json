@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "BXB",
+    "GTG"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:compressed_firebricks"
+    },
+    "X": {
+      "item": "createevenmorerecipes:blast_furnace_controller"
+    },
+    "G": {
+      "tag": "c:gears/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_blast_furnace_controller"
+  }
+}

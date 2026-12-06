@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:blast_smelting",
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass",
+      "count": 4
+    }
+  ],
+  "processing_time": 80,
+  "min_temperature": 800
+}
