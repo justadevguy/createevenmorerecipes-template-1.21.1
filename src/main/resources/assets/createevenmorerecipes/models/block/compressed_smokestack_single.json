@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/smokestack_single",
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/compressed_smokestack_band",
+    "side": "createevenmorerecipes:block/infrastructure/compressed_smokestack_side",
+    "soot": "createevenmorerecipes:block/infrastructure/compressed_smokestack_side_soot",
+    "band": "createevenmorerecipes:block/infrastructure/compressed_smokestack_band",
+    "top": "createevenmorerecipes:block/infrastructure/compressed_smokestack_top"
+  }
+}

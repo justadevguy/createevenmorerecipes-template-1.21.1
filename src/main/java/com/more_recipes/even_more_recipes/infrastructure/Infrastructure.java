@@ -37,6 +37,7 @@ public final class Infrastructure {
         // I7 Storage
 
         // I8 Smokestacks
+        com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.init();
 
         // I9 Classic Decor (Bronze, Cast Iron)
 
@@ -168,6 +169,7 @@ public final class Infrastructure {
         // I7 Storage
 
         // I8 Smokestacks
+        com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.tabItems(items);
 
         // I9 Classic Decor (Bronze, Cast Iron)
 

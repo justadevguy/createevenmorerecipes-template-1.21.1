@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
+import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -92,6 +93,9 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     private boolean dirty;
     private boolean heatScanRequested = true;
+    /** I8 Smokestacks: the column above (recounted every 20 ticks, synced for goggles). Speeds up progress; no fuel here. */
+    private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
+    private int draftCooldown;
     private boolean recheck = true;
     private @Nullable CrucibleSmeltingRecipe lastRecipe;
 
@@ -230,6 +234,14 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
             heatScanRequested = false;
             scanHeat();
         }
+        if (draftCooldown-- <= 0) {
+            draftCooldown = 19;
+            SmokestackDraft.Draft found = SmokestackDraft.of(level, worldPosition.above(), compressed);
+            if (!found.equals(draft)) {
+                draft = found;
+                dirty = true;
+            }
+        }
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;
             sendData();
@@ -251,7 +263,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1));
+            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1) * draft.heat()); // I8 Smokestacks: draft speed
         if (progress < time) {
             setRunning(true);
             return;
@@ -438,6 +450,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
         compound.putBoolean("Stalled", stalled);
         compound.putBoolean("Running", running);
         compound.putBoolean("NeedsHeat", needsHeat);
+        compound.putInt("Draft", draft.pack());
         compound.putInt("HeatLevel", heat.level().ordinal());
         compound.putBoolean("HeatUltra", heat.ultra());
         compound.put("Input", input.writeToNBT(registries, new CompoundTag()));
@@ -456,6 +469,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
         stalled = compound.getBoolean("Stalled");
         running = compound.getBoolean("Running");
         needsHeat = compound.getBoolean("NeedsHeat");
+        draft = SmokestackDraft.Draft.unpack(compound.getInt("Draft"));
         HeatLevel[] levels = HeatLevel.values();
         heat = new AutoclaveHeat(levels[Math.max(0, Math.min(levels.length - 1, compound.getInt("HeatLevel")))],
             compound.getBoolean("HeatUltra"));
@@ -499,6 +513,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
             Component.translatable("createevenmorerecipes.crucible.heat." + heat.key())), ChatFormatting.GRAY));
         if (active && needsHeat)
             tooltip.add(line(Component.translatable("createevenmorerecipes.crucible.needs_heat"), ChatFormatting.RED));
+        draft.addGoggles(tooltip, true, false);
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.crucible.stalled"), ChatFormatting.RED));

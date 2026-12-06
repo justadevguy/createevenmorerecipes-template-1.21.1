@@ -65,6 +65,8 @@
     "createevenmorerecipes:steel_trapdoor",
     "createevenmorerecipes:steel_shutter",
     "createevenmorerecipes:steel_i_beam",
-    "createevenmorerecipes:pipe_rack"
+    "createevenmorerecipes:pipe_rack",
+    "createevenmorerecipes:smokestack",
+    "createevenmorerecipes:compressed_smokestack"
   ]
 }

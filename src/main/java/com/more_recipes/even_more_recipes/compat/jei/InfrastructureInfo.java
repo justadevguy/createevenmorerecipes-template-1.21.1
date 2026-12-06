@@ -27,6 +27,10 @@ final class InfrastructureInfo {
         // I7 Storage
 
         // I8 Smokestacks
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.SMOKESTACK_ITEM.toStack(),
+            net.minecraft.network.chat.Component.translatable(KEY + "smokestack"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.COMPRESSED_SMOKESTACK_ITEM.toStack(),
+            net.minecraft.network.chat.Component.translatable(KEY + "compressed_smokestack"));
 
         // I9 Classic Decor (Bronze, Cast Iron)
 
