@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/galvanized_sheet_block"
+    }
+  }
+}

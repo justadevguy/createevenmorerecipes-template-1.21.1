@@ -24,6 +24,7 @@ public final class Frontier {
     public static void init() {
         FrontierFluids.init();
         // FR1 Materials
+        com.more_recipes.even_more_recipes.frontier.materials.FrontierMaterials.init();
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
@@ -121,6 +122,7 @@ public final class Frontier {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         // FR1 Materials
+        items.addAll(com.more_recipes.even_more_recipes.frontier.materials.FrontierMaterials.tabItems());
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln

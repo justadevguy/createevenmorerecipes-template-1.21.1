@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NAN",
+    "GCG",
+    "NAN"
+  ],
+  "key": {
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "G": {
+      "item": "createevenmorerecipes:iron_gear"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:andesite_mechanism"
+  }
+}
