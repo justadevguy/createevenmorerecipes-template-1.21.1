@@ -11,6 +11,8 @@
     "createevenmorerecipes:red_hot_steel_sheet",
     "createevenmorerecipes:distillation_column",
     "createevenmorerecipes:distillation_segment",
+    "createevenmorerecipes:compressed_distillation_column",
+    "createevenmorerecipes:compressed_distillation_segment",
     "createevenmorerecipes:salvager",
     "createevenmorerecipes:compressed_salvager",
     "createevenmorerecipes:enchantment_extractor",

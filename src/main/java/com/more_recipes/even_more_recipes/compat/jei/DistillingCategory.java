@@ -61,6 +61,8 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
             .addTypedRecipes(Distillation.DISTILLING)
             .catalyst(Distillation.COLUMN::get)
             .catalyst(Distillation.SEGMENT::get)
+            .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.COLUMN::get)
+            .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.SEGMENT::get)
             .itemIcon(Distillation.COLUMN.get())
             .emptyBackground(WIDTH, HEAT_Y + 23)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "distilling"), DistillingCategory::new);
