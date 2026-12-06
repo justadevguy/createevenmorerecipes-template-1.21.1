@@ -214,6 +214,11 @@
     "createevenmorerecipes:routed_stamping_press",
     "createevenmorerecipes:extruder",
     "createevenmorerecipes:gear_hobber",
-    "createevenmorerecipes:die_caster"
+    "createevenmorerecipes:die_caster",
+    "createevenmorerecipes:steel_catwalk",
+    "createevenmorerecipes:steel_catwalk_stairs",
+    "createevenmorerecipes:steel_railing",
+    "createevenmorerecipes:steel_ladder",
+    "createevenmorerecipes:steel_grating"
   ]
 }

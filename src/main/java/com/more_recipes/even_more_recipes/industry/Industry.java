@@ -74,6 +74,7 @@ public final class Industry {
         Chillers.init();
         Asphalts.init();
         com.more_recipes.even_more_recipes.industry.paraffin.Paraffin.init();
+        com.more_recipes.even_more_recipes.industry.decor.SteelDecor.init();
 
         // Stage 4: Salvager, Enchantment Extractor
         com.more_recipes.even_more_recipes.industry.salvager.Salvagers.init();
@@ -165,6 +166,7 @@ public final class Industry {
         items.addAll(Chillers.tabItems());
         items.addAll(Asphalts.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.industry.paraffin.Paraffin.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.decor.SteelDecor.tabItems());
 
         // Stage 4: Salvager, Enchantment Extractor
         items.addAll(com.more_recipes.even_more_recipes.industry.salvager.Salvagers.tabItems());
