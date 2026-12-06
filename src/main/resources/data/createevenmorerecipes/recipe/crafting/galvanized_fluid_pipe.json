@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:iron_fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/galvanized_iron"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:galvanized_fluid_pipe"
+  }
+}

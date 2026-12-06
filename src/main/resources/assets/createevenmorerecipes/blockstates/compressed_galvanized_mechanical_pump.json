@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createevenmorerecipes:block/compressed_galvanized_mechanical_pump/block",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_galvanized_mechanical_pump/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_galvanized_mechanical_pump/block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_galvanized_mechanical_pump/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/compressed_galvanized_mechanical_pump/block"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_galvanized_mechanical_pump/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

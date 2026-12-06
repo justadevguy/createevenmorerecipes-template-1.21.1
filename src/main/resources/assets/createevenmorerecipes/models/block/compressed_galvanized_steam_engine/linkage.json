@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/steam_engine/linkage",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_galvanized_steam_engine/cam_linkage"
+  }
+}

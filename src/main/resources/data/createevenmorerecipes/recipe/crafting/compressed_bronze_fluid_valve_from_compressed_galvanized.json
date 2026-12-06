@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_galvanized_fluid_valve"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_bronze_fluid_valve"
+  }
+}

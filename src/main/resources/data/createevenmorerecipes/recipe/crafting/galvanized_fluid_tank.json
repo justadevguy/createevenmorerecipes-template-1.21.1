@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_fluid_tank"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:galvanized_fluid_tank"
+  }
+}
