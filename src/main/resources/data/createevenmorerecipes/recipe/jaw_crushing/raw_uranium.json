@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/uranium"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_uranium"
+    }
+  ],
+  "processing_time": 200
+}

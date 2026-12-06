@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:diorite"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel"
+    }
+  ],
+  "processing_time": 60
+}

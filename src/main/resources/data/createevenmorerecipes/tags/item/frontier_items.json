@@ -3,6 +3,8 @@
     "createevenmorerecipes:andesite_mechanism",
     "createevenmorerecipes:incomplete_andesite_mechanism",
     "createevenmorerecipes:galvanized_iron_sheet",
-    "createevenmorerecipes:galvanized_sheet_block"
+    "createevenmorerecipes:galvanized_sheet_block",
+    "createevenmorerecipes:jaw_crusher",
+    "createevenmorerecipes:compressed_jaw_crusher"
   ]
 }

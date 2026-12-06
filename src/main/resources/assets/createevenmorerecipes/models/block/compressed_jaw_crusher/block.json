@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/jaw_crusher/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_jaw_crusher/casing",
+    "frame": "createevenmorerecipes:block/compressed_jaw_crusher/casing",
+    "jaw": "createevenmorerecipes:block/compressed_jaw_crusher/jaw",
+    "particle": "createevenmorerecipes:block/compressed_jaw_crusher/casing"
+  }
+}

@@ -3284,5 +3284,18 @@
   "block.createevenmorerecipes.compressed_galvanized_fluid_valve": "Compressed Galvanized Fluid Valve",
   "item.createevenmorerecipes.galvanized_canister": "Galvanized Canister",
   "advancements.createevenmorerecipes.frontier.galvanized_fluids.title": "Hot-Dip Plumbing",
-  "advancements.createevenmorerecipes.frontier.galvanized_fluids.description": "Get any Galvanized fluid tank, pump, valve, pipe, steam engine or the canister. One and a half times the grade of Iron, and the way to Bronze"
+  "advancements.createevenmorerecipes.frontier.galvanized_fluids.description": "Get any Galvanized fluid tank, pump, valve, pipe, steam engine or the canister. One and a half times the grade of Iron, and the way to Bronze",
+  "block.createevenmorerecipes.jaw_crusher": "Jaw Crusher",
+  "block.createevenmorerecipes.jaw_crusher.tooltip.summary": "Crushes _stone_, _gravel_, _sandstone_, _bones_, _glowstone_ and raw _ore_ between a fixed and a swinging jaw. Ores give exactly _one crushed ore_ each, with no bonus: Crushing Wheels do better.",
+  "block.createevenmorerecipes.jaw_crusher.tooltip.condition1": "When powered from below",
+  "block.createevenmorerecipes.jaw_crusher.tooltip.behaviour1": "Crushes what funnels, chutes, belts or arms put in, faster the faster it turns. Needs _6_ stress units per RPM.",
+  "block.createevenmorerecipes.jaw_crusher.tooltip.condition2": "When its output is full",
+  "block.createevenmorerecipes.jaw_crusher.tooltip.behaviour2": "It _stalls_ until there is room: pull the results out with an empty hand, funnels or arms.",
+  "block.createevenmorerecipes.compressed_jaw_crusher": "Compressed Jaw Crusher",
+  "block.createevenmorerecipes.compressed_jaw_crusher.tooltip.summary": "A _Jaw Crusher_ that works _twice as fast_, up to _16 crushes_ per cycle, with _18_ output slots.",
+  "block.createevenmorerecipes.compressed_jaw_crusher.tooltip.condition1": "When powered from below",
+  "block.createevenmorerecipes.compressed_jaw_crusher.tooltip.behaviour1": "Takes _8x_ the stress of a Jaw Crusher (_48_ per RPM).",
+  "createevenmorerecipes.recipe.jaw_crushing": "Jaw Crushing",
+  "advancements.createevenmorerecipes.frontier.jaw_crusher.title": "Rock Bottom",
+  "advancements.createevenmorerecipes.frontier.jaw_crusher.description": "Place a Jaw Crusher and make little rocks out of big rocks"
 }

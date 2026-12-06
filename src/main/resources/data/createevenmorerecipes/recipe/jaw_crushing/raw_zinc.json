@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_zinc"
+    }
+  ],
+  "processing_time": 200
+}

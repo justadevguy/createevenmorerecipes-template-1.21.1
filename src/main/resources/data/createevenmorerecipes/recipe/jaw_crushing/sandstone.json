@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:sandstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sand",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

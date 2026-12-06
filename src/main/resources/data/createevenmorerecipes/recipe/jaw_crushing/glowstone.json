@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:glowstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glowstone_dust",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

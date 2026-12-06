@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/jaw_crusher/rotor",
+  "textures": {
+    "cam": "createevenmorerecipes:block/compressed_jaw_crusher/cam",
+    "bar": "minecraft:block/stripped_dark_oak_log",
+    "particle": "createevenmorerecipes:block/compressed_jaw_crusher/casing"
+  }
+}
