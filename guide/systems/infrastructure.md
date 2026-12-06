@@ -1,6 +1,6 @@
 # Infrastructure update (Bronze, Cast Iron and Steel infrastructure)
 
-Working infrastructure blocks for the three mid-game metals (about 80% of the update) plus a generated decor set (about 20%). Package `infrastructure/`, holder `Infrastructure`, client `infrastructure/client/InfrastructureClient`, JEI info `compat/jei/InfrastructureInfo` (lang `createevenmorerecipes.info.infrastructure.<id>`), advancement root `advancement/infrastructure/root`, item tag `createevenmorerecipes:infrastructure_items` (obtain any = root). Version 1.0.35. Not to be confused with the Industry update (`industry/`, Steel machines).
+Working infrastructure blocks for the three mid-game metals (about 80% of the update) plus a generated decor set (about 20%). Package `infrastructure/`, holder `Infrastructure`, client `infrastructure/client/InfrastructureClient`, JEI info `compat/jei/InfrastructureInfo` (lang `createevenmorerecipes.info.infrastructure.<id>`), advancement root `advancement/infrastructure/root`, item tag `createevenmorerecipes:infrastructure_items` (obtain any = root). Version 1.0.34. Not to be confused with the Industry update (`industry/`, Steel machines).
 
 Built in stages I1 to I14, each in its own sub-package with its own holder. This file holds the rules every stage follows, then the spec of each stage (ids, behaviour, numbers, recipes). When a stage is built, replace its "Spec" with what was built (classes, deviations, numbers).
 
