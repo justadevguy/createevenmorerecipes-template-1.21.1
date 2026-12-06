@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/cast_iron_frame_die"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSF",
+    "FUF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "S": {
+      "tag": "c:plates/cast_iron"
+    },
+    "U": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:coke_firebox"
+  }
+}

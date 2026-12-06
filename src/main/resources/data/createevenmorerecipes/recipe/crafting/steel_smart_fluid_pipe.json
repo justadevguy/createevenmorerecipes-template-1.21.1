@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "createevenmorerecipes:bronze_smart_fluid_pipe"
+      "item": "createevenmorerecipes:cast_iron_smart_fluid_pipe"
     },
     {
       "tag": "c:plates/steel"

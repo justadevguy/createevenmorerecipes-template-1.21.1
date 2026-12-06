@@ -289,6 +289,17 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return side == Direction.DOWN ? null : fluidHandler;
     }
 
+    /** The shaft's speed, or the Flywheel Upgrade's coasting speed while the shaft is at 0 (never rotation or stress). */
+    protected float workingSpeed() {
+        float speed = Math.abs(getSpeed());
+        return speed == 0 ? upgrades.coastSpeed() : speed;
+    }
+
+    /** Saves and syncs the fitted upgrades' state (the Flywheel's momentum). */
+    public void syncUpgrades() {
+        markDirty();
+    }
+
     /** Server: what the machine is doing now. Client: the last synced state. */
     public State state() {
         if (level != null && level.isClientSide)
@@ -297,7 +308,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             return State.STALLED;
         if (currentRecipe == null)
             return State.IDLE;
-        float speed = Math.abs(getSpeed());
+        float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
         return speed < layout.minRpm() ? State.TOO_SLOW : State.RUNNING;
@@ -345,6 +356,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         }
 
         upgrades.serverTick();
+        upgrades.flywheelTick(Math.abs(getSpeed()), layout.minRpm());
 
         R recipe = activeRecipe();
         if (recipe == null) {
@@ -352,7 +364,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             setStalled(false);
             return;
         }
-        float speed = Math.abs(getSpeed());
+        float speed = workingSpeed();
         if (speed == 0 || speed < layout.minRpm())
             return;
 

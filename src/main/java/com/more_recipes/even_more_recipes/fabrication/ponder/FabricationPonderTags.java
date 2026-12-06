@@ -25,7 +25,7 @@ public final class FabricationPonderTags {
         "plate_die", "frame_die", "shell_die", "rail_die",
         "extruder",
         "gear_hobber", "iron_hob", "bronze_hob", "steel_hob", "blazesteel_hob",
-        "die_caster",
+        "die_caster", "sand_caster",
         // add: any Compressed Parallel Stamping Press id, once that block exists
     };
 

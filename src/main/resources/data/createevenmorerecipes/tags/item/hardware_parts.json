@@ -23,6 +23,9 @@
     "createevenmorerecipes:iron_offcuts",
     "createevenmorerecipes:copper_offcuts",
     "createevenmorerecipes:gold_offcuts",
-    "createevenmorerecipes:brass_offcuts"
+    "createevenmorerecipes:brass_offcuts",
+    "createevenmorerecipes:cast_iron_gear",
+    "createevenmorerecipes:cast_iron_flange",
+    "createevenmorerecipes:cast_iron_offcuts"
   ]
 }

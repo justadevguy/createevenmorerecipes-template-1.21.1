@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "L",
+    "I",
+    "I"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:cast_iron_lamp_post"
+  }
+}

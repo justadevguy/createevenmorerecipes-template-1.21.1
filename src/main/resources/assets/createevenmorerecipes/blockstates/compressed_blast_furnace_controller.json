@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,formed=false,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_unformed"
+    },
+    "facing=north,formed=false,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit"
+    },
+    "facing=north,formed=true,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_formed"
+    },
+    "facing=north,formed=true,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit"
+    },
+    "facing=east,formed=false,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_unformed",
+      "y": 90
+    },
+    "facing=east,formed=false,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit",
+      "y": 90
+    },
+    "facing=east,formed=true,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_formed",
+      "y": 90
+    },
+    "facing=east,formed=true,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit",
+      "y": 90
+    },
+    "facing=south,formed=false,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_unformed",
+      "y": 180
+    },
+    "facing=south,formed=false,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit",
+      "y": 180
+    },
+    "facing=south,formed=true,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_formed",
+      "y": 180
+    },
+    "facing=south,formed=true,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit",
+      "y": 180
+    },
+    "facing=west,formed=false,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_unformed",
+      "y": 270
+    },
+    "facing=west,formed=false,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit",
+      "y": 270
+    },
+    "facing=west,formed=true,lit=false": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_formed",
+      "y": 270
+    },
+    "facing=west,formed=true,lit=true": {
+      "model": "createevenmorerecipes:block/compressed_blast_furnace_controller_lit",
+      "y": 270
+    }
+  }
+}

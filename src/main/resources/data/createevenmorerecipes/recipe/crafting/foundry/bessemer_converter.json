@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "BTB",
+    "GHG"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "L": {
+      "item": "createevenmorerecipes:refractory_lining"
+    },
+    "B": {
+      "item": "create:basin"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "c:gears/cast_iron"
+    },
+    "H": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bessemer_converter"
+  }
+}

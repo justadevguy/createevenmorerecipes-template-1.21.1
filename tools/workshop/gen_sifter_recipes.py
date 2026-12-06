@@ -8,8 +8,8 @@ Owns the whole of recipe/sifting/: one file per (material group, mesh), named <g
 Sifter prefers the wet recipe when its tank holds enough water). A recipe has one item ingredient (1 per run), a "mesh"
 ingredient (the mesh item that must sit in the mesh slot; it only wears, 1 per run), chanced "results" and, for the
 modded metals, "tag_results" (a nugget tag, skipped at roll time when the tag is empty). Better meshes are faster
-(TIME_FACTOR) and luckier (the (count, chance) tables below, in mesh order string < netting < iron < bronze < steel <
-blazesteel; steel is bronze x 1.2 and blazesteel bronze x 1.4 in expected value). A run rewrites its files and deletes
+(TIME_FACTOR) and luckier (the (count, chance) tables below, in mesh order string < netting < iron < bronze < cast iron
+< steel < blazesteel; cast iron is bronze x 1.1, steel bronze x 1.2 and blazesteel bronze x 1.4 in expected value). A run rewrites its files and deletes
 stale ones, so it must leave `git status` clean.
 
 Every group has a MINIMUM MESH (the `first` field of GROUPS): no file exists below it. Organic groups (clay, moss, mud,
@@ -46,13 +46,13 @@ DATA = ROOT / "src/main/resources/data"
 OUT = DATA / "createevenmorerecipes/recipe/sifting"
 MOD = "createevenmorerecipes"
 
-MESHES = ["string", "netting", "iron", "bronze", "steel", "blazesteel"]
+MESHES = ["string", "netting", "iron", "bronze", "cast_iron", "steel", "blazesteel"]
 # Time = base time of the material x factor (ticks at 16 RPM): better meshes are faster.
-TIME_FACTOR = [1.0, 0.8, 0.6, 0.4, 0.3, 0.2]
+TIME_FACTOR = [1.0, 0.8, 0.6, 0.4, 0.35, 0.3, 0.2]
 # Metal nuggets scale with the mesh (string and netting find no metal at all).
-METAL_MULT = [0.0, 0.0, 1.0, 1.5, 2.0, 3.0]
-# Organic tables: steel and blazesteel continue the bronze trend (expected value x 1.2 and x 1.4).
-EXTEND = [1.2, 1.4]
+METAL_MULT = [0.0, 0.0, 1.0, 1.5, 1.75, 2.0, 3.0]
+# Organic tables: cast iron, steel and blazesteel continue the bronze trend (expected value x 1.1, x 1.2 and x 1.4).
+EXTEND = [1.1, 1.2, 1.4]
 IRON_UP = 2  # the first mesh tier that finds metal
 MAX_NUGGETS = 4.0
 WATER = {"type": "neoforge:single", "fluid": "minecraft:water", "amount": 100}
@@ -78,7 +78,7 @@ def _norm(ev, count):
 
 def p(*chances):
     """A chance table from the four hand-set meshes (string, netting, iron, bronze): each a chance (count 1) or a
-    (count, chance) pair. Steel and blazesteel are derived from bronze (expected value x 1.2 / x 1.4)."""
+    (count, chance) pair. Cast iron, steel and blazesteel are derived from bronze (expected value x 1.1 / x 1.2 / x 1.4)."""
     assert len(chances) == 4
     table = [c if isinstance(c, tuple) else (1, c) for c in chances]
     count, chance = table[3]
@@ -88,9 +88,13 @@ def p(*chances):
 
 
 def p_up(*chances):
-    """A table for the metal-only gravels: four values (iron, bronze, steel, blazesteel), no string or netting."""
+    """A table for the metal-only gravels: four values (iron, bronze, steel, blazesteel), no string or netting; the
+    cast iron value is derived from bronze (expected value x 1.1)."""
     assert len(chances) == 4
-    return [None, None] + [c if isinstance(c, tuple) else (1, c) for c in chances]
+    table = [c if isinstance(c, tuple) else (1, c) for c in chances]
+    count, chance = table[1]
+    table.insert(2, _norm(count * chance * EXTEND[0], count))
+    return [None, None] + table
 
 
 def P(*percents):
@@ -99,7 +103,7 @@ def P(*percents):
 
 
 def P_from(iron, bronze):
-    """A table for a group with a minimum mesh: the iron and bronze percents, steel and blazesteel derived from bronze
+    """A table for a group with a minimum mesh: the iron and bronze percents, cast iron, steel and blazesteel derived from bronze
     (a group whose minimum is bronze or steel only uses the iron value to read as a table)."""
     table = P(0, 0, iron, bronze)
     return [None, None] + table[2:]
@@ -171,7 +175,7 @@ GROUPS = {
 
 
 BRONZE_UP = 3
-STEEL_UP = 4
+STEEL_UP = 5
 
 
 def gravel_group(gid, base_time, organics, metals, first=IRON_UP):
@@ -292,7 +296,7 @@ for wood in ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove
     organic_group(wood + "_leaves", {"item": "minecraft:%s_leaves" % wood}, 40, rows)
 
 # Archaeology: pottery sherds on the Steel and Blazesteel meshes only (a plain result each), dry and wet.
-SHERD_CHANCE = {4: 0.003, 5: 0.005}
+SHERD_CHANCE = {5: 0.003, 6: 0.005}
 SHERDS = {
     "sand": ["archer", "miner", "prize", "skull", "arms_up", "brewer"],
     "gravel": ["angler", "shelter", "snort", "blade", "explorer", "mourner", "plenty"],
@@ -482,7 +486,7 @@ def item_name(item):
 
 
 def a_mesh(tier):
-    name = "%s Mesh" % MESHES[tier].capitalize()
+    name = "%s Mesh" % MESHES[tier].replace("_", " ").title()
     return ("an _%s_" if name[0] in "AEIOU" else "a _%s_") % name
 
 

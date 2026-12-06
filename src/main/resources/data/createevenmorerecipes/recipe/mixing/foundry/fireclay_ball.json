@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:gravels"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fireclay_ball",
+      "count": 3
+    }
+  ]
+}

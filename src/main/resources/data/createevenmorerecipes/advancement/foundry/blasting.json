@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blast_furnace_tuyere"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.blasting.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.blasting.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/blast_furnace",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_blasting",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

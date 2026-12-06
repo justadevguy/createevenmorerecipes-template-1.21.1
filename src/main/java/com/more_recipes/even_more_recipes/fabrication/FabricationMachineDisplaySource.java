@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.fabrication.caster.DieCasterBlockEntity;
 import com.more_recipes.even_more_recipes.fabrication.extruder.ExtruderBlockEntity;
 import com.more_recipes.even_more_recipes.fabrication.hobber.GearHobberBlockEntity;
+import com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasterBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -22,7 +23,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * What a Display Link on the Extruder, Gear Hobber or Die Caster shows. These sit on the Workshop machine base, but the
+ * What a Display Link on the Extruder, Sand Caster, Gear Hobber or Die Caster shows. These sit on the Workshop machine base, but the
  * generic Workshop source would print "Needs Ultra heat" for the Extruder (it needs only a heater) and knows nothing of
  * heat levels, lubricant, Hobs or coolant. Show setting:
  * <ul>
@@ -58,7 +59,7 @@ public class FabricationMachineDisplaySource extends DisplaySource {
             case STALLED -> Component.translatable(KEY + "stalled");
             case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.layout().minRpm());
             case NO_POWER -> Component.translatable(KEY + "no_power");
-            case NEEDS_HEAT -> Component.translatable(machine instanceof ExtruderBlockEntity ? KEY + "needs_heater" : KEY + "needs_ultra");
+            case NEEDS_HEAT -> Component.translatable(machine instanceof ExtruderBlockEntity || machine instanceof SandCasterBlockEntity ? KEY + "needs_heater" : KEY + "needs_ultra");
             case IDLE -> Component.translatable(KEY + "idle");
         };
     }
@@ -87,6 +88,14 @@ public class FabricationMachineDisplaySource extends DisplaySource {
             lines.add(metal.isEmpty() ? Component.translatable(KEY + "metal_none")
                 : Component.translatable(KEY + "metal", metal.getHoverName(), FluidFormatter.asString(metal.getAmount(), false)));
             filter = caster.filter();
+        } else if (machine instanceof SandCasterBlockEntity sandCaster) {
+            lines.add(heat(sandCaster.heat()));
+            FluidStack metal = machine.inputTank == null ? FluidStack.EMPTY : machine.inputTank.getFluid();
+            lines.add(metal.isEmpty() ? Component.translatable(KEY + "metal_none")
+                : Component.translatable(KEY + "metal", metal.getHoverName(), FluidFormatter.asString(metal.getAmount(), false)));
+            lines.add(Component.translatable(KEY + "sand", sandCaster.sandCount()));
+            inputSlots = SandCasterBlockEntity.MATERIAL_SLOTS;
+            filter = sandCaster.filter();
         }
         lines.add(inputs(machine, inputSlots));
         lines.add(filter.isEmpty() ? Component.translatable(KEY + "filter_none")

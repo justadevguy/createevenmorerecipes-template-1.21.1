@@ -24,6 +24,7 @@ public final class SifterClient {
     public static final PartialModel TRAY_NETTING = SpinningPartRenderer.partial("kinetic_sifter/tray_netting");
     public static final PartialModel TRAY_IRON = SpinningPartRenderer.partial("kinetic_sifter/tray_iron");
     public static final PartialModel TRAY_BRONZE = SpinningPartRenderer.partial("kinetic_sifter/tray_bronze");
+    public static final PartialModel TRAY_CAST_IRON = SpinningPartRenderer.partial("kinetic_sifter/tray_cast_iron");
     public static final PartialModel TRAY_STEEL = SpinningPartRenderer.partial("kinetic_sifter/tray_steel");
     public static final PartialModel TRAY_BLAZESTEEL = SpinningPartRenderer.partial("kinetic_sifter/tray_blazesteel");
     /** Any other item that is fitted as a mesh (for example another mod's, in the meshes tag). */
@@ -42,6 +43,7 @@ public final class SifterClient {
         if (mesh.is(Sifters.NETTING_MESH.get())) return TRAY_NETTING;
         if (mesh.is(Sifters.IRON_MESH.get())) return TRAY_IRON;
         if (mesh.is(Sifters.BRONZE_MESH.get())) return TRAY_BRONZE;
+        if (mesh.is(Sifters.CAST_IRON_MESH.get())) return TRAY_CAST_IRON;
         if (mesh.is(Sifters.STEEL_MESH.get())) return TRAY_STEEL;
         if (mesh.is(Sifters.BLAZESTEEL_MESH.get())) return TRAY_BLAZESTEEL;
         return TRAY_DEFAULT;

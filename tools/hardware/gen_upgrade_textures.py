@@ -6,7 +6,8 @@ Usage (from the repo root, needs Pillow):  python3 tools/hardware/gen_upgrade_te
 Bearing kits: a ring of balls in bronze / steel colours (the steel kit has a bronze hub: it is built from the bronze kit).
 Gearsets: the mod's steel / hardened steel gear scaled down, with a small second gear meshing at the corner.
 Spring loaders: a coil spring on a casing block (andesite for the plain one, brass + steel coil for the advanced one).
-Output: textures/item/<id>.png and models/item/<id>.json for the six upgrades.
+Flywheel Upgrade: a graphite (Cast Iron) flywheel disc with a bronze hub, spokes and a heavy rim.
+Output: textures/item/<id>.png and models/item/<id>.json for the seven upgrades.
 """
 
 import json
@@ -86,6 +87,32 @@ def spring_loader(base, coil):
     return img
 
 
+GRAPHITE = [(22, 24, 28), (52, 56, 62), (82, 88, 96), (118, 126, 136)]
+
+
+def flywheel():
+    """A graphite disc: dark rim ring, lighter body with six cut-out holes, bronze hub, highlight on the upper left."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    cx = cy = 7.5
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - cx, y - cy)
+            if 6.4 < d <= 7.6:
+                put(img, x, y, OUTLINE)
+            elif 5.2 < d <= 6.4:
+                put(img, x, y, GRAPHITE[3] if (x < cx and y < cy) else GRAPHITE[2] if (x + y) % 3 else GRAPHITE[1])
+            elif 2.6 < d <= 5.2:
+                put(img, x, y, GRAPHITE[1] if (x + y) % 2 else GRAPHITE[0])
+            elif 1.6 < d <= 2.6:
+                put(img, x, y, OUTLINE)
+            elif d <= 1.6:
+                put(img, x, y, BRONZE[3] if d <= 0.8 else BRONZE[2])
+    for i in range(6):  # lightening holes between the spokes
+        a = i * math.pi / 3 + math.pi / 6
+        put(img, round(cx + 3.9 * math.cos(a)), round(cy + 3.9 * math.sin(a)), OUTLINE)
+    return img
+
+
 ITEMS = {
     "bronze_bearing_kit": lambda: ring(BRONZE, BRONZE),
     "steel_bearing_kit": lambda: ring(STEEL, BRONZE),
@@ -93,6 +120,7 @@ ITEMS = {
     "hardened_gearset": lambda: gearset("hardened_steel_gear", "steel_gear"),
     "spring_loader": lambda: spring_loader(ANDESITE, IRON),
     "advanced_spring_loader": lambda: spring_loader(BRASS, STEEL),
+    "flywheel_upgrade": flywheel,
 }
 
 

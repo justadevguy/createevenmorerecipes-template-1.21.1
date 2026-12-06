@@ -255,7 +255,7 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
     /** A Lava Heater under the Extruder burns lava only while this says Heated: when there is something to extrude and it turns. */
     @Override
     public HeatCondition heatDemand() {
-        if (currentRecipe == null || stalled || Math.abs(getSpeed()) == 0)
+        if (currentRecipe == null || stalled || workingSpeed() == 0)
             return HeatCondition.NONE;
         return HeatCondition.HEATED;
     }

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_fluid_tank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.fluid_set.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.fluid_set.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/first_cast_iron",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_fluid_tank"
+          },
+          {
+            "items": "createevenmorerecipes:cast_iron_mechanical_pump"
+          },
+          {
+            "items": "createevenmorerecipes:cast_iron_steam_engine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

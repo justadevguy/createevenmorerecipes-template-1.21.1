@@ -308,14 +308,18 @@ def recipes():
     shapeless("coke_from_block", [item(MOD + ":coke_block")], "coke", 9)
 
     coking = RECIPES / "coking"
-    for name, ingredient, items, mb, time in (
-            ("coal", item("minecraft:coal"), [result(MOD + ":coke")], 250, 600),
-            ("charcoal", item("minecraft:charcoal"), [result(MOD + ":coke")], 100, 600),
-            ("logs", tag("minecraft:logs_that_burn"), [result("minecraft:charcoal")], 250, 400),
-            ("coal_block", item("minecraft:coal_block"), [result(MOD + ":coke_block")], 2250, 5400)):
+    # (name, ingredient, item results, Creosote mB, Coke Oven Gas mB (0 = none), ticks)
+    for name, ingredient, items, mb, gas, time in (
+            ("coal", item("minecraft:coal"), [result(MOD + ":coke")], 250, 100, 600),
+            ("charcoal", item("minecraft:charcoal"), [result(MOD + ":coke")], 100, 0, 600),
+            ("logs", tag("minecraft:logs_that_burn"), [result("minecraft:charcoal")], 250, 0, 400),
+            ("coal_block", item("minecraft:coal_block"), [result(MOD + ":coke_block")], 2250, 900, 5400)):
+        fluids = [result(MOD + ":creosote", amount=mb)]
+        if gas:
+            fluids.append(result(MOD + ":coke_oven_gas", amount=gas))
         write_json(coking / (name + ".json"), {
             "type": MOD + ":coking", "ingredients": [ingredient],
-            "results": items + [result(MOD + ":creosote", amount=mb)], "processing_time": time})
+            "results": items + fluids, "processing_time": time})
     # Steel with Coke (superheated like the coal recipe).
     create_recipe("mixing", "steel_ingot_from_coke", {
         "ingredients": [tag("c:ingots/iron"), tag("c:ingots/iron"), tag("c:coal_coke")],

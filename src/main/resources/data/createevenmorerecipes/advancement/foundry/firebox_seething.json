@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:coke_firebox"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.firebox_seething.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.firebox_seething.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/root",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_firebox_seething",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

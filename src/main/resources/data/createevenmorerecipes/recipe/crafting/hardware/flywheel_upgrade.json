@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    " F ",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/cast_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "F": {
+      "item": "create:flywheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:flywheel_upgrade"
+  }
+}

@@ -17,9 +17,9 @@ Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushing
 |---|---|
 | New parts (`Hardware`, simple items) | `copper_wire`, `gold_wire`, `iron_spring`, `steel_spring`, `bronze_bushing`, `steel_ball_bearing`, `steel_bolts`, `brass_gear` |
 | Part tags | `c:wires/{copper,gold,steel}` (+ `c:wires`), `c:springs/{iron,steel}` (+ `c:springs`), `c:bolts/steel` (+ `c:bolts`), `c:gears/brass` (added to `c:gears`) |
-| Mod tags | `createevenmorerecipes:hardware_parts` (24 entries: every small part, old and new, plus the four Offcuts; drives the "Used in" tooltip and the advancement root), `createevenmorerecipes:fasteners` (`iron_nails`, `bronze_rivets`, `steel_bolts`), `createevenmorerecipes:machine_upgrades` (the six upgrades) |
+| Mod tags | `createevenmorerecipes:hardware_parts` (24 entries: every small part, old and new, plus the four Offcuts; drives the "Used in" tooltip and the advancement root), `createevenmorerecipes:fasteners` (`iron_nails`, `bronze_rivets`, `steel_bolts`), `createevenmorerecipes:machine_upgrades` (the seven upgrades) |
 | Coil Winder (`hardware/coil/`, `CoilWinders`) | blocks `coil_winder`, `compressed_coil_winder`, `parallel_coil_winder`, `routed_coil_winder`, lane blocks `parallel_coil_winder_lane`, `routed_coil_winder_lane` (no item, no loot); recipe type `createevenmorerecipes:coiling` (dir `recipe/coiling/`, written by the Fabrication generator) |
-| Machine Upgrades (`hardware/upgrade/`, `MachineUpgrades`) | items `bronze_bearing_kit`, `steel_bearing_kit`, `steel_gearset`, `hardened_gearset`, `spring_loader`, `advanced_spring_loader` (stack 16) |
+| Machine Upgrades (`hardware/upgrade/`, `MachineUpgrades`) | items `bronze_bearing_kit`, `steel_bearing_kit`, `steel_gearset`, `hardened_gearset`, `spring_loader`, `advanced_spring_loader`, `flywheel_upgrade` (stack 16) |
 | Nail Guns (`hardware/nailgun/`, `NailGuns`) | items `nail_gun`, `rivet_gun`, `bolt_driver`; data component `fastener_credit` |
 | Storage blocks (`hardware/storage/`, `HardwareStorage`) | `iron_nail_keg`, `bronze_rivet_keg`, `steel_bolt_keg`, `copper_wire_spool`, `gold_wire_spool`, `steel_wire_spool`, `iron_rod_bundle`, `bronze_rod_bundle`, `steel_rod_bundle`, `blazesteel_rod_bundle`, `iron_gear_crate`, `bronze_gear_crate`, `steel_gear_crate`, `hardened_steel_gear_crate`, `brass_gear_crate`, `iron_spring_crate`, `steel_spring_crate` |
 | Repairs | `hardware/HardwareRepairs`; `fabrication/stamping/DieItem`, `fabrication/hobber/HobItem`, `workshop/sifter/MeshItem` |
@@ -71,7 +71,7 @@ Package `hardware/coil/` (holder `CoilWinders`, client `coil/client/CoilWinderCl
 
 ## Machine Upgrades
 
-Package `hardware/upgrade/`: `MachineUpgrades` (holder, six items, the right-click event), `MachineUpgradeItem` (kind + numbers), `MachineUpgradeState` (per-machine list, factors, Loader, NBT, goggles). Generator `tools/hardware/gen_upgrade_textures.py`.
+Package `hardware/upgrade/`: `MachineUpgrades` (holder, seven items, the right-click event), `MachineUpgradeItem` (kind + numbers), `MachineUpgradeState` (per-machine list, factors, Loader, NBT, goggles). Generator `tools/hardware/gen_upgrade_textures.py`.
 
 | item | kind | effect | recipe (`crafting/hardware/`) |
 |---|---|---|---|
@@ -81,11 +81,13 @@ Package `hardware/upgrade/`: `MachineUpgrades` (holder, six items, the right-cli
 | `hardened_gearset` | GEARSET | speed x2.0, stress x1.25 | Steel Gearset + 4 `c:gears/hardened_steel` |
 | `spring_loader` | LOADER | every 8 ticks pushes up to 16 items from the output slots into the handler on the stored face | 4 `c:springs/iron` + Chute + Andesite Casing |
 | `advanced_spring_loader` | LOADER | pushes up to 64 and pulls up to 16 per 8 ticks from the handler on the opposite face into the inputs | Spring Loader + 2 `c:springs/steel` + Brass Gear + Brass Casing |
+| `flywheel_upgrade` | FLYWHEEL | when the shaft stops (speed 0) the machine keeps working at its last speed for 100 ticks (5 s); the momentum refills after 200 ticks (10 s) of continuous running | `PBP`/` F `/`PBP`: 4 `c:plates/cast_iron`, 2 Bronze Bushings (no bronze bushing tag exists: the item), `create:flywheel` |
 
 (Numbers are copied by hand into lang `item.*.tooltip.*`, `info.hardware.upgrade.{bearing,gearset,loader}` and the Ponder text.)
 
 - **Hooks in `WorkshopMachineBlockEntity`:** `public final MachineUpgradeState upgrades`; `tick` (`upgrades.serverTick()`, progress step `* upgrades.speedFactor()` on top of `speedMultiplier()`), `write`/`read` (NBT list `Upgrades`, also in client packets), `destroy` (drops), goggles (one line per upgrade), `calculateStressApplied()` override (`super * stressFactor`) and `onUpgradesChanged()` (calls `getOrCreateNetwork().updateStressFor(this, calculateStressApplied())` like Create's `GeneratingKineticBlockEntity`; `lastStressApplied` is set so saves and goggles agree).
-- **Fitting** is a `PlayerInteractEvent.RightClickBlock` listener at HIGH priority (registered in `MachineUpgrades.register`), so it beats every machine's own `useItemOn` (Hobber Hob, Sifter mesh, fluid containers) for upgrade items only. Not while sneaking. Works on every `WorkshopMachineBlockEntity` subclass (all Workshop-base machines, incl. Fabrication machines and Coil Winders). The clicked face is the Loader's face. Refusals (full / duplicate kind) show an action-bar message. A normal machine holds 1 upgrade, a Compressed one 2 of different kinds (BEARING / GEARSET / LOADER).
+- **Flywheel (Foundry F9a).** State in `MachineUpgradeState` (`flywheelCharge` 0..100 ticks of momentum, `flywheelRun` ticks of continuous running, `flywheelSpeed` last absolute RPM at or above the machine's minimum; NBT `FlywheelCharge` / `FlywheelRun` / `FlywheelSpeed` next to `Upgrades`, also in client packets). `flywheelTick(speed, minRpm)` runs every server tick in `WorkshopMachineBlockEntity.tick` right after `upgrades.serverTick()`: at or above the minimum it stores the speed and counts running ticks (200 in a row refill the momentum to 100); at speed exactly 0 with momentum left and a stored speed it spends 1 tick of momentum; any other speed resets the run counter. The machine reads `workingSpeed()` (the shaft's speed, or `upgrades.coastSpeed()` while the shaft is at 0) for progress and for `state()` (so the goggles show Running, not No power, while coasting). It is a progress-only effective speed: no stress, no rotation, no extra output, and the stress / speed factors are untouched (it is `speedFactor` 1, `stressFactor` 1). Fitting fills the momentum. Every subclass that overrides `tick` calls `super.tick()`, so all of them get the hook; the ones that read the speed themselves use `workingSpeed()` too: the Honey Extractor (reach and the harvest gate), the Composter Drum's generic composting (progress and state), and the Extruder's and Sand Caster's `heatDemand()` (so a Lava Heater keeps burning while the machine coasts). Machines that are not `WorkshopMachineBlockEntity` subclasses (Trip Hammer, Stamping Press, Fisher, Item Vacuum, Bellows) are unaffected. Goggles: `Flywheel: n% momentum` (`createevenmorerecipes.upgrade.goggles.flywheel`). Texture: a graphite disc with a bronze hub (`gen_upgrade_textures.py`).
+- **Fitting** is a `PlayerInteractEvent.RightClickBlock` listener at HIGH priority (registered in `MachineUpgrades.register`), so it beats every machine's own `useItemOn` (Hobber Hob, Sifter mesh, fluid containers) for upgrade items only. Not while sneaking. Works on every `WorkshopMachineBlockEntity` subclass (all Workshop-base machines, incl. Fabrication machines and Coil Winders). The clicked face is the Loader's face. Refusals (full / duplicate kind) show an action-bar message. A normal machine holds 1 upgrade, a Compressed one 2 of different kinds (BEARING / GEARSET / LOADER / FLYWHEEL).
 - **Removal is sneak + right-click with an EMPTY main hand** (not a wrench): it takes the last upgrade back first, before the Sifter's mesh / Hobber's Hob sneak-click (which come through once none is fitted).
 - **Loader.** Server only, every 8 ticks (offset by the position hash), `BlockCapabilityCache`s on the two neighbours. The pull goes through the machine's own `itemHandler().insertItem`, so `canInsert` (the machine's own input rules) applies. Nothing ever adds items.
 - Advancement `hardware/machine_upgrade` (impossible; `FanAdvancements.awardNear` on a successful fit). JEI info pages in `HardwareJEI.registerRecipes`.
@@ -106,11 +108,14 @@ Package `hardware/nailgun/` (`NailGuns` holder + geometry + payment, `NailGunIte
 
 ## Repairs (Dies, Hobs, Meshes)
 
-The Trip Hammer already repairs an item on its Trip Anvil whenever `Item#isValidRepairItem(toRepair, supply)` accepts the supply (`workshop/trip_hammer/HammerHeads.anvilJob`, `REPAIR`): each strike uses one material and restores a quarter of max durability. The 14 tools below were plain `Item`s (no repair material), so they now use three small classes that only override `isValidRepairItem` (`HardwareRepairs.isRepairMaterial(...) || super...`): `fabrication/stamping/DieItem` (used by `StampingPresses.die(...)`), `fabrication/hobber/HobItem` (`GearHobbers.hob(...)`), `workshop/sifter/MeshItem` (`Sifters.mesh(...)` and the Blazesteel Mesh). Durability and every other property are unchanged. `hardware/HardwareRepairs` holds the private map, `isRepairMaterial(tool, material)` and `all()` (unmodifiable, for JEI).
+The Trip Hammer already repairs an item on its Trip Anvil whenever `Item#isValidRepairItem(toRepair, supply)` accepts the supply (`workshop/trip_hammer/HammerHeads.anvilJob`, `REPAIR`): each strike uses one material and restores a quarter of max durability. The 20 tools below were plain `Item`s (no repair material), so they now use three small classes that only override `isValidRepairItem` (`HardwareRepairs.isRepairMaterial(...) || super...`): `fabrication/stamping/DieItem` (used by `StampingPresses.die(...)`), `fabrication/hobber/HobItem` (`GearHobbers.hob(...)`), `workshop/sifter/MeshItem` (`Sifters.mesh(...)` and the Blazesteel Mesh). Durability and every other property are unchanged. `hardware/HardwareRepairs` holds the private map, `isRepairMaterial(tool, material)` and `all()` (unmodifiable, for JEI).
 
 | Tool | Repair material |
 |---|---|
 | `frame_die`, `plate_die`, `rail_die`, `shell_die`, `iron_hob` | `iron_offcuts` |
+| `cast_iron_{frame,plate,rail,shell}_die` | `cast_iron_offcuts` |
+| `cast_iron_hob` | `cast_iron_flange` |
+| `cast_iron_mesh` | `cast_iron_nugget` |
 | `bronze_hob`, `bronze_mesh` | `bronze_rivets` |
 | `steel_hob` | `steel_bolts` |
 | `blazesteel_hob`, `blazesteel_mesh` | `blazesteel_rod` |
@@ -119,7 +124,7 @@ The Trip Hammer already repairs an item on its Trip Anvil whenever `Item#isValid
 | `iron_mesh` | `iron_nails` |
 | `steel_mesh` | `steel_wire` |
 
-JEI: one `addItemStackInfo` page over the 14 tools, `createevenmorerecipes.info.hardware.repair` (generic text, no `%s`; lang block right after `item.createevenmorerecipes.copper_wire.tooltip.summary`).
+JEI: one `addItemStackInfo` page over the 20 tools, `createevenmorerecipes.info.hardware.repair` (generic text, no `%s`; lang block right after `item.createevenmorerecipes.copper_wire.tooltip.summary`).
 
 ## Part storage blocks
 
@@ -151,7 +156,7 @@ Edited JSON in `recipe/crafting/` (hand-written). Part ids: Steel Spring `c:spri
 
 - **Kinetic.** `clockwork_spring`: top plate -> Steel Spring. `overload_breaker`: + Steel Spring. `steel_mechanical_bearing` and `steel_gantry_carriage`: one steel plate -> Steel Ball Bearing. `ratio_gearbox`: the cogwheel -> Brass Gear.
 - **Logistics.** `logistics_node`: shaped `BFB` -> `BFW` (one brass plate -> Copper Wire). `logistics_filter`: + Copper Wire (the `_clear` recipes untouched). `advanced_display_link`, `advanced_redstone_link`: + 4 Gold Wire (the Gold Sheet Block stays: replacing it would cut the gold cost by 97 percent; 4 wire is about one sheet).
-- **Fluid tiers** (Thermal Mechanisms kept everywhere they were). Bronze `tank`, `valve`, `mechanical_pump`, `steam_engine`: + 2 Bronze Rivets; Steel ones + 2 Steel Bolts; pipes and smart pipes unchanged. `bulk_bronze_*` (tank, valve, pump, steam engine): 1 of 4 bronze plates -> Bronze Rivets (the shapeless recipe is at the 9-slot limit); `bulk_steel_*`: 1 steel plate -> Steel Bolts. `compressed_bronze_*_from_compressed_iron`: + 2 Bronze Rivets (they skip the base Bronze block); `compressed_steel_*_from_compressed_bronze`: + 2 Steel Bolts; `compressed_bronze_fluid_tank` (shaped `MS `/`BBB`/`RS `) has Bronze Rivets in the free slot, `compressed_steel_fluid_tank` the same with Steel Bolts. Compressed Bronze / Steel recipes built from the base Bronze / Steel block inherit the part through it. Compressed Blazesteel is untouched.
+- **Fluid tiers** (Thermal Mechanisms kept everywhere they were). Bronze `tank`, `valve`, `mechanical_pump`, `steam_engine`: + 2 Bronze Rivets; Cast Iron ones (Foundry F2, inserted between Bronze and Steel) + 2 `c:flanges/cast_iron` (the `compressed_cast_iron_*` recipes the same way); Steel ones + 2 Steel Bolts (they now take the Cast Iron block, and `compressed_steel_*_from_compressed_cast_iron` replaced `_from_compressed_bronze`); pipes and smart pipes unchanged. `bulk_bronze_*` (tank, valve, pump, steam engine): 1 of 4 bronze plates -> Bronze Rivets (the shapeless recipe is at the 9-slot limit); `bulk_steel_*`: 1 steel plate -> Steel Bolts. `compressed_bronze_*_from_compressed_iron`: + 2 Bronze Rivets (they skip the base Bronze block); `compressed_steel_*_from_compressed_bronze`: + 2 Steel Bolts; `compressed_bronze_fluid_tank` (shaped `MS `/`BBB`/`RS `) has Bronze Rivets in the free slot, `compressed_steel_fluid_tank` the same with Steel Bolts. Compressed Bronze / Steel recipes built from the base Bronze / Steel block inherit the part through it. Compressed Blazesteel is untouched.
 - **Workshop.** Andesite tier (so the early game does not move; Iron Nails / Iron Gear are hand-craftable): `seed_oil_press` (+ 2 Iron Nails, `NPN`/`KTK`/` C `), `mechanical_loom` (cogwheel -> Iron Gear), `composter_drum` (+ 2 Iron Nails), `kinetic_sifter` (+ Iron Gear in the middle, `AGA`), `bellows` (+ 2 Iron Nails), `trip_anvil` (+ 2 Iron Nails, shapeless), `andesite_item_vacuum` (+ Iron Gear; the Brass Vacuum inherits it), `mechanical_fisher` (+ 2 Iron Nails, `ISI`). Bronze tier: `honey_extractor` (+ 2 Bronze Bushings, `USU`), `coke_oven_controller` (1 bronze plate -> Bronze Bushing, `BUB`), `coke_oven_valve` (+ Bronze Bushing); the Coke Oven recipes come from `tools/workshop/gen_coke_oven.py` (generator edited and rerun). Steel tier: `compressed_coke_oven_controller` / `_valve` (+ Steel Bolts; `GTG`, valve shapeless; the base machines carry the bushing). Compressed Workshop machines: `compressed_seed_oil_press`, `compressed_composter_drum`, `compressed_kinetic_sifter`, `compressed_mechanical_fisher` (Bronze) + 2 Bronze Rivets (`RSR` bottom row); `compressed_trip_hammer` (Steel) + Steel Bolts (`GST` bottom row).
 - **Left unchanged on purpose.** The Trip Hammer recipe (Bronze, `SBS`/` P `): Bronze Bushings can only be made by the Trip Hammer (or the Blazesteel-tier Die Caster) and have no crafting recipe, so requiring one would be a deadlock; the Parallel / Routed Trip Hammers inherit nothing. Also unchanged: the Brass-tier Grinding Wheel, Assembly stations, Parallel / Routed machines, Fabrication machines, `compressed_steel_crucible`, Compressed Coke Oven Bricks and Create-machine Compressed ones (press, mixer, drain, ...).
 
@@ -186,7 +191,9 @@ Checks (exit 1 on violation): every alternative yields 1.35x to 1.5x of the norm
 
 `part_costs.py` changes: `_load_json_routes` also reads `crafting/hardware/alt/` (kind `crafting`) and flags every route whose file sits in a dir named `hardware` (hammering Offcut recipes, the alternatives) as `hw` (sixth tuple field). `hw` routes count for `cheapest` / `item_cost` / `routes` (loops, salvage) but are skipped by `raw_json_routes` and `baseline_routes`, so `baseline` / `raw_cost` (the yield ladder, Part Yields JEI data) never see them. Mechanism and Fabricator alternatives are not cost-model routes (mechanisms are not costed).
 
-### Alternatives (75 files in `recipe/crafting/hardware/alt/`)
+### Alternatives (79 files in `recipe/crafting/hardware/alt/`)
+
+Cast Iron Gear is priced like 18 nuggets, so it only pays off on expensive outputs: a gear-based gearbox or cogwheel route cannot reach 1.35x (a gearbox is 2 nuggets), so the gear route is the Adjustable Chain Gearshift (13 nuggets).
 
 Skipped on purpose: Create cogwheels (the Hobber), rails / iron bars / girders / buckets (Stamping Press 1.5x), chain / tripwire hook / piston pole (Extruder), clutch / gearshift / gearbox / compass / clock (Hobber), steam engine and item frame (no 9-slot combination in range), comparator / repeater (no metal or wood to measure).
 
@@ -199,6 +206,7 @@ Skipped on purpose: Create cogwheels (the Hobber), rails / iron bars / girders /
 | Springs (3) | `weighted_ejector` (Gold Wire), `piston` (Iron Spring + 2 nails), `clockwork_bearing` | 1.429 to 1.500 | Iron Spring |
 | Bearings and bushings (7) | `mechanical_bearing`, `windmill_bearing`, `turntable`, `gantry_carriage`, `mechanical_piston`, `analog_lever` (1 Bronze Bushing each, measured on slabs: exactly 1.5), `mechanical_crafter` (Steel Ball Bearing + 2 Rivets, 1.455) | 1.455 to 1.500 | Bronze Bushing / Steel Ball Bearing |
 | Rods and wire (2) | `rope_pulley`, `elevator_pulley` (Steel Wire + Bronze Rivet) | 1.412 to 1.429 | Steel Wire |
+| Cast Iron hardware (4, Foundry F9a) | `flanged_fluid_pipe` (2 copper plates + Cast Iron Flange -> 5, 1.387), `flanged_mechanical_pump` (Flange + 2 Fluid Pipes + 2 Cogwheels -> 4, 1.377), `flanged_fluid_valve` (Flange + Fluid Pipe + iron plate -> 2, 1.426), `geared_chain_gearshift` (Cast Iron Gear + Andesite Casing + redstone -> 2 Adjustable Chain Gearshifts, 1.368) | 1.368 to 1.426 | Cast Iron Flange / Gear |
 
 Create's Track recipe is a sequenced assembly with no `loops` key; the cost model prices it as 1 sleeper + 2 nuggets (`part_costs.CRAFT`), and the track alternative is measured on that number. Re-check it if the model is corrected. Exact ingredients per file: read the JSON or the generator's `ALTS` tables.
 
@@ -229,6 +237,17 @@ Originals are kept. Each alternative is a `create:sequenced_assembly` with the o
 | `gold_wire_from_offcuts` | 9 gold_offcuts | 4 gold_wire (3 strikes) | 9 / 9 |
 
 **Brass Offcuts -> Brass Gear was skipped:** a gear is worth 18 brass nuggets, one hammering stack holds at most 9 entries, and a crafting recipe of 8 offcuts + 1 plate (17) or 9 offcuts + 1 plate (10 slots) cannot match the cost without a metal gain or an overflow.
+
+### Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a)
+
+The Trip Hammer cannot forge Cast Iron into parts: no rod, gear, nail, rivet or wire recipe takes `#c:ingots/cast_iron` or `#c:plates/cast_iron`. What it does is crack it:
+
+| Recipe | In | Out | Metal in / out |
+|---|---|---|---|
+| `cast_iron_ingot_cracks` | 1 `#c:ingots/cast_iron` | 6 `cast_iron_offcuts` (3 strikes) | 9 / 6 |
+| `cast_iron_plate_cracks` | 1 `#c:plates/cast_iron` | 6 `cast_iron_offcuts` (3 strikes) | 9 / 6 |
+
+Written by `gen_hardware_recipes.py` (`BRITTLE` table; it exits 1 unless the Offcuts are worth strictly less than what went in). `cast_iron_offcuts` is in `part_costs.BASE` as iron, 1 nugget, like `iron_offcuts`; the Fabrication generator's `OFFCUTS` table gives it the Offcut recipes (`compacting/fabrication/cast_iron_offcuts_to_ingot` 12 -> 1 Cast Iron Ingot, a loss: 12 in, 9 out; `mixing/fabrication/cast_iron_offcuts_to_molten` superheated, 1 -> 5 mB `molten_cast_iron`). Cast Iron Offcuts can only come from the Trip Hammer (no Stamping Press drops them). The Trip Hammer's tooltip and JEI info text mention that Cast Iron cracks. Cast Iron parts come only from the Sand Caster.
 
 ## Ponder
 

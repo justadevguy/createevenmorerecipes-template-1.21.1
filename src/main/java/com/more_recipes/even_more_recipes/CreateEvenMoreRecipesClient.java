@@ -109,6 +109,8 @@ public class CreateEvenMoreRecipesClient {
         IndustryClient.init(modEventBus);
         // Fabrication update: partials, renderers and visuals of its machines
         FabricationClient.init(modEventBus);
+        // Foundry update: fluids, partials, renderers and visuals of its machines
+        com.more_recipes.even_more_recipes.foundry.client.FoundryClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
     }

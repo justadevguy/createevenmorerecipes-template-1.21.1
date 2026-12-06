@@ -41,6 +41,8 @@ public final class StampingPresses {
     public static final double STRESS_IMPACT = 8;
     /** Uses of a Stamping Die: one per finished run. */
     public static final int DIE_USES = 256;
+    /** Uses of a Cast Iron die (Foundry update). */
+    public static final int CAST_IRON_DIE_USES = 768;
 
     // ---- The press -----------------------------------------------------------------------------------------------
 
@@ -55,10 +57,16 @@ public final class StampingPresses {
 
     // ---- Dies (worn by the press, never used up by a recipe) -----------------------------------------------------
 
-    public static final DeferredItem<Item> PLATE_DIE = die("plate_die");
-    public static final DeferredItem<Item> FRAME_DIE = die("frame_die");
-    public static final DeferredItem<Item> SHELL_DIE = die("shell_die");
-    public static final DeferredItem<Item> RAIL_DIE = die("rail_die");
+    public static final DeferredItem<Item> PLATE_DIE = die("plate_die", "plate", DIE_USES);
+    public static final DeferredItem<Item> FRAME_DIE = die("frame_die", "frame", DIE_USES);
+    public static final DeferredItem<Item> SHELL_DIE = die("shell_die", "shell", DIE_USES);
+    public static final DeferredItem<Item> RAIL_DIE = die("rail_die", "rail", DIE_USES);
+
+    // Cast Iron dies (Foundry F9c): the same families, 768 uses. A recipe naming plate_die also takes cast_iron_plate_die.
+    public static final DeferredItem<Item> CAST_IRON_PLATE_DIE = die("cast_iron_plate_die", "plate", CAST_IRON_DIE_USES);
+    public static final DeferredItem<Item> CAST_IRON_FRAME_DIE = die("cast_iron_frame_die", "frame", CAST_IRON_DIE_USES);
+    public static final DeferredItem<Item> CAST_IRON_SHELL_DIE = die("cast_iron_shell_die", "shell", CAST_IRON_DIE_USES);
+    public static final DeferredItem<Item> CAST_IRON_RAIL_DIE = die("cast_iron_rail_die", "rail", CAST_IRON_DIE_USES);
 
     // ---- Offcuts (worth 1 nugget; deliberately not in any c:nuggets tag) ------------------------------------------
 
@@ -84,13 +92,29 @@ public final class StampingPresses {
 
     private StampingPresses() {}
 
-    private static DeferredItem<Item> die(String id) {
-        return CreateEvenMoreRecipes.ITEMS.registerItem(id, DieItem::new, new Item.Properties().durability(DIE_USES));
+    private static DeferredItem<Item> die(String id, String family, int uses) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, props -> new DieItem(props, family),
+            new Item.Properties().durability(uses));
     }
 
-    /** True for any of the four dies. */
+    /** True for any die (Iron or Cast Iron). */
     public static boolean isDie(ItemStack stack) {
-        return stack.is(PLATE_DIE.get()) || stack.is(FRAME_DIE.get()) || stack.is(SHELL_DIE.get()) || stack.is(RAIL_DIE.get());
+        return stack.getItem() instanceof DieItem;
+    }
+
+    /** Every die that does the recipes of {@code named} (a recipe's die): the dies of its family, Iron first. */
+    public static List<ItemStack> diesOfFamily(Item named) {
+        List<ItemStack> out = new ArrayList<>();
+        for (DeferredItem<Item> die : allDies())
+            if (DieItem.sameFamily(named, die.get()))
+                out.add(die.toStack());
+        return out;
+    }
+
+    /** The eight dies: Iron (plate, frame, shell, rail), then Cast Iron. */
+    public static List<DeferredItem<Item>> allDies() {
+        return List.of(PLATE_DIE, FRAME_DIE, SHELL_DIE, RAIL_DIE,
+            CAST_IRON_PLATE_DIE, CAST_IRON_FRAME_DIE, CAST_IRON_SHELL_DIE, CAST_IRON_RAIL_DIE);
     }
 
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
@@ -119,8 +143,9 @@ public final class StampingPresses {
         List<ItemStack> items = new ArrayList<>();
         items.add(STAMPING_PRESS_ITEM.toStack());
         items.addAll(StampingTiers.tabItems());
-        items.addAll(List.of(PLATE_DIE.toStack(), FRAME_DIE.toStack(), SHELL_DIE.toStack(), RAIL_DIE.toStack(),
-            IRON_OFFCUTS.toStack(), COPPER_OFFCUTS.toStack(), GOLD_OFFCUTS.toStack(), BRASS_OFFCUTS.toStack()));
+        for (DeferredItem<Item> die : allDies())
+            items.add(die.toStack());
+        items.addAll(List.of(IRON_OFFCUTS.toStack(), COPPER_OFFCUTS.toStack(), GOLD_OFFCUTS.toStack(), BRASS_OFFCUTS.toStack()));
         return items;
     }
 }

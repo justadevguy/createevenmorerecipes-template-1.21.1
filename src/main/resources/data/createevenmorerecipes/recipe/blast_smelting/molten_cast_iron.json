@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:blast_smelting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:coal_coke"
+    },
+    {
+      "tag": "createevenmorerecipes:blast_flux"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_cast_iron",
+      "amount": 270
+    },
+    {
+      "id": "createevenmorerecipes:slag",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 400,
+  "min_temperature": 1400
+}

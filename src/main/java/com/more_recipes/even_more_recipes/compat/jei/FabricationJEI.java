@@ -24,6 +24,7 @@ public final class FabricationJEI {
         categories.add(HobbingCategory.create());
         categories.add(DieCastingCategory.create());
         categories.add(ExtrudingCategory.create());
+        categories.add(SandCastingCategory.create());
         categories.add(PartYieldsCategory.create()); // Part Yields: reads fabrication/yields.json, its recipes and catalysts come with it
     }
 
@@ -35,6 +36,7 @@ public final class FabricationJEI {
         DieCastingCategory.registerInfo(registration);
         registration.addItemStackInfo(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.EXTRUDER.stack(),
             net.minecraft.network.chat.Component.translatable("createevenmorerecipes.info.fabrication.extruder"));
+        SandCastingCategory.registerInfo(registration);
     }
 
     /** Fabrication machines as catalysts on Create's own pages. */

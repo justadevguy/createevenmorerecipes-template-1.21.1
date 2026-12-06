@@ -249,6 +249,9 @@ public class CreateEvenMoreRecipes {
     // Blazesteel (8x) and Compressed Blazesteel (80x): their boilers only take Ultra heat.
     public static final FluidSet BLAZESTEEL_FLUIDS = new FluidSet(FluidTier.BLAZESTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_BLAZESTEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_BLAZESTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    // Foundry F2: Cast Iron (3x, between Bronze and Steel) and Compressed Cast Iron (30x).
+    public static final FluidSet CAST_IRON_FLUIDS = new FluidSet(FluidTier.CAST_IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_CAST_IRON_FLUIDS = new FluidSet(FluidTier.COMPRESSED_CAST_IRON, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -589,6 +592,9 @@ public class CreateEvenMoreRecipes {
         // Fabrication update: its machines and recipe types (loading the holders), and its own registers
         Fabrication.init();
         Fabrication.register(modEventBus);
+        // Foundry update: the Cast Iron tier between Bronze and Steel
+        com.more_recipes.even_more_recipes.foundry.Foundry.init();
+        com.more_recipes.even_more_recipes.foundry.Foundry.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -669,6 +675,7 @@ public class CreateEvenMoreRecipes {
             Workshop.commonSetup();
             Industry.commonSetup();
             Fabrication.commonSetup();
+            com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             Hardware.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
@@ -718,6 +725,7 @@ public class CreateEvenMoreRecipes {
         Workshop.registerCapabilities(event);
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         Hardware.registerCapabilities(event);
     }
 
@@ -748,8 +756,9 @@ public class CreateEvenMoreRecipes {
             OreProcessing.tabItems().forEach(event::accept);
             Refinery.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
-            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, STEEL_FLUIDS, BLAZESTEEL_FLUIDS, COMPRESSED_FLUIDS,
-                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_STEEL_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))
+            for (FluidSet set : List.of(IRON_FLUIDS, BRONZE_FLUIDS, CAST_IRON_FLUIDS, STEEL_FLUIDS, BLAZESTEEL_FLUIDS, COMPRESSED_FLUIDS,
+                    COMPRESSED_IRON_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_CAST_IRON_FLUIDS, COMPRESSED_STEEL_FLUIDS,
+                    COMPRESSED_BLAZESTEEL_FLUIDS))
                 set.items().forEach(event::accept);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);
@@ -773,6 +782,7 @@ public class CreateEvenMoreRecipes {
             Workshop.tabItems().forEach(event::accept);
             Industry.tabItems().forEach(event::accept);
             Fabrication.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);

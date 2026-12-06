@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS ",
+    "STS",
+    " B "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/cast_iron"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "B": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_canister"
+  }
+}

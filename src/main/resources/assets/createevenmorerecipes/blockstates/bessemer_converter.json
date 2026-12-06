@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "createevenmorerecipes:block/bessemer_converter/block"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/bessemer_converter/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/bessemer_converter/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/bessemer_converter/block",
+      "y": 270
+    }
+  }
+}

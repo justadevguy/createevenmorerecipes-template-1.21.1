@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSF",
+    "FTF",
+    "FPF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "S": {
+      "tag": "c:plates/cast_iron"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hot_blast_stove"
+  }
+}

@@ -109,7 +109,7 @@ public class ComposterDrumBlockEntity extends WorkshopMachineBlockEntity<DrumCom
             }
             return;
         }
-        float speed = Math.abs(getSpeed());
+        float speed = workingSpeed();
         if (speed == 0 || speed < layout.minRpm())
             return;
         if (genericProgress < GENERIC_TIME) {
@@ -179,7 +179,7 @@ public class ComposterDrumBlockEntity extends WorkshopMachineBlockEntity<DrumCom
             return base;
         if (genericStalled)
             return State.STALLED;
-        float speed = Math.abs(getSpeed());
+        float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
         return speed < layout.minRpm() ? State.TOO_SLOW : State.RUNNING;

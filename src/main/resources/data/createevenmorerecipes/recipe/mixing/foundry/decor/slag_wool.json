@@ -1,0 +1,27 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "createevenmorerecipes:slag"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:slag_wool",
+      "count": 2
+    }
+  ],
+  "heat_requirement": "heated"
+}

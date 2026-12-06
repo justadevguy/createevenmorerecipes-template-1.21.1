@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=north,half=bottom,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_bottom"
+    },
+    "facing=north,half=bottom,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open"
+    },
+    "facing=north,half=top,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_top"
+    },
+    "facing=north,half=top,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open"
+    },
+    "facing=east,half=bottom,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_bottom"
+    },
+    "facing=east,half=bottom,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open",
+      "y": 90
+    },
+    "facing=east,half=top,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_top"
+    },
+    "facing=east,half=top,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open",
+      "y": 90
+    },
+    "facing=south,half=bottom,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_bottom"
+    },
+    "facing=south,half=bottom,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open",
+      "y": 180
+    },
+    "facing=south,half=top,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_top"
+    },
+    "facing=south,half=top,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open",
+      "y": 180
+    },
+    "facing=west,half=bottom,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_bottom"
+    },
+    "facing=west,half=bottom,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open",
+      "y": 270
+    },
+    "facing=west,half=top,open=false": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_top"
+    },
+    "facing=west,half=top,open=true": {
+      "model": "createevenmorerecipes:block/cast_iron_manhole_cover_open",
+      "y": 270
+    }
+  }
+}

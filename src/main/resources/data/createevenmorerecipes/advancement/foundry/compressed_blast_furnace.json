@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_blast_furnace_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.compressed_blast_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.compressed_blast_furnace.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/white_hot",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_compressed_blast_furnace_formed",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

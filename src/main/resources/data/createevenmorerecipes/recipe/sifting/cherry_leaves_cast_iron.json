@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cast_iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.77
+    },
+    {
+      "id": "minecraft:cherry_sapling",
+      "chance": 0.15
+    },
+    {
+      "id": "minecraft:pink_petals",
+      "chance": 0.09
+    }
+  ],
+  "processing_time": 14
+}
