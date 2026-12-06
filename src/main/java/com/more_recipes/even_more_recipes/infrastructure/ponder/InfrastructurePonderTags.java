@@ -28,6 +28,7 @@ public final class InfrastructurePonderTags {
         "sprinkler", "steel_sprinkler", "smoke_detector", "fire_hydrant", "factory_siren", "steam_vent", "incinerator", "emergency_stop",
 
         // P3 Smokestacks, Blast Door, Silo, Drum, Weighbridge
+        "smokestack", "compressed_smokestack", "blast_door", "steel_silo", "steel_drum", "weighbridge",
 
     };
 

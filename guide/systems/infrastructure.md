@@ -138,6 +138,14 @@ Tree `advancement/infrastructure/` (32 files, lang block at the end of `en_us.js
 
 ### I13 Ponder — Spec (after the stage it shows)
 Scenes for: Pressure Gauge + Flow Meter + Relief Valve + Manifold; Sprinkler / Steel Sprinkler + Smoke Detector + Fire Hydrant; Faucet; Steam Vent; Smokestack draft; Blast Door; Silo; Incinerator; E-Stop. Same structure as `foundry/ponder/` (scene ids `infrastructure/<name>`, structures via `tools/ponder/infrastructure_*.py` + `tools/gen_ponder_structures.py`, text through `tools/gen_ponder_lang.py`), hooked from `KineticPonderScenes.register` with one line, own Ponder tag `infrastructure`.
+Built, group P3 (`infrastructure/ponder/scenes/HeavyScenes`, structures `tools/ponder/infrastructure_heavy.py`, registered with one line under the `// P3` comment; scripted by hand, nothing checked in game):
+- `infrastructure/smokestack` (smokestack, compressed_smokestack): 8-block column on a Blast Furnace (+5% heat-up, -5% fuel each), a column beside a Coke Firebox (fuel only), a column above a Steel Crucible (speed only), goggles draft.
+- `infrastructure/smokestack_boiler` (smokestack): 4 then 8 segments on a one-block boiler, +1 per 4 segments, max +2, plain only.
+- `infrastructure/compressed_smokestack` (compressed_smokestack): 16-segment column on a Compressed Steel Crucible, +5% heat / -3% fuel per segment, never joins plain.
+- `infrastructure/blast_door`: placing the 3x3 door, hand open/close (parts get OPEN + MOVING set by the scene for 22 ticks), lever, sneak + wrench lock.
+- `infrastructure/steel_silo`: 2x2x4 silo, Chute fill, outlet into a chest (scripted), lever stops it, Comparator and lamp.
+- `infrastructure/steel_drum`: filled by script from a pipe and tank, broken (item keeps `fluid_content`), placed again, on a Mechanical Bearing contraption.
+- `infrastructure/weighbridge`: 64 items (4) then a cow (2), Comparator and lamp, Display Link on Nixie tubes showing 6.
 
 **Built, P1** (`infrastructure/ponder/scenes/InstrumentScenes`, structures `tools/ponder/infrastructure_instruments.py`; needles, valve / faucet states and tank contents are set by hand, since the instruments tick on the server only):
 - `infrastructure/pressure_gauge` (Pressure Gauge): gauge on a tank filling up (needle, Comparator + lamp, Display Link), then on a Create pipe with a pump at 128 / 256 RPM.
