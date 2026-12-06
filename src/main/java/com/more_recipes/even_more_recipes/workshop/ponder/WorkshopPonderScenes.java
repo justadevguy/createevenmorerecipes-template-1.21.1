@@ -88,6 +88,14 @@ public final class WorkshopPonderScenes {
                 id("ochrum_gravel"), id("veridium_gravel"), id("asurine_gravel"), id("crimsite_gravel"),
                 id("kinetic_sifter"), id("compressed_kinetic_sifter"))
             .addStoryBoard("sifting_gravels", CollectionScenes::siftingGravels, tag);
+        helper.forComponents(id("granite_gravel"), id("diorite_gravel"), id("andesite_gravel"), id("dripstone_gravel"),
+                id("limestone_gravel"), id("scoria_gravel"), id("scorchia_gravel"), id("netherrack_gravel"),
+                id("basalt_gravel"), id("end_stone_gravel"), id("kinetic_sifter"), id("compressed_kinetic_sifter"))
+            .addStoryBoard("more_sifting_gravels", CollectionScenes::moreSiftingGravels, tag);
+        helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"), id("blazesteel_mesh"),
+                id("netherrack_gravel"), id("scoria_gravel"), id("scorchia_gravel"), id("basalt_gravel"),
+                id("blackstone_gravel"))
+            .addStoryBoard("hot_wash", CollectionScenes::hotWash, tag);
         helper.forComponents(id("honey_extractor"))
             .addStoryBoard("honey_extractor", CollectionScenes::honeyExtractor, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("apiary_frame"), id("full_apiary_frame"), vanilla("beehive"), vanilla("bee_nest"))

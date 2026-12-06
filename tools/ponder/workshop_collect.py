@@ -1,6 +1,6 @@
 """Ponder structures of the Workshop update, group D: collection (read by tools/gen_ponder_structures.py).
 
-Kinetic Sifter (also wet sifting and the gravels), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical Fisher.
+Kinetic Sifter (also wet sifting, the gravels, more gravels and the lava hot wash), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical Fisher.
 Scenes: workshop/ponder/scenes/CollectionScenes.
 """
 
@@ -147,4 +147,37 @@ def sifting_gravels():
     return s
 
 
-STRUCTURES = [kinetic_sifter, wet_sifting, sifting_gravels, honey_extractor, apiary_frame, item_vacuum, mechanical_fisher]
+def more_sifting_gravels():
+    """Back row (z = 2): a Millstone driven by a cogwheel on a motor (x = 1..2), and a pair of Crushing Wheels (axis z)
+    on casings with a valid controller between them and a depot below it (x = 4..6), exactly as in sifting_gravels.
+    Front row (z = 6): a sifter on a motor with an extracting funnel and a depot (x = 6..8), for the mesh rule."""
+    s = Structure("more_sifting_gravels", 9, 5, 9)
+    s.put(1, 1, 2, "create:millstone")
+    s.put(2, 1, 2, "create:cogwheel", axis="y")
+    motor(s, 2, 0, 2, "up")
+    for x in (4, 6):
+        s.put(x, 1, 2, "create:andesite_casing")
+        s.put(x, 2, 2, "create:crushing_wheel", axis="z")
+        s.put(x, 1, 3, "create:andesite_casing")
+        motor(s, x, 2, 3, "north")
+    s.put(5, 2, 2, "create:crushing_wheel_controller", nbt={"Speed": Float(0.32)}, valid=True, facing="down")
+    s.put(5, 1, 2, "create:depot")
+    motor(s, 6, 0, 6, "up")
+    s.put(6, 1, 6, ours("kinetic_sifter"))
+    _funnel(s, 7, 1, 6, "east", True)
+    s.put(8, 1, 6, "create:depot")
+    return s
+
+
+def hot_wash():
+    """A sifter on a motor set into the base plate; an extracting funnel east of it with a depot in front. The lava
+    comes from a bucket click, scripted."""
+    s = Structure("hot_wash", 7, 3, 7)
+    motor(s, 3, 0, 3, "up")
+    s.put(3, 1, 3, ours("kinetic_sifter"))
+    _funnel(s, 4, 1, 3, "east", True)
+    s.put(5, 1, 3, "create:depot")
+    return s
+
+
+STRUCTURES = [kinetic_sifter, wet_sifting, sifting_gravels, more_sifting_gravels, hot_wash, honey_extractor, apiary_frame, item_vacuum, mechanical_fisher]
