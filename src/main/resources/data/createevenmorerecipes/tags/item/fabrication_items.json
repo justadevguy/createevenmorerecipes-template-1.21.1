@@ -10,6 +10,7 @@
     "createevenmorerecipes:gold_offcuts",
     "createevenmorerecipes:brass_offcuts",
     "createevenmorerecipes:gear_hobber",
-    "#createevenmorerecipes:hobs"
+    "#createevenmorerecipes:hobs",
+    "createevenmorerecipes:die_caster"
   ]
 }

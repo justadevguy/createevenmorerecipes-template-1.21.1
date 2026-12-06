@@ -102,6 +102,83 @@ STAMPING = Machine("stamping", F(3, 2), max_inputs=9)        # Iron: Stamping Pr
 EXTRUDING = Machine("extruding", F(2))         # Bronze: Extruder (lubrication adds expected +12.5% on top, not in the recipe)
 HOBBING = Machine("hobbing", F(9, 4))          # Steel: Gear Hobber
 DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap)
+
+# --- Die Caster (stage 5): molten metal + up to 2 item types -> parts at 2.5x --------------------------------------------
+# `fluid` = (molten fluid, mB per UNIT of the batch); `inputs` are per UNIT too; `nonmetal` is per PART made. A unit is
+# the metal one crafting recipe's worth of the part's metal cost where possible. Never Bronze/Steel/Blazesteel fluid
+# blocks (Thermal gate), never Brass Funnels/Tunnels (a bulk Mechanical Crafting route with a mechanism exists), nothing
+# with a mechanism in it; the Iron Smart Fluid Pipe is left out (see fabrication.md).
+_MI, _MC, _MS = "createevenmorerecipes:molten_iron", "createevenmorerecipes:molten_copper", "createevenmorerecipes:molten_steel"
+_ANDESITE, _KELP = "minecraft:andesite", "minecraft:dried_kelp"
+_raw = {}
+
+
+def raw_baseline(item):
+    """Like `part_costs.baseline`, but every ingredient part is priced by ITS raw crafting cost too (not its cheapest
+    route), so a recipe cannot use a Fabrication-made part and multiply it again: the cost of `item` made from nothing
+    but raw metal by crafting-style routes and hammering."""
+    if item in pc.BASE:
+        return pc.BASE[item]
+    if item in pc.NONMETAL or item.startswith("~"):
+        return pc.nonmetal(item.lstrip("~"))
+    if item in _raw:
+        return _raw[item]
+    best = None
+    for kind, n, ings, _ in pc.CRAFT.get(item, ()):
+        if kind in pc.NOT_BASELINE:
+            continue
+        total = pc.ZERO
+        for ing, cnt in ings.items():
+            total = total + raw_baseline(ing) * cnt
+        per = total / n
+        if best is None or (per.total(), per.misc_total()) < (best.total(), best.misc_total()):
+            best = per
+    for r in pc.routes(item, {"hammering"}):
+        per = r.total / r.out
+        if best is None or (per.total(), per.misc_total()) < (best.total(), best.misc_total()):
+            best = per
+    _raw[item] = best if best is not None else pc.nonmetal(item)
+    return _raw[item]
+
+
+def raw_target(item, target=CAP):
+    """`target`, lowered so that the part is at most `target` times cheaper than its RAW crafting cost, not only than
+    its baseline at the cheapest prices (`baseline` uses Fabrication-made ingredients, which would compound ratios)."""
+    cheap, raw = pc.baseline(item).total(), raw_baseline(item).total()
+    return min(F(target), F(target) * cheap / raw) if raw > 0 else F(target)
+
+
+def cast(out, inputs, **kw):
+    """A Die Caster Part whose target is held to the raw crafting cost (see `raw_target`)."""
+    return Part(out, inputs, target=raw_target(out, F(5, 2)), **kw)
+
+
+DIE_CASTING.parts += [
+    # One Andesite Alloy's worth of molten iron (10 mB) + 1 Andesite -> 10 shafts (the ladder's top: crafting 4, saw 6, Extruder 8).
+    cast("create:shaft", {_ANDESITE: 1}, fluid=(_MI, 10)),
+    cast("create:fluid_pipe", {}, fluid=(_MC, 10)),
+    cast("create:andesite_casing", {_ANDESITE: 1}, fluid=(_MI, 10)),
+    cast("create:copper_casing", {}, fluid=(_MC, 90)),
+    # Brass is mixed from 1 copper + 1 zinc ingot (2 brass ingots): molten copper + a Zinc Ingot.
+    cast("create:brass_casing", {"create:zinc_ingot": 1}, fluid=(_MC, 90)),
+    cast("create:railway_casing", {"create:zinc_ingot": 1}, nonmetal={"#c:plates/obsidian": 1}, fluid=(_MC, 90)),
+    # Steel Casing: an Andesite Alloy (the casing's Andesite Casing without its wood) + molten Steel for the sheet.
+    cast("createevenmorerecipes:steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90)),
+    cast("create:fluid_tank", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
+    cast("create:item_vault", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MI, 180)),
+    cast("create:fluid_valve", {"create:iron_sheet": 1}, fluid=(_MC, 67.5)),
+    cast("create:mechanical_pump", {"create:cogwheel": 1}, fluid=(_MC, 67.5)),
+    cast("create:smart_fluid_pipe", {"create:brass_sheet": 1, "create:electron_tube": 1}, fluid=(_MC, 67.5)),
+    # This mod's Iron tier (iron sheet on top of Create's part); Bronze/Steel/Blazesteel ones are Thermal-gated.
+    cast("createevenmorerecipes:iron_fluid_tank", {"create:iron_sheet": 1}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
+    cast("createevenmorerecipes:iron_fluid_valve", {"create:iron_sheet": 2}, fluid=(_MC, 67.5)),
+    cast("createevenmorerecipes:iron_mechanical_pump", {"create:iron_sheet": 1, "create:cogwheel": 1}, fluid=(_MC, 67.5)),
+    cast("create:andesite_funnel", {_ANDESITE: 1}, nonmetal={_KELP: F(1, 2)}, fluid=(_MI, 10)),
+    cast("create:andesite_tunnel", {_ANDESITE: 1}, nonmetal={_KELP: 1}, fluid=(_MI, 10)),
+    cast("minecraft:anvil", {}, fluid=(_MI, 100)),
+    cast("minecraft:lantern", {}, nonmetal={"minecraft:torch": 1}, fluid=(_MI, 80)),
+    cast("minecraft:soul_lantern", {}, nonmetal={"minecraft:soul_torch": 1}, fluid=(_MI, 80)),
+]
 MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
 #   STAMPING.parts += [Part(out="create:metal_bracket", inputs={...}, extra={"die": "createevenmorerecipes:plate_die"}), ...]
@@ -276,13 +353,13 @@ def recipe_json(machine, part, k, n):
         results.append({"id": part.offcut[0], "chance": float(part.offcut[1])})
     data = {"type": machine.type}
     data.update(part.extra)
+    if part.fluid:  # Create 6 processing JSON: a fluid ingredient is an entry of "ingredients"
+        ingredients.append({"type": "neoforge:single", "fluid": part.fluid[0], "amount": math.ceil(F(part.fluid[1]).limit_denominator(1000) * k)})
     data["ingredients"] = ingredients
     for key, count in supply_items.items():
         data["supply"] = ing_json(key)
         if count != 1:
             data["supply_count"] = count
-    if part.fluid:
-        data["fluid_ingredients"] = [{"type": "neoforge:single", "fluid": part.fluid[0], "amount": int(part.fluid[1] * k)}]
     data["results"] = results
     return data
 

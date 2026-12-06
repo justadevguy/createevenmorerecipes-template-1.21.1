@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fabrication.client;
 
+import com.more_recipes.even_more_recipes.fabrication.caster.client.CasterClient;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -19,6 +21,7 @@ public final class FabricationClient {
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.client.StampingClient.init();
         com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.init();
+        CasterClient.init(modEventBus);
     }
 
     /** Moving parts when Flywheel is off. */

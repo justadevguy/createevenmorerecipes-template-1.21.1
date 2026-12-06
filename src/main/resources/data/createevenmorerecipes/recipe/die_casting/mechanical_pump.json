@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 203
+    }
+  ],
+  "results": [
+    {
+      "id": "create:mechanical_pump",
+      "count": 7
+    }
+  ]
+}
