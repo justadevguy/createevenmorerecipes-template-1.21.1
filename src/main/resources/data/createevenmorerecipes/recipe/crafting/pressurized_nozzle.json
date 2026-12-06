@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:extension_nozzle"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:forged_bronze_sheet_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pressurized_nozzle",
+    "count": 1
+  }
+}
