@@ -5,6 +5,10 @@
     "createevenmorerecipes:biogas",
     "createevenmorerecipes:naphtha",
     "createevenmorerecipes:ethanol",
-    "createevenmorerecipes:tar"
+    "createevenmorerecipes:tar",
+    "createevenmorerecipes:fuel_oil",
+    "createevenmorerecipes:kerosene",
+    "createevenmorerecipes:fuel_gas",
+    "createevenmorerecipes:glycerin"
   ]
 }
