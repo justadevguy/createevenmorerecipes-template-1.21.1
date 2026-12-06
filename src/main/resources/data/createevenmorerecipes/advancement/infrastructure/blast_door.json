@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blast_door"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.blast_door.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.blast_door.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/heavy_metal",
+  "criteria": {
+    "blast_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blast_door"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "blast_door"
+    ]
+  ]
+}

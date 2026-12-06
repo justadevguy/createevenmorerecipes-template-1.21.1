@@ -93,5 +93,6 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.fabrication.ponder.FabricationPonderTags.register(helper);
         com.more_recipes.even_more_recipes.hardware.ponder.HardwarePonderTags.register(helper);
         com.more_recipes.even_more_recipes.foundry.ponder.FoundryPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderTags.register(helper);
     }
 }

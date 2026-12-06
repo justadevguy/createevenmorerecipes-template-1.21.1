@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:riveted_bronze_plating"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:riveted_bronze_plating_slab"
+  }
+}

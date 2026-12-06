@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/infrastructure/steel_silo_lid",
+    "bottom": "createevenmorerecipes:block/infrastructure/steel_silo_outlet",
+    "side": "createevenmorerecipes:block/infrastructure/steel_silo_side",
+    "particle": "createevenmorerecipes:block/infrastructure/steel_silo_side"
+  }
+}

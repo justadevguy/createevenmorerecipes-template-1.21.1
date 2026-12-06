@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "createevenmorerecipes:block/steam_vent"
+    },
+    "active=true": {
+      "model": "createevenmorerecipes:block/steam_vent_active"
+    }
+  }
+}

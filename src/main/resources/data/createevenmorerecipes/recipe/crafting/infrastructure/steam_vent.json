@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bars"
+    },
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:steam_vent"
+  }
+}

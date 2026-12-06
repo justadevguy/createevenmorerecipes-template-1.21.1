@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sprinkler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.sprinkler.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.sprinkler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/faucet",
+  "criteria": {
+    "sprinkler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sprinkler"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sprinkler"
+    ]
+  ]
+}

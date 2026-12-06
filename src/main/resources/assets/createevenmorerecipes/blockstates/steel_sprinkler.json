@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "facing=up,active=true,powered=true": {
+      "model": "createevenmorerecipes:block/steel_sprinkler"
+    },
+    "facing=up,active=true,powered=false": {
+      "model": "createevenmorerecipes:block/steel_sprinkler"
+    },
+    "facing=up,active=false,powered=true": {
+      "model": "createevenmorerecipes:block/steel_sprinkler"
+    },
+    "facing=up,active=false,powered=false": {
+      "model": "createevenmorerecipes:block/steel_sprinkler"
+    },
+    "facing=down,active=true,powered=true": {
+      "model": "createevenmorerecipes:block/steel_sprinkler",
+      "x": 180
+    },
+    "facing=down,active=true,powered=false": {
+      "model": "createevenmorerecipes:block/steel_sprinkler",
+      "x": 180
+    },
+    "facing=down,active=false,powered=true": {
+      "model": "createevenmorerecipes:block/steel_sprinkler",
+      "x": 180
+    },
+    "facing=down,active=false,powered=false": {
+      "model": "createevenmorerecipes:block/steel_sprinkler",
+      "x": 180
+    }
+  }
+}

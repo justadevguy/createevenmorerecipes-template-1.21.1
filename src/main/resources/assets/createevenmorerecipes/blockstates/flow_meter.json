@@ -1,0 +1,103 @@
+{
+  "variants": {
+    "axis=z,reading=0": {
+      "model": "createevenmorerecipes:block/flow_meter_0"
+    },
+    "axis=z,reading=1": {
+      "model": "createevenmorerecipes:block/flow_meter_1"
+    },
+    "axis=z,reading=2": {
+      "model": "createevenmorerecipes:block/flow_meter_2"
+    },
+    "axis=z,reading=3": {
+      "model": "createevenmorerecipes:block/flow_meter_3"
+    },
+    "axis=z,reading=4": {
+      "model": "createevenmorerecipes:block/flow_meter_4"
+    },
+    "axis=z,reading=5": {
+      "model": "createevenmorerecipes:block/flow_meter_5"
+    },
+    "axis=z,reading=6": {
+      "model": "createevenmorerecipes:block/flow_meter_6"
+    },
+    "axis=z,reading=7": {
+      "model": "createevenmorerecipes:block/flow_meter_7"
+    },
+    "axis=z,reading=8": {
+      "model": "createevenmorerecipes:block/flow_meter_8"
+    },
+    "axis=x,reading=0": {
+      "model": "createevenmorerecipes:block/flow_meter_0",
+      "y": 90
+    },
+    "axis=x,reading=1": {
+      "model": "createevenmorerecipes:block/flow_meter_1",
+      "y": 90
+    },
+    "axis=x,reading=2": {
+      "model": "createevenmorerecipes:block/flow_meter_2",
+      "y": 90
+    },
+    "axis=x,reading=3": {
+      "model": "createevenmorerecipes:block/flow_meter_3",
+      "y": 90
+    },
+    "axis=x,reading=4": {
+      "model": "createevenmorerecipes:block/flow_meter_4",
+      "y": 90
+    },
+    "axis=x,reading=5": {
+      "model": "createevenmorerecipes:block/flow_meter_5",
+      "y": 90
+    },
+    "axis=x,reading=6": {
+      "model": "createevenmorerecipes:block/flow_meter_6",
+      "y": 90
+    },
+    "axis=x,reading=7": {
+      "model": "createevenmorerecipes:block/flow_meter_7",
+      "y": 90
+    },
+    "axis=x,reading=8": {
+      "model": "createevenmorerecipes:block/flow_meter_8",
+      "y": 90
+    },
+    "axis=y,reading=0": {
+      "model": "createevenmorerecipes:block/flow_meter_0",
+      "x": 90
+    },
+    "axis=y,reading=1": {
+      "model": "createevenmorerecipes:block/flow_meter_1",
+      "x": 90
+    },
+    "axis=y,reading=2": {
+      "model": "createevenmorerecipes:block/flow_meter_2",
+      "x": 90
+    },
+    "axis=y,reading=3": {
+      "model": "createevenmorerecipes:block/flow_meter_3",
+      "x": 90
+    },
+    "axis=y,reading=4": {
+      "model": "createevenmorerecipes:block/flow_meter_4",
+      "x": 90
+    },
+    "axis=y,reading=5": {
+      "model": "createevenmorerecipes:block/flow_meter_5",
+      "x": 90
+    },
+    "axis=y,reading=6": {
+      "model": "createevenmorerecipes:block/flow_meter_6",
+      "x": 90
+    },
+    "axis=y,reading=7": {
+      "model": "createevenmorerecipes:block/flow_meter_7",
+      "x": 90
+    },
+    "axis=y,reading=8": {
+      "model": "createevenmorerecipes:block/flow_meter_8",
+      "x": 90
+    }
+  }
+}

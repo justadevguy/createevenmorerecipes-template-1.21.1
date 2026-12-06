@@ -93,7 +93,18 @@ Steel is made in a superheated mixer (or, the hard way, in the Bessemer Converte
 - **Fabrication** (built): one boilerplate-part machine per metal tier, each at a better yield than crafting and capped at 2.5x. They sit in the stages above: Stamping Press early (stage 1), Extruder after the Thermal gate (stage 2), Sand Caster with Cast Iron (stage 2.5, 2.1x), Gear Hobber with the Kinetic tier and Steel (stage 4), Die Caster at Blazesteel and Ultra heat (stage 6). The Parallel and Routed Stamping Presses follow the Parallel and Logistics Mechanisms (stage 3). See `guide/systems/fabrication.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
+## Infrastructure (across stages 2 to 6)
+
+The Infrastructure update adds working blocks to the metal tiers you already have, not a new tier. Advancement root `infrastructure/root`. Details in `guide/systems/infrastructure.md`.
+
+- **Bronze (with the first Bronze, before or after the Thermal gate):** Bronze Casing, Pressure Gauge, Faucet, Sprinkler, Steam Vent, Bell Alarm, Bronze decor.
+- **Cast Iron (Stage 2.5):** Smokestacks (draft for the Blast Furnace, Hot Blast Stove, Coke Oven, Coke Firebox, Steel Crucible and Create boilers), Fire Hydrant, Floor Drain, Cast Iron Anvil, Incinerator, Cast Iron decor.
+- **Steel (Stages 4 to 5):** Flow Meter, Relief Valve, Fluid Manifold (Thermal-gated), Steel Sprinkler, Factory Siren, Warning Beacon, Floodlight, Smoke Detector, E-Stop, Blast Door, Steel Scaffolding, Weighbridge, Steel Drum, Steel Silo, Steel and painted decor.
+- **Blazesteel (Stage 6):** Compressed Smokestack for the Compressed hosts.
+
 ## Caveats
+
+- The Infrastructure update was only checked on the game-test server (placement, E-Stop, mixins, datapack load), not by eye: models, textures, renderers (Blast Door slide, Warning Beacon lens), particles and Ponder scenes are unchecked.
 
 - The Hardware update (Coil Winders, Machine Upgrades, Nail Guns, repairs, storage blocks, hardware recipes, Ponder scenes) has not been checked in game.
 - The Fabrication machines (models, Ponder scenes, JEI layout) have not been checked in game.

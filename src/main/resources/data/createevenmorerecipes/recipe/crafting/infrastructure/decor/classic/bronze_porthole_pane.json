@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:bronze_porthole"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:bronze_porthole_pane"
+  }
+}

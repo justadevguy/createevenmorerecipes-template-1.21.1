@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate_slab_top"
+    }
+  }
+}

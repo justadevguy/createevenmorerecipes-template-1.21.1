@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "F F",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/cast_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:cast_iron_bars"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:incinerator"
+  }
+}

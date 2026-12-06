@@ -32,6 +32,7 @@ PONDERS = [
     (JAVA / "fabrication/ponder", "FabricationPonderTags.java"),
     (JAVA / "hardware/ponder", "HardwarePonderTags.java"),
     (JAVA / "foundry/ponder", "FoundryPonderTags.java"),
+    (JAVA / "infrastructure/ponder", "InfrastructurePonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 

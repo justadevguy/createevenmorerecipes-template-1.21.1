@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RPR",
+    "PGP",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:bronze_porthole"
+  }
+}

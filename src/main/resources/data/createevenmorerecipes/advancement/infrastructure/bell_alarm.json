@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bell_alarm"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.bell_alarm.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.bell_alarm.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/bronze_casing",
+  "criteria": {
+    "bell_alarm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bell_alarm"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bell_alarm"
+    ]
+  ]
+}

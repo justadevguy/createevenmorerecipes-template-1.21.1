@@ -2,6 +2,9 @@
   "values": [
     "createevenmorerecipes:slag_brick_wall",
     "createevenmorerecipes:slag_concrete_wall",
-    "createevenmorerecipes:firebrick_wall"
+    "createevenmorerecipes:firebrick_wall",
+    "createevenmorerecipes:steel_plating_wall",
+    "createevenmorerecipes:riveted_bronze_plating_wall",
+    "createevenmorerecipes:cast_iron_checker_plate_wall"
   ]
 }

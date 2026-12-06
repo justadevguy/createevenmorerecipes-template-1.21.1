@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/warning_beacon_base",
+    "0": "createevenmorerecipes:block/infrastructure/warning_beacon_base",
+    "1": "createevenmorerecipes:block/infrastructure/beacon_dome_amber_lit"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "down": {
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#1",
+          "light_emission": 12
+        },
+        "east": {
+          "texture": "#1",
+          "light_emission": 12
+        },
+        "south": {
+          "texture": "#1",
+          "light_emission": 12
+        },
+        "west": {
+          "texture": "#1",
+          "light_emission": 12
+        },
+        "up": {
+          "texture": "#1",
+          "light_emission": 12
+        },
+        "down": {
+          "texture": "#1",
+          "light_emission": 12
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

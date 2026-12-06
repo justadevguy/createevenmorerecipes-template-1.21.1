@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_bracket"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_bracket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_bracket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_bracket",
+      "y": 270
+    }
+  }
+}

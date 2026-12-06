@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:warning_beacon"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.warning_beacon.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.warning_beacon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/factory_siren",
+  "criteria": {
+    "warning_beacon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:warning_beacon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "warning_beacon"
+    ]
+  ]
+}
