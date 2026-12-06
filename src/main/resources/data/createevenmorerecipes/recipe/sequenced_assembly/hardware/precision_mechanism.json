@@ -30,10 +30,6 @@
       "id": "create:shaft"
     },
     {
-      "chance": 2.0,
-      "id": "create:crushed_raw_gold"
-    },
-    {
       "id": "minecraft:iron_ingot"
     },
     {

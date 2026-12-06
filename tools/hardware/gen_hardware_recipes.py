@@ -33,6 +33,7 @@ Rules checked here (exit 1 on a violation):
 """
 
 import json
+import re
 import subprocess
 import sys
 from fractions import Fraction as F
@@ -331,10 +332,18 @@ class Mech:
 
     def json(self):
         o = self.orig_data()
-        results = [dict(r) for r in o["results"]]
+        # Failure returns are the original's minus ore-line inputs (Create's Precision Mechanism drops Crushed Raw
+        # Gold): a route that deploys nuggets must never make an ore-line item (gen_sifter_recipes.py checks this).
+        results = [dict(r) for r in o["results"] if not ORE_LINE.match(r["id"])]
         results[0] = dict(results[0], chance=self.main_chance)
         return {"type": "create:sequenced_assembly", "ingredient": self.ingredient, "loops": self.loops,
                 "results": results, "sequence": self.sequence, "transitional_item": {"id": self.transitional}}
+
+
+#: Ore-line inputs (crushed ore); never a failure return of a hardware route.
+ORE_LINE = re.compile(r"^create:crushed_raw_")
+#: Create's SequencedAssemblyRecipe codec default when a recipe has no "loops" key.
+DEFAULT_LOOPS = 1
 
 
 def junk(results):
@@ -490,12 +499,12 @@ def main():
         o, alt = mech.orig_data(), mech.json()
         if alt["transitional_item"] != o["transitional_item"]:
             errors.append("%s: transitional item differs" % mech.name)
-        better = mech.loops < o.get("loops", 5) or success(alt["results"]) > success(o["results"])
+        better = mech.loops < o.get("loops", DEFAULT_LOOPS) or success(alt["results"]) > success(o["results"])
         if not better:
             errors.append("%s: neither fewer loops nor a higher success chance" % mech.name)
-        if junk(alt["results"]) != junk(o["results"]):
+        if junk(alt["results"]) != [j for j in junk(o["results"]) if not ORE_LINE.match(j[0])]:
             errors.append("%s: the failure returns differ" % mech.name)
-        c_alt, c_orig = seq_cost(alt["sequence"], mech.loops), seq_cost(o["sequence"], o.get("loops", 5))
+        c_alt, c_orig = seq_cost(alt["sequence"], mech.loops), seq_cost(o["sequence"], o.get("loops", DEFAULT_LOOPS))
         if mech.name not in PRECISION_EXEMPT and c_alt.total() > c_orig.total():
             errors.append("%s: deployed inputs cost %s > the original's %s" % (mech.name, pc._fmt(c_alt.total()), pc._fmt(c_orig.total())))
         tot_w = sum(F(r.get("chance", 1)).limit_denominator(100) for r in alt["results"])
@@ -503,7 +512,7 @@ def main():
         if ret >= c_alt.total():
             errors.append("%s: a failed run returns %s nuggets, the deployed inputs are worth %s" % (mech.name, pc._fmt(ret), pc._fmt(c_alt.total())))
         put("sequenced_assembly/hardware/%s.json" % mech.name, alt)
-        mrows.append((mech.name, "assembly", "%d loops (orig %d)" % (mech.loops, o.get("loops", 5)),
+        mrows.append((mech.name, "assembly", "%d loops (orig %d)" % (mech.loops, o.get("loops", DEFAULT_LOOPS)),
                       "%.1f%% (orig %.1f%%)" % (100 * float(success(alt["results"])), 100 * float(success(o["results"]))),
                       pc._fmt(c_alt.total()), pc._fmt(c_orig.total())))
     for name, (out, ings, time, fluid) in FABS.items():
