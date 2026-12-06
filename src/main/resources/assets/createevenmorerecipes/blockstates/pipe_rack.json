@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/infrastructure/pipe_rack"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/infrastructure/pipe_rack",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/cyan_painted_steel_plating",
+    "top": "createevenmorerecipes:block/infrastructure/cyan_painted_steel_plating",
+    "side": "createevenmorerecipes:block/infrastructure/cyan_painted_steel_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/cyan_painted_steel_plating"
+  }
+}

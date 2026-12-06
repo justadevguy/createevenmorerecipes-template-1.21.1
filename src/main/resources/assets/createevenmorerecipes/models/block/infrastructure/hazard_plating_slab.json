@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/hazard_plating",
+    "top": "createevenmorerecipes:block/infrastructure/hazard_plating",
+    "side": "createevenmorerecipes:block/infrastructure/hazard_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/hazard_plating"
+  }
+}

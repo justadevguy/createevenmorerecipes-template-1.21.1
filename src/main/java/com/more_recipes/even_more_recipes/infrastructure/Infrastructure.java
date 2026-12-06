@@ -40,6 +40,7 @@ public final class Infrastructure {
         // I9 Classic Decor (Bronze, Cast Iron)
 
         // I10 Modern Decor (Steel, paint)
+        com.more_recipes.even_more_recipes.infrastructure.decor.modern.ModernDecor.init();
 
         // I11 Fabrication routes
 
@@ -168,6 +169,7 @@ public final class Infrastructure {
         // I9 Classic Decor (Bronze, Cast Iron)
 
         // I10 Modern Decor (Steel, paint)
+        items.addAll(com.more_recipes.even_more_recipes.infrastructure.decor.modern.ModernDecor.tabItems());
 
         // I11 Fabrication routes
 

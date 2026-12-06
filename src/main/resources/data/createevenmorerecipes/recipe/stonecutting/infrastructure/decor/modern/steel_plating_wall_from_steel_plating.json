@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:steel_plating"
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_plating_wall",
+    "count": 1
+  }
+}

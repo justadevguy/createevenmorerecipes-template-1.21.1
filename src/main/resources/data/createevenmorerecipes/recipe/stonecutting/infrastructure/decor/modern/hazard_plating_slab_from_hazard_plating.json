@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:hazard_plating"
+  },
+  "result": {
+    "id": "createevenmorerecipes:hazard_plating_slab",
+    "count": 2
+  }
+}
