@@ -90,5 +90,6 @@ public final class KineticPonderTags {
 
         com.more_recipes.even_more_recipes.industry.ponder.IndustryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.workshop.ponder.WorkshopPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fabrication.ponder.FabricationPonderTags.register(helper);
     }
 }

@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:hobbing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_gear",
+      "count": 9
+    }
+  ]
+}

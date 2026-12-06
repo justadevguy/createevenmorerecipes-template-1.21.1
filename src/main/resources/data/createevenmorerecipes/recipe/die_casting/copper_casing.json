@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 180
+    }
+  ],
+  "results": [
+    {
+      "id": "create:copper_casing",
+      "count": 5
+    }
+  ]
+}

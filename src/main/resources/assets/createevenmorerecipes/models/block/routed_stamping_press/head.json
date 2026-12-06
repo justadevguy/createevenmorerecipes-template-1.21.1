@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/stamping_press/head",
+  "textures": {
+    "mechanical_press_pole": "createevenmorerecipes:block/routed_parallel_kinetics/mechanical_press_pole"
+  }
+}

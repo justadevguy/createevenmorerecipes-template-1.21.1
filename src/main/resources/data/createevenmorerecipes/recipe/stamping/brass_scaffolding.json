@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:frame_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:brass_scaffolding",
+      "count": 11
+    },
+    {
+      "id": "createevenmorerecipes:brass_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

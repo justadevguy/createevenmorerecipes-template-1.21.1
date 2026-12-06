@@ -13,6 +13,8 @@
     "createevenmorerecipes:parallel_trip_hammer",
     "createevenmorerecipes:routed_trip_hammer",
     "createevenmorerecipes:compressed_parallel_trip_hammer",
+    "createevenmorerecipes:parallel_stamping_press",
+    "createevenmorerecipes:routed_stamping_press",
     "createevenmorerecipes:kinetic_transmitter",
     "createevenmorerecipes:kinetic_receiver"
   ]

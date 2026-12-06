@@ -12,6 +12,7 @@ The entry point is the Workshop update, built on one shared machine base. Advanc
 - **Sifter** and **Item Vacuum**, plus **Bulk Drying**.
 - **Trip Anvil**, then **Trip Hammer**, then Forging, Grinding Wheel and Belt Anvil.
 - **Coke Oven**, then Coke and Treated Wood.
+- **Stamping Press** (Fabrication, Iron tier): Iron Sheets, a Mechanical Press and an Andesite Casing; stamps bars, plates, doors, rails and hollow parts at about 1.4x the yield of crafting, with four swappable Dies. No mechanism is needed. Advancement root: `fabrication/root`.
 
 The **Fan Extension** is also early. Its types are Sweetening, Growing, Sanding and Melting, under `fan/root`.
 
@@ -23,6 +24,7 @@ The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechani
 
 - The Lava Heater, the Burner Controller, the Boiler Monitor and the Thermal Fan Extension.
 - The Bronze tier of tanks, pumps and steam engines.
+- The **Extruder** (Fabrication, Bronze tier): shafts, rods, pipes, nails and chains at about 2x crafting. It needs a Heated burner below it, and Plant Oil or Gear Oil lubricates it.
 - Steel, and later the Blazesteel gate.
 
 Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the Extreme Blaze Burner and the Steel Canister each contain one. The rule is in `guide/systems/thermal.md`.
@@ -41,6 +43,7 @@ The **Kinetic Mechanism** is built on a Parallel Mechanism. It needs Steel Sheet
 - Accumulator, Backup Power, Clockwork Spring, Ratio Gearbox and Overload Breaker.
 - The Monitor, then Goggles, then the Power Grid.
 - Wireless links, the Steel Bearing and Gantry, the Lubricator and the Friction Heater.
+- The **Gear Hobber** (Fabrication, Steel tier): a Kinetic Mechanism and a Steel Casing with Steel Sheet Blocks and Steel Gears. It cuts cogwheels, gears and gearboxes at 2.25x with wearing Hobs (Iron to Blazesteel); Coolant from the Cryo Chiller doubles its speed.
 
 ## Stage 5: Industry (Steel and mid-game machines)
 
@@ -58,6 +61,7 @@ Steel is made in a superheated mixer. The Industry update adds:
 - **Blazesteel** is made in a superheated mixer from Steel Ingots, Netherite Scrap, Blaze Powder and an Ignition Core.
 - Blazesteel is gated by Ultra heat, which only the **Extreme Blaze Burner** supplies. That burner is also Thermal-gated.
 - Compressed Blazesteel is the top fluid tier, with an 80x tank.
+- The **Die Caster** (Fabrication, Blazesteel tier): three Blazesteel Sheet Blocks on a Basin on a Steel Casing, powered from the top and working only on Ultra heat from an Extreme Blaze Burner. It casts molten metal into casings, tanks, pumps and 10 shafts per Andesite at 2.5x, the cap of the update.
 - Only Bulk Fluxing may consume Blazesteel Blend or Blazesteel Crystal. The rule is in `guide/systems/fluids-and-metals.md`.
 
 ## Stage 7: Ore endgame (10x cap)
@@ -71,10 +75,12 @@ Steel is made in a superheated mixer. The Industry update adds:
 - **Compressed machines** are graded by sheet block: Bronze, Steel and Blazesteel. Each is built from its base machine, three sheet blocks, a Thermal Mechanism and two gears. The Compressed Parallel factory gauge needs four Blazesteel Sheet Blocks. See `guide/systems/compressed.md` and `guide/systems/parallel.md`.
 - **Network tier** adds the Smart Logistics Node, which has a route cost and smart filtering. The Dispatch Core is a later phase. See `guide/systems/network.md`.
 - **TaCZ automation** (needs TaCZ): the Mechanical Gunsmith, an ammo line (Mechanical Saw, then Sequenced Assembly into cartridge packs), and Deployers that load and fire guns. See `guide/systems/tacz.md`.
+- **Fabrication** (built): one boilerplate-part machine per metal tier, each at a better yield than crafting and capped at 2.5x. They sit in the stages above: Stamping Press early (stage 1), Extruder after the Thermal gate (stage 2), Gear Hobber with the Kinetic tier and Steel (stage 4), Die Caster at Blazesteel and Ultra heat (stage 6). The Parallel and Routed Stamping Presses follow the Parallel and Logistics Mechanisms (stage 3). See `guide/systems/fabrication.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
 ## Caveats
 
+- The Fabrication machines (models, Ponder scenes, JEI layout) have not been checked in game.
 - The Industry tier has not been checked in game. Its visuals and behaviour may still need fixes.
 - The advancement names here come from the advancement tree, not from a playthrough.
 - The stage order is the intended path, not a hard lock.

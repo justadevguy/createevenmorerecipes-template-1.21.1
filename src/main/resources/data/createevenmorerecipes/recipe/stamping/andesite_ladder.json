@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:frame_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:andesite_ladder",
+      "count": 8
+    },
+    {
+      "id": "createevenmorerecipes:iron_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

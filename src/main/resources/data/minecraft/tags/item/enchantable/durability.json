@@ -1,6 +1,7 @@
 {
   "values": [
     "createevenmorerecipes:ultra_glue",
-    "#createevenmorerecipes:meshes"
+    "#createevenmorerecipes:meshes",
+    "#createevenmorerecipes:hobs"
   ]
 }

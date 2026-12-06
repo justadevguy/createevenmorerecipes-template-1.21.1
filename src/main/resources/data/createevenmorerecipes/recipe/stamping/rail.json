@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:rail_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "supply": {
+    "item": "minecraft:stick"
+  },
+  "results": [
+    {
+      "id": "minecraft:rail",
+      "count": 11
+    },
+    {
+      "id": "createevenmorerecipes:iron_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

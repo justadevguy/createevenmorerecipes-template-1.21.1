@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "create:andesite_funnel",
+      "count": 5
+    }
+  ]
+}

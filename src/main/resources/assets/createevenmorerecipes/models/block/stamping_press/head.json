@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_press/head",
+  "textures": {
+    "mechanical_press_pole": "createevenmorerecipes:block/stamping_press/pole",
+    "mechanical_press_head": "createevenmorerecipes:block/stamping_press/head"
+  }
+}

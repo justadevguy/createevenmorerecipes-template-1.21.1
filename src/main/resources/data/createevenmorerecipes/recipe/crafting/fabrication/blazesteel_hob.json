@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RPR",
+    "PGP",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:rods/blazesteel"
+    },
+    "P": {
+      "tag": "c:plates/blazesteel"
+    },
+    "G": {
+      "tag": "c:gears/hardened_steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blazesteel_hob"
+  }
+}

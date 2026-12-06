@@ -12,8 +12,15 @@ Each recipe is Create's standard processing JSON: one item ingredient, item resu
 return. The machine multiplies every result count by the item's remaining durability fraction at run time (see
 SalvagerBlockEntity), rounding down and turning the remainder into a chance of one more.
 
+The iron and gold of every item are priced by `tools/fabrication/part_costs.py`: the CHEAPEST route to the item
+(crafting, Create's saw, the Trip Hammer's `hammering`, and any Fabrication recipe), not the crafting recipe. The
+Trip Hammer makes a Bucket from 2 sheets instead of 3 ingots, a Cauldron from 5 sheets instead of 7 and a Minecart
+from 7 sheets for 2, so 75% of the crafting cost would give back more metal than the cheapest route puts in (a loop).
+Run `python3 tools/fabrication/gen_fabrication_recipes.py` BEFORE this script (it writes the Fabrication recipes this
+one reads), and rerun that script afterwards (its loop checker scans the recipes written here).
+
 Rules (the script asserts the first one for every item):
-  * The full-durability return is strictly LESS than the crafting cost of the item: 75% of each material, rounded down.
+  * The full-durability return is strictly LESS than the CHEAPEST cost of the item: 75% of each material, rounded down.
     Chipped and Damaged Anvils are already worn, so they return 50% and 25%.
   * Iron and gold come back as nuggets (9 per ingot), rounded down with no chance entry. Everything else (diamonds,
     leather, string, sticks, ...) is rounded down and the remainder is a `chance` entry for one more.
@@ -26,9 +33,12 @@ Rules (the script asserts the first one for every item):
 import json
 from fractions import Fraction
 from math import floor
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "fabrication"))
+import part_costs  # noqa: E402  (the cost model: cheapest route of every item)
 OUT = ROOT / "src/main/resources/data/createevenmorerecipes/recipe/salvaging"
 
 FACTOR = Fraction(3, 4)
@@ -91,10 +101,27 @@ def check(salvage, costs):
     assert not any(i == "minecraft:netherite_ingot" for i in got), "%s returns a Netherite Ingot" % salvage.item
 
 
+REPRICED = []  # (item, material, crafting cost in nuggets, cheapest cost in nuggets) for the items a cheaper route changed
+
+
+def price(salvage):
+    """Replace the iron and gold cost of the item by its cheapest route (part_costs), in nuggets."""
+    cheapest = part_costs.cheapest(salvage.item)
+    for nugget, metal in ((IRON, "iron"), (GOLD, "gold")):
+        if nugget not in salvage.cost:
+            continue
+        new = cheapest.get(metal, Fraction(0))
+        assert new > 0, "%s: part_costs has no %s cost" % (salvage.item, metal)
+        if new != salvage.cost[nugget]:
+            REPRICED.append((salvage.item, metal, salvage.cost[nugget], new))
+        salvage.cost[nugget] = new
+
+
 def build():
     recipes = []  # (Salvage, full cost table used by the check)
 
     def add(salvage, costs=None):
+        price(salvage)
         recipes.append((salvage, costs if costs is not None else dict(salvage.cost)))
 
     # Tools and armor in iron, gold and diamond; netherite = diamond + scrap.
@@ -187,6 +214,8 @@ def main():
         if path.stem not in wanted:
             path.unlink()
     print("Wrote %d salvaging recipes." % len(wanted))
+    for item, metal, old, new in REPRICED:
+        print("  priced by its cheapest route: %s %s %s -> %s nuggets" % (item, metal, float(old), float(new)))
 
 
 if __name__ == "__main__":

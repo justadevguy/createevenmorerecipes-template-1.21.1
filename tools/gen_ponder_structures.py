@@ -583,9 +583,11 @@ def main():
         assert s.name + ".nbt" not in wanted, "two structures named " + s.name
         wanted.add(s.name + ".nbt")
         data = gzip.compress(s.encode(), compresslevel=9, mtime=0)
-        (OUT / (s.name + ".nbt")).write_bytes(data)
-    for stale in OUT.glob("*.nbt"):
-        if stale.name not in wanted:
+        target = OUT / (s.name + ".nbt")  # a name may carry a folder ("fabrication/gear_hobber")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    for stale in OUT.rglob("*.nbt"):
+        if stale.relative_to(OUT).as_posix() not in wanted:
             stale.unlink()
     print(f"wrote {len(wanted)} structures to {OUT.relative_to(ROOT)}")
 

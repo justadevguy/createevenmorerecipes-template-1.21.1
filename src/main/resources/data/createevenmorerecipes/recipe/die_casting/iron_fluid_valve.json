@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_copper",
+      "amount": 135
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_fluid_valve",
+      "count": 5
+    }
+  ]
+}

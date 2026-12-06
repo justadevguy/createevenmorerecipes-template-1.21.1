@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes;
 
 import com.more_recipes.even_more_recipes.nozzle.client.NozzlesClient;
+import com.more_recipes.even_more_recipes.fabrication.client.FabricationClient;
 import com.more_recipes.even_more_recipes.industry.client.IndustryClient;
 import com.more_recipes.even_more_recipes.workshop.client.WorkshopClient;
 import com.more_recipes.even_more_recipes.thermal.Thermal;
@@ -105,6 +106,8 @@ public class CreateEvenMoreRecipesClient {
         WorkshopClient.init(modEventBus);
         // Industry update: fluids (and later its machines' partials, renderers and visuals)
         IndustryClient.init(modEventBus);
+        // Fabrication update: partials, renderers and visuals of its machines
+        FabricationClient.init(modEventBus);
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.

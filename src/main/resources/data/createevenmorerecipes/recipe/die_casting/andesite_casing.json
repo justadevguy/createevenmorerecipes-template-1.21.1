@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "create:andesite_casing",
+      "count": 5
+    }
+  ]
+}
