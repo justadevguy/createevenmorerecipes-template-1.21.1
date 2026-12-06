@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:plates/steel"
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_grating",
+    "count": 1
+  }
+}
