@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steel_trapdoor"
+  }
+}

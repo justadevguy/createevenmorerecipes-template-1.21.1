@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PR",
+    "RP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:riveted_bronze_plating"
+  }
+}

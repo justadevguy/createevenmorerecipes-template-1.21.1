@@ -7,6 +7,26 @@
     "createevenmorerecipes:firebrick_stairs",
     "createevenmorerecipes:corrugated_galvanized_roofing_stairs",
     "createevenmorerecipes:andesite_alloy_brick_stairs",
-    "createevenmorerecipes:andesite_alloy_tile_stairs"
+    "createevenmorerecipes:andesite_alloy_tile_stairs",
+    "createevenmorerecipes:steel_plating_stairs",
+    "createevenmorerecipes:hazard_plating_stairs",
+    "createevenmorerecipes:white_painted_steel_plating_stairs",
+    "createevenmorerecipes:orange_painted_steel_plating_stairs",
+    "createevenmorerecipes:magenta_painted_steel_plating_stairs",
+    "createevenmorerecipes:light_blue_painted_steel_plating_stairs",
+    "createevenmorerecipes:yellow_painted_steel_plating_stairs",
+    "createevenmorerecipes:lime_painted_steel_plating_stairs",
+    "createevenmorerecipes:pink_painted_steel_plating_stairs",
+    "createevenmorerecipes:gray_painted_steel_plating_stairs",
+    "createevenmorerecipes:light_gray_painted_steel_plating_stairs",
+    "createevenmorerecipes:cyan_painted_steel_plating_stairs",
+    "createevenmorerecipes:purple_painted_steel_plating_stairs",
+    "createevenmorerecipes:blue_painted_steel_plating_stairs",
+    "createevenmorerecipes:brown_painted_steel_plating_stairs",
+    "createevenmorerecipes:green_painted_steel_plating_stairs",
+    "createevenmorerecipes:red_painted_steel_plating_stairs",
+    "createevenmorerecipes:black_painted_steel_plating_stairs",
+    "createevenmorerecipes:riveted_bronze_plating_stairs",
+    "createevenmorerecipes:cast_iron_checker_plate_stairs"
   ]
 }

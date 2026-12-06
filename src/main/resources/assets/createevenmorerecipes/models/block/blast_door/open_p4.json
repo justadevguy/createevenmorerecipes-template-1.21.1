@@ -1,0 +1,7 @@
+{
+  "textures": {
+    "frame": "createevenmorerecipes:block/infrastructure/blast_door_frame",
+    "particle": "createevenmorerecipes:block/infrastructure/blast_door_frame"
+  },
+  "elements": []
+}

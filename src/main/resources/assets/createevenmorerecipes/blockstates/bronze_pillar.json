@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/infrastructure/bronze_pillar_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/infrastructure/bronze_pillar_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/infrastructure/bronze_pillar_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/infrastructure/bronze_pillar_top"
+    }
+  }
+}

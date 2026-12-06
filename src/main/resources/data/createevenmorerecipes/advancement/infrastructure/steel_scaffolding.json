@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_scaffolding"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steel_scaffolding.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steel_scaffolding.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/blast_door",
+  "criteria": {
+    "steel_scaffolding": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_scaffolding"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_scaffolding"
+    ]
+  ]
+}

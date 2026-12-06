@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:hazard_plating"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:hazard_plating_stairs"
+  }
+}

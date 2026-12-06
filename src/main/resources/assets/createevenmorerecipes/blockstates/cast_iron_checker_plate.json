@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate"
+    }
+  }
+}

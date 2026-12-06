@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_fluid_valve"
+    },
+    {
+      "tag": "c:springs/steel"
+    },
+    {
+      "item": "createevenmorerecipes:pressure_gauge"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:relief_valve"
+  }
+}

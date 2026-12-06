@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/incinerator"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/incinerator"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/incinerator"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/incinerator_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/incinerator_lit"
+    }
+  }
+}

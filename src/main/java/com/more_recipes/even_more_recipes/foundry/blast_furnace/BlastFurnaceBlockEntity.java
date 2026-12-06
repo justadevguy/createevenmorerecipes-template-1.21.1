@@ -6,6 +6,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
+import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureBand;
@@ -94,6 +95,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
     private int taps;
     private int insulationBlocks;
     private int insulationCut;
+    /** I8 Smokestacks: the draft of the best column over the top layer (recounted every check, synced for goggles). */
+    private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
 
     private int temperature = Temperature.AMBIENT;
     private int target = Temperature.AMBIENT;
@@ -328,6 +331,13 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         taps = newTaps;
         insulationBlocks = now ? report.insulation() : 0;
         insulationCut = Math.min(MAX_INSULATION_CUT, insulationBlocks * INSULATION_STEP);
+        // I8 Smokestacks: the best column starting directly above any block of the top layer.
+        SmokestackDraft.Draft newDraft = now ? SmokestackDraft.best(level, SmokestackDraft.above(worldPosition, front(),
+            BlastFurnaceStructure.size(compressed), BlastFurnaceStructure.topOffset(compressed)), compressed) : SmokestackDraft.Draft.NONE;
+        if (!newDraft.equals(draft)) {
+            draft = newDraft;
+            markDirty();
+        }
         BlockState state = getBlockState();
         if (state.getValue(BlastFurnaceControllerBlock.FORMED) != formed)
             level.setBlock(worldPosition, state.setValue(BlastFurnaceControllerBlock.FORMED, formed)
@@ -358,7 +368,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         }
         boolean changed = goal != target;
         target = goal;
-        int next = Temperature.step(temperature, goal);
+        // I8 Smokestacks: the draft speeds up heating (not cooling).
+        int next = SmokestackDraft.stepTemperature(temperature, goal, draft.heat());
         if (next != temperature) {
             if (next >= Temperature.BLASTING && temperature < Temperature.BLASTING)
                 FoundryAdvancements.BLASTING.get().triggerNear(level, worldPosition);
@@ -384,7 +395,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
             return;
         int units = fuelUnits(fuel);
         fuelInv.extractItem(0, 1, false);
-        burnLeft = Math.round(units * COKE_TICKS * 100f / (100 - insulationCut));
+        // I8 Smokestacks: the draft cuts fuel use, so a Coke lasts longer.
+        burnLeft = Math.round(units * COKE_TICKS * 100f / (100 - insulationCut) / draft.fuel());
         reselect = true;
         markDirty();
     }
@@ -570,6 +582,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         compound.putInt("InsulationCut", insulationCut);
         compound.putInt("Insulation", insulationBlocks);
         compound.putInt("Taps", taps);
+        compound.putInt("Draft", draft.pack());
         compound.put("Fuel", fuelInv.serializeNBT(registries));
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
@@ -596,6 +609,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         insulationCut = compound.getInt("InsulationCut");
         insulationBlocks = compound.getInt("Insulation");
         taps = compound.getInt("Taps");
+        draft = SmokestackDraft.Draft.unpack(compound.getInt("Draft"));
         readInventory(fuelInv, compound.getCompound("Fuel"), registries);
         readInventory(inputInv, compound.getCompound("Inputs"), registries);
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
@@ -681,6 +695,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         if (insulationCut > 0)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "insulation", insulationCut))
                 .withStyle(ChatFormatting.DARK_GRAY));
+        draft.addGoggles(tooltip, true, true);
         if (compressed)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "compressed", speed(), maxRuns()))
                 .withStyle(ChatFormatting.DARK_GRAY));

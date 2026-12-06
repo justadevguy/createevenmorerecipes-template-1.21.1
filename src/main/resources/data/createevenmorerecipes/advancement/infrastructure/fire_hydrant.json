@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_hydrant"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.fire_hydrant.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.fire_hydrant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/faucet",
+  "criteria": {
+    "fire_hydrant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_hydrant"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire_hydrant"
+    ]
+  ]
+}

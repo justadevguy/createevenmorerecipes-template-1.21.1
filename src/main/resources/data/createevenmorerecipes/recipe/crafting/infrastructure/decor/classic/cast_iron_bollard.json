@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "F",
+    "I",
+    "I"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:flanges/cast_iron"
+    },
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:cast_iron_bollard"
+  }
+}

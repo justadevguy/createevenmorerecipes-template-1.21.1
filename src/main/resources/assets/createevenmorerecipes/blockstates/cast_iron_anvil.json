@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "createevenmorerecipes:block/cast_iron_anvil"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/cast_iron_anvil",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/cast_iron_anvil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/cast_iron_anvil",
+      "y": 270
+    }
+  }
+}

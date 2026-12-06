@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:steel_casing",
     "createevenmorerecipes:cast_iron_casing",
-    "createevenmorerecipes:galvanized_casing"
+    "createevenmorerecipes:galvanized_casing",
+    "createevenmorerecipes:bronze_casing"
   ]
 }

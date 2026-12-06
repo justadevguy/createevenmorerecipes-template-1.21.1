@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/infrastructure/riveted_bronze_plating"
+    }
+  }
+}

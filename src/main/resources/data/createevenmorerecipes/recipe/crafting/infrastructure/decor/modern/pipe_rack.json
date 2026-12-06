@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "R R",
+    "PPP",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:pipe_rack"
+  }
+}

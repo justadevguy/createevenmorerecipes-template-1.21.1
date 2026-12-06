@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,powered=true,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant"
+    },
+    "facing=north,powered=true,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant"
+    },
+    "facing=north,powered=false,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant"
+    },
+    "facing=north,powered=false,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant"
+    },
+    "facing=east,powered=true,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 90
+    },
+    "facing=east,powered=true,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 90
+    },
+    "facing=east,powered=false,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 90
+    },
+    "facing=east,powered=false,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 90
+    },
+    "facing=south,powered=true,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 180
+    },
+    "facing=south,powered=true,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 180
+    },
+    "facing=south,powered=false,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 180
+    },
+    "facing=south,powered=false,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 180
+    },
+    "facing=west,powered=true,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 270
+    },
+    "facing=west,powered=true,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 270
+    },
+    "facing=west,powered=false,active=true": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 270
+    },
+    "facing=west,powered=false,active=false": {
+      "model": "createevenmorerecipes:block/fire_hydrant",
+      "y": 270
+    }
+  }
+}

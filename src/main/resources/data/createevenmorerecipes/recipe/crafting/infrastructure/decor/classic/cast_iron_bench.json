@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT",
+    "F F"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:treated_planks"
+    },
+    "F": {
+      "tag": "c:flanges/cast_iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_bench"
+  }
+}

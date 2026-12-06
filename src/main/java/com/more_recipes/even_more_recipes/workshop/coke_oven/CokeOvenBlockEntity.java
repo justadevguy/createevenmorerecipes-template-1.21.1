@@ -6,6 +6,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
+import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.bellows.BellowsTarget;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -76,6 +77,8 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
     private final IFluidHandler fluidHandler;
 
     private boolean formed;
+    /** I8 Smokestacks: the best column over the top layer (recounted with the structure check, synced for goggles). Speed only: no fuel. */
+    private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
     private boolean checkNow = true;
     private int checkCooldown;
     private @Nullable CokingRecipe current;
@@ -207,7 +210,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
             speed *= 2;
         if (level != null && level.getGameTime() - bellowsTime <= 2)
             speed *= 1 + bellowsStrength;
-        return speed;
+        return speed * draft.heat(); // I8 Smokestacks: draft speed
     }
 
     @Override
@@ -279,6 +282,12 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
                 if (compressed)
                     FanAdvancements.awardNear(server, worldPosition.getCenter(), "workshop/compressed_coke_oven");
             }
+        }
+        SmokestackDraft.Draft newDraft = now ? SmokestackDraft.best(level, SmokestackDraft.above(worldPosition, front(),
+            CokeOvenStructure.size(compressed), CokeOvenStructure.size(compressed) / 2), compressed) : SmokestackDraft.Draft.NONE;
+        if (!newDraft.equals(draft)) {
+            draft = newDraft;
+            markDirty();
         }
         BlockState state = getBlockState();
         if (state.getValue(CokeOvenControllerBlock.FORMED) != formed)
@@ -441,6 +450,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
         compound.putBoolean("Formed", formed);
         compound.putFloat("Progress", progress);
         compound.putBoolean("Stalled", stalled);
+        compound.putInt("Draft", draft.pack());
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
         compound.put("OilTank", oilTank.writeToNBT(registries, new CompoundTag()));
@@ -459,6 +469,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
         formed = compound.getBoolean("Formed");
         progress = compound.getFloat("Progress");
         stalled = compound.getBoolean("Stalled");
+        draft = SmokestackDraft.Draft.unpack(compound.getInt("Draft"));
         readInventory(inputInv, compound.getCompound("Inputs"), registries);
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
         oilTank.readFromNBT(registries, compound.getCompound("OilTank"));
@@ -520,6 +531,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
         float speed = speed();
         tooltip.add(Component.literal("    ").append(Component.translatable(key + "speed", String.format("%.1f", speed)))
             .withStyle(speed > 1 ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
+        draft.addGoggles(tooltip, true, false);
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         return true;
     }

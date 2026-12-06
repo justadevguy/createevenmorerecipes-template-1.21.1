@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flow_meter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.flow_meter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.flow_meter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/pressure_gauge",
+  "criteria": {
+    "flow_meter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flow_meter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flow_meter"
+    ]
+  ]
+}

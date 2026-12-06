@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "front": "createevenmorerecipes:block/infrastructure/blast_door_half_l_front_r0",
+    "back": "createevenmorerecipes:block/infrastructure/blast_door_half_l_back_r0",
+    "edge": "createevenmorerecipes:block/infrastructure/blast_door_edge",
+    "particle": "createevenmorerecipes:block/infrastructure/blast_door_edge"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0,
+        6
+      ],
+      "to": [
+        32,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#back"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#edge"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#edge"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#edge"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#edge"
+        }
+      }
+    }
+  ]
+}

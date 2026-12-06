@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "bottom=false": {
+      "model": "createevenmorerecipes:block/steel_scaffolding_stable"
+    },
+    "bottom=true": {
+      "model": "createevenmorerecipes:block/steel_scaffolding_unstable"
+    }
+  }
+}

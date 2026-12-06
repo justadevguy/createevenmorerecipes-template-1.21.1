@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "facing=up,active=true,powered=true": {
+      "model": "createevenmorerecipes:block/sprinkler"
+    },
+    "facing=up,active=true,powered=false": {
+      "model": "createevenmorerecipes:block/sprinkler"
+    },
+    "facing=up,active=false,powered=true": {
+      "model": "createevenmorerecipes:block/sprinkler"
+    },
+    "facing=up,active=false,powered=false": {
+      "model": "createevenmorerecipes:block/sprinkler"
+    },
+    "facing=down,active=true,powered=true": {
+      "model": "createevenmorerecipes:block/sprinkler",
+      "x": 180
+    },
+    "facing=down,active=true,powered=false": {
+      "model": "createevenmorerecipes:block/sprinkler",
+      "x": 180
+    },
+    "facing=down,active=false,powered=true": {
+      "model": "createevenmorerecipes:block/sprinkler",
+      "x": 180
+    },
+    "facing=down,active=false,powered=false": {
+      "model": "createevenmorerecipes:block/sprinkler",
+      "x": 180
+    }
+  }
+}

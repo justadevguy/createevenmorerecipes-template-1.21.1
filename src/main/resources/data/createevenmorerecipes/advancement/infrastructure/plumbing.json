@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fluid_manifold"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.plumbing.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.plumbing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/flow_meter",
+  "criteria": {
+    "relief_valve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:relief_valve"
+          }
+        ]
+      }
+    },
+    "fluid_manifold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fluid_manifold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "relief_valve"
+    ],
+    [
+      "fluid_manifold"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steam_vent"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steam_vent.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steam_vent.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/fire_hydrant",
+  "criteria": {
+    "steam_vent": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steam_vent"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steam_vent"
+    ]
+  ]
+}

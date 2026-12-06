@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:floor_drain"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.floor_drain.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.floor_drain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/fire_hydrant",
+  "criteria": {
+    "floor_drain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:floor_drain"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "floor_drain"
+    ]
+  ]
+}

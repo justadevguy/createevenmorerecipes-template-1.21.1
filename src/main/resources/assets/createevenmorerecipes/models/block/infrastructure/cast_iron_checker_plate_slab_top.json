@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate",
+    "top": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate",
+    "side": "createevenmorerecipes:block/infrastructure/cast_iron_checker_plate"
+  }
+}

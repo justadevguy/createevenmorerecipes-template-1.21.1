@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steam_vent"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.lift_off.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.lift_off.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/steam_vent",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:infrastructure_lift_off",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

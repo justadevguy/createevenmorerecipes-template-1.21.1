@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_chain"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_chain",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_chain",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

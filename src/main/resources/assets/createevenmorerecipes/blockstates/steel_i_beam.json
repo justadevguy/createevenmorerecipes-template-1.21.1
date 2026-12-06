@@ -1,0 +1,45 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/infrastructure/steel_i_beam_x"
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/infrastructure/steel_i_beam_x",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/infrastructure/steel_i_beam_y"
+      }
+    },
+    {
+      "when": {
+        "top": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/infrastructure/steel_i_beam_post_top"
+      }
+    },
+    {
+      "when": {
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/infrastructure/steel_i_beam_post_bottom"
+      }
+    }
+  ]
+}

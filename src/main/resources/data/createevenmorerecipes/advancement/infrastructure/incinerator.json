@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:incinerator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.incinerator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.incinerator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/fire_hydrant",
+  "criteria": {
+    "incinerator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:incinerator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "incinerator"
+    ]
+  ]
+}

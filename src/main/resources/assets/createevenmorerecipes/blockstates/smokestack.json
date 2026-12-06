@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shape=single": {
+      "model": "createevenmorerecipes:block/smokestack_single"
+    },
+    "shape=bottom": {
+      "model": "createevenmorerecipes:block/smokestack_bottom"
+    },
+    "shape=middle": {
+      "model": "createevenmorerecipes:block/smokestack_middle"
+    },
+    "shape=top": {
+      "model": "createevenmorerecipes:block/smokestack_top"
+    }
+  }
+}

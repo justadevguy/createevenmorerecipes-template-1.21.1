@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
+import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.thermal.HeatDemand;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.tiered_fluids.TieredBoiler;
@@ -22,6 +23,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -85,6 +87,12 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
     private int syncCooldown;
     private Need need = Need.IDLE;
     private boolean blastOk;
+    /**
+     * I8 Smokestacks: the best column standing beside the Firebox (the block above is the machine it heats). Only the fuel
+     * part applies: the Firebox has no temperature or speed.
+     */
+    private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
+    private int draftCooldown;
 
     // Set by onHotBlast (server only, every tick the stove blows), read on our own tick. Not saved: the stove repeats it.
     private long lastBlastTick = Long.MIN_VALUE / 2;
@@ -146,6 +154,18 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
         if (level == null || level.isClientSide)
             return;
 
+        if (draftCooldown-- <= 0) {
+            draftCooldown = 19;
+            List<BlockPos> sides = new java.util.ArrayList<>(4);
+            for (Direction side : Direction.Plane.HORIZONTAL)
+                sides.add(worldPosition.relative(side));
+            SmokestackDraft.Draft found = SmokestackDraft.best(level, sides, false);
+            if (!found.equals(draft)) {
+                draft = found;
+                sendData();
+            }
+        }
+
         boolean fuel = hasFuel();
         Need newNeed = need;
         if (!fuel)
@@ -173,7 +193,8 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
                 int units = unitsOf(stack);
                 if (units > 0) {
                     inventory.extractItem(0, 1, false);
-                    fuelUnits = units;
+                    // I8 Smokestacks: the draft cuts fuel use, so the item holds more burn time.
+                    fuelUnits = Math.round(units / draft.fuel());
                 }
             }
             fuelUnits = Math.max(0, fuelUnits - rate);
@@ -228,6 +249,7 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
         if (clientPacket) {
             compound.putInt("Need", need.ordinal());
             compound.putBoolean("BlastOk", blastOk);
+            compound.putInt("Draft", draft.pack());
         }
     }
 
@@ -239,6 +261,7 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
         if (clientPacket) {
             need = Need.values()[Math.min(compound.getInt("Need"), Need.values().length - 1)];
             blastOk = compound.getBoolean("BlastOk");
+            draft = SmokestackDraft.Draft.unpack(compound.getInt("Draft"));
         }
     }
 
@@ -259,7 +282,7 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
 
         ItemStack stack = inventory.getStackInSlot(0);
         int stored = stack.getCount() * (stack.is(COKE_BLOCKS) ? 9 : 1);
-        int totalUnits = fuelUnits + stack.getCount() * unitsOf(stack);
+        int totalUnits = fuelUnits + Math.round(stack.getCount() * unitsOf(stack) / draft.fuel());
         CreateLang.builder()
             .add(Component.translatable("createevenmorerecipes.coke_firebox.fuel").withStyle(ChatFormatting.GRAY))
             .space()
@@ -287,6 +310,7 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
             : need == Need.IDLE ? ChatFormatting.DARK_GRAY : ChatFormatting.GREEN;
         tooltip.add(Component.literal("     ").append(
             Component.translatable("createevenmorerecipes.coke_firebox.work." + work).withStyle(workColor)));
+        draft.addGoggles(tooltip, false, true);
         if (blastOk)
             tooltip.add(Component.literal("     ").append(
                 Component.translatable("createevenmorerecipes.coke_firebox.blast").withStyle(ChatFormatting.AQUA)));

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pressure_gauge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.pressure_gauge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.pressure_gauge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/bronze_casing",
+  "criteria": {
+    "pressure_gauge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pressure_gauge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pressure_gauge"
+    ]
+  ]
+}
