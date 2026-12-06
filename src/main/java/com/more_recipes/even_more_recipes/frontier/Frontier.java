@@ -56,6 +56,7 @@ public final class Frontier {
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
+        com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools.init();
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
     }
@@ -85,6 +86,7 @@ public final class Frontier {
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
+        com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools.register(modEventBus);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
     }
@@ -180,6 +182,7 @@ public final class Frontier {
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
+        items.addAll(com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools.tabItems());
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
         return items;

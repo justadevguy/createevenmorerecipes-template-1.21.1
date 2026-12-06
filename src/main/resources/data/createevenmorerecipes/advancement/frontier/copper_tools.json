@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:copper_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.copper_tools.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.copper_tools.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:copper_sword",
+              "createevenmorerecipes:copper_pickaxe",
+              "createevenmorerecipes:copper_axe",
+              "createevenmorerecipes:copper_shovel",
+              "createevenmorerecipes:copper_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

@@ -43,6 +43,7 @@ public final class FrontierClient {
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
+        com.more_recipes.even_more_recipes.frontier.copper_tools.client.CopperToolsClient.init(modEventBus);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
     }

@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:copper_sword"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.patina.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.patina.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/copper_tools",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:copper_sword",
+              "createevenmorerecipes:copper_pickaxe",
+              "createevenmorerecipes:copper_axe",
+              "createevenmorerecipes:copper_shovel",
+              "createevenmorerecipes:copper_hoe"
+            ],
+            "components": {
+              "createevenmorerecipes:oxidation": 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

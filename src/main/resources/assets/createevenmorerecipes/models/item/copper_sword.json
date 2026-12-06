@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/copper_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 1
+      },
+      "model": "createevenmorerecipes:item/copper_tools/sword_exposed"
+    },
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 2
+      },
+      "model": "createevenmorerecipes:item/copper_tools/sword_weathered"
+    },
+    {
+      "predicate": {
+        "createevenmorerecipes:oxidation": 3
+      },
+      "model": "createevenmorerecipes:item/copper_tools/sword_oxidized"
+    }
+  ]
+}

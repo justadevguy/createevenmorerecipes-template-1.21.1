@@ -72,6 +72,7 @@ public final class FrontierJEI {
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
+        CopperToolsInfo.register(registration);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
     }

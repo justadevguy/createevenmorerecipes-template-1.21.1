@@ -45,6 +45,11 @@
     "createevenmorerecipes:corrugated_galvanized_roofing_slab",
     "createevenmorerecipes:galvanized_gutter",
     "createevenmorerecipes:galvanized_duct",
-    "createevenmorerecipes:galvanized_lamp"
+    "createevenmorerecipes:galvanized_lamp",
+    "createevenmorerecipes:copper_sword",
+    "createevenmorerecipes:copper_pickaxe",
+    "createevenmorerecipes:copper_axe",
+    "createevenmorerecipes:copper_shovel",
+    "createevenmorerecipes:copper_hoe"
   ]
 }
