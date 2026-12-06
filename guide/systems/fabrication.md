@@ -165,4 +165,4 @@ The update was built one stage at a time, each merged into branch `fabrication`:
 - **Gear Hobber** (now 17): + Brass Gear (8 brass plates -> 9, 2.25x). Iron, Bronze and Steel Gear already existed.
 - **Die Caster** (now 22): + Bronze Bushing (20 mB molten bronze -> 1, 2.25x), Steel Ball Bearing (20 mB molten steel -> 1, 2.25x). One part per run, so the batch picker cannot get closer to 2.5x.
 - **Part Yields JEI**: `PartYieldsCategory.MACHINES` has `coil_winder`, looked up by id in the item registry (barrier stand-in if missing).
-- Details: `guide/systems/hardware-notes/fabrication_tables.md`.
+- Details: `guide/systems/hardware.md`.
