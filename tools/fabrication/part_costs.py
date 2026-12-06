@@ -30,7 +30,8 @@ offcuts and any other metal results subtracted (expected value, `chance` applied
 `baseline` is the reference the yield ladder (1.5x / 2x / 2.25x / 2.5x) is measured against, ONE rule for every machine:
 the item's CRAFTING recipe (crafting table, stonecutting, item application, ...; never Create's saw, Mechanical Crafting
 bulk recipes or a Fabrication route), with every input priced at ITS OWN raw crafting cost, recursively. Only an item with
-no crafting recipe (this mod's rods, gears, nails, rivets, wire) takes the Trip Hammer's `hammering` recipe as baseline.
+no crafting recipe (this mod's rods, gears, nails, rivets, wire, and the Hardware parts: copper/gold wire, springs, bushing, ball bearing,
+bolts, brass gear) takes the Trip Hammer's `hammering` recipe as baseline.
 `raw_cost` is that price; a Fabrication recipe's inputs are priced the same way (`raw_json_routes`), so a recipe's ratio is
 (its parts x the part's baseline) / (its inputs at raw crafting cost). Machines chained by hand compound by design.
 """
@@ -313,8 +314,8 @@ NONMETAL.update({"minecraft:diamond"})
 # Tags and recipe-JSON parsing
 # --------------------------------------------------------------------------------------------------------------
 _TAG_RE = re.compile(r"^c:(ingots|plates|nuggets|storage_blocks)/([a-z_]+)$")
-_PART_TAG_RE = re.compile(r"^c:(gears|rods|wires)/([a-z_]+)$")
-_PART_NAME = {"gears": "gear", "rods": "rod", "wires": "wire"}
+_PART_TAG_RE = re.compile(r"^c:(gears|rods|wires|springs|bolts)/([a-z_]+)$")
+_PART_NAME = {"gears": "gear", "rods": "rod", "wires": "wire", "springs": "spring", "bolts": "bolts"}
 #: tags that stand for one specific item of this mod / Create
 TAG_ITEMS = {"c:barrels/wooden": "minecraft:barrel", "c:dusts/redstone": REDSTONE, "minecraft:planks": PLANK}
 
