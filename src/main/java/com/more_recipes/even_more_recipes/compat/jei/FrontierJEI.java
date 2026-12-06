@@ -22,6 +22,7 @@ public final class FrontierJEI {
         // FR2 Jaw Crusher
         categories.add(JawCrushingCategory.create());
         // FR3 Debarker, Tanning Vat
+        TanningJEI.addCategories(categories);
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
@@ -47,6 +48,7 @@ public final class FrontierJEI {
         // FR1 Materials
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
+        TanningJEI.registerRecipes(registration);
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle

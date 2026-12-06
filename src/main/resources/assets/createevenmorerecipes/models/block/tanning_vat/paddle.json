@@ -1,0 +1,218 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "bar": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        6,
+        3,
+        6
+      ],
+      "to": [
+        10,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "blade_x",
+      "from": [
+        3,
+        6,
+        7.5
+      ],
+      "to": [
+        13,
+        9,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            7,
+            13,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            7,
+            8.5,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "south": {
+          "uv": [
+            3,
+            7,
+            13,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            7,
+            8.5,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "up": {
+          "uv": [
+            3,
+            7.5,
+            13,
+            8.5
+          ],
+          "texture": "#bar"
+        },
+        "down": {
+          "uv": [
+            3,
+            7.5,
+            13,
+            8.5
+          ],
+          "texture": "#bar"
+        }
+      }
+    },
+    {
+      "name": "blade_z",
+      "from": [
+        7.5,
+        6,
+        3
+      ],
+      "to": [
+        8.5,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            7,
+            8.5,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            13,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            7,
+            8.5,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "west": {
+          "uv": [
+            3,
+            7,
+            13,
+            10
+          ],
+          "texture": "#bar"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            13
+          ],
+          "texture": "#bar"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            13
+          ],
+          "texture": "#bar"
+        }
+      }
+    }
+  ]
+}

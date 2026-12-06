@@ -30,6 +30,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         com.more_recipes.even_more_recipes.frontier.jaw_crusher.JawCrushers.init();
         // FR3 Debarker, Tanning Vat
+        com.more_recipes.even_more_recipes.frontier.tanning.Tanning.init();
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
@@ -81,6 +82,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         com.more_recipes.even_more_recipes.frontier.jaw_crusher.JawCrushers.commonSetup();
         // FR3 Debarker, Tanning Vat
+        com.more_recipes.even_more_recipes.frontier.tanning.Tanning.commonSetup();
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
@@ -105,6 +107,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         com.more_recipes.even_more_recipes.frontier.jaw_crusher.JawCrushers.registerCapabilities(event);
         // FR3 Debarker, Tanning Vat
+        com.more_recipes.even_more_recipes.frontier.tanning.Tanning.registerCapabilities(event);
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
@@ -132,6 +135,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         items.addAll(com.more_recipes.even_more_recipes.frontier.jaw_crusher.JawCrushers.tabItems());
         // FR3 Debarker, Tanning Vat
+        items.addAll(com.more_recipes.even_more_recipes.frontier.tanning.Tanning.tabItems());
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle

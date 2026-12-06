@@ -5,6 +5,10 @@
     "createevenmorerecipes:galvanized_iron_sheet",
     "createevenmorerecipes:galvanized_sheet_block",
     "createevenmorerecipes:jaw_crusher",
-    "createevenmorerecipes:compressed_jaw_crusher"
+    "createevenmorerecipes:compressed_jaw_crusher",
+    "createevenmorerecipes:debarker",
+    "createevenmorerecipes:tanning_vat",
+    "createevenmorerecipes:bark",
+    "createevenmorerecipes:bark_mulch"
   ]
 }
