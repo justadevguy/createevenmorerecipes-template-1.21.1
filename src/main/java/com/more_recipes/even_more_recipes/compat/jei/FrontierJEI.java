@@ -37,6 +37,7 @@ public final class FrontierJEI {
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
+        categories.add(ChargingCategory.create());
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
@@ -65,6 +66,7 @@ public final class FrontierJEI {
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
+        StormCollectorInfo.register(registration);
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools

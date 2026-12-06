@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.lightning_caught.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.lightning_caught.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/storm_collector",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:frontier_lightning_caught",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

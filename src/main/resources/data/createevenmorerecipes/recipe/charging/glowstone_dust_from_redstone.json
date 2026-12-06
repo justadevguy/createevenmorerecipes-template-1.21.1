@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:charging",
+  "charge": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glowstone_dust",
+      "count": 1
+    }
+  ]
+}

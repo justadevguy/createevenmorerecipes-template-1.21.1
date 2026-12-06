@@ -28,6 +28,9 @@ public final class FrontierAdvancements {
         TRIGGERS.register("frontier_copper_kettle", PlayerTrigger::new);
     // FR13 Brass Crafting Bench
     // FR16 Storm Collector
+    /** Lightning struck the rod of a Storm Collector. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> LIGHTNING_CAUGHT_TRIGGER =
+        TRIGGERS.register("frontier_lightning_caught", PlayerTrigger::new);
 
     /** From {@code Frontier.register}: the advancement triggers. */
     static void register(IEventBus modEventBus) {

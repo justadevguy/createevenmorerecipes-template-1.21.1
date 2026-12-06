@@ -46,6 +46,7 @@ public final class Frontier {
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
+        com.more_recipes.even_more_recipes.frontier.storm.StormCollectors.init();
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
@@ -73,6 +74,7 @@ public final class Frontier {
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
+        com.more_recipes.even_more_recipes.frontier.storm.StormCollectors.register(modEventBus);
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
@@ -129,6 +131,7 @@ public final class Frontier {
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
+        com.more_recipes.even_more_recipes.frontier.storm.StormCollectors.registerCapabilities(event);
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
@@ -160,6 +163,7 @@ public final class Frontier {
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
+        items.addAll(com.more_recipes.even_more_recipes.frontier.storm.StormCollectors.tabItems());
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools

@@ -12,6 +12,8 @@
     "createevenmorerecipes:bark_mulch",
     "createevenmorerecipes:galvanizing_vat",
     "createevenmorerecipes:irrigation_sprinkler",
-    "createevenmorerecipes:copper_kettle"
+    "createevenmorerecipes:copper_kettle",
+    "createevenmorerecipes:storm_collector",
+    "createevenmorerecipes:fulgurite"
   ]
 }
