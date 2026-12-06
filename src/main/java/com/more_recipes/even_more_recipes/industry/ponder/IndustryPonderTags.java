@@ -20,6 +20,8 @@ public final class IndustryPonderTags {
     public static final String[] INDUSTRY_ITEMS = {
         "steel_crucible", "compressed_steel_crucible", "heat_exchanger",
         "distillation_column", "distillation_segment", "flare_stack",
+        "distillation_condenser", "distillation_valve",
+        "compressed_distillation_column", "compressed_distillation_segment",
         "cryo_chiller", "red_hot_steel_sheet", "hardened_steel_sheet",
         "salvager", "compressed_salvager", "enchantment_extractor",
         "pressure_forge", "mechanism_fabricator",
