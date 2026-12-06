@@ -144,6 +144,7 @@
     "createevenmorerecipes:distillation_segment",
     "createevenmorerecipes:compressed_distillation_column",
     "createevenmorerecipes:compressed_distillation_segment",
+    "createevenmorerecipes:distillation_condenser",
     "createevenmorerecipes:lava_heater",
     "createevenmorerecipes:burner_controller",
     "createevenmorerecipes:thermal_fan_extension",

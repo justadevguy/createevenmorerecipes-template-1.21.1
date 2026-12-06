@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/distillation_segment/bottom",
+  "textures": {
+    "particle": "createevenmorerecipes:block/distillation/condenser_side",
+    "side": "createevenmorerecipes:block/distillation/condenser_side",
+    "cap": "createevenmorerecipes:block/distillation/condenser_cap",
+    "top": "createevenmorerecipes:block/distillation/condenser_top"
+  }
+}

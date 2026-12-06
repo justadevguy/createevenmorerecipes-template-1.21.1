@@ -13,6 +13,7 @@
     "createevenmorerecipes:distillation_segment",
     "createevenmorerecipes:compressed_distillation_column",
     "createevenmorerecipes:compressed_distillation_segment",
+    "createevenmorerecipes:distillation_condenser",
     "createevenmorerecipes:salvager",
     "createevenmorerecipes:compressed_salvager",
     "createevenmorerecipes:enchantment_extractor",
