@@ -107,6 +107,10 @@
     "createevenmorerecipes:steel_scaffolding",
     "createevenmorerecipes:weighbridge",
     "createevenmorerecipes:steel_drum",
-    "createevenmorerecipes:steel_silo"
+    "createevenmorerecipes:steel_silo",
+    "createevenmorerecipes:pressure_gauge",
+    "createevenmorerecipes:flow_meter",
+    "createevenmorerecipes:relief_valve",
+    "createevenmorerecipes:fluid_manifold"
   ]
 }
