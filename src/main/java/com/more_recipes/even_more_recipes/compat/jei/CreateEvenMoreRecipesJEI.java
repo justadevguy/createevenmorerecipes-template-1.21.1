@@ -159,6 +159,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         ForgeJEI.addCategories(categories);
         // Fabrication: Stamping Press, Extruder, Gear Hobber, Die Caster
         FabricationJEI.addCategories(categories);
+        HardwareJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -171,6 +172,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
         FabricationJEI.registerRecipes(registration);
+        HardwareJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
@@ -184,6 +186,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         WorkshopJEI.registerCatalysts(registration);
         NozzleInfo.registerCatalysts(registration);
         FabricationJEI.registerCatalysts(registration);
+        HardwareJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());

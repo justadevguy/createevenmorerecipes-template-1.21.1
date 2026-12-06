@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_bolts",
+      "count": 6
+    }
+  ],
+  "processing_time": 3
+}

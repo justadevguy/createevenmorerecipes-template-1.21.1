@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_wire",
+      "count": 4
+    }
+  ],
+  "processing_time": 3
+}

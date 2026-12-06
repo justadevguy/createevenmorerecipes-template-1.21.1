@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brass_gear"
+    }
+  ],
+  "processing_time": 3
+}
