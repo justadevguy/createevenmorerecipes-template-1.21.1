@@ -25,3 +25,23 @@ Fan Extension and the extra fan processing types (Sweetening, Growing, Sanding, 
 ## Bulk Melting / Bulk Fluxing
 
 **Bulk Melting / Bulk Fluxing** (`bulk_processing/`): two Encased Fan processing types registered in Create's `CreateRegistries.FAN_PROCESSING_TYPE` (no mixin). For each air-current block Create uses the highest-priority valid type: Melting (110) is valid on `#createevenmorerecipes:fan_processing_catalysts/melting` at `HEAT_LEVEL = SEETHING`, Fluxing (120) on `.../fluxing` when `ULTRA` is set. Both sit above Create's Blasting (100), which superheated burners used to trigger, so each falls back: Fluxing → Melting → Blasting when an item has no recipe of its own type. Recipe types `createevenmorerecipes:melting` / `:fluxing` (`BulkRecipeTypes`, an `IRecipeTypeInfo` like Create's `AllRecipeTypes`) use Create's standard processing JSON. JEI pages are `compat/jei/FanBurnerCategory`. Their only ore recipes are the final step of the ore refining line (crystal → ingot); the old raw-block / crushed-ore shortcuts were removed.
+
+## Extension Nozzle / Pressurized Nozzle (planned, branch `extension-nozzle`)
+
+User decisions (2026-12-05): range left, a Pressurized tier, suction hub on pulling fans, everything below except a Ponder scene.
+
+**Behaviour**
+- Full-cube hub (`nozzle/`). It is fed by any Create air current (a fan, or another nozzle's outlet) whose current **ends on the nozzle block**, from any of the 6 sides and at any distance within the fan's range. The fan does not have to touch it.
+- It blows out of every open side except the side(s) being fed. Fed from below, it blows out of the other 5 sides. Each outlet is a real `AirCurrent` (`NozzleOutlet implements IAirCurrentSource`, one per side), so it processes items on the ground, on belts and on depots, and pushes and affects entities exactly as Create does.
+- **Carried type**: a pushing feed passes on the processing type its current has at the nozzle (Blasting, Smoking, Washing, Haunting, and ours: Sweetening, Growing, Sanding, Melting, Fluxing, Drying, Freezing). An outlet's first block uses it unless a catalyst is there. A catalyst further along an outlet replaces it, as in Create.
+- **Range** (Extension): outlet range = max(3, feed range − blocks travelled from the feeding source to the nozzle). **Pressurized**: no loss at the nozzle (outlet range = the feed's full range).
+- **Speed / boost**: outlets run at the feeding source's speed. The Fan Extension boost of the root fan carries through every hop.
+- **Chaining**: a nozzle may feed another nozzle. Hop limit: Extension 3, Pressurized 8 (hop = nozzles since the fan). A feed whose hop count is over the limit is ignored, so loops count up and die out once the fan is gone.
+- **Several feeds**: the one with the longest outlet range wins (then the highest speed). Every side that is being fed stays closed.
+- **Suction hub**: a pulling (reversed) feed makes every outlet pull toward the nozzle (pull range, same range rule). No type is carried; catalysts inside an outlet still process, as in a pulling fan.
+- **Vents**: blockstate booleans `north/south/east/west/up/down` (default open). Wrenching a face toggles that vent. **Redstone**: `powered` shuts every outlet.
+- **Feed lifetime**: `AirCurrentMixin` (rebuild RETURN) calls `NozzleFeeds.offer(current)`. If the current ends on a nozzle, the nozzle records the feed. The nozzle's lazy tick drops feeds whose source is removed, stopped, or no longer ends on it.
+
+**Extras**: own air-flow particle type per outlet (Create's particle only resolves a fan BE); goggle info (fed from, carried type, range per outlet, boost, open vents, hop); Shift tooltip; JEI info page, plus catalysts on every Create and mod fan category; Display Source (carried type, range, open vents); advancements `fan/nozzle` (feed a nozzle), `fan/nozzle_blasting` (process an item with Blasting/Melting/Fluxing in an outlet), `fan/nozzle_chain` (an active nozzle at hop 3). The Flotation Cell and hive Sweetening accept a nozzle outlet as a fan, with its boost: `FanBoost.multiplierFor(Level, IAirCurrentSource)` unwraps outlets.
+
+**Recipes**: Extension Nozzle, shaped `" S "/"PCP"/" S "` (S `create:iron_sheet`, P `create:propeller`, C `create:andesite_casing`) → 1. Pressurized Nozzle, shapeless: `extension_nozzle` + `thermal_mechanism` + `forged_bronze_sheet_block` (Thermal-gated: add it to thermal.md's list).

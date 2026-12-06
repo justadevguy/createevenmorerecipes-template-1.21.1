@@ -76,6 +76,7 @@
     "AbstractFurnaceAccessor",
     "CampfireAccessor",
     "AirCurrentHoneyMixin",
+    "AirCurrentNozzleMixin",
     "BeehiveBlockMixin",
     "TripAnvilBeltBlockEntityMixin",
     "TripAnvilBeltBlockMixin",

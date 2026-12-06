@@ -8,11 +8,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
 import com.more_recipes.even_more_recipes.growing.GrowingBlocks;
+import com.more_recipes.even_more_recipes.nozzle.NozzleFeeds;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
 
 /**
  * Works out the speed-up for this fan before Create processes the items in its air current, and runs
- * Bulk Growing's block effects (see {@link GrowingBlocks}), which Create has no hook for.
+ * Bulk Growing's block effects (see {@link GrowingBlocks}), which Create has no hook for. After every rebuild it
+ * tells a nozzle the current ends on about it ({@link NozzleFeeds#offer}).
  */
 @Mixin(AirCurrent.class)
 public abstract class AirCurrentMixin {
@@ -37,5 +39,6 @@ public abstract class AirCurrentMixin {
     @Inject(method = "rebuild", at = @At("RETURN"))
     private void createevenmorerecipes$scanGrowing(CallbackInfo ci) {
         createevenmorerecipes$growing = GrowingBlocks.scan((AirCurrent) (Object) this);
+        NozzleFeeds.offer((AirCurrent) (Object) this);
     }
 }
