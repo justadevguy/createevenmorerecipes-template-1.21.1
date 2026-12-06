@@ -20,6 +20,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+import com.more_recipes.even_more_recipes.workshop.gravel.Gravels;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
@@ -61,6 +62,7 @@ public final class Workshop {
         WorkshopFluids.init();
         OilPresses.init();
         Sifters.init();
+        Gravels.init();
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
@@ -130,6 +132,7 @@ public final class Workshop {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(OilPresses.tabItems());
         items.addAll(Sifters.tabItems());
+        items.addAll(Gravels.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());

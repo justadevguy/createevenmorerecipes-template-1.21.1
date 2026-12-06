@@ -80,6 +80,7 @@ These hold everywhere, whether or not you read a guide:
   - `recipe/weaving/` carpet/banner/bed colour families: `tools/workshop/gen_loom_recipes.py`.
   - All of `recipe/sifting/`: `tools/workshop/gen_sifter_recipes.py`.
   - Coke Oven stage files (`recipe/coking/`, the Coke Oven / valve / Treated Wood crafting recipes, its Coke and Treated Wood recipes under `recipe/{mixing,filling,item_application,cutting}/workshop/`, `data/neoforge/data_maps/item/furnace_fuels.json`, and the stage's models, textures, blockstates and loot tables): `tools/workshop/gen_coke_oven.py`.
+  - Sifting gravel textures (`textures/block/{tuff,deepslate,blackstone,calcite,ochrum,veridium,asurine,crimsite}_gravel.png`): `tools/workshop/gen_gravels.py`.
   - Ponder structures (`assets/createevenmorerecipes/ponder/*.nbt`): `tools/gen_ponder_structures.py`; Ponder lang keys: `tools/gen_ponder_lang.py`.
 - **No infinite metal.** 10x per crushed ore is the hard, final cap. No loops (nothing turns a crystal, ingot, rough gem or gem back into a lower step, nothing turns a concentrate back into dust or grit), no renewable source of metal (sifting, fishing and any new loot stay metal-free), and our intermediates stay out of `c:dusts/*`. Details in `guide/systems/ore-refining.md`.
 - **Blazesteel gate.** Only Bulk Fluxing (Ultra heat) may consume a Blazesteel Blend or Blazesteel Crystal: never give them smelting, blasting, melting or molten recipes.
