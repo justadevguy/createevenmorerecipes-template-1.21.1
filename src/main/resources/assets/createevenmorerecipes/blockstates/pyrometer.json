@@ -1,0 +1,119 @@
+{
+  "variants": {
+    "facing=north,band=0": {
+      "model": "createevenmorerecipes:block/pyrometer_cold"
+    },
+    "facing=north,band=1": {
+      "model": "createevenmorerecipes:block/pyrometer_warm"
+    },
+    "facing=north,band=2": {
+      "model": "createevenmorerecipes:block/pyrometer_hot"
+    },
+    "facing=north,band=3": {
+      "model": "createevenmorerecipes:block/pyrometer_blasting"
+    },
+    "facing=north,band=4": {
+      "model": "createevenmorerecipes:block/pyrometer_white_hot"
+    },
+    "facing=east,band=0": {
+      "model": "createevenmorerecipes:block/pyrometer_cold",
+      "y": 90
+    },
+    "facing=east,band=1": {
+      "model": "createevenmorerecipes:block/pyrometer_warm",
+      "y": 90
+    },
+    "facing=east,band=2": {
+      "model": "createevenmorerecipes:block/pyrometer_hot",
+      "y": 90
+    },
+    "facing=east,band=3": {
+      "model": "createevenmorerecipes:block/pyrometer_blasting",
+      "y": 90
+    },
+    "facing=east,band=4": {
+      "model": "createevenmorerecipes:block/pyrometer_white_hot",
+      "y": 90
+    },
+    "facing=south,band=0": {
+      "model": "createevenmorerecipes:block/pyrometer_cold",
+      "y": 180
+    },
+    "facing=south,band=1": {
+      "model": "createevenmorerecipes:block/pyrometer_warm",
+      "y": 180
+    },
+    "facing=south,band=2": {
+      "model": "createevenmorerecipes:block/pyrometer_hot",
+      "y": 180
+    },
+    "facing=south,band=3": {
+      "model": "createevenmorerecipes:block/pyrometer_blasting",
+      "y": 180
+    },
+    "facing=south,band=4": {
+      "model": "createevenmorerecipes:block/pyrometer_white_hot",
+      "y": 180
+    },
+    "facing=west,band=0": {
+      "model": "createevenmorerecipes:block/pyrometer_cold",
+      "y": 270
+    },
+    "facing=west,band=1": {
+      "model": "createevenmorerecipes:block/pyrometer_warm",
+      "y": 270
+    },
+    "facing=west,band=2": {
+      "model": "createevenmorerecipes:block/pyrometer_hot",
+      "y": 270
+    },
+    "facing=west,band=3": {
+      "model": "createevenmorerecipes:block/pyrometer_blasting",
+      "y": 270
+    },
+    "facing=west,band=4": {
+      "model": "createevenmorerecipes:block/pyrometer_white_hot",
+      "y": 270
+    },
+    "facing=up,band=0": {
+      "model": "createevenmorerecipes:block/pyrometer_cold",
+      "x": 270
+    },
+    "facing=up,band=1": {
+      "model": "createevenmorerecipes:block/pyrometer_warm",
+      "x": 270
+    },
+    "facing=up,band=2": {
+      "model": "createevenmorerecipes:block/pyrometer_hot",
+      "x": 270
+    },
+    "facing=up,band=3": {
+      "model": "createevenmorerecipes:block/pyrometer_blasting",
+      "x": 270
+    },
+    "facing=up,band=4": {
+      "model": "createevenmorerecipes:block/pyrometer_white_hot",
+      "x": 270
+    },
+    "facing=down,band=0": {
+      "model": "createevenmorerecipes:block/pyrometer_cold",
+      "x": 90
+    },
+    "facing=down,band=1": {
+      "model": "createevenmorerecipes:block/pyrometer_warm",
+      "x": 90
+    },
+    "facing=down,band=2": {
+      "model": "createevenmorerecipes:block/pyrometer_hot",
+      "x": 90
+    },
+    "facing=down,band=3": {
+      "model": "createevenmorerecipes:block/pyrometer_blasting",
+      "x": 90
+    },
+    "facing=down,band=4": {
+      "model": "createevenmorerecipes:block/pyrometer_white_hot",
+      "x": 90
+    }
+  }
+}

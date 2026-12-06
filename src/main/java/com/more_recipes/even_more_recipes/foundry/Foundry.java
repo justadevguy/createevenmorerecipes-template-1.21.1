@@ -39,6 +39,7 @@ public final class Foundry {
         // F9 Hardware, Casing, Dies
         com.more_recipes.even_more_recipes.foundry.casing.CastIronCasing.init();
         // F10 Pyrometer
+        com.more_recipes.even_more_recipes.foundry.pyrometer.Pyrometers.init();
         // F11 Coke Oven Gas
     }
 
@@ -52,6 +53,7 @@ public final class Foundry {
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
         // F10 Pyrometer
+        com.more_recipes.even_more_recipes.foundry.pyrometer.Pyrometers.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, BoilerHeater, fuels, Display Sources. */
@@ -67,6 +69,7 @@ public final class Foundry {
         // F9 Hardware, Casing, Dies
         com.more_recipes.even_more_recipes.foundry.casing.CastIronCasing.commonSetup();
         // F10 Pyrometer
+        com.more_recipes.even_more_recipes.foundry.pyrometer.Pyrometers.commonSetup();
         // F11 Coke Oven Gas
         com.more_recipes.even_more_recipes.foundry.gas.CokeOvenGas.commonSetup();
     }
@@ -100,6 +103,7 @@ public final class Foundry {
         // F9 Hardware, Casing, Dies
         com.more_recipes.even_more_recipes.foundry.casing.CastIronCasing.tabItems(items);
         // F10 Pyrometer
+        com.more_recipes.even_more_recipes.foundry.pyrometer.Pyrometers.tabItems(items);
         return items;
     }
 }

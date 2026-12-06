@@ -24,6 +24,7 @@
     "createevenmorerecipes:cast_iron_encased_shaft",
     "createevenmorerecipes:cast_iron_encased_cogwheel",
     "createevenmorerecipes:cast_iron_encased_large_cogwheel",
-    "createevenmorerecipes:sand_caster"
+    "createevenmorerecipes:sand_caster",
+    "createevenmorerecipes:pyrometer"
   ]
 }
