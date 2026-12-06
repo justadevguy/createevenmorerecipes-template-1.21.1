@@ -1,0 +1,11 @@
+{
+  "parent": "createevenmorerecipes:block/distillation_column",
+  "textures": {
+    "particle": "createevenmorerecipes:block/distillation/compressed_column_side",
+    "up": "createevenmorerecipes:block/distillation/compressed_column_top",
+    "north": "createevenmorerecipes:block/distillation/compressed_column_side",
+    "south": "createevenmorerecipes:block/distillation/compressed_column_side",
+    "east": "createevenmorerecipes:block/distillation/compressed_column_side",
+    "west": "createevenmorerecipes:block/distillation/compressed_column_side"
+  }
+}
