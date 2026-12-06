@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Coil Winder and Compressed Coil Winder models and block textures (stdlib + Pillow).
+"""Generates the Coil Winder tiers' models and block textures (stdlib + Pillow): Coil Winder, Compressed, Parallel, Routed.
 
 Usage (from the repo root): python3 tools/hardware/gen_coil_winder.py
 
@@ -9,6 +9,8 @@ models/block/<id>/ for coil_winder and compressed_coil_winder:
   spool.json  the partial that spins with the shaft: a Create shaft from below and a wire spool (two flanges and a wire
               core). Drawn by SpinningPartRenderer.
   item.json   frame and spool together (the block item model; models/item/<id>.json parents it).
+The Parallel and Routed Coil Winders (and their side lanes, which use the same models) are the same frame with the
+  Parallel / Routed tiers' casing (a copy of parallel_kinetics / routed_parallel_kinetics andesite_casing).
 textures/block/<id>/: casing (bronze sheet block recoloured; dark copper for the Compressed one), panel, wire (copper
   wire windings; opaque, so no render type is needed).
 Blockstates, item models, loot tables, lang and tags are written by hand elsewhere.
@@ -61,11 +63,14 @@ def model(elements, extra):
     return {"parent": "minecraft:block/block", "textures": extra | {"particle": extra["casing"]}, "elements": elements}
 
 
-def textures(name, casing_ramp, wire_ramp):
+def textures(name, casing_ramp, wire_ramp, casing_src=None):
     from PIL import Image
     from workshop_common import create_texture
     sheet = Image.open(TEXTURES / "block/bronze_sheet_block.png").convert("RGBA")
-    save_texture("block/%s/casing" % name, recolour(sheet, casing_ramp))
+    if casing_src:
+        save_texture("block/%s/casing" % name, Image.open(TEXTURES / casing_src).convert("RGBA"))
+    else:
+        save_texture("block/%s/casing" % name, recolour(sheet, casing_ramp))
     panel = recolour(sheet, PANEL)
     px = panel.load()
     for y in range(2, 7):  # a row of wire-end eyelets
@@ -89,13 +94,19 @@ def textures(name, casing_ramp, wire_ramp):
 
 
 def main():
-    for name, ramp, wire in (("coil_winder", BRONZE, COPPER), ("compressed_coil_winder", DARK_COPPER, DARK_WIRE)):
+    tiers = (
+        ("coil_winder", BRONZE, COPPER, None),
+        ("compressed_coil_winder", DARK_COPPER, DARK_WIRE, None),
+        ("parallel_coil_winder", None, COPPER, "block/parallel_kinetics/andesite_casing.png"),
+        ("routed_coil_winder", None, COPPER, "block/routed_parallel_kinetics/andesite_casing.png"),
+    )
+    for name, ramp, wire, casing_src in tiers:
         k = keys(name)
         axis = {"axis": "create:block/axis", "axis_top": "create:block/axis_top"}
         write_model("block/%s/block" % name, model(frame(), k))
         write_model("block/%s/spool" % name, model(spool(), k | axis))
         write_model("block/%s/item" % name, model(frame() + spool(), k | axis))
-        textures(name, ramp, wire)
+        textures(name, ramp, wire, casing_src)
     print("Wrote the Coil Winder models and textures.")
 
 

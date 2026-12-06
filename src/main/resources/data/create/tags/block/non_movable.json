@@ -16,6 +16,10 @@
     "createevenmorerecipes:parallel_stamping_press",
     "createevenmorerecipes:routed_stamping_press",
     "createevenmorerecipes:kinetic_transmitter",
-    "createevenmorerecipes:kinetic_receiver"
+    "createevenmorerecipes:kinetic_receiver",
+    "createevenmorerecipes:parallel_coil_winder",
+    "createevenmorerecipes:parallel_coil_winder_lane",
+    "createevenmorerecipes:routed_coil_winder",
+    "createevenmorerecipes:routed_coil_winder_lane"
   ]
 }
