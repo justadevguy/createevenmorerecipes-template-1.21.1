@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:coiling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_spring",
+      "count": 4
+    }
+  ]
+}

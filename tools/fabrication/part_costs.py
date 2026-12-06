@@ -47,7 +47,7 @@ MODID = "createevenmorerecipes"
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 
 METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazesteel", "netherite")
-FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting")
+FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting", "coiling")
 #: Recipe types (dirs) a part can be made by besides crafting, read from JSON.
 ROUTE_DIRS = ("hammering",) + FAB_DIRS
 

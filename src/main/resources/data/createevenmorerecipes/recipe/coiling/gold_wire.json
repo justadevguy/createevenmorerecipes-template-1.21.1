@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:coiling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:ingots/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gold_wire",
+      "count": 8
+    }
+  ]
+}

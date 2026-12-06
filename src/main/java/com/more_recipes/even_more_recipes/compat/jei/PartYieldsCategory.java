@@ -67,7 +67,13 @@ public class PartYieldsCategory extends CreateRecipeCategory<PartYieldsCategory.
         "stamping_press", () -> new ItemStack(StampingPresses.STAMPING_PRESS.get()),
         "extruder", () -> new ItemStack(Extruders.EXTRUDER.block().get()),
         "gear_hobber", () -> new ItemStack(GearHobbers.HOBBER.block().get()),
-        "die_caster", () -> new ItemStack(DieCasters.DIE_CASTER.block().get()));
+        "die_caster", () -> new ItemStack(DieCasters.DIE_CASTER.block().get()),
+        // The Coil Winder is built on another branch: looked up by id, a barrier stands in while it is missing.
+        "coil_winder", () -> {
+            var block = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(
+                ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "coil_winder"));
+            return block.map(ItemStack::new).orElseGet(() -> new ItemStack(Items.BARRIER));
+        });
 
     public PartYieldsCategory(Info<YieldRecipe> info) {
         super(info);
