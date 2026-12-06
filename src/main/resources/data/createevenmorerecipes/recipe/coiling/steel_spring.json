@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:coiling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    {
+      "item": "createevenmorerecipes:steel_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_spring",
+      "count": 2
+    }
+  ]
+}

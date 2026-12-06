@@ -157,3 +157,12 @@ Built and generated, never looked at in a client (the build, the generators and 
 ## Build stages (history)
 
 The update was built one stage at a time, each merged into branch `fabrication`: 0 foundation (holders, cost model, loop checker, salvage fix), 1 Stamping Press + Dies + Offcuts, 2 Parallel / Routed Stamping Press, 3 Extruder, 4 Gear Hobber + Hobs, 5 Die Caster, then the one-baseline yield rule (every machine measured against raw crafting cost, `yields.json`), the Part Yields JEI category, Display Sources, Ponder (Press and Extruder, Hobber and Caster, then the Parallel / Routed scene and a pass that re-checked every scripted number against the recipes) and the docs.
+
+## Hardware additions (Hardware update)
+
+- **New `COILING` table** (`Machine("coiling", F(2))`, writes `recipe/coiling/`, type `createevenmorerecipes:coiling`; the Coil Winder block is in `guide/systems/hardware.md`). `coiling` is in `part_costs.FAB_DIRS` (so it is a route for the cheapest-cost checks and loop checker) and `MACHINE_IDS` (`coil_winder` in `yields.json`). Format = hobbing: `processing_time` ticks at 16 RPM, repeated ingredient entries are counts. 4 recipes: Copper Wire (1 copper ingot -> 8, 80), Gold Wire (1 gold ingot -> 8, 80), Iron Spring (2 Iron Rods -> 4, 100), Steel Spring (2 Steel Wire -> 2, 100); all exactly 2.00x.
+- **Extruder** (now 18 recipes): + Steel Bolts (1 steel ingot -> 12, 2.25x lubricated, 2.0x plain).
+- **Gear Hobber** (now 17): + Brass Gear (8 brass plates -> 9, 2.25x). Iron, Bronze and Steel Gear already existed.
+- **Die Caster** (now 22): + Bronze Bushing (20 mB molten bronze -> 1, 2.25x), Steel Ball Bearing (20 mB molten steel -> 1, 2.25x). One part per run, so the batch picker cannot get closer to 2.5x.
+- **Part Yields JEI**: `PartYieldsCategory.MACHINES` has `coil_winder`, looked up by id in the item registry (barrier stand-in if missing).
+- Details: `guide/systems/hardware-notes/fabrication_tables.md`.

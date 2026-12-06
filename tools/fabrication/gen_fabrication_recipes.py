@@ -7,7 +7,7 @@ Usage (from the repo root, stdlib only):
     python3 tools/fabrication/gen_fabrication_recipes.py --yields   # also print the part / yield table
     python3 tools/fabrication/gen_fabrication_recipes.py --selftest # test the batch picker on sample parts, write nothing
 
-Owns `recipe/{stamping,extruding,hobbing,die_casting}/` (and, from the Stamping stage, the Offcut recipes; list them
+Owns `recipe/{stamping,extruding,hobbing,die_casting,coiling}/` (and, from the Stamping stage, the Offcut recipes; list them
 in EXTRA_OWNED_DIRS): never hand-edit them. A run rewrites every file it owns and deletes stale ones, so `git status`
 stays clean when nothing changed. `tools/gen_salvage_recipes.py` prices its returns from `part_costs.cheapest`, which
 READS the recipes this script writes: run THIS script first, then the salvage script, then this one again if the
@@ -55,7 +55,7 @@ RECIPES = pc.RECIPES
 DATA = ROOT / "src/main/resources/data"
 #: The Part Yields JEI category reads this on the client; this script owns it (never hand-edit).
 YIELDS_JSON = ROOT / "src/main/resources/assets/createevenmorerecipes/fabrication/yields.json"
-MACHINE_IDS = {"stamping": "stamping_press", "extruding": "extruder", "hobbing": "gear_hobber", "die_casting": "die_caster"}
+MACHINE_IDS = {"stamping": "stamping_press", "extruding": "extruder", "hobbing": "gear_hobber", "die_casting": "die_caster", "coiling": "coil_winder"}
 #: Crafting-table stand-ins in `part_costs.CRAFT` that are tags (or not real items) in game.
 BASELINE_TAGS = {"minecraft:planks": "minecraft:planks", "minecraft:log": "minecraft:logs", "minecraft:wool": "minecraft:wool",
                  "minecraft:obsidian_sheet": "c:plates/obsidian"}
@@ -114,6 +114,7 @@ STAMPING = Machine("stamping", F(3, 2), max_inputs=9)        # Iron: Stamping Pr
 EXTRUDING = Machine("extruding", F(2))         # Bronze: Extruder (lubrication adds expected +12.5% on top, not in the recipe)
 HOBBING = Machine("hobbing", F(9, 4))          # Steel: Gear Hobber
 DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap)
+COILING = Machine("coiling", F(2))             # Hardware: Coil Winder (wire and springs)
 
 # --- Die Caster (stage 5): molten metal + up to 2 item types -> parts at 2.5x --------------------------------------------
 # `fluid` = (molten fluid, mB per UNIT of the batch); `inputs` are per UNIT too; `nonmetal` is per PART made. A unit is
@@ -121,6 +122,8 @@ DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap
 # blocks (Thermal gate), never Brass Funnels/Tunnels (a bulk Mechanical Crafting route with a mechanism exists), nothing
 # with a mechanism in it; the Iron Smart Fluid Pipe is left out (see fabrication.md).
 _MI, _MC, _MS = "createevenmorerecipes:molten_iron", "createevenmorerecipes:molten_copper", "createevenmorerecipes:molten_steel"
+_MB = "createevenmorerecipes:molten_bronze"
+_T = "createevenmorerecipes:"
 _ANDESITE, _KELP = "minecraft:andesite", "minecraft:dried_kelp"
 DIE_CASTING.parts += [
     # One Andesite Alloy's worth of molten iron (10 mB) + 1 Andesite -> 10 shafts (the ladder's top: crafting 4, saw 6, Extruder 8).
@@ -144,11 +147,14 @@ DIE_CASTING.parts += [
     Part("createevenmorerecipes:iron_mechanical_pump", {"create:iron_sheet": 1, "create:cogwheel": 1}, fluid=(_MC, 67.5)),
     Part("create:andesite_funnel", {_ANDESITE: 1}, nonmetal={_KELP: F(1, 2)}, fluid=(_MI, 10)),
     Part("create:andesite_tunnel", {_ANDESITE: 1}, nonmetal={_KELP: 1}, fluid=(_MI, 10)),
+    # Hardware parts: a bushing / ball bearing cast from one plate's worth of molten Bronze / Steel.
+    Part(_T + "bronze_bushing", {}, fluid=(_MB, 10)),
+    Part(_T + "steel_ball_bearing", {}, fluid=(_MS, 10)),
     Part("minecraft:anvil", {}, fluid=(_MI, 100)),
     Part("minecraft:lantern", {}, nonmetal={"minecraft:torch": 1}, fluid=(_MI, 80)),
     Part("minecraft:soul_lantern", {}, nonmetal={"minecraft:soul_torch": 1}, fluid=(_MI, 80)),
 ]
-MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING]
+MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING, COILING]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
 #   STAMPING.parts += [Part(out="create:metal_bracket", inputs={...}, extra={"die": "createevenmorerecipes:plate_die"}), ...]
 
@@ -218,6 +224,7 @@ HOBBING.parts += [
     _hob("createevenmorerecipes:iron_gear", {"#c:plates/iron": 2}, time=80),
     _hob("createevenmorerecipes:bronze_gear", {"#c:plates/bronze": 2}, time=80),
     _hob("createevenmorerecipes:steel_gear", {"#c:plates/steel": 2}, time=80),
+    _hob("createevenmorerecipes:brass_gear", {"#c:plates/brass": 2}, time=80),
     _hob("createevenmorerecipes:steel_encased_shaft", {_SHAFT: 1, _SCASE: 1}),
     _hob("createevenmorerecipes:steel_encased_cogwheel", {_COG: 1, _SCASE: 1}),
     _hob("createevenmorerecipes:steel_encased_large_cogwheel", {"create:large_cogwheel": 1, _SCASE: 1}),
@@ -245,10 +252,20 @@ EXTRUDING.parts += [
     Part(_T + "steel_wire", {"#c:ingots/steel": 1}, extra=_EX),
     Part(_T + "iron_nails", {"minecraft:iron_ingot": 1}, extra=_EX),
     Part(_T + "bronze_rivets", {"#c:ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_bolts", {"#c:ingots/steel": 1}, extra=_EX),
     Part("minecraft:chain", {"minecraft:iron_ingot": 1}, extra=_EX),
     Part("minecraft:lightning_rod", {"minecraft:copper_ingot": 1}, extra=_EX),
     Part("minecraft:tripwire_hook", {"minecraft:iron_ingot": 1}, nonmetal={"minecraft:stick": F(1, 2), "#minecraft:planks": F(1, 2)}, extra=_EX),
     Part("create:belt_connector", {"minecraft:dried_kelp": 1}, extra=_EX),
+]
+
+
+# --- Coil Winder (Hardware): wire and springs at 2x; `processing_time` in ticks at 16 RPM ---------------------------------
+COILING.parts += [
+    Part(_T + "copper_wire", {"#c:ingots/copper": 1}, extra={"processing_time": 80}),
+    Part(_T + "gold_wire", {"#c:ingots/gold": 1}, extra={"processing_time": 80}),
+    Part(_T + "iron_spring", {_T + "iron_rod": 2}, extra={"processing_time": 100}),
+    Part(_T + "steel_spring", {_T + "steel_wire": 2}, extra={"processing_time": 100}),
 ]
 
 
