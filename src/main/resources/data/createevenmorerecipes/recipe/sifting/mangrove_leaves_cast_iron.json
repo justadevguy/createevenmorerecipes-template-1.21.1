@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cast_iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.77
+    },
+    {
+      "id": "minecraft:mangrove_propagule",
+      "chance": 0.15
+    }
+  ],
+  "processing_time": 14
+}

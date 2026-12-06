@@ -338,7 +338,7 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
 
     private boolean usable(RecipeHolder<StampingRecipe> holder, ItemStack stack, ItemStack supplyStack) {
         StampingRecipe recipe = holder.value();
-        return recipe.die() == die.getItem() && recipe.matches(stack) && recipe.supplyAllows(supplyStack) && filterAllows(recipe);
+        return DieItem.sameFamily(recipe.die(), die.getItem()) && recipe.matches(stack) && recipe.supplyAllows(supplyStack) && filterAllows(recipe);
     }
 
     private boolean filterAllows(StampingRecipe recipe) {

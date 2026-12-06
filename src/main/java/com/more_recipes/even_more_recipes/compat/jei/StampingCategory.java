@@ -67,7 +67,7 @@ public class StampingCategory extends CreateRecipeCategory<StampingRecipe> {
 
         builder.addSlot(RecipeIngredientRole.CATALYST, 78, 6)
             .setBackground(getRenderedSlot(), -1, -1)
-            .addItemStack(new ItemStack(recipe.die()))
+            .addItemStacks(StampingPresses.diesOfFamily(recipe.die()))
             .addRichTooltipCallback((slot, tooltip) -> tooltip.add(
                 Component.translatable("createevenmorerecipes.recipe.stamping.die")));
 

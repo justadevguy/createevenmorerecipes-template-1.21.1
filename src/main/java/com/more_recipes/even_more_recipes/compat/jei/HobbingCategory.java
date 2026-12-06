@@ -68,7 +68,7 @@ public class HobbingCategory extends CreateRecipeCategory<HobbingRecipe> {
         builder.addSlot(RecipeIngredientRole.CATALYST, 87, 56)
             .setBackground(getRenderedSlot(), -1, -1)
             .addItemStacks(List.of(GearHobbers.IRON_HOB.toStack(), GearHobbers.BRONZE_HOB.toStack(),
-                GearHobbers.STEEL_HOB.toStack(), GearHobbers.BLAZESTEEL_HOB.toStack()))
+                GearHobbers.CAST_IRON_HOB.toStack(), GearHobbers.STEEL_HOB.toStack(), GearHobbers.BLAZESTEEL_HOB.toStack()))
             .addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.translatable("createevenmorerecipes.hobber.jei_hob")));
     }
 

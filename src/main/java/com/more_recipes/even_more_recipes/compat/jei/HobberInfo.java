@@ -20,7 +20,7 @@ final class HobberInfo {
         registration.addItemStackInfo(List.of(GearHobbers.HOBBER.stack()),
             Component.translatable(KEY + "gear_hobber"), Component.translatable(KEY + "gear_hobber_coolant"));
         registration.addItemStackInfo(List.<ItemStack>of(GearHobbers.IRON_HOB.toStack(), GearHobbers.BRONZE_HOB.toStack(),
-            GearHobbers.STEEL_HOB.toStack(), GearHobbers.BLAZESTEEL_HOB.toStack()),
+            GearHobbers.CAST_IRON_HOB.toStack(), GearHobbers.STEEL_HOB.toStack(), GearHobbers.BLAZESTEEL_HOB.toStack()),
             Component.translatable(KEY + "hobs"));
     }
 

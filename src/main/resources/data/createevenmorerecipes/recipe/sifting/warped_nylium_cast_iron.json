@@ -1,0 +1,34 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/warped_nylium"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cast_iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:warped_fungus",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:warped_roots",
+      "chance": 0.22
+    },
+    {
+      "id": "minecraft:nether_sprouts",
+      "chance": 0.22
+    },
+    {
+      "id": "minecraft:twisting_vines",
+      "chance": 0.09
+    },
+    {
+      "id": "minecraft:shroomlight",
+      "chance": 0.011
+    }
+  ],
+  "processing_time": 35
+}

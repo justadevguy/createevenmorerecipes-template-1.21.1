@@ -43,12 +43,13 @@ public final class Sifters {
 
     /** Uses of each mesh: one per sifted item. */
     public static final int STRING_USES = 64, NETTING_USES = 192, IRON_USES = 768, BRONZE_USES = 2048,
-        STEEL_USES = 6144, BLAZESTEEL_USES = 16384;
+        CAST_IRON_USES = 4096, STEEL_USES = 6144, BLAZESTEEL_USES = 16384;
 
     public static final DeferredItem<Item> STRING_MESH = mesh("string_mesh", STRING_USES);
     public static final DeferredItem<Item> NETTING_MESH = mesh("netting_mesh", NETTING_USES);
     public static final DeferredItem<Item> IRON_MESH = mesh("iron_mesh", IRON_USES);
     public static final DeferredItem<Item> BRONZE_MESH = mesh("bronze_mesh", BRONZE_USES);
+    public static final DeferredItem<Item> CAST_IRON_MESH = mesh("cast_iron_mesh", CAST_IRON_USES);
     public static final DeferredItem<Item> STEEL_MESH = mesh("steel_mesh", STEEL_USES);
     public static final DeferredItem<Item> BLAZESTEEL_MESH = CreateEvenMoreRecipes.ITEMS.registerItem("blazesteel_mesh",
         MeshItem::new, new Item.Properties().durability(BLAZESTEEL_USES).fireResistant());
@@ -102,6 +103,6 @@ public final class Sifters {
 
     public static List<ItemStack> tabItems() {
         return List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
-            IRON_MESH.toStack(), BRONZE_MESH.toStack(), STEEL_MESH.toStack(), BLAZESTEEL_MESH.toStack());
+            IRON_MESH.toStack(), BRONZE_MESH.toStack(), CAST_IRON_MESH.toStack(), STEEL_MESH.toStack(), BLAZESTEEL_MESH.toStack());
     }
 }

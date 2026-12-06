@@ -33,10 +33,12 @@ public final class GearHobbers {
         WorkshopMachines.properties(MapColor.METAL));
 
     /** Uses of each Hob: one per run. Any Hob works every recipe, the tier is only how long it lasts. */
-    public static final int IRON_USES = 256, BRONZE_USES = 768, STEEL_USES = 2048, BLAZESTEEL_USES = 6144;
+    public static final int IRON_USES = 256, BRONZE_USES = 768, CAST_IRON_USES = 1280, STEEL_USES = 2048,
+        BLAZESTEEL_USES = 6144;
 
     public static final DeferredItem<Item> IRON_HOB = hob("iron_hob", IRON_USES, false);
     public static final DeferredItem<Item> BRONZE_HOB = hob("bronze_hob", BRONZE_USES, false);
+    public static final DeferredItem<Item> CAST_IRON_HOB = hob("cast_iron_hob", CAST_IRON_USES, false);
     public static final DeferredItem<Item> STEEL_HOB = hob("steel_hob", STEEL_USES, false);
     public static final DeferredItem<Item> BLAZESTEEL_HOB = hob("blazesteel_hob", BLAZESTEEL_USES, true);
 
@@ -73,6 +75,7 @@ public final class GearHobbers {
         items.add(HOBBER.stack());
         items.add(IRON_HOB.toStack());
         items.add(BRONZE_HOB.toStack());
+        items.add(CAST_IRON_HOB.toStack());
         items.add(STEEL_HOB.toStack());
         items.add(BLAZESTEEL_HOB.toStack());
         return items;
