@@ -55,6 +55,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.lathe.Lathes.init();
         // FR16 Storm Collector
         // FR17 Catwalks
+        com.more_recipes.even_more_recipes.frontier.catwalk.Catwalks.init();
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
@@ -182,6 +183,7 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier.lathe.Lathes.tabItems());
         // FR16 Storm Collector
         // FR17 Catwalks
+        items.addAll(com.more_recipes.even_more_recipes.frontier.catwalk.Catwalks.tabItems());
         // FR18 Andesite Alloy Decor
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "M M",
+    "MBM"
+  ],
+  "key": {
+    "M": {
+      "tag": "c:plates/copper"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:copper_catwalk"
+  }
+}

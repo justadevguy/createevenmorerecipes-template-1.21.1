@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "tag": "c:plates/galvanized_iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:galvanized_iron_bars"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:galvanized_catwalk_railing"
+  }
+}

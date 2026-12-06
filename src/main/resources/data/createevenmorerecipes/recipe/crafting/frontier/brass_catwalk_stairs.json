@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "C ",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:brass_catwalk"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:brass_catwalk_stairs"
+  }
+}

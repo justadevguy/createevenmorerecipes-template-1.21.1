@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brass_catwalk"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.catwalk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.catwalk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:andesite_catwalk",
+              "createevenmorerecipes:copper_catwalk",
+              "createevenmorerecipes:brass_catwalk",
+              "createevenmorerecipes:galvanized_catwalk"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}
