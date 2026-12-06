@@ -26,8 +26,13 @@ generator writes lowers a part's cheapest cost automatically (`cheapest`), which
 against (`gen_fabrication_recipes.py`, `gen_salvage_recipes.py`).
 
 Cheapest route = fewest total metal nuggets per item over every route (crafting, cutting, hammering, Fabrication),
-offcuts and any other metal results subtracted (expected value, `chance` applied). `baseline` is the same over crafting-style routes
-and hammering only (not Create's saw, not Mechanical Crafting bulk recipes): the reference the yield ladder (1.5x / 2x / 2.25x / 2.5x) is measured against.
+offcuts and any other metal results subtracted (expected value, `chance` applied). It is what the loop checks use.
+`baseline` is the reference the yield ladder (1.5x / 2x / 2.25x / 2.5x) is measured against, ONE rule for every machine:
+the item's CRAFTING recipe (crafting table, stonecutting, item application, ...; never Create's saw, Mechanical Crafting
+bulk recipes or a Fabrication route), with every input priced at ITS OWN raw crafting cost, recursively. Only an item with
+no crafting recipe (this mod's rods, gears, nails, rivets, wire) takes the Trip Hammer's `hammering` recipe as baseline.
+`raw_cost` is that price; a Fabrication recipe's inputs are priced the same way (`raw_json_routes`), so a recipe's ratio is
+(its parts x the part's baseline) / (its inputs at raw crafting cost). Machines chained by hand compound by design.
 """
 
 import json
@@ -37,6 +42,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+MODID = "createevenmorerecipes"
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 
 METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazesteel", "netherite")
@@ -455,13 +461,14 @@ def _load_json_routes():
     return raw
 
 
-def _json_route_costs(item):
-    """The Routes of `item` that come from JSON recipes, priced."""
+def _json_route_costs(item, raw=False):
+    """The Routes of `item` that come from JSON recipes, priced (`raw`: every input at its raw crafting cost)."""
     out = []
+    alt_cost = _raw_alt_cost if raw else _alt_cost
     for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
         total = ZERO
         for alts in inputs:
-            total = total + _alt_cost(alts)
+            total = total + alt_cost(alts)
         for r_item, r_count, chance, fl in metal_results:
             total = total - result_value(r_item, r_count, chance, fl)  # offcuts and other metal handed back
         out.append(Route(d, source, count, total, ""))
@@ -473,6 +480,34 @@ def reload():
     global _json_routes
     _json_routes = None
     _cheap.clear()
+    _raw.clear()
+
+
+def raw_json_routes(item, kinds=None):
+    """The JSON routes (hammering, Fabrication) of `item` with every input priced at its raw crafting cost."""
+    out = _json_route_costs(item, raw=True)
+    if kinds is not None:
+        out = [r for r in out if r.kind in kinds]
+    return out
+
+
+def _raw_alt_cost(alts):
+    return min((_raw_one(a) for a in alts), key=lambda v: (v.total(), v.misc_total()))
+
+
+def _raw_one(alt):
+    kind, ident, amount = alt
+    if kind == "item":
+        return raw_cost(ident) * amount
+    if kind == "tag":
+        c = tag_cost(ident)
+        if c is not None:
+            return c * amount
+        it = tag_item(ident)
+        if it is not None:
+            return raw_cost(it) * amount
+        return nonmetal("#" + ident, amount)
+    return _one_cost(alt)
 
 
 def _alt_cost(alts):
@@ -560,10 +595,66 @@ def cheapest(item):
 NOT_BASELINE = {"cutting", "mechanical_crafting"}
 
 
+_raw = {}
+_raw_stack = []
+
+
+def baseline_routes(item):
+    """[(per-item raw cost V, (kind, outputs per craft, [(kind, id, count), ...]))] the baseline candidates of `item`:
+    its crafting-style routes (never `NOT_BASELINE` kinds, never Fabrication); only when there is none, its `hammering`
+    routes. Every ingredient is priced at its own raw crafting cost."""
+    out = []
+    for kind, n, ings, _ in CRAFT.get(item, ()):
+        if kind in NOT_BASELINE:
+            continue
+        total = ZERO
+        for ing, cnt in ings.items():
+            total = total + raw_cost(ing) * cnt
+        out.append((total / n, (kind, n, [("item", ing, F(cnt)) for ing, cnt in ings.items()])))
+    if not out:  # no crafting recipe: the Trip Hammer is the baseline
+        for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
+            if d != "hammering":
+                continue
+            r = [r for r in raw_json_routes(item, {"hammering"}) if r.source == source][0]
+            ins = {}
+            for alts in inputs:
+                k, ident, _ = alts[0]
+                ins[(k, ident)] = ins.get((k, ident), 0) + 1
+            out.append((r.total / r.out, ("hammering", count, [(k, ident, F(c)) for (k, ident), c in ins.items()])))
+    return out
+
+
+def baseline_route(item):
+    """The (kind, outputs, inputs) description of the route `raw_cost` uses for `item`, or None (no recipe)."""
+    cands = baseline_routes(item)
+    if not cands:
+        return None
+    return min(cands, key=lambda c: (c[0].total(), c[0].misc_total()))[1]
+
+
+def raw_cost(item):
+    """Raw crafting cost of ONE `item` (a V): the cheapest of `baseline_routes`; with no route a non-metal `~item`."""
+    if item in BASE:
+        return BASE[item]
+    if item in NONMETAL or item.startswith("~"):
+        return nonmetal(item.lstrip("~"))
+    if item in _raw:
+        return _raw[item]
+    if item in _raw_stack:
+        return V({"~cycle:" + item: F(1)})
+    _raw_stack.append(item)
+    try:
+        cands = baseline_routes(item)
+        best = min((c[0] for c in cands), key=lambda v: (v.total(), v.misc_total())) if cands else nonmetal(item)
+    finally:
+        _raw_stack.pop()
+    _raw[item] = best
+    return best
+
+
 def baseline(item):
-    """Cost of one `item` by crafting-style routes and hammering only (the yield ladder's reference)."""
-    kinds = {r.kind for r in routes(item)} - set(FAB_DIRS) - NOT_BASELINE
-    return item_cost(item, kinds)
+    """The yield ladder's reference cost of one `item`: its raw crafting cost (see the module docstring)."""
+    return raw_cost(item)
 
 
 def route_table(item):

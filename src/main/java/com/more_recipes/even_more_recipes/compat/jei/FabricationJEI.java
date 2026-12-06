@@ -24,6 +24,7 @@ public final class FabricationJEI {
         categories.add(HobbingCategory.create());
         categories.add(DieCastingCategory.create());
         categories.add(ExtrudingCategory.create());
+        categories.add(PartYieldsCategory.create()); // Part Yields: reads fabrication/yields.json, its recipes and catalysts come with it
     }
 
     /** Info pages and extra recipes. */

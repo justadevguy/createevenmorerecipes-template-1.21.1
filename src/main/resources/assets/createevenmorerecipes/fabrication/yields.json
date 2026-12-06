@@ -1,0 +1,2446 @@
+{
+  "entries": [
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/activator_rail",
+      "output": {
+        "id": "minecraft:activator_rail",
+        "count": 7
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 5
+        },
+        {
+          "item": "minecraft:redstone_torch",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 6,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 6
+          },
+          {
+            "item": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "item": "minecraft:redstone_torch",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.403
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/andesite_bars",
+      "output": {
+        "id": "create:andesite_bars",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.389
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/andesite_ladder",
+      "output": {
+        "id": "create:andesite_ladder",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/andesite_scaffolding",
+      "output": {
+        "id": "create:andesite_scaffolding",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/brass_bars",
+      "output": {
+        "id": "create:brass_bars",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/brass",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "create:brass_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.383
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/brass_ladder",
+      "output": {
+        "id": "create:brass_ladder",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/brass",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "create:brass_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/brass_scaffolding",
+      "output": {
+        "id": "create:brass_scaffolding",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/brass",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "create:brass_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/bucket",
+      "output": {
+        "id": "minecraft:bucket",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 1.335
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/cauldron",
+      "output": {
+        "id": "minecraft:cauldron",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 7
+          }
+        ]
+      },
+      "ratio": 1.403
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/chute",
+      "output": {
+        "id": "create:chute",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "create:iron_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.353
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/copper_bars",
+      "output": {
+        "id": "create:copper_bars",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.383
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/copper_door",
+      "output": {
+        "id": "minecraft:copper_door",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 7
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/copper_ladder",
+      "output": {
+        "id": "create:copper_ladder",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/copper_scaffolding",
+      "output": {
+        "id": "create:copper_scaffolding",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "stonecutting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/copper_trapdoor",
+      "output": {
+        "id": "minecraft:copper_trapdoor",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.335
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/detector_rail",
+      "output": {
+        "id": "minecraft:detector_rail",
+        "count": 7
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 5
+        },
+        {
+          "item": "minecraft:stone_pressure_plate",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 6,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 6
+          },
+          {
+            "item": "minecraft:stone_pressure_plate",
+            "count": 1
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.403
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/heavy_weighted_pressure_plate",
+      "output": {
+        "id": "minecraft:heavy_weighted_pressure_plate",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 7
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/hopper",
+      "output": {
+        "id": "minecraft:hopper",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 7
+        },
+        {
+          "item": "minecraft:chest",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 5
+          },
+          {
+            "item": "minecraft:chest",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/iron_bars",
+      "output": {
+        "id": "minecraft:iron_bars",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 16,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.38
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/iron_door",
+      "output": {
+        "id": "minecraft:iron_door",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 7
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/iron_trapdoor",
+      "output": {
+        "id": "minecraft:iron_trapdoor",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 1.338
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/light_weighted_pressure_plate",
+      "output": {
+        "id": "minecraft:light_weighted_pressure_plate",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/gold",
+          "count": 7
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:gold_ingot",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/metal_bracket",
+      "output": {
+        "id": "create:metal_bracket",
+        "count": 7
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 3
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 2
+          },
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/metal_girder",
+      "output": {
+        "id": "create:metal_girder",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:plates/iron",
+          "count": 3
+        },
+        {
+          "item": "create:andesite_alloy",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "create:iron_sheet",
+            "count": 3
+          },
+          {
+            "item": "create:andesite_alloy",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 1.38
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/minecart",
+      "output": {
+        "id": "minecraft:minecart",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 7
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 5
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/powered_rail",
+      "output": {
+        "id": "minecraft:powered_rail",
+        "count": 7
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/gold",
+          "count": 5
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 6,
+        "inputs": [
+          {
+            "item": "minecraft:gold_ingot",
+            "count": 6
+          },
+          {
+            "item": "minecraft:stick",
+            "count": 1
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.403
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/rail",
+      "output": {
+        "id": "minecraft:rail",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 3
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 16,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 6
+          },
+          {
+            "item": "minecraft:stick",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.38
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/belt_connector",
+      "output": {
+        "id": "create:belt_connector",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "minecraft:dried_kelp",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:dried_kelp",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/blazesteel_fluid_pipe",
+      "output": {
+        "id": "createevenmorerecipes:blazesteel_fluid_pipe",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:steel_fluid_pipe",
+          "count": 8
+        },
+        {
+          "tag": "c:ingots/blazesteel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_fluid_pipe",
+            "count": 8
+          },
+          {
+            "item": "createevenmorerecipes:blazesteel_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/bronze_fluid_pipe",
+      "output": {
+        "id": "createevenmorerecipes:bronze_fluid_pipe",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:iron_fluid_pipe",
+          "count": 8
+        },
+        {
+          "tag": "c:ingots/bronze",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:iron_fluid_pipe",
+            "count": 8
+          },
+          {
+            "item": "createevenmorerecipes:bronze_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/bronze_rivets",
+      "output": {
+        "id": "createevenmorerecipes:bronze_rivets",
+        "count": 12
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 6,
+        "inputs": [
+          {
+            "tag": "c:plates/bronze",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/bronze_rod",
+      "output": {
+        "id": "createevenmorerecipes:bronze_rod",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:ingots/bronze",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/chain",
+      "output": {
+        "id": "minecraft:chain",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 2
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.833,
+      "ratio_lubricated": 2.062
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/fluid_pipe",
+      "output": {
+        "id": "create:fluid_pipe",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "create:copper_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.875,
+      "ratio_lubricated": 2.109
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/iron_fluid_pipe",
+      "output": {
+        "id": "createevenmorerecipes:iron_fluid_pipe",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "create:fluid_pipe",
+          "count": 8
+        },
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "create:fluid_pipe",
+            "count": 8
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/iron_nails",
+      "output": {
+        "id": "createevenmorerecipes:iron_nails",
+        "count": 24
+      },
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 4,
+        "inputs": [
+          {
+            "tag": "c:nuggets/iron",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/iron_rod",
+      "output": {
+        "id": "createevenmorerecipes:iron_rod",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:ingots/iron",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/lightning_rod",
+      "output": {
+        "id": "minecraft:lightning_rod",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/piston_extension_pole",
+      "output": {
+        "id": "create:piston_extension_pole",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        },
+        {
+          "tag": "minecraft:planks",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:planks",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/shaft",
+      "output": {
+        "id": "create:shaft",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/steel_fluid_pipe",
+      "output": {
+        "id": "createevenmorerecipes:steel_fluid_pipe",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:bronze_fluid_pipe",
+          "count": 8
+        },
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_fluid_pipe",
+            "count": 8
+          },
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/steel_rod",
+      "output": {
+        "id": "createevenmorerecipes:steel_rod",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "c:ingots/steel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/steel_wire",
+      "output": {
+        "id": "createevenmorerecipes:steel_wire",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 4,
+        "inputs": [
+          {
+            "tag": "c:plates/steel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/tripwire_hook",
+      "output": {
+        "id": "minecraft:tripwire_hook",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 2
+        },
+        {
+          "tag": "minecraft:planks",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 1
+          },
+          {
+            "item": "minecraft:stick",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:planks",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/adjustable_chain_gearshift",
+      "output": {
+        "id": "create:adjustable_chain_gearshift",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:encased_chain_drive",
+          "count": 4
+        },
+        {
+          "item": "create:electron_tube",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:encased_chain_drive",
+            "count": 1
+          },
+          {
+            "item": "create:electron_tube",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/bronze_gear",
+      "output": {
+        "id": "createevenmorerecipes:bronze_gear",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "c:plates/bronze",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "c:plates/bronze",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/clock",
+      "output": {
+        "id": "minecraft:clock",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:gold_ingot",
+            "count": 4
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/clutch",
+      "output": {
+        "id": "create:clutch",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_casing",
+          "count": 4
+        },
+        {
+          "item": "create:shaft",
+          "count": 4
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/cogwheel",
+      "output": {
+        "id": "create:cogwheel",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:shaft",
+          "count": 4
+        },
+        {
+          "tag": "minecraft:planks",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:planks",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/compass",
+      "output": {
+        "id": "minecraft:compass",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 4
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/encased_chain_drive",
+      "output": {
+        "id": "create:encased_chain_drive",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_casing",
+          "count": 4
+        },
+        {
+          "item": "minecraft:iron_nugget",
+          "count": 12
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/gearbox",
+      "output": {
+        "id": "create:gearbox",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_casing",
+          "count": 4
+        },
+        {
+          "item": "create:cogwheel",
+          "count": 16
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "create:cogwheel",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/gearshift",
+      "output": {
+        "id": "create:gearshift",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_casing",
+          "count": 4
+        },
+        {
+          "item": "create:cogwheel",
+          "count": 4
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "create:cogwheel",
+            "count": 1
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/iron_gear",
+      "output": {
+        "id": "createevenmorerecipes:iron_gear",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "c:plates/iron",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "c:plates/iron",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/large_cogwheel",
+      "output": {
+        "id": "create:large_cogwheel",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:cogwheel",
+          "count": 4
+        },
+        {
+          "tag": "minecraft:planks",
+          "count": 9
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:planks",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/steel_encased_cogwheel",
+      "output": {
+        "id": "createevenmorerecipes:steel_encased_cogwheel",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:cogwheel",
+          "count": 4
+        },
+        {
+          "item": "createevenmorerecipes:steel_casing",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "encasing",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:cogwheel",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:steel_casing",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/steel_encased_large_cogwheel",
+      "output": {
+        "id": "createevenmorerecipes:steel_encased_large_cogwheel",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:large_cogwheel",
+          "count": 4
+        },
+        {
+          "item": "createevenmorerecipes:steel_casing",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "encasing",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:large_cogwheel",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:steel_casing",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/steel_encased_shaft",
+      "output": {
+        "id": "createevenmorerecipes:steel_encased_shaft",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:shaft",
+          "count": 4
+        },
+        {
+          "item": "createevenmorerecipes:steel_casing",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "encasing",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:steel_casing",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/steel_gear",
+      "output": {
+        "id": "createevenmorerecipes:steel_gear",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "c:plates/steel",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "c:plates/steel",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/vertical_gearbox",
+      "output": {
+        "id": "create:vertical_gearbox",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_casing",
+          "count": 4
+        },
+        {
+          "item": "create:cogwheel",
+          "count": 16
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "create:cogwheel",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/andesite_casing",
+      "output": {
+        "id": "create:andesite_casing",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:andesite",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:logs",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 20
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/andesite_funnel",
+      "output": {
+        "id": "create:andesite_funnel",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:andesite",
+          "count": 1
+        },
+        {
+          "item": "minecraft:dried_kelp",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 1
+          },
+          {
+            "item": "minecraft:dried_kelp",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 10
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/andesite_tunnel",
+      "output": {
+        "id": "create:andesite_tunnel",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:andesite",
+          "count": 2
+        },
+        {
+          "item": "minecraft:dried_kelp",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 2
+          },
+          {
+            "item": "minecraft:dried_kelp",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 20
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/anvil",
+      "output": {
+        "id": "minecraft:anvil",
+        "count": 1
+      },
+      "inputs": [],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_block",
+            "count": 3
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 4
+          }
+        ]
+      },
+      "ratio": 2.325,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 1200
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/brass_casing",
+      "output": {
+        "id": "create:brass_casing",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:zinc_ingot",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:brass_ingot",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:logs",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 90
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/copper_casing",
+      "output": {
+        "id": "create:copper_casing",
+        "count": 5
+      },
+      "inputs": [],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:logs",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 180
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/fluid_pipe",
+      "output": {
+        "id": "create:fluid_pipe",
+        "count": 1
+      },
+      "inputs": [],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "create:copper_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 30
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/fluid_tank",
+      "output": {
+        "id": "create:fluid_tank",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:barrel",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:copper_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:barrel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 360
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/fluid_valve",
+      "output": {
+        "id": "create:fluid_valve",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:iron_sheet",
+            "count": 1
+          },
+          {
+            "item": "create:fluid_pipe",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 135
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/iron_fluid_tank",
+      "output": {
+        "id": "createevenmorerecipes:iron_fluid_tank",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 2
+        },
+        {
+          "item": "minecraft:barrel",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:fluid_tank",
+            "count": 1
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 360
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/iron_fluid_valve",
+      "output": {
+        "id": "createevenmorerecipes:iron_fluid_valve",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:fluid_valve",
+            "count": 1
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 135
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/iron_mechanical_pump",
+      "output": {
+        "id": "createevenmorerecipes:iron_mechanical_pump",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:iron_sheet",
+          "count": 2
+        },
+        {
+          "item": "create:cogwheel",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:mechanical_pump",
+            "count": 1
+          },
+          {
+            "item": "create:iron_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 135
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/item_vault",
+      "output": {
+        "id": "create:item_vault",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:barrel",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:iron_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:barrel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 360
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/lantern",
+      "output": {
+        "id": "minecraft:lantern",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:torch",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 8
+          },
+          {
+            "item": "minecraft:torch",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 160
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/mechanical_pump",
+      "output": {
+        "id": "create:mechanical_pump",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:cogwheel",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:cogwheel",
+            "count": 1
+          },
+          {
+            "item": "create:fluid_pipe",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 135
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/railway_casing",
+      "output": {
+        "id": "create:railway_casing",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:zinc_ingot",
+          "count": 1
+        },
+        {
+          "tag": "c:plates/obsidian",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:brass_casing",
+            "count": 1
+          },
+          {
+            "tag": "c:plates/obsidian",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 90
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/shaft",
+      "output": {
+        "id": "create:shaft",
+        "count": 10
+      },
+      "inputs": [
+        {
+          "item": "minecraft:andesite",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "create:andesite_alloy",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 10
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/smart_fluid_pipe",
+      "output": {
+        "id": "create:smart_fluid_pipe",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:brass_sheet",
+          "count": 2
+        },
+        {
+          "item": "create:electron_tube",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:brass_sheet",
+            "count": 1
+          },
+          {
+            "item": "create:fluid_pipe",
+            "count": 1
+          },
+          {
+            "item": "create:electron_tube",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_copper",
+        "amount": 135
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/soul_lantern",
+      "output": {
+        "id": "minecraft:soul_lantern",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "minecraft:soul_torch",
+          "count": 5
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 8
+          },
+          {
+            "item": "minecraft:soul_torch",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_iron",
+        "amount": 160
+      }
+    },
+    {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/steel_casing",
+      "output": {
+        "id": "createevenmorerecipes:steel_casing",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_steel",
+        "amount": 180
+      }
+    }
+  ]
+}

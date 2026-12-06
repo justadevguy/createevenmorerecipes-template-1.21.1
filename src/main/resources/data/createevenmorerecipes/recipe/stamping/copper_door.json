@@ -23,18 +23,12 @@
     },
     {
       "tag": "c:ingots/copper"
-    },
-    {
-      "tag": "c:ingots/copper"
-    },
-    {
-      "tag": "c:ingots/copper"
     }
   ],
   "results": [
     {
       "id": "minecraft:copper_door",
-      "count": 8
+      "count": 5
     },
     {
       "id": "createevenmorerecipes:copper_offcuts",

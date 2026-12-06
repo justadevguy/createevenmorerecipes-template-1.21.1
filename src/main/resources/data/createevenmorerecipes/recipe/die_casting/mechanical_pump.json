@@ -8,18 +8,15 @@
       "item": "create:cogwheel"
     },
     {
-      "item": "create:cogwheel"
-    },
-    {
       "type": "neoforge:single",
       "fluid": "createevenmorerecipes:molten_copper",
-      "amount": 203
+      "amount": 135
     }
   ],
   "results": [
     {
       "id": "create:mechanical_pump",
-      "count": 7
+      "count": 5
     }
   ]
 }

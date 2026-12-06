@@ -7,18 +7,12 @@
     },
     {
       "item": "minecraft:iron_ingot"
-    },
-    {
-      "item": "minecraft:iron_ingot"
-    },
-    {
-      "item": "minecraft:iron_ingot"
     }
   ],
   "results": [
     {
       "id": "minecraft:chain",
-      "count": 9
+      "count": 3
     }
   ]
 }
