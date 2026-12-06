@@ -57,6 +57,7 @@ public final class FrontierJEI {
         // FR4 Pottery Kiln
         KilnInfo.register(registration);
         // FR5 Horse Gin
+        HorseGinInfo.register(registration);
         // FR6 Copper Kettle
         CopperKettleInfo.register(registration);
         // FR7 Pot Still

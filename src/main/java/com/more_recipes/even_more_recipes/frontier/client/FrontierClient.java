@@ -26,6 +26,7 @@ public final class FrontierClient {
         com.more_recipes.even_more_recipes.frontier.tanning.client.TanningClient.init(modEventBus);
         // FR4 Pottery Kiln
         // FR5 Horse Gin
+        com.more_recipes.even_more_recipes.frontier.horse_gin.client.HorseGinClient.init(modEventBus);
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.client.CopperKettleClient.init(modEventBus);
         // FR7 Pot Still

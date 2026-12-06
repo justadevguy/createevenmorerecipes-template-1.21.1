@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:horse_gin"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.horse_gin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.horse_gin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/andesite_mechanism",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:frontier_horse_gin",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

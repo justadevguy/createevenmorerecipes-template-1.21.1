@@ -38,6 +38,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         PotteryKilns.init();
         // FR5 Horse Gin
+        com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGins.init();
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.init();
         // FR7 Pot Still
@@ -104,6 +105,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         PotteryKilns.commonSetup();
         // FR5 Horse Gin
+        com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGins.commonSetup();
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.commonSetup();
         // FR7 Pot Still
@@ -171,6 +173,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         items.addAll(PotteryKilns.tabItems());
         // FR5 Horse Gin
+        items.addAll(com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGins.tabItems());
         // FR6 Copper Kettle
         items.addAll(com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.tabItems());
         // FR7 Pot Still

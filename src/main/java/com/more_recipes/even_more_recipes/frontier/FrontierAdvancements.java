@@ -23,6 +23,12 @@ public final class FrontierAdvancements {
         DeferredRegister.create(Registries.TRIGGER_TYPE, CreateEvenMoreRecipes.MODID);
 
     // FR5 Horse Gin
+    /** A mob was harnessed to a Horse Gin. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> HORSE_GIN =
+        TRIGGERS.register("frontier_horse_gin", PlayerTrigger::new);
+    /** Diamond Horse Armor sits in the harness slot of a Horse Gin that has a mob. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> DIAMOND_GIN =
+        TRIGGERS.register("frontier_diamond_gin", PlayerTrigger::new);
     // FR6 Copper Kettle
     /** A Copper Kettle started making steam. */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> COPPER_KETTLE_TRIGGER =
