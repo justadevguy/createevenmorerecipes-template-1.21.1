@@ -12,6 +12,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -441,7 +442,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity implements I
                 .withStyle(ChatFormatting.GREEN);
             case STALLED -> Component.translatable("createevenmorerecipes.distillation.stalled").withStyle(ChatFormatting.RED);
             case NEEDS_HEAT -> Component.translatable("createevenmorerecipes.distillation.needs_heat",
-                active == null ? "" : Component.translatable(active.getRequiredHeat().getTranslationKey()))
+                active == null ? "" : CreateLang.translateDirect(active.getRequiredHeat().getTranslationKey()))
                 .withStyle(ChatFormatting.RED);
             default -> Component.translatable("createevenmorerecipes.distillation.idle").withStyle(ChatFormatting.GRAY);
         };
