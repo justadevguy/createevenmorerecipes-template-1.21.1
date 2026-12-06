@@ -1,0 +1,48 @@
+package com.more_recipes.even_more_recipes.frontier.client;
+
+import com.more_recipes.even_more_recipes.frontier.FrontierFluids;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+/**
+ * Client side of the Frontier update. Each stage adds ONE line in its own commented block (its own
+ * {@code <stage>/client/} class does the work: partials, renderers, visuals, model swaps, screens), so parallel
+ * stages only add lines.
+ */
+public final class FrontierClient {
+
+    private FrontierClient() {}
+
+    /** From the client mod constructor: partial models must exist before models load. */
+    public static void init(IEventBus modEventBus) {
+        modEventBus.addListener(FrontierClient::registerFluids);
+        // FR1 Materials
+        // FR2 Jaw Crusher
+        // FR3 Debarker, Tanning Vat
+        // FR4 Pottery Kiln
+        // FR5 Horse Gin
+        // FR6 Copper Kettle
+        // FR7 Pot Still
+        // FR8 Bulk Weathering
+        // FR9 Irrigation Sprinkler
+        // FR10 Galvanizing Vat
+        // FR11 Galvanized Casing and Decor
+        // FR13 Brass Crafting Bench
+        // FR14 Glassworks
+        // FR15 Brass Lathe
+        // FR16 Storm Collector
+        // FR17 Catwalks
+        // FR18 Andesite Alloy Decor
+        // FR19 Copper Tools
+        // FR20 Galvanized Item Vacuum
+        // FR21 Ponder and Advancements
+    }
+
+    private static void registerFluids(RegisterClientExtensionsEvent event) {
+        for (OreProcessing.Slurry fluid : FrontierFluids.all())
+            OreProcessingClient.registerTinted(event, fluid);
+    }
+}

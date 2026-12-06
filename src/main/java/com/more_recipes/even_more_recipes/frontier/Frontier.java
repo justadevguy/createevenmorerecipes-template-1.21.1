@@ -1,0 +1,145 @@
+package com.more_recipes.even_more_recipes.frontier;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+/**
+ * The Frontier update: the pre-Bronze tiers (Andesite, Copper, Zinc / Galvanized Iron, Brass) between the Workshop
+ * machines and the Thermal gate. See {@code guide/systems/frontier.md}.
+ *
+ * Every stage has its own sub-package and sub-holder, hooked in with ONE line per method below, in its own commented
+ * block, so parallel branches only add lines. A stage never reads another stage's Java fields: it refers to the other
+ * stage's blocks, items and fluids by id or tag (see the guide's "Fixed ids" section). FR12 (the Galvanized fluid
+ * tier) lives in {@code tiered_fluids/} and has no hooks here.
+ */
+public final class Frontier {
+
+    private Frontier() {}
+
+    /** Called from the mod constructor: loading the holders adds their fluids, blocks, items and block entities. */
+    public static void init() {
+        FrontierFluids.init();
+        // FR1 Materials
+        // FR2 Jaw Crusher
+        // FR3 Debarker, Tanning Vat
+        // FR4 Pottery Kiln
+        // FR5 Horse Gin
+        // FR6 Copper Kettle
+        // FR7 Pot Still
+        // FR8 Bulk Weathering
+        // FR9 Irrigation Sprinkler
+        // FR10 Galvanizing Vat
+        // FR11 Galvanized Casing and Decor
+        // FR13 Brass Crafting Bench
+        // FR14 Glassworks
+        // FR15 Brass Lathe
+        // FR16 Storm Collector
+        // FR17 Catwalks
+        // FR18 Andesite Alloy Decor
+        // FR19 Copper Tools
+        // FR20 Galvanized Item Vacuum
+        // FR21 Ponder and Advancements
+    }
+
+    /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
+    public static void register(IEventBus modEventBus) {
+        FrontierAdvancements.register(modEventBus);
+        // FR1 Materials
+        // FR2 Jaw Crusher
+        // FR3 Debarker, Tanning Vat
+        // FR4 Pottery Kiln
+        // FR5 Horse Gin
+        // FR6 Copper Kettle
+        // FR7 Pot Still
+        // FR8 Bulk Weathering
+        // FR9 Irrigation Sprinkler
+        // FR10 Galvanizing Vat
+        // FR11 Galvanized Casing and Decor
+        // FR13 Brass Crafting Bench
+        // FR14 Glassworks
+        // FR15 Brass Lathe
+        // FR16 Storm Collector
+        // FR17 Catwalks
+        // FR18 Andesite Alloy Decor
+        // FR19 Copper Tools
+        // FR20 Galvanized Item Vacuum
+        // FR21 Ponder and Advancements
+    }
+
+    /** Common setup, inside {@code enqueueWork}: stress values, fuels, Display Sources, arm points. */
+    public static void commonSetup() {
+        // FR1 Materials
+        // FR2 Jaw Crusher
+        // FR3 Debarker, Tanning Vat
+        // FR4 Pottery Kiln
+        // FR5 Horse Gin
+        // FR6 Copper Kettle
+        // FR7 Pot Still
+        // FR8 Bulk Weathering
+        // FR9 Irrigation Sprinkler
+        // FR10 Galvanizing Vat
+        // FR11 Galvanized Casing and Decor
+        // FR13 Brass Crafting Bench
+        // FR14 Glassworks
+        // FR15 Brass Lathe
+        // FR16 Storm Collector
+        // FR17 Catwalks
+        // FR18 Andesite Alloy Decor
+        // FR19 Copper Tools
+        // FR20 Galvanized Item Vacuum
+        // FR21 Ponder and Advancements
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // FR1 Materials
+        // FR2 Jaw Crusher
+        // FR3 Debarker, Tanning Vat
+        // FR4 Pottery Kiln
+        // FR5 Horse Gin
+        // FR6 Copper Kettle
+        // FR7 Pot Still
+        // FR8 Bulk Weathering
+        // FR9 Irrigation Sprinkler
+        // FR10 Galvanizing Vat
+        // FR11 Galvanized Casing and Decor
+        // FR13 Brass Crafting Bench
+        // FR14 Glassworks
+        // FR15 Brass Lathe
+        // FR16 Storm Collector
+        // FR17 Catwalks
+        // FR18 Andesite Alloy Decor
+        // FR19 Copper Tools
+        // FR20 Galvanized Item Vacuum
+        // FR21 Ponder and Advancements
+    }
+
+    /** Creative tab entries (Create's base tab), in order. */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        // FR1 Materials
+        // FR2 Jaw Crusher
+        // FR3 Debarker, Tanning Vat
+        // FR4 Pottery Kiln
+        // FR5 Horse Gin
+        // FR6 Copper Kettle
+        // FR7 Pot Still
+        // FR8 Bulk Weathering
+        // FR9 Irrigation Sprinkler
+        // FR10 Galvanizing Vat
+        // FR11 Galvanized Casing and Decor
+        // FR13 Brass Crafting Bench
+        // FR14 Glassworks
+        // FR15 Brass Lathe
+        // FR16 Storm Collector
+        // FR17 Catwalks
+        // FR18 Andesite Alloy Decor
+        // FR19 Copper Tools
+        // FR20 Galvanized Item Vacuum
+        // FR21 Ponder and Advancements
+        return items;
+    }
+}

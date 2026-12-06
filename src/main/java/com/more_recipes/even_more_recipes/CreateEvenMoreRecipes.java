@@ -595,6 +595,9 @@ public class CreateEvenMoreRecipes {
         // Foundry update: the Cast Iron tier between Bronze and Steel
         com.more_recipes.even_more_recipes.foundry.Foundry.init();
         com.more_recipes.even_more_recipes.foundry.Foundry.register(modEventBus);
+        // Frontier update: the pre-Bronze tiers (Andesite, Copper, Galvanized Iron, Brass)
+        com.more_recipes.even_more_recipes.frontier.Frontier.init();
+        com.more_recipes.even_more_recipes.frontier.Frontier.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -676,6 +679,7 @@ public class CreateEvenMoreRecipes {
             Industry.commonSetup();
             Fabrication.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
+            com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             Hardware.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
@@ -726,6 +730,7 @@ public class CreateEvenMoreRecipes {
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
         Hardware.registerCapabilities(event);
     }
 
@@ -783,6 +788,7 @@ public class CreateEvenMoreRecipes {
             Industry.tabItems().forEach(event::accept);
             Fabrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);

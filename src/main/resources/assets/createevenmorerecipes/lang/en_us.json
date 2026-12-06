@@ -3247,5 +3247,10 @@
   "createevenmorerecipes.ponder.tag.hardware": "Hardware",
   "createevenmorerecipes.ponder.tag.hardware.description": "Small parts at work: coil wire and springs, machine upgrades, nail guns and tool repairs",
   "createevenmorerecipes.ponder.tag.foundry": "Foundry",
-  "createevenmorerecipes.ponder.tag.foundry.description": "Firebrick furnaces, hot blast and converters which smelt Cast Iron and blow it into Steel"
+  "createevenmorerecipes.ponder.tag.foundry.description": "Firebrick furnaces, hot blast and converters which smelt Cast Iron and blow it into Steel",
+  "fluid_type.createevenmorerecipes.tannin": "Tannin",
+  "fluid_type.createevenmorerecipes.mash": "Mash",
+  "fluid_type.createevenmorerecipes.liquid_fertilizer": "Liquid Fertilizer",
+  "advancements.createevenmorerecipes.frontier.root.title": "Frontier",
+  "advancements.createevenmorerecipes.frontier.root.description": "Build past the andesite age: crushers, kilns, kettles, galvanized iron and brass workshops before the first Bronze"
 }
