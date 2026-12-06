@@ -379,6 +379,8 @@
     "createevenmorerecipes:fire_hydrant",
     "createevenmorerecipes:blast_door",
     "createevenmorerecipes:steel_scaffolding",
-    "createevenmorerecipes:weighbridge"
+    "createevenmorerecipes:weighbridge",
+    "createevenmorerecipes:steel_drum",
+    "createevenmorerecipes:steel_silo"
   ]
 }

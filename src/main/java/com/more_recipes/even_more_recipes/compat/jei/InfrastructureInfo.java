@@ -38,6 +38,7 @@ final class InfrastructureInfo {
         registration.addItemStackInfo(com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.WEIGHBRIDGE_ITEM.toStack(), net.minecraft.network.chat.Component.translatable(KEY + "weighbridge"));
 
         // I7 Storage
+        InfraStorageInfo.register(registration);
 
         // I8 Smokestacks
 
