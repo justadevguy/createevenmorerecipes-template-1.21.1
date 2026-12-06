@@ -26,6 +26,7 @@ public final class InfrastructureClient {
         // I6 Heavy Steel
 
         // I7 Storage
+        com.more_recipes.even_more_recipes.infrastructure.storage.client.StorageClient.init();
 
         // I8 Smokestacks
 

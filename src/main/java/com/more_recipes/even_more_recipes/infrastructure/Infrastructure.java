@@ -34,6 +34,7 @@ public final class Infrastructure {
         // I6 Heavy Steel
 
         // I7 Storage
+        com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.init();
 
         // I8 Smokestacks
 
@@ -66,6 +67,7 @@ public final class Infrastructure {
         // I6 Heavy Steel
 
         // I7 Storage
+        com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.register(modEventBus);
 
         // I8 Smokestacks
 
@@ -98,6 +100,7 @@ public final class Infrastructure {
         // I6 Heavy Steel
 
         // I7 Storage
+        com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.commonSetup();
 
         // I8 Smokestacks
 
@@ -129,6 +132,7 @@ public final class Infrastructure {
         // I6 Heavy Steel
 
         // I7 Storage
+        com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.registerCapabilities(event);
 
         // I8 Smokestacks
 
@@ -162,6 +166,7 @@ public final class Infrastructure {
         // I6 Heavy Steel
 
         // I7 Storage
+        com.more_recipes.even_more_recipes.infrastructure.storage.InfraStorage.tabItems(items);
 
         // I8 Smokestacks
 

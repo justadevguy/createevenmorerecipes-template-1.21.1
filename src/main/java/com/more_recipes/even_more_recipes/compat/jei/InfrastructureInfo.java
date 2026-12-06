@@ -25,6 +25,7 @@ final class InfrastructureInfo {
         // I6 Heavy Steel
 
         // I7 Storage
+        InfraStorageInfo.register(registration);
 
         // I8 Smokestacks
 

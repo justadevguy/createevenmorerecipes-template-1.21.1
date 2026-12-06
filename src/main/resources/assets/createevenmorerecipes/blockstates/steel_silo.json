@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_silo_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_silo_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_silo_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/infrastructure/steel_silo_top"
+    }
+  }
+}
