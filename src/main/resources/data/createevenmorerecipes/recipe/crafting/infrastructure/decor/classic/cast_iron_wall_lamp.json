@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:lantern"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_bars"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:cast_iron_wall_lamp"
+  }
+}

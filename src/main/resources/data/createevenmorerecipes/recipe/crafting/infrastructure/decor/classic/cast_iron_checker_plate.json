@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/cast_iron"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:cast_iron_checker_plate"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P",
+    "I",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:bronze_pillar"
+  }
+}

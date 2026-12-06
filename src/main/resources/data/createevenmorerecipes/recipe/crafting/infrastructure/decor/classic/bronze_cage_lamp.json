@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:lantern"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bars"
+    },
+    {
+      "tag": "c:plates/bronze"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:bronze_cage_lamp"
+  }
+}

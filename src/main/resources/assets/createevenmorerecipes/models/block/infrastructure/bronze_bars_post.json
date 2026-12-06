@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_post",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/bronze_bars",
+    "bars": "createevenmorerecipes:block/infrastructure/bronze_bars",
+    "edge": "createevenmorerecipes:block/infrastructure/bronze_bars"
+  }
+}

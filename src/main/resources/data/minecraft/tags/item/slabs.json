@@ -3,6 +3,8 @@
     "createevenmorerecipes:slag_brick_slab",
     "createevenmorerecipes:slag_concrete_slab",
     "createevenmorerecipes:asphalt_slab",
-    "createevenmorerecipes:firebrick_slab"
+    "createevenmorerecipes:firebrick_slab",
+    "createevenmorerecipes:riveted_bronze_plating_slab",
+    "createevenmorerecipes:cast_iron_checker_plate_slab"
   ]
 }

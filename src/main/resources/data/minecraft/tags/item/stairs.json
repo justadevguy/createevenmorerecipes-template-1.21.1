@@ -3,6 +3,8 @@
     "createevenmorerecipes:slag_brick_stairs",
     "createevenmorerecipes:slag_concrete_stairs",
     "createevenmorerecipes:asphalt_stairs",
-    "createevenmorerecipes:firebrick_stairs"
+    "createevenmorerecipes:firebrick_stairs",
+    "createevenmorerecipes:riveted_bronze_plating_stairs",
+    "createevenmorerecipes:cast_iron_checker_plate_stairs"
   ]
 }
