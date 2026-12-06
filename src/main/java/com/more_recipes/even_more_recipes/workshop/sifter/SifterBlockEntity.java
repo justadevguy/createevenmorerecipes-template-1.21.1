@@ -26,6 +26,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
@@ -169,7 +171,7 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
             Sifters.SIFTED_GOLD_TRIGGER.get().triggerNear(level, worldPosition);
         goldThisCycle = false;
         if (recipe.isWet())
-            Sifters.WET_SIFTING_TRIGGER.get().triggerNear(level, worldPosition);
+            (usesLava(recipe) ? Sifters.HOT_WASH_TRIGGER : Sifters.WET_SIFTING_TRIGGER).get().triggerNear(level, worldPosition);
         if (level != null)
             level.playSound(null, worldPosition, SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 0.5f, 0.9f + level.random.nextFloat() * 0.3f);
     }
@@ -222,7 +224,7 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
 
     // ---- Client -------------------------------------------------------------------------------------------------
 
-    /** Crumbs of the material fly up from the sieve while it shakes; a wet run (water in the tank) also splashes. */
+    /** Crumbs of the material fly up from the sieve while it shakes; a wet run (water in the tank) also splashes, a hot wash (lava) throws embers. */
     @Override
     protected void clientTick() {
         if (clientState() != State.RUNNING || level == null)
@@ -230,7 +232,21 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         RandomSource random = level.random;
         if (random.nextInt(compressed ? 2 : 4) != 0)
             return;
-        if (isRunningWet()) {
+        boolean lava = isRunningHot();
+        if (lava) {
+            // Hot wash: embers and the odd lava pop instead of the splash.
+            double angle = random.nextDouble() * Math.PI * 2;
+            double radius = random.nextDouble() * 0.35;
+            double x = worldPosition.getX() + 0.5 + Math.cos(angle) * radius;
+            double z = worldPosition.getZ() + 0.5 + Math.sin(angle) * radius;
+            int roll = random.nextInt(6);
+            if (roll == 0)
+                level.addParticle(ParticleTypes.LAVA, x, worldPosition.getY() + 0.7, z, 0, 0, 0);
+            else if (roll < 3)
+                level.addParticle(ParticleTypes.FALLING_LAVA, x, worldPosition.getY() + 0.7, z, 0, 0, 0);
+            else
+                level.addParticle(ParticleTypes.SMOKE, x, worldPosition.getY() + 0.7, z, 0, 0.03, 0);
+        } else if (isRunningWet()) {
             double angle = random.nextDouble() * Math.PI * 2;
             double radius = random.nextDouble() * 0.35;
             level.addParticle(random.nextBoolean() ? ParticleTypes.SPLASH : ParticleTypes.FALLING_WATER,
@@ -246,14 +262,30 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
             worldPosition.getZ() + 0.5 + Math.sin(angle) * radius, 0, 0.05, 0);
     }
 
-    /** Client: the tank holds enough for a wet recipe of the current material and mesh (the tank and inputs are synced). */
-    private boolean isRunningWet() {
+    /** The wet recipe that would run now (the tank holds enough for it), or null; the tank and inputs are synced to the client. */
+    private SiftingRecipe runningWetRecipe() {
         if (inputTank == null || inputTank.isEmpty())
-            return false;
+            return null;
         for (RecipeHolder<SiftingRecipe> holder : recipes())
             if (holder.value().isWet() && matches(holder.value()))
-                return true;
-        return false;
+                return holder.value();
+        return null;
+    }
+
+    /** Client: a wet recipe of the current material and mesh can run on the tank's fluid. */
+    private boolean isRunningWet() {
+        return runningWetRecipe() != null;
+    }
+
+    /** Client: the running wet recipe washes with lava (the hot wash). */
+    private boolean isRunningHot() {
+        SiftingRecipe recipe = runningWetRecipe();
+        return recipe != null && usesLava(recipe);
+    }
+
+    /** True if the recipe's fluid ingredient is lava (the Blazesteel Mesh hot wash); water recipes keep the plain wet sifting. */
+    static boolean usesLava(SiftingRecipe recipe) {
+        return recipe.isWet() && recipe.getFluidIngredients().get(0).ingredient().test(new FluidStack(Fluids.LAVA, 1000));
     }
 
     // ---- Goggles ------------------------------------------------------------------------------------------------
