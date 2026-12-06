@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:ladder"
+    },
+    {
+      "id": "minecraft:ladder",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 60
+}

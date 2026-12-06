@@ -3457,5 +3457,14 @@
   "advancements.createevenmorerecipes.frontier.pottery_kiln.title": "Firing Line",
   "advancements.createevenmorerecipes.frontier.pottery_kiln.description": "Place a Pottery Kiln: bricks, a furnace and an andesite mechanism",
   "advancements.createevenmorerecipes.frontier.glazed.title": "Glazed and Confused",
-  "advancements.createevenmorerecipes.frontier.glazed.description": "Get a glaze: a dye, a clay ball and some sand, ready for the kiln"
+  "advancements.createevenmorerecipes.frontier.glazed.description": "Get a glaze: a dye, a clay ball and some sand, ready for the kiln",
+  "block.createevenmorerecipes.brass_lathe": "Brass Lathe",
+  "block.createevenmorerecipes.brass_lathe.tooltip.summary": "Spins wood against a gouge: _stripped logs_ become _sticks_, _fences_, _fence gates_, _trapdoors_ and _signs_, _planks_ become _bowls_, _ladders_ and _buttons_. Wood only, and at most _1.5x_ what the crafting grid gets.",
+  "block.createevenmorerecipes.brass_lathe.tooltip.condition1": "When powered from below",
+  "block.createevenmorerecipes.brass_lathe.tooltip.behaviour1": "Turns what funnels, chutes, belts or arms put in, faster the faster it turns. Needs _4_ stress units per RPM.",
+  "block.createevenmorerecipes.brass_lathe.tooltip.condition2": "When its output is full",
+  "block.createevenmorerecipes.brass_lathe.tooltip.behaviour2": "It _stalls_ until there is room: pull the results out with an empty hand, funnels or arms.",
+  "createevenmorerecipes.recipe.turning": "Turning",
+  "advancements.createevenmorerecipes.frontier.brass_lathe.title": "Turn of Phrase",
+  "advancements.createevenmorerecipes.frontier.brass_lathe.description": "Place a Brass Lathe and spin a log into a pile of sticks"
 }

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_jungle_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:jungle_fence",
+      "count": 3
+    },
+    {
+      "id": "minecraft:jungle_fence",
+      "chance": 0.6
+    }
+  ],
+  "processing_time": 60
+}

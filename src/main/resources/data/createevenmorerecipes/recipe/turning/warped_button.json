@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:warped_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:warped_button"
+    },
+    {
+      "id": "minecraft:warped_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

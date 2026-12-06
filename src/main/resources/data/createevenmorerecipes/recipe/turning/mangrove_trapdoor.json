@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_mangrove_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mangrove_trapdoor",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

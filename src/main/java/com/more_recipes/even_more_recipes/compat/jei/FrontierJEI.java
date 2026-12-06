@@ -37,6 +37,7 @@ public final class FrontierJEI {
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
+        categories.add(TurningCategory.create());
         // FR16 Storm Collector
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor

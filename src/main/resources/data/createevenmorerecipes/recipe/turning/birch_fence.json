@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_birch_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:birch_fence",
+      "count": 3
+    },
+    {
+      "id": "minecraft:birch_fence",
+      "chance": 0.6
+    }
+  ],
+  "processing_time": 60
+}

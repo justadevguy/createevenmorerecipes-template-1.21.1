@@ -299,6 +299,7 @@
     "createevenmorerecipes:irrigation_sprinkler",
     "createevenmorerecipes:copper_kettle",
     "createevenmorerecipes:pottery_kiln",
-    "createevenmorerecipes:compressed_pottery_kiln"
+    "createevenmorerecipes:compressed_pottery_kiln",
+    "createevenmorerecipes:brass_lathe"
   ]
 }

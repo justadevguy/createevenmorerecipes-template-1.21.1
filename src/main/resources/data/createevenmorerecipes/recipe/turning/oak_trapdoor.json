@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_oak_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:oak_trapdoor",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

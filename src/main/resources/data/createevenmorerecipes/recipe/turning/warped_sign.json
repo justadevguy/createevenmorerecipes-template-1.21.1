@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_warped_stem"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:warped_sign",
+      "count": 2
+    },
+    {
+      "id": "minecraft:warped_sign",
+      "chance": 0.75
+    }
+  ],
+  "processing_time": 80
+}

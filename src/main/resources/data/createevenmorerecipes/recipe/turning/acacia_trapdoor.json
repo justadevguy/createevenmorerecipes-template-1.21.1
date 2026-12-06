@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_acacia_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:acacia_trapdoor",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

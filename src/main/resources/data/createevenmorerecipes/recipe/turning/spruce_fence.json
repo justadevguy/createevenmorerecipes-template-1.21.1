@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_spruce_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:spruce_fence",
+      "count": 3
+    },
+    {
+      "id": "minecraft:spruce_fence",
+      "chance": 0.6
+    }
+  ],
+  "processing_time": 60
+}

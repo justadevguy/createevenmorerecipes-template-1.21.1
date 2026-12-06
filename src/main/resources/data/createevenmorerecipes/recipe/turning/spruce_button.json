@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:spruce_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:spruce_button"
+    },
+    {
+      "id": "minecraft:spruce_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

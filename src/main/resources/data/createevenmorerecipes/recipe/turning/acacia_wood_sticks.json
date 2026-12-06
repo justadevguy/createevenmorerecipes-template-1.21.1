@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_acacia_wood"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 12
+    }
+  ],
+  "processing_time": 40
+}

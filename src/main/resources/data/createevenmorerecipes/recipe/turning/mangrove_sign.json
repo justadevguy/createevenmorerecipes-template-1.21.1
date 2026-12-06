@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_mangrove_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mangrove_sign",
+      "count": 2
+    },
+    {
+      "id": "minecraft:mangrove_sign",
+      "chance": 0.75
+    }
+  ],
+  "processing_time": 80
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_dark_oak_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dark_oak_sign",
+      "count": 2
+    },
+    {
+      "id": "minecraft:dark_oak_sign",
+      "chance": 0.75
+    }
+  ],
+  "processing_time": 80
+}

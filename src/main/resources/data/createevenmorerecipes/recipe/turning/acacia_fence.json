@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_acacia_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:acacia_fence",
+      "count": 3
+    },
+    {
+      "id": "minecraft:acacia_fence",
+      "chance": 0.6
+    }
+  ],
+  "processing_time": 60
+}

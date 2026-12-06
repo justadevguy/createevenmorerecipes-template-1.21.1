@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_oak_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:oak_fence_gate"
+    },
+    {
+      "id": "minecraft:oak_fence_gate",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 80
+}

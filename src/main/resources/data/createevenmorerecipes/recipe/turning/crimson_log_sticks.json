@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_crimson_stem"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 12
+    }
+  ],
+  "processing_time": 40
+}
