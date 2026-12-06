@@ -4,6 +4,8 @@ import java.util.function.Consumer;
 
 import com.more_recipes.even_more_recipes.frontier.kettle.CopperKettleBlockEntity;
 import com.more_recipes.even_more_recipes.frontier.sprinkler.IrrigationSprinklerBlockEntity;
+import com.more_recipes.even_more_recipes.frontier.storm.StormCollectorBlock;
+import com.more_recipes.even_more_recipes.frontier.storm.StormCollectorBlockEntity;
 import com.more_recipes.even_more_recipes.frontier.still.PotStillBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * Helpers shared by the Copper tier scenes. Keep scene text out of here: {@code tools/gen_ponder_lang.py} numbers each
@@ -59,6 +62,11 @@ final class CopperSceneKit {
     static void depotItem(CreateSceneBuilder scene, Selection depot, ItemStack stack) {
         scene.world().modifyBlockEntityNBT(depot, DepotBlockEntity.class,
             nbt -> nbt.put("HeldItem", new TransportedItemStack(stack).serializeNBT(scene.world().getHolderLookupProvider())));
+    }
+
+    /** Takes whatever a depot holds (a depot reads a missing {@code HeldItem} as empty). */
+    static void clearDepot(CreateSceneBuilder scene, Selection depot) {
+        scene.world().modifyBlockEntityNBT(depot, DepotBlockEntity.class, nbt -> nbt.remove("HeldItem"));
     }
 
     // ---- Copper Kettle ------------------------------------------------------------------------------------------
@@ -115,5 +123,27 @@ final class CopperSceneKit {
             tag.put("Tank", holder.writeToNBT(registries, new CompoundTag()));
             be.readClient(tag, registries);
         });
+    }
+
+    // ---- Storm Collector ----------------------------------------------------------------------------------------
+
+    /**
+     * What the Storm Collector holds: its charge (the block's {@code charge_level} bars follow it, as the real block
+     * does: any charge shows one bar), its input stack and its output stack (EMPTY leaves a slot empty). The scene
+     * world runs no block entity tick, so nothing here changes by itself.
+     */
+    static void collectorState(CreateSceneBuilder scene, BlockPos pos, int charge, ItemStack input, ItemStack output) {
+        scene.world().modifyBlockEntity(pos, StormCollectorBlockEntity.class, be -> {
+            var registries = be.getLevel().registryAccess();
+            CompoundTag tag = be.writeClient(new CompoundTag(), registries);
+            ItemStackHandler items = new ItemStackHandler(2);
+            items.setStackInSlot(StormCollectorBlockEntity.INPUT, input.copy());
+            items.setStackInSlot(StormCollectorBlockEntity.OUTPUT, output.copy());
+            tag.putInt("Charge", charge);
+            tag.put("Items", items.serializeNBT(registries));
+            be.readClient(tag, registries);
+        });
+        int bars = (charge * 4 + StormCollectorBlockEntity.MAX_CHARGE - 1) / StormCollectorBlockEntity.MAX_CHARGE;
+        scene.world().modifyBlock(pos, state -> state.setValue(StormCollectorBlock.CHARGE_LEVEL, bars), false);
     }
 }
