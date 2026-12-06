@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/andesite_decor/pillar_top",
+    "side": "createevenmorerecipes:block/andesite_decor/pillar"
+  }
+}

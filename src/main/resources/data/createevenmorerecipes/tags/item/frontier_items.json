@@ -33,6 +33,16 @@
     "createevenmorerecipes:glaze_black",
     "createevenmorerecipes:pot_still",
     "createevenmorerecipes:compressed_pot_still",
-    "createevenmorerecipes:spent_grain"
+    "createevenmorerecipes:spent_grain",
+    "createevenmorerecipes:andesite_alloy_bricks",
+    "createevenmorerecipes:andesite_alloy_brick_stairs",
+    "createevenmorerecipes:andesite_alloy_brick_slab",
+    "createevenmorerecipes:andesite_alloy_brick_wall",
+    "createevenmorerecipes:small_andesite_alloy_bricks",
+    "createevenmorerecipes:andesite_alloy_tiles",
+    "createevenmorerecipes:andesite_alloy_tile_stairs",
+    "createevenmorerecipes:andesite_alloy_tile_slab",
+    "createevenmorerecipes:andesite_alloy_pillar",
+    "createevenmorerecipes:andesite_alloy_grate"
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:andesite_alloy_bricks"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.andesite_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.andesite_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/andesite_mechanism",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:andesite_alloy_bricks",
+              "createevenmorerecipes:andesite_alloy_brick_stairs",
+              "createevenmorerecipes:andesite_alloy_brick_slab",
+              "createevenmorerecipes:andesite_alloy_brick_wall",
+              "createevenmorerecipes:small_andesite_alloy_bricks",
+              "createevenmorerecipes:andesite_alloy_tiles",
+              "createevenmorerecipes:andesite_alloy_tile_stairs",
+              "createevenmorerecipes:andesite_alloy_tile_slab",
+              "createevenmorerecipes:andesite_alloy_pillar",
+              "createevenmorerecipes:andesite_alloy_grate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

@@ -3488,5 +3488,17 @@
   "createevenmorerecipes.info.frontier.pot_still": "The Pot Still is a copper pot that boils one fluid and condenses it into up to two fluids and an item. It needs no power: set it on a Blaze Burner, Lava Heater or Heat Exchanger and feed it by pipe. Tanks hold 4,000 mB (Compressed 32,000); the Compressed Still works twice as fast and up to 16 runs a cycle. Mash (1,000 mB, Heated, 200 ticks) makes 250 mB of Ethanol and a Spent Grain; water (1,000 mB, Heated, 100 ticks) makes 1,000 mB of Distilled Water; Creosote (1,000 mB, Superheated, 200 ticks) makes 500 mB of Tar. A recipe whose heat is missing waits without using anything, and a run that cannot fit its results stalls. Mash comes from a Mechanical Mixer: 3 of one crop (wheat, potatoes, carrots, beetroot, sweet berries or sugar cane) and 500 mB of water make 500 mB; 4 sugar and 500 mB of water make 750 mB.",
   "createevenmorerecipes.info.frontier.spent_grain": "Spent Grain is what the Pot Still leaves behind when it distils Mash. It burns for 50 ticks in a furnace, and 4 of them in a Composter Drum make a Rich Compost and 25 mB of Biogas.",
   "advancements.createevenmorerecipes.frontier.pot_still.title": "Moonshiner",
-  "advancements.createevenmorerecipes.frontier.pot_still.description": "Finish a run in a Pot Still: set it on a heater and boil Mash into Ethanol"
+  "advancements.createevenmorerecipes.frontier.pot_still.description": "Finish a run in a Pot Still: set it on a heater and boil Mash into Ethanol",
+  "block.createevenmorerecipes.andesite_alloy_bricks": "Andesite Alloy Bricks",
+  "block.createevenmorerecipes.andesite_alloy_brick_stairs": "Andesite Alloy Brick Stairs",
+  "block.createevenmorerecipes.andesite_alloy_brick_slab": "Andesite Alloy Brick Slab",
+  "block.createevenmorerecipes.andesite_alloy_brick_wall": "Andesite Alloy Brick Wall",
+  "block.createevenmorerecipes.small_andesite_alloy_bricks": "Small Andesite Alloy Bricks",
+  "block.createevenmorerecipes.andesite_alloy_tiles": "Andesite Alloy Tiles",
+  "block.createevenmorerecipes.andesite_alloy_tile_stairs": "Andesite Alloy Tile Stairs",
+  "block.createevenmorerecipes.andesite_alloy_tile_slab": "Andesite Alloy Tile Slab",
+  "block.createevenmorerecipes.andesite_alloy_pillar": "Andesite Alloy Pillar",
+  "block.createevenmorerecipes.andesite_alloy_grate": "Andesite Alloy Grate",
+  "advancements.createevenmorerecipes.frontier.andesite_decor.title": "Bricklayer",
+  "advancements.createevenmorerecipes.frontier.andesite_decor.description": "Get your hands on Andesite Alloy decor: bricks, tiles, a pillar or a grate"
 }

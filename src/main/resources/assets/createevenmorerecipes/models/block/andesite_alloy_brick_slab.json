@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/andesite_decor/bricks",
+    "top": "createevenmorerecipes:block/andesite_decor/bricks",
+    "side": "createevenmorerecipes:block/andesite_decor/bricks"
+  }
+}

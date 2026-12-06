@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:andesite_alloy_bricks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:andesite_alloy_tiles",
+    "count": 1
+  }
+}

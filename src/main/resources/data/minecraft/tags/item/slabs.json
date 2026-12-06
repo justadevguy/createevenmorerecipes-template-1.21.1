@@ -3,6 +3,8 @@
     "createevenmorerecipes:slag_brick_slab",
     "createevenmorerecipes:slag_concrete_slab",
     "createevenmorerecipes:asphalt_slab",
-    "createevenmorerecipes:firebrick_slab"
+    "createevenmorerecipes:firebrick_slab",
+    "createevenmorerecipes:andesite_alloy_brick_slab",
+    "createevenmorerecipes:andesite_alloy_tile_slab"
   ]
 }
