@@ -77,7 +77,12 @@ public final class ModernDecor {
         DeferredBlock<WallBlock> wall) {}
 
     private static PlatingSet platingSet(String id, MapColor color, boolean wall) {
-        DeferredBlock<Block> full = block(id, Block::new, metal(color));
+        return platingSet(id, color, wall, Block::new);
+    }
+
+    private static PlatingSet platingSet(String id, MapColor color, boolean wall,
+                                         java.util.function.Function<BlockBehaviour.Properties, ? extends Block> fullFactory) {
+        DeferredBlock<Block> full = block(id, fullFactory::apply, metal(color));
         DeferredBlock<SlabBlock> slab = block(id + "_slab", SlabBlock::new, metal(color));
         DeferredBlock<StairBlock> stairs = block(id + "_stairs",
             props -> new StairBlock(full.get().defaultBlockState(), props), metal(color));
@@ -99,7 +104,7 @@ public final class ModernDecor {
         props -> new TrapDoorBlock(STEEL_SHUTTER_SET, props), steel().noOcclusion().isValidSpawn((s, l, p, t) -> false));
     public static final DeferredBlock<SteelIBeamBlock> STEEL_I_BEAM = block("steel_i_beam", SteelIBeamBlock::new,
         steel().noOcclusion());
-    public static final PlatingSet HAZARD_PLATING = platingSet("hazard_plating", MapColor.COLOR_YELLOW, false);
+    public static final PlatingSet HAZARD_PLATING = platingSet("hazard_plating", MapColor.COLOR_YELLOW, false, HazardPlatingBlock::new);
     public static final DeferredBlock<PipeRackBlock> PIPE_RACK = block("pipe_rack", PipeRackBlock::new, steel().noOcclusion());
 
     /** Painted Steel Plating, per dye colour. */

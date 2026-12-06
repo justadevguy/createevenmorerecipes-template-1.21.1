@@ -176,7 +176,7 @@ public final class SafetyScenes {
         // The Steel Sprinkler
         sprinklerActive(scene, sprinklerPos, false);
         scene.world().replaceBlocks(sprinkler,
-            block("steel_sprinkler").setValue(BlockStateProperties.FACING, Direction.DOWN), true);
+            block("steel_sprinkler").setValue(com.more_recipes.even_more_recipes.infrastructure.water.SprinklerBlock.FACING, Direction.DOWN), true);
         scene.idle(15);
         scene.overlay().showText(110)
             .attachKeyFrame()

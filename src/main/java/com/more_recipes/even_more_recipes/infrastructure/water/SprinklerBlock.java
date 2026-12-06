@@ -38,6 +38,10 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  */
 public class SprinklerBlock extends DirectionalBlock implements IBE<SprinklerBlockEntity> {
 
+    /** Hides {@link DirectionalBlock#FACING}: a sprinkler only stands on a floor (UP) or hangs from a ceiling (DOWN). */
+    public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING =
+        net.minecraft.world.level.block.state.properties.DirectionProperty.create("facing", Direction.UP, Direction.DOWN);
+
     public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(p -> new SprinklerBlock(p, SprinklerTier.BRONZE,
         () -> WaterDevices.SPRINKLER_BE.get()));
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
