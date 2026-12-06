@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "charge_level=0": {
+      "model": "createevenmorerecipes:block/storm_collector_0"
+    },
+    "charge_level=1": {
+      "model": "createevenmorerecipes:block/storm_collector_1"
+    },
+    "charge_level=2": {
+      "model": "createevenmorerecipes:block/storm_collector_2"
+    },
+    "charge_level=3": {
+      "model": "createevenmorerecipes:block/storm_collector_3"
+    },
+    "charge_level=4": {
+      "model": "createevenmorerecipes:block/storm_collector_4"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:charging",
+  "charge": 250,
+  "ingredients": [
+    {
+      "item": "minecraft:red_sand"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fulgurite",
+      "count": 1
+    }
+  ]
+}

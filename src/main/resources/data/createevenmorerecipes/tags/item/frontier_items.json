@@ -73,6 +73,8 @@
     "createevenmorerecipes:andesite_alloy_grate",
     "createevenmorerecipes:horse_gin",
     "createevenmorerecipes:brass_crafting_bench",
-    "createevenmorerecipes:galvanized_item_vacuum"
+    "createevenmorerecipes:galvanized_item_vacuum",
+    "createevenmorerecipes:storm_collector",
+    "createevenmorerecipes:fulgurite"
   ]
 }
