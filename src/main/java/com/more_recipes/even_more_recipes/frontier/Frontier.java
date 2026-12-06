@@ -51,6 +51,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.init();
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.init();
         // FR14 Glassworks
         com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.init();
         // FR15 Brass Lathe
@@ -84,6 +85,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.register(modEventBus);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.register(modEventBus);
         // FR14 Glassworks
         com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.register(modEventBus);
         // FR15 Brass Lathe
@@ -117,6 +119,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.commonSetup();
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.commonSetup();
         // FR14 Glassworks
         com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.commonSetup();
         // FR15 Brass Lathe
@@ -149,6 +152,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.registerCapabilities(event);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.registerCapabilities(event);
         // FR14 Glassworks
         com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.registerCapabilities(event);
         // FR15 Brass Lathe
@@ -186,6 +190,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         items.addAll(com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.tabItems());
         // FR13 Brass Crafting Bench
+        items.addAll(com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.tabItems());
         // FR14 Glassworks
         items.addAll(com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.tabItems());
         // FR15 Brass Lathe

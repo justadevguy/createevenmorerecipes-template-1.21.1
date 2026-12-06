@@ -38,6 +38,9 @@ public final class FrontierAdvancements {
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> POT_STILL =
         TRIGGERS.register("frontier_pot_still", PlayerTrigger::new);
     // FR13 Brass Crafting Bench
+    /** {@code frontier/crafting_bench}: a Brass Crafting Bench made its first automatic craft. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CRAFTING_BENCH =
+        TRIGGERS.register("frontier_crafting_bench", PlayerTrigger::new);
     // FR16 Storm Collector
 
     /** From {@code Frontier.register}: the advancement triggers. */
