@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pressurized_nozzle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.thermal.pressurized_nozzle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.thermal.pressurized_nozzle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:thermal/thermal_mechanism",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:pressurized_nozzle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

@@ -7,10 +7,10 @@ import org.jetbrains.annotations.Nullable;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
+import com.more_recipes.even_more_recipes.nozzle.NozzleFeeds;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
-import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.IAirCurrentSource;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -233,14 +233,14 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
                 BlockPos pos = worldPosition.relative(toFan, distance);
                 if (!level.isLoaded(pos))
                     break;
-                BlockEntity be = level.getBlockEntity(pos);
-                if (!(be instanceof IAirCurrentSource source))
+                IAirCurrentSource source = NozzleFeeds.sourceAt(level.getBlockEntity(pos), toFan.getOpposite());
+                if (source == null)
                     continue;
                 AirCurrent current = source.getAirCurrent();
                 float speed = Math.abs(source.getSpeed());
                 if (current != null && current.direction == toFan.getOpposite() && speed != 0
                     && current.maxDistance >= distance - 1 - 0.01f) {
-                    int multiplier = source instanceof EncasedFanBlockEntity fan ? FanBoost.multiplierFor(level, fan) : 1;
+                    int multiplier = FanBoost.multiplierFor(level, source);
                     if (speed * multiplier > bestSpeed * bestBoost) {
                         bestSpeed = speed;
                         bestBoost = multiplier;

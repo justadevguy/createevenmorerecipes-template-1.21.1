@@ -1,10 +1,12 @@
 package com.more_recipes.even_more_recipes.growing;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.drying.Drying;
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
 import com.more_recipes.even_more_recipes.freezing.Freezing;
 import com.more_recipes.even_more_recipes.sanding.Sanding;
+import com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 
 import net.minecraft.advancements.AdvancementHolder;
@@ -47,6 +49,9 @@ public final class FanAdvancements {
     public static void onProcessed(Level level, Vec3 itemPos, FanProcessingType type) {
         if (!(level instanceof ServerLevel server))
             return;
+        if (FanBoost.fromNozzle() && FanBoost.origin() != null && (type == AllFanProcessingTypes.BLASTING
+            || type == BulkFanTypes.MELTING.get() || type == BulkFanTypes.FLUXING.get()))
+            awardNear(server, Vec3.atCenterOf(FanBoost.origin()), "fan/nozzle_blasting");
         boolean growing = type == Growing.FAN_TYPE.get();
         boolean sanding = type == Sanding.FAN_TYPE.get();
         boolean drying = type == Drying.FAN_TYPE.get();

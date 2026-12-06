@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fan_extension;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.IAirCurrentSource;
+import com.more_recipes.even_more_recipes.nozzle.NozzleOutlet;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.Level;
 public final class FanBoost {
     private static int current = 1;
     private static BlockPos origin = null;
+    private static boolean fromNozzle = false;
 
     private FanBoost() {}
 
@@ -31,12 +33,18 @@ public final class FanBoost {
         return origin;
     }
 
+    /** True while the ticking air current is a nozzle outlet's (for the nozzle advancements). */
+    public static boolean fromNozzle() {
+        return fromNozzle;
+    }
+
     public static void begin(IAirCurrentSource source) {
         Level level = source.getAirCurrentWorld();
         if (level == null || level.isClientSide)
             return;
         origin = source.getAirCurrentPos();
-        current = source instanceof EncasedFanBlockEntity fan ? multiplierFor(level, fan) : 1;
+        current = multiplierFor(level, source);
+        fromNozzle = source instanceof NozzleOutlet;
     }
 
     public static void end(IAirCurrentSource source) {
@@ -45,6 +53,19 @@ public final class FanBoost {
             return;
         current = 1;
         origin = null;
+        fromNozzle = false;
+    }
+
+    /**
+     * The Fan Extension multiplier of any air current source: a fan's best extension, a nozzle outlet's root fan's
+     * (carried through every nozzle), otherwise 1.
+     */
+    public static int multiplierFor(Level level, IAirCurrentSource source) {
+        if (source instanceof EncasedFanBlockEntity fan)
+            return multiplierFor(level, fan);
+        if (source instanceof NozzleOutlet outlet)
+            return outlet.boost();
+        return 1;
     }
 
     /**

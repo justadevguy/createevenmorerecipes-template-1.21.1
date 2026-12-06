@@ -64,6 +64,7 @@ import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlockEntity;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlock;
 import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
+import com.more_recipes.even_more_recipes.nozzle.Nozzles;
 import com.more_recipes.even_more_recipes.growing.Growing;
 import com.more_recipes.even_more_recipes.sanding.Sanding;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
@@ -595,6 +596,8 @@ public class CreateEvenMoreRecipes {
         NetworkTier.register(modEventBus);
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
+        // Extension / Pressurized Nozzle: loading the class adds the blocks; its particle and Display Source registers
+        Nozzles.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CreateEvenMoreRecipes) to respond directly to events.
@@ -665,6 +668,7 @@ public class CreateEvenMoreRecipes {
             Fabrication.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
+            Nozzles.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
             Centrifuges.commonSetup();
             // Flotation Cells: Display Source (no stress, they run on air).
@@ -721,6 +725,7 @@ public class CreateEvenMoreRecipes {
         }
         if (event.getTabKey() == AllCreativeModeTabs.BASE_CREATIVE_TAB.getKey()) {
             event.accept(FAN_EXTENSION_ITEM);
+            Nozzles.tabItems().forEach(event::accept);
             event.accept(COPPER_SHEET_BLOCK_ITEM);
             event.accept(IRON_SHEET_BLOCK_ITEM);
             event.accept(GOLD_SHEET_BLOCK_ITEM);

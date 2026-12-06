@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "vent": "createevenmorerecipes:block/extension_nozzle/vent_closed",
+    "particle": "createevenmorerecipes:block/extension_nozzle/vent_closed"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#vent",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

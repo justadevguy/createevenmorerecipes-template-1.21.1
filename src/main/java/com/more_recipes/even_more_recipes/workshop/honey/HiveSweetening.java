@@ -4,7 +4,6 @@ import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
-import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -79,7 +78,7 @@ public final class HiveSweetening {
         if (hives.length == 0 || !(current.source.getAirCurrentWorld() instanceof ServerLevel level)
             || level.getGameTime() % INTERVAL != 0)
             return;
-        int multiplier = current.source instanceof EncasedFanBlockEntity fan ? FanBoost.multiplierFor(level, fan) : 1;
+        int multiplier = FanBoost.multiplierFor(level, current.source);
         float chance = Math.min(1f, (float) multiplier * INTERVAL / BASE_TICKS);
         for (long packed : hives) {
             if (level.random.nextFloat() >= chance)

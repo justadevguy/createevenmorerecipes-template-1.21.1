@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes;
 
+import com.more_recipes.even_more_recipes.nozzle.client.NozzlesClient;
 import com.more_recipes.even_more_recipes.fabrication.client.FabricationClient;
 import com.more_recipes.even_more_recipes.industry.client.IndustryClient;
 import com.more_recipes.even_more_recipes.workshop.client.WorkshopClient;
@@ -77,6 +78,7 @@ public class CreateEvenMoreRecipesClient {
 
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
+        modEventBus.addListener(NozzlesClient::registerParticles);
         // Ore refining slurries: tinted fluid textures
         OreProcessingClient.register(modEventBus);
         // Blazesteel: Molten Blaze's tinted fluid textures
