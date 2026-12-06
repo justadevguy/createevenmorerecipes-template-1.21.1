@@ -9,6 +9,11 @@ import com.more_recipes.even_more_recipes.industry.chiller.Chillers;
 import com.more_recipes.even_more_recipes.industry.crucible.CrucibleBlockEntity;
 import com.more_recipes.even_more_recipes.industry.crucible.Crucibles;
 import com.more_recipes.even_more_recipes.industry.distillation.DistillationColumnBlockEntity;
+import com.more_recipes.even_more_recipes.industry.distillation.DistillationSegmentBlock;
+import com.more_recipes.even_more_recipes.industry.distillation.DistillationSegmentBlockEntity;
+import com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation;
+import com.more_recipes.even_more_recipes.industry.distillation.condenser.DistillationCondenserBlockEntity;
+import com.more_recipes.even_more_recipes.industry.distillation.valve.DrawOffValveBlockEntity;
 import com.more_recipes.even_more_recipes.industry.flare.FlareStackBlock;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
@@ -22,6 +27,7 @@ import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.kinetics.press.PressingBehaviour.Mode;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -97,7 +103,7 @@ public class IndustryScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(exchangerPos))
-            .text("The Heat Exchanger burns piped fuel instead of blaze cakes. Lava makes it Heated; Molten Blaze makes it Superheated. It only burns while something above needs the heat.");
+            .text("The Heat Exchanger burns piped fuel instead of blaze cakes. Lava or Fuel Oil makes it Heated; Molten Blaze or Fuel Gas makes it Superheated. It only burns while something above needs the heat.");
         scene.idle(120);
 
         scene.world().showSection(crucible, Direction.DOWN);
@@ -176,29 +182,62 @@ public class IndustryScenes {
 
     // ---- (b) Distillation Column ----------------------------------------------------------------------------------
 
+    /** Puts fluid into the output tank of the tower level at {@code pos} (any segment kind). */
+    private static void fillLevel(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
+        scene.world().modifyBlockEntity(pos, DistillationSegmentBlockEntity.class,
+            be -> be.outputTank().fill(fluid, FluidAction.EXECUTE));
+    }
+
+    private static void emptyLevel(CreateSceneBuilder scene, BlockPos pos) {
+        scene.world().modifyBlockEntity(pos, DistillationSegmentBlockEntity.class,
+            be -> be.outputTank().drain(Integer.MAX_VALUE, FluidAction.EXECUTE));
+    }
+
+    /** Swaps what a pipe tank holds. */
+    private static void swapTank(CreateSceneBuilder scene, BlockPos tank, FluidStack fluid) {
+        scene.world().modifyBlockEntity(tank, FluidTankBlockEntity.class, be -> {
+            be.getTankInventory().drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
+            be.getTankInventory().fill(fluid, FluidAction.EXECUTE);
+        });
+    }
+
+    /** The base's saved state in a scene. This clears its input tank, so fill that afterwards. */
+    private static void towerState(CreateSceneBuilder scene, Selection base, int levels, float levelBonus) {
+        scene.world().modifyBlockEntityNBT(base, DistillationColumnBlockEntity.class, nbt -> {
+            nbt.putInt("Levels", levels);
+            nbt.putFloat("LevelBonus", levelBonus);
+            nbt.putBoolean("Running", true);
+        });
+    }
+
     public static void distillationColumn(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("distillation_column", "Fractional Distillation with the Distillation Column");
         scene.configureBasePlate(0, 0, 5);
-        scene.scaleSceneView(.75f);
+        scene.scaleSceneView(.55f);
         scene.world().showSection(util.select().layer(0), Direction.UP);
 
         BlockPos burnerPos = util.grid().at(2, 1, 2);
         BlockPos basePos = util.grid().at(2, 2, 2);
-        BlockPos topPos = util.grid().at(2, 5, 2);
         BlockPos inTank = util.grid().at(2, 1, 4);
         BlockPos tarTank = util.grid().at(4, 1, 2);
         BlockPos oilTank = util.grid().at(0, 1, 2);
         BlockPos flarePos = util.grid().at(2, 1, 0);
+        // Tower level k sits at y = k + 2.
+        BlockPos level1 = util.grid().at(2, 3, 2);
+        BlockPos level2 = util.grid().at(2, 4, 2);
+        BlockPos level3 = util.grid().at(2, 5, 2);
+        BlockPos level5 = util.grid().at(2, 7, 2);
+        BlockPos level6 = util.grid().at(2, 8, 2);
+        BlockPos level8 = util.grid().at(2, 10, 2);
         Selection burner = util.select().position(burnerPos);
         Selection base = util.select().position(basePos);
         Selection feed = util.select().fromTo(2, 1, 3, 2, 2, 3).add(util.select().position(inTank));
-        Selection seg1 = util.select().position(2, 3, 2);
-        Selection seg2 = util.select().position(2, 4, 2);
-        Selection seg3 = util.select().position(2, 5, 2);
+        Selection lowLevels = util.select().fromTo(2, 3, 2, 2, 6, 2);
+        Selection highLevels = util.select().fromTo(2, 7, 2, 2, 10, 2);
         Selection out1 = util.select().fromTo(3, 3, 2, 4, 3, 2).add(util.select().fromTo(4, 1, 2, 4, 2, 2));
-        Selection out2 = util.select().fromTo(0, 1, 2, 1, 4, 2);
-        Selection out3 = util.select().fromTo(2, 1, 0, 2, 5, 1);
+        Selection out2 = util.select().fromTo(0, 1, 2, 1, 5, 2);
+        Selection out3 = util.select().fromTo(2, 1, 0, 2, 10, 1);
 
         scene.idle(5);
         scene.world().showSection(burner, Direction.DOWN);
@@ -214,28 +253,46 @@ public class IndustryScenes {
         scene.world().showSection(feed, Direction.NORTH);
         fill(scene, inTank, new FluidStack(WorkshopFluids.CREOSOTE.source().get(), 4000));
         scene.idle(15);
-        scene.world().showSection(seg1, Direction.DOWN);
+        scene.world().showSection(lowLevels, Direction.DOWN);
+        towerState(scene, base, 4, 0);
         scene.idle(10);
-        scene.overlay().showText(100)
+        scene.overlay().showText(110)
             .attachKeyFrame()
             .placeNearTarget()
-            .pointAt(util.vector().topOf(util.grid().at(2, 3, 2)))
-            .text("Distillation Segments stacked on the base are its levels. Each holds 4,000 mB that only pipes can drain.");
-        scene.idle(110);
-        scene.world().showSection(seg2, Direction.DOWN);
-        scene.idle(8);
-        scene.world().showSection(seg3, Direction.DOWN);
+            .pointAt(util.vector().topOf(level2))
+            .text("Distillation Segments stacked on the base are its levels, up to 8. Each holds 4,000 mB that only pipes can drain. Every recipe names the level each of its fractions condenses at.");
+        scene.idle(120);
+
+        fillLevel(scene, level1, new FluidStack(IndustryFluids.TAR.source().get(), 1000));
+        fillLevel(scene, level2, new FluidStack(IndustryFluids.FUEL_OIL.source().get(), 800));
+        fillLevel(scene, level3, new FluidStack(KineticTier.GEAR_OIL.source().get(), 800));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(util.grid().at(2, 6, 2)))
+            .text("A short tower loses fractions. With 4 levels, Creosote still gives Tar (level 1), Fuel Oil (2) and Gear Oil (3), and Paraffin Wax half the time (4 levels needed). Kerosene (5), Naphtha (6) and Fuel Gas (8) have no level to condense in and are lost.");
+        scene.idle(140);
+
+        scene.world().showSection(highLevels, Direction.DOWN);
         scene.idle(10);
-        scene.world().modifyBlockEntityNBT(base, DistillationColumnBlockEntity.class, nbt -> {
-            nbt.putInt("Levels", 3);
-            nbt.putBoolean("Running", true);
-        });
-        scene.overlay().showText(120)
+        towerState(scene, base, 8, 0);
+        fillLevel(scene, level5, new FluidStack(IndustryFluids.KEROSENE.source().get(), 480));
+        fillLevel(scene, level6, new FluidStack(IndustryFluids.NAPHTHA.source().get(), 480));
+        fillLevel(scene, level8, new FluidStack(IndustryFluids.FUEL_GAS.source().get(), 240));
+        scene.overlay().showText(130)
             .attachKeyFrame()
             .placeNearTarget()
             .colored(PonderPalette.FAST)
-            .pointAt(util.vector().topOf(topPos))
-            .text("Creosote is split by level: 400 mB of Tar into level 1, 300 mB of Gear Oil into level 2 and 200 mB of Naphtha into level 3. A shorter tower simply loses the upper outputs.");
+            .pointAt(util.vector().topOf(level8))
+            .text("A full tower of 8 levels catches the lot. Per 1,000 mB of Creosote: Tar 250 (level 1), Fuel Oil 200 (2), Gear Oil 200 (3), Kerosene 120 (5), Naphtha 120 (6) and Fuel Gas 60 (8), plus Paraffin Wax half the time.");
+        scene.idle(140);
+
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(level8))
+            .text("Reflux: every level above the highest one a recipe uses speeds it up by 15%%, up to 60%%. Creosote uses all 8, but Water into Distilled Water only needs level 1, so a tall tower distils it up to 60%% faster.");
         scene.idle(130);
 
         scene.world().showSection(out1, Direction.WEST);
@@ -253,13 +310,161 @@ public class IndustryScenes {
         scene.world().showSection(out3, Direction.SOUTH);
         scene.idle(15);
         scene.world().modifyBlock(flarePos, state -> state.setValue(FlareStackBlock.LIT, true), false);
-        scene.overlay().showText(120)
+        scene.overlay().showText(130)
             .attachKeyFrame()
             .placeNearTarget()
             .colored(PonderPalette.RED)
             .pointAt(util.vector().topOf(flarePos))
-            .text("A Flare Stack burns away 50 mB a tick of whatever fuel is piped in (Creosote, Plant Oil, Biogas, Naphtha, Ethanol, Tar), so surplus never stalls the column. A redstone signal switches it off.");
+            .text("A Flare Stack burns away 50 mB a tick of whatever fuel is piped in (Creosote, Plant Oil, Biogas, Naphtha, Ethanol, Tar, Fuel Oil, Kerosene, Fuel Gas or Glycerin), so surplus never stalls the column. Here it takes the Fuel Gas of level 8. A redstone signal switches it off.");
+        scene.idle(140);
+        scene.markAsFinished();
+    }
+
+    // ---- (b2) Condensers, Draw-off Valves, cracking ----------------------------------------------------------------
+
+    public static void distillationAdvanced(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("distillation_advanced", "Condensers, Draw-off Valves and Cracking");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.5f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos exchangerPos = util.grid().at(3, 1, 2);
+        BlockPos basePos = util.grid().at(3, 2, 2);
+        BlockPos valvePos = util.grid().at(3, 3, 2);
+        BlockPos condenserPos = util.grid().at(3, 4, 2);
+        BlockPos level2 = condenserPos;
+        BlockPos level5 = util.grid().at(3, 7, 2);
+        BlockPos level8 = util.grid().at(3, 10, 2);
+        BlockPos fuelTank = util.grid().at(0, 1, 2);
+        BlockPos creosoteTank = util.grid().at(3, 1, 4);
+        BlockPos outTank = util.grid().at(4, 3, 2);
+        BlockPos coolantTank = util.grid().at(3, 4, 0);
+        Selection exchanger = util.select().position(exchangerPos);
+        Selection fuelFeed = util.select().fromTo(0, 1, 2, 2, 1, 2);
+        Selection base = util.select().position(basePos);
+        Selection feed = util.select().fromTo(3, 1, 3, 3, 2, 3).add(util.select().position(creosoteTank));
+        Selection tower = util.select().fromTo(3, 3, 2, 3, 10, 2);
+        Selection coolant = util.select().fromTo(3, 1, 0, 3, 4, 1);
+        Selection valveOut = util.select().fromTo(4, 1, 2, 4, 3, 2);
+
+        scene.idle(5);
+        scene.world().showSection(exchanger, Direction.DOWN);
+        scene.world().showSection(fuelFeed, Direction.EAST);
+        fill(scene, fuelTank, new FluidStack(IndustryFluids.FUEL_OIL.source().get(), 4000));
+        scene.idle(10);
+        scene.world().modifyBlock(exchangerPos, state -> state.setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.KINDLED), false);
+        scene.world().showSection(base, Direction.DOWN);
+        scene.world().showSection(feed, Direction.NORTH);
+        fill(scene, creosoteTank, new FluidStack(WorkshopFluids.CREOSOTE.source().get(), 4000));
+        scene.idle(10);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(exchangerPos))
+            .text("This column stands on a Heat Exchanger burning Fuel Oil, which gives Heated. The exchanger only burns while the column above is working.");
+        scene.idle(120);
+
+        scene.world().showSection(tower, Direction.DOWN);
+        scene.idle(10);
+        towerState(scene, base, 8, 0);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(valvePos))
+            .text("Two new kinds of level count in a tower like any Distillation Segment: the Draw-off Valve Segment (level 1 here) and the Condenser Segment (level 2).");
+        scene.idle(120);
+
+        scene.world().showSection(coolant, Direction.SOUTH);
+        fill(scene, coolantTank, new FluidStack(IndustryFluids.COOLANT.source().get(), 4000));
+        scene.idle(15);
+        scene.world().modifyBlockEntity(condenserPos, DistillationCondenserBlockEntity.class,
+            be -> be.coolantTank().fill(new FluidStack(IndustryFluids.COOLANT.source().get(), 1000), FluidAction.EXECUTE));
+        towerState(scene, base, 8, .25f);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.MEDIUM)
+            .pointAt(util.vector().topOf(condenserPos))
+            .text("A Condenser Segment is a level with its own 1,000 mB Coolant tank. While it holds Coolant, the whole tower runs 25%% faster, using 5 mB per run. Level bonuses cap at +50%%, so two Condensers are all that count.");
+        scene.idle(140);
+
+        fillLevel(scene, valvePos, new FluidStack(IndustryFluids.TAR.source().get(), 3000));
+        scene.world().showSection(valveOut, Direction.WEST);
+        scene.idle(15);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(valvePos, Direction.EAST))
+            .text("A Draw-off Valve Segment is a level with a valve on its front. In Push mode, the default, it moves its fraction straight into the tank or machine in front of it, up to 100 mB a tick.");
+        scene.idle(40);
+        emptyLevel(scene, valvePos);
+        fill(scene, outTank, new FluidStack(IndustryFluids.TAR.source().get(), 3000));
+        scene.idle(80);
+
+        scene.overlay().showScrollInput(util.vector().blockSurface(valvePos, Direction.EAST), Direction.EAST, 50);
+        scene.idle(30);
+        scene.world().modifyBlockEntity(valvePos, DrawOffValveBlockEntity.class,
+            be -> be.getBehaviour(ScrollValueBehaviour.TYPE).setValue(1));
+        fillLevel(scene, valvePos, new FluidStack(IndustryFluids.TAR.source().get(), 2000));
+        scene.idle(25);
+        emptyLevel(scene, valvePos);
+        scene.world().modifyBlockEntity(basePos, DistillationColumnBlockEntity.class,
+            be -> be.input.fill(new FluidStack(IndustryFluids.TAR.source().get(), 2000), FluidAction.EXECUTE));
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(basePos))
+            .text("Scroll the valve to change its mode. Reflux sends the fraction back into the base's input tank, 100 mB a tick: Tar can go round again to be cracked.");
         scene.idle(130);
+
+        scene.world().modifyBlockEntity(valvePos, DrawOffValveBlockEntity.class,
+            be -> be.getBehaviour(ScrollValueBehaviour.TYPE).setValue(2));
+        fillLevel(scene, valvePos, new FluidStack(IndustryFluids.TAR.source().get(), 1000));
+        scene.idle(10);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().blockSurface(valvePos, Direction.EAST))
+            .text("Vent destroys up to 50 mB a tick, with a little smoke, like a Flare Stack: a level nobody wants never stalls the tower. A redstone signal pauses the valve in every mode.");
+        scene.idle(60);
+        emptyLevel(scene, valvePos);
+        scene.idle(60);
+
+        swapTank(scene, fuelTank, new FluidStack(IndustryFluids.FUEL_GAS.source().get(), 4000));
+        scene.world().modifyBlock(exchangerPos, state -> state.setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.SEETHING), false);
+        fillLevel(scene, level2, new FluidStack(IndustryFluids.FUEL_OIL.source().get(), 800));
+        fillLevel(scene, level5, new FluidStack(IndustryFluids.KEROSENE.source().get(), 400));
+        fillLevel(scene, level8, new FluidStack(IndustryFluids.FUEL_GAS.source().get(), 400));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(exchangerPos))
+            .text("Cracking needs Superheated heat. A Heat Exchanger burning Fuel Gas gives it, 30 mB per 60 ticks of work, and only while the column above is working. Tar cracks into Fuel Oil, Kerosene and Fuel Gas.");
+        scene.idle(140);
+
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(level8))
+            .text("Fuel Oil (Superheated) cracks into Kerosene, Naphtha and Fuel Gas, and Naphtha (Ultra heat) into Tar and Fuel Gas. Fuel Gas comes out at level 8, so a cracking tower needs all 8 levels.");
+        scene.idle(130);
+
+        scene.world().setBlock(basePos, CompressedDistillation.COLUMN.get().defaultBlockState(), true);
+        scene.world().setBlocks(util.select().fromTo(3, 5, 2, 3, 9, 2),
+            CompressedDistillation.SEGMENT.get().defaultBlockState().setValue(DistillationSegmentBlock.SHAPE, DistillationSegmentBlock.Shape.MIDDLE), true);
+        scene.world().setBlock(level8,
+            CompressedDistillation.SEGMENT.get().defaultBlockState().setValue(DistillationSegmentBlock.SHAPE, DistillationSegmentBlock.Shape.TOP), true);
+        scene.idle(10);
+        towerState(scene, base, 8, .25f);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(basePos))
+            .text("The Compressed Distillation Column works twice as fast, up to 16 runs a cycle, with 32,000 mB tanks. Only Compressed Segments (plus Condensers and Valves) count as its levels.");
+        scene.idle(140);
         scene.markAsFinished();
     }
 

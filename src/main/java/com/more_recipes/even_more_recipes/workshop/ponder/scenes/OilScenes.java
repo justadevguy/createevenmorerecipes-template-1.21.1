@@ -191,7 +191,7 @@ public class OilScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(tankPos))
-            .text("Biogas from the Composter Drum works too, at half the burn time: 100 mB for 200 ticks. Ethanol (600 ticks) and Naphtha (1,000 ticks) from the Industry update are fuels as well.");
+            .text("Biogas from the Composter Drum works too, at half the burn time: 100 mB for 200 ticks. The Industry update adds more: Ethanol (600 ticks), Fuel Gas (800), Naphtha (1,000), Fuel Oil (1,400) and Kerosene (1,600 ticks).");
         scene.idle(120);
 
         scene.overlay().showText(110)

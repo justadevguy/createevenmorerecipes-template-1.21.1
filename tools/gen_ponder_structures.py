@@ -496,28 +496,29 @@ def steel_crucible():
 
 
 def distillation_column():
-    """Burner, base, three segments; Creosote in from the south, three outputs by level, a Flare Stack on level 3."""
-    s = Structure("distillation_column", 5, 7, 5)
+    """Burner, base, eight segments (levels 1-8); Creosote in from the south, Tar out east at level 1, Gear Oil out west
+    at level 3, and level 8 piped north down into a Flare Stack."""
+    s = Structure("distillation_column", 5, 11, 5)
     burner(s, 2, 1, 2)
     s.put(2, 2, 2, ours("distillation_column"))
-    for y, shape in ((3, "bottom"), (4, "middle"), (5, "top")):
-        s.put(2, y, 2, ours("distillation_segment"), shape=shape)
+    for y in range(3, 11):
+        s.put(2, y, 2, ours("distillation_segment"), shape="bottom" if y == 3 else "top" if y == 10 else "middle")
     tank(s, 2, 1, 4)
     pipe(s, 2, 1, 3, "up", "south")
     pipe(s, 2, 2, 3, "down", "north")
-    # Level 1 (east), level 2 (west), level 3 (north, into the Flare Stack).
+    # Level 1 (east, y = 3), level 3 (west, y = 5), level 8 (north, y = 10, into the Flare Stack).
     pipe(s, 3, 3, 2, "west", "east")
     pipe(s, 4, 3, 2, "west", "down")
     pipe(s, 4, 2, 2, "up", "down")
     tank(s, 4, 1, 2)
-    pipe(s, 1, 4, 2, "east", "west")
-    pipe(s, 0, 4, 2, "east", "down")
-    pipe(s, 0, 3, 2, "up", "down")
-    pipe(s, 0, 2, 2, "up", "down")
-    tank(s, 0, 1, 2)
-    pipe(s, 2, 5, 1, "south", "north")
-    pipe(s, 2, 5, 0, "south", "down")
+    pipe(s, 1, 5, 2, "east", "west")
+    pipe(s, 0, 5, 2, "east", "down")
     for y in (4, 3, 2):
+        pipe(s, 0, y, 2, "up", "down")
+    tank(s, 0, 1, 2)
+    pipe(s, 2, 10, 1, "south", "north")
+    pipe(s, 2, 10, 0, "south", "down")
+    for y in range(9, 1, -1):
         pipe(s, 2, y, 0, "up", "down")
     s.put(2, 1, 0, ours("flare_stack"), lit=False)
     return s
