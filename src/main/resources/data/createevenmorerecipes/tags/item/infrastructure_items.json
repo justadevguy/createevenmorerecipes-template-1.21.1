@@ -102,6 +102,9 @@
     "createevenmorerecipes:faucet",
     "createevenmorerecipes:sprinkler",
     "createevenmorerecipes:steel_sprinkler",
-    "createevenmorerecipes:fire_hydrant"
+    "createevenmorerecipes:fire_hydrant",
+    "createevenmorerecipes:blast_door",
+    "createevenmorerecipes:steel_scaffolding",
+    "createevenmorerecipes:weighbridge"
   ]
 }

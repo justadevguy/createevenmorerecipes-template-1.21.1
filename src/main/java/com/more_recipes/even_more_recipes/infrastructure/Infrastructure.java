@@ -36,6 +36,7 @@ public final class Infrastructure {
         com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.init();
 
         // I6 Heavy Steel
+        com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.init();
 
         // I7 Storage
 
@@ -71,6 +72,7 @@ public final class Infrastructure {
         // I5 Cast Iron Utilities
 
         // I6 Heavy Steel
+        com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.register(modEventBus);
 
         // I7 Storage
 
@@ -105,6 +107,7 @@ public final class Infrastructure {
         com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.commonSetup();
 
         // I6 Heavy Steel
+        com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.commonSetup();
 
         // I7 Storage
 
@@ -175,6 +178,7 @@ public final class Infrastructure {
         com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.tabItems(items);
 
         // I6 Heavy Steel
+        com.more_recipes.even_more_recipes.infrastructure.heavy.HeavySteel.tabItems(items);
 
         // I7 Storage
 
