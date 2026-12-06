@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    },
+    {
+      "tag": "c:plates/galvanized_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:galvanized_sheet_block"
+    }
+  ]
+}

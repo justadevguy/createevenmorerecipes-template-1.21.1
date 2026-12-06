@@ -3252,5 +3252,12 @@
   "fluid_type.createevenmorerecipes.mash": "Mash",
   "fluid_type.createevenmorerecipes.liquid_fertilizer": "Liquid Fertilizer",
   "advancements.createevenmorerecipes.frontier.root.title": "Frontier",
-  "advancements.createevenmorerecipes.frontier.root.description": "Build past the andesite age: crushers, kilns, kettles, galvanized iron and brass workshops before the first Bronze"
+  "advancements.createevenmorerecipes.frontier.root.description": "Build past the andesite age: crushers, kilns, kettles, galvanized iron and brass workshops before the first Bronze",
+  "item.createevenmorerecipes.andesite_mechanism": "Andesite Mechanism",
+  "item.createevenmorerecipes.incomplete_andesite_mechanism": "Incomplete Andesite Mechanism",
+  "item.createevenmorerecipes.galvanized_iron_sheet": "Galvanized Iron Sheet",
+  "block.createevenmorerecipes.galvanized_sheet_block": "Galvanized Sheet Block",
+  "item.createevenmorerecipes.andesite_mechanism.tooltip.summary": "The crafting part of the _Andesite tier_: the Frontier machines before Bronze are built around it. Craft two from nails, andesite alloy, iron gears and a cogwheel, or assemble one by _Sequenced Assembly_ with deployers.",
+  "advancements.createevenmorerecipes.frontier.andesite_mechanism.title": "Cog in the Machine",
+  "advancements.createevenmorerecipes.frontier.andesite_mechanism.description": "Get an Andesite Mechanism. Every andesite-age machine of the Frontier starts with it"
 }
