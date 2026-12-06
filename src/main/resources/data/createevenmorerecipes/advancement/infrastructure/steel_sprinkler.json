@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_sprinkler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steel_sprinkler.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steel_sprinkler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/sprinkler",
+  "criteria": {
+    "steel_sprinkler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_sprinkler"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_sprinkler"
+    ]
+  ]
+}

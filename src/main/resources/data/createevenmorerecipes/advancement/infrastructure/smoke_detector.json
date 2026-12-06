@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:smoke_detector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smoke_detector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smoke_detector.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/bell_alarm",
+  "criteria": {
+    "smoke_detector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:smoke_detector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "smoke_detector"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_hydrant"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "createevenmorerecipes:textures/block/infrastructure/steel_plating.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:infrastructure_items"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

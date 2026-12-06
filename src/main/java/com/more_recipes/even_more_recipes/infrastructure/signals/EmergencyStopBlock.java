@@ -64,6 +64,8 @@ public class EmergencyStopBlock extends FaceAttachedHorizontalDirectionalBlock {
                 SoundSource.BLOCKS, .8f, stopped ? .7f : 1.1f);
             notifyNeighbours(level, pos, state);
             EStopRegistry.setLatched(server, pos, stopped);
+            if (stopped && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+                com.more_recipes.even_more_recipes.infrastructure.InfrastructureAdvancements.ALL_HANDS.get().trigger(serverPlayer);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:factory_siren"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.factory_siren.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.factory_siren.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/bell_alarm",
+  "criteria": {
+    "factory_siren": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:factory_siren"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "factory_siren"
+    ]
+  ]
+}

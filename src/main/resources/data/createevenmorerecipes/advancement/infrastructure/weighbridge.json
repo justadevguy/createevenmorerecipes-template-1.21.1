@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:weighbridge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.weighbridge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.weighbridge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/blast_door",
+  "criteria": {
+    "weighbridge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:weighbridge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "weighbridge"
+    ]
+  ]
+}

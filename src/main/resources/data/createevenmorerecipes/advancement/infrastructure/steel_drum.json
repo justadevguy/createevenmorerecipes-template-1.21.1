@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_drum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steel_drum.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.steel_drum.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/heavy_metal",
+  "criteria": {
+    "steel_drum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_drum"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_drum"
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:smokestack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.up_in_smoke.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.up_in_smoke.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/smokestack",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:infrastructure_up_in_smoke",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
