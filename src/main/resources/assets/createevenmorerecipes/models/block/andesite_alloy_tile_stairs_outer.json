@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/andesite_decor/tiles",
+    "top": "createevenmorerecipes:block/andesite_decor/tiles",
+    "side": "createevenmorerecipes:block/andesite_decor/tiles"
+  }
+}

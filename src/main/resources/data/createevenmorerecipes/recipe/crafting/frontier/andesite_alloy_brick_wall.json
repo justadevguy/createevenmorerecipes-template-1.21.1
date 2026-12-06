@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:andesite_alloy_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:andesite_alloy_brick_wall"
+  }
+}

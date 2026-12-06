@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/andesite_alloy_brick_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/andesite_alloy_bricks"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/andesite_alloy_brick_slab_top"
+    }
+  }
+}

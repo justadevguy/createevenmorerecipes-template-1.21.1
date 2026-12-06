@@ -4,6 +4,8 @@
     "createevenmorerecipes:slag_concrete_stairs",
     "createevenmorerecipes:asphalt_stairs",
     "createevenmorerecipes:firebrick_stairs",
-    "createevenmorerecipes:corrugated_galvanized_roofing_stairs"
+    "createevenmorerecipes:corrugated_galvanized_roofing_stairs",
+    "createevenmorerecipes:andesite_alloy_brick_stairs",
+    "createevenmorerecipes:andesite_alloy_tile_stairs"
   ]
 }

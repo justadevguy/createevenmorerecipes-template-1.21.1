@@ -3573,5 +3573,17 @@
   "createevenmorerecipes.glassworks.making": "Making: %s",
   "createevenmorerecipes.info.frontier.glassworks": "The Glassworks melts and blows glass. Feed it sand, glass, dye or amethyst with funnels, belts or arms and take the glass out of its buffer. Its shaft runs through two opposite sides; the glowing openings are on the other two, and it needs a Heated Blaze Burner (or a Lava Heater) directly below. Sand makes glass. Glass makes 3 panes, 2 glass makes 3 bottles, glass and 3 amethyst shards make 2 tinted glass, 8 glass and a dye make 8 stained glass, and glass can be turned into Create's framed, horizontal, vertical and tiled glass. Stained glass makes 3 stained panes. A fulgurite from lightning melts into 4 tinted glass on a Superheated burner. Set the filter on top to choose the product when an input can make several; the Compressed Glassworks works at double speed, 32 runs at a time.",
   "advancements.createevenmorerecipes.frontier.glassworks.title": "Glass Act",
-  "advancements.createevenmorerecipes.frontier.glassworks.description": "Build a Glassworks and blow glass of every shape, if you can keep the furnace hot"
+  "advancements.createevenmorerecipes.frontier.glassworks.description": "Build a Glassworks and blow glass of every shape, if you can keep the furnace hot",
+  "block.createevenmorerecipes.andesite_alloy_bricks": "Andesite Alloy Bricks",
+  "block.createevenmorerecipes.andesite_alloy_brick_stairs": "Andesite Alloy Brick Stairs",
+  "block.createevenmorerecipes.andesite_alloy_brick_slab": "Andesite Alloy Brick Slab",
+  "block.createevenmorerecipes.andesite_alloy_brick_wall": "Andesite Alloy Brick Wall",
+  "block.createevenmorerecipes.small_andesite_alloy_bricks": "Small Andesite Alloy Bricks",
+  "block.createevenmorerecipes.andesite_alloy_tiles": "Andesite Alloy Tiles",
+  "block.createevenmorerecipes.andesite_alloy_tile_stairs": "Andesite Alloy Tile Stairs",
+  "block.createevenmorerecipes.andesite_alloy_tile_slab": "Andesite Alloy Tile Slab",
+  "block.createevenmorerecipes.andesite_alloy_pillar": "Andesite Alloy Pillar",
+  "block.createevenmorerecipes.andesite_alloy_grate": "Andesite Alloy Grate",
+  "advancements.createevenmorerecipes.frontier.andesite_decor.title": "Bricklayer",
+  "advancements.createevenmorerecipes.frontier.andesite_decor.description": "Get your hands on Andesite Alloy decor: bricks, tiles, a pillar or a grate"
 }
