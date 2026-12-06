@@ -36,7 +36,8 @@ public final class CoilWinderScenes {
 
     /** Called from {@code HardwarePonderScenes.register}. */
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        helper.forComponents(id("coil_winder"), id("compressed_coil_winder"))
+        helper.forComponents(id("coil_winder"), id("compressed_coil_winder"), id("parallel_coil_winder"),
+            id("routed_coil_winder"))
             .addStoryBoard("hardware/coil_winder", CoilWinderScenes::coilWinder,
                 AllCreatePonderTags.KINETIC_APPLIANCES, HardwarePonderTags.HARDWARE);
     }
