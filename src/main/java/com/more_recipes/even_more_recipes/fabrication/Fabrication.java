@@ -34,6 +34,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.init();
         DieCasters.init();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.init();
+        FabricationDisplaySources.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -50,6 +51,7 @@ public final class Fabrication {
         com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.commonSetup();
         DieCasters.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.commonSetup();
+        FabricationDisplaySources.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

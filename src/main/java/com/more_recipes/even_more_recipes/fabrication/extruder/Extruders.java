@@ -34,7 +34,7 @@ public final class Extruders {
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
     public static void init() {}
 
-    /** In {@code commonSetup}'s {@code enqueueWork}: 8 SU per RPM (Display Sources come with the last Fabrication stage). */
+    /** In {@code commonSetup}'s {@code enqueueWork}: 8 SU per RPM. */
     public static void commonSetup() {
         WorkshopMachines.stress(EXTRUDER.block(), ExtruderBlockEntity.STRESS_IMPACT, false);
     }

@@ -217,6 +217,28 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
         return level != null && BlockEntityBehaviour.get(level, beltPos(lane), TransportedItemStackHandlerBehaviour.TYPE) != null;
     }
 
+    // ---- Display Source accessors ---------------------------------------------------------------------------------
+
+    /** Whether lane {@code lane} has an item under the head with work to do. */
+    public boolean laneWorking(int lane) {
+        return lanes()[lane].working;
+    }
+
+    /** Strikes lane {@code lane} has done on its item. */
+    public int laneStrikesDone(int lane) {
+        return lanes()[lane].strikesDone;
+    }
+
+    /** Strikes lane {@code lane}'s recipe needs (at least 1). */
+    public int laneWorkStrikes(int lane) {
+        return Math.max(1, lanes()[lane].workStrikes);
+    }
+
+    /** The recipe filter on top (empty when none). */
+    public ItemStack filter() {
+        return filtering == null ? ItemStack.EMPTY : filtering.getFilter();
+    }
+
     // ---- Supply ---------------------------------------------------------------------------------------------------
 
     public ItemStack supply() {
