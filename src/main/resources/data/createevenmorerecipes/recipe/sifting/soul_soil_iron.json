@@ -20,6 +20,10 @@
     {
       "id": "minecraft:nether_wart",
       "chance": 0.05
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.03
     }
   ],
   "processing_time": 72

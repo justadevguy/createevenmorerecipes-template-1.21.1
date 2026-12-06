@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/red_sand"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:clay_ball"
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.05
+    },
+    {
+      "id": "minecraft:dead_bush",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:string",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:short_grass",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.08
+    }
+  ],
+  "processing_time": 60
+}

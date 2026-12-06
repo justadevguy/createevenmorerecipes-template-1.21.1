@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:sifting",
   "ingredients": [
     {
-      "tag": "minecraft:sand"
+      "tag": "createevenmorerecipes:sifting/sand"
     }
   ],
   "mesh": {
@@ -31,6 +31,14 @@
     {
       "id": "minecraft:short_grass",
       "chance": 0.06
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.03
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.02
     }
   ],
   "processing_time": 60

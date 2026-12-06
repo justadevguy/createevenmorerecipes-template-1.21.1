@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:sifting",
   "ingredients": [
     {
-      "tag": "minecraft:sand"
+      "tag": "createevenmorerecipes:sifting/sand"
     }
   ],
   "mesh": {

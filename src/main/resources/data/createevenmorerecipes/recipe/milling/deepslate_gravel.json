@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:deepslate_stones"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "createevenmorerecipes:deepslate_gravel"
+    }
+  ]
+}

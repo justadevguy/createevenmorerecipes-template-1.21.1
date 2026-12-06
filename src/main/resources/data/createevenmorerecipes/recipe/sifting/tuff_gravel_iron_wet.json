@@ -1,0 +1,49 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tuff_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "chance": 0.85
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.062
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.062
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.062
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.06
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/tin",
+      "chance": 0.05
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "chance": 0.06
+    }
+  ],
+  "processing_time": 60
+}

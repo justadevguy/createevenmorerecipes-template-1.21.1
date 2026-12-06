@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:crimsite_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 2,
+      "chance": 0.35
+    }
+  ],
+  "processing_time": 72
+}

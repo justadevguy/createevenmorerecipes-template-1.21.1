@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ochrum_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.3
+    }
+  ],
+  "processing_time": 48
+}

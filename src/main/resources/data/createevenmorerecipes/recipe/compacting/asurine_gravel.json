@@ -11,7 +11,13 @@
       "item": "minecraft:flint"
     },
     {
-      "item": "minecraft:clay_ball"
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:flint"
     },
     {
       "item": "minecraft:clay_ball"
@@ -23,7 +29,16 @@
       "item": "minecraft:clay_ball"
     },
     {
-      "item": "minecraft:green_dye"
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:blue_dye"
     },
     {
       "type": "neoforge:single",
@@ -33,7 +48,8 @@
   ],
   "results": [
     {
-      "id": "create:veridium"
+      "id": "createevenmorerecipes:asurine_gravel",
+      "count": 2
     }
   ]
 }

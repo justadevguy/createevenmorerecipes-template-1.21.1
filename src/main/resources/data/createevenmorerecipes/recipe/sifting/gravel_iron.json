@@ -48,6 +48,18 @@
     {
       "id": "minecraft:short_grass",
       "chance": 0.1
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.08
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.03
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.03
     }
   ],
   "processing_time": 60

@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:calcite_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.18
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.12
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.045
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/aluminum",
+      "chance": 0.06
+    }
+  ],
+  "processing_time": 40
+}
