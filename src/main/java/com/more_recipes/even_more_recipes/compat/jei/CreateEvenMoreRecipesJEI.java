@@ -160,6 +160,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Fabrication: Stamping Press, Extruder, Gear Hobber, Die Caster
         FabricationJEI.addCategories(categories);
         HardwareJEI.addCategories(categories);
+        // Foundry F7: Bessemer Converter
+        categories.add(ConvertingCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

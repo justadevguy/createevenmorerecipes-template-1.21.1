@@ -18,6 +18,7 @@
     "createevenmorerecipes:firebrick_wall",
     "createevenmorerecipes:compressed_firebricks",
     "createevenmorerecipes:coke_firebox",
-    "createevenmorerecipes:hot_blast_stove"
+    "createevenmorerecipes:hot_blast_stove",
+    "createevenmorerecipes:bessemer_converter"
   ]
 }

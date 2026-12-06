@@ -34,6 +34,7 @@ public final class Foundry {
         // F6 Hot Blast Stove
         HotBlastStoves.init();
         // F7 Bessemer Converter
+        com.more_recipes.even_more_recipes.foundry.bessemer.BessemerConverters.init();
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
         // F10 Pyrometer
@@ -75,6 +76,7 @@ public final class Foundry {
         // F6 Hot Blast Stove
         HotBlastStoves.registerCapabilities(event);
         // F7 Bessemer Converter
+        com.more_recipes.even_more_recipes.foundry.bessemer.BessemerConverters.registerCapabilities(event);
         // F8 Sand Caster
     }
 
@@ -91,6 +93,7 @@ public final class Foundry {
         // F6 Hot Blast Stove
         items.addAll(HotBlastStoves.tabItems());
         // F7 Bessemer Converter
+        items.addAll(com.more_recipes.even_more_recipes.foundry.bessemer.BessemerConverters.tabItems());
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
         // F10 Pyrometer
