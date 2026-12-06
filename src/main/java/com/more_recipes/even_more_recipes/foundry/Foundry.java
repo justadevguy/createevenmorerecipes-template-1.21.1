@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.foundry;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.foundry.stove.HotBlastStoves;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -30,6 +32,7 @@ public final class Foundry {
         // F4 Decor, Skillet, Slag
         // F5 Blast Furnace
         // F6 Hot Blast Stove
+        HotBlastStoves.init();
         // F7 Bessemer Converter
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
@@ -70,6 +73,7 @@ public final class Foundry {
         com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.registerCapabilities(event);
         // F5 Blast Furnace
         // F6 Hot Blast Stove
+        HotBlastStoves.registerCapabilities(event);
         // F7 Bessemer Converter
         // F8 Sand Caster
     }
@@ -85,6 +89,7 @@ public final class Foundry {
         // F4 Decor, Skillet, Slag
         // F5 Blast Furnace
         // F6 Hot Blast Stove
+        items.addAll(HotBlastStoves.tabItems());
         // F7 Bessemer Converter
         // F8 Sand Caster
         // F9 Hardware, Casing, Dies
