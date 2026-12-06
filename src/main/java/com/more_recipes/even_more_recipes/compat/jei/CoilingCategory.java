@@ -40,13 +40,16 @@ public class CoilingCategory extends CreateRecipeCategory<CoilingRecipe> {
             .addTypedRecipes(CoilWinders.COILING)
             .catalyst(CoilWinders.COIL_WINDER.block()::get)
             .catalyst(CoilWinders.COMPRESSED_COIL_WINDER.block()::get)
+            .catalyst(CoilWinders.PARALLEL_COIL_WINDER.block()::get)
+            .catalyst(CoilWinders.ROUTED_COIL_WINDER.block()::get)
             .itemIcon(CoilWinders.COIL_WINDER.block().get())
             .emptyBackground(178, 100)
             .build(FabricationJEI.id("coiling"), CoilingCategory::new);
     }
 
     static void registerInfo(IRecipeRegistration registration) {
-        registration.addItemStackInfo(List.of(CoilWinders.COIL_WINDER.stack(), CoilWinders.COMPRESSED_COIL_WINDER.stack()),
+        registration.addItemStackInfo(List.of(CoilWinders.COIL_WINDER.stack(), CoilWinders.COMPRESSED_COIL_WINDER.stack(),
+            CoilWinders.PARALLEL_COIL_WINDER.stack(), CoilWinders.ROUTED_COIL_WINDER.stack()),
             Component.translatable("createevenmorerecipes.info.hardware.coil_winder"));
     }
 

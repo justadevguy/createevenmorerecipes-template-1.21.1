@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/parallel_coil_winder/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/parallel_coil_winder/block",
+      "y": 90
+    }
+  }
+}
