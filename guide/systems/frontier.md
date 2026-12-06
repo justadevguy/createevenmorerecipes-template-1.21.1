@@ -206,3 +206,4 @@ A third Item Vacuum tier: `galvanized_item_vacuum`. Replace the vacuum's `brass`
 
 ### FR21 Ponder and Advancements - planned
 Ponder scenes for the machines, the advancement tree tidied (andesite -> copper -> zinc -> brass branches), `guide/systems/progression.md` (a Stage 1.5 section), CLAUDE.md row, `thermal.md` gate list (the four Compressed machines contain a Thermal Mechanism already).
+- Ponder (Zinc and Brass group, `frontier/ponder/scenes/ZincBrassScenes.java`, structures `tools/ponder/frontier_zinc_brass.py`): `frontier/galvanizing_vat`, `frontier/galvanized_fluids`, `frontier/glassworks` (with Compressed), `frontier/brass_lathe`.
