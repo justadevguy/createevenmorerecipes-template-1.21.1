@@ -1,6 +1,6 @@
 """Ponder structures of the Frontier update's Andesite scenes (read by tools/gen_ponder_structures.py).
 
-Andesite Mechanism line, Jaw Crusher, Debarker, Tanning Vat, Pottery Kiln. Scenes: frontier/ponder/scenes/AndesiteScenes.
+Andesite Mechanism line, Jaw Crusher, Debarker, Tanning Vat, Pottery Kiln, Horse Gin. Scenes: frontier/ponder/scenes/AndesiteScenes.
 Structure names carry the `frontier/` folder, so the files are `ponder/frontier/<name>.nbt`. Every structure is a square
 plate (the scenes call configureBasePlate with its size) and a Workshop-base machine stands on a creative motor set into
 the base plate, shaft from below, like the Sifter's.
@@ -86,4 +86,13 @@ def pottery_kiln():
     return s
 
 
-STRUCTURES = [andesite_mechanism, jaw_crusher, debarking, tanning_vat, pottery_kiln]
+def horse_gin():
+    """The Horse Gin in the middle of a 9x9 plate (room for the animal's 3 block circle), with a shaft out of its top."""
+    s = Structure("frontier/horse_gin", 9, 4, 9)
+    s.put(4, 1, 4, ours("horse_gin"))
+    s.put(4, 2, 4, "create:shaft", axis="y")
+    s.put(4, 3, 4, "create:shaft", axis="y")
+    return s
+
+
+STRUCTURES = [andesite_mechanism, jaw_crusher, debarking, tanning_vat, pottery_kiln, horse_gin]
