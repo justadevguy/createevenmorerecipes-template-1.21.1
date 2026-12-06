@@ -29,6 +29,7 @@ PONDERS = [
     (JAVA / "kinetic/ponder", "KineticPonderTags.java"),
     (JAVA / "industry/ponder", "IndustryPonderTags.java"),
     (JAVA / "workshop/ponder", "WorkshopPonderTags.java"),
+    (JAVA / "fabrication/ponder", "FabricationPonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
@@ -82,6 +83,8 @@ def tag_entries():
 
 
 def tag_entries_of(path):
+    if not path.exists():  # a package whose tags class is not written yet still has its scenes read
+        return []
     source = path.read_text(encoding="utf-8")
     ids = dict(TAG_ID.findall(source))
     entries = []
