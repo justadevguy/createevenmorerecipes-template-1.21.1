@@ -39,6 +39,7 @@ public final class FrontierClient {
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
+        com.more_recipes.even_more_recipes.frontier.lathe.client.LatheClient.init(modEventBus);
         // FR16 Storm Collector
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor

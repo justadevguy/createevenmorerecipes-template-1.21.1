@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_acacia_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:acacia_sign",
+      "count": 2
+    },
+    {
+      "id": "minecraft:acacia_sign",
+      "chance": 0.75
+    }
+  ],
+  "processing_time": 80
+}

@@ -52,6 +52,7 @@ public final class Frontier {
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
+        com.more_recipes.even_more_recipes.frontier.lathe.Lathes.init();
         // FR16 Storm Collector
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
@@ -112,6 +113,7 @@ public final class Frontier {
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
+        com.more_recipes.even_more_recipes.frontier.lathe.Lathes.commonSetup();
         // FR16 Storm Collector
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
@@ -142,6 +144,7 @@ public final class Frontier {
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
+        com.more_recipes.even_more_recipes.frontier.lathe.Lathes.registerCapabilities(event);
         // FR16 Storm Collector
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor
@@ -176,6 +179,7 @@ public final class Frontier {
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
         // FR15 Brass Lathe
+        items.addAll(com.more_recipes.even_more_recipes.frontier.lathe.Lathes.tabItems());
         // FR16 Storm Collector
         // FR17 Catwalks
         // FR18 Andesite Alloy Decor

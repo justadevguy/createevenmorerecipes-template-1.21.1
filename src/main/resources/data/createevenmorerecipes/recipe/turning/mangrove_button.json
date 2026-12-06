@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mangrove_button"
+    },
+    {
+      "id": "minecraft:mangrove_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

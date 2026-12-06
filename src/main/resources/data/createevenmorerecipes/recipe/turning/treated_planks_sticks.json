@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:treated_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 3
+    }
+  ],
+  "processing_time": 40
+}

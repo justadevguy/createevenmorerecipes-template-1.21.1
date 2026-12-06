@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bamboo_button"
+    },
+    {
+      "id": "minecraft:bamboo_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

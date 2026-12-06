@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:acacia_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:acacia_button"
+    },
+    {
+      "id": "minecraft:acacia_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

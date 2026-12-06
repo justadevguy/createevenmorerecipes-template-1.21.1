@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_bamboo_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bamboo_fence_gate",
+      "chance": 0.75
+    }
+  ],
+  "processing_time": 80
+}

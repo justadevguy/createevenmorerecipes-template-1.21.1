@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cherry_button"
+    },
+    {
+      "id": "minecraft:cherry_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

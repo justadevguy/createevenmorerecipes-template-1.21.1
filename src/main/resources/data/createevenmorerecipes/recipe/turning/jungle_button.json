@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:jungle_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:jungle_button"
+    },
+    {
+      "id": "minecraft:jungle_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

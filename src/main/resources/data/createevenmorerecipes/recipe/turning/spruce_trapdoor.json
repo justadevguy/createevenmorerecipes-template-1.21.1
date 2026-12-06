@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_spruce_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:spruce_trapdoor",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

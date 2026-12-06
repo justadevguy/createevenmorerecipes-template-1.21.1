@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_bamboo_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bamboo_trapdoor"
+    }
+  ],
+  "processing_time": 60
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_warped_stem"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:warped_fence_gate"
+    },
+    {
+      "id": "minecraft:warped_fence_gate",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 80
+}

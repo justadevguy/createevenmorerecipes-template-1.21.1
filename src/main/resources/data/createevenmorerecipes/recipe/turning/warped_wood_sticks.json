@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_warped_hyphae"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 12
+    }
+  ],
+  "processing_time": 40
+}

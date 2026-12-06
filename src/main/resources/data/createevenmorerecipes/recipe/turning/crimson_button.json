@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:crimson_planks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:crimson_button"
+    },
+    {
+      "id": "minecraft:crimson_button",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 40
+}

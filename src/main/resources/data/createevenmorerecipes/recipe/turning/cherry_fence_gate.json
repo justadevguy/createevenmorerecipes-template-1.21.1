@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:turning",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_cherry_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cherry_fence_gate"
+    },
+    {
+      "id": "minecraft:cherry_fence_gate",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 80
+}
