@@ -211,6 +211,11 @@ public class GearHobberBlockEntity extends WorkshopMachineBlockEntity<HobbingRec
         return canInsert(HOB_SLOT, stack) || canInsert(0, stack);
     }
 
+    /** The product filter on top (empty when none). */
+    public ItemStack filter() {
+        return filtering == null ? ItemStack.EMPTY : filtering.getFilter();
+    }
+
     public boolean hasHob() {
         return !inputInv.getStackInSlot(HOB_SLOT).isEmpty();
     }

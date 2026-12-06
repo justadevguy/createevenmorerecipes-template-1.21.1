@@ -2,12 +2,10 @@ package com.more_recipes.even_more_recipes.fabrication.caster;
 
 import java.util.List;
 
-import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
-import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.MapColor;
@@ -37,10 +35,9 @@ public final class DieCasters {
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
     public static void init() {}
 
-    /** In {@code commonSetup}'s {@code enqueueWork}: 16 SU per RPM and the Workshop machine Display Source. */
+    /** In {@code commonSetup}'s {@code enqueueWork}: 16 SU per RPM (its Display Source is bound in {@code FabricationDisplaySources}). */
     public static void commonSetup() {
         WorkshopMachines.stress(DIE_CASTER.block(), DieCasterBlockEntity.STRESS_IMPACT, false);
-        DisplaySource.BY_BLOCK.add(DIE_CASTER.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
