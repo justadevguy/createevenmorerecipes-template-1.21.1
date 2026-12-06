@@ -7,6 +7,16 @@
     "createevenmorerecipes:ochrum_gravel",
     "createevenmorerecipes:veridium_gravel",
     "createevenmorerecipes:asurine_gravel",
-    "createevenmorerecipes:crimsite_gravel"
+    "createevenmorerecipes:crimsite_gravel",
+    "createevenmorerecipes:granite_gravel",
+    "createevenmorerecipes:diorite_gravel",
+    "createevenmorerecipes:andesite_gravel",
+    "createevenmorerecipes:dripstone_gravel",
+    "createevenmorerecipes:limestone_gravel",
+    "createevenmorerecipes:scoria_gravel",
+    "createevenmorerecipes:scorchia_gravel",
+    "createevenmorerecipes:netherrack_gravel",
+    "createevenmorerecipes:basalt_gravel",
+    "createevenmorerecipes:end_stone_gravel"
   ]
 }
