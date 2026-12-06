@@ -75,6 +75,8 @@ OFFCUTS = {
     "copper": ("minecraft:copper_ingot", "createevenmorerecipes:molten_copper"),
     "gold": ("minecraft:gold_ingot", "createevenmorerecipes:molten_gold"),
     "brass": ("create:brass_ingot", None),
+    # Brittle Cast Iron (Foundry F9a): the Trip Hammer cracks Cast Iron into these (never a part), so they compact back at a loss.
+    "cast_iron": ("createevenmorerecipes:cast_iron_ingot", "createevenmorerecipes:molten_cast_iron"),
 }
 OFFCUTS_PER_INGOT = 12
 OFFCUT_MOLTEN_MB = 5

@@ -8,7 +8,8 @@ Owns (never hand-edit; a run rewrites them and deletes stale files, so `git stat
   recipe/crafting/hardware/alt/          ~80 crafting alternatives for Create and vanilla blocks (1.35x - 1.5x)
   recipe/sequenced_assembly/hardware/    cheaper alternative Mechanism routes (same transitional item as the original)
   recipe/fabricating/hardware/           cheaper alternative Mechanism Fabricator recipes
-  recipe/hammering/hardware/             Offcut -> part Trip Hammer recipes
+  recipe/hammering/hardware/             Offcut -> part Trip Hammer recipes, and the Brittle Cast Iron recipes (Cast Iron
+                                         ingot / plate -> Cast Iron Offcuts, strictly lossy)
   and any other recipe/<type>/hardware/ dir (everything in it), EXCEPT recipe/crafting/hardware/*.json, which other
   stages hand-write (Coil Winder, bearing kits, gearsets, spring loaders, nail guns, storage blocks).
 
@@ -30,6 +31,8 @@ Rules checked here (exit 1 on a violation):
     original's (precision mechanism: exempt, see the guide). Fabricator alternatives are faster, use no more fluid and
     cost no more metal (precision exempt).
   * OFFCUT RECIPES: the Offcuts put in are worth at least the parts that come out (no metal gain).
+  * BRITTLE CAST IRON: the Trip Hammer turns a Cast Iron ingot / plate into Cast Iron Offcuts, and the Offcuts that come
+    out are worth strictly less than what went in.
 """
 
 import json
@@ -296,6 +299,16 @@ shapeless(G_ROD, "elevator_pulley", "create:elevator_pulley", 1,
           {CASING_B: 1, "minecraft:dried_kelp_block": 1, SWIRE: 1, RIVET: 1},
           {CASING_B: 1, "minecraft:dried_kelp_block": 1, "#c:plates/iron": 1}, 1)
 
+# ---- 8. Cast Iron hardware (Foundry F9a: Cast Iron Flange / Gear) ------------------------------------------------------------
+CI_FLANGE, CI_GEAR = MOD + ":cast_iron_flange", MOD + ":cast_iron_gear"
+G_CI = "Cast Iron hardware (Flange / Gear)"
+shapeless(G_CI, "flanged_fluid_pipe", PIPE, 5, {"#c:plates/copper": 2, CI_FLANGE: 1}, {"#c:plates/copper": 2, "#c:ingots/copper": 1}, 4)
+shapeless(G_CI, "flanged_mechanical_pump", "create:mechanical_pump", 4, {CI_FLANGE: 1, PIPE: 2, COG: 2}, {COG: 1, PIPE: 1}, 1)
+shapeless(G_CI, "flanged_fluid_valve", "create:fluid_valve", 2, {CI_FLANGE: 1, PIPE: 1, "#c:plates/iron": 1},
+          {"#c:plates/iron": 1, PIPE: 1}, 1)
+shapeless(G_CI, "geared_chain_gearshift", "create:adjustable_chain_gearshift", 2, {CI_GEAR: 1, CASING_A: 1, REDSTONE: 1},
+          {"create:encased_chain_drive": 1, TUBE: 1}, 1)
+
 
 # ---- 2. mechanism routes -------------------------------------------------------------------------------------------------------
 def deploy(t, ing):
@@ -458,6 +471,19 @@ OFFCUTS = [  # (file, offcut item, offcut count, part, part count, strikes)
 ]
 
 
+#: Brittle Cast Iron: (file, tag, offcuts out, strikes). 1 ingot / plate = 9 nuggets; the Offcuts are 1 nugget each.
+BRITTLE = [
+    ("cast_iron_ingot_cracks", "c:ingots/cast_iron", 6, 3),
+    ("cast_iron_plate_cracks", "c:plates/cast_iron", 6, 3),
+]
+CI_OFFCUTS = MOD + ":cast_iron_offcuts"
+
+
+def brittle_json(tag_, k, time):
+    return {"type": MOD + ":hammering", "ingredients": [{"tag": tag_}], "results": [{"id": CI_OFFCUTS, "count": k}],
+            "processing_time": time}
+
+
 def offcut_json(off, n, part, k, time):
     return {"type": MOD + ":hammering", "ingredients": [{"item": off}] * n, "results": [{"id": part, "count": k}],
             "processing_time": time}
@@ -545,6 +571,15 @@ def main():
             errors.append("%s: gains metal (%s in, %s out)" % (fname, pc._fmt(put_val.total()), pc._fmt(out_val.total())))
         put("hammering/hardware/%s_from_offcuts.json" % fname, offcut_json(off, n, part, k, time))
         orows.append((off.split(":")[1], n, part.split(":")[1], k, pc._fmt(put_val.total()), pc._fmt(out_val.total())))
+
+    # brittle cast iron
+    for fname, tag_, k, time in BRITTLE:
+        put_val = pc.tag_cost(tag_)
+        out_val = pc.BASE[CI_OFFCUTS] * k
+        if out_val.total() >= put_val.total():
+            errors.append("%s: not lossy (%s in, %s out)" % (fname, pc._fmt(put_val.total()), pc._fmt(out_val.total())))
+        put("hammering/hardware/%s.json" % fname, brittle_json(tag_, k, time))
+        orows.append((tag_, 1, "cast_iron_offcuts", k, pc._fmt(put_val.total()), pc._fmt(out_val.total())))
 
     # print
     print("Alternatives: %d recipes" % len(rows))

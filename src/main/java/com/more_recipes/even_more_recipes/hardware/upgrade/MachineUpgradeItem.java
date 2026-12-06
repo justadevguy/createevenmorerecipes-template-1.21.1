@@ -9,7 +9,12 @@ import net.minecraft.world.item.Item;
 public class MachineUpgradeItem extends Item {
 
     /** Machines hold at most one upgrade of each kind (one upgrade, or two on a Compressed machine). */
-    public enum Kind { BEARING, GEARSET, LOADER }
+    public enum Kind { BEARING, GEARSET, LOADER, FLYWHEEL }
+
+    /** Flywheel: ticks the machine keeps working at its last speed once the shaft stops (5 s). */
+    public static final int FLYWHEEL_COAST_TICKS = 100;
+    /** Flywheel: ticks of continuous running that refill the stored momentum (10 s). */
+    public static final int FLYWHEEL_RECHARGE_TICKS = 200;
 
     /** Items a Loader moves per 8 ticks (pushed out; the pulling Loader pulls {@link #PULL_PER_PULSE}). */
     public static final int PULSE_TICKS = 8;

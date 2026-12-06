@@ -1,0 +1,47 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_ingot"
+    }
+  ]
+}
