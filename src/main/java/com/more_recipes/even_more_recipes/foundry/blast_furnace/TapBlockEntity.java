@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
+import com.more_recipes.even_more_recipes.foundry.FoundryFluids;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
@@ -132,13 +134,21 @@ public class TapBlockEntity extends BlastFurnacePartBlockEntity implements IHave
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
             IFluidHandler target = target();
-            return target == null ? FluidStack.EMPTY : target.drain(resource, action);
+            return tapped(target == null ? FluidStack.EMPTY : target.drain(resource, action), action);
         }
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             IFluidHandler target = target();
-            return target == null ? FluidStack.EMPTY : target.drain(maxDrain, action);
+            return tapped(target == null ? FluidStack.EMPTY : target.drain(maxDrain, action), action);
+        }
+
+        /** Fires the "tap molten Cast Iron" advancement trigger for a real drain of molten Cast Iron. */
+        private FluidStack tapped(FluidStack drained, FluidAction action) {
+            if (action.execute() && !drained.isEmpty() && level != null
+                && drained.getFluid() == FoundryFluids.MOLTEN_CAST_IRON.source().get())
+                FoundryAdvancements.TAP_MOLTEN.get().triggerNear(level, worldPosition);
+            return drained;
         }
     }
 }

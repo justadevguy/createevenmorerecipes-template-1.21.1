@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
@@ -347,6 +348,7 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
         lining = Math.max(0, lining - 1);
         progress = 0;
         pourStart = time;
+        FoundryAdvancements.BESSEMER_BLOW.get().triggerNear(level, worldPosition);
         recheck = true;
         markDirty();
         return true;

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:refractory_lining"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.reline.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.reline.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/bessemer_process",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_bessemer_reline",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

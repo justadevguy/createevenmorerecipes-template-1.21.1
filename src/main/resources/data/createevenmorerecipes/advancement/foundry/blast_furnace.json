@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blast_furnace_controller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.blast_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.blast_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/root",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_blast_furnace_formed",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

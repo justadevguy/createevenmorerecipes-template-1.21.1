@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hot_blast_stove"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.foundry.white_hot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.foundry.white_hot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:foundry/blasting",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:foundry_white_hot",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
