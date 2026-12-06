@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:distillation_segment"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_distillation_segment"
+  }
+}

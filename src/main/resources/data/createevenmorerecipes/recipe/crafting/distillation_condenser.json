@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "IPI"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "createevenmorerecipes:distillation_segment"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:distillation_condenser"
+  }
+}

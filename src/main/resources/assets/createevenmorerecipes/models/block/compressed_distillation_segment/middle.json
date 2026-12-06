@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/distillation_segment/middle",
+  "textures": {
+    "particle": "createevenmorerecipes:block/distillation/compressed_segment_side",
+    "side": "createevenmorerecipes:block/distillation/compressed_segment_side",
+    "cap": "createevenmorerecipes:block/distillation/compressed_segment_cap",
+    "top": "createevenmorerecipes:block/distillation/compressed_segment_top"
+  }
+}

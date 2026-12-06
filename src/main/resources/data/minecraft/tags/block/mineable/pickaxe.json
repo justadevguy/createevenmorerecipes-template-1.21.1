@@ -142,6 +142,10 @@
     "createevenmorerecipes:compressed_autoclave",
     "createevenmorerecipes:distillation_column",
     "createevenmorerecipes:distillation_segment",
+    "createevenmorerecipes:compressed_distillation_column",
+    "createevenmorerecipes:compressed_distillation_segment",
+    "createevenmorerecipes:distillation_condenser",
+    "createevenmorerecipes:distillation_valve",
     "createevenmorerecipes:lava_heater",
     "createevenmorerecipes:burner_controller",
     "createevenmorerecipes:thermal_fan_extension",
@@ -224,6 +228,11 @@
     "createevenmorerecipes:parallel_coil_winder",
     "createevenmorerecipes:parallel_coil_winder_lane",
     "createevenmorerecipes:routed_coil_winder",
-    "createevenmorerecipes:routed_coil_winder_lane"
+    "createevenmorerecipes:routed_coil_winder_lane",
+    "createevenmorerecipes:steel_catwalk",
+    "createevenmorerecipes:steel_catwalk_stairs",
+    "createevenmorerecipes:steel_railing",
+    "createevenmorerecipes:steel_ladder",
+    "createevenmorerecipes:steel_grating"
   ]
 }

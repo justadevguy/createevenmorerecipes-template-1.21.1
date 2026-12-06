@@ -1,10 +1,11 @@
 package com.more_recipes.even_more_recipes.industry.exchanger;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.thermal.HeatDemand;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.tiered_fluids.TieredBoiler;
@@ -25,9 +26,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -38,21 +37,18 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * The Heat Exchanger's fuel tank and burn logic (see {@link HeatExchangerBlock}). The block is KINDLED (Heated) while
- * the tank holds lava and SEETHING (Superheated) while it holds Molten Blaze. Fuel is only burnt while there is
- * work: the Basin or machine above waits for the heat it gives ({@link HeatDemand}, {@link HeatDemander}) or more,
- * or the tank above is a boiler running steam engines. Lava burns 25 mB per 60 ticks of work and leaves 1 obsidian per
- * 1000 mB; Molten Blaze burns 10 mB per 60 ticks and leaves 1 Cinder Dust per 1000 mB. The byproducts go into a
- * 9-slot extract-only buffer; when it is full they are lost (the fuel still burns).
+ * The Heat Exchanger's fuel tank and burn logic (see {@link HeatExchangerBlock}). What each fuel gives is in the
+ * {@link HeatExchangerFuel} table: the block is KINDLED (Heated) or SEETHING (Superheated) by the fuel in the tank. Fuel
+ * is only burnt while there is work: the Basin or machine above waits for the heat it gives ({@link HeatDemand},
+ * {@link HeatDemander}) or more, or the tank above is a boiler running steam engines. Each fuel burns its own mB per 60
+ * ticks of work and may leave a byproduct per so many mB (lava: 1 obsidian per 1000 mB; Molten Blaze: 1 Cinder Dust
+ * per 1000 mB). The byproducts go into a 9-slot extract-only buffer; when it is full they are lost (the fuel still
+ * burns).
  */
 public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 
     public static final int CAPACITY = 4000;
-    public static final int LAVA_DRAIN = 25;
-    public static final int BLAZE_DRAIN = 10;
     public static final int DRAIN_INTERVAL = 60;
-    /** mB of fuel burnt per byproduct item. */
-    public static final int BYPRODUCT_EVERY = 1000;
     public static final int BUFFER_SLOTS = 9;
     /** How often the work is looked up (a basin probe is not free). */
     public static final int CHECK_INTERVAL = 20;
@@ -75,8 +71,8 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
 
     private int workTicks;
     private int checkCooldown;
-    private int burnedLava;
-    private int burnedBlaze;
+    /** mB burnt towards the next byproduct, per fuel id (see {@link HeatExchangerFuel#id()}). */
+    private final Map<String, Integer> burned = new HashMap<>();
     private Work work = Work.IDLE;
 
     public HeatExchangerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -90,13 +86,9 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
         behaviours.add(tank);
     }
 
-    /** Lava and Molten Blaze are the only fuels. */
+    /** Only the fluids in the {@link HeatExchangerFuel} table are fuels. */
     public static boolean isFuel(FluidStack fluid) {
-        return fluid.is(FluidTags.LAVA) || isBlaze(fluid);
-    }
-
-    public static boolean isBlaze(FluidStack fluid) {
-        return fluid.is(Blazesteel.MOLTEN_BLAZE.source().get());
+        return HeatExchangerFuel.isFuel(fluid);
     }
 
     public SmartFluidTank fuel() {
@@ -117,9 +109,7 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
 
     /** The heat the current fuel gives. */
     private HeatLevel heatFor(FluidStack fluid) {
-        if (fluid.isEmpty())
-            return HeatLevel.NONE;
-        return isBlaze(fluid) ? HeatLevel.SEETHING : HeatLevel.KINDLED;
+        return HeatExchangerFuel.heatOf(fluid);
     }
 
     @Override
@@ -130,7 +120,8 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
 
         FluidStack fluid = fuel().getFluid();
         setHeat(heatFor(fluid));
-        if (fluid.isEmpty()) {
+        HeatExchangerFuel fuel = HeatExchangerFuel.find(fluid);
+        if (fuel == null) {
             workTicks = 0;
             checkCooldown = 0;
             setWork(Work.IDLE);
@@ -139,7 +130,7 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
 
         if (checkCooldown-- <= 0) {
             checkCooldown = CHECK_INTERVAL - 1;
-            setWork(findWork(isBlaze(fluid)));
+            setWork(findWork(fuel));
         }
         if (work != Work.MACHINE && work != Work.BOILER) {
             workTicks = 0;
@@ -147,26 +138,20 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
         }
         if (++workTicks >= DRAIN_INTERVAL) {
             workTicks = 0;
-            burn(isBlaze(fluid));
+            burn(fuel);
         }
     }
 
-    /** Burns one interval's worth of fuel and leaves the byproduct when a full 1000 mB has been burnt. */
-    private void burn(boolean blaze) {
-        FluidStack drained = fuel().drain(blaze ? BLAZE_DRAIN : LAVA_DRAIN, IFluidHandler.FluidAction.EXECUTE);
-        int amount = drained.getAmount();
-        if (blaze) {
-            burnedBlaze += amount;
-            while (burnedBlaze >= BYPRODUCT_EVERY) {
-                burnedBlaze -= BYPRODUCT_EVERY;
-                leave(new ItemStack(Blazesteel.CINDER_DUST.get()));
+    /** Burns one interval's worth of fuel and leaves the byproduct when a full {@code perByproduct} mB has been burnt. */
+    private void burn(HeatExchangerFuel fuel) {
+        FluidStack drained = fuel().drain(fuel.drain(), IFluidHandler.FluidAction.EXECUTE);
+        if (fuel.byproduct() != null) {
+            int total = burned.merge(fuel.id(), drained.getAmount(), Integer::sum);
+            while (total >= fuel.perByproduct()) {
+                total -= fuel.perByproduct();
+                leave(new ItemStack(fuel.byproduct().get()));
             }
-        } else {
-            burnedLava += amount;
-            while (burnedLava >= BYPRODUCT_EVERY) {
-                burnedLava -= BYPRODUCT_EVERY;
-                leave(new ItemStack(Items.OBSIDIAN));
-            }
+            burned.put(fuel.id(), total);
         }
         setChanged();
     }
@@ -176,7 +161,7 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
         ItemHandlerHelper.insertItemStacked(outputInv, stack, false);
     }
 
-    private Work findWork(boolean blaze) {
+    private Work findWork(HeatExchangerFuel fuel) {
         // A boiler above with engines to run.
         if (level.getBlockEntity(worldPosition.above()) instanceof FluidTankBlockEntity tankAbove) {
             FluidTankBlockEntity controller = tankAbove.getControllerBE();
@@ -195,9 +180,8 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
             demand = HeatDemand.required(level, worldPosition);
         if (demand == HeatCondition.NONE)
             return Work.IDLE;
-        // Lava serves Heated; Molten Blaze serves Heated and Superheated.
-        boolean served = demand == HeatCondition.HEATED || (blaze && demand == HeatCondition.SUPERHEATED);
-        return served ? Work.MACHINE : Work.BLOCKED;
+        // A Heated fuel serves Heated; a Superheated fuel serves Heated and Superheated; nothing serves Ultra.
+        return fuel.serves(demand) ? Work.MACHINE : Work.BLOCKED;
     }
 
     private void setWork(Work newWork) {
@@ -230,8 +214,9 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.putInt("WorkTicks", workTicks);
-        compound.putInt("BurnedLava", burnedLava);
-        compound.putInt("BurnedBlaze", burnedBlaze);
+        CompoundTag burnedTag = new CompoundTag();
+        burned.forEach(burnedTag::putInt);
+        compound.put("Burned", burnedTag);
         compound.put("Items", outputInv.serializeNBT(registries));
         if (clientPacket)
             compound.putInt("Work", work.ordinal());
@@ -241,8 +226,15 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         workTicks = compound.getInt("WorkTicks");
-        burnedLava = compound.getInt("BurnedLava");
-        burnedBlaze = compound.getInt("BurnedBlaze");
+        burned.clear();
+        CompoundTag burnedTag = compound.getCompound("Burned");
+        for (String key : burnedTag.getAllKeys())
+            burned.put(key, burnedTag.getInt(key));
+        // Worlds saved before the fuel table kept two counters.
+        if (compound.contains("BurnedLava"))
+            burned.put("lava", compound.getInt("BurnedLava"));
+        if (compound.contains("BurnedBlaze"))
+            burned.put("molten_blaze", compound.getInt("BurnedBlaze"));
         outputInv.deserializeNBT(registries, compound.getCompound("Items"));
         if (clientPacket)
             work = Work.values()[Math.min(compound.getInt("Work"), Work.values().length - 1)];

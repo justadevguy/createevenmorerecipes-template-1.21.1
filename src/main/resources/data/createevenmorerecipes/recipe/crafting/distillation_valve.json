@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " V ",
+    "SGS",
+    " P "
+  ],
+  "key": {
+    "V": {
+      "item": "createevenmorerecipes:steel_fluid_valve"
+    },
+    "G": {
+      "item": "createevenmorerecipes:distillation_segment"
+    },
+    "P": {
+      "item": "create:mechanical_pump"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:distillation_valve"
+  }
+}

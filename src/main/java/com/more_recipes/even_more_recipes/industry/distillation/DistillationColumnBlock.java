@@ -4,6 +4,7 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +19,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Distillation Column's base: a full block that reads the heat below it and holds the input tank and the item
- * buffer ({@link DistillationColumnBlockEntity}). Segments stack on top. An empty-handed click takes the item results.
+ * buffer ({@link DistillationColumnBlockEntity}). Segments (up to 8 levels) stack on top. An empty-handed click takes
+ * the item results. The comparator output is the input tank's fill.
  */
 public class DistillationColumnBlock extends Block implements IBE<DistillationColumnBlockEntity>, IWrenchable {
 
@@ -51,6 +53,24 @@ public class DistillationColumnBlock extends Block implements IBE<DistillationCo
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
         if (!level.isClientSide)
             withBlockEntityDo(level, pos, DistillationColumnBlockEntity::requestScan);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    /** The comparator reads the input tank's fill. */
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof DistillationColumnBlockEntity column ? fillSignal(column.input) : 0;
+    }
+
+    /** A comparator signal for a tank: 0 when empty, otherwise 1 to 15 by fill. */
+    static int fillSignal(FluidTank tank) {
+        if (tank.isEmpty() || tank.getCapacity() <= 0)
+            return 0;
+        return 1 + (int) ((long) tank.getFluidAmount() * 14 / tank.getCapacity());
     }
 
     @Override

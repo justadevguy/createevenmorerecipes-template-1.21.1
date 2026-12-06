@@ -69,10 +69,15 @@ public final class Industry {
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         com.more_recipes.even_more_recipes.industry.distillation.Distillation.init();
+        com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.init();
+        com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers.init();
+        com.more_recipes.even_more_recipes.industry.distillation.valve.DrawOffValves.init();
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.init();
         Asphalts.init();
+        com.more_recipes.even_more_recipes.industry.paraffin.Paraffin.init();
+        com.more_recipes.even_more_recipes.industry.decor.SteelDecor.init();
 
         // Stage 4: Salvager, Enchantment Extractor
         com.more_recipes.even_more_recipes.industry.salvager.Salvagers.init();
@@ -112,6 +117,7 @@ public final class Industry {
         com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels.commonSetup();
         DisplaySource.BY_BLOCK.add(
             com.more_recipes.even_more_recipes.industry.distillation.Distillation.COLUMN.get(), DISTILLATION_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.COLUMN.get(), DISTILLATION_DISPLAY_SOURCE.get());
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.commonSetup();
@@ -133,6 +139,9 @@ public final class Industry {
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         com.more_recipes.even_more_recipes.industry.distillation.Distillation.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry.distillation.valve.DrawOffValves.registerCapabilities(event);
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         Chillers.registerCapabilities(event);
@@ -159,10 +168,15 @@ public final class Industry {
 
         // Stage 2: Distillation Column, fuels, boiler and engine boosts
         items.addAll(com.more_recipes.even_more_recipes.industry.distillation.Distillation.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.distillation.condenser.Condensers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.distillation.valve.DrawOffValves.tabItems());
 
         // Stage 3: Cryo Chiller, Bulk Freezing, Asphalt
         items.addAll(Chillers.tabItems());
         items.addAll(Asphalts.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.paraffin.Paraffin.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.industry.decor.SteelDecor.tabItems());
 
         // Stage 4: Salvager, Enchantment Extractor
         items.addAll(com.more_recipes.even_more_recipes.industry.salvager.Salvagers.tabItems());

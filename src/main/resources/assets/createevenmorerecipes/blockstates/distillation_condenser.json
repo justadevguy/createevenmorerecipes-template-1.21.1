@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shape=single": {
+      "model": "createevenmorerecipes:block/distillation_condenser/single"
+    },
+    "shape=bottom": {
+      "model": "createevenmorerecipes:block/distillation_condenser/bottom"
+    },
+    "shape=middle": {
+      "model": "createevenmorerecipes:block/distillation_condenser/middle"
+    },
+    "shape=top": {
+      "model": "createevenmorerecipes:block/distillation_condenser/top"
+    }
+  }
+}

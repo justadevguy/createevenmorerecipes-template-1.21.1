@@ -23,6 +23,9 @@ public final class IndustryPonderScenes {
             .addStoryBoard("steel_crucible", IndustryScenes::steelCrucible, tag);
         helper.forComponents(id("distillation_column"), id("distillation_segment"), id("flare_stack"))
             .addStoryBoard("distillation_column", IndustryScenes::distillationColumn, tag);
+        helper.forComponents(id("distillation_condenser"), id("distillation_valve"),
+                id("compressed_distillation_column"), id("compressed_distillation_segment"))
+            .addStoryBoard("distillation_advanced", IndustryScenes::distillationAdvanced, tag);
         helper.forComponents(id("cryo_chiller"), id("red_hot_steel_sheet"), id("hardened_steel_sheet"))
             .addStoryBoard("hardened_steel", IndustryScenes::hardenedSteel, tag);
         helper.forComponents(id("salvager"), id("compressed_salvager"), id("enchantment_extractor"))

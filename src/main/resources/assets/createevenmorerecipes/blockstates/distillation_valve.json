@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,shape=single": {
+      "model": "createevenmorerecipes:block/distillation_valve/single"
+    },
+    "facing=east,shape=single": {
+      "model": "createevenmorerecipes:block/distillation_valve/single",
+      "y": 90
+    },
+    "facing=south,shape=single": {
+      "model": "createevenmorerecipes:block/distillation_valve/single",
+      "y": 180
+    },
+    "facing=west,shape=single": {
+      "model": "createevenmorerecipes:block/distillation_valve/single",
+      "y": 270
+    },
+    "facing=north,shape=bottom": {
+      "model": "createevenmorerecipes:block/distillation_valve/bottom"
+    },
+    "facing=east,shape=bottom": {
+      "model": "createevenmorerecipes:block/distillation_valve/bottom",
+      "y": 90
+    },
+    "facing=south,shape=bottom": {
+      "model": "createevenmorerecipes:block/distillation_valve/bottom",
+      "y": 180
+    },
+    "facing=west,shape=bottom": {
+      "model": "createevenmorerecipes:block/distillation_valve/bottom",
+      "y": 270
+    },
+    "facing=north,shape=middle": {
+      "model": "createevenmorerecipes:block/distillation_valve/middle"
+    },
+    "facing=east,shape=middle": {
+      "model": "createevenmorerecipes:block/distillation_valve/middle",
+      "y": 90
+    },
+    "facing=south,shape=middle": {
+      "model": "createevenmorerecipes:block/distillation_valve/middle",
+      "y": 180
+    },
+    "facing=west,shape=middle": {
+      "model": "createevenmorerecipes:block/distillation_valve/middle",
+      "y": 270
+    },
+    "facing=north,shape=top": {
+      "model": "createevenmorerecipes:block/distillation_valve/top"
+    },
+    "facing=east,shape=top": {
+      "model": "createevenmorerecipes:block/distillation_valve/top",
+      "y": 90
+    },
+    "facing=south,shape=top": {
+      "model": "createevenmorerecipes:block/distillation_valve/top",
+      "y": 180
+    },
+    "facing=west,shape=top": {
+      "model": "createevenmorerecipes:block/distillation_valve/top",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "ultra": true,
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:naphtha",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    { "id": "createevenmorerecipes:tar", "amount": 100 },
+    { "id": "createevenmorerecipes:fuel_gas", "amount": 800 }
+  ],
+  "levels": [1, 8]
+}

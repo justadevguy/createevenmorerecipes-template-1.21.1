@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shape=single": {
+      "model": "createevenmorerecipes:block/compressed_distillation_segment/single"
+    },
+    "shape=bottom": {
+      "model": "createevenmorerecipes:block/compressed_distillation_segment/bottom"
+    },
+    "shape=middle": {
+      "model": "createevenmorerecipes:block/compressed_distillation_segment/middle"
+    },
+    "shape=top": {
+      "model": "createevenmorerecipes:block/compressed_distillation_segment/top"
+    }
+  }
+}

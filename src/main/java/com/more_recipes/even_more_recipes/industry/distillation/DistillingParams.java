@@ -1,0 +1,88 @@
+package com.more_recipes.even_more_recipes.industry.distillation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+
+/**
+ * Create's processing recipe parameters plus the Distillation Column's extra optional fields (same pattern as
+ * {@code AutoclaveParams}):
+ * <ul>
+ * <li>{@code "levels"}: one tower level (1 to {@value DistillingRecipe#MAX_LEVELS}) per FLUID result, in order and
+ * strictly increasing. Absent: result i condenses at level i + 1.</li>
+ * <li>{@code "item_levels"}: one value per ITEM result: 0 (always produced) or the number of levels the tower needs
+ * before that item is produced. Absent: all 0.</li>
+ * <li>{@code "ultra"}: the recipe needs an Ultra-heated Extreme Blaze Burner (shown as superheated).</li>
+ * </ul>
+ */
+public class DistillingParams extends ProcessingRecipeParams {
+
+    /** The three extra fields as one map codec, so they pair up with Create's own. */
+    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra) {
+
+        static final MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            Codec.INT.listOf().optionalFieldOf("levels", List.of()).forGetter(Extras::levels),
+            Codec.INT.listOf().optionalFieldOf("item_levels", List.of()).forGetter(Extras::itemLevels),
+            Codec.BOOL.optionalFieldOf("ultra", false).forGetter(Extras::ultra)
+        ).apply(i, Extras::new));
+    }
+
+    /** Create's fields (read by its own codec, which ignores keys it doesn't know) and the optional extras. */
+    public static final MapCodec<DistillingParams> CODEC = Codec.mapPair(
+            ProcessingRecipeParams.codec(DistillingParams::new), Extras.CODEC)
+        .xmap(pair -> {
+            DistillingParams params = pair.getFirst();
+            params.levels = List.copyOf(pair.getSecond().levels());
+            params.itemLevels = List.copyOf(pair.getSecond().itemLevels());
+            params.ultra = pair.getSecond().ultra();
+            return params;
+        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra)));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, DistillingParams> STREAM_CODEC =
+        ProcessingRecipeParams.streamCodec(DistillingParams::new);
+
+    /** One level per fluid result, or empty (result i -> level i + 1). */
+    public List<Integer> levels = List.of();
+    /** One level requirement per item result (0 = always), or empty (all 0). */
+    public List<Integer> itemLevels = List.of();
+    /** True if the recipe needs an Ultra-heated Extreme Blaze Burner. */
+    public boolean ultra;
+
+    @Override
+    protected void encode(RegistryFriendlyByteBuf buffer) {
+        super.encode(buffer);
+        writeInts(buffer, levels);
+        writeInts(buffer, itemLevels);
+        buffer.writeBoolean(ultra);
+    }
+
+    @Override
+    protected void decode(RegistryFriendlyByteBuf buffer) {
+        super.decode(buffer);
+        levels = readInts(buffer);
+        itemLevels = readInts(buffer);
+        ultra = buffer.readBoolean();
+    }
+
+    private static void writeInts(RegistryFriendlyByteBuf buffer, List<Integer> values) {
+        buffer.writeVarInt(values.size());
+        for (int value : values)
+            buffer.writeVarInt(value);
+    }
+
+    private static List<Integer> readInts(RegistryFriendlyByteBuf buffer) {
+        int size = buffer.readVarInt();
+        List<Integer> values = new ArrayList<>(size);
+        for (int i = 0; i < size; i++)
+            values.add(buffer.readVarInt());
+        return List.copyOf(values);
+    }
+}

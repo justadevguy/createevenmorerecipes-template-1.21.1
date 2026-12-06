@@ -33,6 +33,7 @@
     "createevenmorerecipes:hardened_steel_gear_crate",
     "createevenmorerecipes:brass_gear_crate",
     "createevenmorerecipes:iron_spring_crate",
-    "createevenmorerecipes:steel_spring_crate"
+    "createevenmorerecipes:steel_spring_crate",
+    "createevenmorerecipes:paraffin_block"
   ]
 }

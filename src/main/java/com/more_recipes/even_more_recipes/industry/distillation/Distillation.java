@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Industry stage 2: the Distillation Column (a base/controller and 1-3 stackable segments, see
+ * Industry stage 2: the Distillation Column (a base/controller and 1-8 stackable levels, see
  * {@link DistillationColumnBlockEntity}) and its recipe type {@code createevenmorerecipes:distilling}
  * ({@link DistillingRecipe}, recipes in {@code recipe/distilling/}). Hooked into {@code Industry} with one line per
  * method.
@@ -30,7 +30,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Distillation {
 
     /** The recipe type (registered on the Workshop's recipe registers, which the mod constructor binds). */
-    public static final WorkshopRecipeType DISTILLING = WorkshopRecipeType.create("distilling", DistillingRecipe::new);
+    public static final WorkshopRecipeType DISTILLING = WorkshopRecipeType.create("distilling", DistillingRecipe.Serializer::new);
 
     public static final DeferredBlock<DistillationColumnBlock> COLUMN = CreateEvenMoreRecipes.BLOCKS.registerBlock(
         "distillation_column", DistillationColumnBlock::new, properties());
@@ -50,9 +50,15 @@ public final class Distillation {
 
     public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS =
         DeferredRegister.create(Registries.TRIGGER_TYPE, CreateEvenMoreRecipes.MODID);
-    /** {@code industry/full_column}: a 4-tall column finished a run that produced its level-3 output. */
+    /** {@code industry/full_column}: a run put a fraction into level 8 ({@link DistillingRecipe#MAX_LEVELS}), the top of a full tower. */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> FULL_COLUMN_TRIGGER =
         TRIGGERS.register("distillation_full_column", PlayerTrigger::new);
+    /** {@code distillation_cracking}: a column finished a run of a cracking recipe (Ultra heat or a superheated requirement). */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CRACKING_TRIGGER =
+        TRIGGERS.register("distillation_cracking", PlayerTrigger::new);
+    /** {@code distillation_max_reflux}: a column finished a run with {@link DistillationColumnBlockEntity#MAX_REFLUX_LEVELS} or more spare levels. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> MAX_REFLUX_TRIGGER =
+        TRIGGERS.register("distillation_max_reflux", PlayerTrigger::new);
     /** {@code industry/cool_running}: a Combustion Engine started running on Coolant (fired by the engine). */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> COOL_RUNNING_TRIGGER =
         TRIGGERS.register("combustion_coolant", PlayerTrigger::new);

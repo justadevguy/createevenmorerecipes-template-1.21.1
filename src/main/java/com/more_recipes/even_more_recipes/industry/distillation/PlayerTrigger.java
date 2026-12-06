@@ -14,9 +14,9 @@ import net.minecraft.world.phys.AABB;
 
 /**
  * An advancement trigger with no conditions of its own (only the optional {@code player} predicate), fired by a
- * machine for the players near it: {@code createevenmorerecipes:distillation_full_column} (a 4-tall Distillation
- * Column produced a level-3 output) and {@code createevenmorerecipes:combustion_coolant} (a Combustion Engine runs
- * on Coolant).
+ * machine for the players near it: {@code createevenmorerecipes:distillation_full_column} (a Distillation Column
+ * produced a level-8 output), {@code distillation_cracking}, {@code distillation_max_reflux} and
+ * {@code createevenmorerecipes:combustion_coolant} (a Combustion Engine runs on Coolant).
  */
 public class PlayerTrigger extends SimpleCriterionTrigger<PlayerTrigger.TriggerInstance> {
 
