@@ -140,7 +140,7 @@ public class CokeOvenValveBlockEntity extends BlockEntity implements BellowsTarg
 
         @Override
         public int getTanks() {
-            return 2;
+            return 3;
         }
 
         @Override

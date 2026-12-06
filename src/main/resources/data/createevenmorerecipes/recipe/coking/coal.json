@@ -12,6 +12,10 @@
     {
       "id": "createevenmorerecipes:creosote",
       "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:coke_oven_gas",
+      "amount": 100
     }
   ],
   "processing_time": 600
