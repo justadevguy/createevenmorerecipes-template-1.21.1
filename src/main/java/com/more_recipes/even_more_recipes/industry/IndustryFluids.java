@@ -23,10 +23,19 @@ public final class IndustryFluids {
     /** Ethanol: distilled from fermented plant matter. Pale, faintly yellow. */
     public static final OreProcessing.Slurry ETHANOL = OreProcessing.slurry("ethanol", 0xFFF3EEC4, false);
 
+    /** Fuel Oil: the heavy fuel fraction of the Distillation update. Dark brown. */
+    public static final OreProcessing.Slurry FUEL_OIL = OreProcessing.slurry("fuel_oil", 0xFF3B2414, false);
+    /** Kerosene: a clean, strong liquid fuel. Pale blue-white. */
+    public static final OreProcessing.Slurry KEROSENE = OreProcessing.slurry("kerosene", 0xFFD8EEF2, false);
+    /** Fuel Gas: the lightest fraction, burnt as a gas. Pale lavender grey. */
+    public static final OreProcessing.Slurry FUEL_GAS = OreProcessing.slurry("fuel_gas", 0xFFB9B3D6, false);
+    /** Glycerin: a byproduct that makes Coolant with Distilled Water. Cream. */
+    public static final OreProcessing.Slurry GLYCERIN = OreProcessing.slurry("glycerin", 0xFFF4F0DC, false);
+
     private IndustryFluids() {}
 
     public static List<OreProcessing.Slurry> all() {
-        return List.of(COOLANT, DISTILLED_WATER, TAR, NAPHTHA, ETHANOL);
+        return List.of(COOLANT, DISTILLED_WATER, TAR, NAPHTHA, ETHANOL, FUEL_OIL, KEROSENE, FUEL_GAS, GLYCERIN);
     }
 
     /** Loading the class registers the fluids (on OreProcessing's registers, which the mod constructor binds). */

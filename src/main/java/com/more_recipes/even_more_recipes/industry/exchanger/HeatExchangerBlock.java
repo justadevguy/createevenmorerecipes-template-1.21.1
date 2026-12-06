@@ -24,10 +24,12 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * A heater for basins, machines and boilers that burns lava or Molten Blaze piped (or poured) into it. Like the Lava
+ * A heater for basins, machines and boilers that burns a fuel from the {@link HeatExchangerFuel} table (lava,
+ * Molten Blaze, Fuel Oil, Fuel Gas) piped (or poured) into it. Like the Lava
  * Heater it reuses Create's {@link BlazeBurnerBlock#HEAT_LEVEL} property, because Create's basins (and our Autoclave
  * and Crucible) read the heat of the block below through it: {@link HeatLevel#NONE} with no fuel,
- * {@link HeatLevel#KINDLED} (Heated) on lava and {@link HeatLevel#SEETHING} (Superheated) on Molten Blaze.
+ * {@link HeatLevel#KINDLED} (Heated) on a Heated fuel and {@link HeatLevel#SEETHING} (Superheated) on a
+ * Superheated one.
  */
 public class HeatExchangerBlock extends Block implements IBE<HeatExchangerBlockEntity> {
 

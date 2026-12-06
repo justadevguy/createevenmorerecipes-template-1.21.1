@@ -40,7 +40,7 @@ public final class HeatExchangers {
     /** Called from the mod constructor: loading the class adds the block, item and block entity. */
     public static void init() {}
 
-    /** In {@code commonSetup}'s {@code enqueueWork}: a boiler counts lava as 1 and Molten Blaze as 2 heat. */
+    /** In {@code commonSetup}'s {@code enqueueWork}: a boiler counts a Heated fuel (lava) as 1 and a Superheated one (Molten Blaze) as 2 heat. */
     public static void commonSetup() {
         BoilerHeater.REGISTRY.register(HEAT_EXCHANGER.get(), (level, pos, state) -> {
             HeatLevel heat = state.getValue(BlazeBurnerBlock.HEAT_LEVEL);
@@ -49,7 +49,7 @@ public final class HeatExchangers {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        // Fuel: fill only, lava and Molten Blaze only (the tank's validator). Items: take only.
+        // Fuel: fill only, only fuels of the HeatExchangerFuel table (the tank's validator). Items: take only.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HEAT_EXCHANGER_BE.get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HEAT_EXCHANGER_BE.get(), (be, side) -> be.itemHandler());
     }
