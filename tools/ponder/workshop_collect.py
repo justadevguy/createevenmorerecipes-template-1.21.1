@@ -1,10 +1,10 @@
 """Ponder structures of the Workshop update, group D: collection (read by tools/gen_ponder_structures.py).
 
-Kinetic Sifter, Honey Extractor, Apiary Frames, Item Vacuums, Mechanical Fisher.
+Kinetic Sifter (also wet sifting and the gravels), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical Fisher.
 Scenes: workshop/ponder/scenes/CollectionScenes.
 """
 
-from gen_ponder_structures import Structure, ours, pipe, tank, motor
+from gen_ponder_structures import Float, Structure, ours, pipe, tank, motor
 
 
 def _funnel(s, x, y, z, facing, extracting):
@@ -99,4 +99,52 @@ def mechanical_fisher():
     return s
 
 
-STRUCTURES = [kinetic_sifter, honey_extractor, apiary_frame, item_vacuum, mechanical_fisher]
+def wet_sifting():
+    """A sifter on a motor set into the base plate; a tank west of it with two pipes between (a pump would move the water
+    in the real game); an extracting funnel east of it with a depot in front."""
+    s = Structure("wet_sifting", 7, 3, 7)
+    motor(s, 3, 0, 3, "up")
+    s.put(3, 1, 3, ours("kinetic_sifter"))
+    tank(s, 0, 1, 3)
+    pipe(s, 1, 1, 3, "west", "east")
+    pipe(s, 2, 1, 3, "west", "east")
+    _funnel(s, 4, 1, 3, "east", True)
+    s.put(5, 1, 3, "create:depot")
+    return s
+
+
+def sifting_gravels():
+    """Back row (z = 2): a Millstone driven by a cogwheel on a motor (x = 1..2), and a pair of Crushing Wheels (axis z)
+    on casings with a valid controller between them, a depot below it, and a motor behind each wheel (x = 4..6).
+    Front row (z = 6): a Basin under a Mechanical Press with its motor on a casing pedestal (x = 1..3), and a sifter on
+    a motor with an extracting funnel and a depot (x = 6..8). The scene sets the wheel speeds, so the controller
+    (flagged valid, facing down) only needs to exist."""
+    s = Structure("sifting_gravels", 9, 5, 9)
+    # Millstone: the cogwheel (axis y) meshes with it from the side.
+    s.put(1, 1, 2, "create:millstone")
+    s.put(2, 1, 2, "create:cogwheel", axis="y")
+    motor(s, 2, 0, 2, "up")
+    # Crushing Wheels.
+    for x in (4, 6):
+        s.put(x, 1, 2, "create:andesite_casing")
+        s.put(x, 2, 2, "create:crushing_wheel", axis="z")
+        s.put(x, 1, 3, "create:andesite_casing")
+        motor(s, x, 2, 3, "north")
+    s.put(5, 2, 2, "create:crushing_wheel_controller", nbt={"Speed": Float(0.32)}, valid=True, facing="down")
+    s.put(5, 1, 2, "create:depot")
+    # Basin and Mechanical Press.
+    s.put(1, 1, 6, "create:basin")
+    s.put(1, 3, 6, "create:mechanical_press", facing="north")
+    s.put(2, 3, 6, "create:shaft", axis="x")
+    s.put(3, 1, 6, "create:andesite_casing")
+    s.put(3, 2, 6, "create:andesite_casing")
+    motor(s, 3, 3, 6, "west")
+    # Sifter.
+    motor(s, 6, 0, 6, "up")
+    s.put(6, 1, 6, ours("kinetic_sifter"))
+    _funnel(s, 7, 1, 6, "east", True)
+    s.put(8, 1, 6, "create:depot")
+    return s
+
+
+STRUCTURES = [kinetic_sifter, wet_sifting, sifting_gravels, honey_extractor, apiary_frame, item_vacuum, mechanical_fisher]
