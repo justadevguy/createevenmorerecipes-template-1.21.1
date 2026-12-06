@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diorite_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.112
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/aluminum",
+      "chance": 0.094
+    },
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.056
+    }
+  ],
+  "processing_time": 40
+}

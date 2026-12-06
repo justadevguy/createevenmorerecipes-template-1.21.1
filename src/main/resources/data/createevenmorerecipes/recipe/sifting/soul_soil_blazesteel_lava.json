@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/soul_soil"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:lava",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:blazesteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "count": 2,
+      "chance": 0.84
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.42
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "chance": 0.11
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.27
+    }
+  ],
+  "processing_time": 24
+}

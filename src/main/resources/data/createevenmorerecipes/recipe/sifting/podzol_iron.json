@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/podzol"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:spruce_sapling",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:fern",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:large_fern",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:sweet_berries",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:stick",
+      "chance": 0.15
+    }
+  ],
+  "processing_time": 48
+}
