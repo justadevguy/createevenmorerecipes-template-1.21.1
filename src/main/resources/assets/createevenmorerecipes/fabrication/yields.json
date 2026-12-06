@@ -1001,11 +1001,11 @@
         }
       ],
       "baseline": {
-        "kind": "hammering",
+        "kind": "crafting",
         "output_count": 4,
         "inputs": [
           {
-            "tag": "c:nuggets/iron",
+            "item": "minecraft:iron_nugget",
             "count": 3
           }
         ]
@@ -1572,11 +1572,11 @@
         }
       ],
       "baseline": {
-        "kind": "hammering",
+        "kind": "crafting",
         "output_count": 1,
         "inputs": [
           {
-            "tag": "c:plates/iron",
+            "item": "create:iron_sheet",
             "count": 2
           }
         ]
