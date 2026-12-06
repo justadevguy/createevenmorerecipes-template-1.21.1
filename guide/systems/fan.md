@@ -26,7 +26,7 @@ Fan Extension and the extra fan processing types (Sweetening, Growing, Sanding, 
 
 **Bulk Melting / Bulk Fluxing** (`bulk_processing/`): two Encased Fan processing types registered in Create's `CreateRegistries.FAN_PROCESSING_TYPE` (no mixin). For each air-current block Create uses the highest-priority valid type: Melting (110) is valid on `#createevenmorerecipes:fan_processing_catalysts/melting` at `HEAT_LEVEL = SEETHING`, Fluxing (120) on `.../fluxing` when `ULTRA` is set. Both sit above Create's Blasting (100), which superheated burners used to trigger, so each falls back: Fluxing → Melting → Blasting when an item has no recipe of its own type. Recipe types `createevenmorerecipes:melting` / `:fluxing` (`BulkRecipeTypes`, an `IRecipeTypeInfo` like Create's `AllRecipeTypes`) use Create's standard processing JSON. JEI pages are `compat/jei/FanBurnerCategory`. Their only ore recipes are the final step of the ore refining line (crystal → ingot); the old raw-block / crushed-ore shortcuts were removed.
 
-## Extension Nozzle / Pressurized Nozzle (v1.0.30)
+## Extension Nozzle / Pressurized Nozzle (v1.0.31)
 
 User decisions (2026-12-05): range left, a Pressurized tier, suction hub on pulling fans, everything below except a Ponder scene.
 

@@ -97,12 +97,14 @@ public class NozzleBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         boolean dropped = false;
         for (Iterator<Map.Entry<Direction, NozzleFeed>> it = feeds.entrySet().iterator(); it.hasNext();) {
             Map.Entry<Direction, NozzleFeed> entry = it.next();
+            // Read the key before it.remove(): the iterator invalidates the entry, and getKey() would then throw.
+            Direction side = entry.getKey();
             NozzleFeed feed = entry.getValue();
-            Long time = feedTimes.get(entry.getKey());
+            Long time = feedTimes.get(side);
             if (feed.source().isSourceRemoved() || feed.source().getSpeed() == 0 || time == null
                 || now - time > expiry) {
                 it.remove();
-                feedTimes.remove(entry.getKey());
+                feedTimes.remove(side);
                 dropped = true;
             }
         }
