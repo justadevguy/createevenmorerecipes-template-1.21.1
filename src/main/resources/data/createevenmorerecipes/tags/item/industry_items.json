@@ -18,6 +18,17 @@
     "createevenmorerecipes:compressed_salvager",
     "createevenmorerecipes:enchantment_extractor",
     "createevenmorerecipes:pressure_forge",
-    "createevenmorerecipes:mechanism_fabricator"
+    "createevenmorerecipes:mechanism_fabricator",
+    "createevenmorerecipes:paraffin_wax",
+    "createevenmorerecipes:paraffin_block",
+    "createevenmorerecipes:steel_catwalk",
+    "createevenmorerecipes:steel_catwalk_stairs",
+    "createevenmorerecipes:steel_railing",
+    "createevenmorerecipes:steel_ladder",
+    "createevenmorerecipes:steel_grating",
+    {
+      "id": "createevenmorerecipes:distillation_valve",
+      "required": false
+    }
   ]
 }

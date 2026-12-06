@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:distillation_condenser"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.condenser.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.condenser.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/distillation",
+  "criteria": {
+    "condenser": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:distillation_condenser"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "condenser"
+    ]
+  ]
+}

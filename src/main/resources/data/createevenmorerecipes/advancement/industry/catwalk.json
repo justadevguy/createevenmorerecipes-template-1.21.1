@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_catwalk"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.catwalk.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.catwalk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "steel_catwalk": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:steel_catwalk"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_catwalk"
+    ]
+  ]
+}
