@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.workshop.ponder;
 
 import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
 
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.CollectionScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.OilScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
@@ -57,5 +58,16 @@ public final class WorkshopPonderScenes {
         // ---- C. Metalwork (MetalworkScenes) ----
 
         // ---- D. Collection (CollectionScenes) ----
+        helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"), id("string_mesh"), id("netting_mesh"),
+                id("iron_mesh"), id("bronze_mesh"))
+            .addStoryBoard("kinetic_sifter", CollectionScenes::kineticSifter, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("honey_extractor"))
+            .addStoryBoard("honey_extractor", CollectionScenes::honeyExtractor, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("apiary_frame"), id("full_apiary_frame"), vanilla("beehive"), vanilla("bee_nest"))
+            .addStoryBoard("apiary_frame", CollectionScenes::apiaryFrame, tag);
+        helper.forComponents(id("andesite_item_vacuum"), id("brass_item_vacuum"))
+            .addStoryBoard("item_vacuum", CollectionScenes::itemVacuum, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("mechanical_fisher"), id("compressed_mechanical_fisher"))
+            .addStoryBoard("mechanical_fisher", CollectionScenes::mechanicalFisher, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
     }
 }
