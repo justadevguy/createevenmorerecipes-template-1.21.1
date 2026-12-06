@@ -15,6 +15,7 @@ final class InfrastructureInfo {
         // I1 Bronze Casing
 
         // I2 Fluid Instruments
+        InstrumentsInfo.register(registration);
 
         // I3 Water Devices
 

@@ -1,4 +1,8 @@
 {
   "values": [
+    "createevenmorerecipes:pressure_gauge",
+    "createevenmorerecipes:flow_meter",
+    "createevenmorerecipes:relief_valve",
+    "createevenmorerecipes:fluid_manifold"
   ]
 }

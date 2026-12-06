@@ -24,6 +24,7 @@ public final class Infrastructure {
         // I1 Bronze Casing
 
         // I2 Fluid Instruments
+        com.more_recipes.even_more_recipes.infrastructure.instruments.Instruments.init();
 
         // I3 Water Devices
 
@@ -56,6 +57,7 @@ public final class Infrastructure {
         // I1 Bronze Casing
 
         // I2 Fluid Instruments
+        com.more_recipes.even_more_recipes.infrastructure.instruments.Instruments.register(modEventBus);
 
         // I3 Water Devices
 
@@ -88,6 +90,7 @@ public final class Infrastructure {
         // I1 Bronze Casing
 
         // I2 Fluid Instruments
+        com.more_recipes.even_more_recipes.infrastructure.instruments.Instruments.commonSetup();
 
         // I3 Water Devices
 
@@ -119,6 +122,7 @@ public final class Infrastructure {
         // I1 Bronze Casing
 
         // I2 Fluid Instruments
+        com.more_recipes.even_more_recipes.infrastructure.instruments.Instruments.registerCapabilities(event);
 
         // I3 Water Devices
 
@@ -152,6 +156,7 @@ public final class Infrastructure {
         // I1 Bronze Casing
 
         // I2 Fluid Instruments
+        com.more_recipes.even_more_recipes.infrastructure.instruments.Instruments.tabItems(items);
 
         // I3 Water Devices
 
