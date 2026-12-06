@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fireclay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:firebrick"
+    }
+  ],
+  "processing_time": 100
+}

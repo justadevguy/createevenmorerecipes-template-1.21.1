@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass"
+    }
+  ],
+  "processing_time": 100
+}

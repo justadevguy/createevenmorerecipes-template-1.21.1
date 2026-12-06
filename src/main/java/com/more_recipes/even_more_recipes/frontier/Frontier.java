@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.frontier;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilns;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -27,6 +29,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
+        PotteryKilns.init();
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
@@ -52,6 +55,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
+        PotteryKilns.register(modEventBus);
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
@@ -76,6 +80,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
+        PotteryKilns.commonSetup();
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
@@ -99,6 +104,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
+        PotteryKilns.registerCapabilities(event);
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
@@ -124,6 +130,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
+        items.addAll(PotteryKilns.tabItems());
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still

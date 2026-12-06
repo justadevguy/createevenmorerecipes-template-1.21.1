@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:sea_pickle"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lime_dye"
+    }
+  ],
+  "processing_time": 100
+}

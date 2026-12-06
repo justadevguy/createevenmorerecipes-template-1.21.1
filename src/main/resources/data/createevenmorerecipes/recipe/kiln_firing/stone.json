@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "tag": "c:cobblestones/normal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stone"
+    }
+  ],
+  "processing_time": 100
+}

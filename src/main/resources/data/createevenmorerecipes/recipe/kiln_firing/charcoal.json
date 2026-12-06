@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:charcoal"
+    },
+    {
+      "id": "createevenmorerecipes:creosote",
+      "amount": 25
+    }
+  ],
+  "processing_time": 200
+}

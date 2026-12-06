@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_bricks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cracked_stone_bricks"
+    }
+  ],
+  "processing_time": 100
+}

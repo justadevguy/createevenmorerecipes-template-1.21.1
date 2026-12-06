@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:glaze_blue"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.glazed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.glazed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/pottery_kiln",
+  "criteria": {
+    "got_glaze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:glazes"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_glaze"
+    ]
+  ]
+}

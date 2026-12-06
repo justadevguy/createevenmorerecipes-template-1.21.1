@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:terracotta"
+    },
+    {
+      "item": "createevenmorerecipes:glaze_light_gray"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:light_gray_glazed_terracotta"
+    }
+  ],
+  "processing_time": 100
+}
