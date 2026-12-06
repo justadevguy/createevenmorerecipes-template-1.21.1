@@ -53,6 +53,7 @@ public final class FrontierJEI {
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
+        CopperKettleInfo.register(registration);
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler

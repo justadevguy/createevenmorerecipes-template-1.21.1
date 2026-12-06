@@ -34,6 +34,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
+        com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.init();
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
@@ -89,6 +90,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
+        com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.commonSetup();
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
@@ -115,6 +117,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
+        com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.registerCapabilities(event);
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
@@ -145,6 +148,7 @@ public final class Frontier {
         // FR4 Pottery Kiln
         // FR5 Horse Gin
         // FR6 Copper Kettle
+        items.addAll(com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.tabItems());
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler

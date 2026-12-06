@@ -23,6 +23,9 @@ public final class FrontierAdvancements {
 
     // FR5 Horse Gin
     // FR6 Copper Kettle
+    /** A Copper Kettle started making steam. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> COPPER_KETTLE_TRIGGER =
+        TRIGGERS.register("frontier_copper_kettle", PlayerTrigger::new);
     // FR13 Brass Crafting Bench
     // FR16 Storm Collector
 
