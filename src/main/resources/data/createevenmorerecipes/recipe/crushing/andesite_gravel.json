@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:andesite"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "createevenmorerecipes:andesite_gravel"
+    }
+  ]
+}

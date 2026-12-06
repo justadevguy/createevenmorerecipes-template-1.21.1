@@ -1,0 +1,37 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:basalt_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.112
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.075
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "chance": 0.09
+    },
+    {
+      "tag": "c:nuggets/osmium",
+      "chance": 0.06
+    }
+  ],
+  "processing_time": 48
+}

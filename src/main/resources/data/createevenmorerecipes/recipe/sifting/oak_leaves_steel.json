@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:steel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.84
+    },
+    {
+      "id": "minecraft:oak_sapling",
+      "chance": 0.17
+    },
+    {
+      "id": "minecraft:apple",
+      "chance": 0.05
+    }
+  ],
+  "processing_time": 12
+}

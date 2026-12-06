@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:spruce_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.7
+    },
+    {
+      "id": "minecraft:spruce_sapling",
+      "chance": 0.14
+    }
+  ],
+  "processing_time": 16
+}

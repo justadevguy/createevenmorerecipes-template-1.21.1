@@ -35,6 +35,30 @@
       "chance": 0.13
     },
     {
+      "id": "minecraft:archer_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:miner_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:prize_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:skull_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:arms_up_pottery_sherd",
+      "chance": 0.005
+    },
+    {
+      "id": "minecraft:brewer_pottery_sherd",
+      "chance": 0.005
+    },
+    {
       "id": "create:copper_nugget",
       "chance": 0.09
     },

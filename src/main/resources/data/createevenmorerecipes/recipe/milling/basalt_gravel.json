@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:basalt_stones"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "createevenmorerecipes:basalt_gravel"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:end_stone"
+    }
+  ],
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "createevenmorerecipes:end_stone_gravel"
+    }
+  ]
+}

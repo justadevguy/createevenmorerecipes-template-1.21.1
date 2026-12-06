@@ -66,6 +66,10 @@ public final class Sifters {
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> WET_SIFTING_TRIGGER =
         TRIGGERS.register("wet_sifting", PlayerTrigger::new);
 
+    /** Fired near a sifter that finishes a hot wash (a recipe with a lava fluid ingredient, Blazesteel Mesh). */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> HOT_WASH_TRIGGER =
+        TRIGGERS.register("hot_wash", PlayerTrigger::new);
+
     static {
         WorkshopMachines.armPoint("kinetic_sifter", SIFTER.block());
         WorkshopMachines.armPoint("compressed_kinetic_sifter", COMPRESSED_SIFTER.block());

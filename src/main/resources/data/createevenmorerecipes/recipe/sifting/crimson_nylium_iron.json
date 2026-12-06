@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/crimson_nylium"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:crimson_fungus",
+      "chance": 0.08
+    },
+    {
+      "id": "minecraft:crimson_roots",
+      "chance": 0.15
+    },
+    {
+      "id": "minecraft:weeping_vines",
+      "chance": 0.06
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "chance": 0.05
+    }
+  ],
+  "processing_time": 60
+}

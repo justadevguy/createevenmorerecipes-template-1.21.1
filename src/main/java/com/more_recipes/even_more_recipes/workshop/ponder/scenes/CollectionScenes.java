@@ -40,7 +40,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /**
- * Workshop scenes, group D (collection): Kinetic Sifter (with wet sifting and the gravels), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical
+ * Workshop scenes, group D (collection): Kinetic Sifter (with wet sifting, the gravels, more gravels and the lava hot wash), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical
  * Fisher. Structures: {@code tools/ponder/workshop_collect.py}. Text: inline literals, numbered by
  * {@code tools/gen_ponder_lang.py}.
  */
@@ -464,6 +464,191 @@ public class CollectionScenes {
             .pointAt(util.vector().topOf(sifterPos))
             .text("The other gravels are richer in their own metals: Asurine gives zinc, Ochrum gold, Crimsite iron, Calcite zinc, Blackstone gold, Deepslate iron and gold, and Tuff a mix. Wet sifting and better meshes give even more.");
         scene.idle(140);
+        scene.markAsFinished();
+    }
+
+    // ---- More sifting gravels ---------------------------------------------------------------------------------------
+
+    public static void moreSiftingGravels(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("more_sifting_gravels", "Gravels from Common Stone");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.6f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos millPos = util.grid().at(1, 1, 2);
+        BlockPos wheelsPos = util.grid().at(5, 2, 2);
+        BlockPos depotPos = util.grid().at(5, 1, 2);
+        BlockPos sifterPos = util.grid().at(6, 1, 6);
+        Selection mill = util.select().fromTo(1, 1, 2, 2, 1, 2);
+        Selection millKinetics = util.select().position(2, 0, 2).add(util.select().position(2, 1, 2));
+        Selection millstone = util.select().position(millPos);
+        Selection westWheel = util.select().fromTo(4, 2, 2, 4, 2, 3);
+        Selection eastWheel = util.select().fromTo(6, 2, 2, 6, 2, 3);
+        Selection wheels = util.select().fromTo(4, 1, 2, 6, 2, 3);
+        Selection sifter = util.select().position(sifterPos);
+        Selection sifterKinetics = util.select().position(6, 0, 6).add(sifter);
+        Selection outFunnel = util.select().fromTo(7, 1, 6, 8, 1, 6);
+
+        // The Millstone.
+        scene.idle(10);
+        scene.world().showSection(mill, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(millKinetics, 32);
+        scene.world().setKineticSpeed(millstone, -32);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(millPos))
+            .text("Plain stone makes gravel too. A Millstone grinds Netherrack into Netherrack Gravel.");
+        scene.idle(60);
+        scene.overlay().showControls(util.vector().topOf(millPos), Pointing.DOWN, 30).rightClick()
+            .withItem(new ItemStack(Items.NETHERRACK));
+        scene.idle(10);
+        scene.world().modifyBlockEntity(millPos, MillstoneBlockEntity.class,
+            be -> be.inputInv.setStackInSlot(0, new ItemStack(Items.NETHERRACK)));
+        scene.idle(50);
+        scene.world().modifyBlockEntity(millPos, MillstoneBlockEntity.class, be -> {
+            be.inputInv.setStackInSlot(0, ItemStack.EMPTY);
+            be.outputInv.setStackInSlot(0, new ItemStack(Gravels.NETHERRACK_GRAVEL_ITEM.get()));
+        });
+        scene.overlay().showControls(util.vector().topOf(millPos), Pointing.UP, 40)
+            .withItem(new ItemStack(Gravels.NETHERRACK_GRAVEL_ITEM.get()));
+        scene.idle(60);
+        scene.world().modifyBlockEntity(millPos, MillstoneBlockEntity.class,
+            be -> be.outputInv.setStackInSlot(0, ItemStack.EMPTY));
+
+        // The Crushing Wheels.
+        scene.world().showSection(wheels, Direction.DOWN);
+        scene.idle(15);
+        scene.world().setKineticSpeed(westWheel, -16);
+        scene.world().setKineticSpeed(eastWheel, 16);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(wheelsPos))
+            .text("A pair of Crushing Wheels crushes Granite into Granite Gravel.");
+        scene.idle(50);
+        scene.world().createItemEntity(util.vector().topOf(wheelsPos).add(0, 1.5, 0), util.vector().of(0, 0, 0),
+            new ItemStack(Items.GRANITE));
+        scene.idle(25);
+        scene.world().modifyEntities(ItemEntity.class, ItemEntity::discard);
+        scene.effects().emitParticles(util.vector().centerOf(wheelsPos).add(0, -0.2, 0),
+            scene.effects().particleEmitterWithinBlockSpace(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.GRANITE)),
+                util.vector().of(0, 0, 0)), 3, 20);
+        scene.idle(30);
+        scene.world().createItemOnBeltLike(depotPos, Direction.UP, new ItemStack(Gravels.GRANITE_GRAVEL_ITEM.get()));
+        scene.overlay().showControls(util.vector().topOf(depotPos), Pointing.UP, 40)
+            .withItem(new ItemStack(Gravels.GRANITE_GRAVEL_ITEM.get()));
+        scene.idle(60);
+
+        // Which stone, which machine.
+        scene.overlay().showText(160)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(wheelsPos))
+            .text("Crushing Wheels make Granite Gravel from Granite, Andesite Gravel from Andesite and Dripstone Gravel from Dripstone Blocks. A Millstone makes Diorite Gravel from Diorite, Limestone Gravel from Limestone, Scoria Gravel from Scoria, Scorchia Gravel from Scorchia, Netherrack Gravel from Netherrack, Basalt Gravel from Basalt (polished or smooth too) and End Stone Gravel from End Stone.");
+        scene.idle(170);
+
+        // The mesh rule.
+        scene.world().showSection(sifter, Direction.DOWN);
+        scene.world().showSection(outFunnel, Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(sifterKinetics, 32);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.BRONZE_MESH.get()));
+        WorkshopSceneKit.input(scene, sifterPos, 0, new ItemStack(Gravels.NETHERRACK_GRAVEL_ITEM.get(), 4));
+        WorkshopSceneKit.machineState(scene, sifterPos, State.RUNNING);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Sift them like the other gravels, but the harder stones need a better mesh. The Nether gravels (Scoria, Scorchia, Netherrack and Basalt) need a Bronze Mesh or better.");
+        scene.idle(140);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.STEEL_MESH.get()));
+        WorkshopSceneKit.input(scene, sifterPos, 0, new ItemStack(Gravels.END_STONE_GRAVEL_ITEM.get(), 4));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("End Stone Gravel needs a Steel Mesh or better. The Granite, Diorite, Andesite, Dripstone and Limestone gravels sift with the same meshes as the older gravels.");
+        scene.idle(140);
+        scene.markAsFinished();
+    }
+
+    // ---- Hot wash ---------------------------------------------------------------------------------------------------
+
+    public static void hotWash(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hot_wash", "Hot Washing with Lava");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.85f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos sifterPos = util.grid().at(3, 1, 3);
+        BlockPos outPos = util.grid().at(4, 1, 3);
+        BlockPos depotPos = util.grid().at(5, 1, 3);
+        Selection sifter = util.select().position(sifterPos);
+        Selection kinetics = util.select().position(3, 0, 3).add(sifter);
+        Selection outFunnel = util.select().fromTo(4, 1, 3, 5, 1, 3);
+
+        scene.idle(10);
+        scene.world().showSection(sifter, Direction.DOWN);
+        scene.world().showSection(outFunnel, Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.BLAZESTEEL_MESH.get()));
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("A Sifter fitted with a Blazesteel Mesh can take lava in its tank as well as water. Only the Blazesteel Mesh survives the heat: no other mesh can hot wash.");
+        scene.idle(120);
+
+        // The bucket.
+        scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Items.LAVA_BUCKET));
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.LAVA, 1000));
+        scene.overlay().showText(100)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Pour lava in with a bucket, or pipe it in, just like water. A hot wash uses 100 mB of lava per run.");
+        scene.idle(110);
+
+        // The hot run.
+        WorkshopSceneKit.input(scene, sifterPos, 0, new ItemStack(Gravels.NETHERRACK_GRAVEL_ITEM.get(), 16));
+        WorkshopSceneKit.machineState(scene, sifterPos, State.RUNNING);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Hot washing works on the Nether gravels: Netherrack, Scoria, Scorchia, Basalt and Blackstone Gravel, and on Soul Sand and Soul Soil. Like a wet recipe, it takes priority over the dry one.");
+        scene.idle(130);
+
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.LAVA, 900));
+        WorkshopSceneKit.output(scene, sifterPos, 0, new ItemStack(Items.GOLD_NUGGET, 4));
+        WorkshopSceneKit.output(scene, sifterPos, 1, new ItemStack(Items.GLOWSTONE_DUST, 2));
+        scene.world().flapFunnel(outPos, true);
+        scene.world().createItemOnBeltLike(depotPos, Direction.WEST, new ItemStack(Items.GOLD_NUGGET, 4));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("Lava beats water for the heavy metals: gold, silver, lead and the like come out far more often, and the Nether gravels can give Glowstone Dust as well.");
+        scene.idle(140);
+
+        // Running dry.
+        WorkshopSceneKit.setInputFluid(scene, sifterPos, new FluidStack(Fluids.LAVA, 50));
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(sifterPos))
+            .text("When the tank holds less than one run's worth of lava, the Sifter falls back to the dry recipe until it is refilled.");
+        scene.idle(130);
         scene.markAsFinished();
     }
 

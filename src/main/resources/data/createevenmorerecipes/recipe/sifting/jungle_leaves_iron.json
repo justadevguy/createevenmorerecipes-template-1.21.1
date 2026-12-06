@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:jungle_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:iron_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.55
+    },
+    {
+      "id": "minecraft:jungle_sapling",
+      "chance": 0.1
+    },
+    {
+      "id": "minecraft:cocoa_beans",
+      "chance": 0.04
+    }
+  ],
+  "processing_time": 24
+}
