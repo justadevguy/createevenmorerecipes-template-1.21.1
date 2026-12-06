@@ -23,6 +23,7 @@ public final class InfrastructurePonderScenes {
         // P2 Water, fire safety, Steam Vent, Incinerator, E-Stop
 
         // P3 Smokestacks, Blast Door, Silo, Drum, Weighbridge
+        com.more_recipes.even_more_recipes.infrastructure.ponder.scenes.HeavyScenes.register(helper);
 
     }
 }

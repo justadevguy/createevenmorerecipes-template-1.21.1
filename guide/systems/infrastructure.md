@@ -134,6 +134,14 @@ Tree `advancement/infrastructure/` with root (obtain any `#infrastructure_items`
 
 ### I13 Ponder — Spec (after the stage it shows)
 Scenes for: Pressure Gauge + Flow Meter + Relief Valve + Manifold; Sprinkler / Steel Sprinkler + Smoke Detector + Fire Hydrant; Faucet; Steam Vent; Smokestack draft; Blast Door; Silo; Incinerator; E-Stop. Same structure as `foundry/ponder/` (scene ids `infrastructure/<name>`, structures via `tools/ponder/infrastructure_*.py` + `tools/gen_ponder_structures.py`, text through `tools/gen_ponder_lang.py`), hooked from `KineticPonderScenes.register` with one line, own Ponder tag `infrastructure`.
+Built, group P3 (`infrastructure/ponder/scenes/HeavyScenes`, structures `tools/ponder/infrastructure_heavy.py`, registered with one line under the `// P3` comment; scripted by hand, nothing checked in game):
+- `infrastructure/smokestack` (smokestack, compressed_smokestack): 8-block column on a Blast Furnace (+5% heat-up, -5% fuel each), a column beside a Coke Firebox (fuel only), a column above a Steel Crucible (speed only), goggles draft.
+- `infrastructure/smokestack_boiler` (smokestack): 4 then 8 segments on a one-block boiler, +1 per 4 segments, max +2, plain only.
+- `infrastructure/compressed_smokestack` (compressed_smokestack): 16-segment column on a Compressed Steel Crucible, +5% heat / -3% fuel per segment, never joins plain.
+- `infrastructure/blast_door`: placing the 3x3 door, hand open/close (parts get OPEN + MOVING set by the scene for 22 ticks), lever, sneak + wrench lock.
+- `infrastructure/steel_silo`: 2x2x4 silo, Chute fill, outlet into a chest (scripted), lever stops it, Comparator and lamp.
+- `infrastructure/steel_drum`: filled by script from a pipe and tank, broken (item keeps `fluid_content`), placed again, on a Mechanical Bearing contraption.
+- `infrastructure/weighbridge`: 64 items (4) then a cow (2), Comparator and lamp, Display Link on Nixie tubes showing 6.
 
 ### I14 Mixin hooks (Opus) — Spec
 - E-Stop (built): `mixin/GeneratingKineticEStopMixin` wraps the `getGeneratedSpeed()` call inside `GeneratingKineticBlockEntity.updateGeneratedRotation` and returns 0 while `EStopRegistry.isStopped(level, pos)`. `getGeneratedSpeed` itself is untouched (Create's `KineticNetwork` uses it for stress), so a stopped generator detaches like a motor at 0 RPM. Releasing refreshes the generators in loaded chunks within 16 blocks; one in an unloaded chunk at that moment stays stopped until its own next speed update (placing/removing a neighbour, changing its setting).

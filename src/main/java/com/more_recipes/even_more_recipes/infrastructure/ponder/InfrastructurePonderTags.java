@@ -26,6 +26,7 @@ public final class InfrastructurePonderTags {
         // P2 Water, fire safety, Steam Vent, Incinerator, E-Stop
 
         // P3 Smokestacks, Blast Door, Silo, Drum, Weighbridge
+        "smokestack", "compressed_smokestack", "blast_door", "steel_silo", "steel_drum", "weighbridge",
 
     };
 
