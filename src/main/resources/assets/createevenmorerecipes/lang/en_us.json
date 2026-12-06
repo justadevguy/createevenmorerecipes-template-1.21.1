@@ -1785,6 +1785,7 @@
   "item.createevenmorerecipes.blazesteel_rod.tooltip.summary": "A glowing rod of _Blazesteel_, fire resistant. A part for top-tier _Industry_ machines.",
   "item.createevenmorerecipes.copper_wire": "Copper Wire",
   "item.createevenmorerecipes.copper_wire.tooltip.summary": "Fine copper wire for _redstone_ and _logistics_ parts.",
+  "createevenmorerecipes.info.hardware.repair": "Repair it on a Trip Anvil: put its repair part in the Trip Hammer's supply. Each strike uses one part and restores a quarter of its uses. Dies: Iron Offcuts. Hobs and Meshes: their metal's part (Iron Offcuts or Iron Nails, Bronze Rivets, Steel Bolts or Steel Wire, Blazesteel Rod; String or Netting for the cloth meshes).",
   "item.createevenmorerecipes.gold_wire": "Gold Wire",
   "item.createevenmorerecipes.gold_wire.tooltip.summary": "Fine gold wire for _precision_ signal parts.",
   "item.createevenmorerecipes.iron_spring": "Iron Spring",

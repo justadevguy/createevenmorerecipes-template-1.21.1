@@ -52,7 +52,7 @@ public final class GearHobbers {
 
     private static DeferredItem<Item> hob(String id, int uses, boolean fireResistant) {
         Item.Properties properties = new Item.Properties().durability(uses);
-        return CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, fireResistant ? properties.fireResistant() : properties);
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, HobItem::new, fireResistant ? properties.fireResistant() : properties);
     }
 
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
