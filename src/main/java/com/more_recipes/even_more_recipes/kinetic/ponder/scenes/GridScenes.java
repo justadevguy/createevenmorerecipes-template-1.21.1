@@ -64,7 +64,7 @@ public class GridScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 2), Direction.NORTH))
-            .text("While it is oiled, the whole network's stress counts for only 75%, so the same machines load it 25% less.");
+            .text("While it is oiled, the whole network's stress counts for only 75%%, so the same machines load it 25%% less.");
         scene.idle(110);
 
         scene.overlay().showText(80)

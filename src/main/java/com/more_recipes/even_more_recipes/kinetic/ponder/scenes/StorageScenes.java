@@ -57,7 +57,7 @@ public class StorageScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().topOf(accPos))
-            .text("While something else drives it, it charges at up to 512 su whenever the network is below 90% usage. The lamps on its frame show the charge.");
+            .text("While something else drives it, it charges at up to 512 su whenever the network is below 90%% usage. The lamps on its frame show the charge.");
         scene.idle(100);
 
         scene.world().setBlock(util.grid().at(1, 1, 2), SceneKit.wheel(), true);
@@ -71,7 +71,7 @@ public class StorageScenes {
             .placeNearTarget()
             .colored(PonderPalette.RED)
             .pointAt(util.vector().topOf(accPos))
-            .text("Once the usage goes above 95% it covers the peak instead, adding up to 1,024 su of capacity from its charge.");
+            .text("Once the usage goes above 95%% it covers the peak instead, adding up to 1,024 su of capacity from its charge.");
         scene.idle(110);
 
         scene.world().hideSection(motor, Direction.UP);

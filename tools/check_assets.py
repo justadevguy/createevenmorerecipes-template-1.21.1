@@ -9,13 +9,15 @@ Blocks listed in NO_ITEM / NO_LOOT (technical blocks, encased and glass pipes) a
 
 Errors (exit code 1): a blockstate model that doesn't exist, a model whose parent or texture (in our namespace) is
 missing, a block (one with a blockstate) with no loot table or no item model, a loot table naming an item that has
-no item model, a lang file that isn't valid JSON.
+no item model, a lang file that isn't valid JSON, a lang value with a bare % (only %s, %1$s and %% are allowed; a
+bare one renders as "Format Error").
 Warnings: an item model (an item or a block) with no `item.<mod>.<id>` / `block.<mod>.<id>` lang entry.
 
 --only filters the report to ids/paths containing the substring (the checks still run over everything).
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -87,6 +89,11 @@ def main():
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
 
     lang = load(ASSETS / "lang/en_us.json") or {}
+
+    # Lang values are format strings (Component.translatable, Ponder's I18n.get): a bare % shows "Format Error".
+    for key, value in lang.items():
+        if isinstance(value, str) and "%" in re.sub(r"%(?:%|\d+\$s|s)", "", value):
+            errors.append("lang %s: bare %% (write %%%% for a literal percent sign)" % key)
 
     # Blockstates: models exist; loot table and item model exist.
     blocks = []

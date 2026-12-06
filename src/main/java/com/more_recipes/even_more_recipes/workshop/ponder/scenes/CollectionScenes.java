@@ -117,7 +117,7 @@ public class CollectionScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(sifterPos))
-            .text("Every result has its own chance. Gravel through a String Mesh gives Flint 45% of the time, Sand 25%, and small chances of seeds, string, sticks, grass and Brimstone. A run takes 100 ticks at 16 RPM; faster shafts sift faster.");
+            .text("Every result has its own chance. Gravel through a String Mesh gives Flint 45%% of the time, Sand 25%%, and small chances of seeds, string, sticks, grass and Brimstone. A run takes 100 ticks at 16 RPM; faster shafts sift faster.");
         scene.idle(130);
 
         // Wear.
@@ -145,7 +145,7 @@ public class CollectionScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(sifterPos))
-            .text("Better meshes last longer, sift faster and are luckier. The Netting Mesh lasts 192 runs and takes 80% of the time: gravel gives Flint 65% of the time and Sand 35%.");
+            .text("Better meshes last longer, sift faster and are luckier. The Netting Mesh lasts 192 runs and takes 80%% of the time: gravel gives Flint 65%% of the time and Sand 35%%.");
         scene.idle(120);
 
         scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
@@ -155,7 +155,7 @@ public class CollectionScenes {
         scene.overlay().showText(100)
             .placeNearTarget()
             .pointAt(util.vector().topOf(sifterPos))
-            .text("The Iron Mesh lasts 768 runs at 60% of the time: Flint 85%, Sand 50%.");
+            .text("The Iron Mesh lasts 768 runs at 60%% of the time: Flint 85%%, Sand 50%%.");
         scene.idle(110);
 
         scene.overlay().showControls(util.vector().topOf(sifterPos), Pointing.DOWN, 40).rightClick()
@@ -166,7 +166,7 @@ public class CollectionScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().topOf(sifterPos))
-            .text("The Bronze Mesh lasts 2,048 runs at 40% of the time, and gives two Flint 65% of the time, and Sand 65%.");
+            .text("The Bronze Mesh lasts 2,048 runs at 40%% of the time, and gives two Flint 65%% of the time, and Sand 65%%.");
         scene.idle(120);
 
         scene.overlay().showText(110)
@@ -190,7 +190,7 @@ public class CollectionScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().topOf(sifterPos))
-            .text("The Steel Mesh lasts 6,144 runs at 30% of the time, and the Blazesteel Mesh, the top tier, lasts 16,384 runs at 20% of the time and does not burn.");
+            .text("The Steel Mesh lasts 6,144 runs at 30%% of the time, and the Blazesteel Mesh, the top tier, lasts 16,384 runs at 20%% of the time and does not burn.");
         scene.idle(130);
         WorkshopSceneKit.input(scene, sifterPos, 1, new ItemStack(Sifters.BRONZE_MESH.get()));
         scene.idle(10);
@@ -930,7 +930,7 @@ public class CollectionScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(fisherPos))
-            .text("Water catches roll the vanilla fishing loot: fish, junk and treasure at 85%, 10% and 5%. The catch waits in 9 output slots. Take it with an empty hand, or pull it with funnels and arms.");
+            .text("Water catches roll the vanilla fishing loot: fish, junk and treasure at 85%%, 10%% and 5%%. The catch waits in 9 output slots. Take it with an empty hand, or pull it with funnels and arms.");
         scene.idle(130);
 
         // Bait.
@@ -943,12 +943,12 @@ public class CollectionScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(fisherPos))
-            .text("Bait goes in the bait slot, and one item is used per catch. Fish bait (seeds, wheat, bread, cod, salmon, berries, kelp) makes fish 92% likely and the catch 25% faster.");
+            .text("Bait goes in the bait slot, and one item is used per catch. Fish bait (seeds, wheat, bread, cod, salmon, berries, kelp) makes fish 92%% likely and the catch 25%% faster.");
         scene.idle(140);
         scene.overlay().showText(130)
             .placeNearTarget()
             .pointAt(util.vector().topOf(fisherPos))
-            .text("Treasure bait (glow berries, amethyst, prismarine, lapis, nautilus shell) makes treasure 20% likely. Chum (rotten flesh, spider eyes, poisonous potato, bone meal) is 50% faster but 20% junk. Fishing without bait works too.");
+            .text("Treasure bait (glow berries, amethyst, prismarine, lapis, nautilus shell) makes treasure 20%% likely. Chum (rotten flesh, spider eyes, poisonous potato, bone meal) is 50%% faster but 20%% junk. Fishing without bait works too.");
         scene.idle(140);
 
         // Stall rule.

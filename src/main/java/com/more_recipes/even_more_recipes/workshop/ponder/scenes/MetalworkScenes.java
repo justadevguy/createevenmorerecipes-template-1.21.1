@@ -250,7 +250,7 @@ public class MetalworkScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(anvilPos))
-            .text("Merge: a second damaged copy in the supply fuses with the tool. Both durabilities are added, plus 5% of the maximum, and the enchantments are combined.");
+            .text("Merge: a second damaged copy in the supply fuses with the tool. Both durabilities are added, plus 5%% of the maximum, and the enchantments are combined.");
         scene.idle(20);
         stroke(scene, hammerPos);
         scene.idle(15);

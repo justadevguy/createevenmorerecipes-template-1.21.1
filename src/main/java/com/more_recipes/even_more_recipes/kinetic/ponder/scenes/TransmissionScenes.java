@@ -131,7 +131,7 @@ public class TransmissionScenes {
         scene.overlay().showText(70)
             .placeNearTarget()
             .pointAt(util.vector().topOf(govPos))
-            .text("Its value panel sets a target stress usage between 50% and 100%.");
+            .text("Its value panel sets a target stress usage between 50%% and 100%%.");
         scene.idle(80);
 
         scene.world().setBlock(util.grid().at(1, 1, 2), SceneKit.wheel(), true);
@@ -204,7 +204,7 @@ public class TransmissionScenes {
         scene.overlay().showText(70)
             .placeNearTarget()
             .pointAt(util.vector().topOf(breakerPos))
-            .text("Its value panel sets the stress usage, from 50% to 100%, at which it trips.");
+            .text("Its value panel sets the stress usage, from 50%% to 100%%, at which it trips.");
         scene.idle(80);
 
         scene.world().setBlock(util.grid().at(1, 1, 2), SceneKit.wheel(), true);
