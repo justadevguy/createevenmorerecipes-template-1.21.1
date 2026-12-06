@@ -268,6 +268,8 @@ public class BlastDoorBlock extends Block implements EntityBlock, IWrenchable {
             return InteractionResult.PASS;
         boolean locked = !be.isLocked();
         be.setLocked(locked);
+        if (locked && context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+            com.more_recipes.even_more_recipes.infrastructure.InfrastructureAdvancements.LOCKDOWN.get().trigger(serverPlayer);
         if (context.getPlayer() != null)
             context.getPlayer().displayClientMessage(Component.translatable(
                 locked ? "createevenmorerecipes.blast_door.locking" : "createevenmorerecipes.blast_door.unlocking"), true);

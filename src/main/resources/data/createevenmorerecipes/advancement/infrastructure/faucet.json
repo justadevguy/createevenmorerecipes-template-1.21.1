@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:faucet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.faucet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.faucet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/bronze_casing",
+  "criteria": {
+    "faucet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:faucet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "faucet"
+    ]
+  ]
+}

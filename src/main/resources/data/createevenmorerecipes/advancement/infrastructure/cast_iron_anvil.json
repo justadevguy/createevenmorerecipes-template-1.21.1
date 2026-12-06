@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_anvil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.cast_iron_anvil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.cast_iron_anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/fire_hydrant",
+  "criteria": {
+    "cast_iron_anvil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_anvil"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cast_iron_anvil"
+    ]
+  ]
+}

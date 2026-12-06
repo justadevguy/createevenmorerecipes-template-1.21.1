@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:smokestack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smokestack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smokestack.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/fire_hydrant",
+  "criteria": {
+    "smokestack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:smokestack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "smokestack"
+    ]
+  ]
+}

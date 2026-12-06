@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:emergency_stop"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.all_hands.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.all_hands.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/bell_alarm",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:infrastructure_all_hands",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

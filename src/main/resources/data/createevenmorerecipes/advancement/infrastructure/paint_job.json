@@ -1,0 +1,230 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:red_painted_steel_plating"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.paint_job.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.paint_job.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/heavy_metal",
+  "criteria": {
+    "white_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:white_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "orange_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:orange_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "magenta_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:magenta_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "light_blue_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_blue_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "yellow_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:yellow_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "lime_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:lime_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "pink_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pink_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "gray_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gray_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "light_gray_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:light_gray_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "cyan_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cyan_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "purple_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:purple_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "blue_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blue_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "brown_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brown_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "green_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:green_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "red_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:red_painted_steel_plating"
+          }
+        ]
+      }
+    },
+    "black_painted_steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:black_painted_steel_plating"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "white_painted_steel_plating"
+    ],
+    [
+      "orange_painted_steel_plating"
+    ],
+    [
+      "magenta_painted_steel_plating"
+    ],
+    [
+      "light_blue_painted_steel_plating"
+    ],
+    [
+      "yellow_painted_steel_plating"
+    ],
+    [
+      "lime_painted_steel_plating"
+    ],
+    [
+      "pink_painted_steel_plating"
+    ],
+    [
+      "gray_painted_steel_plating"
+    ],
+    [
+      "light_gray_painted_steel_plating"
+    ],
+    [
+      "cyan_painted_steel_plating"
+    ],
+    [
+      "purple_painted_steel_plating"
+    ],
+    [
+      "blue_painted_steel_plating"
+    ],
+    [
+      "brown_painted_steel_plating"
+    ],
+    [
+      "green_painted_steel_plating"
+    ],
+    [
+      "red_painted_steel_plating"
+    ],
+    [
+      "black_painted_steel_plating"
+    ]
+  ]
+}

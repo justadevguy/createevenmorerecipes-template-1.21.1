@@ -90,6 +90,7 @@ public final class Infrastructure {
         // I11 Fabrication routes
 
         // I12 Advancements
+        com.more_recipes.even_more_recipes.infrastructure.InfrastructureAdvancements.register(modEventBus);
 
         // I13 Ponder
 

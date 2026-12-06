@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blast_door"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.lockdown.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.lockdown.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/blast_door",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:infrastructure_lockdown",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

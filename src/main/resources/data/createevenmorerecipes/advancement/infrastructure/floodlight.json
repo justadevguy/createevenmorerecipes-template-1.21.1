@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:floodlight"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.floodlight.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.floodlight.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/warning_beacon",
+  "criteria": {
+    "floodlight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:floodlight"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "floodlight"
+    ]
+  ]
+}

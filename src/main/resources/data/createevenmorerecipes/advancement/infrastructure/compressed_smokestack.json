@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_smokestack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.compressed_smokestack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.compressed_smokestack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/smokestack",
+  "criteria": {
+    "compressed_smokestack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_smokestack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_smokestack"
+    ]
+  ]
+}

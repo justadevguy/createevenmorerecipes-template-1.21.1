@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_plating"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.heavy_metal.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.heavy_metal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/root",
+  "criteria": {
+    "steel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_plating"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steel_plating"
+    ]
+  ]
+}

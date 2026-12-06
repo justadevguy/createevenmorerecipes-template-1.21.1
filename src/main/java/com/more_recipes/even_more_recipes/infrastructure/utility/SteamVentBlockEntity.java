@@ -127,6 +127,8 @@ public class SteamVentBlockEntity extends SmartBlockEntity implements IHaveGoggl
             if (current < target)
                 entity.setDeltaMovement(motion.add(up.scale(Math.min(target - current, 0.2))));
             entity.resetFallDistance();
+            if (height >= HEIGHT_SUPERHEATED && fraction >= 0.9 && entity instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+                com.more_recipes.even_more_recipes.infrastructure.InfrastructureAdvancements.LIFT_OFF.get().trigger(serverPlayer);
             if (!level.isClientSide && !(entity instanceof net.minecraft.world.entity.player.Player))
                 entity.hurtMarked = true;
         }
