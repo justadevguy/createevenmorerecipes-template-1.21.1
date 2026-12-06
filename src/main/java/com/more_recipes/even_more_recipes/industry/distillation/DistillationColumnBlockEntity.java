@@ -66,7 +66,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * handler is extract-only. The hooks {@link #maxRunsPerCycle()}, {@link #baseSpeed()} and {@link #isCompressed()}
  * and the protected constructor are for a compressed subclass.
  */
-public class DistillationColumnBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class DistillationColumnBlockEntity extends SmartBlockEntity
+    implements IHaveGoggleInformation, com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander {
 
     public static final int TANK_CAPACITY = 4000;
     public static final int OUTPUT_SLOTS = 9;
@@ -202,6 +203,18 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity implements I
     }
 
     // ---- Tower and heat ---------------------------------------------------------------------------------------
+
+    /**
+     * What a Heat Exchanger below must supply: the active recipe's heat, so the exchanger burns fuel only while there
+     * is work. NONE when idle or stalled, and for Ultra recipes (no exchanger fuel gives Ultra heat).
+     */
+    @Override
+    public com.simibubi.create.content.processing.recipe.HeatCondition heatDemand() {
+        DistillingRecipe current = recipe;
+        if (current == null || stalled || current.ultra() || input.isEmpty())
+            return com.simibubi.create.content.processing.recipe.HeatCondition.NONE;
+        return current.heat();
+    }
 
     @Override
     public void lazyTick() {
