@@ -206,3 +206,4 @@ A third Item Vacuum tier: `galvanized_item_vacuum`. Replace the vacuum's `brass`
 
 ### FR21 Ponder and Advancements - planned
 Ponder scenes for the machines, the advancement tree tidied (andesite -> copper -> zinc -> brass branches), `guide/systems/progression.md` (a Stage 1.5 section), CLAUDE.md row, `thermal.md` gate list (the four Compressed machines contain a Thermal Mechanism already).
+- Ponder (Copper tier, `frontier/ponder/scenes/CopperScenes`, structures `tools/ponder/frontier_copper.py`): `frontier/copper_kettle`, `frontier/pot_still` (+ Compressed, Spent Grain), `frontier/bulk_weathering` (on the three copper grates and the Encased Fan, like Bulk Drying), `frontier/irrigation_sprinkler`.
