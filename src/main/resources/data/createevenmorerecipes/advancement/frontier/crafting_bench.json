@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:frontier/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brass_crafting_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.crafting_bench.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.crafting_bench.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:frontier_crafting_bench",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

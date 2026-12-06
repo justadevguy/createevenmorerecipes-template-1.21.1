@@ -60,6 +60,7 @@ public final class FrontierJEI {
         GalvanizingCategory.registerInfo(registration);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        CraftingBenchInfo.register(registration);
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
@@ -84,6 +85,7 @@ public final class FrontierJEI {
         // FR10 Galvanizing Vat
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        CraftingBenchInfo.registerCatalysts(registration);
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector

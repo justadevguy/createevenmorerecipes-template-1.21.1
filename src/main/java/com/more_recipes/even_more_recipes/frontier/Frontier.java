@@ -41,6 +41,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.init();
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.init();
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
@@ -68,6 +69,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.register(modEventBus);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.register(modEventBus);
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
@@ -94,6 +96,7 @@ public final class Frontier {
         // FR10 Galvanizing Vat
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.commonSetup();
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
@@ -120,6 +123,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.registerCapabilities(event);
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.registerCapabilities(event);
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector
@@ -149,6 +153,7 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier.galvanizing.GalvanizingVats.tabItems());
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
+        items.addAll(com.more_recipes.even_more_recipes.frontier.bench.CraftingBenches.tabItems());
         // FR14 Glassworks
         // FR15 Brass Lathe
         // FR16 Storm Collector

@@ -24,6 +24,9 @@ public final class FrontierAdvancements {
     // FR5 Horse Gin
     // FR6 Copper Kettle
     // FR13 Brass Crafting Bench
+    /** {@code frontier/crafting_bench}: a Brass Crafting Bench made its first automatic craft. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CRAFTING_BENCH =
+        TRIGGERS.register("frontier_crafting_bench", PlayerTrigger::new);
     // FR16 Storm Collector
 
     /** From {@code Frontier.register}: the advancement triggers. */
