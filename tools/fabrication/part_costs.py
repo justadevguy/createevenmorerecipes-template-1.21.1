@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 MODID = "createevenmorerecipes"
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 
-METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazesteel", "netherite")
+METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "cast_iron", "steel", "blazesteel", "netherite")
 FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting", "coiling")
 #: Recipe types (dirs) a part can be made by besides crafting, read from JSON.
 ROUTE_DIRS = ("hammering",) + FAB_DIRS
@@ -116,6 +116,7 @@ ZERO = V()
 IRON_N, GOLD_N, COPPER_N, ZINC_N = m(iron=1), m(gold=1), m(copper=1), m(zinc=1)
 BRASS_N = m(copper=F(1, 2), zinc=F(1, 2))
 BRONZE_N, STEEL_N, BLAZE_N = m(bronze=1), m(steel=1), m(blazesteel=1)
+CAST_N = m(cast_iron=1)
 NETHERITE_N = m(netherite=1)
 
 #: item id -> vector, for items that ARE metal (not parts): nuggets, ingots, sheets, blocks, scrap, offcuts, the
@@ -147,6 +148,10 @@ _metal("bronze", BRONZE_N, {"createevenmorerecipes:bronze_ingot": 9, "createeven
                             "createevenmorerecipes:bronze_sheet_block": 81,
                             "createevenmorerecipes:forged_bronze_sheet": 9,
                             "createevenmorerecipes:forged_bronze_sheet_block": 81})
+# Foundry: Cast Iron is made only from iron ingots in the Blast Furnace (no other route), but, like Bronze, it is a metal of
+# its own so no recycler turns it back into plain iron.
+_metal("cast_iron", CAST_N, {"createevenmorerecipes:cast_iron_nugget": 1, "createevenmorerecipes:cast_iron_ingot": 9,
+                             "createevenmorerecipes:cast_iron_sheet": 9, "createevenmorerecipes:cast_iron_sheet_block": 81})
 _metal("steel", STEEL_N, {"createevenmorerecipes:steel_ingot": 9, "createevenmorerecipes:steel_sheet": 9,
                           "createevenmorerecipes:steel_sheet_block": 81,
                           "createevenmorerecipes:hardened_steel_sheet": 9,
@@ -158,7 +163,7 @@ BASE["minecraft:netherite_scrap"] = NETHERITE_N * F(9, 4)
 
 #: metal -> (nugget vector, ids of this metal's gear/rod tags) for tag resolution
 METAL_NUGGET = {"iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "brass": BRASS_N,
-                "bronze": BRONZE_N, "steel": STEEL_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
+                "bronze": BRONZE_N, "cast_iron": CAST_N, "steel": STEEL_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
 TAG_UNITS = {"ingots": 9, "plates": 9, "nuggets": 1, "storage_blocks": 81}
 
 #: Molten fluids: id suffix -> nugget vector. 10 mB = 1 nugget.
@@ -252,7 +257,8 @@ for part in ("fluid_tank", "fluid_valve", "mechanical_pump", "smart_fluid_pipe")
     craft("createevenmorerecipes:iron_" + part, 1, {"create:" + part: 1, ISH: 1})
 # This mod's tiered pipes (crafting JSON `crafting/<tier>_fluid_pipe.json`: 8 lower pipes + 1 sheet -> 8).
 for tier, lower, sheet in (("iron", PIPE, ISH), ("bronze", "createevenmorerecipes:iron_fluid_pipe", "createevenmorerecipes:bronze_sheet"),
-                           ("steel", "createevenmorerecipes:bronze_fluid_pipe", "createevenmorerecipes:steel_sheet"),
+                           ("cast_iron", "createevenmorerecipes:bronze_fluid_pipe", "createevenmorerecipes:cast_iron_sheet"),
+                           ("steel", "createevenmorerecipes:cast_iron_fluid_pipe", "createevenmorerecipes:steel_sheet"),
                            ("blazesteel", "createevenmorerecipes:steel_fluid_pipe", "createevenmorerecipes:blazesteel_sheet")):
     craft("createevenmorerecipes:%s_fluid_pipe" % tier, 8, {lower: 8, sheet: 1})
 # ---- Create: logistics hardware (the two Mechanical Crafting recipes that drop the electron tubes) -------------------

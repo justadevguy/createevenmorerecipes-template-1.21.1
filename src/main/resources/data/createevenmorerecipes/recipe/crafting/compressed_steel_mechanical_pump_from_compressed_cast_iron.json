@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_cast_iron_mechanical_pump"
+    },
+    {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    {
+      "tag": "c:bolts/steel"
+    },
+    {
+      "tag": "c:bolts/steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_steel_mechanical_pump"
+  }
+}

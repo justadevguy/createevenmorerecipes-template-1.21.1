@@ -895,6 +895,40 @@
     },
     {
       "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/cast_iron_fluid_pipe",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_fluid_pipe",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:bronze_fluid_pipe",
+          "count": 8
+        },
+        {
+          "tag": "c:ingots/cast_iron",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_fluid_pipe",
+            "count": 8
+          },
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/chain",
       "output": {
         "id": "minecraft:chain",
@@ -1160,7 +1194,7 @@
       },
       "inputs": [
         {
-          "item": "createevenmorerecipes:bronze_fluid_pipe",
+          "item": "createevenmorerecipes:cast_iron_fluid_pipe",
           "count": 8
         },
         {
@@ -1173,7 +1207,7 @@
         "output_count": 8,
         "inputs": [
           {
-            "item": "createevenmorerecipes:bronze_fluid_pipe",
+            "item": "createevenmorerecipes:cast_iron_fluid_pipe",
             "count": 8
           },
           {

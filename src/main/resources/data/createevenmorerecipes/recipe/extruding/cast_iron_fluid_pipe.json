@@ -1,0 +1,39 @@
+{
+  "type": "createevenmorerecipes:extruding",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_fluid_pipe"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_fluid_pipe",
+      "count": 16
+    }
+  ]
+}

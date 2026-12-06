@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bronze_mechanical_pump"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "c:flanges/cast_iron"
+    },
+    {
+      "tag": "c:flanges/cast_iron"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_mechanical_pump"
+  }
+}
