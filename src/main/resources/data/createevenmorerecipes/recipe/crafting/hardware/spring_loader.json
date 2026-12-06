@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SUS",
+    " A "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:springs/iron"
+    },
+    "U": {
+      "item": "create:chute"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:spring_loader"
+  }
+}

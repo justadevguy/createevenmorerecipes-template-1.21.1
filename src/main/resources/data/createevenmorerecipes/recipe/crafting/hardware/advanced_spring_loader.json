@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SLS",
+    " C "
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:brass_gear"
+    },
+    "S": {
+      "tag": "c:springs/steel"
+    },
+    "L": {
+      "item": "createevenmorerecipes:spring_loader"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:advanced_spring_loader"
+  }
+}

@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.compat.jei;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.hardware.HardwareRepairs;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeItem;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgrades;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -10,6 +12,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
 
 /**
  * JEI pages of the Hardware update. {@link CreateEvenMoreRecipesJEI} calls each method once; every sub-system adds
@@ -36,6 +39,12 @@ public final class HardwareJEI {
             registration.addIngredientInfo(gun, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
                 net.minecraft.network.chat.Component.translatable("createevenmorerecipes.info.hardware.nail_guns"));
         }
+        MachineUpgrades.tabItems().forEach(upgrade -> registration.addItemStackInfo(upgrade, Component.translatable(
+            "createevenmorerecipes.info.hardware.upgrade." + switch (((MachineUpgradeItem) upgrade.getItem()).kind()) {
+                case BEARING -> "bearing";
+                case GEARSET -> "gearset";
+                case LOADER -> "loader";
+            })));
     }
 
     /** Hardware machines as catalysts on Create's own pages. */

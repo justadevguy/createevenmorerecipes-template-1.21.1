@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_gearset"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.hardware.machine_upgrade.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.hardware.machine_upgrade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:hardware/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
