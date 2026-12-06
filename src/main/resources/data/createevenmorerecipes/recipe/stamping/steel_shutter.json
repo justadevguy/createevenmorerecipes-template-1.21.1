@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:frame_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_shutter",
+      "count": 3
+    }
+  ]
+}

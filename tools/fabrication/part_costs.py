@@ -218,6 +218,32 @@ CIS = "createevenmorerecipes:cast_iron_sheet"
 craft("createevenmorerecipes:cast_iron_gear", 1, {CIS: 2}, kind="priced", note="no recipe: priced like the Iron Gear, 2 sheets")
 craft("createevenmorerecipes:cast_iron_flange", 3, {CIS: 2, IN: 1}, note="Foundry crafting: 2 cast iron sheets + 1 iron nugget -> 3")
 
+# ---- Infrastructure decor (I9 Classic, I10 Modern): the crafting recipes of `recipe/crafting/infrastructure/decor/`. Only the
+# metal-bearing base pieces are listed; slabs, stairs, walls, stonecutting copies and the paint / re-dye recipes return the
+# same plating 1:1 or in the same metal per piece and never return metal, so they carry no CRAFT entry (no loop, no free metal).
+_T_ = "createevenmorerecipes:"
+BSHT, STSH, CINGOT, CNUG = _T_ + "bronze_sheet", _T_ + "steel_sheet", _T_ + "cast_iron_ingot", _T_ + "cast_iron_nugget"
+BING, STING = _T_ + "bronze_ingot", _T_ + "steel_ingot"
+BROD, STROD, BRIV, SBOLT, CFLANGE = _T_ + "bronze_rod", _T_ + "steel_rod", _T_ + "bronze_rivets", _T_ + "steel_bolts", _T_ + "cast_iron_flange"
+craft(_T_ + "riveted_bronze_plating", 4, {BSHT: 2, BRIV: 2})
+craft(_T_ + "steel_plating", 4, {STSH: 2, SBOLT: 2})
+craft(_T_ + "bronze_door", 3, {BSHT: 6})
+craft(_T_ + "steel_door", 3, {STSH: 6})
+craft(_T_ + "bronze_trapdoor", 1, {BSHT: 4})
+craft(_T_ + "steel_trapdoor", 1, {STSH: 4})
+craft(_T_ + "steel_shutter", 2, {STSH: 4, STROD: 2})
+craft(_T_ + "bronze_bars", 16, {BING: 6})
+craft(_T_ + "steel_bars", 16, {STING: 6})
+craft(_T_ + "bronze_chain", 2, {BROD: 2})
+craft(_T_ + "steel_chain", 2, {STROD: 2})
+craft(_T_ + "cast_iron_chain", 1, {CNUG: 2, CINGOT: 1})
+craft(_T_ + "cast_iron_checker_plate", 4, {CIS: 4})
+craft(_T_ + "cast_iron_pillar", 3, {CIS: 2, CINGOT: 1})
+craft(_T_ + "cast_iron_bollard", 2, {CFLANGE: 1, CINGOT: 2})
+craft(_T_ + "cast_iron_door", 3, {CIS: 6})
+craft(_T_ + "steel_i_beam", 6, {STSH: 6, STING: 1})
+craft(_T_ + "pipe_rack", 4, {STROD: 4, STSH: 3})
+
 # ---- Create: shafts, gears, casings, kinetic parts -------------------------------------------------------------
 craft(SHAFT, 8, {AA: 2}, note="Create crafting: 4 per alloy")
 craft(SHAFT, 6, {AA: 1}, kind="cutting", note="Mechanical Saw: 6 per alloy")
