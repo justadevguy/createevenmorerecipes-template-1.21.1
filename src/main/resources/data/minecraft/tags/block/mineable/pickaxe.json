@@ -292,6 +292,7 @@
     "createevenmorerecipes:compressed_galvanized_smart_fluid_pipe",
     "createevenmorerecipes:compressed_galvanized_fluid_valve",
     "createevenmorerecipes:jaw_crusher",
-    "createevenmorerecipes:compressed_jaw_crusher"
+    "createevenmorerecipes:compressed_jaw_crusher",
+    "createevenmorerecipes:copper_kettle"
   ]
 }

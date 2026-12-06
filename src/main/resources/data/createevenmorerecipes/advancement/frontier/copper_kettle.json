@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:copper_kettle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.copper_kettle.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.copper_kettle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/root",
+  "criteria": {
+    "steaming": {
+      "trigger": "createevenmorerecipes:frontier_copper_kettle",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "steaming"
+    ]
+  ]
+}
