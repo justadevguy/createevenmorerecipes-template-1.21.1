@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/light_gray_painted_steel_plating",
+    "top": "createevenmorerecipes:block/infrastructure/light_gray_painted_steel_plating",
+    "side": "createevenmorerecipes:block/infrastructure/light_gray_painted_steel_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/light_gray_painted_steel_plating"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/infrastructure/pink_painted_steel_plating"
+  }
+}

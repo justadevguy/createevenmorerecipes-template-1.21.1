@@ -1,0 +1,52 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/infrastructure/hazard_plating",
+    "t": "createevenmorerecipes:block/infrastructure/hazard_plating"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#t",
+          "cullface": "down",
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#t",
+          "cullface": "up",
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#t",
+          "cullface": "north",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#t",
+          "cullface": "south",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#t",
+          "cullface": "west",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#t",
+          "cullface": "east",
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

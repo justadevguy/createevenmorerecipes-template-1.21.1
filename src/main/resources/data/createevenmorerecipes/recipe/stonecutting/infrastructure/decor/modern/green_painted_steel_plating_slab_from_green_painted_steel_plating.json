@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:green_painted_steel_plating"
+  },
+  "result": {
+    "id": "createevenmorerecipes:green_painted_steel_plating_slab",
+    "count": 2
+  }
+}

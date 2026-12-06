@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/blue_painted_steel_plating",
+    "top": "createevenmorerecipes:block/infrastructure/blue_painted_steel_plating",
+    "side": "createevenmorerecipes:block/infrastructure/blue_painted_steel_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/blue_painted_steel_plating"
+  }
+}
