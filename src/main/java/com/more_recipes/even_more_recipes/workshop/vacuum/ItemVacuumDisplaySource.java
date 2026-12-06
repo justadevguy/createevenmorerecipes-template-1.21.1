@@ -17,9 +17,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 /**
- * What a Display Link on an Andesite or Brass Item Vacuum shows. Its Show setting picks one of:
+ * What a Display Link on an Andesite, Brass or Galvanized Item Vacuum shows. Its Show setting picks one of:
  * <ul>
- * <li>Everything: the pull radius, how many of the 9 buffer slots are used and the stored experience;</li>
+ * <li>Everything: the pull radius, how many of the buffer slots are used and the stored experience;</li>
  * <li>Radius: a single line ("Radius 4.5 blocks", or the RPM it needs);</li>
  * <li>Buffer: the slots used and the stored experience.</li>
  * </ul>
@@ -40,7 +40,8 @@ public class ItemVacuumDisplaySource extends DisplaySource {
         if (mode != 1) {
             int used = 0;
             int nuggets = 0;
-            for (int slot = 0; slot < ItemVacuumBlockEntity.SLOTS; slot++) {
+            int slots = vacuum.buffer.getSlots();
+            for (int slot = 0; slot < slots; slot++) {
                 ItemStack stack = vacuum.buffer.getStackInSlot(slot);
                 if (stack.isEmpty())
                     continue;
@@ -48,7 +49,7 @@ public class ItemVacuumDisplaySource extends DisplaySource {
                 if (stack.is(AllItems.EXP_NUGGET.get()))
                     nuggets += stack.getCount();
             }
-            lines.add(Component.translatable(KEY + "buffer", used, ItemVacuumBlockEntity.SLOTS));
+            lines.add(Component.translatable(KEY + "buffer", used, slots));
             lines.add(Component.translatable(KEY + "xp",
                 nuggets * ItemVacuumBlockEntity.XP_PER_NUGGET + vacuum.storedXp()));
         }
@@ -60,7 +61,7 @@ public class ItemVacuumDisplaySource extends DisplaySource {
         if (rpm < ItemVacuumBlockEntity.MIN_RPM)
             return Component.translatable(KEY + "too_slow", (int) ItemVacuumBlockEntity.MIN_RPM);
         return Component.translatable(KEY + "radius",
-            String.format(Locale.ROOT, "%.1f", ItemVacuumBlockEntity.radiusFor(vacuum.getSpeed())));
+            String.format(Locale.ROOT, "%.1f", vacuum.radiusFor(vacuum.getSpeed())));
     }
 
     @Override

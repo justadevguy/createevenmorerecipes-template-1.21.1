@@ -29,7 +29,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Entity;
@@ -45,34 +44,31 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * Andesite / Brass Item Vacuum: pulls dropped items and experience orbs towards itself and keeps them in a
- * {@value #SLOTS}-slot buffer that funnels, chutes and arms can empty.
+ * Andesite / Brass / Galvanized Item Vacuum ({@link VacuumTier}): pulls dropped items and experience orbs towards
+ * itself and keeps them in a buffer (9 slots, 18 for Galvanized) that funnels, chutes and arms can empty.
  * <p>
  * <b>Reach</b>: a SPHERE centred on the block. Its radius is linear in |RPM|: 2 blocks at 16 RPM up to 8 blocks at
- * 256 RPM ({@link #radiusFor}); below {@value #MIN_RPM} RPM it does nothing. Everything inside drifts towards the
+ * 256 RPM (Galvanized: 3 up to 12; {@link VacuumTier#radiusFor}); below {@value #MIN_RPM} RPM it does nothing. Everything inside drifts towards the
  * block's centre (the velocity is set every tick) and is absorbed within {@link #ABSORB_RANGE} blocks of it. Items
- * with a pickup delay (a player's throw) and items that don't fit the buffer are left alone; the Brass filter slot
- * (any Create filter) limits which items count. A vacuum on a Sable sub-level works in world space: its centre is
+ * with a pickup delay (a player's throw) and items that don't fit the buffer are left alone; the Brass and Galvanized
+ * filter slot (any Create filter) limits which items count. A vacuum on a Sable sub-level works in world space: its centre is
  * projected out of the plot first.
  * <p>
  * <b>Speed</b>: the Andesite vacuum absorbs ONE item per tick (from the nearest stack in range) and one orb; the Brass
- * one absorbs whole stacks of up to {@link #BRASS_STACKS_PER_TICK} item entities (and as many orbs) per tick.
+ * and Galvanized ones absorb whole stacks of up to {@link VacuumTier#perTick} item entities (and as many orbs) per tick.
  * <p>
  * <b>Experience</b>: orbs are turned into Create's Experience Nuggets ({@value #XP_PER_NUGGET} points each, as
  * Create's nugget gives when used); the 0-2 points left over are kept (saved) until the next orb completes a nugget.
- * Orbs are only taken while their nuggets fit the buffer. The Brass filter does not apply to experience.
+ * Orbs are only taken while their nuggets fit the buffer. The filter does not apply to experience.
  */
 public class ItemVacuumBlockEntity extends KineticBlockEntity {
 
+    /** Buffer slots of the Andesite and Brass tiers ({@link VacuumTier#slots} has each tier's). */
     public static final int SLOTS = 9;
-    /** Stress per RPM. */
-    public static final double ANDESITE_STRESS = 2;
-    public static final double BRASS_STRESS = 4;
     /** Below this speed it does nothing. */
-    public static final float MIN_RPM = 8;
+    public static final float MIN_RPM = VacuumTier.MIN_RPM;
     /** Items and orbs closer than this to the centre are absorbed. */
     public static final double ABSORB_RANGE = 1.1;
-    public static final int BRASS_STACKS_PER_TICK = 8;
     /** At most this many entities are pulled (the nearest) each tick, so a pile of items can't lag the server. */
     private static final int MAX_PULLED = 64;
     /** Points of experience in one Nugget of Experience (Create's {@code ExperienceNuggetItem}: 3 per nugget). */
@@ -81,26 +77,11 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     private static final ResourceLocation ADVANCEMENT =
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "workshop/item_vacuum");
 
-    /** Pull radius in blocks for a speed: 2 at 16 RPM to 8 at 256 RPM; 0 when too slow. */
-    public static double radiusFor(float rpm) {
-        rpm = Math.abs(rpm);
-        if (rpm < MIN_RPM)
-            return 0;
-        return Mth.clamp(2 + (rpm - 16) / 40.0, 1.8, 8);
-    }
-
-    public final ItemStackHandler buffer = new ItemStackHandler(SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            syncPending = true;
-        }
-    };
+    public final ItemStackHandler buffer;
 
     private final IItemHandler extractOnly = new ExtractOnly();
-    /** Set in the constructor (after Create's, which builds the behaviours). */
-    private boolean brass;
-    /** Brass only (null for Andesite). */
+    private final VacuumTier tier;
+    /** Brass and Galvanized only (null for Andesite). */
     private @Nullable FilteringBehaviour filtering;
     /** Experience points not yet worth a nugget (0..2), or waiting for room in the buffer. */
     private int xp;
@@ -109,32 +90,44 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     /** Ticks to skip before the next scan: an empty scan backs off, so idle vacuums are cheap. */
     private int idle;
 
-    public ItemVacuumBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean brass) {
+    public ItemVacuumBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, VacuumTier tier) {
         super(type, pos, state);
-        this.brass = brass;
+        this.tier = tier;
+        this.buffer = new ItemStackHandler(tier.slots) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                setChanged();
+                syncPending = true;
+            }
+        };
+    }
+
+    public VacuumTier tier() {
+        return tier;
+    }
+
+    /** Pull radius in blocks at a speed (0 when too slow). */
+    public double radiusFor(float rpm) {
+        return tier.radiusFor(rpm);
     }
 
     public IItemHandler handler() {
         return extractOnly;
     }
 
-    public boolean isBrass() {
-        return brass;
-    }
-
     public int storedXp() {
         return xp;
     }
 
-    /** The Brass filter slot (null for Andesite). */
+    /** The filter slot (null for Andesite). */
     public @Nullable FilteringBehaviour filtering() {
         return filtering;
     }
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        // Runs inside Create's constructor, so the flag isn't set yet: ask the block.
-        if (getBlockState().getBlock() instanceof ItemVacuumBlock block && block.isBrass()) {
+        // Runs inside Create's constructor, so the tier isn't set yet: ask the block.
+        if (getBlockState().getBlock() instanceof ItemVacuumBlock block && block.tier().filter) {
             filtering = new FilteringBehaviour(this, new CenteredSideValueBoxTransform((state, side) -> side == Direction.UP));
             behaviours.add(filtering);
         }
@@ -156,7 +149,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
             syncPending = false;
             sendData();
         }
-        double radius = radiusFor(getSpeed());
+        double radius = tier.radiusFor(getSpeed());
         if (radius == 0)
             return;
         // A full buffer only looks again now and then.
@@ -170,7 +163,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     }
 
     private boolean isFull() {
-        for (int slot = 0; slot < SLOTS; slot++) {
+        for (int slot = 0; slot < buffer.getSlots(); slot++) {
             ItemStack stack = buffer.getStackInSlot(slot);
             if (stack.isEmpty() || stack.getCount() < buffer.getSlotLimit(slot) && stack.getCount() < stack.getMaxStackSize())
                 return false;
@@ -196,11 +189,11 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
         }
 
         boolean absorbedAny = false;
-        int budget = brass ? BRASS_STACKS_PER_TICK : 1;
+        int budget = tier.perTick;
         List<Entity> pulled = new ArrayList<>();
         items.sort(Comparator.comparingDouble(item -> item.position().distanceToSqr(world)));
         for (ItemEntity item : items) {
-            if (budget > 0 && item.position().distanceToSqr(world) <= ABSORB_RANGE * ABSORB_RANGE && absorb(item, brass ? 64 : 1)) {
+            if (budget > 0 && item.position().distanceToSqr(world) <= ABSORB_RANGE * ABSORB_RANGE && absorb(item, tier.perAbsorb)) {
                 budget--;
                 absorbedAny = true;
                 if (item.isAlive())
@@ -209,7 +202,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
                 pulled.add(item);
             }
         }
-        budget = brass ? BRASS_STACKS_PER_TICK : 1;
+        budget = tier.perTick;
         orbs.sort(Comparator.comparingDouble(orb -> orb.position().distanceToSqr(world)));
         for (ExperienceOrb orb : orbs) {
             if (budget > 0 && orb.position().distanceToSqr(world) <= ABSORB_RANGE * ABSORB_RANGE && canTakeXp(orb.getValue())) {
@@ -315,7 +308,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
 
     /** Glyphs drift in from the edge of the reach and are sucked into the block. */
     private void clientTick() {
-        double radius = radiusFor(getSpeed());
+        double radius = tier.radiusFor(getSpeed());
         if (radius == 0 || level == null)
             return;
         RandomSource random = level.random;
@@ -336,7 +329,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
 
     /** An empty-handed click: the whole buffer goes to the player. */
     public void giveBuffer(Player player) {
-        for (int slot = 0; slot < SLOTS; slot++) {
+        for (int slot = 0; slot < buffer.getSlots(); slot++) {
             ItemStack stack = buffer.getStackInSlot(slot);
             if (stack.isEmpty())
                 continue;
@@ -374,7 +367,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
-        double radius = radiusFor(getSpeed());
+        double radius = tier.radiusFor(getSpeed());
         if (radius > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.radius",
                 String.format("%.1f", radius)), ChatFormatting.GREEN));
@@ -382,11 +375,12 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.too_slow", (int) MIN_RPM),
                 ChatFormatting.GOLD));
         int used = 0;
-        for (int slot = 0; slot < SLOTS; slot++)
+        int slots = buffer.getSlots();
+        for (int slot = 0; slot < slots; slot++)
             if (!buffer.getStackInSlot(slot).isEmpty())
                 used++;
-        tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.buffer", used, SLOTS),
-            used == SLOTS ? ChatFormatting.RED : ChatFormatting.GRAY));
+        tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.buffer", used, slots),
+            used == slots ? ChatFormatting.RED : ChatFormatting.GRAY));
         if (xp > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.xp", xp), ChatFormatting.DARK_GREEN));
         if (filtering != null && !filtering.getFilter().isEmpty())

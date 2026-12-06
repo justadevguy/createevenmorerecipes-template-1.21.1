@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:galvanized_item_vacuum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.galvanized_vacuum.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.galvanized_vacuum.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:galvanized_item_vacuum"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ],
+  "parent": "createevenmorerecipes:frontier/galvanized_casing"
+}
