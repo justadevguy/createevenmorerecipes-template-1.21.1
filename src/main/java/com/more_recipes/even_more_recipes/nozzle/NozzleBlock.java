@@ -5,7 +5,12 @@ import java.util.Map;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -53,5 +58,31 @@ public class NozzleBlock extends Block implements IBE<NozzleBlockEntity>, IWrenc
     @Override
     public BlockEntityType<? extends NozzleBlockEntity> getBlockEntityType() {
         return Nozzles.NOZZLE_BE.get();
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos,
+                                boolean isMoving) {
+        if (level.isClientSide)
+            return;
+        boolean powered = level.hasNeighborSignal(pos);
+        if (powered != state.getValue(POWERED))
+            level.setBlock(pos, state.setValue(POWERED, powered), 2);
+    }
+
+    /** Wrenching a face opens or shuts that vent. */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BooleanProperty vent = VENTS.get(context.getClickedFace());
+        if (!level.isClientSide)
+            level.setBlock(context.getClickedPos(), state.cycle(vent), 3);
+        IWrenchable.playRotateSound(level, context.getClickedPos());
+        return InteractionResult.SUCCESS;
     }
 }
