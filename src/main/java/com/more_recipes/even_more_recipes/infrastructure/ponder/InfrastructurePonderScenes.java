@@ -21,6 +21,7 @@ public final class InfrastructurePonderScenes {
         // P1 Fluid instruments, Faucet
 
         // P2 Water, fire safety, Steam Vent, Incinerator, E-Stop
+        com.more_recipes.even_more_recipes.infrastructure.ponder.scenes.SafetyScenes.register(helper);
 
         // P3 Smokestacks, Blast Door, Silo, Drum, Weighbridge
 
