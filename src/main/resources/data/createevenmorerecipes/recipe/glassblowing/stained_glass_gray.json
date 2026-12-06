@@ -1,0 +1,40 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:gray_dye"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gray_stained_glass",
+      "count": 8
+    }
+  ]
+}

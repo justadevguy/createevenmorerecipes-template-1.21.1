@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/glassworks/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_glassworks/casing",
+    "rim": "createevenmorerecipes:block/compressed_glassworks/rim",
+    "inner": "createevenmorerecipes:block/compressed_glassworks/inner",
+    "rod": "createevenmorerecipes:block/compressed_glassworks/rod",
+    "particle": "createevenmorerecipes:block/compressed_glassworks/casing"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:red_stained_glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:red_stained_glass_pane",
+      "count": 3
+    }
+  ]
+}

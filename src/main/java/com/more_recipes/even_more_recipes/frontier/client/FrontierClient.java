@@ -38,6 +38,7 @@ public final class FrontierClient {
         com.more_recipes.even_more_recipes.frontier.galvanized.client.GalvanizedCasingClient.init(modEventBus);
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.client.GlassworksClient.init(modEventBus);
         // FR15 Brass Lathe
         com.more_recipes.even_more_recipes.frontier.lathe.client.LatheClient.init(modEventBus);
         // FR16 Storm Collector

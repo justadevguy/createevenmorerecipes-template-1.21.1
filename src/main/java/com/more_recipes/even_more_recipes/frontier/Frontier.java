@@ -51,6 +51,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.init();
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.init();
         // FR15 Brass Lathe
         com.more_recipes.even_more_recipes.frontier.lathe.Lathes.init();
         // FR16 Storm Collector
@@ -82,6 +83,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.register(modEventBus);
         // FR15 Brass Lathe
         // FR16 Storm Collector
         // FR17 Catwalks
@@ -113,6 +115,7 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.commonSetup();
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.commonSetup();
         // FR15 Brass Lathe
         com.more_recipes.even_more_recipes.frontier.lathe.Lathes.commonSetup();
         // FR16 Storm Collector
@@ -144,6 +147,7 @@ public final class Frontier {
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.registerCapabilities(event);
         // FR15 Brass Lathe
         com.more_recipes.even_more_recipes.frontier.lathe.Lathes.registerCapabilities(event);
         // FR16 Storm Collector
@@ -179,6 +183,7 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier.galvanized.GalvanizedDecor.tabItems());
         // FR13 Brass Crafting Bench
         // FR14 Glassworks
+        items.addAll(com.more_recipes.even_more_recipes.frontier.glassworks.Glassworks.tabItems());
         // FR15 Brass Lathe
         items.addAll(com.more_recipes.even_more_recipes.frontier.lathe.Lathes.tabItems());
         // FR16 Storm Collector

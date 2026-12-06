@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/glassworks/wheel",
+  "textures": {
+    "rod": "createevenmorerecipes:block/compressed_glassworks/rod",
+    "particle": "createevenmorerecipes:block/compressed_glassworks/casing"
+  }
+}

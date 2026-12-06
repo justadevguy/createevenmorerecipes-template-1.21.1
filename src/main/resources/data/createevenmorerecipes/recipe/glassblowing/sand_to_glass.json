@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 40,
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass"
+    }
+  ]
+}

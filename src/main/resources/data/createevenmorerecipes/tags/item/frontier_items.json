@@ -58,6 +58,8 @@
     "createevenmorerecipes:brass_catwalk_railing",
     "createevenmorerecipes:galvanized_catwalk",
     "createevenmorerecipes:galvanized_catwalk_stairs",
-    "createevenmorerecipes:galvanized_catwalk_railing"
+    "createevenmorerecipes:galvanized_catwalk_railing",
+    "createevenmorerecipes:glassworks",
+    "createevenmorerecipes:compressed_glassworks"
   ]
 }
