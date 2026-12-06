@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SPS",
+    "BRB",
+    " S "
+  ],
+  "key": {
+    "S": { "tag": "c:plates/steel" },
+    "P": { "tag": "c:springs/steel" },
+    "B": { "item": "createevenmorerecipes:steel_ball_bearing" },
+    "R": { "item": "createevenmorerecipes:rivet_gun" }
+  },
+  "result": { "id": "createevenmorerecipes:bolt_driver", "count": 1 }
+}
