@@ -12,7 +12,9 @@ import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangers;
 import com.more_recipes.even_more_recipes.industry.extractor.Extractors;
 import com.more_recipes.even_more_recipes.industry.fabricator.Fabricators;
 import com.more_recipes.even_more_recipes.industry.flare.FlareStacks;
+import com.more_recipes.even_more_recipes.industry.decor.SteelDecor;
 import com.more_recipes.even_more_recipes.industry.forge.PressureForges;
+import com.more_recipes.even_more_recipes.industry.paraffin.Paraffin;
 import com.more_recipes.even_more_recipes.industry.salvager.Salvagers;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 
@@ -53,6 +55,14 @@ final class IndustryInfo {
         fluid(registration, IndustryFluids.TAR, "tar");
         fluid(registration, IndustryFluids.NAPHTHA, "naphtha");
         fluid(registration, IndustryFluids.ETHANOL, "ethanol");
+        fluid(registration, IndustryFluids.FUEL_OIL, "fuel_oil");
+        fluid(registration, IndustryFluids.KEROSENE, "kerosene");
+        fluid(registration, IndustryFluids.FUEL_GAS, "fuel_gas");
+        fluid(registration, IndustryFluids.GLYCERIN, "glycerin");
+
+        registration.addItemStackInfo(List.of(Paraffin.PARAFFIN_WAX.toStack(), Paraffin.PARAFFIN_BLOCK_ITEM.toStack()),
+            Component.translatable(KEY + "paraffin_wax"));
+        registration.addItemStackInfo(SteelDecor.tabItems(), Component.translatable(KEY + "steel_decor"));
     }
 
     private static void fluid(IRecipeRegistration registration, OreProcessing.Slurry fluid, String id) {
