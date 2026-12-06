@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/pottery_kiln/block",
+  "textures": {
+    "bricks": "createevenmorerecipes:block/compressed_pottery_kiln/bricks",
+    "casing": "createevenmorerecipes:block/compressed_pottery_kiln/casing",
+    "trim": "createevenmorerecipes:block/compressed_pottery_kiln/trim",
+    "front": "createevenmorerecipes:block/compressed_pottery_kiln/front",
+    "particle": "createevenmorerecipes:block/compressed_pottery_kiln/bricks"
+  }
+}

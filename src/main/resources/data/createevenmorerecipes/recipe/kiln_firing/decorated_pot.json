@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:brick"
+    },
+    {
+      "item": "minecraft:brick"
+    },
+    {
+      "item": "minecraft:brick"
+    },
+    {
+      "item": "minecraft:brick"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:decorated_pot"
+    }
+  ],
+  "processing_time": 200
+}

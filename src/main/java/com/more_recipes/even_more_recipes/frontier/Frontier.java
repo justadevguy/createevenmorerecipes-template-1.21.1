@@ -5,6 +5,8 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.frontier.weathering.Weathering;
 
+import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilns;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -32,6 +34,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         com.more_recipes.even_more_recipes.frontier.tanning.Tanning.init();
         // FR4 Pottery Kiln
+        PotteryKilns.init();
         // FR5 Horse Gin
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.init();
@@ -60,6 +63,7 @@ public final class Frontier {
         // FR2 Jaw Crusher
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
+        PotteryKilns.register(modEventBus);
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
@@ -88,6 +92,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         com.more_recipes.even_more_recipes.frontier.tanning.Tanning.commonSetup();
         // FR4 Pottery Kiln
+        PotteryKilns.commonSetup();
         // FR5 Horse Gin
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.commonSetup();
@@ -115,6 +120,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         com.more_recipes.even_more_recipes.frontier.tanning.Tanning.registerCapabilities(event);
         // FR4 Pottery Kiln
+        PotteryKilns.registerCapabilities(event);
         // FR5 Horse Gin
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.registerCapabilities(event);
@@ -146,6 +152,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         items.addAll(com.more_recipes.even_more_recipes.frontier.tanning.Tanning.tabItems());
         // FR4 Pottery Kiln
+        items.addAll(PotteryKilns.tabItems());
         // FR5 Horse Gin
         // FR6 Copper Kettle
         items.addAll(com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.tabItems());

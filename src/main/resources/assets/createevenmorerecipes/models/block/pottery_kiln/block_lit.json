@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/pottery_kiln/block",
+  "textures": {
+    "front": "createevenmorerecipes:block/pottery_kiln/front_lit"
+  }
+}

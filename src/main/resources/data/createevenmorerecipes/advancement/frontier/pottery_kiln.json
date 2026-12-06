@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pottery_kiln"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.pottery_kiln.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.pottery_kiln.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/andesite_mechanism",
+  "criteria": {
+    "kiln": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:pottery_kiln"
+          }
+        ]
+      }
+    },
+    "compressed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_pottery_kiln"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kiln",
+      "compressed"
+    ]
+  ]
+}

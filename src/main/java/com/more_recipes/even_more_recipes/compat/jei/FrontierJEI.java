@@ -24,6 +24,7 @@ public final class FrontierJEI {
         // FR3 Debarker, Tanning Vat
         TanningJEI.addCategories(categories);
         // FR4 Pottery Kiln
+        categories.add(KilnFiringCategory.create());
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
@@ -51,6 +52,7 @@ public final class FrontierJEI {
         // FR3 Debarker, Tanning Vat
         TanningJEI.registerRecipes(registration);
         // FR4 Pottery Kiln
+        KilnInfo.register(registration);
         // FR5 Horse Gin
         // FR6 Copper Kettle
         CopperKettleInfo.register(registration);

@@ -1,0 +1,357 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bricks": "minecraft:block/bricks",
+    "casing": "create:block/andesite_casing",
+    "trim": "create:block/andesite_casing",
+    "front": "createevenmorerecipes:block/pottery_kiln/front",
+    "particle": "minecraft:block/bricks"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#bricks"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#bricks"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#bricks"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bricks"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bricks"
+        }
+      }
+    },
+    {
+      "name": "band",
+      "from": [
+        0.5,
+        12,
+        0.5
+      ],
+      "to": [
+        15.5,
+        13,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3,
+            15.5,
+            4
+          ],
+          "texture": "#trim"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            3,
+            15.5,
+            4
+          ],
+          "texture": "#trim"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            3,
+            15.5,
+            4
+          ],
+          "texture": "#trim"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            3,
+            15.5,
+            4
+          ],
+          "texture": "#trim"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            15.5,
+            15.5
+          ],
+          "texture": "#trim"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            15.5,
+            15.5
+          ],
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "roof",
+      "from": [
+        2.5,
+        13,
+        2.5
+      ],
+      "to": [
+        13.5,
+        14.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1.5,
+            13.5,
+            3
+          ],
+          "texture": "#bricks"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            1.5,
+            13.5,
+            3
+          ],
+          "texture": "#bricks"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            1.5,
+            13.5,
+            3
+          ],
+          "texture": "#bricks"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            1.5,
+            13.5,
+            3
+          ],
+          "texture": "#bricks"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#bricks"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#bricks"
+        }
+      }
+    },
+    {
+      "name": "chimney",
+      "from": [
+        6,
+        14.5,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            1.5
+          ],
+          "texture": "#bricks"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            1.5
+          ],
+          "texture": "#bricks"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            1.5
+          ],
+          "texture": "#bricks"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            1.5
+          ],
+          "texture": "#bricks"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#bricks"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#bricks"
+        }
+      }
+    }
+  ]
+}

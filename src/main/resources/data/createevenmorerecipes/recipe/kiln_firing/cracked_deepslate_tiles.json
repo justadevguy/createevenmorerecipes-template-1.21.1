@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_tiles"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cracked_deepslate_tiles"
+    }
+  ],
+  "processing_time": 100
+}

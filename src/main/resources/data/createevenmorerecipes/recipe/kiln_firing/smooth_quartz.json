@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:quartz_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:smooth_quartz"
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "minecraft:red_sandstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:smooth_red_sandstone"
+    }
+  ],
+  "processing_time": 100
+}
