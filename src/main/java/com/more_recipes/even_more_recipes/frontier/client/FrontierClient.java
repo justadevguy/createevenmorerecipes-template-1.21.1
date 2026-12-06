@@ -25,6 +25,7 @@ public final class FrontierClient {
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin
+        com.more_recipes.even_more_recipes.frontier.horse_gin.client.HorseGinClient.init(modEventBus);
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering

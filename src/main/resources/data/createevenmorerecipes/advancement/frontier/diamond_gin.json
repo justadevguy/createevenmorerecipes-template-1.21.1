@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_horse_armor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.diamond_gin.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.diamond_gin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/horse_gin",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:frontier_diamond_gin",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

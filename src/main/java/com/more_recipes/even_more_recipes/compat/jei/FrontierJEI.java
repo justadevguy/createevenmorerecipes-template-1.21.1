@@ -49,6 +49,7 @@ public final class FrontierJEI {
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin
+        HorseGinInfo.register(registration);
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering

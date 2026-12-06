@@ -32,6 +32,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin
+        com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGins.init();
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering
@@ -83,6 +84,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin
+        com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGins.commonSetup();
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering
@@ -134,6 +136,7 @@ public final class Frontier {
         // FR3 Debarker, Tanning Vat
         // FR4 Pottery Kiln
         // FR5 Horse Gin
+        items.addAll(com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGins.tabItems());
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering
