@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pyrometer",
+    "count": 1
+  }
+}
