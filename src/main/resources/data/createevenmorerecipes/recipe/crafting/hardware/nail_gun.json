@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSA",
+    "PG ",
+    " P "
+  ],
+  "key": {
+    "S": { "tag": "c:plates/iron" },
+    "A": { "item": "create:andesite_alloy" },
+    "P": { "tag": "c:springs/iron" },
+    "G": { "item": "create:super_glue" }
+  },
+  "result": { "id": "createevenmorerecipes:nail_gun", "count": 1 }
+}

@@ -32,6 +32,10 @@ public final class HardwareJEI {
             HardwareRepairs.all().keySet().stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.get(id))).toList(),
             Component.translatable("createevenmorerecipes.info.hardware.repair"));
         CoilingCategory.registerInfo(registration);
+        for (var gun : com.more_recipes.even_more_recipes.hardware.nailgun.NailGuns.tabItems()) {
+            registration.addIngredientInfo(gun, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                net.minecraft.network.chat.Component.translatable("createevenmorerecipes.info.hardware.nail_guns"));
+        }
     }
 
     /** Hardware machines as catalysts on Create's own pages. */

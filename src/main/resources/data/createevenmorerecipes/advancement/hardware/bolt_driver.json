@@ -1,0 +1,19 @@
+{
+  "parent": "createevenmorerecipes:hardware/nail_gun",
+  "display": {
+    "icon": { "id": "createevenmorerecipes:bolt_driver" },
+    "title": { "translate": "advancements.createevenmorerecipes.hardware.bolt_driver.title" },
+    "description": { "translate": "advancements.createevenmorerecipes.hardware.bolt_driver.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "bolt_driver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": "createevenmorerecipes:bolt_driver" } ] }
+    }
+  },
+  "requirements": [ [ "bolt_driver" ] ]
+}

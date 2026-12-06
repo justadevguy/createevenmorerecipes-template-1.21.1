@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SBS",
+    "BNB",
+    " S "
+  ],
+  "key": {
+    "S": { "tag": "c:plates/bronze" },
+    "B": { "item": "createevenmorerecipes:bronze_bushing" },
+    "N": { "item": "createevenmorerecipes:nail_gun" }
+  },
+  "result": { "id": "createevenmorerecipes:rivet_gun", "count": 1 }
+}
