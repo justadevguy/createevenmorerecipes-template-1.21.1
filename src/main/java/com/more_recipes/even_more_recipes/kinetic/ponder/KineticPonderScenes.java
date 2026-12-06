@@ -103,5 +103,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.hardware.ponder.HardwarePonderScenes.register(helper);
         // The Foundry update's scenes (same plugin)
         com.more_recipes.even_more_recipes.foundry.ponder.FoundryPonderScenes.register(helper);
+        // The Infrastructure update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderScenes.register(helper);
     }
 }
