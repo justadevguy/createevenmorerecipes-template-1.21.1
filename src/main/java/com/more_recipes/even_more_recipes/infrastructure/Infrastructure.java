@@ -30,6 +30,7 @@ public final class Infrastructure {
         // I4 Signals
 
         // I5 Cast Iron Utilities
+        com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.init();
 
         // I6 Heavy Steel
 
@@ -94,6 +95,7 @@ public final class Infrastructure {
         // I4 Signals
 
         // I5 Cast Iron Utilities
+        com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.commonSetup();
 
         // I6 Heavy Steel
 
@@ -125,6 +127,7 @@ public final class Infrastructure {
         // I4 Signals
 
         // I5 Cast Iron Utilities
+        com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.registerCapabilities(event);
 
         // I6 Heavy Steel
 
@@ -158,6 +161,7 @@ public final class Infrastructure {
         // I4 Signals
 
         // I5 Cast Iron Utilities
+        com.more_recipes.even_more_recipes.infrastructure.utility.Utilities.tabItems(items);
 
         // I6 Heavy Steel
 

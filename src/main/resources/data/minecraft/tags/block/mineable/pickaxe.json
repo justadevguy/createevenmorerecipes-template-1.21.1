@@ -273,6 +273,10 @@
     "createevenmorerecipes:blast_furnace_controller",
     "createevenmorerecipes:compressed_blast_furnace_controller",
     "createevenmorerecipes:blast_furnace_tuyere",
-    "createevenmorerecipes:blast_furnace_tap"
+    "createevenmorerecipes:blast_furnace_tap",
+    "createevenmorerecipes:floor_drain",
+    "createevenmorerecipes:cast_iron_anvil",
+    "createevenmorerecipes:incinerator",
+    "createevenmorerecipes:steam_vent"
   ]
 }

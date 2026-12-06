@@ -1,4 +1,8 @@
 {
   "values": [
+    "createevenmorerecipes:floor_drain",
+    "createevenmorerecipes:cast_iron_anvil",
+    "createevenmorerecipes:incinerator",
+    "createevenmorerecipes:steam_vent"
   ]
 }

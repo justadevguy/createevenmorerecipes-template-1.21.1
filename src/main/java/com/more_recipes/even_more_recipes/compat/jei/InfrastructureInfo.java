@@ -21,6 +21,7 @@ final class InfrastructureInfo {
         // I4 Signals
 
         // I5 Cast Iron Utilities
+        UtilitiesInfo.register(registration);
 
         // I6 Heavy Steel
 
