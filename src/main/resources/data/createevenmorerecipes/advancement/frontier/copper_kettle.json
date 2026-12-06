@@ -14,7 +14,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "createevenmorerecipes:frontier/root",
+  "parent": "createevenmorerecipes:frontier/andesite_mechanism",
   "criteria": {
     "steaming": {
       "trigger": "createevenmorerecipes:frontier_copper_kettle",

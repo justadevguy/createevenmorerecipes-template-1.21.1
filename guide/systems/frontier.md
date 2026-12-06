@@ -237,5 +237,13 @@ A third Item Vacuum tier on the Workshop vacuum code. The old `brass` flag is no
 Registered by `ItemVacuums` (`galvanized_item_vacuum` block, item, BE type, arm point, stress, extract-only item capability, tab entry, map colour light blue), so the Workshop holder lines already cover it: the only extra binding is the Display Source (`ItemVacuums.commonSetup`, the shared `item_vacuum` source, buffer line shows 18 slots). Client: `VacuumClient` has a third fan partial `galvanized_item_vacuum/fan`, and ALL three tiers now use a `VacuumRenderer` (spinning fan + Create `FilteringRenderer` for the filter slot) with the Flywheel visual left `skipVanillaRender(false)` so the filter shows with Flywheel on (the Brass filter had no rendering before). JEI: a third `VacuumInfo` page. No Ponder scene change (FR21's; the item_vacuum scene still covers Andesite and Brass).
 Crafting `recipe/crafting/frontier/galvanized_item_vacuum`: `SPS`/` V `/`SCS` (S = `#c:plates/galvanized_iron`, P = `create:precision_mechanism`, V = `brass_item_vacuum`, C = `galvanized_casing`). Assets: `tools/workshop/gen_vacuum.py` (extended: the Galvanized models use `galvanized_casing` and `galvanized_sheet_block` textures, no new textures), blockstate, item model, loot table, `mineable/pickaxe`, `frontier_items`. Advancement `frontier/galvanized_vacuum` ("Wide Load", obtain it, parent `frontier/galvanized_casing`). Lang block at the end of `en_us.json` (name, tooltip, JEI info, advancement).
 
-### FR21 Ponder and Advancements - planned
-Ponder scenes for the machines, the advancement tree tidied (andesite -> copper -> zinc -> brass branches), `guide/systems/progression.md` (a Stage 1.5 section), CLAUDE.md row, `thermal.md` gate list (the four Compressed machines contain a Thermal Mechanism already).
+### FR21 Ponder and Advancements - built
+**Advancement tree** (`advancement/frontier/`, root `frontier/root`, unlocked by any `#createevenmorerecipes:frontier_items`):
+- root -> `andesite_mechanism` -> `jaw_crusher`, `debarker`, `tanning_vat`, `pottery_kiln` -> `glazed`, `horse_gin` -> `diamond_gin` (challenge), `andesite_decor`.
+- `andesite_mechanism` -> `copper_kettle` -> `pot_still`, `irrigation_sprinkler`, `bulk_weathering`, `storm_collector` -> `lightning_caught` (goal), `copper_tools` -> `patina`.
+- root -> `galvanizing_vat` -> `galvanized_fluids` -> `galvanized_casing` -> `galvanized_vacuum`.
+- root -> `crafting_bench` -> `glassworks`, `brass_lathe`.
+- root -> `catwalk`.
+New advancements of a Frontier block hang off the branch of its material; the root stays unlocked by the `frontier_items` tag, so every new item goes in that tag.
+
+**Ponder**: see the scene list below. The Galvanized Item Vacuum shares Workshop's `item_vacuum` storyboard (`WorkshopPonderScenes`).

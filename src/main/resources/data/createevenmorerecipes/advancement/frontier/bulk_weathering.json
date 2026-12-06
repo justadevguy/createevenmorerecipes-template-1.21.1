@@ -14,7 +14,7 @@
     "announce_to_chat": false,
     "hidden": false
   },
-  "parent": "createevenmorerecipes:frontier/root",
+  "parent": "createevenmorerecipes:frontier/copper_kettle",
   "criteria": {
     "done": {
       "trigger": "minecraft:inventory_changed",
