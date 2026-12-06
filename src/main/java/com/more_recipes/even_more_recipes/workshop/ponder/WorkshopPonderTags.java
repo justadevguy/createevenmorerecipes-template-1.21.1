@@ -32,6 +32,9 @@ public final class WorkshopPonderTags {
         "trip_anvil", "trip_hammer", "compressed_trip_hammer", "parallel_trip_hammer", "routed_trip_hammer",
         "compressed_parallel_trip_hammer", "grinding_wheel",
         // D. Collection
+        "kinetic_sifter", "compressed_kinetic_sifter", "string_mesh", "netting_mesh", "iron_mesh", "bronze_mesh",
+        "honey_extractor", "apiary_frame", "full_apiary_frame",
+        "andesite_item_vacuum", "brass_item_vacuum", "mechanical_fisher", "compressed_mechanical_fisher",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
@@ -104,5 +107,33 @@ public final class WorkshopPonderTags {
         }
         helper.addToTag(AllCreatePonderTags.ARM_TARGETS).add(KineticPonder.id("trip_anvil"));
         // D. Collection
+        helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
+            .add(KineticPonder.id("kinetic_sifter"))
+            .add(KineticPonder.id("compressed_kinetic_sifter"))
+            .add(KineticPonder.id("honey_extractor"))
+            .add(KineticPonder.id("andesite_item_vacuum"))
+            .add(KineticPonder.id("brass_item_vacuum"))
+            .add(KineticPonder.id("mechanical_fisher"))
+            .add(KineticPonder.id("compressed_mechanical_fisher"));
+        helper.addToTag(AllCreatePonderTags.ARM_TARGETS)
+            .add(KineticPonder.id("kinetic_sifter"))
+            .add(KineticPonder.id("compressed_kinetic_sifter"))
+            .add(KineticPonder.id("honey_extractor"))
+            .add(KineticPonder.id("andesite_item_vacuum"))
+            .add(KineticPonder.id("brass_item_vacuum"))
+            .add(KineticPonder.id("mechanical_fisher"))
+            .add(KineticPonder.id("compressed_mechanical_fisher"));
+        helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
+            .add(KineticPonder.id("kinetic_sifter"))
+            .add(KineticPonder.id("compressed_kinetic_sifter"))
+            .add(KineticPonder.id("honey_extractor"))
+            .add(KineticPonder.id("andesite_item_vacuum"))
+            .add(KineticPonder.id("brass_item_vacuum"))
+            .add(KineticPonder.id("mechanical_fisher"))
+            .add(KineticPonder.id("compressed_mechanical_fisher"));
+        helper.addToTag(AllCreatePonderTags.FLUIDS)
+            .add(KineticPonder.id("honey_extractor"))
+            .add(KineticPonder.id("mechanical_fisher"))
+            .add(KineticPonder.id("compressed_mechanical_fisher"));
     }
 }
