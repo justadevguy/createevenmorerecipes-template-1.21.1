@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_button"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:emergency_stop"
+  }
+}

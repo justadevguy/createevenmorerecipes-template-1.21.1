@@ -366,6 +366,12 @@
     "createevenmorerecipes:cast_iron_pillar",
     "createevenmorerecipes:cast_iron_bracket",
     "createevenmorerecipes:cast_iron_bollard",
-    "createevenmorerecipes:cast_iron_bench"
+    "createevenmorerecipes:cast_iron_bench",
+    "createevenmorerecipes:bell_alarm",
+    "createevenmorerecipes:factory_siren",
+    "createevenmorerecipes:warning_beacon",
+    "createevenmorerecipes:floodlight",
+    "createevenmorerecipes:smoke_detector",
+    "createevenmorerecipes:emergency_stop"
   ]
 }

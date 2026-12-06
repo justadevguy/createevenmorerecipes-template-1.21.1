@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:rods/bronze"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bell_alarm"
+  }
+}

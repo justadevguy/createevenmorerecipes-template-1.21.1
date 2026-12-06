@@ -21,6 +21,7 @@ public final class InfrastructureClient {
         // I3 Water Devices
 
         // I4 Signals
+        com.more_recipes.even_more_recipes.infrastructure.signals.client.SignalsClient.init(modEventBus);
 
         // I5 Cast Iron Utilities
 

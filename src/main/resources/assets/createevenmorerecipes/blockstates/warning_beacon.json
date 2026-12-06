@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "facing=up,color=amber,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_lit"
+    },
+    "facing=up,color=amber,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_unlit"
+    },
+    "facing=up,color=red,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_lit"
+    },
+    "facing=up,color=red,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_unlit"
+    },
+    "facing=up,color=green,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_lit"
+    },
+    "facing=up,color=green,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_unlit"
+    },
+    "facing=up,color=blue,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_lit"
+    },
+    "facing=up,color=blue,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_unlit"
+    },
+    "facing=down,color=amber,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_lit",
+      "x": 180
+    },
+    "facing=down,color=amber,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_unlit",
+      "x": 180
+    },
+    "facing=down,color=red,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_lit",
+      "x": 180
+    },
+    "facing=down,color=red,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_unlit",
+      "x": 180
+    },
+    "facing=down,color=green,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_lit",
+      "x": 180
+    },
+    "facing=down,color=green,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_unlit",
+      "x": 180
+    },
+    "facing=down,color=blue,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_lit",
+      "x": 180
+    },
+    "facing=down,color=blue,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_unlit",
+      "x": 180
+    },
+    "facing=north,color=amber,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_lit",
+      "x": 90
+    },
+    "facing=north,color=amber,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_unlit",
+      "x": 90
+    },
+    "facing=north,color=red,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_lit",
+      "x": 90
+    },
+    "facing=north,color=red,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_unlit",
+      "x": 90
+    },
+    "facing=north,color=green,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_lit",
+      "x": 90
+    },
+    "facing=north,color=green,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_unlit",
+      "x": 90
+    },
+    "facing=north,color=blue,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_lit",
+      "x": 90
+    },
+    "facing=north,color=blue,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_unlit",
+      "x": 90
+    },
+    "facing=east,color=amber,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_lit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=amber,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_unlit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=red,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_lit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=red,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_unlit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=green,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_lit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=green,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_unlit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=blue,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_lit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,color=blue,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_unlit",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,color=amber,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_lit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=amber,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_unlit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=red,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_lit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=red,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_unlit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=green,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_lit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=green,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_unlit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=blue,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_lit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,color=blue,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_unlit",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,color=amber,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_lit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=amber,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_amber_unlit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=red,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_lit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=red,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_red_unlit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=green,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_lit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=green,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_green_unlit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=blue,lit=true": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_lit",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,color=blue,lit=false": {
+      "model": "createevenmorerecipes:block/infrastructure/warning_beacon_blue_unlit",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

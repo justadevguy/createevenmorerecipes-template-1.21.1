@@ -19,6 +19,7 @@ final class InfrastructureInfo {
         // I3 Water Devices
 
         // I4 Signals
+        SignalsInfo.register(registration);
 
         // I5 Cast Iron Utilities
         UtilitiesInfo.register(registration);
