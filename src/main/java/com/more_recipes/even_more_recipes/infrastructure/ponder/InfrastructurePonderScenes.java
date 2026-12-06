@@ -19,6 +19,7 @@ public final class InfrastructurePonderScenes {
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         // P1 Fluid instruments, Faucet
+        com.more_recipes.even_more_recipes.infrastructure.ponder.scenes.InstrumentScenes.register(helper);
 
         // P2 Water, fire safety, Steam Vent, Incinerator, E-Stop
 

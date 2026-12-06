@@ -131,6 +131,14 @@ Tree `advancement/infrastructure/` with root (obtain any `#infrastructure_items`
 ### I13 Ponder — Spec (after the stage it shows)
 Scenes for: Pressure Gauge + Flow Meter + Relief Valve + Manifold; Sprinkler / Steel Sprinkler + Smoke Detector + Fire Hydrant; Faucet; Steam Vent; Smokestack draft; Blast Door; Silo; Incinerator; E-Stop. Same structure as `foundry/ponder/` (scene ids `infrastructure/<name>`, structures via `tools/ponder/infrastructure_*.py` + `tools/gen_ponder_structures.py`, text through `tools/gen_ponder_lang.py`), hooked from `KineticPonderScenes.register` with one line, own Ponder tag `infrastructure`.
 
+**Built, P1** (`infrastructure/ponder/scenes/InstrumentScenes`, structures `tools/ponder/infrastructure_instruments.py`; needles, valve / faucet states and tank contents are set by hand, since the instruments tick on the server only):
+- `infrastructure/pressure_gauge` (Pressure Gauge): gauge on a tank filling up (needle, Comparator + lamp, Display Link), then on a Create pipe with a pump at 128 / 256 RPM.
+- `infrastructure/flow_meter` (Flow Meter): Steel pump, Steel pipes, meter inline; pump at 64 / 128 / 256 RPM raises the reading.
+- `infrastructure/relief_valve` (Relief Valve): tank, valve, Steel pump, overflow tank; threshold scroll, closed below it, opens above it.
+- `infrastructure/fluid_manifold` (Fluid Manifold): pump and pipes into the manifold, even split into four tanks.
+- `infrastructure/faucet` (Faucet): toggle, Basin, Cauldron, redstone, Bucket / Bottle.
+- Not checked by eye: pump drive side (the motor sits beside the pump), pipe flow animation of the Steel line, Basin pour (no basin fluid set).
+
 ### I14 Mixin hooks (Opus) — Spec
 - E-Stop (built): `mixin/GeneratingKineticEStopMixin` wraps the `getGeneratedSpeed()` call inside `GeneratingKineticBlockEntity.updateGeneratedRotation` and returns 0 while `EStopRegistry.isStopped(level, pos)`. `getGeneratedSpeed` itself is untouched (Create's `KineticNetwork` uses it for stress), so a stopped generator detaches like a motor at 0 RPM. Releasing refreshes the generators in loaded chunks within 16 blocks; one in an unloaded chunk at that moment stays stopped until its own next speed update (placing/removing a neighbour, changing its setting).
 - Boiler smokestack bonus: Create's `BoilerData` heat → `+ SmokestackDraft.boilerBonus(...)`.
