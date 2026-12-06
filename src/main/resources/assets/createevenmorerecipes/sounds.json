@@ -1,0 +1,11 @@
+{
+  "factory_siren": {
+    "subtitle": "subtitles.createevenmorerecipes.factory_siren",
+    "sounds": [
+      "minecraft:event/raid/raidhorn_01",
+      "minecraft:event/raid/raidhorn_02",
+      "minecraft:event/raid/raidhorn_03",
+      "minecraft:event/raid/raidhorn_04"
+    ]
+  }
+}

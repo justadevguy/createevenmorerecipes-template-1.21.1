@@ -28,6 +28,7 @@ public final class Infrastructure {
         // I3 Water Devices
 
         // I4 Signals
+        com.more_recipes.even_more_recipes.infrastructure.signals.Signals.init();
 
         // I5 Cast Iron Utilities
 
@@ -60,6 +61,7 @@ public final class Infrastructure {
         // I3 Water Devices
 
         // I4 Signals
+        com.more_recipes.even_more_recipes.infrastructure.signals.Signals.register(modEventBus);
 
         // I5 Cast Iron Utilities
 
@@ -156,6 +158,7 @@ public final class Infrastructure {
         // I3 Water Devices
 
         // I4 Signals
+        com.more_recipes.even_more_recipes.infrastructure.signals.Signals.tabItems(items);
 
         // I5 Cast Iron Utilities
 

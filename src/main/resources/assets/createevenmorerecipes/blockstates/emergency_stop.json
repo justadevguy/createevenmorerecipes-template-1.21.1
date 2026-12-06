@@ -1,0 +1,110 @@
+{
+  "variants": {
+    "face=floor,facing=north,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched"
+    },
+    "face=floor,facing=north,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released"
+    },
+    "face=floor,facing=east,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "y": 90
+    },
+    "face=floor,facing=east,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "y": 90
+    },
+    "face=floor,facing=south,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "y": 180
+    },
+    "face=floor,facing=south,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "y": 180
+    },
+    "face=floor,facing=west,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "y": 270
+    },
+    "face=floor,facing=west,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "y": 270
+    },
+    "face=wall,facing=north,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 90
+    },
+    "face=wall,facing=north,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 90
+    },
+    "face=wall,facing=east,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 180
+    },
+    "face=ceiling,facing=south,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 180
+    },
+    "face=ceiling,facing=west,stopped=true": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_latched",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,stopped=false": {
+      "model": "createevenmorerecipes:block/infrastructure/emergency_stop_released",
+      "x": 180,
+      "y": 90
+    }
+  }
+}
