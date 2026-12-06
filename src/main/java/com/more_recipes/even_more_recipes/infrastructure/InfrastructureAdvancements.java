@@ -27,8 +27,8 @@ public final class InfrastructureAdvancements {
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> ALL_HANDS =
         TRIGGERS.register("infrastructure_all_hands", PlayerTrigger::new);
     /**
-     * {@code infrastructure/up_in_smoke}: a host reached 8 smokestack segments. NOT fired yet: it must be fired from
-     * the smokestack host code ({@code triggerNear(level, hostPos)} when a host's counted draft first reaches 8).
+     * {@code infrastructure/up_in_smoke}: a host counted 8 plain smokestack segments; fired from
+     * {@code SmokestackDraft.of} (players within 16 blocks of the column).
      */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> UP_IN_SMOKE =
         TRIGGERS.register("infrastructure_up_in_smoke", PlayerTrigger::new);

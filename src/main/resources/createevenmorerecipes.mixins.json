@@ -23,6 +23,7 @@
     "BlockStateRandomTickMixin",
     "BoilerDataMixin",
     "BoilerFluidHandlerMixin",
+    "BoilerSmokestackMixin",
     "ChainConveyorBlockEntityMixin",
     "ChainConveyorBlockMixin",
     "ChainConveyorConnectionPacketMixin",

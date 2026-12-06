@@ -111,8 +111,14 @@ public final class SmokestackDraft {
         Block bottom = level.getBlockState(firstAbove).getBlock();
         if (compressedHost && bottom == Smokestacks.COMPRESSED_SMOKESTACK.get())
             return new Draft(segments(level, firstAbove, bottom, COMPRESSED_CAP), true);
-        if (bottom == Smokestacks.SMOKESTACK.get())
-            return new Draft(segments(level, firstAbove, bottom, PLAIN_CAP), false);
+        if (bottom == Smokestacks.SMOKESTACK.get()) {
+            int n = segments(level, firstAbove, bottom, PLAIN_CAP);
+            // Advancement "Up in Smoke": a host counted a full plain column (players within 16 blocks)
+            if (n >= PLAIN_CAP && !level.isClientSide)
+                com.more_recipes.even_more_recipes.infrastructure.InfrastructureAdvancements.UP_IN_SMOKE.get()
+                    .triggerNear(level, firstAbove);
+            return new Draft(n, false);
+        }
         return Draft.NONE;
     }
 
