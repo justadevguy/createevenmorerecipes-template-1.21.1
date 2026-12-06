@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/cast_iron_lamp_post_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/cast_iron_lamp_post_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/cast_iron_lamp_post_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/cast_iron_lamp_post_top"
+    }
+  }
+}

@@ -239,6 +239,11 @@
     "createevenmorerecipes:firebrick_stairs",
     "createevenmorerecipes:firebrick_slab",
     "createevenmorerecipes:firebrick_wall",
-    "createevenmorerecipes:compressed_firebricks"
+    "createevenmorerecipes:compressed_firebricks",
+    "createevenmorerecipes:cast_iron_bars",
+    "createevenmorerecipes:cast_iron_fence",
+    "createevenmorerecipes:cast_iron_lamp_post",
+    "createevenmorerecipes:cast_iron_manhole_cover",
+    "createevenmorerecipes:cast_iron_radiator"
   ]
 }

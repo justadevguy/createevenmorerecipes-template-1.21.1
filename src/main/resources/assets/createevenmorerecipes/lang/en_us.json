@@ -2919,5 +2919,19 @@
   "item.createevenmorerecipes.refractory_lining.tooltip.summary": "Relines a _Bessemer Converter_: _8 blows_ per lining.",
   "item.createevenmorerecipes.casting_sand.tooltip.summary": "A _Sand Caster_ uses one per cast.",
   "item.createevenmorerecipes.basic_slag.tooltip.summary": "Works like _Bone Meal_.",
-  "block.createevenmorerecipes.firebricks.tooltip.summary": "Builds the _Blast Furnace_ shell."
+  "block.createevenmorerecipes.firebricks.tooltip.summary": "Builds the _Blast Furnace_ shell.",
+  "block.createevenmorerecipes.cast_iron_bars": "Cast Iron Bars",
+  "block.createevenmorerecipes.cast_iron_bars.tooltip.summary": "Heavy _cast iron_ bars. They connect to walls, panes and other bars like Iron Bars.",
+  "block.createevenmorerecipes.cast_iron_fence": "Cast Iron Fence",
+  "block.createevenmorerecipes.cast_iron_fence.tooltip.summary": "A _cast iron_ fence post, _1.5 blocks_ high. It does not connect to wooden fences.",
+  "block.createevenmorerecipes.cast_iron_lamp_post": "Cast Iron Lamp Post",
+  "block.createevenmorerecipes.cast_iron_lamp_post.tooltip.summary": "A slim _4 px_ post with a _lamp_ on top (light _15_). _Stack_ posts to make it taller: only the top one carries the lamp. Can be waterlogged.",
+  "block.createevenmorerecipes.cast_iron_manhole_cover": "Cast Iron Manhole Cover",
+  "block.createevenmorerecipes.cast_iron_manhole_cover.tooltip.summary": "A heavy trapdoor that opens by _hand_ or _redstone_ and clangs like iron.",
+  "block.createevenmorerecipes.cast_iron_radiator": "Cast Iron Radiator",
+  "block.createevenmorerecipes.cast_iron_radiator.tooltip.summary": "A finned radiator panel for the wall. _Decoration_ only: it gives no heat.",
+  "block.createevenmorerecipes.slag_wool": "Slag Wool",
+  "block.createevenmorerecipes.slag_wool.tooltip.summary": "_Insulates_ a Blast Furnace: each block touching the shell saves _3%%_ fuel, up to _45%%_.",
+  "item.createevenmorerecipes.cast_iron_skillet": "Cast Iron Skillet",
+  "item.createevenmorerecipes.cast_iron_skillet.tooltip.summary": "Heavy. _Knocks back_ hard and rings like a bell."
 }

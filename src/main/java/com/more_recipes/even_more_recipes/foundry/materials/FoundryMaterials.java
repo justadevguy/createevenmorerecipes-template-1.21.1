@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -71,8 +72,8 @@ public final class FoundryMaterials {
 
     /** Sand Caster moulding sand: one is used per cast. */
     public static final DeferredItem<Item> CASTING_SAND = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("casting_sand");
-    /** Bone-meal-like slag; becomes a bone-meal item in a later stage. */
-    public static final DeferredItem<Item> BASIC_SLAG = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("basic_slag");
+    /** Bone-meal-like slag (a real bone-meal item; its Dispenser behaviour is registered by F4's FoundryDecor). */
+    public static final DeferredItem<BoneMealItem> BASIC_SLAG = CreateEvenMoreRecipes.ITEMS.registerItem("basic_slag", BoneMealItem::new);
 
     private FoundryMaterials() {}
 

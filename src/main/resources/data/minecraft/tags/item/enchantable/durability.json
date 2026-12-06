@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:ultra_glue",
     "#createevenmorerecipes:meshes",
-    "#createevenmorerecipes:hobs"
+    "#createevenmorerecipes:hobs",
+    "createevenmorerecipes:cast_iron_skillet"
   ]
 }
