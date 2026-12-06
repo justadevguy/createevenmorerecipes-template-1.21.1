@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.frontier;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.frontier.weathering.Weathering;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -56,6 +58,7 @@ public final class Frontier {
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering
+        Weathering.register(modEventBus);
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
         // FR11 Galvanized Casing and Decor

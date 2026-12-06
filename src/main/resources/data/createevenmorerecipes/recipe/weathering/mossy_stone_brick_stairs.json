@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_brick_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mossy_stone_brick_stairs"
+    }
+  ]
+}

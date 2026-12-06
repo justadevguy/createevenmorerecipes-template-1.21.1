@@ -3252,5 +3252,11 @@
   "fluid_type.createevenmorerecipes.mash": "Mash",
   "fluid_type.createevenmorerecipes.liquid_fertilizer": "Liquid Fertilizer",
   "advancements.createevenmorerecipes.frontier.root.title": "Frontier",
-  "advancements.createevenmorerecipes.frontier.root.description": "Build past the andesite age: crushers, kilns, kettles, galvanized iron and brass workshops before the first Bronze"
+  "advancements.createevenmorerecipes.frontier.root.description": "Build past the andesite age: crushers, kilns, kettles, galvanized iron and brass workshops before the first Bronze",
+  "createevenmorerecipes.recipe.fan_weathering": "Bulk Weathering",
+  "createevenmorerecipes.recipe.fan_weathering.fan": "Fan behind an Oxidized Copper Grate",
+  "createevenmorerecipes.nozzle.type.createevenmorerecipes.weathering": "Bulk Weathering",
+  "advancements.createevenmorerecipes.frontier.bulk_weathering.title": "Patina Wind",
+  "advancements.createevenmorerecipes.frontier.bulk_weathering.description": "Weather copper with a fan blowing through an oxidized copper grate",
+  "createevenmorerecipes.weathering.description": "Blow air through an oxidized copper grate to age copper, grow moss on stone and soak sponges"
 }

@@ -1,6 +1,12 @@
 {
   "values": [
     "createevenmorerecipes:extreme_blaze_burner",
-    "minecraft:hay_block"
+    "minecraft:hay_block",
+    "minecraft:exposed_copper_grate",
+    "minecraft:weathered_copper_grate",
+    "minecraft:oxidized_copper_grate",
+    "minecraft:waxed_exposed_copper_grate",
+    "minecraft:waxed_weathered_copper_grate",
+    "minecraft:waxed_oxidized_copper_grate"
   ]
 }

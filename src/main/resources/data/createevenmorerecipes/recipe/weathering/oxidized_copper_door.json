@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_copper_door"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:oxidized_copper_door"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:oxidized_copper_grate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.bulk_weathering.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.bulk_weathering.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:exposed_copper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

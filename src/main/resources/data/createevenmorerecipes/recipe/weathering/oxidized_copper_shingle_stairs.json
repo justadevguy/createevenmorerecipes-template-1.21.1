@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:weathering",
+  "ingredients": [
+    {
+      "item": "create:weathered_copper_shingle_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:oxidized_copper_shingle_stairs"
+    }
+  ]
+}

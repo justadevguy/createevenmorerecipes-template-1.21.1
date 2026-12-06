@@ -26,6 +26,7 @@ public final class FrontierJEI {
         // FR6 Copper Kettle
         // FR7 Pot Still
         // FR8 Bulk Weathering
+        categories.add(FanWeatheringCategory.create());
         // FR9 Irrigation Sprinkler
         // FR10 Galvanizing Vat
         // FR11 Galvanized Casing and Decor
