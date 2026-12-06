@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "create:smart_fluid_pipe"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:fabricating",
+  "ingredients": [
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "processing_time": 100
+}

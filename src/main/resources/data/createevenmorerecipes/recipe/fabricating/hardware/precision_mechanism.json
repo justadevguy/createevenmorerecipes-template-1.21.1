@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:fabricating",
+  "ingredients": [
+    {
+      "tag": "c:plates/gold"
+    },
+    {
+      "item": "createevenmorerecipes:brass_gear"
+    },
+    {
+      "item": "createevenmorerecipes:iron_spring"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:precision_mechanism"
+    }
+  ],
+  "processing_time": 70
+}

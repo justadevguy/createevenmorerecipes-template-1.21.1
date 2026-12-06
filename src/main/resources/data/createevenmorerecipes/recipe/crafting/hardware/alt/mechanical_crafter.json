@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "tag": "c:player_workstations/crafting_tables"
+    },
+    {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "create:mechanical_crafter"
+  }
+}

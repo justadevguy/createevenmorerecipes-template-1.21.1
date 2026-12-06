@@ -32,6 +32,8 @@ the item's CRAFTING recipe (crafting table, stonecutting, item application, ...;
 bulk recipes or a Fabrication route), with every input priced at ITS OWN raw crafting cost, recursively. Only an item with
 no crafting recipe (this mod's rods, gears, nails, rivets, wire, and the Hardware parts: copper/gold wire, springs, bushing, ball bearing,
 bolts, brass gear) takes the Trip Hammer's `hammering` recipe as baseline.
+Hardware alternatives (hand recipes under `recipe/crafting/hardware/alt/` and any `recipe/<type>/hardware/` hammering
+recipe, written by tools/hardware/gen_hardware_recipes.py) are routes for `cheapest` only, never a baseline.
 `raw_cost` is that price; a Fabrication recipe's inputs are priced the same way (`raw_json_routes`), so a recipe's ratio is
 (its parts x the part's baseline) / (its inputs at raw crafting cost). Machines chained by hand compound by design.
 """
@@ -50,6 +52,11 @@ METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazest
 FAB_DIRS = ("stamping", "extruding", "hobbing", "die_casting", "coiling")
 #: Recipe types (dirs) a part can be made by besides crafting, read from JSON.
 ROUTE_DIRS = ("hammering",) + FAB_DIRS
+#: Hand "hardware" alternatives (tools/hardware/gen_hardware_recipes.py): a recipe file under a dir named `hardware` of a
+#: ROUTE_DIRS type (the Offcut -> part Trip Hammer recipes) and the crafting alternatives in `crafting/hardware/alt`.
+#: They are real routes (`cheapest`, the loop checks and the Salvager see them) but NEVER a baseline: `baseline` /
+#: `raw_cost` / `raw_json_routes` ignore them, so the yield ladder stays measured against the plain crafting recipe.
+HARDWARE_ALT_CRAFTING = "crafting/hardware/alt"
 
 F = Fraction
 
@@ -448,8 +455,8 @@ def _load_json_routes():
     if _json_routes is not None:
         return _json_routes
     raw = {}
-    for d in ROUTE_DIRS:
-        base = RECIPES / d
+    sources = [(d, RECIPES / d) for d in ROUTE_DIRS] + [("crafting", RECIPES / HARDWARE_ALT_CRAFTING)]
+    for d, base in sources:
         if not base.is_dir():
             continue
         for path in sorted(base.rglob("*.json")):
@@ -459,9 +466,10 @@ def _load_json_routes():
             if len(products) != 1:
                 continue  # several products: not a single-part recipe
             prod = products[0]
+            hw = d == "crafting" or "hardware" in path.relative_to(base).parts
             raw.setdefault(prod[0], []).append(
                 (d, str(path.relative_to(RECIPES)), prod[1] * prod[2], recipe_inputs(data),
-                 [r for r in results if is_metal_result(r[0])]))
+                 [r for r in results if is_metal_result(r[0])], hw))
     _json_routes = raw
     return raw
 
@@ -470,7 +478,9 @@ def _json_route_costs(item, raw=False):
     """The Routes of `item` that come from JSON recipes, priced (`raw`: every input at its raw crafting cost)."""
     out = []
     alt_cost = _raw_alt_cost if raw else _alt_cost
-    for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
+    for d, source, count, inputs, metal_results, hw in _load_json_routes().get(item, []):
+        if raw and hw:
+            continue  # hardware alternatives are never a baseline
         total = ZERO
         for alts in inputs:
             total = total + alt_cost(alts)
@@ -617,8 +627,8 @@ def baseline_routes(item):
             total = total + raw_cost(ing) * cnt
         out.append((total / n, (kind, n, [("item", ing, F(cnt)) for ing, cnt in ings.items()])))
     if not out:  # no crafting recipe: the Trip Hammer is the baseline
-        for d, source, count, inputs, metal_results in _load_json_routes().get(item, []):
-            if d != "hammering":
+        for d, source, count, inputs, metal_results, hw in _load_json_routes().get(item, []):
+            if d != "hammering" or hw:
                 continue
             r = [r for r in raw_json_routes(item, {"hammering"}) if r.source == source][0]
             ins = {}

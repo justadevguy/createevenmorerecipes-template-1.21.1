@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "create:sleepers"
+    },
+    {
+      "tag": "create:sleepers"
+    },
+    {
+      "tag": "create:sleepers"
+    },
+    {
+      "tag": "create:sleepers"
+    },
+    {
+      "tag": "create:sleepers"
+    },
+    {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "create:track"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CWC",
+    "CNC"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "W": {
+      "tag": "c:dusts/redstone"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "create:redstone_contact"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "item": "create:brass_casing"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "tag": "c:plates/obsidian"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "create:railway_casing"
+  }
+}
