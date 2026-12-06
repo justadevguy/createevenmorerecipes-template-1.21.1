@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,blaze=none": {
+      "model": "createevenmorerecipes:block/coke_firebox"
+    },
+    "facing=north,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/coke_firebox"
+    },
+    "facing=north,blaze=fading": {
+      "model": "createevenmorerecipes:block/coke_firebox"
+    },
+    "facing=north,blaze=kindled": {
+      "model": "createevenmorerecipes:block/coke_firebox_lit"
+    },
+    "facing=north,blaze=seething": {
+      "model": "createevenmorerecipes:block/coke_firebox_seething"
+    },
+    "facing=east,blaze=none": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 90
+    },
+    "facing=east,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 90
+    },
+    "facing=east,blaze=fading": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 90
+    },
+    "facing=east,blaze=kindled": {
+      "model": "createevenmorerecipes:block/coke_firebox_lit",
+      "y": 90
+    },
+    "facing=east,blaze=seething": {
+      "model": "createevenmorerecipes:block/coke_firebox_seething",
+      "y": 90
+    },
+    "facing=south,blaze=none": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 180
+    },
+    "facing=south,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 180
+    },
+    "facing=south,blaze=fading": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 180
+    },
+    "facing=south,blaze=kindled": {
+      "model": "createevenmorerecipes:block/coke_firebox_lit",
+      "y": 180
+    },
+    "facing=south,blaze=seething": {
+      "model": "createevenmorerecipes:block/coke_firebox_seething",
+      "y": 180
+    },
+    "facing=west,blaze=none": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 270
+    },
+    "facing=west,blaze=smouldering": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 270
+    },
+    "facing=west,blaze=fading": {
+      "model": "createevenmorerecipes:block/coke_firebox",
+      "y": 270
+    },
+    "facing=west,blaze=kindled": {
+      "model": "createevenmorerecipes:block/coke_firebox_lit",
+      "y": 270
+    },
+    "facing=west,blaze=seething": {
+      "model": "createevenmorerecipes:block/coke_firebox_seething",
+      "y": 270
+    }
+  }
+}

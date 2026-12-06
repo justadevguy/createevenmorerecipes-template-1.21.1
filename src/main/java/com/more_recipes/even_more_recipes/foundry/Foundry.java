@@ -26,6 +26,7 @@ public final class Foundry {
         com.more_recipes.even_more_recipes.foundry.materials.FoundryMaterials.init();
         // F2 Cast Iron fluid tier
         // F3 Coke Firebox
+        com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.init();
         // F4 Decor, Skillet, Slag
         // F5 Blast Furnace
         // F6 Hot Blast Stove
@@ -52,6 +53,7 @@ public final class Foundry {
     public static void commonSetup() {
         // F1 Materials
         // F3 Coke Firebox
+        com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.commonSetup();
         // F4 Decor, Skillet, Slag
         // F5 Blast Furnace
         // F6 Hot Blast Stove
@@ -64,6 +66,7 @@ public final class Foundry {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         // F3 Coke Firebox
+        com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.registerCapabilities(event);
         // F5 Blast Furnace
         // F6 Hot Blast Stove
         // F7 Bessemer Converter
@@ -77,6 +80,7 @@ public final class Foundry {
         items.addAll(com.more_recipes.even_more_recipes.foundry.materials.FoundryMaterials.tabItems());
         // F2 Cast Iron fluid tier (its blocks go in the tiered fluids' own tab code)
         // F3 Coke Firebox
+        com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.tabItems(items);
         // F4 Decor, Skillet, Slag
         // F5 Blast Furnace
         // F6 Hot Blast Stove
