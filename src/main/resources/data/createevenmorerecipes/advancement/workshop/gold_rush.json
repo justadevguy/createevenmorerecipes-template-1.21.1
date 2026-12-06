@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.gold_rush.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.gold_rush.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/sifter",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:sifted_gold",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

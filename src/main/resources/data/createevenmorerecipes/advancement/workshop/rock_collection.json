@@ -1,0 +1,129 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:crimsite_gravel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.rock_collection.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.rock_collection.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/prospector",
+  "criteria": {
+    "tuff_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tuff_gravel"
+          }
+        ]
+      }
+    },
+    "deepslate_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:deepslate_gravel"
+          }
+        ]
+      }
+    },
+    "blackstone_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blackstone_gravel"
+          }
+        ]
+      }
+    },
+    "calcite_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:calcite_gravel"
+          }
+        ]
+      }
+    },
+    "ochrum_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ochrum_gravel"
+          }
+        ]
+      }
+    },
+    "veridium_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:veridium_gravel"
+          }
+        ]
+      }
+    },
+    "asurine_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:asurine_gravel"
+          }
+        ]
+      }
+    },
+    "crimsite_gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:crimsite_gravel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tuff_gravel"
+    ],
+    [
+      "deepslate_gravel"
+    ],
+    [
+      "blackstone_gravel"
+    ],
+    [
+      "calcite_gravel"
+    ],
+    [
+      "ochrum_gravel"
+    ],
+    [
+      "veridium_gravel"
+    ],
+    [
+      "asurine_gravel"
+    ],
+    [
+      "crimsite_gravel"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}
