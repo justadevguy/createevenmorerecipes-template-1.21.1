@@ -23,6 +23,8 @@ public final class WorkshopPonderTags {
         // A. Oil and fuel
         "seed_oil_press", "compressed_seed_oil_press",
         // B. Textiles and farming
+        "mechanical_loom", "canvas", "waterproof_canvas", "netting", "rope", "composter_drum", "compressed_composter_drum",
+        "rich_compost", "composted_soil", "peat", "dried_peat",
         // C. Metalwork
         // D. Collection
     };
@@ -54,6 +56,21 @@ public final class WorkshopPonderTags {
             .add(KineticPonder.id("seed_oil_press"))
             .add(KineticPonder.id("compressed_seed_oil_press"));
         // B. Textiles and farming
+        helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
+            .add(KineticPonder.id("mechanical_loom"))
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
+        helper.addToTag(AllCreatePonderTags.ARM_TARGETS)
+            .add(KineticPonder.id("mechanical_loom"))
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
+        helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
+            .add(KineticPonder.id("mechanical_loom"))
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
+        helper.addToTag(AllCreatePonderTags.FLUIDS)
+            .add(KineticPonder.id("composter_drum"))
+            .add(KineticPonder.id("compressed_composter_drum"));
         // C. Metalwork
         // D. Collection
     }

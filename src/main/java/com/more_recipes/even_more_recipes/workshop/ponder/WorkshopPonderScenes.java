@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.workshop.ponder;
 
 import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
 
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.FarmScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.OilScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
@@ -40,6 +41,16 @@ public final class WorkshopPonderScenes {
             .addStoryBoard("seed_oil_press", OilScenes::seedOilPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
 
         // ---- B. Textiles and farming (FarmScenes) ----
+        helper.forComponents(id("mechanical_loom"), id("canvas"), id("waterproof_canvas"), id("netting"))
+            .addStoryBoard("mechanical_loom", FarmScenes::mechanicalLoom, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("rope"))
+            .addStoryBoard("rope", FarmScenes::rope, tag);
+        helper.forComponents(vanilla("hay_block"), create("encased_fan"))
+            .addStoryBoard("bulk_drying", FarmScenes::bulkDrying, tag);
+        helper.forComponents(id("composter_drum"), id("compressed_composter_drum"))
+            .addStoryBoard("composter_drum", FarmScenes::composterDrum, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("rich_compost"), id("composted_soil"), id("peat"), id("dried_peat"))
+            .addStoryBoard("rich_compost", FarmScenes::richCompost, tag);
 
         // ---- C. Metalwork (MetalworkScenes) ----
 
