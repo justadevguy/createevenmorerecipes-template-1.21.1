@@ -58,6 +58,8 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
     public static final int COMPRESSED_OIL_CAPACITY = 8000;
     public static final int CREOSOTE_CAPACITY = 8000;
     public static final int COMPRESSED_CREOSOTE_CAPACITY = 32000;
+    public static final int GAS_CAPACITY = 2000;
+    public static final int COMPRESSED_GAS_CAPACITY = 16000;
 
     /** What the oven is doing (goggles, Display Source). */
     public enum State { UNFORMED, IDLE, BAKING, STALLED }
@@ -68,6 +70,8 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
     public final ItemStackHandler outputInv;
     public final FluidTank oilTank;
     public final FluidTank creosoteTank;
+    /** The recipe's second fluid (Coke Oven Gas), drain-only. */
+    public final FluidTank gasTank;
     private final IItemHandler itemHandler;
     private final IFluidHandler fluidHandler;
 
@@ -111,6 +115,12 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
             }
         };
         creosoteTank = new FluidTank(compressed ? COMPRESSED_CREOSOTE_CAPACITY : CREOSOTE_CAPACITY) {
+            @Override
+            protected void onContentsChanged() {
+                markDirty();
+            }
+        };
+        gasTank = new FluidTank(compressed ? COMPRESSED_GAS_CAPACITY : GAS_CAPACITY) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
@@ -338,21 +348,19 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
             FluidStack fluid = current.fluidResult();
             if (!fluid.isEmpty())
                 creosoteTank.fill(fluid.copyWithAmount(fluid.getAmount() * runs), IFluidHandler.FluidAction.EXECUTE);
+            FluidStack gas = current.gasResult();
+            if (!gas.isEmpty())
+                gasTank.fill(gas.copyWithAmount(gas.getAmount() * runs), IFluidHandler.FluidAction.EXECUTE);
             markDirty();
             return runs;
         }
         return 0;
     }
 
-    /** True if {@code runs} items' worth of the best-case results fit the output buffer and the Creosote tank. */
+    /** True if {@code runs} items' worth of the best-case results fit the output buffer and both fluid tanks. */
     private boolean fits(int runs) {
-        FluidStack fluid = current.fluidResult();
-        if (!fluid.isEmpty()) {
-            if (!creosoteTank.isEmpty() && !FluidStack.isSameFluidSameComponents(creosoteTank.getFluid(), fluid))
-                return false;
-            if (creosoteTank.getFluidAmount() + (long) fluid.getAmount() * runs > creosoteTank.getCapacity())
-                return false;
-        }
+        if (!fluidFits(creosoteTank, current.fluidResult(), runs) || !fluidFits(gasTank, current.gasResult(), runs))
+            return false;
         ItemStackHandler test = new ItemStackHandler(outputInv.getSlots());
         for (int slot = 0; slot < outputInv.getSlots(); slot++)
             test.setStackInSlot(slot, outputInv.getStackInSlot(slot).copy());
@@ -364,6 +372,14 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
                 return false;
         }
         return true;
+    }
+
+    private static boolean fluidFits(FluidTank tank, FluidStack fluid, int runs) {
+        if (fluid.isEmpty())
+            return true;
+        if (!tank.isEmpty() && !FluidStack.isSameFluidSameComponents(tank.getFluid(), fluid))
+            return false;
+        return tank.getFluidAmount() + (long) fluid.getAmount() * runs <= tank.getCapacity();
     }
 
     private void setStalled(boolean value) {
@@ -429,6 +445,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
         compound.put("Outputs", outputInv.serializeNBT(registries));
         compound.put("OilTank", oilTank.writeToNBT(registries, new CompoundTag()));
         compound.put("CreosoteTank", creosoteTank.writeToNBT(registries, new CompoundTag()));
+        compound.put("GasTank", gasTank.writeToNBT(registries, new CompoundTag()));
         if (clientPacket) {
             compound.putInt("State", state().ordinal());
             compound.putInt("Time", current == null ? 0 : processingTime(current));
@@ -446,6 +463,7 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
         oilTank.readFromNBT(registries, compound.getCompound("OilTank"));
         creosoteTank.readFromNBT(registries, compound.getCompound("CreosoteTank"));
+        gasTank.readFromNBT(registries, compound.getCompound("GasTank"));
         if (clientPacket) {
             State[] states = State.values();
             clientState = states[Math.floorMod(compound.getInt("State"), states.length)];
@@ -548,22 +566,29 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
         }
     }
 
-    /** Tank 0 is the Plant Oil input (fill only, only while formed), tank 1 the Creosote output (drain only). */
+    /**
+     * Tank 0 is the Plant Oil input (fill only, only while formed), tank 1 the Creosote output and tank 2 the Coke Oven
+     * Gas output (both drain only). Draining by fluid takes from the tank holding it; by amount, Creosote first, then gas.
+     */
     private class OvenFluids implements IFluidHandler {
 
         @Override
         public int getTanks() {
-            return 2;
+            return 3;
+        }
+
+        private FluidTank tankAt(int tank) {
+            return tank == 0 ? oilTank : tank == 1 ? creosoteTank : gasTank;
         }
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? oilTank.getFluid() : creosoteTank.getFluid();
+            return tankAt(tank).getFluid();
         }
 
         @Override
         public int getTankCapacity(int tank) {
-            return tank == 0 ? oilTank.getCapacity() : creosoteTank.getCapacity();
+            return tankAt(tank).getCapacity();
         }
 
         @Override
@@ -578,12 +603,14 @@ public class CokeOvenBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
-            return creosoteTank.drain(resource, action);
+            FluidStack drained = creosoteTank.drain(resource, action);
+            return drained.isEmpty() ? gasTank.drain(resource, action) : drained;
         }
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            return creosoteTank.drain(maxDrain, action);
+            FluidStack drained = creosoteTank.drain(maxDrain, action);
+            return drained.isEmpty() ? gasTank.drain(maxDrain, action) : drained;
         }
     }
 }

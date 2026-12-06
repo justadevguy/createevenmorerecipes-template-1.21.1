@@ -59,6 +59,7 @@ public final class Foundry {
         // F9 Hardware, Casing, Dies
         // F10 Pyrometer
         // F11 Coke Oven Gas
+        com.more_recipes.even_more_recipes.foundry.gas.CokeOvenGas.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * Coking ({@code createevenmorerecipes:coking}): one item baked in a Coke Oven into up to two items (chances allowed)
- * and optionally one fluid (Creosote). Create's standard processing JSON; {@code processing_time} is in ticks at the
+ * and optionally up to two fluids (Creosote, then Coke Oven Gas). Create's standard processing JSON; {@code processing_time} is in ticks at the
  * oven's normal speed (an oven bakes a stack of up to 8 items, Compressed 32, in one such time).
  */
 public class CokingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
@@ -20,9 +20,19 @@ public class CokingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
         super(CokeOvens.COKING, params);
     }
 
-    /** The fluid one item gives (empty if none). */
+    /** The first fluid one item gives (Creosote; empty if none). */
     public FluidStack fluidResult() {
         return fluidResults.isEmpty() ? FluidStack.EMPTY : fluidResults.get(0);
+    }
+
+    /** The second fluid one item gives (Coke Oven Gas; empty if none). */
+    public FluidStack gasResult() {
+        return fluidResults.size() < 2 ? FluidStack.EMPTY : fluidResults.get(1);
+    }
+
+    /** Every fluid result (0 to 2): the first goes to the Creosote tank, the second to the gas tank. */
+    public List<FluidStack> fluidOutputs() {
+        return fluidResults;
     }
 
     @Override
@@ -52,7 +62,7 @@ public class CokingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
 
     @Override
     protected int getMaxFluidOutputCount() {
-        return 1;
+        return 2;
     }
 
     @Override

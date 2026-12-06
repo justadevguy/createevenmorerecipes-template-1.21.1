@@ -19,9 +19,9 @@ import net.neoforged.neoforge.fluids.FluidStack;
 /**
  * What a Display Link on a Coke Oven controller shows. Its Show setting picks one of:
  * <ul>
- * <li>Everything: status, the item being baked, the Creosote tank and the Plant Oil tank;</li>
+ * <li>Everything: status, the item being baked, the Creosote tank, the Plant Oil tank and (when not empty) the gas tank;</li>
  * <li>Status: a single line, "Baking 40%", "Stalled: output full", "Not formed" or "Idle";</li>
- * <li>Tanks: the Creosote and Plant Oil tanks.</li>
+ * <li>Tanks: the Creosote and Plant Oil tanks, and the gas tank when not empty.</li>
  * </ul>
  */
 public class CokeOvenDisplaySource extends DisplaySource {
@@ -45,6 +45,8 @@ public class CokeOvenDisplaySource extends DisplaySource {
         if (mode != 1) {
             lines.add(tank("creosote", oven.creosoteTank.getFluid()));
             lines.add(tank("oil", oven.oilTank.getFluid()));
+            if (!oven.gasTank.isEmpty())
+                lines.add(tank("gas", oven.gasTank.getFluid()));
         }
         return lines;
     }

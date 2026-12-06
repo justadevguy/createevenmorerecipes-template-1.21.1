@@ -20,7 +20,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/** JEI page for coking: the item on the left, an arrow over the Coke Oven, the Creosote and the items on the right. */
+/** JEI page for coking: the item on the left, an arrow over the Coke Oven, the fluids (Creosote, Coke Oven Gas) and the items on the right. */
 @ParametersAreNonnullByDefault
 public class CokingCategory extends CreateRecipeCategory<CokingRecipe> {
 
@@ -35,7 +35,7 @@ public class CokingCategory extends CreateRecipeCategory<CokingRecipe> {
             .catalyst(CokeOvens.CONTROLLER.block()::get)
             .catalyst(CokeOvens.COMPRESSED_CONTROLLER.block()::get)
             .itemIcon(CokeOvens.CONTROLLER.block().get())
-            .emptyBackground(178, 78)
+            .emptyBackground(200, 78)
             .build(WorkshopJEI.id("coking"), CokingCategory::new);
     }
 
@@ -45,9 +45,10 @@ public class CokingCategory extends CreateRecipeCategory<CokingRecipe> {
             .setBackground(getRenderedSlot(), -1, -1)
             .addIngredients(recipe.getIngredients().get(0));
 
-        FluidStack fluid = recipe.fluidResult();
         int x = 110;
-        if (!fluid.isEmpty()) {
+        for (FluidStack fluid : recipe.fluidOutputs()) {
+            if (fluid.isEmpty())
+                continue;
             addFluidSlot(builder, x, 30, fluid);
             x += 24;
         }
