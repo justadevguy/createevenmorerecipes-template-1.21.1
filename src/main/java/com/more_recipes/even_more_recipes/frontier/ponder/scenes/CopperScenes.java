@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.ponder.scenes;
 
+import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.CopperSceneKit.clearDepot;
+import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.CopperSceneKit.collectorState;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.CopperSceneKit.depotItem;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.CopperSceneKit.kettleData;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.CopperSceneKit.setTank;
@@ -13,9 +15,11 @@ import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id
 import com.more_recipes.even_more_recipes.frontier.FrontierFluids;
 import com.more_recipes.even_more_recipes.frontier.kettle.CopperKettleBlock;
 import com.more_recipes.even_more_recipes.frontier.kettle.CopperKettleBlockEntity;
+import com.more_recipes.even_more_recipes.frontier.copper_tools.CopperTools;
 import com.more_recipes.even_more_recipes.frontier.ponder.FrontierPonderTags;
 import com.more_recipes.even_more_recipes.frontier.still.PotStillBlock;
 import com.more_recipes.even_more_recipes.frontier.still.PotStills;
+import com.more_recipes.even_more_recipes.frontier.storm.StormCollectors;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
@@ -44,13 +48,13 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * The Frontier update's Copper tier: Copper Kettle, Pot Still, Bulk Weathering, Irrigation Sprinkler scenes (the Storm
- * Collector's comes later). Structures: {@code tools/ponder/frontier_copper.py}
+ * The Frontier update's Copper tier: Copper Kettle, Pot Still, Bulk Weathering, Irrigation Sprinkler and Storm Collector
+ * scenes. Structures: {@code tools/ponder/frontier_copper.py}
  * ({@code assets/createevenmorerecipes/ponder/frontier/<name>.nbt}); text: inline literals numbered by
  * {@code tools/gen_ponder_lang.py}. Ponder runs no server logic, so every machine is scripted by hand through
  * {@link CopperSceneKit}. The numbers quoted in the text come from {@code CopperKettleBlockEntity},
- * {@code PotStillBlockEntity}, {@code IrrigationSprinklerBlockEntity} and the {@code pot_distilling} / {@code weathering}
- * recipes.
+ * {@code PotStillBlockEntity}, {@code IrrigationSprinklerBlockEntity}, {@code StormCollectorBlockEntity} and the {@code pot_distilling} /
+ * {@code weathering} / {@code charging} recipes.
  */
 public final class CopperScenes {
 
@@ -72,6 +76,8 @@ public final class CopperScenes {
             .addStoryBoard("frontier/bulk_weathering", CopperScenes::bulkWeathering, FRONTIER);
         helper.forComponents(id("irrigation_sprinkler"))
             .addStoryBoard("frontier/irrigation_sprinkler", CopperScenes::irrigationSprinkler, FRONTIER);
+        helper.forComponents(id("storm_collector"), id("fulgurite"))
+            .addStoryBoard("frontier/storm_collector", CopperScenes::stormCollector, FRONTIER);
     }
 
     private static FluidStack water(int amount) {
@@ -553,6 +559,179 @@ public final class CopperScenes {
             .pointAt(util.vector().topOf(util.grid().at(9, 2, 7)))
             .text("Liquid Fertilizer, mixed from 2 Bone Meal or 1 Rich Compost and 500 mB of water, gives 12 random ticks every 2 seconds for 25 mB: three times the growth of water.");
         scene.idle(140);
+        scene.markAsFinished();
+    }
+
+    // ---- Storm Collector ----------------------------------------------------------------------------------------
+
+    /**
+     * Ponder has no lightning of its own and runs no block entity tick, so the strike is a rod switched on by hand with
+     * a burst of electric sparks, and the charge, the bars and the items are scripted through {@code collectorState}.
+     */
+    public static void stormCollector(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("frontier/storm_collector", "Catching Lightning with the Storm Collector");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos collectorPos = util.grid().at(4, 1, 4);
+        BlockPos rodPos = util.grid().at(4, 2, 4);
+        BlockPos comparatorPos = util.grid().at(4, 1, 3);
+        BlockPos lampPos = util.grid().at(4, 1, 2);
+        Selection collector = util.select().position(collectorPos);
+        Selection rod = util.select().position(rodPos);
+        Selection redstone = util.select().fromTo(4, 1, 2, 4, 1, 3);
+        Selection inputRig = util.select().fromTo(2, 1, 4, 3, 1, 4);
+        Selection outputRig = util.select().fromTo(5, 1, 4, 6, 1, 4);
+        Selection inDepot = util.select().position(2, 1, 4);
+        Selection outDepot = util.select().position(6, 1, 4);
+        ItemStack none = ItemStack.EMPTY;
+        ItemStack sand = new ItemStack(Items.SAND, 3);
+        ItemStack fulgurite = new ItemStack(StormCollectors.FULGURITE.get(), 3);
+        ItemStack waxedOxidised = new ItemStack(Items.WAXED_OXIDIZED_CUT_COPPER, 2);
+        ItemStack cutCopper = new ItemStack(Items.CUT_COPPER, 2);
+        ItemStack rustyPickaxe = new ItemStack(CopperTools.PICKAXE.get());
+        rustyPickaxe.set(CopperTools.OXIDATION.get(), 3);
+        ItemStack cleanPickaxe = new ItemStack(CopperTools.PICKAXE.get());
+        ItemStack redstoneDust = new ItemStack(Items.REDSTONE, 4);
+        ItemStack glowstone = new ItemStack(Items.GLOWSTONE_DUST);
+
+        scene.idle(5);
+        scene.world().showSection(collector, Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(rod, Direction.DOWN);
+        scene.idle(12);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(rodPos, Direction.WEST))
+            .text("The Storm Collector stores lightning as charge, up to 4,000. It only charges with a Lightning Rod standing straight up on top of it: any oxidation, waxed or not.");
+        scene.idle(120);
+
+        // A strike: the rod powers up and sparks fly (the real strike adds 1,000 charge).
+        scene.world().modifyBlock(rodPos, state -> state.setValue(BlockStateProperties.POWERED, true), false);
+        scene.effects().emitParticles(util.vector().topOf(rodPos), scene.effects().simpleParticleEmitter(
+            ParticleTypes.ELECTRIC_SPARK, new Vec3(0, .15, 0)), 8f, 12);
+        scene.effects().indicateSuccess(collectorPos);
+        scene.idle(6);
+        collectorState(scene, collectorPos, 1000, none, none);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().blockSurface(collectorPos, Direction.WEST))
+            .text("Every time lightning strikes the rod, the collector gains 1,000 charge.");
+        scene.idle(20);
+        scene.world().modifyBlock(rodPos, state -> state.setValue(BlockStateProperties.POWERED, false), false);
+        scene.idle(100);
+
+        // Weather: rain and thunder trickle charge, the self-called bolt counts as a strike.
+        scene.effects().emitParticles(util.vector().topOf(rodPos).add(0, 1.5, 0), scene.effects().simpleParticleEmitter(
+            ParticleTypes.RAIN, new Vec3(0, -.2, 0)), 4f, 100);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(rodPos))
+            .text("With open sky above the tip of the rod, rain gives 1 charge a second and a thunderstorm 5. Under a roof it gives nothing.");
+        scene.idle(40);
+        collectorState(scene, collectorPos, 1400, none, none);
+        scene.idle(100);
+
+        scene.world().modifyBlock(rodPos, state -> state.setValue(BlockStateProperties.POWERED, true), false);
+        scene.effects().emitParticles(util.vector().topOf(rodPos), scene.effects().simpleParticleEmitter(
+            ParticleTypes.ELECTRIC_SPARK, new Vec3(0, .15, 0)), 8f, 12);
+        scene.idle(6);
+        collectorState(scene, collectorPos, 2400, none, none);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(rodPos))
+            .text("In a thunderstorm, the collector also rolls a 5%% chance every 30 seconds to call a bolt onto its own rod. The bolt is harmless, with no fire and no damage, and counts as a strike.");
+        scene.idle(20);
+        scene.world().modifyBlock(rodPos, state -> state.setValue(BlockStateProperties.POWERED, false), false);
+        scene.idle(120);
+
+        // Bars and comparator.
+        scene.world().showSection(redstone, Direction.SOUTH);
+        scene.idle(15);
+        collectorState(scene, collectorPos, 4000, none, none);
+        scene.world().modifyBlock(comparatorPos, state -> state.setValue(BlockStateProperties.POWERED, true), false);
+        scene.world().modifyBlock(lampPos, state -> state.setValue(BlockStateProperties.LIT, true), false);
+        scene.effects().indicateRedstone(comparatorPos);
+        scene.idle(10);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(collectorPos, Direction.WEST))
+            .text("The window glows with up to four bars as it fills, and any charge shows at least one. A Comparator reads charge / 4,000 x 15, so a full collector gives 15.");
+        scene.idle(140);
+
+        // Charging recipes by hand.
+        scene.overlay().showControls(util.vector().blockSurface(collectorPos, Direction.WEST), Pointing.RIGHT, 40).rightClick()
+            .withItem(sand);
+        scene.idle(10);
+        collectorState(scene, collectorPos, 4000, sand, none);
+        scene.idle(40);
+        collectorState(scene, collectorPos, 3250, none, fulgurite);
+        scene.overlay().showText(140)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().blockSurface(collectorPos, Direction.WEST))
+            .text("Click it with an item to put it in. One item goes through every 10 ticks, for charge. Sand or Red Sand becomes Fulgurite for 250 each, and Redstone becomes Glowstone Dust for 300. An empty hand takes the result out.");
+        scene.idle(80);
+        scene.overlay().showControls(util.vector().blockSurface(collectorPos, Direction.WEST), Pointing.RIGHT, 30).rightClick();
+        scene.idle(10);
+        collectorState(scene, collectorPos, 3250, none, none);
+        scene.idle(70);
+
+        // Copper blocks and tools.
+        scene.overlay().showControls(util.vector().blockSurface(collectorPos, Direction.WEST), Pointing.RIGHT, 30).rightClick()
+            .withItem(waxedOxidised);
+        scene.idle(10);
+        collectorState(scene, collectorPos, 3250, waxedOxidised, none);
+        scene.idle(30);
+        collectorState(scene, collectorPos, 3050, none, cutCopper);
+        scene.overlay().showText(140)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().blockSurface(collectorPos, Direction.WEST))
+            .text("A copper block of any kind, with its stairs, slabs, doors and the rest, comes out unwaxed and fully un-oxidised for 100 charge. Waxed Oxidized Cut Copper becomes plain Cut Copper.");
+        scene.idle(150);
+        collectorState(scene, collectorPos, 3050, rustyPickaxe, none);
+        scene.idle(30);
+        collectorState(scene, collectorPos, 2950, none, cleanPickaxe);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(collectorPos, Direction.WEST))
+            .text("Copper Tools lose all their oxidation for 100 charge too. Anything else is refused.");
+        scene.idle(130);
+
+        // Automation.
+        collectorState(scene, collectorPos, 2950, none, none);
+        scene.world().showSection(inputRig, Direction.EAST);
+        scene.idle(5);
+        scene.world().showSection(outputRig, Direction.WEST);
+        scene.idle(10);
+        depotItem(scene, inDepot, redstoneDust);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 4), Direction.UP))
+            .text("Funnels, belts, chutes and Mechanical Arms feed the input slot, which only takes items the collector can use. A funnel or arm empties the output slot.");
+        scene.idle(30);
+        clearDepot(scene, inDepot);
+        collectorState(scene, collectorPos, 2950, redstoneDust, none);
+        scene.idle(30);
+        collectorState(scene, collectorPos, 2650, none, glowstone);
+        scene.idle(10);
+        depotItem(scene, outDepot, glowstone);
+        collectorState(scene, collectorPos, 2650, none, none);
+        scene.idle(100);
         scene.markAsFinished();
     }
 }

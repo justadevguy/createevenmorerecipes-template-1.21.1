@@ -1,7 +1,7 @@
 """Ponder structures of the Frontier update's Copper tier: Copper Kettle, Pot Still, Bulk Weathering, Irrigation
-Sprinkler (read by tools/gen_ponder_structures.py).
+Sprinkler, Storm Collector (read by tools/gen_ponder_structures.py).
 
-Scenes: frontier/ponder/scenes/CopperScenes (copper_kettle, pot_still, bulk_weathering, irrigation_sprinkler). Structure
+Scenes: frontier/ponder/scenes/CopperScenes (copper_kettle, pot_still, bulk_weathering, irrigation_sprinkler, storm_collector). Structure
 names carry the `frontier/` folder, so the files are `ponder/frontier/<name>.nbt`.
 """
 
@@ -74,4 +74,20 @@ def irrigation_sprinkler():
     return s
 
 
-STRUCTURES = [copper_kettle, pot_still, bulk_weathering, irrigation_sprinkler]
+def storm_collector():
+    """The Storm Collector in the middle (4, 1, 4) with a Lightning Rod standing up on it, a Comparator north of it
+    (facing away from it) into a Redstone Lamp, and on the west and east sides a Funnel each (input facing west,
+    output facing east) with a Depot beyond it."""
+    s = Structure("frontier/storm_collector", 9, 6, 9)
+    s.put(4, 1, 4, ours("storm_collector"), charge_level=0)
+    s.put(4, 2, 4, "minecraft:lightning_rod", facing="up", powered=False, waterlogged=False)
+    s.put(4, 1, 3, "minecraft:comparator", facing="north", mode="compare", powered=False)
+    s.put(4, 1, 2, "minecraft:redstone_lamp", lit=False)
+    s.put(3, 1, 4, "create:andesite_funnel", facing="west", extracted=False, powered=False, waterlogged=False)
+    s.put(2, 1, 4, "create:depot")
+    s.put(5, 1, 4, "create:andesite_funnel", facing="east", extracted=True, powered=False, waterlogged=False)
+    s.put(6, 1, 4, "create:depot")
+    return s
+
+
+STRUCTURES = [copper_kettle, pot_still, bulk_weathering, irrigation_sprinkler, storm_collector]

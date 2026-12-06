@@ -3826,5 +3826,15 @@
   "createevenmorerecipes.ponder.frontier/horse_gin.text_6": "Golden Horse Armor adds 50%% and also speeds the gin up to 12 RPM: 192 su per RPM, 2,304 su for a Horse.",
   "createevenmorerecipes.ponder.frontier/horse_gin.text_7": "Diamond Horse Armor doubles the capacity at 8 RPM: 256 su per RPM, 2,048 su for a Horse, the biggest boost to the capacity.",
   "createevenmorerecipes.ponder.frontier/horse_gin.text_8": "The gin only turns while the animal walks the circle. If it stands still or wanders off the circle, the gin keeps turning for 1 second and then stops.",
-  "createevenmorerecipes.ponder.frontier/horse_gin.text_9": "Sneak with an empty hand to take the animal back and get the Lead (sneak again for the harness item). The animal is also let go, and a Lead drops, if it dies, is ridden or leashed, gets more than 8 blocks away or is lost for 30 seconds."
+  "createevenmorerecipes.ponder.frontier/horse_gin.text_9": "Sneak with an empty hand to take the animal back and get the Lead (sneak again for the harness item). The animal is also let go, and a Lead drops, if it dies, is ridden or leashed, gets more than 8 blocks away or is lost for 30 seconds.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.header": "Catching Lightning with the Storm Collector",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_1": "The Storm Collector stores lightning as charge, up to 4,000. It only charges with a Lightning Rod standing straight up on top of it: any oxidation, waxed or not.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_2": "Every time lightning strikes the rod, the collector gains 1,000 charge.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_3": "With open sky above the tip of the rod, rain gives 1 charge a second and a thunderstorm 5. Under a roof it gives nothing.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_4": "In a thunderstorm, the collector also rolls a 5%% chance every 30 seconds to call a bolt onto its own rod. The bolt is harmless, with no fire and no damage, and counts as a strike.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_5": "The window glows with up to four bars as it fills, and any charge shows at least one. A Comparator reads charge / 4,000 x 15, so a full collector gives 15.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_6": "Click it with an item to put it in. One item goes through every 10 ticks, for charge. Sand or Red Sand becomes Fulgurite for 250 each, and Redstone becomes Glowstone Dust for 300. An empty hand takes the result out.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_7": "A copper block of any kind, with its stairs, slabs, doors and the rest, comes out unwaxed and fully un-oxidised for 100 charge. Waxed Oxidized Cut Copper becomes plain Cut Copper.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_8": "Copper Tools lose all their oxidation for 100 charge too. Anything else is refused.",
+  "createevenmorerecipes.ponder.frontier/storm_collector.text_9": "Funnels, belts, chutes and Mechanical Arms feed the input slot, which only takes items the collector can use. A funnel or arm empties the output slot."
 }
