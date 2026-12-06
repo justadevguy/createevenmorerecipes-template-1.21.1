@@ -1314,6 +1314,237 @@
       "ratio_lubricated": 2.25
     },
     {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cast_iron_flange",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_flange",
+        "count": 6
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 190
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cast_iron_gear",
+      "output": {
+        "id": "createevenmorerecipes:cast_iron_gear",
+        "count": 21
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "priced",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.1,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 1800
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cauldron",
+      "output": {
+        "id": "minecraft:cauldron",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 7
+          }
+        ]
+      },
+      "ratio": 2.1,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 300
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/cogwheel",
+      "output": {
+        "id": "create:cogwheel",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "tag": "minecraft:planks",
+          "count": 8
+        },
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:planks",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 10
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/large_cogwheel",
+      "output": {
+        "id": "create:large_cogwheel",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "tag": "minecraft:planks",
+          "count": 16
+        },
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "tag": "minecraft:planks",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 10
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/steel_casing",
+      "output": {
+        "id": "createevenmorerecipes:steel_casing",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        },
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_steel",
+        "amount": 90
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/steel_gear",
+      "output": {
+        "id": "createevenmorerecipes:steel_gear",
+        "count": 21
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "c:plates/steel",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.1,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_steel",
+        "amount": 1800
+      }
+    },
+    {
       "machine": "gear_hobber",
       "recipe": "createevenmorerecipes:hobbing/adjustable_chain_gearshift",
       "output": {

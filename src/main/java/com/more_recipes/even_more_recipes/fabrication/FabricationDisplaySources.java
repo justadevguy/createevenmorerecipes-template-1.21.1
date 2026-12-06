@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /**
  * The Fabrication machines' Display Sources, registered on {@link Fabrication#DISPLAY_SOURCES}:
  * {@code stamping_press} (the Stamping Press, and the Parallel / Routed ones through {@link #bindStampingPress}) and
- * {@code fabrication_machine} (Extruder, Gear Hobber, Die Caster). Lang {@code createevenmorerecipes.display_source.<id>.*}.
+ * {@code fabrication_machine} (Extruder, Sand Caster, Gear Hobber, Die Caster). Lang {@code createevenmorerecipes.display_source.<id>.*}.
  */
 public final class FabricationDisplaySources {
 
@@ -40,5 +40,6 @@ public final class FabricationDisplaySources {
         DisplaySource.BY_BLOCK.add(Extruders.EXTRUDER.block().get(), MACHINE.get());
         DisplaySource.BY_BLOCK.add(GearHobbers.HOBBER.block().get(), MACHINE.get());
         DisplaySource.BY_BLOCK.add(DieCasters.DIE_CASTER.block().get(), MACHINE.get());
+        DisplaySource.BY_BLOCK.add(com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.SAND_CASTER.block().get(), MACHINE.get());
     }
 }
