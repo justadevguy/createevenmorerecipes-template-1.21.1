@@ -216,6 +216,10 @@
     "createevenmorerecipes:gear_hobber",
     "createevenmorerecipes:die_caster",
     "createevenmorerecipes:coil_winder",
-    "createevenmorerecipes:compressed_coil_winder"
+    "createevenmorerecipes:compressed_coil_winder",
+    "createevenmorerecipes:iron_rod_bundle",
+    "createevenmorerecipes:bronze_rod_bundle",
+    "createevenmorerecipes:steel_rod_bundle",
+    "createevenmorerecipes:blazesteel_rod_bundle"
   ]
 }

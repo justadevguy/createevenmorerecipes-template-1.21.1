@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_gear_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:iron_gear"
+  }
+}

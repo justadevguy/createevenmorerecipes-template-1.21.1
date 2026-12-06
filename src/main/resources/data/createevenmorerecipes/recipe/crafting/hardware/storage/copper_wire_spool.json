@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:copper_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:copper_wire_spool"
+  }
+}

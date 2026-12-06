@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_spring_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:steel_spring"
+  }
+}

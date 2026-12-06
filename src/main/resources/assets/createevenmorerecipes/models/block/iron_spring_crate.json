@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/hardware_storage/iron_spring_crate_top",
+    "side": "createevenmorerecipes:block/hardware_storage/iron_spring_crate_side"
+  }
+}

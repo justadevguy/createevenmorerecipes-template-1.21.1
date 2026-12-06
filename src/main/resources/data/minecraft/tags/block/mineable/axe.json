@@ -20,6 +20,19 @@
     "createevenmorerecipes:treated_fence",
     "createevenmorerecipes:treated_fence_gate",
     "createevenmorerecipes:treated_wood_casing",
-    "createevenmorerecipes:treadwheel"
+    "createevenmorerecipes:treadwheel",
+    "createevenmorerecipes:iron_nail_keg",
+    "createevenmorerecipes:bronze_rivet_keg",
+    "createevenmorerecipes:steel_bolt_keg",
+    "createevenmorerecipes:copper_wire_spool",
+    "createevenmorerecipes:gold_wire_spool",
+    "createevenmorerecipes:steel_wire_spool",
+    "createevenmorerecipes:iron_gear_crate",
+    "createevenmorerecipes:bronze_gear_crate",
+    "createevenmorerecipes:steel_gear_crate",
+    "createevenmorerecipes:hardened_steel_gear_crate",
+    "createevenmorerecipes:brass_gear_crate",
+    "createevenmorerecipes:iron_spring_crate",
+    "createevenmorerecipes:steel_spring_crate"
   ]
 }
