@@ -737,4 +737,14 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             return false;
         }
     }
+
+    /**
+     * Fills the input tank the way a pipe would (only a fluid some recipe takes, or more of what it holds). For the
+     * Draw-off Valve's reflux mode; simulate first to ask whether it fits.
+     *
+     * @return how many mB went in (or would)
+     */
+    public int fillInput(FluidStack stack, IFluidHandler.FluidAction action) {
+        return fluidHandler.fill(stack, action);
+    }
 }
