@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_flange"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "create:fluid_pipe"
+  }
+}

@@ -44,6 +44,7 @@ public final class HardwareJEI {
                 case BEARING -> "bearing";
                 case GEARSET -> "gearset";
                 case LOADER -> "loader";
+                case FLYWHEEL -> "flywheel";
             })));
     }
 

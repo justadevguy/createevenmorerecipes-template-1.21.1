@@ -43,6 +43,12 @@ public final class MachineUpgradeState {
     private float speedFactor = 1;
     private float stressFactor = 1;
 
+    // Flywheel (server, saved with the list): momentum left in ticks, ticks of continuous running since the last stop,
+    // and the last speed (RPM, absolute value) the machine ran at. Never generates stress or rotation.
+    private int flywheelCharge;
+    private int flywheelRun;
+    private float flywheelSpeed;
+
     private @Nullable BlockCapabilityCache<IItemHandler, Direction> pushCache;
     private @Nullable BlockCapabilityCache<IItemHandler, Direction> pullCache;
     private @Nullable Direction cachedFace;
@@ -82,6 +88,11 @@ public final class MachineUpgradeState {
     /** Fits the upgrade (call after {@link #check}); {@code face} is the clicked face, the Loader's. */
     public void fit(MachineUpgradeItem item, Direction face) {
         entries.add(new Entry(item, face));
+        if (item.kind() == MachineUpgradeItem.Kind.FLYWHEEL) {
+            flywheelCharge = MachineUpgradeItem.FLYWHEEL_COAST_TICKS;
+            flywheelRun = MachineUpgradeItem.FLYWHEEL_RECHARGE_TICKS;
+            flywheelSpeed = 0;
+        }
         changed();
     }
 
@@ -118,6 +129,47 @@ public final class MachineUpgradeState {
         }
         speedFactor = speed;
         stressFactor = stress;
+    }
+
+    // ---- Flywheel -----------------------------------------------------------------------------------------------
+
+    public boolean hasFlywheel() {
+        for (Entry entry : entries)
+            if (entry.item.kind() == MachineUpgradeItem.Kind.FLYWHEEL)
+                return true;
+        return false;
+    }
+
+    /**
+     * Server, once per tick (before the machine reads its speed): counts running ticks and spends momentum.
+     * {@code speed} is the shaft's absolute RPM, {@code minRpm} the machine's minimum. While the shaft is at 0 and
+     * momentum is left, one tick of it is spent; running at or above {@code minRpm} for 200 ticks in a row refills it.
+     */
+    public void flywheelTick(float speed, float minRpm) {
+        if (!hasFlywheel())
+            return;
+        int before = flywheelCharge;
+        if (speed >= minRpm && speed > 0) {
+            flywheelSpeed = speed;
+            if (flywheelRun < MachineUpgradeItem.FLYWHEEL_RECHARGE_TICKS && ++flywheelRun >= MachineUpgradeItem.FLYWHEEL_RECHARGE_TICKS)
+                flywheelCharge = MachineUpgradeItem.FLYWHEEL_COAST_TICKS;
+        } else {
+            flywheelRun = 0;
+            if (speed == 0 && flywheelCharge > 0 && flywheelSpeed > 0)
+                flywheelCharge--;
+        }
+        if (before != flywheelCharge && (flywheelCharge % 10 == 0 || flywheelCharge == MachineUpgradeItem.FLYWHEEL_COAST_TICKS))
+            machine.syncUpgrades();
+    }
+
+    /** The speed (absolute RPM) the flywheel still supplies while the shaft is at 0, else 0. Pure: ticks via {@link #flywheelTick}. */
+    public float coastSpeed() {
+        return flywheelCharge > 0 && hasFlywheel() ? flywheelSpeed : 0;
+    }
+
+    /** Stored momentum, 0 to 100. */
+    public int flywheelPercent() {
+        return flywheelCharge * 100 / MachineUpgradeItem.FLYWHEEL_COAST_TICKS;
     }
 
     // ---- Loader -------------------------------------------------------------------------------------------------
@@ -214,6 +266,11 @@ public final class MachineUpgradeState {
             list.add(tag);
         }
         compound.put("Upgrades", list);
+        if (hasFlywheel()) {
+            compound.putInt("FlywheelCharge", flywheelCharge);
+            compound.putInt("FlywheelRun", flywheelRun);
+            compound.putFloat("FlywheelSpeed", flywheelSpeed);
+        }
     }
 
     public void read(CompoundTag compound, HolderLookup.Provider registries) {
@@ -226,6 +283,9 @@ public final class MachineUpgradeState {
                 entries.add(new Entry(upgrade, Direction.from3DDataValue(tag.getByte("face"))));
         }
         recompute();
+        flywheelCharge = compound.getInt("FlywheelCharge");
+        flywheelRun = compound.getInt("FlywheelRun");
+        flywheelSpeed = compound.getFloat("FlywheelSpeed");
         pushCache = null;
         pullCache = null;
     }
@@ -244,6 +304,7 @@ public final class MachineUpgradeState {
                 case LOADER -> Component.translatable(item.pulls() ? "createevenmorerecipes.upgrade.goggles.loader_pull"
                     : "createevenmorerecipes.upgrade.goggles.loader", item.pushPerPulse(), MachineUpgradeItem.PULL_PER_PULSE,
                     entry.face.getName());
+                case FLYWHEEL -> Component.translatable("createevenmorerecipes.upgrade.goggles.flywheel", flywheelPercent());
             };
             tooltip.add(Component.literal("    ").append(item.getDescription().copy().withStyle(ChatFormatting.AQUA))
                 .append(Component.literal(": ").withStyle(ChatFormatting.DARK_GRAY))

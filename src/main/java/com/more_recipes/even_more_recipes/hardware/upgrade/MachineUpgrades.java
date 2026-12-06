@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * Machine Upgrade items (bearing kits, gearsets and spring loaders) fitted to Workshop machines. Fitting and removal
+ * Machine Upgrade items (bearing kits, gearsets, spring loaders and the flywheel) fitted to Workshop machines. Fitting and removal
  * are a high-priority right-click event, so they win over every machine's own click behaviour (the Hobber's Hob, the
  * Sifter's mesh, fluid containers) for upgrade items only; the sneak-click with an empty hand takes the last upgrade
  * back first and only then lets the machine's own sneak-click through.
@@ -43,6 +43,9 @@ public final class MachineUpgrades {
     public static final DeferredItem<MachineUpgradeItem> SPRING_LOADER = upgrade("spring_loader", Kind.LOADER, 1, 1, 16, false);
     /** Pushes 64 and pulls 16 items per 8 ticks. */
     public static final DeferredItem<MachineUpgradeItem> ADVANCED_SPRING_LOADER = upgrade("advanced_spring_loader", Kind.LOADER, 1, 1, 64, true);
+
+    /** Keeps the machine working for 100 ticks at its last speed when the shaft stops; refills after 200 ticks of running. */
+    public static final DeferredItem<MachineUpgradeItem> FLYWHEEL_UPGRADE = upgrade("flywheel_upgrade", Kind.FLYWHEEL, 1, 1, 0, false);
 
     private MachineUpgrades() {}
 
@@ -69,6 +72,7 @@ public final class MachineUpgrades {
         items.add(HARDENED_GEARSET.toStack());
         items.add(SPRING_LOADER.toStack());
         items.add(ADVANCED_SPRING_LOADER.toStack());
+        items.add(FLYWHEEL_UPGRADE.toStack());
         return items;
     }
 

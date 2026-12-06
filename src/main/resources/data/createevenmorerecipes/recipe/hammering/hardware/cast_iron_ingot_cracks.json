@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:ingots/cast_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_offcuts",
+      "count": 6
+    }
+  ],
+  "processing_time": 3
+}

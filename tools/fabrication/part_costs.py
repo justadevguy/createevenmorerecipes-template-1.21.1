@@ -137,7 +137,9 @@ _metal("iron", IRON_N, {"minecraft:iron_nugget": 1, "minecraft:iron_ingot": 9, "
                         # from iron ingots (1 ingot -> 1 cast iron ingot) and the coke and flux it also burns carry no
                         # metal in this model, so nothing here may turn Cast Iron into more iron than went in.
                         "createevenmorerecipes:cast_iron_nugget": 1, "createevenmorerecipes:cast_iron_ingot": 9,
-                        "createevenmorerecipes:cast_iron_sheet": 9, "createevenmorerecipes:cast_iron_sheet_block": 81})
+                        "createevenmorerecipes:cast_iron_sheet": 9, "createevenmorerecipes:cast_iron_sheet_block": 81,
+                        # Brittle Cast Iron: only the Trip Hammer makes these (hardware/cast_iron_*_cracks), 1 nugget each.
+                        "createevenmorerecipes:cast_iron_offcuts": 1})
 _metal("gold", GOLD_N, {"minecraft:gold_nugget": 1, "minecraft:gold_ingot": 9, "create:golden_sheet": 9,
                         "minecraft:gold_block": 81, "createevenmorerecipes:gold_sheet_block": 81,
                         "createevenmorerecipes:gold_offcuts": 1})
