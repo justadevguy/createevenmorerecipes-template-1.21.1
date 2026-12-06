@@ -207,6 +207,9 @@
     "createevenmorerecipes:compressed_steel_crucible",
     "createevenmorerecipes:heat_exchanger",
     "createevenmorerecipes:flare_stack",
-    "createevenmorerecipes:stamping_press"
+    "createevenmorerecipes:stamping_press",
+    "createevenmorerecipes:extruder",
+    "createevenmorerecipes:gear_hobber",
+    "createevenmorerecipes:die_caster"
   ]
 }
