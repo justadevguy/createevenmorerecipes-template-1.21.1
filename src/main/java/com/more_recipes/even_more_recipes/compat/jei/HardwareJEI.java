@@ -17,11 +17,13 @@ public final class HardwareJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // stage hooks: one line per sub-system (a category per recipe type)
+        categories.add(CoilingCategory.create());
     }
 
     /** Info pages and extra recipes. */
     static void registerRecipes(IRecipeRegistration registration) {
         // stage hooks: one line per sub-system (info pages)
+        CoilingCategory.registerInfo(registration);
     }
 
     /** Hardware machines as catalysts on Create's own pages. */

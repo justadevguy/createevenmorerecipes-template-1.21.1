@@ -214,6 +214,8 @@
     "createevenmorerecipes:routed_stamping_press",
     "createevenmorerecipes:extruder",
     "createevenmorerecipes:gear_hobber",
-    "createevenmorerecipes:die_caster"
+    "createevenmorerecipes:die_caster",
+    "createevenmorerecipes:coil_winder",
+    "createevenmorerecipes:compressed_coil_winder"
   ]
 }

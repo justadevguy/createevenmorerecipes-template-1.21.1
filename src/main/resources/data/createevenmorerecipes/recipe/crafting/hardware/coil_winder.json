@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "PCP",
+    "BSB"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:gears/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:coil_winder"
+  }
+}
