@@ -4,7 +4,7 @@
   "pattern": [
     "MS ",
     "BBB",
-    " S "
+    "RS "
   ],
   "key": {
     "S": {
@@ -15,6 +15,9 @@
     },
     "M": {
       "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
     }
   },
   "result": {

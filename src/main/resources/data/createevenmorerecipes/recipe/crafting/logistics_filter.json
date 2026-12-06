@@ -7,6 +7,9 @@
     },
     {
       "item": "minecraft:paper"
+    },
+    {
+      "tag": "c:wires/copper"
     }
   ],
   "result": {

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " P ",
+    "NPN",
     "KTK",
     " C "
   ],
@@ -18,6 +18,9 @@
     },
     "C": {
       "item": "create:andesite_casing"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
     }
   },
   "result": {

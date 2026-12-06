@@ -194,6 +194,10 @@ ACASE, CCASE, BCASE = "create:andesite_casing", "create:copper_casing", "create:
 SCASE = "createevenmorerecipes:steel_casing"
 PLANK, STICK, KELP, REDSTONE = "minecraft:planks", "minecraft:stick", "minecraft:dried_kelp", "minecraft:redstone"
 
+# ---- Hardware: early crafting for Iron Nails and the Iron Gear (same cost as the Trip Hammer recipes) ------------
+craft("createevenmorerecipes:iron_nails", 4, {IN: 3}, note="Hardware early crafting: 3 iron nuggets -> 4")
+craft("createevenmorerecipes:iron_gear", 1, {ISH: 2}, note="Hardware early crafting: 2 iron sheets -> 1")
+
 # ---- Create: shafts, gears, casings, kinetic parts -------------------------------------------------------------
 craft(SHAFT, 8, {AA: 2}, note="Create crafting: 4 per alloy")
 craft(SHAFT, 6, {AA: 1}, kind="cutting", note="Mechanical Saw: 6 per alloy")

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "ISI",
     "RCN",
     " N "
   ],
@@ -18,6 +18,9 @@
     },
     "N": {
       "item": "createevenmorerecipes:netting"
+    },
+    "I": {
+      "item": "createevenmorerecipes:iron_nails"
     }
   },
   "result": {

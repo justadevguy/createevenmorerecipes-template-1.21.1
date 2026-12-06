@@ -4,7 +4,7 @@
   "pattern": [
     "GMG",
     "SXS",
-    " S "
+    "RSR"
   ],
   "key": {
     "S": {
@@ -18,6 +18,9 @@
     },
     "G": {
       "item": "createevenmorerecipes:bronze_gear"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
     }
   },
   "result": {

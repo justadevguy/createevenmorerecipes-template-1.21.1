@@ -10,6 +10,9 @@
     },
     {
       "tag": "c:plates/bronze"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bushing"
     }
   ],
   "result": {

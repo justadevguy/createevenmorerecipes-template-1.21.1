@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BBB",
+    "BUB",
     "CFC",
     "CCC"
   ],
   "key": {
     "B": {
       "tag": "c:plates/bronze"
+    },
+    "U": {
+      "item": "createevenmorerecipes:bronze_bushing"
     },
     "C": {
       "item": "createevenmorerecipes:coke_oven_bricks"

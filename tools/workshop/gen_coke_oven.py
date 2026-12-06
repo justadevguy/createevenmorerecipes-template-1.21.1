@@ -289,18 +289,20 @@ def recipes():
     # The oven.
     shaped("coke_oven_bricks", ["SC", "CS"], {"S": item(MOD + ":slag_bricks"), "C": item("minecraft:clay_ball")},
            "coke_oven_bricks", 2)
-    shaped("coke_oven_controller", ["BBB", "CFC", "CCC"],
-           {"B": tag("c:plates/bronze"), "C": item(MOD + ":coke_oven_bricks"), "F": item("minecraft:blast_furnace")},
+    shaped("coke_oven_controller", ["BUB", "CFC", "CCC"],
+           {"B": tag("c:plates/bronze"), "U": item(MOD + ":bronze_bushing"), "C": item(MOD + ":coke_oven_bricks"), "F": item("minecraft:blast_furnace")},
            "coke_oven_controller")
-    shapeless("coke_oven_valve", [item(MOD + ":coke_oven_bricks"), item("create:fluid_pipe"), tag("c:plates/bronze")],
+    shapeless("coke_oven_valve", [item(MOD + ":coke_oven_bricks"), item("create:fluid_pipe"), tag("c:plates/bronze"),
+                                  item(MOD + ":bronze_bushing")],
               "coke_oven_valve")
     shaped("compressed_coke_oven_bricks", ["BBB", "BSB", "BBB"],
            {"B": item(MOD + ":coke_oven_bricks"), "S": item(MOD + ":steel_sheet_block")}, "compressed_coke_oven_bricks", 8)
-    shaped("compressed_coke_oven_controller", ["SSS", "BXB", "G G"],
-           {"S": item(MOD + ":steel_sheet_block"), "B": item(MOD + ":compressed_coke_oven_bricks"),
+    shaped("compressed_coke_oven_controller", ["SSS", "BXB", "GTG"],
+           {"S": item(MOD + ":steel_sheet_block"), "T": tag("c:bolts/steel"), "B": item(MOD + ":compressed_coke_oven_bricks"),
             "X": item(MOD + ":coke_oven_controller"), "G": item(MOD + ":steel_gear")}, "compressed_coke_oven_controller")
     shapeless("compressed_coke_oven_valve", [item(MOD + ":coke_oven_valve"), item(MOD + ":compressed_coke_oven_bricks"),
-                                             item(MOD + ":steel_sheet_block")], "compressed_coke_oven_valve")
+                                             item(MOD + ":steel_sheet_block"), tag("c:bolts/steel")],
+              "compressed_coke_oven_valve")
     # Coke.
     shaped("coke_block", ["CCC", "CCC", "CCC"], {"C": tag("c:coal_coke")}, "coke_block")
     shapeless("coke_from_block", [item(MOD + ":coke_block")], "coke", 9)
