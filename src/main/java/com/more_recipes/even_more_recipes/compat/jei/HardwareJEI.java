@@ -30,7 +30,7 @@ public final class HardwareJEI {
     /** Info pages and extra recipes. */
     static void registerRecipes(IRecipeRegistration registration) {
         // stage hooks: one line per sub-system (info pages)
-        // Repairs: the 14 Dies, Hobs and Meshes that a Trip Hammer on a Trip Anvil repairs with their part
+        // Repairs: the 20 Dies, Hobs and Meshes that a Trip Hammer on a Trip Anvil repairs with their part
         registration.addItemStackInfo(
             HardwareRepairs.all().keySet().stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.get(id))).toList(),
             Component.translatable("createevenmorerecipes.info.hardware.repair"));

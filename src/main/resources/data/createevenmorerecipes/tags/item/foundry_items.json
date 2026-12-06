@@ -25,6 +25,12 @@
     "createevenmorerecipes:cast_iron_encased_cogwheel",
     "createevenmorerecipes:cast_iron_encased_large_cogwheel",
     "createevenmorerecipes:sand_caster",
-    "createevenmorerecipes:pyrometer"
+    "createevenmorerecipes:pyrometer",
+    "createevenmorerecipes:cast_iron_plate_die",
+    "createevenmorerecipes:cast_iron_frame_die",
+    "createevenmorerecipes:cast_iron_shell_die",
+    "createevenmorerecipes:cast_iron_rail_die",
+    "createevenmorerecipes:cast_iron_hob",
+    "createevenmorerecipes:cast_iron_mesh"
   ]
 }

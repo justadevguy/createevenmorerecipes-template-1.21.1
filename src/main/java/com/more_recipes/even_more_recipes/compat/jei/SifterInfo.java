@@ -26,7 +26,7 @@ final class SifterInfo {
             Component.translatable(KEY + "sifter_wet"), Component.translatable(KEY + "sifter_hot_wash"));
         registration.addItemStackInfo(Gravels.tabItems(), Component.translatable(KEY + "sifter_metals"));
         registration.addItemStackInfo(List.<ItemStack>of(Sifters.STRING_MESH.toStack(), Sifters.NETTING_MESH.toStack(),
-            Sifters.IRON_MESH.toStack(), Sifters.BRONZE_MESH.toStack(), Sifters.STEEL_MESH.toStack(),
+            Sifters.IRON_MESH.toStack(), Sifters.BRONZE_MESH.toStack(), Sifters.CAST_IRON_MESH.toStack(), Sifters.STEEL_MESH.toStack(),
             Sifters.BLAZESTEEL_MESH.toStack()), Component.translatable(KEY + "sifter_meshes"));
         registration.addItemStackInfo(List.<ItemStack>of(Sifters.STEEL_MESH.toStack(), Sifters.BLAZESTEEL_MESH.toStack(),
             TripHammers.STEEL_WIRE.toStack()), Component.translatable(KEY + "sifter_meshes_metal"));

@@ -22,9 +22,14 @@ public final class HardwareRepairs {
         Map.entry(mod("plate_die"), mod("iron_offcuts")),
         Map.entry(mod("rail_die"), mod("iron_offcuts")),
         Map.entry(mod("shell_die"), mod("iron_offcuts")),
+        Map.entry(mod("cast_iron_frame_die"), mod("cast_iron_offcuts")),
+        Map.entry(mod("cast_iron_plate_die"), mod("cast_iron_offcuts")),
+        Map.entry(mod("cast_iron_rail_die"), mod("cast_iron_offcuts")),
+        Map.entry(mod("cast_iron_shell_die"), mod("cast_iron_offcuts")),
         // Gear Hobber hobs
         Map.entry(mod("iron_hob"), mod("iron_offcuts")),
         Map.entry(mod("bronze_hob"), mod("bronze_rivets")),
+        Map.entry(mod("cast_iron_hob"), mod("cast_iron_flange")),
         Map.entry(mod("steel_hob"), mod("steel_bolts")),
         Map.entry(mod("blazesteel_hob"), mod("blazesteel_rod")),
         // Kinetic Sifter meshes
@@ -32,6 +37,7 @@ public final class HardwareRepairs {
         Map.entry(mod("netting_mesh"), mod("netting")),
         Map.entry(mod("iron_mesh"), mod("iron_nails")),
         Map.entry(mod("bronze_mesh"), mod("bronze_rivets")),
+        Map.entry(mod("cast_iron_mesh"), mod("cast_iron_nugget")),
         Map.entry(mod("steel_mesh"), mod("steel_wire")),
         Map.entry(mod("blazesteel_mesh"), mod("blazesteel_rod")));
 

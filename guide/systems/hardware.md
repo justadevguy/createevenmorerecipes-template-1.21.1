@@ -106,11 +106,14 @@ Package `hardware/nailgun/` (`NailGuns` holder + geometry + payment, `NailGunIte
 
 ## Repairs (Dies, Hobs, Meshes)
 
-The Trip Hammer already repairs an item on its Trip Anvil whenever `Item#isValidRepairItem(toRepair, supply)` accepts the supply (`workshop/trip_hammer/HammerHeads.anvilJob`, `REPAIR`): each strike uses one material and restores a quarter of max durability. The 14 tools below were plain `Item`s (no repair material), so they now use three small classes that only override `isValidRepairItem` (`HardwareRepairs.isRepairMaterial(...) || super...`): `fabrication/stamping/DieItem` (used by `StampingPresses.die(...)`), `fabrication/hobber/HobItem` (`GearHobbers.hob(...)`), `workshop/sifter/MeshItem` (`Sifters.mesh(...)` and the Blazesteel Mesh). Durability and every other property are unchanged. `hardware/HardwareRepairs` holds the private map, `isRepairMaterial(tool, material)` and `all()` (unmodifiable, for JEI).
+The Trip Hammer already repairs an item on its Trip Anvil whenever `Item#isValidRepairItem(toRepair, supply)` accepts the supply (`workshop/trip_hammer/HammerHeads.anvilJob`, `REPAIR`): each strike uses one material and restores a quarter of max durability. The 20 tools below were plain `Item`s (no repair material), so they now use three small classes that only override `isValidRepairItem` (`HardwareRepairs.isRepairMaterial(...) || super...`): `fabrication/stamping/DieItem` (used by `StampingPresses.die(...)`), `fabrication/hobber/HobItem` (`GearHobbers.hob(...)`), `workshop/sifter/MeshItem` (`Sifters.mesh(...)` and the Blazesteel Mesh). Durability and every other property are unchanged. `hardware/HardwareRepairs` holds the private map, `isRepairMaterial(tool, material)` and `all()` (unmodifiable, for JEI).
 
 | Tool | Repair material |
 |---|---|
 | `frame_die`, `plate_die`, `rail_die`, `shell_die`, `iron_hob` | `iron_offcuts` |
+| `cast_iron_{frame,plate,rail,shell}_die` | `cast_iron_offcuts` |
+| `cast_iron_hob` | `cast_iron_flange` |
+| `cast_iron_mesh` | `cast_iron_nugget` |
 | `bronze_hob`, `bronze_mesh` | `bronze_rivets` |
 | `steel_hob` | `steel_bolts` |
 | `blazesteel_hob`, `blazesteel_mesh` | `blazesteel_rod` |
@@ -119,7 +122,7 @@ The Trip Hammer already repairs an item on its Trip Anvil whenever `Item#isValid
 | `iron_mesh` | `iron_nails` |
 | `steel_mesh` | `steel_wire` |
 
-JEI: one `addItemStackInfo` page over the 14 tools, `createevenmorerecipes.info.hardware.repair` (generic text, no `%s`; lang block right after `item.createevenmorerecipes.copper_wire.tooltip.summary`).
+JEI: one `addItemStackInfo` page over the 20 tools, `createevenmorerecipes.info.hardware.repair` (generic text, no `%s`; lang block right after `item.createevenmorerecipes.copper_wire.tooltip.summary`).
 
 ## Part storage blocks
 

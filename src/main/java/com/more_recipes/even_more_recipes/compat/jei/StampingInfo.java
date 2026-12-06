@@ -24,8 +24,7 @@ final class StampingInfo {
             Component.translatable(KEY + "parallel_stamping_press"));
         registration.addItemStackInfo(StampingTiers.ROUTED_STAMPING_PRESS_ITEM.toStack(),
             Component.translatable(KEY + "routed_stamping_press"));
-        registration.addItemStackInfo(List.of(StampingPresses.PLATE_DIE.toStack(), StampingPresses.FRAME_DIE.toStack(),
-                StampingPresses.SHELL_DIE.toStack(), StampingPresses.RAIL_DIE.toStack()),
+        registration.addItemStackInfo(StampingPresses.allDies().stream().map(die -> die.toStack()).toList(),
             Component.translatable(KEY + "dies"));
         registration.addItemStackInfo(List.of(StampingPresses.IRON_OFFCUTS.toStack(), StampingPresses.COPPER_OFFCUTS.toStack(),
                 StampingPresses.GOLD_OFFCUTS.toStack(), StampingPresses.BRASS_OFFCUTS.toStack()),
