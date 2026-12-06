@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/blast_furnace_tuyere"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/blast_furnace_tuyere",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/blast_furnace_tuyere",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/blast_furnace_tuyere",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/blast_furnace_tuyere",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/blast_furnace_tuyere",
+      "x": 90
+    }
+  }
+}

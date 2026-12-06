@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:blast_smelting",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "item": "createevenmorerecipes:coke_block"
+    },
+    {
+      "tag": "createevenmorerecipes:blast_flux"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cast_iron_ingot",
+      "count": 9
+    },
+    {
+      "id": "createevenmorerecipes:slag"
+    }
+  ],
+  "processing_time": 2400,
+  "min_temperature": 1100
+}

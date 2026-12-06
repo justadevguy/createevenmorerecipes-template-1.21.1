@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "item": "create:fluid_valve"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blast_furnace_tap"
+  }
+}

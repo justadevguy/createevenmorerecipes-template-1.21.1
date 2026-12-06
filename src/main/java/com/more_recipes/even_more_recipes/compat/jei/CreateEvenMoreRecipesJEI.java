@@ -162,6 +162,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         HardwareJEI.addCategories(categories);
         // Foundry F7: Bessemer Converter
         categories.add(ConvertingCategory.create());
+        // F5 Blast Furnace
+        categories.add(BlastSmeltingCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

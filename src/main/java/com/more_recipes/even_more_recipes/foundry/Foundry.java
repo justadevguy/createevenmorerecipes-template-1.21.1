@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.foundry.stove.HotBlastStoves;
+import com.more_recipes.even_more_recipes.foundry.blast_furnace.BlastFurnaces;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +33,7 @@ public final class Foundry {
         // F4 Decor, Skillet, Slag
         com.more_recipes.even_more_recipes.foundry.decor.FoundryDecor.init();
         // F5 Blast Furnace
+        BlastFurnaces.init();
         // F6 Hot Blast Stove
         HotBlastStoves.init();
         // F7 Bessemer Converter
@@ -49,6 +51,7 @@ public final class Foundry {
         // F1 Materials
         // F3 Coke Firebox
         // F5 Blast Furnace
+        BlastFurnaces.register(modEventBus);
         // F6 Hot Blast Stove
         // F7 Bessemer Converter
         // F8 Sand Caster
@@ -65,6 +68,7 @@ public final class Foundry {
         // F4 Decor, Skillet, Slag
         com.more_recipes.even_more_recipes.foundry.decor.FoundryDecor.commonSetup();
         // F5 Blast Furnace
+        BlastFurnaces.commonSetup();
         // F6 Hot Blast Stove
         // F7 Bessemer Converter
         // F8 Sand Caster
@@ -80,6 +84,7 @@ public final class Foundry {
         // F3 Coke Firebox
         com.more_recipes.even_more_recipes.foundry.firebox.Fireboxes.registerCapabilities(event);
         // F5 Blast Furnace
+        BlastFurnaces.registerCapabilities(event);
         // F6 Hot Blast Stove
         HotBlastStoves.registerCapabilities(event);
         // F7 Bessemer Converter
@@ -98,6 +103,7 @@ public final class Foundry {
         // F4 Decor, Skillet, Slag
         items.addAll(com.more_recipes.even_more_recipes.foundry.decor.FoundryDecor.tabItems());
         // F5 Blast Furnace
+        items.addAll(BlastFurnaces.tabItems());
         // F6 Hot Blast Stove
         items.addAll(HotBlastStoves.tabItems());
         // F7 Bessemer Converter

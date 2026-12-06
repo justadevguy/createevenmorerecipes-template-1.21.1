@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.foundry.client;
 
 import com.more_recipes.even_more_recipes.foundry.FoundryFluids;
+import com.more_recipes.even_more_recipes.foundry.blast_furnace.client.BlastFurnaceClient;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 
@@ -23,6 +24,7 @@ public final class FoundryClient {
         // F3 Coke Firebox
         // F4 Decor, Skillet, Slag
         // F5 Blast Furnace
+        BlastFurnaceClient.init();
         // F6 Hot Blast Stove
         // F7 Bessemer Converter
         com.more_recipes.even_more_recipes.foundry.bessemer.client.BessemerClient.init(modEventBus);

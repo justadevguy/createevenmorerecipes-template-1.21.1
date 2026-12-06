@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FTF",
+    "BUB"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "U": {
+      "item": "minecraft:blast_furnace"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blast_furnace_controller"
+  }
+}
