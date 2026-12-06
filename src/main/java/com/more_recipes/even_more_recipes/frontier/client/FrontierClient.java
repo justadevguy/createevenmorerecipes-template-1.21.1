@@ -30,6 +30,7 @@ public final class FrontierClient {
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
+        com.more_recipes.even_more_recipes.frontier.sprinkler.client.SprinklerClient.init(modEventBus);
         // FR10 Galvanizing Vat
         com.more_recipes.even_more_recipes.frontier.galvanizing.client.GalvanizingVatClient.init(modEventBus);
         // FR11 Galvanized Casing and Decor

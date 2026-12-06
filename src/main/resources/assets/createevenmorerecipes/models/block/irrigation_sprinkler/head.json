@@ -1,0 +1,493 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "pipe": "minecraft:block/cut_copper",
+    "nozzle": "minecraft:block/exposed_copper",
+    "particle": "create:block/copper_casing"
+  },
+  "elements": [
+    {
+      "name": "neck",
+      "from": [
+        7,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            2,
+            9,
+            4
+          ],
+          "texture": "#pipe"
+        },
+        "east": {
+          "uv": [
+            7,
+            2,
+            9,
+            4
+          ],
+          "texture": "#pipe"
+        },
+        "south": {
+          "uv": [
+            7,
+            2,
+            9,
+            4
+          ],
+          "texture": "#pipe"
+        },
+        "west": {
+          "uv": [
+            7,
+            2,
+            9,
+            4
+          ],
+          "texture": "#pipe"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#pipe"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#pipe"
+        }
+      }
+    },
+    {
+      "name": "arm_x",
+      "from": [
+        2,
+        13,
+        7
+      ],
+      "to": [
+        14,
+        14.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1.5,
+            14,
+            3
+          ],
+          "texture": "#pipe"
+        },
+        "east": {
+          "uv": [
+            7,
+            1.5,
+            9,
+            3
+          ],
+          "texture": "#pipe"
+        },
+        "south": {
+          "uv": [
+            2,
+            1.5,
+            14,
+            3
+          ],
+          "texture": "#pipe"
+        },
+        "west": {
+          "uv": [
+            7,
+            1.5,
+            9,
+            3
+          ],
+          "texture": "#pipe"
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#pipe"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#pipe"
+        }
+      }
+    },
+    {
+      "name": "arm_z",
+      "from": [
+        7,
+        13.01,
+        2
+      ],
+      "to": [
+        9,
+        14.51,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1.49,
+            9,
+            2.99
+          ],
+          "texture": "#pipe"
+        },
+        "east": {
+          "uv": [
+            2,
+            1.49,
+            14,
+            2.99
+          ],
+          "texture": "#pipe"
+        },
+        "south": {
+          "uv": [
+            7,
+            1.49,
+            9,
+            2.99
+          ],
+          "texture": "#pipe"
+        },
+        "west": {
+          "uv": [
+            2,
+            1.49,
+            14,
+            2.99
+          ],
+          "texture": "#pipe"
+        },
+        "up": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#pipe"
+        },
+        "down": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#pipe"
+        }
+      }
+    },
+    {
+      "name": "nozzle_w",
+      "from": [
+        1,
+        12.5,
+        6.5
+      ],
+      "to": [
+        3,
+        15,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            1,
+            15,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            3,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "up": {
+          "uv": [
+            1,
+            6.5,
+            3,
+            9.5
+          ],
+          "texture": "#nozzle"
+        },
+        "down": {
+          "uv": [
+            1,
+            6.5,
+            3,
+            9.5
+          ],
+          "texture": "#nozzle"
+        }
+      }
+    },
+    {
+      "name": "nozzle_e",
+      "from": [
+        13,
+        12.5,
+        6.5
+      ],
+      "to": [
+        15,
+        15,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            3,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "south": {
+          "uv": [
+            13,
+            1,
+            15,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "up": {
+          "uv": [
+            13,
+            6.5,
+            15,
+            9.5
+          ],
+          "texture": "#nozzle"
+        },
+        "down": {
+          "uv": [
+            13,
+            6.5,
+            15,
+            9.5
+          ],
+          "texture": "#nozzle"
+        }
+      }
+    },
+    {
+      "name": "nozzle_n",
+      "from": [
+        6.5,
+        12.5,
+        1
+      ],
+      "to": [
+        9.5,
+        15,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "east": {
+          "uv": [
+            13,
+            1,
+            15,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            3,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3
+          ],
+          "texture": "#nozzle"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            13,
+            9.5,
+            15
+          ],
+          "texture": "#nozzle"
+        }
+      }
+    },
+    {
+      "name": "nozzle_s",
+      "from": [
+        6.5,
+        12.5,
+        13
+      ],
+      "to": [
+        9.5,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            3,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "west": {
+          "uv": [
+            13,
+            1,
+            15,
+            3.5
+          ],
+          "texture": "#nozzle"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            13,
+            9.5,
+            15
+          ],
+          "texture": "#nozzle"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            3
+          ],
+          "texture": "#nozzle"
+        }
+      }
+    }
+  ]
+}
