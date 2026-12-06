@@ -11,6 +11,18 @@
     "createevenmorerecipes:bark",
     "createevenmorerecipes:bark_mulch",
     "createevenmorerecipes:galvanizing_vat",
-    "createevenmorerecipes:irrigation_sprinkler"
+    "createevenmorerecipes:irrigation_sprinkler",
+    "createevenmorerecipes:andesite_catwalk",
+    "createevenmorerecipes:andesite_catwalk_stairs",
+    "createevenmorerecipes:andesite_catwalk_railing",
+    "createevenmorerecipes:copper_catwalk",
+    "createevenmorerecipes:copper_catwalk_stairs",
+    "createevenmorerecipes:copper_catwalk_railing",
+    "createevenmorerecipes:brass_catwalk",
+    "createevenmorerecipes:brass_catwalk_stairs",
+    "createevenmorerecipes:brass_catwalk_railing",
+    "createevenmorerecipes:galvanized_catwalk",
+    "createevenmorerecipes:galvanized_catwalk_stairs",
+    "createevenmorerecipes:galvanized_catwalk_railing"
   ]
 }
