@@ -55,11 +55,13 @@ public class PressScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         ResourceLocation tag = FabricationPonderTags.FABRICATION;
 
-        helper.forComponents(id("stamping_press"))
+        helper.forComponents(id("stamping_press"), id("parallel_stamping_press"), id("routed_stamping_press"))
             .addStoryBoard("fabrication_stamping_press", PressScenes::stampingPress, tag);
-        helper.forComponents(id("stamping_press"), id("plate_die"), id("frame_die"), id("shell_die"), id("rail_die"))
+        helper.forComponents(id("stamping_press"), id("parallel_stamping_press"), id("routed_stamping_press"),
+                id("plate_die"), id("frame_die"), id("shell_die"), id("rail_die"))
             .addStoryBoard("fabrication_stamping_depot", PressScenes::stampingDies, tag);
-        helper.forComponents(id("stamping_press"), id("plate_die"), id("frame_die"), id("shell_die"), id("rail_die"),
+        helper.forComponents(id("stamping_press"), id("parallel_stamping_press"), id("routed_stamping_press"),
+                id("plate_die"), id("frame_die"), id("shell_die"), id("rail_die"),
                 id("iron_offcuts"), id("copper_offcuts"), id("gold_offcuts"), id("brass_offcuts"))
             .addStoryBoard("fabrication_stamping_depot", PressScenes::stampingWear, tag);
 
@@ -112,7 +114,7 @@ public class PressScenes {
             .text("Right-click the top of a flat belt segment or a Depot with the Stamping Press and it is placed two blocks above, like a Mechanical Press. It is turned from the side and needs 8 stress units per RPM.");
         scene.idle(120);
 
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 3));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 7));
         scene.idle(15);
         scene.overlay().showText(100)
             .placeNearTarget()
@@ -136,11 +138,11 @@ public class PressScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(depotPos))
-            .text("Each strike stamps the whole stack in runs. With the Plate Die, 3 Iron Ingots become 7 Metal Brackets.");
+            .text("Each strike stamps the whole stack in runs. With the Plate Die, 7 Iron Ingots become 5 Heavy Weighted Pressure Plates. Several recipes fit the same stack; the filter or the first recipe by id picks one, as the next scene shows.");
         scene.idle(10);
         stroke(scene, pressPos);
         scene.idle(18);
-        put(scene, depotPos, new ItemStack(AllBlocks.METAL_BRACKET.get(), 7));
+        put(scene, depotPos, new ItemStack(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, 5));
         scene.effects().indicateSuccess(depotPos);
         scene.idle(80);
 
@@ -160,7 +162,7 @@ public class PressScenes {
             .text("A belt works too: items stop under the press, are stamped and travel on. A stack bigger than one run is stamped again and again; what is left over, too little for a run, passes on untouched.");
         scene.idle(10);
         ElementLink<BeltItemElement> ingots =
-            scene.world().createItemOnBelt(beltPos, Direction.DOWN, new ItemStack(Items.IRON_INGOT, 6));
+            scene.world().createItemOnBelt(beltPos, Direction.DOWN, new ItemStack(Items.IRON_INGOT, 14));
         scene.world().stallBeltItem(ingots, true);
         scene.idle(10);
         stroke(scene, beltPressPos);
@@ -169,7 +171,7 @@ public class PressScenes {
         scene.idle(25);
         scene.world().removeItemsFromBelt(beltPos);
         ElementLink<BeltItemElement> brackets =
-            scene.world().createItemOnBelt(beltPos, Direction.UP, new ItemStack(AllBlocks.METAL_BRACKET.get(), 14));
+            scene.world().createItemOnBelt(beltPos, Direction.UP, new ItemStack(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, 10));
         scene.world().stallBeltItem(brackets, true);
         scene.effects().indicateSuccess(beltPos);
         scene.idle(30);
@@ -208,32 +210,32 @@ public class PressScenes {
             .text("There are four Stamping Dies, one for each family of parts. A recipe only matches while its die is fitted, and a die is worn by use but never used up by a recipe.");
         scene.idle(120);
 
-        // Plate Die: nine ingots fit three recipes; the first by id runs when no filter is set.
+        // Plate Die: seven ingots fit four recipes; the first by id (the pressure plate) runs when no filter is set.
         die(scene, pressPos, new ItemStack(StampingPresses.PLATE_DIE.get()));
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 9));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 7));
         scene.overlay().showControls(util.vector().topOf(pressPos), Pointing.DOWN, 40)
             .withItem(new ItemStack(StampingPresses.PLATE_DIE.get()));
         scene.overlay().showText(110)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(depotPos))
-            .text("The Plate Die stamps plates and doors: Metal Brackets, Iron and Copper Doors and Trapdoors, weighted Pressure Plates. 9 Iron Ingots become 8 Heavy Weighted Pressure Plates in one strike.");
+            .text("The Plate Die stamps plates and doors: Metal Brackets, Iron and Copper Doors and Trapdoors, weighted Pressure Plates. 7 Iron Ingots become 5 Heavy Weighted Pressure Plates in one strike.");
         scene.idle(20);
         stroke(scene, pressPos);
         scene.idle(18);
-        put(scene, depotPos, new ItemStack(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, 8));
+        put(scene, depotPos, new ItemStack(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, 5));
         scene.effects().indicateSuccess(depotPos);
         scene.idle(90);
 
         // Frame Die.
         die(scene, pressPos, new ItemStack(StampingPresses.FRAME_DIE.get()));
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 2));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 3));
         scene.overlay().showControls(util.vector().topOf(pressPos), Pointing.DOWN, 40)
             .withItem(new ItemStack(StampingPresses.FRAME_DIE.get()));
         scene.overlay().showText(100)
             .placeNearTarget()
             .pointAt(util.vector().topOf(depotPos))
-            .text("The Frame Die stamps lattices: bars, ladders, scaffolding and Metal Girders. 2 Iron Ingots become 11 Iron Bars.");
+            .text("The Frame Die stamps lattices: bars, ladders, scaffolding and Metal Girders. 3 Iron Ingots become 11 Iron Bars.");
         scene.idle(20);
         stroke(scene, pressPos);
         scene.idle(18);
@@ -243,19 +245,19 @@ public class PressScenes {
 
         // Shell Die: two strikes per run.
         die(scene, pressPos, new ItemStack(StampingPresses.SHELL_DIE.get()));
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 7));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 9));
         scene.overlay().showControls(util.vector().topOf(pressPos), Pointing.DOWN, 40)
             .withItem(new ItemStack(StampingPresses.SHELL_DIE.get()));
         scene.overlay().showText(110)
             .placeNearTarget()
             .pointAt(util.vector().topOf(depotPos))
-            .text("The Shell Die shapes hollow parts: Chutes, Buckets, Cauldrons, Minecarts and Hoppers. Each run takes two strikes: 7 Iron Ingots become 5 Buckets.");
+            .text("The Shell Die shapes hollow parts: Chutes, Buckets, Cauldrons, Minecarts and Hoppers. Each run takes two strikes: 9 Iron Ingots become 4 Buckets.");
         scene.idle(20);
         stroke(scene, pressPos);
         scene.idle(35);
         stroke(scene, pressPos);
         scene.idle(18);
-        put(scene, depotPos, new ItemStack(Items.BUCKET, 5));
+        put(scene, depotPos, new ItemStack(Items.BUCKET, 4));
         scene.effects().indicateSuccess(depotPos);
         scene.idle(80);
 
@@ -296,18 +298,18 @@ public class PressScenes {
         put(scene, depotPos, ItemStack.EMPTY);
         supply(scene, pressPos, ItemStack.EMPTY);
         die(scene, pressPos, new ItemStack(StampingPresses.PLATE_DIE.get()));
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 9));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 7));
         scene.idle(10);
         scene.world().setFilterData(press, StampingPressBlockEntity.class, new ItemStack(Items.IRON_DOOR));
         scene.overlay().showText(120)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(pressPos))
-            .text("When several recipes match the same stack, the filter on top picks one by its first result. Without a filter the recipe that comes first by id runs. Set to an Iron Door, the 9 ingots become 8 Doors.");
+            .text("When several recipes match the same stack, the filter on top picks one by its first result. Without a filter the recipe that comes first by id runs. Set to an Iron Door, the 7 ingots become 5 Doors.");
         scene.idle(20);
         stroke(scene, pressPos);
         scene.idle(18);
-        put(scene, depotPos, new ItemStack(Items.IRON_DOOR, 8));
+        put(scene, depotPos, new ItemStack(Items.IRON_DOOR, 5));
         scene.effects().indicateSuccess(depotPos);
         scene.idle(100);
         scene.markAsFinished();
@@ -334,7 +336,7 @@ public class PressScenes {
         scene.world().showSection(press, Direction.DOWN);
         scene.idle(15);
 
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 2));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 3));
         scene.idle(10);
         stroke(scene, pressPos);
         scene.idle(18);
@@ -372,7 +374,7 @@ public class PressScenes {
         scene.idle(50);
 
         die(scene, pressPos, worn(StampingPresses.FRAME_DIE.get(), 255));
-        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 2));
+        put(scene, depotPos, new ItemStack(Items.IRON_INGOT, 3));
         scene.idle(10);
         stroke(scene, pressPos);
         scene.idle(18);

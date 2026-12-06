@@ -1,6 +1,6 @@
-"""Ponder structures of the Fabrication update: Stamping Press and Extruder (read by tools/gen_ponder_structures.py).
+"""Ponder structures of the Fabrication update: Stamping Press, Parallel / Routed Stamping Press and Extruder (read by tools/gen_ponder_structures.py).
 
-Scenes: fabrication/ponder/scenes/PressScenes. The Hobber and Caster structures live in their own module.
+Scenes: fabrication/ponder/scenes/PressScenes and ParallelPressScenes. The Hobber and Caster structures live in their own module.
 """
 
 from gen_ponder_structures import Int, Structure, burner, motor, ours, pipe, tank
@@ -51,6 +51,22 @@ def fabrication_stamping_depot():
     return s
 
 
+def fabrication_parallel_stamping_press():
+    """Three Depots in a row under a Parallel Stamping Press (master at x = 3, a lane part on each side), motor behind it.
+
+    The scene swaps the master for the Routed tier. The press faces north, so its shaft runs along Z and the row along X.
+    """
+    s = Structure("fabrication_parallel_stamping_press", 7, 4, 5)
+    for x in (2, 3, 4):
+        s.put(x, 1, 2, "create:depot")
+    _pillar(s, 3, 3)
+    motor(s, 3, 3, 3, "north")
+    s.put(3, 3, 2, ours("parallel_stamping_press"), facing="north")
+    s.put(2, 3, 2, ours("parallel_machine_part"), axis="x", positive=False)
+    s.put(4, 3, 2, ours("parallel_machine_part"), axis="x", positive=True)
+    return s
+
+
 def fabrication_extruder():
     """A Blaze Burner under an Extruder, a shaft and motor on top; a tank and pipe on its east side for oil."""
     s = Structure("fabrication_extruder", 6, 5, 5)
@@ -64,4 +80,5 @@ def fabrication_extruder():
     return s
 
 
-STRUCTURES = [fabrication_stamping_press, fabrication_stamping_depot, fabrication_extruder]
+STRUCTURES = [fabrication_stamping_press, fabrication_stamping_depot, fabrication_parallel_stamping_press,
+              fabrication_extruder]
