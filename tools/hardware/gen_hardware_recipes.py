@@ -413,13 +413,16 @@ def fabricating(ingredients, time, fluid=None):
     return {"type": "createevenmorerecipes:fabricating", "ingredients": ings, "results": None, "processing_time": time}
 
 
+#: FabricatingRecipe validation: at most 9 item ingredient entries (a repeated entry counts each time).
+FABRICATOR_MAX_ITEMS = 9
+
 FABS = {
     "precision_mechanism": ("create:precision_mechanism", [(tag("c:plates/gold"), 1), (item(BRASS_GEAR), 1), (item(ISPRING), 1),
                                                           (tag("c:nuggets/iron"), 2)], 70, None),
     "thermal_mechanism": (MOD + ":thermal_mechanism", [(item("create:precision_mechanism"), 1), (item(RIVET), 4), (item(BUSHING), 1)],
                           100, ("minecraft:lava", 250)),
     "logistics_mechanism": (MOD + ":logistics_mechanism", [(item("create:precision_mechanism"), 1), (item(TUBE), 2),
-                                                           (tag("c:plates/gold"), 2), (item(CWIRE), 6)], 100, None),
+                                                           (tag("c:plates/gold"), 2), (item(CWIRE), 4)], 100, None),
     "parallel_mechanism": (MOD + ":parallel_mechanism", [(item(MOD + ":logistics_mechanism"), 1),
                                                          (item("create:polished_rose_quartz"), 2), (tag("c:plates/steel"), 1),
                                                          (item(GWIRE), 4)], 140, ("minecraft:lava", 100)),
@@ -519,6 +522,9 @@ def main():
         data = fabricating(ings, time, fluid)
         data["results"] = [{"id": out}]
         o = json.loads((RC / "fabricating" / (name + ".json")).read_text())
+        n_items = sum(1 for i in data["ingredients"] if "fluid" not in i)
+        if n_items > FABRICATOR_MAX_ITEMS:
+            errors.append("%s fabricating: %d item inputs, the Fabricator takes %d" % (name, n_items, FABRICATOR_MAX_ITEMS))
         c_alt, f_alt = fab_cost(data)
         c_orig, f_orig = fab_cost(o)
         if time >= o["processing_time"]:
