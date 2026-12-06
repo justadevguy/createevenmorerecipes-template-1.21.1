@@ -55,7 +55,17 @@ CAP = F(5, 2)                 # no part from any machine is cheaper than 1/2.5 o
 WINDOW = F(9, 10)             # the picked ratio is at least this fraction of the target
 MAX_BATCH = 64
 #: Directories (under recipe/) of recipes this script writes besides the machine dirs (Offcut recipes, from stage 1).
-EXTRA_OWNED_DIRS = []
+EXTRA_OWNED_DIRS = ["compacting/fabrication", "mixing/fabrication"]
+#: Offcuts: item -> (ingot the compacting returns, molten fluid the remelt returns or None). 12 Offcuts = 1 ingot
+#: (heated compacting), 1 Offcut = 5 mB (superheated mixing; 10 mB = 1 nugget, so both are losses).
+OFFCUTS = {
+    "iron": ("minecraft:iron_ingot", "createevenmorerecipes:molten_iron"),
+    "copper": ("minecraft:copper_ingot", "createevenmorerecipes:molten_copper"),
+    "gold": ("minecraft:gold_ingot", "createevenmorerecipes:molten_gold"),
+    "brass": ("create:brass_ingot", None),
+}
+OFFCUTS_PER_INGOT = 12
+OFFCUT_MOLTEN_MB = 5
 
 
 @dataclass
@@ -65,6 +75,7 @@ class Part:
     inputs: dict                               # {"item id" or "#tag": count} per UNIT, scaled by the batch
     name: str = ""                             # file name stem; default = output path
     nonmetal: dict = field(default_factory=dict)   # {item id or "#tag": per part} (planks, sticks, kelp ...), scaled by n
+    supply: dict = field(default_factory=dict)     # {item id or "#tag": per unit}: metal-bearing item for the supply slot (Stamping), scaled by the batch
     fluid: tuple = None                        # (fluid id, mB per unit) for the Die Caster, scaled by the batch
     offcut: tuple = None                       # (offcut item id, chance per run) added as an extra result
     extra: dict = field(default_factory=dict)  # machine-specific JSON keys (die, filter, processing_time, ...)
@@ -79,6 +90,7 @@ class Machine:
     dir: str                                   # recipe/<dir>/, recipe type createevenmorerecipes:<dir>
     target: F                                  # the tier's target ratio
     parts: list = field(default_factory=list)
+    max_inputs: int = 0                        # most item ingredient entries a recipe may have (0 = no limit; Stamping: 9)
 
     @property
     def type(self):
@@ -86,13 +98,55 @@ class Machine:
 
 
 # --- the tables: one per machine, filled by the machine's stage ------------------------------------------------------
-STAMPING = Machine("stamping", F(3, 2))        # Iron: Stamping Press (+ Parallel, Routed)
+STAMPING = Machine("stamping", F(3, 2), max_inputs=9)        # Iron: Stamping Press (+ Parallel, Routed)
 EXTRUDING = Machine("extruding", F(2))         # Bronze: Extruder (lubrication adds expected +12.5% on top, not in the recipe)
 HOBBING = Machine("hobbing", F(9, 4))          # Steel: Gear Hobber
 DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap)
 MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
 #   STAMPING.parts += [Part(out="create:metal_bracket", inputs={...}, extra={"die": "createevenmorerecipes:plate_die"}), ...]
+
+# --- Stamping Press (Iron, stage 1): four die families at 1.5x ----------------------------------------------------------
+# One belt stack matches every ingredient (so each recipe has ONE metal item on the belt) and the press has ONE supply
+# slot (so at most one secondary item: a recipe whose crafting needs two kinds keeps the dearer one). Every stamp has a
+# 10% chance of an Offcut of its metal (Andesite Alloy is iron, so those drop Iron Offcuts).
+# Dropped (and why): Create's Track (a sequenced assembly with a sleeper slab, nothing a press can stamp from a belt
+# stack), the Powered / Detector / Activator Rail's SECOND secondary item (the stick / the redstone: the supply slot
+# holds one kind, so powered rail takes the redstone, detector the pressure plate, activator the redstone torch).
+OFFCUT = F(1, 10)
+IRON_I, GOLD_I, COPPER_I, BRASS_I = "#c:ingots/iron", "#c:ingots/gold", "#c:ingots/copper", "#c:ingots/brass"
+AA_ = "create:andesite_alloy"
+
+
+def _stamp(die, strikes, out, inputs, metal="iron", nonmetal=None, supply=None):
+    STAMPING.parts.append(Part(
+        out=out, inputs=inputs, nonmetal=nonmetal or {}, supply=supply or {},
+        offcut=("createevenmorerecipes:%s_offcuts" % metal, OFFCUT),
+        extra={"die": "createevenmorerecipes:" + die, "processing_time": strikes}))
+
+
+# Plate Die: plates and doors.
+for _out, _in, _metal in (("create:metal_bracket", IRON_I, "iron"),
+                          ("minecraft:heavy_weighted_pressure_plate", IRON_I, "iron"),
+                          ("minecraft:light_weighted_pressure_plate", GOLD_I, "gold"),
+                          ("minecraft:iron_door", IRON_I, "iron"), ("minecraft:iron_trapdoor", IRON_I, "iron"),
+                          ("minecraft:copper_door", COPPER_I, "copper"), ("minecraft:copper_trapdoor", COPPER_I, "copper")):
+    _stamp("plate_die", 1, _out, {_in: 1}, _metal)
+# Frame Die: girders, bars, ladders and scaffolding.
+_stamp("frame_die", 1, "create:metal_girder", {"#c:plates/iron": 1}, "iron", supply={AA_: 1})
+_stamp("frame_die", 1, "minecraft:iron_bars", {IRON_I: 1})
+for _mat, _in, _metal in (("andesite", AA_, "iron"), ("copper", COPPER_I, "copper"), ("brass", BRASS_I, "brass")):
+    for _part in ("bars", "ladder", "scaffolding"):
+        _stamp("frame_die", 1, "create:%s_%s" % (_mat, _part), {_in: 1}, _metal)
+# Shell Die: drawn and pressed hollow shapes.
+for _out in ("create:chute", "minecraft:bucket", "minecraft:cauldron", "minecraft:minecart"):
+    _stamp("shell_die", 2, _out, {IRON_I: 1})
+_stamp("shell_die", 2, "minecraft:hopper", {IRON_I: 1}, nonmetal={"minecraft:chest": 1})
+# Rail Die: rails.
+_stamp("rail_die", 1, "minecraft:rail", {IRON_I: 1}, nonmetal={"minecraft:stick": F(1, 16)})
+_stamp("rail_die", 1, "minecraft:powered_rail", {GOLD_I: 1}, "gold", nonmetal={"minecraft:redstone": F(1, 6)})
+_stamp("rail_die", 1, "minecraft:detector_rail", {IRON_I: 1}, nonmetal={"minecraft:stone_pressure_plate": F(1, 6)})
+_stamp("rail_die", 1, "minecraft:activator_rail", {IRON_I: 1}, nonmetal={"minecraft:redstone_torch": F(1, 6)})
 
 
 # --- ingredient helpers ----------------------------------------------------------------------------------------------
@@ -116,6 +170,8 @@ def unit_cost(part):
     total = pc.ZERO
     for key, count in part.inputs.items():
         total = total + ing_cost(key) * count
+    for key, count in part.supply.items():
+        total = total + ing_cost(key) * count
     if part.fluid:
         total = total + pc.fluid_cost(part.fluid[0], part.fluid[1])
     return total
@@ -131,8 +187,10 @@ def _measure(v, use_metal):
     return v.total() if use_metal else v.misc_total()
 
 
-def pick_batch(part, target):
-    """(k, n, ratio): the smallest batch k of unit inputs whose ratio is <= target and within 10% of it."""
+def pick_batch(part, target, max_inputs=0):
+    """(k, n, ratio): the smallest batch k of unit inputs whose ratio is <= target and within 10% of it. With
+    `max_inputs` (the machine's ingredient entry limit) only batches that fit are tried; when none is within 10% the best
+    one is used if it is at least 80% of the target (a warning says so), else the part cannot be made."""
     target = F(target)
     base = pc.baseline(part.out)
     use_metal = base.total() > 0
@@ -143,7 +201,10 @@ def pick_batch(part, target):
     assert u > 0, "%s: inputs cost nothing" % part.out
     ret = _measure(offcut_value(part), use_metal)
     best = None
-    for k in range(1, MAX_BATCH + 1):
+    units = sum(part.inputs.values())
+    limit = MAX_BATCH if not max_inputs else min(MAX_BATCH, int(max_inputs // units))
+    assert limit >= 1, "%s: one unit already has more than %d ingredient entries" % (part.out, max_inputs)
+    for k in range(1, limit + 1):
         cost = k * u - ret                    # what one run costs after the expected offcut
         if cost <= 0:
             continue
@@ -155,7 +216,8 @@ def pick_batch(part, target):
             return k, n, ratio
         if best is None or ratio > best[2]:
             best = (k, n, ratio)
-    assert best is not None, "%s: no batch makes one part" % part.out
+    assert best is not None and (not max_inputs or best[2] >= target * F(4, 5)), \
+        "%s: no batch (up to %d) makes parts at 80%% of the target, drop it" % (part.out, limit)
     print("WARNING: %s: no batch within 10%% of %s, using k=%d n=%d ratio %.3f" % (part.out, target, best[0], best[1], float(best[2])))
     return best
 
@@ -165,18 +227,48 @@ def recipe_json(machine, part, k, n):
     ingredients = []
     for key, count in part.inputs.items():
         ingredients += [ing_json(key)] * int(count * k)
-    for key, per_part in part.nonmetal.items():
-        ingredients += [ing_json(key)] * math.ceil(F(per_part) * n)
+    supply_items = {}  # stamping: the one secondary item goes in the press's supply slot, not on the belt
+    if machine.dir == "stamping":
+        for key, per_unit in part.supply.items():
+            supply_items[key] = supply_items.get(key, 0) + int(per_unit * k)
+        for key, per_part in part.nonmetal.items():
+            supply_items[key] = supply_items.get(key, 0) + math.ceil(F(per_part) * n)
+        assert len(supply_items) <= 1, "%s: a press has ONE supply slot, got %s" % (part.out, list(supply_items))
+        assert all(c <= 64 for c in supply_items.values()), "%s: supply over 64" % part.out
+        assert n <= 64, "%s: %d parts per run is over a stack" % (part.out, n)
+    else:
+        assert not part.supply, "%s: supply is for the Stamping Press" % part.out
+        for key, per_part in part.nonmetal.items():
+            ingredients += [ing_json(key)] * math.ceil(F(per_part) * n)
     results = [{"id": part.out, "count": n} if n != 1 else {"id": part.out}]
     if part.offcut:
         results.append({"id": part.offcut[0], "chance": float(part.offcut[1])})
     data = {"type": machine.type}
     data.update(part.extra)
     data["ingredients"] = ingredients
+    for key, count in supply_items.items():
+        data["supply"] = ing_json(key)
+        if count != 1:
+            data["supply_count"] = count
     if part.fluid:
         data["fluid_ingredients"] = [{"type": "neoforge:single", "fluid": part.fluid[0], "amount": int(part.fluid[1] * k)}]
     data["results"] = results
     return data
+
+
+def offcut_recipes():
+    """{path: text} of the Offcut recipes: 12 -> 1 ingot (heated compacting), 1 -> 5 mB molten (superheated mixing)."""
+    out = {}
+    for metal, (ingot, molten) in OFFCUTS.items():
+        offcut = "createevenmorerecipes:%s_offcuts" % metal
+        compact = {"type": "create:compacting", "heat_requirement": "heated",
+                   "ingredients": [{"item": offcut}] * OFFCUTS_PER_INGOT, "results": [{"id": ingot}]}
+        out[RECIPES / "compacting/fabrication" / ("%s_offcuts_to_ingot.json" % metal)] = json.dumps(compact, indent=2) + "\n"
+        if molten:
+            mix = {"type": "create:mixing", "heat_requirement": "superheated", "ingredients": [{"item": offcut}],
+                   "results": [{"id": molten, "amount": OFFCUT_MOLTEN_MB}]}
+            out[RECIPES / "mixing/fabrication" / ("%s_offcuts_to_molten.json" % metal)] = json.dumps(mix, indent=2) + "\n"
+    return out
 
 
 # --- writing ---------------------------------------------------------------------------------------------------------
@@ -186,11 +278,12 @@ def write_all():
     for machine in MACHINES:
         names = set()
         for part in machine.parts:
-            k, n, ratio = pick_batch(part, part.target or machine.target)
+            k, n, ratio = pick_batch(part, part.target or machine.target, machine.max_inputs)
             name = part.file_name()
             assert name not in names, "%s: duplicate recipe name %s" % (machine.dir, name)
             names.add(name)
             wanted[RECIPES / machine.dir / (name + ".json")] = json.dumps(recipe_json(machine, part, k, n), indent=2) + "\n"
+    wanted.update(offcut_recipes())
     changed = False
     for path, text in wanted.items():
         if not path.exists() or path.read_text() != text:
@@ -252,7 +345,7 @@ def _consumed_returned(data):
         consumed = consumed + cheapest_alt
         for kind, ident, _ in alts:
             item = ident if kind == "item" else (pc.tag_item(ident) if kind == "tag" else None)
-            if item and pc.is_part(item):
+            if item and (pc.is_part(item) or item.endswith("_offcuts")):  # Offcut returns are counted like a part's
                 has_part = True
     returned = pc.ZERO
     for item, count, chance, fl in pc.recipe_results(data):

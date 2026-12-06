@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "SPS",
+    " A "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:iron_sheet_block"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:stamping_press"
+  }
+}

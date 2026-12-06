@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:frame_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "supply": {
+    "item": "create:andesite_alloy"
+  },
+  "supply_count": 3,
+  "results": [
+    {
+      "id": "create:metal_girder",
+      "count": 11
+    },
+    {
+      "id": "createevenmorerecipes:iron_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

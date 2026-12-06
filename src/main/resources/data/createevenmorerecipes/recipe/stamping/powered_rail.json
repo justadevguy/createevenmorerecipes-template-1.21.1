@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:rail_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    }
+  ],
+  "supply": {
+    "item": "minecraft:redstone"
+  },
+  "supply_count": 2,
+  "results": [
+    {
+      "id": "minecraft:powered_rail",
+      "count": 7
+    },
+    {
+      "id": "createevenmorerecipes:gold_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

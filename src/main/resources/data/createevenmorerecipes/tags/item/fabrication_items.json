@@ -1,3 +1,13 @@
 {
-  "values": []
+  "values": [
+    "createevenmorerecipes:stamping_press",
+    "createevenmorerecipes:plate_die",
+    "createevenmorerecipes:frame_die",
+    "createevenmorerecipes:shell_die",
+    "createevenmorerecipes:rail_die",
+    "createevenmorerecipes:iron_offcuts",
+    "createevenmorerecipes:copper_offcuts",
+    "createevenmorerecipes:gold_offcuts",
+    "createevenmorerecipes:brass_offcuts"
+  ]
 }

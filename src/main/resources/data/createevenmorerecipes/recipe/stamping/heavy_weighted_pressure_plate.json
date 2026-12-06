@@ -1,0 +1,44 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:heavy_weighted_pressure_plate",
+      "count": 8
+    },
+    {
+      "id": "createevenmorerecipes:iron_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

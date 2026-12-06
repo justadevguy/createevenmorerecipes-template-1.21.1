@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:shell_die",
+  "processing_time": 2,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bucket",
+      "count": 5
+    },
+    {
+      "id": "createevenmorerecipes:iron_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_copper",
+      "amount": 5
+    }
+  ]
+}

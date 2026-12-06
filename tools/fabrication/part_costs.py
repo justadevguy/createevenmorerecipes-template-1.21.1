@@ -369,6 +369,10 @@ def recipe_inputs(data):
                 out.append(alts)
     elif "ingredient" in data:
         out.append(_entries(data["ingredient"]))
+    if "supply" in data:  # a stamping recipe's supply-slot item (counted: a metal supply costs metal)
+        alts = _entries(data["supply"])
+        alts = [(k, i, 1) for k, i, _ in alts]
+        out += [alts] * int(data.get("supply_count", 1))
     return out
 
 

@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_press/item",
+  "textures": {
+    "8": "createevenmorerecipes:block/stamping_press/side",
+    "particle": "createevenmorerecipes:block/stamping_press/side",
+    "mechanical_press_top": "createevenmorerecipes:block/stamping_press/top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/stamping_press/bottom",
+    "mechanical_press_pole": "createevenmorerecipes:block/stamping_press/pole",
+    "mechanical_press_head": "createevenmorerecipes:block/stamping_press/head"
+  }
+}

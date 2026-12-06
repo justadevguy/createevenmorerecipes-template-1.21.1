@@ -29,27 +29,32 @@ public final class Fabrication {
     /** Called from the mod constructor: loading the holders adds their blocks, items, block entities and recipe types. */
     public static void init() {
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, Display Sources, arm points. */
     public static void commonSetup() {
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         // stage hooks: one line per machine
+        com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order, after the Industry's. */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         // stage hooks: one line per machine
+        items.addAll(com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.tabItems());
         return items;
     }
 }
