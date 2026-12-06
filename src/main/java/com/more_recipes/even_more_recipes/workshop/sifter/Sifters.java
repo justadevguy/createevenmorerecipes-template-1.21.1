@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * Registration of the Kinetic Sifter and the Compressed Kinetic Sifter, their recipe type ({@code sifting}) and the four
- * meshes (String, Netting, Iron, Bronze: durability is the number of runs they last).
+ * six meshes (String, Netting, Iron, Bronze, Steel, Blazesteel: durability is the number of runs they last).
  */
 public final class Sifters {
 
@@ -36,12 +36,16 @@ public final class Sifters {
         WorkshopMachines.properties(MapColor.COLOR_BROWN));
 
     /** Uses of each mesh: one per sifted item. */
-    public static final int STRING_USES = 64, NETTING_USES = 192, IRON_USES = 768, BRONZE_USES = 2048;
+    public static final int STRING_USES = 64, NETTING_USES = 192, IRON_USES = 768, BRONZE_USES = 2048,
+        STEEL_USES = 6144, BLAZESTEEL_USES = 16384;
 
     public static final DeferredItem<Item> STRING_MESH = mesh("string_mesh", STRING_USES);
     public static final DeferredItem<Item> NETTING_MESH = mesh("netting_mesh", NETTING_USES);
     public static final DeferredItem<Item> IRON_MESH = mesh("iron_mesh", IRON_USES);
     public static final DeferredItem<Item> BRONZE_MESH = mesh("bronze_mesh", BRONZE_USES);
+    public static final DeferredItem<Item> STEEL_MESH = mesh("steel_mesh", STEEL_USES);
+    public static final DeferredItem<Item> BLAZESTEEL_MESH = CreateEvenMoreRecipes.ITEMS.registerItem("blazesteel_mesh",
+        Item::new, new Item.Properties().durability(BLAZESTEEL_USES).fireResistant());
 
     /** Every mesh (also for other mods' meshes: add them here). */
     public static final TagKey<Item> MESHES = TagKey.create(Registries.ITEM,
@@ -74,6 +78,6 @@ public final class Sifters {
 
     public static List<ItemStack> tabItems() {
         return List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
-            IRON_MESH.toStack(), BRONZE_MESH.toStack());
+            IRON_MESH.toStack(), BRONZE_MESH.toStack(), STEEL_MESH.toStack(), BLAZESTEEL_MESH.toStack());
     }
 }

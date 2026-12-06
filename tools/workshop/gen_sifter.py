@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Kinetic Sifter and Compressed Kinetic Sifter models, their textures and the four mesh item textures.
+"""Generates the Kinetic Sifter and Compressed Kinetic Sifter models, their textures and the six mesh item textures (String, Netting, Iron, Bronze, Steel, Blazesteel) and the Steel Wire icon.
 
 Usage (from the repo root): python3 tools/workshop/gen_sifter.py
 
@@ -8,7 +8,7 @@ tray, four spruce posts and a top rim), sieve.json the partial that spins with t
 mesh tray with a rim and a hub), item.json both together. The Compressed models are children that swap in the textures
 written to textures/block/compressed_kinetic_sifter/ (dark copper casing, bronze frame and mesh). The base sifter uses
 Create's andesite casing and vanilla spruce; only the woven tray texture (textures/block/kinetic_sifter/mesh.png) is
-drawn. Items (textures/item/): the four meshes, a wooden/metal frame around a woven grid.
+drawn. Items (textures/item/): the six meshes, steel_wire, a wooden/metal frame around a woven grid.
 """
 
 import sys
@@ -115,6 +115,36 @@ def item_mesh(name, frame_colour, frame_dark, wire, wire_dark):
     save_texture("item/" + name, img)
 
 
+def item_wire(name, light, dark):
+    """A 16x16 bundle of wire: a diagonal band of tight turns (alternating light and dark bands) with loose ends."""
+    from PIL import Image
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    edge = tuple(max(0, c - 70) for c in dark)
+    for y in range(16):
+        for x in range(16):
+            d = x + y - 15           # distance from the anti-diagonal
+            along = x - y            # position along the band
+            if abs(along) > 11:
+                continue
+            if abs(d) <= 1:
+                px[x, y] = (light if (along // 2) % 2 == 0 else dark) + (255,)
+            elif abs(d) == 2:
+                px[x, y] = edge + (255,)
+    # Loose ends sticking out of both tips.
+    for x, y, colour in ((2, 12, light), (1, 13, dark), (13, 2, light), (14, 1, dark)):
+        px[x, y] = colour + (255,)
+    save_texture("item/" + name, img)
+
+
+def write_item_model(name):
+    import json
+    from workshop_common import MODELS
+    out = MODELS / "item" / (name + ".json")
+    out.write_text(json.dumps({"parent": "minecraft:item/generated",
+                               "textures": {"layer0": "%s:item/%s" % (MOD, name)}}, indent=2) + "\n")
+
+
 def main():
     frame_keys = ("casing", "frame")
     sieve_keys = ("axis", "axis_top", "mesh", "frame", "casing")
@@ -138,7 +168,13 @@ def main():
     item_mesh("netting_mesh", wood, wood_dark, (206, 176, 120), (150, 122, 78))
     item_mesh("iron_mesh", (150, 150, 156), (96, 96, 104), (216, 216, 222), (140, 140, 148))
     item_mesh("bronze_mesh", (176, 100, 36), (112, 62, 20), (232, 170, 90), (160, 96, 34))
-    print("Wrote the Kinetic Sifter models, textures and the four mesh item textures.")
+    # Sifter metals update: Steel (blue-grey wire, grey frame), Blazesteel (hot orange-red wire, dark frame), Steel Wire.
+    item_mesh("steel_mesh", (122, 132, 148), (62, 70, 84), (206, 216, 230), (118, 130, 148))
+    item_mesh("blazesteel_mesh", (58, 38, 34), (30, 18, 16), (255, 128, 40), (190, 52, 22))
+    item_wire("steel_wire", (206, 216, 230), (96, 108, 126))
+    for name in ("steel_mesh", "blazesteel_mesh", "steel_wire"):
+        write_item_model(name)
+    print("Wrote the Kinetic Sifter models, textures and the six mesh item textures, plus the Steel Wire icon.")
 
 
 if __name__ == "__main__":

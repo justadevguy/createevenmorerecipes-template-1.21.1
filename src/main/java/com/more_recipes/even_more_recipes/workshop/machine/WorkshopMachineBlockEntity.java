@@ -236,6 +236,15 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return compressed ? SPEED_MULTIPLIER : 1;
     }
 
+    /**
+     * Whether the machine looks for the best matching recipe again whenever an input changed, even while the current
+     * recipe still matches (default false: the current recipe is kept until it stops matching). A machine whose recipes
+     * have priorities (the Sifter's wet recipes) turns this on.
+     */
+    protected boolean rechecksOnInputChange() {
+        return false;
+    }
+
     /** Called on the server after a cycle completed {@code runs} runs (advancements, sounds). */
     protected void onRunsCompleted(R recipe, int runs) {}
 
@@ -359,7 +368,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The recipe the inputs hold one run of; searched again only when an input changed. */
     private @Nullable R activeRecipe() {
-        if (currentRecipe != null && matches(currentRecipe))
+        if (currentRecipe != null && matches(currentRecipe) && !(inputsChanged && rechecksOnInputChange()))
             return currentRecipe;
         if (!inputsChanged && currentRecipe == null)
             return null;

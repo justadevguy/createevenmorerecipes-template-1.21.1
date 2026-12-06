@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_wire",
+      "count": 4
+    }
+  ],
+  "processing_time": 3
+}
