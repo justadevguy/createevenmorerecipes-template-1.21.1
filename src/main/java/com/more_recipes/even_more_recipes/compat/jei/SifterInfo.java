@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
+import com.more_recipes.even_more_recipes.workshop.trip_hammer.TripHammers;
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
@@ -19,9 +20,12 @@ final class SifterInfo {
 
     static void register(IRecipeRegistration registration) {
         registration.addItemStackInfo(List.of(Sifters.SIFTER.stack(), Sifters.COMPRESSED_SIFTER.stack()),
-            Component.translatable(KEY + "sifter"), Component.translatable(KEY + "sifter_loot"));
+            Component.translatable(KEY + "sifter"), Component.translatable(KEY + "sifter_loot"),
+            Component.translatable(KEY + "sifter_wet"));
         registration.addItemStackInfo(List.<ItemStack>of(Sifters.STRING_MESH.toStack(), Sifters.NETTING_MESH.toStack(),
             Sifters.IRON_MESH.toStack(), Sifters.BRONZE_MESH.toStack()), Component.translatable(KEY + "sifter_meshes"));
+        registration.addItemStackInfo(List.<ItemStack>of(Sifters.STEEL_MESH.toStack(), Sifters.BLAZESTEEL_MESH.toStack(),
+            TripHammers.STEEL_WIRE.toStack()), Component.translatable(KEY + "sifter_meshes_metal"));
     }
 
     private SifterInfo() {}

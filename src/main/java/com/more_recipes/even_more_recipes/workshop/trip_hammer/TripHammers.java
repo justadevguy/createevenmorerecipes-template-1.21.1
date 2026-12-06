@@ -70,6 +70,8 @@ public final class TripHammers {
     public static final DeferredItem<Item> IRON_GEAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("iron_gear");
     public static final DeferredItem<Item> BRONZE_GEAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("bronze_gear");
     public static final DeferredItem<Item> STEEL_GEAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("steel_gear");
+    /** Wire for the Steel and Blazesteel sifter meshes (hammered from a Steel Sheet). */
+    public static final DeferredItem<Item> STEEL_WIRE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("steel_wire");
 
     /** Stress impact per RPM: the Mechanical Press's. */
     public static final double STRESS_IMPACT = 8;
@@ -121,6 +123,6 @@ public final class TripHammers {
     public static List<ItemStack> tabItems() {
         return List.of(TRIP_ANVIL_ITEM.toStack(), TRIP_HAMMER_ITEM.toStack(), IRON_ROD.toStack(), BRONZE_ROD.toStack(),
             STEEL_ROD.toStack(), IRON_NAILS.toStack(), BRONZE_RIVETS.toStack(), IRON_GEAR.toStack(),
-            BRONZE_GEAR.toStack(), STEEL_GEAR.toStack());
+            BRONZE_GEAR.toStack(), STEEL_GEAR.toStack(), STEEL_WIRE.toStack());
     }
 }

@@ -11,11 +11,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
  * Kinetic Sifter and Compressed Kinetic Sifter (see {@link SifterBlockEntity}). On top of the machine base: a click
- * with a mesh puts it in the mesh slot (swapping a worn one out), a click with material tops up the input, and an
- * empty sneaking hand takes the mesh back.
+ * with a mesh puts it in the mesh slot (swapping a worn one out), a click with material tops up the input, a click with
+ * a filled fluid container (a water bucket) fills the tank, and an empty sneaking hand takes the mesh back.
  */
 public class SifterBlock extends WorkshopMachineBlock<SifterBlockEntity> {
 
@@ -46,8 +47,15 @@ public class SifterBlock extends WorkshopMachineBlock<SifterBlockEntity> {
                 sifter.giveMeshTo(player);
             return ItemInteractionResult.SUCCESS;
         }
-        if (!sifter.accepts(stack))
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!sifter.accepts(stack)) {
+            // A bucket or other fluid container: pour its fluid into the tank (wet sifting takes water).
+            if (stack.getCapability(Capabilities.FluidHandler.ITEM) == null)
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (level.isClientSide)
+                return ItemInteractionResult.SUCCESS;
+            return sifter.fillFrom(player, hand) ? ItemInteractionResult.SUCCESS
+                : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!level.isClientSide)
             sifter.insertFrom(player, hand);
         return ItemInteractionResult.SUCCESS;

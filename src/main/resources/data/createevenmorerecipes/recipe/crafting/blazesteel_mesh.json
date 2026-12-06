@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "WBW",
+    "FWF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:rods/blazesteel"
+    },
+    "W": {
+      "item": "createevenmorerecipes:steel_wire"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:blazesteel_mesh"
+  }
+}

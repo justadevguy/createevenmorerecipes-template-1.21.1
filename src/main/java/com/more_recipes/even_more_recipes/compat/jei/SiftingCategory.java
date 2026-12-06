@@ -5,28 +5,34 @@ import java.util.List;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
+import com.more_recipes.even_more_recipes.workshop.sifter.SiftingParams;
 import com.more_recipes.even_more_recipes.workshop.sifter.SiftingRecipe;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.createmod.catnip.gui.element.GuiGameElement;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /**
- * JEI page for sifting: the material and the mesh on the left, an arrow over the Kinetic Sifter, the results (with their
- * chances) in a grid on the right. One page per material and mesh: better meshes are faster and luckier.
+ * JEI page for sifting: the material, the fluid of a wet recipe (if any) and the mesh on the left, an arrow over the
+ * Kinetic Sifter, the results (with their chances) in a grid on the right, then the tag results (every item of the tag
+ * in one cycling slot, only for tags that have items). One page per material and mesh: better meshes are faster and
+ * luckier. The grid has 6 columns and room for 24 outputs.
  */
 @ParametersAreNonnullByDefault
 public class SiftingCategory extends CreateRecipeCategory<SiftingRecipe> {
 
-    private static final int COLUMNS = 5;
+    private static final int COLUMNS = 6;
 
     public SiftingCategory(Info<SiftingRecipe> info) {
         super(info);
@@ -39,15 +45,18 @@ public class SiftingCategory extends CreateRecipeCategory<SiftingRecipe> {
             .catalyst(Sifters.SIFTER.block()::get)
             .catalyst(Sifters.COMPRESSED_SIFTER.block()::get)
             .itemIcon(Sifters.SIFTER.block().get())
-            .emptyBackground(190, 96)
+            .emptyBackground(204, 96)
             .build(WorkshopJEI.id("sifting"), SiftingCategory::new);
     }
 
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, SiftingRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 6, 18)
+        boolean wet = recipe.isWet();
+        builder.addSlot(RecipeIngredientRole.INPUT, 6, wet ? 12 : 18)
             .setBackground(getRenderedSlot(), -1, -1)
             .addIngredients(recipe.material());
+        if (wet)
+            addFluidSlot(builder, 6, 33, recipe.getFluidIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.CATALYST, 6, 54)
             .setBackground(getRenderedSlot(), -1, -1)
             .addIngredients(recipe.mesh())
@@ -60,6 +69,26 @@ public class SiftingCategory extends CreateRecipeCategory<SiftingRecipe> {
                 .setBackground(getRenderedSlot(output), -1, -1)
                 .addItemStack(output.getStack())
                 .addRichTooltipCallback(addStochasticTooltip(output));
+        }
+
+        int slot = items.size();
+        for (SiftingParams.TagResult tagResult : recipe.tagResults()) {
+            List<ItemStack> stacks = SiftingRecipe.tagItems(tagResult.tag()).stream()
+                .map(item -> new ItemStack(item, tagResult.count())).toList();
+            if (stacks.isEmpty())
+                continue;
+            float chance = tagResult.chance();
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 88 + (slot % COLUMNS) * 19, 8 + (slot / COLUMNS) * 19)
+                .setBackground(getRenderedSlot(chance), -1, -1)
+                .addItemStacks(stacks)
+                .addRichTooltipCallback((view, tooltip) -> {
+                    if (chance != 1)
+                        tooltip.add(CreateLang.translateDirect("recipe.processing.chance",
+                            chance < 0.01 ? "<1" : (int) (chance * 100)).withStyle(ChatFormatting.GOLD));
+                    tooltip.add(Component.translatable("createevenmorerecipes.sifter.jei_tag",
+                        "#" + tagResult.tag().location()).withStyle(ChatFormatting.GRAY));
+                });
+            slot++;
         }
     }
 
