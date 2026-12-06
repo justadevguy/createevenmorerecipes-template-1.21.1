@@ -35,6 +35,8 @@ public final class FabricationDisplaySources {
     /** In {@code commonSetup}'s {@code enqueueWork}. */
     public static void commonSetup() {
         bindStampingPress(StampingPresses.STAMPING_PRESS.get());
+        bindStampingPress(com.more_recipes.even_more_recipes.fabrication.stamping.StampingTiers.PARALLEL_STAMPING_PRESS.get());
+        bindStampingPress(com.more_recipes.even_more_recipes.fabrication.stamping.StampingTiers.ROUTED_STAMPING_PRESS.get());
         DisplaySource.BY_BLOCK.add(Extruders.EXTRUDER.block().get(), MACHINE.get());
         DisplaySource.BY_BLOCK.add(GearHobbers.HOBBER.block().get(), MACHINE.get());
         DisplaySource.BY_BLOCK.add(DieCasters.DIE_CASTER.block().get(), MACHINE.get());
