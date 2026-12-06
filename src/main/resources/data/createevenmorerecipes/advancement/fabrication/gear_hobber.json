@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gear_hobber"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fabrication.gear_hobber.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fabrication.gear_hobber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fabrication/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:gear_hobber"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_hob"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fabrication.worn_hob.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fabrication.worn_hob.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fabrication/gear_hobber",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -8,6 +8,8 @@
     "createevenmorerecipes:iron_offcuts",
     "createevenmorerecipes:copper_offcuts",
     "createevenmorerecipes:gold_offcuts",
-    "createevenmorerecipes:brass_offcuts"
+    "createevenmorerecipes:brass_offcuts",
+    "createevenmorerecipes:gear_hobber",
+    "#createevenmorerecipes:hobs"
   ]
 }

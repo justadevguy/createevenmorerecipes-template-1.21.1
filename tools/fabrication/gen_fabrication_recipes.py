@@ -149,6 +149,37 @@ _stamp("rail_die", 1, "minecraft:detector_rail", {IRON_I: 1}, nonmetal={"minecra
 _stamp("rail_die", 1, "minecraft:activator_rail", {IRON_I: 1}, nonmetal={"minecraft:redstone_torch": F(1, 6)})
 
 
+# --- Gear Hobber (Steel, stage 4) ------------------------------------------------------------------------------------
+# Inputs are the crafting inputs of each part (shafts + planks for cogs, a casing + cogwheels for boxes). The Hob is not an
+# ingredient. `processing_time` is in ticks at 16 RPM (half with Coolant).
+_SHAFT, _COG, _ACASE, _SCASE = "create:shaft", "create:cogwheel", "create:andesite_casing", "createevenmorerecipes:steel_casing"
+_PLANKS, _REDSTONE = "#minecraft:planks", "minecraft:redstone"
+
+
+def _hob(out, inputs, nonmetal=None, time=100, **kw):
+    return Part(out=out, inputs=inputs, nonmetal=nonmetal or {}, extra={"processing_time": time}, **kw)
+
+
+HOBBING.parts += [
+    _hob("create:cogwheel", {_SHAFT: 1}, {_PLANKS: 1}, time=60),
+    _hob("create:large_cogwheel", {_COG: 1}, {_PLANKS: 1}, time=80),  # the "from a cogwheel" crafting route
+    _hob("create:gearbox", {_ACASE: 1, _COG: 4}, time=120),
+    _hob("create:vertical_gearbox", {_ACASE: 1, _COG: 4}, time=120),
+    _hob("create:clutch", {_ACASE: 1, _SHAFT: 1}, {_REDSTONE: 1}),
+    _hob("create:gearshift", {_ACASE: 1, _COG: 1}, {_REDSTONE: 1}),
+    _hob("create:encased_chain_drive", {_ACASE: 1, "minecraft:iron_nugget": 3}),
+    _hob("create:adjustable_chain_gearshift", {"create:encased_chain_drive": 1, "create:electron_tube": 1}),
+    _hob("createevenmorerecipes:iron_gear", {"#c:plates/iron": 2}, time=80),
+    _hob("createevenmorerecipes:bronze_gear", {"#c:plates/bronze": 2}, time=80),
+    _hob("createevenmorerecipes:steel_gear", {"#c:plates/steel": 2}, time=80),
+    _hob("createevenmorerecipes:steel_encased_shaft", {_SHAFT: 1, _SCASE: 1}),
+    _hob("createevenmorerecipes:steel_encased_cogwheel", {_COG: 1, _SCASE: 1}),
+    _hob("createevenmorerecipes:steel_encased_large_cogwheel", {"create:large_cogwheel": 1, _SCASE: 1}),
+    _hob("minecraft:clock", {"minecraft:gold_ingot": 4}, {_REDSTONE: 1}),
+    _hob("minecraft:compass", {"minecraft:iron_ingot": 4}, {_REDSTONE: 1}),
+]
+
+
 # --- ingredient helpers ----------------------------------------------------------------------------------------------
 def ing_json(key):
     return {"tag": key[1:]} if key.startswith("#") else {"item": key}

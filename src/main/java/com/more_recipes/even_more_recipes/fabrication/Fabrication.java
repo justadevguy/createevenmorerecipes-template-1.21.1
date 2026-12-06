@@ -30,6 +30,7 @@ public final class Fabrication {
     public static void init() {
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.init();
+        com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -43,11 +44,13 @@ public final class Fabrication {
     public static void commonSetup() {
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.commonSetup();
+        com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order, after the Industry's. */
@@ -55,6 +58,7 @@ public final class Fabrication {
         List<ItemStack> items = new ArrayList<>();
         // stage hooks: one line per machine
         items.addAll(com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fabrication.hobber.GearHobbers.tabItems());
         return items;
     }
 }

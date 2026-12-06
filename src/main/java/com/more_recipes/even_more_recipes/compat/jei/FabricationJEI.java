@@ -21,12 +21,14 @@ public final class FabricationJEI {
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // stage hooks: one line per machine (a category per recipe type)
         categories.add(StampingCategory.create());
+        categories.add(HobbingCategory.create());
     }
 
     /** Info pages and extra recipes. */
     static void registerRecipes(IRecipeRegistration registration) {
         // stage hooks: one line per machine (info pages; the Part Yields category in the last stage)
         StampingInfo.register(registration);
+        HobberInfo.register(registration);
     }
 
     /** Fabrication machines as catalysts on Create's own pages. */
