@@ -53,6 +53,7 @@ public final class FrontierJEI {
         // FR7 Pot Still
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
+        SprinklerInfo.register(registration);
         // FR10 Galvanizing Vat
         // FR11 Galvanized Casing and Decor
         // FR13 Brass Crafting Bench
