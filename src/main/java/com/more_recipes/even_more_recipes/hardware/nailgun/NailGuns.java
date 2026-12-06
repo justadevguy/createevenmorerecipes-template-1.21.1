@@ -30,7 +30,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Nail Gun, Rivet Gun and Bolt Driver: hand tools that glue blocks together with Create's Super Glue, paid in
  * fasteners. Geometry and payment live here; {@link NailGunItem} is the item and the client outline is in
- * {@code client/NailGunClient}. See {@code guide/systems/hardware-notes/nail_guns.md}.
+ * {@code client/NailGunClient}. See {@code guide/systems/hardware.md}.
  */
 public final class NailGuns {
 

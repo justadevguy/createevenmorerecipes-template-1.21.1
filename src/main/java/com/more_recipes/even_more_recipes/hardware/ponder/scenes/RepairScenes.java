@@ -29,7 +29,7 @@ import net.minecraft.world.item.Items;
  * The Hardware update's repair scene (Dies, Hobs and Meshes at the Trip Anvil). Structure:
  * {@code tools/ponder/hardware_repairs.py} ({@code ponder/hardware/repairs.nbt}); text: inline literals numbered by
  * {@code tools/gen_ponder_lang.py}. The Trip Hammer's strokes are started by hand, as in the Workshop's own scene.
- * The repair table in the text is {@code HardwareRepairs} (and {@code guide/systems/hardware-notes/repairs.md}).
+ * The repair table in the text is {@code HardwareRepairs} (and {@code guide/systems/hardware.md}).
  */
 public final class RepairScenes {
 

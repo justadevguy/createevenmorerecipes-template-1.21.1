@@ -25,7 +25,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /**
  * Coil Winder machines (the Coil Winder tiers: wire and spring coiling): the Coil Winder and the Compressed Coil Winder
  * and the recipe type {@code coiling}. Layout, stress and speed constants live here so the Parallel and Routed tiers
- * can reuse {@link CoilWinderBlockEntity}. See {@code guide/systems/hardware-notes/coil_winder.md}.
+ * can reuse {@link CoilWinderBlockEntity}. See {@code guide/systems/hardware.md}.
  */
 public final class CoilWinders {
 

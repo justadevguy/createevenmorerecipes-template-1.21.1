@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Which material repairs which tool at the Trip Anvil. {@code HammerHeads} asks {@code Item.isValidRepairItem}, and the
  * dies, hobs and meshes override it to call {@link #isRepairMaterial} first. Each strike uses one material and restores
- * a quarter of max durability (see {@code guide/systems/hardware-notes/repairs.md}).
+ * a quarter of max durability (see {@code guide/systems/hardware.md}).
  */
 public final class HardwareRepairs {
 
