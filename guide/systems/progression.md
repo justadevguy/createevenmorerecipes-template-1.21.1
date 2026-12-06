@@ -14,6 +14,8 @@ The entry point is the Workshop update, built on one shared machine base. Advanc
 - **Coke Oven**, then Coke and Treated Wood.
 - **Stamping Press** (Fabrication, Iron tier): Iron Sheets, a Mechanical Press and an Andesite Casing; stamps bars, plates, doors, rails and hollow parts at about 1.4x the yield of crafting, with four swappable Dies. No mechanism is needed. Advancement root: `fabrication/root`.
 
+- **Hardware parts** (Hardware update, advancement root `hardware/root`): Iron Nails and Iron Gears are hand-craftable, and the Trip Hammer makes Rods, Wire, Springs, Bolts, Bushings, Ball Bearings and Brass Gears from sheets and ingots. Andesite-tier Workshop machines now need Iron Nails or Iron Gears, and Bronze-tier ones Bronze Bushings (the Trip Hammer itself is exempt). Part storage blocks (kegs, spools, rod bundles, crates), the **Nail Guns** (Nail Gun with Iron Nails, then the Rivet Gun with Bronze Bushings, then the Bolt Driver with Steel Ball Bearings) and the first **Machine Upgrades** (Bronze Bearing Kit, Spring Loader) come with them, and optional "hardware" crafting alternatives at about 1.5x yield for Create and vanilla blocks. See `guide/systems/hardware.md`.
+
 The **Fan Extension** is also early. Its types are Sweetening, Growing, Sanding and Melting, under `fan/root`.
 
 **Ore refining** starts here as well. Metals run Ore → Dust → Flotation Concentrate → Slurry → Ingot. Bronze is iron plus copper in a heated Mechanical Mixer; there is no tin. The **Flotation Cell** has its own advancement (`refinery/flotation_cell`).
@@ -25,6 +27,7 @@ The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechani
 - The Lava Heater, the Burner Controller, the Boiler Monitor and the Thermal Fan Extension.
 - The Bronze tier of tanks, pumps and steam engines.
 - The **Extruder** (Fabrication, Bronze tier): shafts, rods, pipes, nails and chains at about 2x crafting. It needs a Heated burner below it, and Plant Oil or Gear Oil lubricates it.
+- The **Coil Winder** (Hardware, Bronze tier: Thermal Mechanism, Copper Casing, Bronze Gears and Bushings): wire and springs at 2x. Its Compressed tier takes Steel; the Parallel Coil Winder (three Coil Winders + a Parallel Mechanism) and the Routed one follow the Parallel and Logistics Mechanisms (stage 3).
 - Steel, and later the Blazesteel gate.
 
 Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the Extreme Blaze Burner and the Steel Canister each contain one. The rule is in `guide/systems/thermal.md`.
@@ -33,12 +36,14 @@ Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the E
 
 - **Logistics Mechanism**, made by sequenced assembly from a Precision Mechanism. It opens the Logistics Node and Logistics Filter, the Compressed Packager and Compressed Frogport, and the Advanced Factory Gauge.
 - **Parallel Mechanism**, made on a Logistics Mechanism. It opens the Parallel Press, Mixer and Deployer, which each work three lanes. Routed machines come after it, then Compressed Parallel.
+- Hardware parts replace some inputs here: Logistics Node and Filter need Copper Wire, the Advanced Display and Redstone Links Gold Wire. The Mechanisms get cheaper Hardware routes once the parts are made by machine.
 - Advanced logistics: Advanced Display Link, Advanced Redstone Link, Advanced Mechanical Arm and Advanced Redstone Requester, plus the Portable Stock Ticker.
 
 ## Stage 4: Kinetic tier (power grid)
 
 The **Kinetic Mechanism** is built on a Parallel Mechanism. It needs Steel Sheet and **Gear Oil**, a heated slurry made from seeds, coal and water. The line covers:
 
+- Steel parts (Steel Springs, Steel Ball Bearings, Brass Gears) are required by the Clockwork Spring, Overload Breaker, Steel Bearing and Gantry and Ratio Gearbox. The Steel Bearing Kit, Steel and Hardened Gearsets and the Advanced Spring Loader are the later **Machine Upgrades**.
 - Steel Drill, Piston, Saw, Harvester and Plough. The Treadwheel and Steel Sail come from the Combustion Engine.
 - Accumulator, Backup Power, Clockwork Spring, Ratio Gearbox and Overload Breaker.
 - The Monitor, then Goggles, then the Power Grid.
@@ -80,6 +85,7 @@ Steel is made in a superheated mixer. The Industry update adds:
 
 ## Caveats
 
+- The Hardware update (Coil Winders, Machine Upgrades, Nail Guns, repairs, storage blocks, hardware recipes, Ponder scenes) has not been checked in game.
 - The Fabrication machines (models, Ponder scenes, JEI layout) have not been checked in game.
 - The Industry tier has not been checked in game. Its visuals and behaviour may still need fixes.
 - The advancement names here come from the advancement tree, not from a playthrough.
