@@ -1,6 +1,9 @@
 package com.more_recipes.even_more_recipes.frontier.ponder.scenes;
 
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.funnelIn;
+import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.ginData;
+import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.horse;
+import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.horseGear;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.funnelOut;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.input;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.item;
@@ -16,9 +19,13 @@ import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.Andesite
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.output;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.setInputFluid;
 import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.setTank;
+import static com.more_recipes.even_more_recipes.frontier.ponder.scenes.AndesiteSceneKit.walkCircle;
 import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import com.more_recipes.even_more_recipes.frontier.FrontierFluids;
+import com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGinBlockEntity;
 import com.more_recipes.even_more_recipes.frontier.jaw_crusher.JawCrushers;
 import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilnBlockEntity;
 import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilns;
@@ -38,6 +45,8 @@ import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
@@ -45,15 +54,17 @@ import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * The Frontier update's Andesite tier: Andesite Mechanism, Jaw Crusher, Debarker, Tanning Vat, Pottery Kiln scenes
- * (Horse Gin's comes later). Structures: {@code tools/ponder/frontier_andesite.py}
+ * The Frontier update's Andesite tier: Andesite Mechanism, Jaw Crusher, Debarker, Tanning Vat, Pottery Kiln and Horse Gin
+ * scenes. Structures: {@code tools/ponder/frontier_andesite.py}
  * ({@code assets/createevenmorerecipes/ponder/frontier/<name>.nbt}); text: inline literals numbered by
  * {@code tools/gen_ponder_lang.py}. Ponder runs no server logic, so every machine is scripted by hand through
  * {@link AndesiteSceneKit}. The numbers quoted come from {@code guide/systems/frontier.md} (FR1 to FR4) and the
@@ -78,6 +89,8 @@ public final class AndesiteScenes {
             .addStoryBoard("frontier/tanning_vat", AndesiteScenes::tanningVat, tag);
         helper.forComponents(id("pottery_kiln"), id("compressed_pottery_kiln"))
             .addStoryBoard("frontier/pottery_kiln", AndesiteScenes::potteryKiln, tag);
+        helper.forComponents(id("horse_gin"))
+            .addStoryBoard("frontier/horse_gin", AndesiteScenes::horseGin, tag);
     }
 
     // ---- Andesite Mechanism ----------------------------------------------------------------------------------------
@@ -628,6 +641,154 @@ public final class AndesiteScenes {
             .pointAt(util.vector().blockSurface(kilnPos, Direction.NORTH))
             .text("The Compressed Pottery Kiln fires twice as fast, up to 32 items per cycle, and up to 6 times as fast with a Bellows. It has 18 output slots, a 16,000 mB fuel tank and an 8,000 mB output tank.");
         scene.idle(150);
+        scene.markAsFinished();
+    }
+
+    // ---- Horse Gin -------------------------------------------------------------------------------------------------
+
+    /**
+     * Ponder has no server (the gin never steers anything) and no entity lookup by id (so the gin's rope, drawn from
+     * the animal found by id, does not show), so the horse is walked round by hand and the gin's synced data is
+     * written through {@link AndesiteSceneKit#ginData}. Numbers: {@code HorseGinBlockEntity} (8 RPM, 12 with Golden
+     * Horse Armor, capacity 128 su per RPM for a horse times the harness multiplier, circle of 3 blocks, 1.5 block
+     * tolerance, 1 second of grace, 8 block release range, 600 tick lost timer).
+     */
+    public static void horseGin(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("frontier/horse_gin", "Turning a Horse Gin with an Animal");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos ginPos = util.grid().at(4, 1, 4);
+        Selection gin = util.select().position(ginPos);
+        Selection shafts = util.select().fromTo(4, 2, 4, 4, 3, 4);
+        Selection kinetics = util.select().fromTo(4, 1, 4, 4, 3, 4);
+        // The circle is 3 blocks around the middle of the gin; the plate's surface is at y = 1.
+        Vec3 center = new Vec3(4.5, 1, 4.5);
+        double radius = HorseGinBlockEntity.RADIUS;
+        // 8 RPM turn the shaft 2.4 degrees a tick, 12 RPM 3.6.
+        double slow = 8 * 0.3;
+        double fast = 12 * 0.3;
+        ItemStack lead = new ItemStack(Items.LEAD);
+        AtomicInteger id = new AtomicInteger(-1);
+
+        scene.idle(5);
+        scene.world().showSection(gin, Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(shafts, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(ginPos))
+            .text("The Horse Gin is a generator that an animal turns by walking round it, long before any engine. Its shaft comes out of the top and the bottom.");
+        scene.idle(120);
+
+        // Harnessing.
+        ElementLink<EntityElement> horse = horse(scene, new Vec3(7.5, 1, 4.5), 0, false, id);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(ginPos), Pointing.DOWN, 50).rightClick()
+            .withItem(lead);
+        scene.idle(15);
+        ginData(scene, ginPos, id, false, ItemStack.EMPTY);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(ginPos))
+            .text("Lead an adult land animal to the gin and use the Lead on it. The animal's own leash is swapped for a rope to the gin, and the Lead comes back when you take it off. Babies, hostile mobs, swimmers, fliers and sitting pets are refused, and a gin holds one animal.");
+        scene.idle(140);
+
+        // Walking.
+        double deg = 0;
+        scene.world().setKineticSpeed(kinetics, 8);
+        scene.effects().rotationSpeedIndicator(ginPos.above());
+        ginData(scene, ginPos, id, true, ItemStack.EMPTY);
+        Vec3 ringStart = new Vec3(center.x + radius, 1.04, center.z);
+        Vec3 previous = ringStart;
+        for (int i = 1; i <= 24; i++) {
+            double rad = Math.toRadians(-15.0 * i);
+            Vec3 next = new Vec3(center.x + radius * Math.cos(rad), 1.04, center.z + radius * Math.sin(rad));
+            scene.overlay().showLine(PonderPalette.GREEN, previous, next, 150);
+            previous = next;
+        }
+        scene.overlay().showText(150)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(ginPos))
+            .text("The animal is steered round a circle of 3 blocks around the gin. While it keeps walking within 1.5 blocks of that circle, the gin turns at 8 RPM.");
+        deg = walkCircle(scene, horse, center, radius, deg, slow, 150);
+
+        // Size classes.
+        scene.overlay().showText(160)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(ginPos))
+            .text("The animal's size sets the stress capacity per RPM: 16 su for small ones (chickens, rabbits, wolves, cats), 64 for medium (pigs, sheep) and 128 for large (cows, horses). A Horse gives 128 x 8 RPM = 1,024 su.");
+        deg = walkCircle(scene, horse, center, radius, deg, slow, 160);
+
+        // Saddle and armour.
+        scene.overlay().showControls(util.vector().topOf(ginPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Items.SADDLE));
+        horseGear(scene, horse, true, ItemStack.EMPTY);
+        ginData(scene, ginPos, id, true, new ItemStack(Items.SADDLE));
+        scene.overlay().showText(170)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(ginPos))
+            .text("Use a Saddle or Horse Armor on the gin to put it in the harness slot. Saddle and Leather Horse Armor add 25%% (1,280 su for a Horse), Iron adds 50%% (1,536 su). Using another harness item swaps it, and sneaking with an empty hand takes it out.");
+        deg = walkCircle(scene, horse, center, radius, deg, slow, 170);
+
+        scene.overlay().showControls(util.vector().topOf(ginPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Items.GOLDEN_HORSE_ARMOR));
+        horseGear(scene, horse, true, new ItemStack(Items.GOLDEN_HORSE_ARMOR));
+        ginData(scene, ginPos, id, true, new ItemStack(Items.GOLDEN_HORSE_ARMOR));
+        scene.world().setKineticSpeed(kinetics, 12);
+        scene.overlay().showText(170)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(ginPos))
+            .text("Golden Horse Armor adds 50%% and also speeds the gin up to 12 RPM: 192 su per RPM, 2,304 su for a Horse.");
+        deg = walkCircle(scene, horse, center, radius, deg, fast, 170);
+
+        scene.overlay().showControls(util.vector().topOf(ginPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Items.DIAMOND_HORSE_ARMOR));
+        horseGear(scene, horse, true, new ItemStack(Items.DIAMOND_HORSE_ARMOR));
+        ginData(scene, ginPos, id, true, new ItemStack(Items.DIAMOND_HORSE_ARMOR));
+        scene.world().setKineticSpeed(kinetics, 8);
+        scene.overlay().showText(170)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(ginPos))
+            .text("Diamond Horse Armor doubles the capacity at 8 RPM: 256 su per RPM, 2,048 su for a Horse, the biggest boost to the capacity.");
+        deg = walkCircle(scene, horse, center, radius, deg, slow, 170);
+
+        // Stopping.
+        ginData(scene, ginPos, id, true, new ItemStack(Items.DIAMOND_HORSE_ARMOR));
+        scene.overlay().showText(160)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(ginPos))
+            .text("The gin only turns while the animal walks the circle. If it stands still or wanders off the circle, the gin keeps turning for 1 second and then stops.");
+        scene.idle(30);
+        scene.world().setKineticSpeed(kinetics, 0);
+        ginData(scene, ginPos, id, false, new ItemStack(Items.DIAMOND_HORSE_ARMOR));
+        scene.idle(140);
+
+        scene.overlay().showControls(util.vector().topOf(ginPos), Pointing.DOWN, 50).rightClick().whileSneaking();
+        scene.idle(15);
+        scene.world().modifyEntity(horse, Entity::discard);
+        ginData(scene, ginPos, null, false, new ItemStack(Items.DIAMOND_HORSE_ARMOR));
+        scene.overlay().showText(160)
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(ginPos))
+            .text("Sneak with an empty hand to take the animal back and get the Lead (sneak again for the harness item). The animal is also let go, and a Lead drops, if it dies, is ridden or leashed, gets more than 8 blocks away or is lost for 30 seconds.");
+        scene.idle(170);
         scene.markAsFinished();
     }
 }

@@ -1,7 +1,10 @@
 package com.more_recipes.even_more_recipes.frontier.ponder.scenes;
 
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
+import com.more_recipes.even_more_recipes.frontier.horse_gin.HorseGinBlockEntity;
 import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilnBlock;
 import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilnBlockEntity;
 import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilns;
@@ -12,14 +15,22 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.blockEntity.SyncedBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
@@ -154,5 +165,105 @@ final class AndesiteSceneKit {
     static void tank(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
         scene.world().modifyBlockEntity(pos, FluidTankBlockEntity.class,
             be -> be.getTankInventory().fill(fluid.copy(), FluidAction.EXECUTE));
+    }
+
+    // ---- Horse Gin -----------------------------------------------------------------------------------------------
+
+    /** The fixed UUID the scene's gin holds its animal by (the gin only needs one to be "harnessed"). */
+    private static final UUID GIN_MOB = new UUID(0x686F727365L, 0x67696EL);
+
+    /** A Horse whose saddle flag a scene can set (the real flag is only written server-side, and Ponder is client-side). */
+    private static final class PonderHorse extends Horse {
+        PonderHorse(Level level) {
+            super(EntityType.HORSE, level);
+        }
+
+        void saddle(boolean on) {
+            setFlag(4, on);
+        }
+    }
+
+    /** A horse standing at {@code pos} facing {@code yaw} degrees, saddled or not; {@code id} receives its entity id. */
+    static ElementLink<EntityElement> horse(CreateSceneBuilder scene, Vec3 pos, float yaw, boolean saddle, AtomicInteger id) {
+        return scene.world().createEntity(world -> {
+            PonderHorse horse = new PonderHorse(world);
+            horse.setPos(pos.x, pos.y, pos.z);
+            horse.xo = pos.x;
+            horse.yo = pos.y;
+            horse.zo = pos.z;
+            horse.setYRot(yaw);
+            horse.yRotO = yaw;
+            horse.yHeadRot = yaw;
+            horse.yHeadRotO = yaw;
+            horse.yBodyRot = yaw;
+            horse.yBodyRotO = yaw;
+            horse.saddle(saddle);
+            id.set(horse.getId());
+            return horse;
+        });
+    }
+
+    /** Puts a saddle on the horse (or takes it off) and sets the item in its armour slot (EMPTY for none). */
+    static void horseGear(CreateSceneBuilder scene, ElementLink<EntityElement> horse, boolean saddle, ItemStack armor) {
+        scene.world().modifyEntity(horse, entity -> {
+            if (entity instanceof PonderHorse ponderHorse) {
+                ponderHorse.saddle(saddle);
+                ponderHorse.setItemSlot(EquipmentSlot.BODY, armor.copy());
+            }
+        });
+    }
+
+    /**
+     * Walks the horse around the circle of {@code radius} blocks about {@code center}, one tick at a time, from angle
+     * {@code startDeg} (degrees, 0 = east, turning towards decreasing angle like the gin's shaft) by {@code degPerTick}
+     * per tick, for {@code ticks} ticks. Returns the angle it ends on.
+     */
+    static double walkCircle(CreateSceneBuilder scene, ElementLink<EntityElement> horse, Vec3 center, double radius,
+                             double startDeg, double degPerTick, int ticks) {
+        double deg = startDeg;
+        for (int i = 0; i < ticks; i++) {
+            deg -= degPerTick;
+            double rad = Math.toRadians(deg);
+            double x = center.x + radius * Math.cos(rad);
+            double z = center.z + radius * Math.sin(rad);
+            // Facing along the motion: (sin, -cos) of the position angle, and Minecraft's yaw is atan2(-dx, dz).
+            float yaw = (float) Math.toDegrees(Math.atan2(-Math.sin(rad), -Math.cos(rad)));
+            scene.world().modifyEntity(horse, entity -> {
+                entity.setPos(x, center.y, z);
+                entity.setDeltaMovement(Vec3.ZERO);
+                entity.setYRot(yaw);
+                entity.setYHeadRot(yaw);
+                if (entity instanceof LivingEntity living)
+                    living.yBodyRot = yaw;
+            });
+            scene.idle(1);
+        }
+        return deg;
+    }
+
+    /**
+     * What the gin shows and renders: with {@code id} the animal is harnessed (entity id, horse, size class 3), with
+     * {@code null} nobody is; {@code harness} is the saddle slot's item (EMPTY for none).
+     */
+    static void ginData(CreateSceneBuilder scene, BlockPos pos, AtomicInteger id, boolean walking, ItemStack harness) {
+        scene.world().modifyBlockEntity(pos, HorseGinBlockEntity.class, be -> {
+            var registries = be.getLevel().registryAccess();
+            CompoundTag tag = be.writeClient(new CompoundTag(), registries);
+            tag.remove("Mob");
+            tag.remove("MobId");
+            tag.remove("Size");
+            tag.remove("MobType");
+            tag.remove("Harness");
+            if (id != null) {
+                tag.putUUID("Mob", GIN_MOB);
+                tag.putInt("MobId", id.get());
+                tag.putInt("Size", 3);
+                tag.putString("MobType", "minecraft:horse");
+            }
+            if (!harness.isEmpty())
+                tag.put("Harness", harness.save(registries));
+            tag.putBoolean("Walking", walking);
+            be.readClient(tag, registries);
+        });
     }
 }
