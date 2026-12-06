@@ -2507,5 +2507,10 @@
   "createevenmorerecipes.ponder.tag.industry": "Industry",
   "createevenmorerecipes.ponder.tag.industry.description": "Steel and Blazesteel machines which melt, distil, quench, salvage and forge",
   "createevenmorerecipes.ponder.tag.workshop": "Workshop",
-  "createevenmorerecipes.ponder.tag.workshop.description": "Early and mid-game machines which press, weave, sift, compost, fish, forge and bake"
+  "createevenmorerecipes.ponder.tag.workshop.description": "Early and mid-game machines which press, weave, sift, compost, fish, forge and bake",
+  "createevenmorerecipes.recipe.part_yields": "Part Yields",
+  "createevenmorerecipes.part_yields.crafting": "Crafting",
+  "createevenmorerecipes.part_yields.hammering": "Trip Hammer",
+  "createevenmorerecipes.part_yields.ratio": "Yield: %s of crafting",
+  "createevenmorerecipes.part_yields.lubricated": "%s when lubricated"
 }

@@ -4,11 +4,18 @@
   "ingredients": [
     {
       "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
     }
   ],
   "results": [
     {
-      "id": "minecraft:lightning_rod"
+      "id": "minecraft:lightning_rod",
+      "count": 2
     }
   ]
 }

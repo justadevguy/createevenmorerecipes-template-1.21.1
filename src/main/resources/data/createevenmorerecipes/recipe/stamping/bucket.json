@@ -23,12 +23,18 @@
     },
     {
       "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
     }
   ],
   "results": [
     {
       "id": "minecraft:bucket",
-      "count": 5
+      "count": 4
     },
     {
       "id": "createevenmorerecipes:iron_offcuts",

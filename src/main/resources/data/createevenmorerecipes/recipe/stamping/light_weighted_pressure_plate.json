@@ -23,18 +23,12 @@
     },
     {
       "tag": "c:ingots/gold"
-    },
-    {
-      "tag": "c:ingots/gold"
-    },
-    {
-      "tag": "c:ingots/gold"
     }
   ],
   "results": [
     {
       "id": "minecraft:light_weighted_pressure_plate",
-      "count": 8
+      "count": 5
     },
     {
       "id": "createevenmorerecipes:gold_offcuts",

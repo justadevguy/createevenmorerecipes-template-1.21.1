@@ -19,13 +19,16 @@ batch of one unit, the non-metal inputs and the machine's own JSON keys (die, fi
 chooses the smallest integer batch k whose ratio is at most the tier's target and within 10% of it: the recipe takes k
 units of the metal inputs and makes n parts, where
     ratio = (baseline cost per part) / (this recipe's cost per part)
-and the baseline is the part's cheapest crafting / hammering route (`part_costs.baseline`). Non-metal inputs scale with
+where ONE rule serves all four machines: the baseline is the part's CRAFTING recipe (hammering only for a part with no
+crafting recipe) with every input at its own raw crafting cost, and this recipe's inputs are priced the same way
+(`part_costs.baseline` / `raw_cost`; never the cheapest route, which only the loop checks use). Non-metal inputs scale with
 the number of parts made, rounded up. Parts with no metal at all (belt connectors) are compared by their non-metal
 inputs instead.
 
 Checks (a violation prints a line and exits 1):
-  1. every Fabrication recipe's ratio against the part's baseline is at most 2.5 (the hard cap, offcuts and any other
-     metal returned included);
+  1. every Fabrication recipe's ratio against the part's baseline is at most its machine's target (Stamping 1.5,
+     Extruder 2, Hobber 2.25, Die Caster 2.5) and with the machine's bonus (Extruder lubrication) at most 2.5 (the hard
+     cap, offcuts and any other metal returned included);
   2. no loops: for EVERY recipe in this mod's data dir that takes a costed part (any part in `part_costs`) and returns
      metal (nuggets, ingots, sheets, blocks, scrap, offcuts, molten metal), the metal returned (expected value) is
      strictly less than the metal that went in (all its inputs, per metal). For the Salvager that is exactly "less than
@@ -50,6 +53,12 @@ F = Fraction
 ROOT = pc.ROOT
 RECIPES = pc.RECIPES
 DATA = ROOT / "src/main/resources/data"
+#: The Part Yields JEI category reads this on the client; this script owns it (never hand-edit).
+YIELDS_JSON = ROOT / "src/main/resources/assets/createevenmorerecipes/fabrication/yields.json"
+MACHINE_IDS = {"stamping": "stamping_press", "extruding": "extruder", "hobbing": "gear_hobber", "die_casting": "die_caster"}
+#: Crafting-table stand-ins in `part_costs.CRAFT` that are tags (or not real items) in game.
+BASELINE_TAGS = {"minecraft:planks": "minecraft:planks", "minecraft:log": "minecraft:logs", "minecraft:wool": "minecraft:wool",
+                 "minecraft:obsidian_sheet": "c:plates/obsidian"}
 
 CAP = F(5, 2)                 # no part from any machine is cheaper than 1/2.5 of its baseline
 WINDOW = F(9, 10)             # the picked ratio is at least this fraction of the target
@@ -113,74 +122,31 @@ DIE_CASTING = Machine("die_casting", F(5, 2))  # Blazesteel: Die Caster (the cap
 # with a mechanism in it; the Iron Smart Fluid Pipe is left out (see fabrication.md).
 _MI, _MC, _MS = "createevenmorerecipes:molten_iron", "createevenmorerecipes:molten_copper", "createevenmorerecipes:molten_steel"
 _ANDESITE, _KELP = "minecraft:andesite", "minecraft:dried_kelp"
-_raw = {}
-
-
-def raw_baseline(item):
-    """Like `part_costs.baseline`, but every ingredient part is priced by ITS raw crafting cost too (not its cheapest
-    route), so a recipe cannot use a Fabrication-made part and multiply it again: the cost of `item` made from nothing
-    but raw metal by crafting-style routes and hammering."""
-    if item in pc.BASE:
-        return pc.BASE[item]
-    if item in pc.NONMETAL or item.startswith("~"):
-        return pc.nonmetal(item.lstrip("~"))
-    if item in _raw:
-        return _raw[item]
-    best = None
-    for kind, n, ings, _ in pc.CRAFT.get(item, ()):
-        if kind in pc.NOT_BASELINE:
-            continue
-        total = pc.ZERO
-        for ing, cnt in ings.items():
-            total = total + raw_baseline(ing) * cnt
-        per = total / n
-        if best is None or (per.total(), per.misc_total()) < (best.total(), best.misc_total()):
-            best = per
-    for r in pc.routes(item, {"hammering"}):
-        per = r.total / r.out
-        if best is None or (per.total(), per.misc_total()) < (best.total(), best.misc_total()):
-            best = per
-    _raw[item] = best if best is not None else pc.nonmetal(item)
-    return _raw[item]
-
-
-def raw_target(item, target=CAP):
-    """`target`, lowered so that the part is at most `target` times cheaper than its RAW crafting cost, not only than
-    its baseline at the cheapest prices (`baseline` uses Fabrication-made ingredients, which would compound ratios)."""
-    cheap, raw = pc.baseline(item).total(), raw_baseline(item).total()
-    return min(F(target), F(target) * cheap / raw) if raw > 0 else F(target)
-
-
-def cast(out, inputs, **kw):
-    """A Die Caster Part whose target is held to the raw crafting cost (see `raw_target`)."""
-    return Part(out, inputs, target=raw_target(out, F(5, 2)), **kw)
-
-
 DIE_CASTING.parts += [
     # One Andesite Alloy's worth of molten iron (10 mB) + 1 Andesite -> 10 shafts (the ladder's top: crafting 4, saw 6, Extruder 8).
-    cast("create:shaft", {_ANDESITE: 1}, fluid=(_MI, 10)),
-    cast("create:fluid_pipe", {}, fluid=(_MC, 10)),
-    cast("create:andesite_casing", {_ANDESITE: 1}, fluid=(_MI, 10)),
-    cast("create:copper_casing", {}, fluid=(_MC, 90)),
+    Part("create:shaft", {_ANDESITE: 1}, fluid=(_MI, 10)),
+    Part("create:fluid_pipe", {}, fluid=(_MC, 10)),
+    Part("create:andesite_casing", {_ANDESITE: 1}, fluid=(_MI, 10)),
+    Part("create:copper_casing", {}, fluid=(_MC, 90)),
     # Brass is mixed from 1 copper + 1 zinc ingot (2 brass ingots): molten copper + a Zinc Ingot.
-    cast("create:brass_casing", {"create:zinc_ingot": 1}, fluid=(_MC, 90)),
-    cast("create:railway_casing", {"create:zinc_ingot": 1}, nonmetal={"#c:plates/obsidian": 1}, fluid=(_MC, 90)),
+    Part("create:brass_casing", {"create:zinc_ingot": 1}, fluid=(_MC, 90)),
+    Part("create:railway_casing", {"create:zinc_ingot": 1}, nonmetal={"#c:plates/obsidian": 1}, fluid=(_MC, 90)),
     # Steel Casing: an Andesite Alloy (the casing's Andesite Casing without its wood) + molten Steel for the sheet.
-    cast("createevenmorerecipes:steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90)),
-    cast("create:fluid_tank", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
-    cast("create:item_vault", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MI, 180)),
-    cast("create:fluid_valve", {"create:iron_sheet": 1}, fluid=(_MC, 67.5)),
-    cast("create:mechanical_pump", {"create:cogwheel": 1}, fluid=(_MC, 67.5)),
-    cast("create:smart_fluid_pipe", {"create:brass_sheet": 1, "create:electron_tube": 1}, fluid=(_MC, 67.5)),
+    Part("createevenmorerecipes:steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90)),
+    Part("create:fluid_tank", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
+    Part("create:item_vault", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MI, 180)),
+    Part("create:fluid_valve", {"create:iron_sheet": 1}, fluid=(_MC, 67.5)),
+    Part("create:mechanical_pump", {"create:cogwheel": 1}, fluid=(_MC, 67.5)),
+    Part("create:smart_fluid_pipe", {"create:brass_sheet": 1, "create:electron_tube": 1}, fluid=(_MC, 67.5)),
     # This mod's Iron tier (iron sheet on top of Create's part); Bronze/Steel/Blazesteel ones are Thermal-gated.
-    cast("createevenmorerecipes:iron_fluid_tank", {"create:iron_sheet": 1}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
-    cast("createevenmorerecipes:iron_fluid_valve", {"create:iron_sheet": 2}, fluid=(_MC, 67.5)),
-    cast("createevenmorerecipes:iron_mechanical_pump", {"create:iron_sheet": 1, "create:cogwheel": 1}, fluid=(_MC, 67.5)),
-    cast("create:andesite_funnel", {_ANDESITE: 1}, nonmetal={_KELP: F(1, 2)}, fluid=(_MI, 10)),
-    cast("create:andesite_tunnel", {_ANDESITE: 1}, nonmetal={_KELP: 1}, fluid=(_MI, 10)),
-    cast("minecraft:anvil", {}, fluid=(_MI, 100)),
-    cast("minecraft:lantern", {}, nonmetal={"minecraft:torch": 1}, fluid=(_MI, 80)),
-    cast("minecraft:soul_lantern", {}, nonmetal={"minecraft:soul_torch": 1}, fluid=(_MI, 80)),
+    Part("createevenmorerecipes:iron_fluid_tank", {"create:iron_sheet": 1}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
+    Part("createevenmorerecipes:iron_fluid_valve", {"create:iron_sheet": 2}, fluid=(_MC, 67.5)),
+    Part("createevenmorerecipes:iron_mechanical_pump", {"create:iron_sheet": 1, "create:cogwheel": 1}, fluid=(_MC, 67.5)),
+    Part("create:andesite_funnel", {_ANDESITE: 1}, nonmetal={_KELP: F(1, 2)}, fluid=(_MI, 10)),
+    Part("create:andesite_tunnel", {_ANDESITE: 1}, nonmetal={_KELP: 1}, fluid=(_MI, 10)),
+    Part("minecraft:anvil", {}, fluid=(_MI, 100)),
+    Part("minecraft:lantern", {}, nonmetal={"minecraft:torch": 1}, fluid=(_MI, 80)),
+    Part("minecraft:soul_lantern", {}, nonmetal={"minecraft:soul_torch": 1}, fluid=(_MI, 80)),
 ]
 MACHINES = [STAMPING, EXTRUDING, HOBBING, DIE_CASTING]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
@@ -292,14 +258,16 @@ def ing_json(key):
 
 
 def ing_cost(key):
+    """Raw crafting cost of an input (tags: the metal or the part they stand for). Inputs are priced raw, like the
+    baseline, so a recipe's ratio does not depend on how cheaply another Fabrication machine makes its inputs."""
     if key.startswith("#"):
         tag = key[1:]
         c = pc.tag_cost(tag)
         if c is not None:
             return c
         it = pc.tag_item(tag)
-        return pc.item_cost(it) if it else pc.nonmetal(key)
-    return pc.item_cost(key)
+        return pc.raw_cost(it) if it else pc.nonmetal(key)
+    return pc.raw_cost(key)
 
 
 def unit_cost(part):
@@ -458,18 +426,29 @@ def fab_outputs():
     return out
 
 
+def route_ratio(item, r):
+    """Ratio of one Fabrication Route (priced raw, see `part_costs.raw_json_routes`) against the baseline, no bonus."""
+    base = pc.baseline(item)
+    use_metal = base.total() > 0
+    cost = _measure(r.total / r.out, use_metal)
+    return _measure(base, use_metal) / cost if cost > 0 else F(10 ** 6)
+
+
 def check_ratios(errors):
+    """Every Fabrication route: ratio <= its machine's target (the Part's own when set), and with the machine's bonus
+    <= 2.5. The ONE baseline for every machine is `part_costs.baseline` (raw crafting cost)."""
+    targets = {}
+    for machine in MACHINES:
+        for part in machine.parts:
+            targets["%s/%s.json" % (machine.dir, part.file_name())] = part.target or machine.target
     rows = []
     for item in pc.all_parts():
-        base = pc.baseline(item)
-        use_metal = base.total() > 0
-        cb = _measure(base, use_metal)
-        for r in pc.routes(item, set(pc.FAB_DIRS)):
-            per = r.total / r.out
-            cost = _measure(per, use_metal)
-            ratio = cb / cost if cost > 0 else F(10 ** 6)
-            ratio *= BONUS.get(r.kind, 1)
+        for r in pc.raw_json_routes(item, set(pc.FAB_DIRS)):
+            plain = route_ratio(item, r)
+            ratio = plain * BONUS.get(r.kind, 1)
             rows.append((item, r.kind, r.source, ratio))
+            if plain > targets.get(r.source, CAP):
+                errors.append("ratio %.3f > its machine's target %s: %s (%s)" % (float(plain), targets.get(r.source), item, r.source))
             if ratio > CAP:
                 errors.append("ratio %.3f > 2.5: %s (%s)" % (float(ratio), item, r.source))
     return rows
@@ -531,6 +510,73 @@ def check_ore_inputs(errors):
             errors.append("an Offcut is in a nugget tag: %s" % path.relative_to(DATA))
 
 
+# --- yields.json (the Part Yields JEI category) ------------------------------------------------------------------------
+def _num(x):
+    x = F(x)
+    return int(x) if x.denominator == 1 else round(float(x), 3)
+
+
+def _baseline_input(kind, ident, count):
+    if kind == "item" and ident in BASELINE_TAGS:
+        kind, ident = "tag", BASELINE_TAGS[ident]
+    return {kind: ident, "count": _num(count)}
+
+
+def _recipe_inputs_json(data):
+    """The machine recipe's item inputs (repeated entries merged, the supply item included) and its fluid, for the page."""
+    items, fluid = {}, None
+    for ing in data.get("ingredients", []):
+        if "fluid" in ing:
+            fluid = {"id": ing["fluid"], "amount": ing.get("amount", 1000)}
+            continue
+        key = ("item", ing["item"]) if "item" in ing else ("tag", ing["tag"])
+        items[key] = items.get(key, 0) + 1
+    if "supply" in data:
+        sup = data["supply"]
+        key = ("item", sup["item"]) if "item" in sup else ("tag", sup["tag"])
+        items[key] = items.get(key, 0) + data.get("supply_count", 1)
+    return [{k: ident, "count": c} for (k, ident), c in items.items()], fluid
+
+
+def yields_json(rows):
+    """The text of yields.json: one entry per Fabrication recipe (machine order, then recipe id), deterministic."""
+    entries = []
+    for item, kind, source, ratio in rows:
+        data = json.loads((RECIPES / source).read_text())
+        out = data["results"][0]
+        route = pc.baseline_route(item)
+        if route is None:
+            continue
+        b_kind, b_out, b_inputs = route
+        entry = {
+            "machine": MACHINE_IDS[kind],
+            "recipe": "%s:%s" % (pc.MODID, source[:-len(".json")]),
+            "output": {"id": out["id"], "count": out.get("count", 1)},
+            "inputs": _recipe_inputs_json(data)[0],
+            "baseline": {"kind": b_kind, "output_count": _num(b_out),
+                         "inputs": [_baseline_input(*i) for i in b_inputs if not i[1].startswith("~")]},
+            "ratio": round(float(ratio / BONUS.get(kind, 1)), 3),
+        }
+        if _recipe_inputs_json(data)[1]:
+            entry["fluid"] = _recipe_inputs_json(data)[1]
+        if kind in BONUS:
+            entry["ratio_lubricated"] = round(float(ratio), 3)
+        entries.append(entry)
+    order = list(MACHINE_IDS.values())
+    entries.sort(key=lambda e: (order.index(e["machine"]), e["recipe"]))
+    return json.dumps({"entries": entries}, indent=2) + "\n"
+
+
+def write_yields(rows):
+    """Write yields.json; True when it changed."""
+    text = yields_json(rows)
+    if YIELDS_JSON.exists() and YIELDS_JSON.read_text() == text:
+        return False
+    YIELDS_JSON.parent.mkdir(parents=True, exist_ok=True)
+    YIELDS_JSON.write_text(text)
+    return True
+
+
 # --- output ----------------------------------------------------------------------------------------------------------
 def print_yields(rows):
     print("\nPart yields (per item, nuggets; ratio = baseline / route)")
@@ -576,6 +622,7 @@ def main():
     errors = []
     rows = check_ratios(errors)
     checked = check_loops(errors)
+    write_yields(rows)
     check_ore_inputs(errors)
     print("Fabrication recipes: %d written (%s), %d parts costed, %d recyclers checked for loops, %d Fabrication routes checked against the 2.5x cap."
           % (len(wanted), ", ".join("%s %d" % (m.dir, len(m.parts)) for m in MACHINES), len(pc.all_parts()), checked, len(rows)))

@@ -11,30 +11,11 @@
     },
     {
       "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
     }
   ],
   "results": [
     {
-      "id": "minecraft:iron_trapdoor",
-      "count": 4
+      "id": "minecraft:iron_trapdoor"
     },
     {
       "id": "createevenmorerecipes:iron_offcuts",

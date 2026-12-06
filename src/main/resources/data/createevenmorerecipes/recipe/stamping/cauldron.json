@@ -17,18 +17,11 @@
     },
     {
       "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
     }
   ],
   "results": [
     {
-      "id": "minecraft:cauldron",
-      "count": 2
+      "id": "minecraft:cauldron"
     },
     {
       "id": "createevenmorerecipes:iron_offcuts",
