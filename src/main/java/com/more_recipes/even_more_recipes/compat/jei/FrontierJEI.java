@@ -28,6 +28,7 @@ public final class FrontierJEI {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        categories.add(PotDistillingCategory.create());
         // FR8 Bulk Weathering
         categories.add(FanWeatheringCategory.create());
         // FR9 Irrigation Sprinkler
@@ -57,6 +58,7 @@ public final class FrontierJEI {
         // FR6 Copper Kettle
         CopperKettleInfo.register(registration);
         // FR7 Pot Still
+        PotStillInfo.register(registration);
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         SprinklerInfo.register(registration);

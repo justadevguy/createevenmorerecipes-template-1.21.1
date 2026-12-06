@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:pot_distilling",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:mash",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:spent_grain"
+    }
+  ]
+}

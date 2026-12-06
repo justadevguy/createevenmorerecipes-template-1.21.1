@@ -7,6 +7,8 @@ import com.more_recipes.even_more_recipes.frontier.weathering.Weathering;
 
 import com.more_recipes.even_more_recipes.frontier.kiln.PotteryKilns;
 
+import com.more_recipes.even_more_recipes.frontier.still.PotStills;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -39,6 +41,7 @@ public final class Frontier {
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.init();
         // FR7 Pot Still
+        PotStills.init();
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         com.more_recipes.even_more_recipes.frontier.sprinkler.Sprinklers.init();
@@ -67,6 +70,7 @@ public final class Frontier {
         // FR5 Horse Gin
         // FR6 Copper Kettle
         // FR7 Pot Still
+        PotStills.register(modEventBus);
         // FR8 Bulk Weathering
         Weathering.register(modEventBus);
         // FR9 Irrigation Sprinkler
@@ -97,6 +101,7 @@ public final class Frontier {
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.commonSetup();
         // FR7 Pot Still
+        PotStills.commonSetup();
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         com.more_recipes.even_more_recipes.frontier.sprinkler.Sprinklers.commonSetup();
@@ -125,6 +130,7 @@ public final class Frontier {
         // FR6 Copper Kettle
         com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.registerCapabilities(event);
         // FR7 Pot Still
+        PotStills.registerCapabilities(event);
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         com.more_recipes.even_more_recipes.frontier.sprinkler.Sprinklers.registerCapabilities(event);
@@ -157,6 +163,7 @@ public final class Frontier {
         // FR6 Copper Kettle
         items.addAll(com.more_recipes.even_more_recipes.frontier.kettle.CopperKettles.tabItems());
         // FR7 Pot Still
+        items.addAll(PotStills.tabItems());
         // FR8 Bulk Weathering
         // FR9 Irrigation Sprinkler
         items.addAll(com.more_recipes.even_more_recipes.frontier.sprinkler.Sprinklers.tabItems());

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pot_still"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.frontier.pot_still.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.frontier.pot_still.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:frontier/root",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:frontier_pot_still",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
