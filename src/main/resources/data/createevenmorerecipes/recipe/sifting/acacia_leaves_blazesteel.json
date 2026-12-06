@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:acacia_leaves"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:blazesteel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "chance": 0.98
+    },
+    {
+      "id": "minecraft:acacia_sapling",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 8
+}

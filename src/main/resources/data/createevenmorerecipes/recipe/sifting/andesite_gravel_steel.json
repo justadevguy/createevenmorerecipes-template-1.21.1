@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:andesite_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:steel_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 2,
+      "chance": 0.78
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.14
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.12
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.06
+    }
+  ],
+  "processing_time": 30
+}

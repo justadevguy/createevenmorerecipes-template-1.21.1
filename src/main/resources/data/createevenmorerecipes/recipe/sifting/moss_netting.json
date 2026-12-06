@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sifting/moss"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:netting_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:moss_carpet",
+      "chance": 0.4
+    },
+    {
+      "id": "minecraft:azalea",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:flowering_azalea",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:small_dripleaf",
+      "chance": 0.03
+    },
+    {
+      "id": "minecraft:big_dripleaf",
+      "chance": 0.02
+    },
+    {
+      "id": "minecraft:glow_berries",
+      "chance": 0.04
+    },
+    {
+      "id": "minecraft:hanging_roots",
+      "chance": 0.04
+    }
+  ],
+  "processing_time": 64
+}

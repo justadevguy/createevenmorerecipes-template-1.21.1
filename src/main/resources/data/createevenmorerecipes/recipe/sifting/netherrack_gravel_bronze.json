@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:netherrack_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:bronze_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:glowstone_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "createevenmorerecipes:brimstone",
+      "chance": 0.12
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "chance": 0.05
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.09
+    }
+  ],
+  "processing_time": 40
+}
