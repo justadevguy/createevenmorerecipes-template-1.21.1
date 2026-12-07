@@ -98,7 +98,9 @@
     "MillstoneLubricationMixin",
     "MixerLubricationMixin",
     "PressingBehaviourLubricationMixin",
-    "SawLubricationMixin"
+    "SawLubricationMixin",
+    "BlockBreakingMovementLubricationMixin",
+    "ContraptionLubricationMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",
