@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/lubricator_oiled",
+  "textures": {
+    "casing": "createevenmorerecipes:block/central_lubricator_side_oiled",
+    "particle": "createevenmorerecipes:block/central_lubricator_side_oiled"
+  }
+}
