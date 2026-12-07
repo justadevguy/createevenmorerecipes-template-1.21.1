@@ -89,7 +89,16 @@
     "PulleyBlockEntitySteelMixin",
     "GantryShaftBlockEntitySteelMixin",
     "GantryContraptionSteelMixin",
-    "GantryContraptionEntitySteelMixin"
+    "GantryContraptionEntitySteelMixin",
+    "BlockBreakingLubricationMixin",
+    "CrushingControllerLubricationMixin",
+    "DeployerLubricationMixin",
+    "KineticBlockEntityLubricationMixin",
+    "MechanicalCrafterLubricationMixin",
+    "MillstoneLubricationMixin",
+    "MixerLubricationMixin",
+    "PressingBehaviourLubricationMixin",
+    "SawLubricationMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

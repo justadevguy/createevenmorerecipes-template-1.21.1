@@ -6,6 +6,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -65,7 +67,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * {@link #speedMultiplier}, {@link #onRunsCompleted}.
  */
 public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<SingleRecipeInput, ?>> extends KineticBlockEntity
-    implements CompressedMachine {
+    implements CompressedMachine, LubricatedMachine {
 
     /** The speed at which a recipe's {@code processing_time} is its length in ticks. */
     public static final float REFERENCE_RPM = 16;
@@ -370,7 +372,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         int time = processingTime(recipe);
         if (progress < time) {
-            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor());
+            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor()
+                * Lubrications.speedFactor(this));
             // Keep the goggles' percentage roughly current.
             if (level.getGameTime() % 10 == 0)
                 dirty = true;
