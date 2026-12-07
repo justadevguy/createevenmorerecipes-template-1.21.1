@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import com.more_recipes.even_more_recipes.lubrication.LubricationProxy;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Only that behaviour is forwarded, so filters, value boxes and the like stay on the master.
  * A basin below finds the master through {@code BasinBlockEntityMixin}.
  */
-public class ParallelPartBlockEntity extends SmartBlockEntity {
+public class ParallelPartBlockEntity extends SmartBlockEntity implements LubricationProxy {
 
     public ParallelPartBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -28,6 +29,12 @@ public class ParallelPartBlockEntity extends SmartBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+
+    /** An oiler or grease on a side part lubricates the master that does the work. */
+    @Override
+    public @Nullable BlockEntity lubricationTarget() {
+        return master();
+    }
 
     @Nullable
     public BlockEntity master() {

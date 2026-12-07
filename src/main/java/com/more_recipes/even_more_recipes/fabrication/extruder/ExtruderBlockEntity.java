@@ -7,10 +7,10 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
-import com.more_recipes.even_more_recipes.kinetic.KineticTier;
+import com.more_recipes.even_more_recipes.lubrication.Lubricant;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
-import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -50,10 +50,12 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * buffer on the Workshop machine base; the recipes are {@code extruding} recipes. A recipe's {@code processing_time} is
  * in ticks at 16 RPM.
  * <p>
- * <b>Lubricant</b>: a 1000 mB fill-only tank that takes only Gear Oil and Plant Oil. A run drains 1 mB; a lubricated
- * run gives 12.5% more items (the extras are rolled: a run of 8 shafts gives 1 more, a run of 1 gives one with chance
- * 1 in 8, so the expected yield is exactly 1.125x) and with Gear Oil the machine also turns 1.25x faster. With the 2x
- * target of the recipes that makes 2.25x, below the 2.5x cap of the Fabrication update.
+ * <b>Lubricant</b>: a 1000 mB fill-only tank that takes any fluid lubricant (Plant Oil, Gear Oil, Synthetic Lubricant).
+ * A run drains 1 mB; a lubricated run gives 12.5% more items (the extras are rolled: a run of 8 shafts gives 1 more, a
+ * run of 1 gives one with chance 1 in 8, so the expected yield is exactly 1.125x, whatever the fluid) and the machine
+ * turns as fast as the fluid's {@link Lubricant#speed()} (1.25x, 1.5x, 2x). External lubrication (Drip Oiler, Oil Can,
+ * grease, Central Lubricator) speeds it up too; the Extruder uses the better of the tank and that, never both. With
+ * the 2x target of the recipes the yield is 2.25x, below the 2.5x cap of the Fabrication update (speed does not count).
  * <p>
  * <b>Filter</b> (a Create filter slot on the side): which recipe runs when several match the inputs, tested against
  * the first result; with an empty filter the matching recipe with the lowest id runs.
@@ -70,8 +72,6 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
     public static final int LUBRICANT_PER_RUN = 1;
     /** A lubricated run gives this many extra items per item of the recipe (expected). */
     public static final float LUBRICATED_BONUS = 0.125f;
-    /** Speed factor of a run on Gear Oil. */
-    public static final float GEAR_OIL_SPEED = 1.25f;
 
     /** Recipes in the order the Extruder tries them (by id), for one recipe manager (shared by every Extruder). */
     private record Sorted(RecipeManager manager, List<RecipeHolder<ExtrudingRecipe>> recipes) {}
@@ -106,16 +106,8 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
 
     // ---- Lubricant ----------------------------------------------------------------------------------------------
 
-    public static boolean isGearOil(FluidStack stack) {
-        return stack.getFluid().isSame(KineticTier.GEAR_OIL.source().get());
-    }
-
-    public static boolean isPlantOil(FluidStack stack) {
-        return stack.getFluid().isSame(WorkshopFluids.PLANT_OIL.source().get());
-    }
-
     public static boolean isLubricant(FluidStack stack) {
-        return isGearOil(stack) || isPlantOil(stack);
+        return Lubricant.isLubricant(stack);
     }
 
     public FluidTank lubricantTank() {
@@ -127,8 +119,12 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
         return lubricant.getFluidAmount() >= LUBRICANT_PER_RUN;
     }
 
-    private boolean onGearOil() {
-        return isLubricated() && isGearOil(lubricant.getFluid());
+    /** The tank's speed factor: its lubricant's {@link Lubricant#speed()} while it holds a run's worth, else 1. */
+    private float tankSpeed() {
+        if (!isLubricated())
+            return 1;
+        Lubricant grade = Lubricant.forFluid(lubricant.getFluid());
+        return grade == null ? 1 : grade.speed();
     }
 
     /** The fluid capability: the lubricant tank, fill only (nothing from below, where the heater is). */
@@ -164,12 +160,16 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
         return super.consume(recipe);
     }
 
-    /** 1.25x on Gear Oil (and none at all without heat). */
+    /**
+     * The final speed is the better of the tank's lubricant and the external lubrication, not their product: the base
+     * multiplies by {@link Lubrications#speedFactor}, so this divides it back out (and is 0 without heat).
+     */
     @Override
     protected float speedMultiplier() {
         if (!heated())
             return 0;
-        return onGearOil() ? GEAR_OIL_SPEED : 1;
+        float external = Lubrications.speedFactor(this);
+        return Math.max(tankSpeed(), external) / external;
     }
 
     // ---- Filter and recipes -------------------------------------------------------------------------------------
@@ -357,7 +357,7 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
         return true;
     }
 
-    /** The lubricant tank: fill only, Gear Oil and Plant Oil only. */
+    /** The lubricant tank: fill only, any fluid lubricant. */
     private class LubricantHandler implements IFluidHandler {
         @Override
         public int getTanks() {

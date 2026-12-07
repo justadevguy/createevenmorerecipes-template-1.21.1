@@ -521,7 +521,7 @@ public class PressScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().blockSurface(extruderPos, Direction.EAST))
-            .text("The Extruder has a 1,000 mB lubricant tank. Pipes and pumps fill it from any side but the bottom; it takes only Plant Oil or Gear Oil, and nothing can be drained out of it.");
+            .text("The Extruder has a 1,000 mB lubricant tank. Pipes and pumps fill it from any side but the bottom; it takes Plant Oil, Gear Oil or Synthetic Lubricant, and nothing can be drained out of it.");
         scene.idle(120);
 
         input(scene, extruderPos, 0, new ItemStack(AllItems.ANDESITE_ALLOY.get()));
@@ -554,7 +554,7 @@ public class PressScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().topOf(extruderPos))
-            .text("Gear Oil gives the same 12.5%% more items and also makes the Extruder 25%% faster: an 80 tick run takes 64 ticks.");
+            .text("Every oil gives the same 12.5%% more items, and each also speeds the Extruder up: Plant Oil 25%%, Gear Oil 50%%, Synthetic Lubricant 2x. On Gear Oil an 80 tick run takes about 53 ticks.");
         scene.idle(60);
         input(scene, extruderPos, 0, ItemStack.EMPTY);
         output(scene, extruderPos, 0, new ItemStack(AllBlocks.SHAFT.get(), 9));

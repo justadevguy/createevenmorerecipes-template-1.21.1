@@ -285,7 +285,7 @@ public class MetalworkScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().centerOf(3, 3, 2))
-            .text("Plant Oil in its 1,000 mB tank lubricates the hammer: strikes are 1.5x faster, at 1 mB per strike. Pipes and pumps fill it from any side but the bottom.");
+            .text("Oil in its 1,000 mB tank lubricates the hammer, at 1 mB per strike: Plant Oil makes strikes 1.5x faster, Gear Oil 2x, Synthetic Lubricant 2.5x. Pipes and pumps fill it from any side but the bottom. A Drip Oiler, Oil Can or grease on the hammer works too, and the better of the two counts.");
         scene.idle(10);
         put(scene, anvilPos, ingot);
         scene.idle(10);

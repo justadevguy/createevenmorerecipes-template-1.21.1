@@ -6,6 +6,8 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -41,7 +43,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * A craft takes {@link #WORK_PER_CRAFT} / RPM ticks. Results go to an output buffer that funnels and hoppers
  * can pull from, or that an empty-handed click empties.
  */
-public class MechanicalGunsmithBlockEntity extends KineticBlockEntity {
+public class MechanicalGunsmithBlockEntity extends KineticBlockEntity implements LubricatedMachine {
 
     public static final int INPUT_SLOTS = 12;
     public static final int OUTPUT_SLOTS = 9;
@@ -111,7 +113,7 @@ public class MechanicalGunsmithBlockEntity extends KineticBlockEntity {
             progress = 0;
             return;
         }
-        progress += speed;
+        progress += speed * Lubrications.speedFactor(this);
         if (progress >= WORK_PER_CRAFT) {
             progress = 0;
             craft(recipe);

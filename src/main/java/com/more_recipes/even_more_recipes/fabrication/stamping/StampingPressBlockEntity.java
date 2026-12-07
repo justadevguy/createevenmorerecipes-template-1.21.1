@@ -7,6 +7,8 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour.ProcessingResult;
@@ -61,7 +63,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * stroke, die and supply are shared. Overridable: {@link #laneCount()}, {@link #laneOffset(int)},
  * {@link #laneOf(TransportedItemStackHandlerBehaviour)}, {@link #findWork(int, ItemStack)}.
  */
-public class StampingPressBlockEntity extends KineticBlockEntity {
+public class StampingPressBlockEntity extends KineticBlockEntity implements LubricatedMachine {
 
     /** Ticks of one stroke at 1 tick per tick (the Mechanical Press's). */
     public static final int CYCLE = 240;
@@ -522,7 +524,8 @@ public class StampingPressBlockEntity extends KineticBlockEntity {
         float speed = getSpeed();
         if (speed == 0)
             return 0;
-        return Math.max(1, Math.round(Mth.lerp(Mth.clamp(Math.abs(speed) / 512f, 0, 1), 1, 60)));
+        return Math.max(1, Math.round(Mth.lerp(Mth.clamp(Math.abs(speed) / 512f, 0, 1), 1, 60)
+            * Lubrications.speedFactor(this)));
     }
 
     /** Head position below rest, 0..1 (times {@link #HEAD_DROP} blocks); the Mechanical Press's curve. */

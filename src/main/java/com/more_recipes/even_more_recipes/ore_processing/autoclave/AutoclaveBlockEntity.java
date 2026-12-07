@@ -8,6 +8,8 @@ import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -56,7 +58,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Autoclave is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander {
+public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine {
 
     public static final int MIN_RPM = 64;
     /** Stress per RPM (like Create's Mechanical Press); the compressed one multiplies it. */
@@ -262,7 +264,8 @@ public class AutoclaveBlockEntity extends KineticBlockEntity implements Compress
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + speed / MIN_RPM * (compressed ? SPEED_MULTIPLIER : 1));
+            progress = Math.min(time, progress + speed / MIN_RPM * (compressed ? SPEED_MULTIPLIER : 1)
+                * Lubrications.speedFactor(this));
         if (progress < time) {
             setRunning(true);
             return;
