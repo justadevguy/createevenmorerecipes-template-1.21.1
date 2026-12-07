@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.lubrication.oiler;
 
+import com.more_recipes.even_more_recipes.lubrication.contraption.DripOilerMovementBehaviour;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,6 +70,12 @@ public final class DripOilers {
     public static void commonSetup() {
         DisplaySource.BY_BLOCK.add(DRIP_OILER.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPRESSED_DRIP_OILER.get(), DISPLAY_SOURCE.get());
+        // Mounted on a contraption: lubricates its Drills and Saws.
+        MovementBehaviour.REGISTRY.register(DRIP_OILER.get(), new DripOilerMovementBehaviour(
+            DripOilerBlockEntity.OIL_CAPACITY, DripOilerBlockEntity.SPENT_CAPACITY));
+        MovementBehaviour.REGISTRY.register(COMPRESSED_DRIP_OILER.get(), new DripOilerMovementBehaviour(
+            DripOilerBlockEntity.OIL_CAPACITY * DripOilerBlockEntity.COMPRESSED_FACTOR,
+            DripOilerBlockEntity.SPENT_CAPACITY * DripOilerBlockEntity.COMPRESSED_FACTOR));
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
