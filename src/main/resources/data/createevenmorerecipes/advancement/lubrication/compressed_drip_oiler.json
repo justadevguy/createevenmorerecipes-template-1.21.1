@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_drip_oiler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.lubrication.compressed_drip_oiler.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.lubrication.compressed_drip_oiler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:lubrication/drip_oiler",
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:compressed_drip_oiler"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ]
+}
