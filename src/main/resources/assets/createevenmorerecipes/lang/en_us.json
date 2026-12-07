@@ -4437,5 +4437,12 @@
   "createevenmorerecipes.oil_can.usage": "Right-click a machine to oil it for 5 minutes. Right-click a tank to refill.",
   "createevenmorerecipes.oil_can.usage_area": "Right-click to oil every machine in a 3x3x3 area for 5 minutes. Right-click a tank to refill.",
   "createevenmorerecipes.oil_can.refused": "A faster lubricant is already on this machine.",
-  "createevenmorerecipes.oil_can.oiled": "Oiled %1$s machine(s) with %2$s"
+  "createevenmorerecipes.oil_can.oiled": "Oiled %1$s machine(s) with %2$s",
+  "createevenmorerecipes.central_lubricator.machines": "Oiling %s machines",
+  "createevenmorerecipes.central_lubricator.network": "Network stress reduced by 25%",
+  "createevenmorerecipes.central_lubricator.spent_full": "Spent Oil tank full",
+  "createevenmorerecipes.central_lubricator.display.oil": "Oil: %s",
+  "createevenmorerecipes.central_lubricator.display.spent": "Spent Oil: %s",
+  "createevenmorerecipes.central_lubricator.display.machines": "Machines oiled: %s",
+  "createevenmorerecipes.display_source.central_lubricator": "Central Lubricator"
 }
