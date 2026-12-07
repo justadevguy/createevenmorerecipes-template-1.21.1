@@ -107,5 +107,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.frontier.ponder.FrontierPonderScenes.register(helper);
         // The Infrastructure update's scenes (same plugin)
         com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderScenes.register(helper);
+        // The Lubrication update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderScenes.register(helper);
     }
 }
