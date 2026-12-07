@@ -455,6 +455,9 @@
     "createevenmorerecipes:relief_valve",
     "createevenmorerecipes:fluid_manifold",
     "createevenmorerecipes:smokestack",
-    "createevenmorerecipes:compressed_smokestack"
+    "createevenmorerecipes:compressed_smokestack",
+    "createevenmorerecipes:drip_oiler",
+    "createevenmorerecipes:compressed_drip_oiler",
+    "createevenmorerecipes:central_lubricator"
   ]
 }
