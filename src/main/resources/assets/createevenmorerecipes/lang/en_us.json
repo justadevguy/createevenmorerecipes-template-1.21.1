@@ -4444,5 +4444,17 @@
   "createevenmorerecipes.central_lubricator.display.oil": "Oil: %s",
   "createevenmorerecipes.central_lubricator.display.spent": "Spent Oil: %s",
   "createevenmorerecipes.central_lubricator.display.machines": "Machines oiled: %s",
-  "createevenmorerecipes.display_source.central_lubricator": "Central Lubricator"
+  "createevenmorerecipes.display_source.central_lubricator": "Central Lubricator",
+  "createevenmorerecipes.drip_oiler.goggles.header": "Drip Oiler",
+  "createevenmorerecipes.drip_oiler.goggles.oil": "Oil: %1$s / %2$s mB (%3$s)",
+  "createevenmorerecipes.drip_oiler.goggles.empty": "empty",
+  "createevenmorerecipes.drip_oiler.goggles.spent": "Spent Oil: %1$s / %2$s mB",
+  "createevenmorerecipes.drip_oiler.goggles.no_machine": "No machine attached",
+  "createevenmorerecipes.drip_oiler.goggles.target_oiled": "%1$s: lubricated (x%2$s)",
+  "createevenmorerecipes.drip_oiler.goggles.target_dry": "%1$s: not lubricated",
+  "createevenmorerecipes.drip_oiler.display.oil": "Oil: %1$s",
+  "createevenmorerecipes.drip_oiler.display.spent": "Spent Oil: %1$s",
+  "createevenmorerecipes.drip_oiler.display.no_machine": "No machine",
+  "createevenmorerecipes.drip_oiler.display.time": "Lubricated: %1$s",
+  "createevenmorerecipes.display_source.drip_oiler": "Drip Oiler"
 }
