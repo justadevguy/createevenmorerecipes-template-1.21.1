@@ -118,7 +118,7 @@ public class OilCanItem extends Item {
                 break;
             if (!Lubrications.canApply(machine, lub))
                 continue;
-            int cost = Mth_ceil(OilCanItem.APPLY_TICKS, lub.ticksPerMb()) * Lubrications.costMultiplier(machine);
+            int cost = ceilDiv(APPLY_TICKS, lub.ticksPerMb()) * Lubrications.costMultiplier(machine);
             int ticks = APPLY_TICKS;
             int paid = cost;
             if (!creative && amount < cost) {
@@ -152,7 +152,7 @@ public class OilCanItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    private static int Mth_ceil(int ticks, int ticksPerMb) {
+    private static int ceilDiv(int ticks, int ticksPerMb) {
         return (ticks + ticksPerMb - 1) / ticksPerMb;
     }
 
