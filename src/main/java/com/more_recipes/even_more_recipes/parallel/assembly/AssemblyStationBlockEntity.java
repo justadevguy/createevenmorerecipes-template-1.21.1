@@ -12,6 +12,8 @@ import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoutes;
 import com.more_recipes.even_more_recipes.parallel.routing.PackageProcessing;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.fluids.transfer.FillingRecipe;
@@ -82,7 +84,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * lane's work slots, its supplies the shared supplies, and anything else passes through. When the lane has nothing
  * left to do, its results (and any unused supplies from the package) are packed and addressed for the lane's output.
  */
-public class AssemblyStationBlockEntity extends KineticBlockEntity implements CompressedMachine, RoutedMachine {
+public class AssemblyStationBlockEntity extends KineticBlockEntity implements CompressedMachine, RoutedMachine, LubricatedMachine {
 
     /** Work slots per lane. */
     public static final int WORK_SLOTS = 4;
@@ -316,7 +318,7 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
                 progress[slot] = 0;
                 continue;
             }
-            progress[slot] += speed;
+            progress[slot] += speed * Lubrications.speedFactor(this);
             if (progress[slot] >= workPerStep) {
                 progress[slot] = 0;
                 perform(slot, item, step, recipe);

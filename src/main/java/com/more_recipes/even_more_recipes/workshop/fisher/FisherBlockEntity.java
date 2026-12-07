@@ -11,6 +11,8 @@ import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherLoot.Bait;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherLoot.Category;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherLoot.Odds;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -55,7 +57,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * stack); otherwise the Fisher waits at full progress without using bait or Molten Blaze.</li>
  * </ul>
  */
-public class FisherBlockEntity extends KineticBlockEntity implements CompressedMachine {
+public class FisherBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine {
 
     /** Stress impact in SU per RPM (x8 when compressed). */
     public static final double STRESS_IMPACT = 4;
@@ -210,7 +212,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
             if (bait != null)
                 rate *= bait.speed;
         }
-        rate = Math.min(rate, 1f / MIN_INTERVAL);
+        rate = Math.min(rate * Lubrications.speedFactor(this), 1f / MIN_INTERVAL);
         return compressed ? rate * CompressedMachine.SPEED_MULTIPLIER : rate;
     }
 

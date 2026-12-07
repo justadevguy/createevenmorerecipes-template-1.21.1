@@ -7,7 +7,9 @@ import javax.annotation.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
-import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubricant;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
@@ -51,8 +53,10 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * vanilla anvil it does nothing.
  * <p>
  * <b>Cycle</b>: a strike is one press-like stroke of {@value #CYCLE} ticks at {@code lerp(|RPM| / 512, 1, 60)} ticks
- * per tick (the press's rate), x{@value #OIL_SPEED} while the Plant Oil tank holds oil ({@value #OIL_PER_STRIKE} mB
- * per strike) and x{@link CompressedMachine#SPEED_MULTIPLIER} when compressed. The head lands at mid-stroke, when the
+ * per tick (the press's rate), multiplied by the best of the built-in oil tank's lubricant (Plant Oil 1.5, Gear Oil 2,
+ * Synthetic Lubricant 2.5: {@link Lubricant#hammerSpeed()}, {@value #OIL_PER_STRIKE} mB per strike) and the external
+ * lubrication ({@link Lubrications#hammerFactor}: Drip Oiler, Oil Can, grease, Central Lubricator), and by
+ * x{@link CompressedMachine#SPEED_MULTIPLIER} when compressed. The tank is only drained when it is the better of the two. The head lands at mid-stroke, when the
  * belt or depot asks this block's {@link BeltProcessingBehaviour} about the held item; items with work stay locked
  * under the hammer until the work is done.
  * <p>
@@ -65,7 +69,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * (funnels, chutes, Mechanical Arms) and by hand (click a side face). <b>Filter</b> on top: which forging recipe to
  * use (by its first result); empty means the first matching recipe by id.
  */
-public class TripHammerBlockEntity extends KineticBlockEntity implements CompressedMachine {
+public class TripHammerBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine {
 
     /** Ticks of one stroke at 1 tick per tick (the Mechanical Press's). */
     public static final int CYCLE = 240;
@@ -73,7 +77,6 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     public static final float HEAD_DROP = 19 / 16f;
     public static final int OIL_CAPACITY = 1000;
     public static final int OIL_PER_STRIKE = 1;
-    public static final float OIL_SPEED = 1.5f;
     public static final int SUPPLY_LIMIT = 64;
 
     // Assigned after super(): Create's constructor runs addBehaviours first.
@@ -141,7 +144,7 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
     }
 
     public static boolean isOil(FluidStack stack) {
-        return stack.getFluid().isSame(WorkshopFluids.PLANT_OIL.source().get());
+        return Lubricant.isLubricant(stack);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<? extends TripHammerBlockEntity> type) {
@@ -239,9 +242,9 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         return Math.max(1, onAnvil.getCount() / Math.max(1, work.inputCount()));
     }
 
-    /** Stroke speed multiplier: oil and the compressed tier. */
+    /** Stroke speed multiplier: oil (the better of the tank and external lubrication) and the compressed tier. */
     public float speedMultiplier() {
-        float multiplier = isLubricated() ? OIL_SPEED : 1;
+        float multiplier = oilFactor();
         return compressed ? multiplier * CompressedMachine.SPEED_MULTIPLIER : multiplier;
     }
 
@@ -275,8 +278,22 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         return oil;
     }
 
+    /** The tank's stroke factor: its lubricant's {@link Lubricant#hammerSpeed()} while it holds a strike's worth, else 1. */
+    public float tankFactor() {
+        if (oil.getFluidAmount() < OIL_PER_STRIKE)
+            return 1;
+        Lubricant lubricant = Lubricant.forFluid(oil.getFluid());
+        return lubricant == null ? 1 : lubricant.hammerSpeed();
+    }
+
+    /** The oil bonus on the stroke: the tank or the external lubrication, whichever is bigger (not both). */
+    public float oilFactor() {
+        return Math.max(tankFactor(), Lubrications.hammerFactor(this));
+    }
+
+    /** Whether any oil (the tank or external lubrication) speeds the stroke. */
     public boolean isLubricated() {
-        return oil.getFluidAmount() >= OIL_PER_STRIKE;
+        return oilFactor() > 1;
     }
 
     /** Whether a Trip Anvil (standalone or in a belt) sits two blocks below any lane. */
@@ -401,8 +418,9 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         lane.strikesDone++;
         lane.workStrikes = work.strikes();
         lane.kind = work.kind();
-        boolean oiled = isLubricated();
-        if (oiled)
+        float tankFactor = tankFactor();
+        boolean oiled = Math.max(tankFactor, Lubrications.hammerFactor(this)) > 1;
+        if (tankFactor > 1 && tankFactor >= Lubrications.hammerFactor(this))
             oil.drain(OIL_PER_STRIKE, IFluidHandler.FluidAction.EXECUTE);
         strikeEffects(index, transported.stack, oiled);
         if (lane.strikesDone < work.strikes()) {
@@ -599,8 +617,9 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         ItemStack inSupply = supply();
         tooltip.add(line(inSupply.isEmpty() ? Component.translatable(key + "supply_empty")
             : Component.translatable(key + "supply", inSupply.getCount(), inSupply.getHoverName()), ChatFormatting.GRAY));
-        tooltip.add(line(isLubricated() ? Component.translatable(key + "oiled", oil.getFluidAmount())
-            : Component.translatable(key + "dry"), isLubricated() ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
+        boolean tankOiled = tankFactor() > 1;
+        tooltip.add(line(tankOiled ? Component.translatable(key + "oiled", oil.getFluidAmount())
+            : Component.translatable(key + "dry"), tankOiled ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }
@@ -666,7 +685,7 @@ public class TripHammerBlockEntity extends KineticBlockEntity implements Compres
         }
     }
 
-    /** The oil tank: fill only, Plant Oil only. */
+    /** The oil tank: fill only, any fluid lubricant. */
     private class OilHandler implements IFluidHandler {
         @Override
         public int getTanks() {

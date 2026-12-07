@@ -8,6 +8,8 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -50,7 +52,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * remainders (buckets, bottles, ...) go to a {@value #OUTPUT_SLOTS}-slot output buffer; a craft that does not fit waits.
  * A redstone signal pauses it. The comparator reads the buffer's fill.
  */
-public class BrassCraftingBenchBlockEntity extends KineticBlockEntity implements MenuProvider {
+public class BrassCraftingBenchBlockEntity extends KineticBlockEntity implements MenuProvider, LubricatedMachine {
 
     /** Stress per RPM. */
     public static final double STRESS_IMPACT = 4;
@@ -243,7 +245,7 @@ public class BrassCraftingBenchBlockEntity extends KineticBlockEntity implements
             stallWait--;
             return Status.OUTPUT_FULL;
         }
-        progress = Math.min(PROGRESS_PER_CRAFT, progress + speed / RPM_PER_PROGRESS);
+        progress = Math.min(PROGRESS_PER_CRAFT, progress + speed / RPM_PER_PROGRESS * Lubrications.speedFactor(this));
         if (progress < PROGRESS_PER_CRAFT)
             return Status.CRAFTING;
         if (level.getGameTime() - lastCraft < MIN_CRAFT_INTERVAL)
