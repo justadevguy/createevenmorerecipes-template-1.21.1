@@ -43,7 +43,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
  * A handheld fluid container holding {@link #capacity} mB of one fluid.
  * <ul>
  * <li>Clicking a block with a fluid handler (tank, basin, ...) moves everything that fits in one go. Right-click empties
- * the canister into the block (or fills it if the canister is empty); sneak + right-click fills it from the block.
+ * the canister into the block (or fills it if the canister is empty, or if nothing can be emptied because the block is
+ * full or holds another fluid); sneak + right-click fills it from the block.
  * This runs in {@link #onItemUseFirst}, before the block's own click handling, because Create's tanks would otherwise
  * empty an item only 1000 mB per click. A Deployer holding a canister does the same.</li>
  * <li>In the world it works like a bucket: right-click a source block scoops one bucket, sneak + right-click places
@@ -76,7 +77,11 @@ public class CanisterItem extends Item {
             return InteractionResult.PASS;
 
         Player player = context.getPlayer();
-        boolean fill = (player != null && player.isSecondaryUseActive()) || item.getFluidInTank(0).isEmpty();
+        boolean sneak = player != null && player.isSecondaryUseActive();
+        boolean fill = sneak || item.getFluidInTank(0).isEmpty();
+        // A plain right-click that can't empty anything (the block is full or holds another fluid) fills instead.
+        if (!fill && FluidUtil.tryFluidTransfer(block, item, Integer.MAX_VALUE, false).isEmpty())
+            fill = true;
         IFluidHandler from = fill ? block : item;
         IFluidHandler to = fill ? item : block;
 
