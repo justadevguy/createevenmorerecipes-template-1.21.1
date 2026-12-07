@@ -1,0 +1,23 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:synthetic_lubricant",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:paraffin_wax"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:synthetic_grease",
+      "amount": 2
+    }
+  ]
+}

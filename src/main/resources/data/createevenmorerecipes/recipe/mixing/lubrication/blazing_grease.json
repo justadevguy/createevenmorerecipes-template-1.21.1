@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:synthetic_grease"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_grease"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazing_grease",
+      "amount": 2
+    }
+  ]
+}

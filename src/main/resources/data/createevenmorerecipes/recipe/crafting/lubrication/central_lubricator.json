@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " K ",
+    "PLP",
+    " S "
+  ],
+  "key": {
+    "K": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "L": {
+      "item": "createevenmorerecipes:lubricator"
+    },
+    "P": {
+      "item": "createevenmorerecipes:steel_fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:central_lubricator"
+  }
+}

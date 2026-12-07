@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "CPC",
+    " N "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:drip_oiler"
+  }
+}

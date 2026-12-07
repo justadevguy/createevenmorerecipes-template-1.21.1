@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:spent_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    { "id": "createevenmorerecipes:tar", "amount": 200 },
+    { "id": "createevenmorerecipes:fuel_oil", "amount": 300 },
+    { "id": "createevenmorerecipes:gear_oil", "amount": 300 }
+  ],
+  "levels": [1, 2, 3]
+}

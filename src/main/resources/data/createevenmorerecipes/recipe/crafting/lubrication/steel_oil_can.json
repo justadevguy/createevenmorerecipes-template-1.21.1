@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SOS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "O": {
+      "item": "createevenmorerecipes:oil_can"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steel_oil_can"
+  }
+}

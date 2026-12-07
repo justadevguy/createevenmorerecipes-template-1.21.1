@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gear_oil",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:paraffin_wax"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gear_grease",
+      "amount": 2
+    }
+  ]
+}
