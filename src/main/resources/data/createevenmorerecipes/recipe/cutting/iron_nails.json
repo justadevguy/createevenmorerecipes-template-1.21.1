@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_nails",
+      "count": 12
+    }
+  ]
+}

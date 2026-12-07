@@ -1328,11 +1328,11 @@
         }
       ],
       "baseline": {
-        "kind": "crafting",
+        "kind": "hammering",
         "output_count": 4,
         "inputs": [
           {
-            "item": "minecraft:iron_nugget",
+            "tag": "c:nuggets/iron",
             "count": 3
           }
         ]

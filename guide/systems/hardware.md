@@ -48,7 +48,7 @@ Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushing
 
 None of the eight has a crafting recipe, so its Trip Hammer recipe is its baseline in the cost model. Bronze Bushings and Steel Ball Bearings are the Trip Hammer's (or the Die Caster's) alone.
 
-Early crafting (`recipe/crafting/hardware/early/`, hand-written): `iron_nails` shapeless 3 `c:nuggets/iron` -> 4 Iron Nails; `iron_gear` shaped 2 `c:plates/iron` in a column -> 1 Iron Gear. Same metal as the Trip Hammer recipes, so the early game does not need the hammer. Both are in `CRAFT` in `tools/fabrication/part_costs.py`; the only generated effect was the baseline kind of those two parts in `fabrication/yields.json` (hammering -> crafting).
+Early recipes (hand-written): `recipe/cutting/iron_nails.json`, Mechanical Saw 1 `c:plates/iron` -> 12 Iron Nails (100 ticks; same metal as the Trip Hammer's 3 nuggets -> 4, and not a crafting recipe on purpose, so Create's Mixer cannot auto-craft nails from nuggets); `recipe/crafting/hardware/early/iron_gear`, shaped 2 `c:plates/iron` in a column -> 1 Iron Gear. The early game needs neither the Trip Hammer (Bronze) nor a crafting-table nail recipe. Both are in `CRAFT` in `tools/fabrication/part_costs.py` (nails as kind `cutting`). Same cost, so the Part Yields baseline of Iron Nails in `fabrication/yields.json` is the Trip Hammer recipe (the tie goes to hammering); the Iron Gear's is the crafting recipe.
 
 ## Fabrication tables
 

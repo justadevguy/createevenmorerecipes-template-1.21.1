@@ -208,8 +208,9 @@ ACASE, CCASE, BCASE = "create:andesite_casing", "create:copper_casing", "create:
 SCASE = "createevenmorerecipes:steel_casing"
 PLANK, STICK, KELP, REDSTONE = "minecraft:planks", "minecraft:stick", "minecraft:dried_kelp", "minecraft:redstone"
 
-# ---- Hardware: early crafting for Iron Nails and the Iron Gear (same cost as the Trip Hammer recipes) ------------
-craft("createevenmorerecipes:iron_nails", 4, {IN: 3}, note="Hardware early crafting: 3 iron nuggets -> 4")
+# ---- Hardware: early recipes for Iron Nails (Mechanical Saw, so the Mixer cannot auto-craft them) and the Iron Gear
+# (same cost as the Trip Hammer recipes) ------------
+craft("createevenmorerecipes:iron_nails", 12, {ISH: 1}, kind="cutting", note="Mechanical Saw: 1 iron sheet -> 12")
 craft("createevenmorerecipes:iron_gear", 1, {ISH: 2}, note="Hardware early crafting: 2 iron sheets -> 1")
 
 # ---- Foundry: Cast Iron parts. The Cast Iron Gear has NO crafting recipe (the Sand Caster is its only source), so its

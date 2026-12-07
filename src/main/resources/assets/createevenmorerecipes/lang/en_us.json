@@ -1445,7 +1445,7 @@
   "createevenmorerecipes.info.workshop.creosote": "Creosote is the by-product of a Coke Oven: 250 mB per coal or log, 100 mB per charcoal and 2250 mB per Block of Coal. It is not a fuel. Its uses are Treated Wood (a Spout fills a plank with 50 mB, and a Mechanical Mixer treats 8 planks with 400 mB) and a heated Distillation Column, which splits 1000 mB into 250 mB of Tar (level 1), 200 mB of Fuel Oil (level 2), 200 mB of Gear Oil (level 3), 120 mB of Kerosene (level 5), 120 mB of Naphtha (level 6), 60 mB of Fuel Gas (level 8) and a 50%% chance of Paraffin Wax.",
   "advancements.createevenmorerecipes.workshop.master_craftsman.title": "Master Craftsman",
   "advancements.createevenmorerecipes.workshop.master_craftsman.description": "Get one of every basic Workshop machine: Seed Oil Press, Mechanical Loom, Composter Drum, Kinetic Sifter, Honey Extractor, Mechanical Fisher, Andesite Item Vacuum, Bellows, Trip Anvil, Trip Hammer and Coke Oven Controller. The shop is open",
-  "item.createevenmorerecipes.iron_nails.tooltip.summary": "Hammered from _Iron Nuggets_ on a _Trip Anvil_. Wires up an _Iron Mesh_ for the Kinetic Sifter.",
+  "item.createevenmorerecipes.iron_nails.tooltip.summary": "Cut from _Iron Sheets_ by a _Mechanical Saw_, or hammered from _Iron Nuggets_ on a _Trip Anvil_. Wires up an _Iron Mesh_ for the Kinetic Sifter.",
   "item.createevenmorerecipes.bronze_rivets.tooltip.summary": "Hammered from a _Bronze Sheet_ on a _Trip Anvil_. Holds a _Bronze Mesh_ together.",
   "block.createevenmorerecipes.compressed_trip_hammer": "Compressed Trip Hammer",
   "block.createevenmorerecipes.compressed_trip_hammer.tooltip.summary": "A _steel-bound_ Trip Hammer that strikes _twice as fast_ and works the _whole stack_ on its anvil at once.",
