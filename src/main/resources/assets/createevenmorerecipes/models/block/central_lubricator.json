@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/lubricator",
+  "textures": {
+    "casing": "createevenmorerecipes:block/central_lubricator_side",
+    "particle": "createevenmorerecipes:block/central_lubricator_side"
+  }
+}
