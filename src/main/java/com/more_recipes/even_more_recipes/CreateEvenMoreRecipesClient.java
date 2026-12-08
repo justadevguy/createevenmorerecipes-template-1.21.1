@@ -116,6 +116,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.frontier.client.FrontierClient.init(modEventBus);
         // Infrastructure update: partials, renderers and visuals of its blocks
         com.more_recipes.even_more_recipes.infrastructure.client.InfrastructureClient.init(modEventBus);
+        // Redstone Synthesis update: its fluids
+        com.more_recipes.even_more_recipes.redstone.client.RedstoneSynthesisClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
         // Lubrication update: fluid tints, oilers, cans, Central Lubricator

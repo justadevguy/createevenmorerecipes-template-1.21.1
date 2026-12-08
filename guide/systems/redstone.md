@@ -4,6 +4,8 @@ A very long processing line that makes **renewable redstone** from red rock, spr
 
 Status: spec written. R0 (foundation) not started.
 
+**R0a (built)**: `redstone/RedstoneSynthesis` registers the 19 items (static fields named like the ids, upper case; `FoilItem` for the three charged lattices), the 7 fluids (`CINNABAR_SLURRY`, `QUICKSILVER`, `REFINED_QUICKSILVER`, `SPENT_QUICKSILVER`, `MOLTEN_AMALGAM`, `CHARGE_DISTILLATE`, `RED_VAPOR`, each an `OreProcessing.Slurry`) and the five recipe types as `WorkshopRecipeType` fields `RETORTING`, `QUICKSILVER_REFINING`, `AMALGAMATING`, `CHARGE_INFUSING`, `STABILIZING` (`getType()` / `getSerializer()` / `getId()`). Recipe classes in `redstone/recipe/`: `RetortingRecipe` + `RetortingParams` (`minTemperature()`, `fluidResult()`, 1-9 item ingredients, 1-2 results total, at most 1 fluid), `QuicksilverRefiningRecipe` (`fluidInput()`, `fluidResult()`, `heat()`), `AmalgamatingRecipe` (1-4 item ingredients, `fluidInput()`), `ChargeInfusingRecipe` + `ChargeInfusingParams` (`minSpeed()`, default 128), `StabilizingRecipe` (1 item, 1-2 fluids, 1 item + at most 1 fluid result); each has `time()`. Red Vapor is a Blaze Burner fuel like Fuel Gas: 100 mB = 800 ticks (`RedstoneSynthesis.commonSetup`). `RedstoneSynthesisClient` tints the six slurries (the molten one is drawn by `OreProcessingClient`). Hooks: `CreateEvenMoreRecipes` (`init`, `commonSetup`, `tabItems`) and `CreateEvenMoreRecipesClient`. Items go in the Create base tab in ladder order.
+
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
 
 ## Rules (every stage follows these)
