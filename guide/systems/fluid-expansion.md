@@ -3,6 +3,7 @@
 About 60 new fluids, about 45 Bronze / Cast Iron / Steel / PVC machines and blocks, about 80 recipes on existing machines, four fluid mechanics (Corrosion, Viscosity, Gases, Cold) and a fluid Ultra heat source (Oxy-Hydrogen). Package `fluids/` (holder `FluidExpansion`, client `fluids/client/FluidExpansionClient`). Advancement root `fluids/root`. Version 1.0.41 (after the Smart Pump, 1.0.40). Keep this file up to date when changing the system.
 
 Status: spec written; F0 (foundation) built.
+F0d (built, Java): `fluids/ExpansionItems` registers the 35 plain/fuel/sequenced/durability/food items and the Salt Crust block (`ExpansionItems.tabItems()` is first in the creative tab); `fluids/DrinkItem` (32-tick drink, returns a glass bottle); tags `c:dusts/salt`, `c:gaskets/rubber`, `c:plates/plastic`, `fluid_expansion_items`, Salt Crust in `mineable/shovel`; lang block. Soap is not new (Millworks), so it is not registered again.
 F0b (built): `tools/fluids/gen_fluid_textures.py` writes the oily / gas / cryo fluid textures, 45 bucket textures + item models, and the 8 placeable fluids' blockstates + particle-only models; `check_assets.py` skips item/loot for the 8 fluid blocks (`FLUID_BLOCKS`).
 
 F0c (built): lang block (177 keys) for fluids, buckets, fluid blocks, acid death message and JEI info.
