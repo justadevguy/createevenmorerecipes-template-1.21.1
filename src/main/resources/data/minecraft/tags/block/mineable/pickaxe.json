@@ -982,6 +982,14 @@
     "createevenmorerecipes:air_intake",
     "createevenmorerecipes:gas_compressor",
     "createevenmorerecipes:gas_cylinder",
-    "createevenmorerecipes:compressed_gas_cylinder"
+    "createevenmorerecipes:compressed_gas_cylinder",
+    "createevenmorerecipes:parallel_dip_tank",
+    "createevenmorerecipes:parallel_dip_tank_lane",
+    "createevenmorerecipes:parallel_fermentation_vat",
+    "createevenmorerecipes:parallel_fermentation_vat_lane",
+    "createevenmorerecipes:routed_dip_tank",
+    "createevenmorerecipes:routed_dip_tank_lane",
+    "createevenmorerecipes:routed_fermentation_vat",
+    "createevenmorerecipes:routed_fermentation_vat_lane"
   ]
 }

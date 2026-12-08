@@ -55,6 +55,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.init();
         com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.init();
         com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.init();
+        com.more_recipes.even_more_recipes.fluids.tier.RowTiers.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -131,6 +132,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.tier.RowTiers.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -175,6 +177,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.tier.RowTiers.tabItems());
         return items;
     }
 }
