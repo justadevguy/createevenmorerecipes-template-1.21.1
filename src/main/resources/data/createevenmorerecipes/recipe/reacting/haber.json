@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitrogen",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_hydrogen",
+      "amount": 1500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ammonia",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:slag"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_slag",
+      "amount": 250
+    }
+  ],
+  "processing_time": 100
+}

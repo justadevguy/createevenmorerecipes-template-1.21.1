@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bio_crude",
+      "amount": 100
+    }
+  ],
+  "processing_time": 200
+}

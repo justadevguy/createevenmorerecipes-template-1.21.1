@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bakelite_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bakelite_sheet",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:pot_distilling",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pine_resin",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:turpentine",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:rosin",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

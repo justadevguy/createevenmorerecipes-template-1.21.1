@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:firebrick"
+    },
+    {
+      "item": "createevenmorerecipes:firebrick"
+    },
+    {
+      "item": "createevenmorerecipes:firebrick"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ceramic_nozzle"
+    }
+  ],
+  "processing_time": 300
+}

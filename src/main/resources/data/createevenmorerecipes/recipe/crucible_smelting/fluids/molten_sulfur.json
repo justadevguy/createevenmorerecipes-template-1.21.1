@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:sulfur"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_sulfur",
+      "amount": 250
+    }
+  ],
+  "processing_time": 100
+}
