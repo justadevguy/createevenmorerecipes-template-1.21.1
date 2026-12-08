@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoky_quartz",
+      "count": 3
+    }
+  ]
+}

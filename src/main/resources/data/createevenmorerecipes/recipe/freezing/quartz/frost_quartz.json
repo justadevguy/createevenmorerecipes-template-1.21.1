@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:freezing",
+  "ingredients": [
+    {
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frost_quartz"
+    }
+  ]
+}

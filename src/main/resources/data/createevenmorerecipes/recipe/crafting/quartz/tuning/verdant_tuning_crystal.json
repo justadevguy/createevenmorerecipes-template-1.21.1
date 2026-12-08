@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "PGP",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "createevenmorerecipes:polished_verdant_quartz"
+    },
+    "G": {
+      "item": "createevenmorerecipes:grown_verdant_quartz"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:verdant_tuning_crystal"
+  }
+}

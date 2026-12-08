@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_quartz",
+      "amount": 250
+    }
+  ]
+}

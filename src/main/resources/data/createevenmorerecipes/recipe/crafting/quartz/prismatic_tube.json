@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "S"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:polished_prismatic_quartz"
+    },
+    "S": {
+      "tag": "c:plates/blazesteel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:prismatic_tube"
+  }
+}
