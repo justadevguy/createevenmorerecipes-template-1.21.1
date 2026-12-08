@@ -95,8 +95,8 @@ public class CrystalGrowingCategory extends CreateRecipeCategory<CrystalGrowingR
         HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, 81)
-                .addItemStack(recipe.ultra() ? CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance()
-                    : AllBlocks.BLAZE_BURNER.asStack());
+                .addItemStacks(recipe.ultra() ? java.util.List.of(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance(), com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER_ITEM.toStack())
+                    : java.util.List.of(AllBlocks.BLAZE_BURNER.asStack()));
         if (!heat.testBlazeBurner(HeatLevel.KINDLED))
             builder.addSlot(RecipeIngredientRole.CATALYST, 153, 81)
                 .addItemStack(AllItems.BLAZE_CAKE.asStack());

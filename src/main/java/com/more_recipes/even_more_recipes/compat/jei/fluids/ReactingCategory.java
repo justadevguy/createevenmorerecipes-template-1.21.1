@@ -50,6 +50,7 @@ public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
             .catalyst(Reactors.REACTOR::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .itemIcon(Reactors.REACTOR.get())
             .emptyBackground(178, 103)
             .build(SteelAJEI.id("reacting"), ReactingCategory::new);
@@ -94,8 +95,8 @@ public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
         HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, 81)
-                .addItemStack(recipe.ultra() ? CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance()
-                    : AllBlocks.BLAZE_BURNER.asStack());
+                .addItemStacks(recipe.ultra() ? java.util.List.of(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance(), com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER_ITEM.toStack())
+                    : java.util.List.of(AllBlocks.BLAZE_BURNER.asStack()));
         if (!heat.testBlazeBurner(HeatLevel.KINDLED))
             builder.addSlot(RecipeIngredientRole.CATALYST, 153, 81)
                 .addItemStack(AllItems.BLAZE_CAKE.asStack());
