@@ -1,18 +1,29 @@
 package com.more_recipes.even_more_recipes.quartz.ponder.scenes;
 
 import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id;
+import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.chestItem;
 import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.collectorCharge;
 import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.dust;
 import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.lamp;
+import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.machineInput;
+import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.machineState;
 import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.mob;
+import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.receptacleSlot;
 import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.redstoneBlock;
+import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.relaySlot;
+import static com.more_recipes.even_more_recipes.quartz.ponder.scenes.QuartzDeviceSceneKit.tankFluid;
 
 import java.util.Random;
 
+import com.more_recipes.even_more_recipes.quartz.ender.Ender;
+import com.more_recipes.even_more_recipes.quartz.ender.EnderLens;
+import com.more_recipes.even_more_recipes.quartz.ender.EnderRelayBlockEntity;
 import com.more_recipes.even_more_recipes.quartz.extras.CrystalChimesBlock;
 import com.more_recipes.even_more_recipes.quartz.ponder.QuartzDevicePonderTags;
 import com.more_recipes.even_more_recipes.quartz.prismatic.PrismLampBlock;
 import com.more_recipes.even_more_recipes.quartz.rose.QuartzSequencerBlockEntity;
+import com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.kinetics.press.PressingBehaviour.Mode;
@@ -34,14 +45,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * The Quartz update's device scenes (Q16d): Oscillator, Sequencer, Piezo Generator, Tesla Coil, Storm Engine, Growth
  * Crystal, Greenhouse Controller, Sound Dampener, Onyx Ward, Null Field Generator, Prism Lamp, Crystal Chimes and the
- * Dispatch Core. Structures: {@code tools/ponder/quartz_devices.py} ({@code ponder/quartz_devices_*.nbt}); text: inline
+ * Dispatch Core, plus the Ender scenes of Q16e (Receptacle, Relay, Lens and Amplifier). Structures: {@code tools/ponder/quartz_devices.py} ({@code ponder/quartz_devices_*.nbt}); text: inline
  * literals numbered by {@code tools/gen_ponder_lang.py}.
  * <p>
  * Ponder has no server logic, so the scenes write pulses, lamp states, crop ages and collector charge by hand
@@ -81,6 +94,12 @@ public final class QuartzDeviceScenes {
             .addStoryBoard("quartz_devices_crystal_chimes", QuartzDeviceScenes::crystalChimes, tag);
         helper.forComponents(id("dispatch_core"))
             .addStoryBoard("quartz_devices_dispatch_core", QuartzDeviceScenes::dispatchCore, tag);
+        helper.forComponents(id("ender_receptacle"), id("ender_tuning_crystal"))
+            .addStoryBoard("quartz_devices_ender_receptacle", QuartzDeviceScenes::enderReceptacle, tag);
+        helper.forComponents(id("ender_relay"))
+            .addStoryBoard("quartz_devices_ender_relay", QuartzDeviceScenes::enderRelay, tag);
+        helper.forComponents(id("ender_lens"), id("ender_amplifier"))
+            .addStoryBoard("quartz_devices_ender_upgrades", QuartzDeviceScenes::enderUpgrades, tag);
     }
 
     // ---- Oscillator --------------------------------------------------------------------------------------------
@@ -933,6 +952,269 @@ public final class QuartzDeviceScenes {
             .placeNearTarget()
             .pointAt(util.vector().topOf(corePos))
             .text("Ports it manages pause when nothing is needed, and other ports are left alone. Use one core per network. A Display Link on it can show each goal with its stock, its target and its status.");
+        scene.idle(150);
+        scene.markAsFinished();
+    }
+
+    // ---- Ender Receptacle (Q16e) -------------------------------------------------------------------------------
+
+    public static void enderReceptacle(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("quartz_devices_ender_receptacle", "Sending Outputs Away with the Ender Receptacle");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.75f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos crusherPos = util.grid().at(1, 1, 4);
+        BlockPos receptaclePos = util.grid().at(6, 1, 4);
+        BlockPos funnelPos = util.grid().at(7, 1, 4);
+        Selection crusher = util.select().position(crusherPos);
+        Selection kinetics = util.select().position(1, 0, 4).add(crusher);
+        Selection receptacle = util.select().position(receptaclePos);
+        Selection outFunnel = util.select().fromTo(7, 1, 4, 8, 1, 4);
+
+        scene.idle(5);
+        scene.world().showSection(crusher, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.idle(5);
+        scene.world().showSection(receptacle, Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showControls(util.vector().topOf(receptaclePos), Pointing.DOWN, 50).rightClick()
+            .withItem(TuningCrystals.ENDER.toStack());
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(receptaclePos))
+            .text("The Ender Receptacle holds 9 stacks. Right-click it with an Ender Tuning Crystal to bind the crystal to it: the crystal remembers the receptacle's position and dimension.");
+        scene.idle(130);
+
+        scene.overlay().showControls(util.vector().topOf(crusherPos), Pointing.DOWN, 50).rightClick()
+            .withItem(TuningCrystals.ENDER.toStack());
+        scene.idle(10);
+        scene.effects().indicateSuccess(crusherPos);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(crusherPos))
+            .text("Then fit the bound crystal into a Workshop machine's crystal slot, like any Machine Upgrade: right-click the machine with it. Here a Jaw Crusher has one slot, and Compressed machines have two.");
+        scene.idle(140);
+
+        scene.overlay().showControls(util.vector().topOf(crusherPos), Pointing.DOWN, 40).rightClick()
+            .withItem(new ItemStack(Items.COBBLESTONE));
+        scene.idle(10);
+        machineInput(scene, crusherPos, 0, new ItemStack(Items.COBBLESTONE, 16));
+        machineState(scene, crusherPos, State.RUNNING);
+        scene.idle(50);
+        machineInput(scene, crusherPos, 0, ItemStack.EMPTY);
+        machineState(scene, crusherPos, State.IDLE);
+        receptacleSlot(scene, receptaclePos, 0, new ItemStack(Items.GRAVEL, 16));
+        scene.effects().indicateSuccess(receptaclePos);
+        scene.overlay().showText(140)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(receptaclePos))
+            .text("When a run finishes, the machine's item outputs (results and leftovers) appear in the receptacle instead of its own output. It must be in the same dimension, in a loaded chunk and within 64 blocks. Otherwise the machine keeps its outputs.");
+        scene.idle(150);
+
+        scene.world().showSection(outFunnel, Direction.WEST);
+        scene.idle(15);
+        scene.world().flapFunnel(funnelPos, true);
+        receptacleSlot(scene, receptaclePos, 0, ItemStack.EMPTY);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(funnelPos))
+            .text("The receptacle is output only. Funnels, chutes, hoppers and arms can take items out of it, but nothing can be put in from outside, so a machine's crystal is the only way in.");
+        scene.idle(140);
+
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(receptaclePos))
+            .text("An empty-handed click gives you everything inside, and a Comparator reads how full it is. Fluids are not sent, only items, and a full receptacle makes the machine keep what does not fit.");
+        scene.idle(140);
+        scene.markAsFinished();
+    }
+
+    // ---- Ender Relay (Q16e) ------------------------------------------------------------------------------------
+
+    public static void enderRelay(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("quartz_devices_ender_relay", "Moving Items and Fluids with Ender Relays");
+        scene.configureBasePlate(0, 0, 11);
+        scene.scaleSceneView(.6f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos sourcePos = util.grid().at(0, 1, 5);
+        BlockPos senderPos = util.grid().at(1, 1, 5);
+        BlockPos receiverPos = util.grid().at(9, 1, 5);
+        BlockPos targetPos = util.grid().at(10, 1, 5);
+        BlockPos signalPos = util.grid().at(1, 2, 5);
+        Selection senderSide = util.select().fromTo(0, 1, 5, 3, 1, 5).add(util.select().position(3, 0, 5));
+        Selection receiverSide = util.select().fromTo(7, 1, 5, 10, 1, 5).add(util.select().position(7, 0, 5));
+        Selection senderKinetics = util.select().fromTo(1, 1, 5, 3, 1, 5);
+        Selection receiverKinetics = util.select().fromTo(7, 1, 5, 9, 1, 5);
+        Selection sender = util.select().position(senderPos);
+        Selection receiver = util.select().position(receiverPos);
+
+        ItemStack iron = new ItemStack(Items.IRON_INGOT);
+        ItemStack gold = new ItemStack(Items.GOLD_INGOT);
+
+        scene.idle(5);
+        scene.world().showSection(senderSide, Direction.EAST);
+        scene.idle(15);
+        scene.world().setKineticSpeed(senderKinetics, 32);
+        chestItem(scene, sourcePos, new ItemStack(Items.COBBLESTONE, 4 * EnderRelayBlockEntity.ITEMS_PER_PASS));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(senderPos))
+            .text("An Ender Relay works on the block it faces, here a chest, and takes rotation on the shaft behind it. It needs 16 stress units per RPM and at least 32 RPM, and does nothing while it turns slower.");
+        scene.idle(140);
+
+        scene.overlay().showControls(relaySlot(senderPos, true), Pointing.DOWN, 30).withItem(iron);
+        scene.idle(5);
+        scene.overlay().showControls(relaySlot(senderPos, false), Pointing.DOWN, 30).withItem(gold);
+        scene.idle(10);
+        scene.world().modifyBlockEntityNBT(sender, EnderRelayBlockEntity.class, nbt -> {
+            nbt.put("FrequencyFirst", iron.saveOptional(scene.world().getHolderLookupProvider()));
+            nbt.put("FrequencyLast", gold.saveOptional(scene.world().getHolderLookupProvider()));
+        });
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(relaySlot(senderPos, true))
+            .text("Set a frequency with two items on its top face, like a Redstone Link. A relay with both slots empty is not on any frequency.");
+        scene.idle(120);
+
+        scene.world().showSection(receiverSide, Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(receiverKinetics, 32);
+        scene.idle(5);
+        scene.overlay().showControls(relaySlot(receiverPos, true), Pointing.DOWN, 30).withItem(iron);
+        scene.idle(5);
+        scene.overlay().showControls(relaySlot(receiverPos, false), Pointing.DOWN, 30).withItem(gold);
+        scene.idle(10);
+        scene.world().modifyBlockEntityNBT(receiver, EnderRelayBlockEntity.class, nbt -> {
+            nbt.put("FrequencyFirst", iron.saveOptional(scene.world().getHolderLookupProvider()));
+            nbt.put("FrequencyLast", gold.saveOptional(scene.world().getHolderLookupProvider()));
+        });
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(receiverPos))
+            .text("A second relay with the same two items is its pair. It can stand at any distance, as long as it is in the same dimension, and it needs its own shaft turning at 32 RPM or more.");
+        scene.idle(140);
+
+        redstoneBlock(scene, signalPos, true);
+        scene.effects().indicateRedstone(signalPos);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(signalPos))
+            .text("A relay that has a redstone signal is the sender. Every other running relay on its frequency is a receiver.");
+        scene.idle(130);
+
+        for (int pass = 1; pass <= 4; pass++) {
+            chestItem(scene, sourcePos, new ItemStack(Items.COBBLESTONE, (4 - pass) * EnderRelayBlockEntity.ITEMS_PER_PASS));
+            chestItem(scene, targetPos, new ItemStack(Items.COBBLESTONE, pass * EnderRelayBlockEntity.ITEMS_PER_PASS));
+            scene.effects().indicateSuccess(targetPos);
+            if (pass == 1)
+                scene.overlay().showText(130)
+                    .attachKeyFrame()
+                    .placeNearTarget()
+                    .colored(PonderPalette.FAST)
+                    .pointAt(util.vector().topOf(targetPos))
+                    .text("Every 10 ticks the sender moves up to 16 items from its chest into the receivers' chests, one by one in turn. Items are only moved, never made.");
+            scene.idle(EnderRelayBlockEntity.INTERVAL * 2);
+        }
+        scene.idle(100);
+
+        scene.world().setBlock(sourcePos, AllBlocks.FLUID_TANK.getDefaultState(), true);
+        scene.world().setBlock(targetPos, AllBlocks.FLUID_TANK.getDefaultState(), true);
+        scene.idle(5);
+        tankFluid(scene, sourcePos, new FluidStack(Fluids.WATER, 4 * EnderRelayBlockEntity.FLUID_PER_PASS));
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(targetPos))
+            .text("Facing a tank, a relay moves fluid. The sender sends up to 1000 mB of one fluid per pass, so the same pair of relays moves items and fluids.");
+        scene.idle(30);
+        for (int pass = 1; pass <= 4; pass++) {
+            tankFluid(scene, sourcePos, new FluidStack(Fluids.WATER, (4 - pass) * EnderRelayBlockEntity.FLUID_PER_PASS));
+            tankFluid(scene, targetPos, new FluidStack(Fluids.WATER, pass * EnderRelayBlockEntity.FLUID_PER_PASS));
+            scene.effects().indicateSuccess(targetPos);
+            scene.idle(EnderRelayBlockEntity.INTERVAL * 2);
+        }
+        scene.idle(100);
+
+        scene.overlay().showText(140)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(receiverPos))
+            .text("With several receivers the sender takes them in turn. A receiver whose shaft is too slow, or whose target is full, is skipped. Wrench a relay to turn it towards another block.");
+        scene.idle(150);
+        scene.markAsFinished();
+    }
+
+    // ---- Ender Lens and Ender Amplifier (Q16e) -----------------------------------------------------------------
+
+    public static void enderUpgrades(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("quartz_devices_ender_upgrades", "Reaching Further with the Ender Lens and Amplifier");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos vacPos = util.grid().at(2, 1, 2);
+        BlockPos receiverPos = util.grid().at(6, 1, 6);
+        Vec3 centre = util.vector().centerOf(vacPos);
+        Selection vacuum = util.select().position(vacPos);
+        Selection vacuumKinetics = util.select().position(2, 0, 2).add(vacuum);
+        Selection wireless = util.select().fromTo(0, 1, 6, 8, 1, 6);
+
+        scene.idle(5);
+        scene.world().showSection(vacuum, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(vacuumKinetics, 16);
+        scene.overlay().chaseBoundingBoxOutline(PonderPalette.GREEN, "plain", new AABB(centre, centre).inflate(2), 70);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(vacPos))
+            .text("An Item Vacuum's reach is a sphere around it: 2 blocks at 16 RPM, up to 8 blocks at 256 RPM for the Andesite one.");
+        scene.idle(90);
+
+        scene.overlay().showControls(util.vector().topOf(vacPos), Pointing.DOWN, 50).rightClick()
+            .withItem(Ender.ENDER_LENS.toStack());
+        scene.idle(10);
+        scene.effects().indicateSuccess(vacPos);
+        scene.overlay().chaseBoundingBoxOutline(PonderPalette.FAST, "lens",
+            new AABB(centre, centre).inflate(2 + EnderLens.EXTRA_RADIUS), 110);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(vacPos))
+            .text("Right-click a vacuum of any tier with an Ender Lens to fit it: the reach grows by 2 blocks while the vacuum runs. One lens per vacuum, and it drops again when the vacuum is broken.");
+        scene.idle(140);
+
+        scene.world().showSection(wireless, Direction.NORTH);
+        scene.world().setKineticSpeed(wireless, 32);
+        scene.idle(15);
+        scene.overlay().showControls(util.vector().topOf(receiverPos), Pointing.DOWN, 50).rightClick()
+            .withItem(Ender.ENDER_AMPLIFIER.toStack());
+        scene.idle(10);
+        scene.effects().indicateSuccess(receiverPos);
+        scene.overlay().showText(140)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(receiverPos))
+            .text("Right-click a Kinetic Receiver with an Ender Amplifier and it hears its Transmitter from up to 1024 blocks instead of 256. One amplifier per receiver, and only the receiver needs it.");
         scene.idle(150);
         scene.markAsFinished();
     }
