@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "GTG",
+    " C "
+  ],
+  "key": {
+    "N": {
+      "item": "createevenmorerecipes:cast_iron_nugget"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "T": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "tag": "c:plates/cast_iron"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:gas_lamp"
+  }
+}

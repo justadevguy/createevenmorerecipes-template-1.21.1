@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/millworks/brazier"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/millworks/brazier"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/millworks/brazier_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/millworks/brazier"
+    }
+  }
+}

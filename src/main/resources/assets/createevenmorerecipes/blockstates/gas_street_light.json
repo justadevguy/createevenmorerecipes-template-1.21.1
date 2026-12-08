@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "part=bottom,lit=false": {
+      "model": "createevenmorerecipes:block/millworks/gas_street_light_bottom"
+    },
+    "part=bottom,lit=true": {
+      "model": "createevenmorerecipes:block/millworks/gas_street_light_bottom"
+    },
+    "part=middle,lit=false": {
+      "model": "createevenmorerecipes:block/millworks/gas_street_light_middle"
+    },
+    "part=middle,lit=true": {
+      "model": "createevenmorerecipes:block/millworks/gas_street_light_middle"
+    },
+    "part=top,lit=false": {
+      "model": "createevenmorerecipes:block/millworks/gas_street_light_top"
+    },
+    "part=top,lit=true": {
+      "model": "createevenmorerecipes:block/millworks/gas_street_light_top_lit"
+    }
+  }
+}

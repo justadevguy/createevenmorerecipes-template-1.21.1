@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L",
+    "P",
+    "P"
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:gas_lamp"
+    },
+    "P": {
+      "item": "createevenmorerecipes:cast_iron_lamp_post"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gas_street_light"
+  }
+}

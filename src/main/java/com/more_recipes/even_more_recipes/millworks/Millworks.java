@@ -26,6 +26,7 @@ public final class Millworks {
         // M1 Steam
 
         // M2 Gas and Fire
+        com.more_recipes.even_more_recipes.millworks.gas.GasWorks.init();
 
         // M3 Kitchen
 
@@ -67,6 +68,7 @@ public final class Millworks {
         // M1 Steam
 
         // M2 Gas and Fire
+        com.more_recipes.even_more_recipes.millworks.gas.GasWorks.register(modEventBus);
 
         // M3 Kitchen
 
@@ -106,6 +108,7 @@ public final class Millworks {
         // M1 Steam
 
         // M2 Gas and Fire
+        com.more_recipes.even_more_recipes.millworks.gas.GasWorks.commonSetup();
 
         // M3 Kitchen
 
@@ -145,6 +148,7 @@ public final class Millworks {
         // M1 Steam
 
         // M2 Gas and Fire
+        com.more_recipes.even_more_recipes.millworks.gas.GasWorks.registerCapabilities(event);
 
         // M3 Kitchen
 
@@ -186,6 +190,7 @@ public final class Millworks {
         // M1 Steam
 
         // M2 Gas and Fire
+        items.addAll(com.more_recipes.even_more_recipes.millworks.gas.GasWorks.tabItems());
 
         // M3 Kitchen
 

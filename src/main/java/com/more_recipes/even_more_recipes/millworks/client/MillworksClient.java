@@ -18,6 +18,7 @@ public final class MillworksClient {
         // M1 Steam
 
         // M2 Gas and Fire
+        com.more_recipes.even_more_recipes.millworks.gas.client.GasWorksClient.init(modEventBus);
 
         // M3 Kitchen
 

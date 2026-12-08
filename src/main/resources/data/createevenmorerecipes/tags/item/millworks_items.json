@@ -11,6 +11,11 @@
     "createevenmorerecipes:compressed_water_tower",
     "createevenmorerecipes:pitcher_pump",
     "createevenmorerecipes:hydraulic_ram",
-    "createevenmorerecipes:bilge_pump"
+    "createevenmorerecipes:bilge_pump",
+    "createevenmorerecipes:gas_lamp",
+    "createevenmorerecipes:gas_street_light",
+    "createevenmorerecipes:gasometer",
+    "createevenmorerecipes:brazier",
+    "createevenmorerecipes:coal_bunker"
   ]
 }

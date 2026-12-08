@@ -44,6 +44,7 @@ public final class MillworksJEI {
     static void registerRecipes(IRecipeRegistration registration) {
         // M1 Steam
         // M2 Gas and Fire
+        MillworksGasJEI.registerRecipes(registration);
         // M3 Kitchen
         // M4 Mills
         // M5a Water
