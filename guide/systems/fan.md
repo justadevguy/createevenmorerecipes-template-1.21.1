@@ -4,7 +4,7 @@ Fan Extension and the extra fan processing types (Sweetening, Growing, Sanding, 
 
 ## Fan Extension
 
-**Fan Extension** (`fan_extension/`): `AirCurrentMixin` sets a static boost (`FanBoost`) at the start of `AirCurrent.tick` and clears it at the end. `FanProcessingMixin` repeats `FanProcessing.applyProcessing` up to that many times. Stress scales with the RPM tier via `calculateStressApplied` + `updateStressFor` on speed change. The boost and stress per tier go through the `boostFor` / `stressFor` hooks, which the Thermal Fan Extension overrides (see Thermal tier). `FanBoost.multiplierFor(level, fan)` (public) is the best extension multiplier on a fan; the Flotation Cell uses it.
+**Fan Extension** (`fan_extension/`): `AirCurrentMixin` sets a static boost (`FanBoost`) at the start of `AirCurrent.tick` and clears it at the end. `FanProcessingMixin` repeats `FanProcessing.applyProcessing` up to that many times. Stress scales with the RPM tier via `calculateStressApplied` + `updateStressFor` on speed change. The boost and stress per tier go through the `boostFor` / `stressFor` hooks, which the Thermal Fan Extension overrides (see Thermal tier). `FanBoost.multiplierFor(level, fan)` (public) is the best extension multiplier on a fan, times `IndustrialFans.processingMultiplier(fan)` (2 for the Millworks Industrial Fan, else 1; so an Industrial Fan with a 2/4/6 extension processes 4/8/12 times); the Flotation Cell and nozzle outlets use it.
 
 ## Bulk Sweetening
 
