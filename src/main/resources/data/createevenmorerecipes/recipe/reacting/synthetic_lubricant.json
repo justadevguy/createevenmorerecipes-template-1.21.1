@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethylene",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:synthetic_lubricant",
+      "amount": 500
+    }
+  ]
+}

@@ -152,6 +152,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(CrucibleSmeltingCategory.create());
         // Industry stage 3: Cryo Chiller, Bulk Freezing
         ChillerJEI.addCategories(categories);
+        // Fluid Expansion: Chemical Reactor, Electrolyzer
+        FluidExpansionJEI.addCategories(categories);
         // Industry stage 2: Distillation Column
         categories.add(DistillingCategory.create());
         // Industry stage 4: Salvager, Enchantment Extractor

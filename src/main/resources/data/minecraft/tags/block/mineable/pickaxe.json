@@ -798,6 +798,8 @@
     "createevenmorerecipes:onyx_ward",
     "createevenmorerecipes:null_field_generator",
     "createevenmorerecipes:ender_receptacle",
-    "createevenmorerecipes:ender_relay"
+    "createevenmorerecipes:ender_relay",
+    "createevenmorerecipes:chemical_reactor",
+    "createevenmorerecipes:electrolyzer"
   ]
 }
