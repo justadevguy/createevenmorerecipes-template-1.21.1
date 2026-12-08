@@ -50,6 +50,7 @@ public final class FluidSet {
     public final DeferredItem<FluidTankItem> tankItem;
     public final DeferredHolder<BlockEntityType<?>, BlockEntityType<TieredFluidTankBlockEntity>> tankBe;
 
+    // Null for tiers without a steam engine (PVC, see FluidTier.hasSteamEngine()).
     public final DeferredBlock<TieredSteamEngineBlock> engine;
     public final DeferredItem<BlockItem> engineItem;
     public final DeferredHolder<BlockEntityType<?>, BlockEntityType<TieredSteamEngineBlockEntity>> engineBe;
@@ -82,7 +83,7 @@ public final class FluidSet {
         if (BY_TIER.put(tier, this) != null)
             throw new IllegalStateException("Fluid set registered twice: " + tier);
         // Create's own properties for these blocks, in the tier's material (bronze copies copper, steel iron).
-        Supplier<BlockBehaviour.Properties> base = () -> BlockBehaviour.Properties.ofFullCopy(tier.material.baseBlock);
+        Supplier<BlockBehaviour.Properties> base = tier::baseProperties;
 
         tank = blocks.registerBlock(tier.id("fluid_tank"), p -> new TieredFluidTankBlock(p, tier),
             base.get().noOcclusion().isRedstoneConductor((state, level, pos) -> true));
@@ -90,9 +91,15 @@ public final class FluidSet {
         tankItem = items.registerItem(tier.id("fluid_tank"), p -> new FluidTankItem(tank.get(), p));
         tankBe = blockEntity(blockEntities, tier.id("fluid_tank"), TieredFluidTankBlockEntity::new, tank);
 
-        engine = blocks.registerBlock(tier.id("steam_engine"), p -> new TieredSteamEngineBlock(p, tier), base.get());
-        engineItem = items.registerSimpleBlockItem(engine);
-        engineBe = blockEntity(blockEntities, tier.id("steam_engine"), TieredSteamEngineBlockEntity::new, engine);
+        if (tier.hasSteamEngine()) {
+            engine = blocks.registerBlock(tier.id("steam_engine"), p -> new TieredSteamEngineBlock(p, tier), base.get());
+            engineItem = items.registerSimpleBlockItem(engine);
+            engineBe = blockEntity(blockEntities, tier.id("steam_engine"), TieredSteamEngineBlockEntity::new, engine);
+        } else {
+            engine = null;
+            engineItem = null;
+            engineBe = null;
+        }
 
         // Pipes reuse Create's block entity classes; their own types keep them apart from Create's blocks.
         pipe = blocks.registerBlock(tier.id("fluid_pipe"), p -> new TieredFluidPipeBlock(p, tier), base.get().forceSolidOff());
@@ -140,7 +147,13 @@ public final class FluidSet {
 
     /** Items in creative-tab order. */
     public List<DeferredItem<?>> items() {
-        return List.of(tankItem, engineItem, pipeItem, pumpItem, smartPipeItem, valveItem);
+        return engineItem == null ? List.of(tankItem, pipeItem, pumpItem, smartPipeItem, valveItem)
+            : List.of(tankItem, engineItem, pipeItem, pumpItem, smartPipeItem, valveItem);
+    }
+
+    /** This tier's steam engine block, or Create's own for a tier without one (PVC). */
+    public Block engineBlock() {
+        return engine != null ? engine.get() : AllBlocks.STEAM_ENGINE.get();
     }
 
     /**
@@ -157,9 +170,11 @@ public final class FluidSet {
 
         // Engine output: the powered shaft multiplies this by the boiler's efficiency. Follows Create's steam
         // engine stress config times the tier's multiplier. Tooltip info: like Create's engine, up to 64 RPM.
-        BlockStressValues.CAPACITIES.register(engine.get(),
-            () -> BlockStressValues.getCapacity(AllBlocks.STEAM_ENGINE.get()) * tier.engineCapacityMultiplier());
-        BlockStressValues.RPM.register(engine.get(), new BlockStressValues.GeneratedRpm(64, true));
+        if (engine != null) {
+            BlockStressValues.CAPACITIES.register(engine.get(),
+                () -> BlockStressValues.getCapacity(AllBlocks.STEAM_ENGINE.get()) * tier.engineCapacityMultiplier());
+            BlockStressValues.RPM.register(engine.get(), new BlockStressValues.GeneratedRpm(64, true));
+        }
 
         // Copper casing on the pipe makes the encased version.
         EncasingRegistry.addVariant(pipe.get(), encasedPipe.get());

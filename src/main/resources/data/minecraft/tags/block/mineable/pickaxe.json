@@ -944,6 +944,13 @@
     "createevenmorerecipes:reinforced_concrete_slab",
     "createevenmorerecipes:reinforced_concrete_wall",
     "createevenmorerecipes:concrete_barrier",
-    "createevenmorerecipes:concrete_barrier_striped"
+    "createevenmorerecipes:concrete_barrier_striped",
+    "createevenmorerecipes:pvc_fluid_tank",
+    "createevenmorerecipes:pvc_fluid_pipe",
+    "createevenmorerecipes:pvc_encased_fluid_pipe",
+    "createevenmorerecipes:pvc_glass_fluid_pipe",
+    "createevenmorerecipes:pvc_mechanical_pump",
+    "createevenmorerecipes:pvc_smart_fluid_pipe",
+    "createevenmorerecipes:pvc_fluid_valve"
   ]
 }
