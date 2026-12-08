@@ -69,6 +69,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.commonSetup();
         com.more_recipes.even_more_recipes.fluids.leacher.Leachers.commonSetup();
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

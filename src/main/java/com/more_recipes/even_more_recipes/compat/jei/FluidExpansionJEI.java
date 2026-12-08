@@ -28,6 +28,7 @@ final class FluidExpansionJEI {
         SteelAJEI.addCategories(categories);
         CastIronBJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.addCategories(categories);
     }
 
     static void register(IRecipeRegistration registration) {
@@ -50,9 +51,14 @@ final class FluidExpansionJEI {
         SteelAJEI.register(registration);
         CastIronBJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.registerRecipes(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
         registration.addItemStackInfo(stack, Component.translatable(KEY + id));
+    }
+
+    static void registerCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.registerCatalysts(registration);
     }
 }
