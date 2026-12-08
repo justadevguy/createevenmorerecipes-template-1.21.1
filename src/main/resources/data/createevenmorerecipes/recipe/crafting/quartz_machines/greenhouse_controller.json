@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GFG",
+    "TMT",
+    "CKC"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "F": {
+      "item": "createevenmorerecipes:flawless_verdant_quartz"
+    },
+    "T": {
+      "item": "createevenmorerecipes:verdant_tube"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "tag": "c:plates/brass"
+    },
+    "K": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:greenhouse_controller"
+  }
+}
