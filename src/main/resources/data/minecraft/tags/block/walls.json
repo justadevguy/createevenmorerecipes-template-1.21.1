@@ -9,6 +9,26 @@
     "createevenmorerecipes:cast_iron_checker_plate_wall",
     "createevenmorerecipes:polished_cinnabar_wall",
     "createevenmorerecipes:vermilion_brick_wall",
-    "createevenmorerecipes:red_silt_brick_wall"
+    "createevenmorerecipes:red_silt_brick_wall",
+    "createevenmorerecipes:smoky_quartz_wall",
+    "createevenmorerecipes:smoky_quartz_brick_wall",
+    "createevenmorerecipes:frost_quartz_wall",
+    "createevenmorerecipes:frost_quartz_brick_wall",
+    "createevenmorerecipes:citrine_wall",
+    "createevenmorerecipes:citrine_brick_wall",
+    "createevenmorerecipes:storm_quartz_wall",
+    "createevenmorerecipes:storm_quartz_brick_wall",
+    "createevenmorerecipes:ender_quartz_wall",
+    "createevenmorerecipes:ender_quartz_brick_wall",
+    "createevenmorerecipes:verdant_quartz_wall",
+    "createevenmorerecipes:verdant_quartz_brick_wall",
+    "createevenmorerecipes:ember_quartz_wall",
+    "createevenmorerecipes:ember_quartz_brick_wall",
+    "createevenmorerecipes:black_onyx_wall",
+    "createevenmorerecipes:black_onyx_brick_wall",
+    "createevenmorerecipes:prismatic_quartz_wall",
+    "createevenmorerecipes:prismatic_quartz_brick_wall",
+    "createevenmorerecipes:rose_quartz_wall",
+    "createevenmorerecipes:rose_quartz_brick_wall"
   ]
 }

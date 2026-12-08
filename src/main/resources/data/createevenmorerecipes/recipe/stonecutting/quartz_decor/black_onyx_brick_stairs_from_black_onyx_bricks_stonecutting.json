@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:black_onyx_bricks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:black_onyx_brick_stairs",
+    "count": 1
+  }
+}

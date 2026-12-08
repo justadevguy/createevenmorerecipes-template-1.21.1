@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "CCC",
+    "I I"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/cast_iron"
+    },
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:brazier"
+  }
+}

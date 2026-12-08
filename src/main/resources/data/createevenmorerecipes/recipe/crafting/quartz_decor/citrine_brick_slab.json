@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:citrine_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:citrine_brick_slab"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:prismatic_quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polished_prismatic_quartz"
+    }
+  ]
+}

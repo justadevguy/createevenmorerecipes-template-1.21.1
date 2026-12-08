@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_daylight_detector",
+  "textures": {
+    "top": "createevenmorerecipes:block/quartz/photocell_top",
+    "side": "createevenmorerecipes:block/quartz/photocell_side"
+  }
+}

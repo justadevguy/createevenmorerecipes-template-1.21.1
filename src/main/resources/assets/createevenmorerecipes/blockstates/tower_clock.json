@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock"
+    },
+    "facing=north,powered=true": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock"
+    },
+    "facing=east,powered=false": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "createevenmorerecipes:block/millworks/instruments/tower_clock",
+      "y": 270
+    }
+  }
+}

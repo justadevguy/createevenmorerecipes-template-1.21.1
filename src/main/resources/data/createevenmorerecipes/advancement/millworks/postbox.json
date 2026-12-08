@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:postbox"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.postbox.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.postbox.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "postbox": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:postbox"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "postbox"
+    ]
+  ]
+}

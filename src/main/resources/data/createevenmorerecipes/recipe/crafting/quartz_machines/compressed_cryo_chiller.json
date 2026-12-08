@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "SQS"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:cryo_chiller"
+    },
+    "Q": {
+      "item": "createevenmorerecipes:flawless_frost_quartz"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_cryo_chiller"
+  }
+}

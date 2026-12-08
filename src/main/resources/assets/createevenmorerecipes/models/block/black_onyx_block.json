@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/quartz_decor/black_onyx_top",
+    "side": "createevenmorerecipes:block/quartz_decor/black_onyx_side"
+  }
+}

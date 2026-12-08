@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "STS",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gasometer"
+  }
+}

@@ -70,6 +70,12 @@ public class HoneyExtractorBlockEntity extends WorkshopMachineBlockEntity<HoneyE
         super(type, pos, state, false, LAYOUT);
     }
 
+    /** Organic: the Verdant Tuning Crystal boosts its chanced outputs. */
+    @Override
+    protected boolean organic() {
+        return true;
+    }
+
     @Override
     protected IRecipeTypeInfo recipeTypeInfo() {
         return HoneyExtractors.HONEY_EXTRACTING;
@@ -157,8 +163,9 @@ public class HoneyExtractorBlockEntity extends WorkshopMachineBlockEntity<HoneyE
 
         // Vanilla's smoked harvest: only the honey level resets, no bee is released.
         level.setBlock(pos, state.setValue(BeehiveBlock.HONEY_LEVEL, 0), 3);
-        level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.2f);
-        if (level instanceof ServerLevel server)
+        if (!isSilent())
+            level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.2f);
+        if (!isSilent() && level instanceof ServerLevel server)
             server.sendParticles(ParticleTypes.FALLING_HONEY, pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, 8, .4, .4, .4, 0);
         markDirty();
         return true;

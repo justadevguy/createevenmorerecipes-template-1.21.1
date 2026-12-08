@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/blazesteel"
+    },
+    {
+      "item": "createevenmorerecipes:polished_prismatic_quartz"
+    },
+    {
+      "item": "createevenmorerecipes:polished_prismatic_quartz"
+    },
+    {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:prismatic_tube"
+  }
+}

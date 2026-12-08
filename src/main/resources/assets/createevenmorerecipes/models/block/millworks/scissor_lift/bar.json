@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "arm": "createevenmorerecipes:block/millworks/scissor_lift_arm",
+    "particle": "createevenmorerecipes:block/millworks/scissor_lift_arm"
+  },
+  "elements": [
+    {
+      "name": "Bar",
+      "from": [
+        1,
+        7,
+        7
+      ],
+      "to": [
+        15,
+        9,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": "#arm"
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#arm"
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": "#arm"
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#arm"
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": "#arm"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": "#arm"
+        }
+      }
+    }
+  ]
+}

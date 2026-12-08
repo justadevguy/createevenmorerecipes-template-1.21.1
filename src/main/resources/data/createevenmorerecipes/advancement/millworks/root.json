@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steam_hammer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "createevenmorerecipes:textures/block/infrastructure/steel_plating.png"
+  },
+  "criteria": {
+    "any_millworks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:millworks_items"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "any_millworks"
+    ]
+  ]
+}

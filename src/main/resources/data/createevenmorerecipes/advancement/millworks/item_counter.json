@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:item_counter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.item_counter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.item_counter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/bucket_elevator",
+  "criteria": {
+    "item_counter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:item_counter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "item_counter"
+    ]
+  ]
+}

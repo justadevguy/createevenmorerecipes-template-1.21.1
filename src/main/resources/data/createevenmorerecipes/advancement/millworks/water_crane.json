@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:water_crane"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.water_crane.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.water_crane.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/semaphore_signal",
+  "criteria": {
+    "water_crane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:water_crane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "water_crane"
+    ]
+  ]
+}

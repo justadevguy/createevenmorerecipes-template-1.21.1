@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "BSB",
+    " T "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:potion_fountain"
+  }
+}

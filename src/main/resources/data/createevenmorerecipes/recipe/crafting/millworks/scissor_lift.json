@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "SXS",
+    "SCS"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_bolts"
+    },
+    "X": {
+      "item": "create:mechanical_piston"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:scissor_lift"
+  }
+}

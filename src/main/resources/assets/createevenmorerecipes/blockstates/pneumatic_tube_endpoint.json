@@ -1,0 +1,232 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "mode": "extract"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_extract_north"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "mode": "extract"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_extract_east"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "mode": "extract"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_extract_south"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "mode": "extract"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_extract_west"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "up"
+          },
+          {
+            "mode": "extract"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_extract_up"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "down"
+          },
+          {
+            "mode": "extract"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_extract_down"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "mode": "insert"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_insert_north"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "mode": "insert"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_insert_east"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "mode": "insert"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_insert_south"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "mode": "insert"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_insert_west"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "up"
+          },
+          {
+            "mode": "insert"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_insert_up"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "down"
+          },
+          {
+            "mode": "insert"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_endpoint_insert_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_down"
+      }
+    }
+  ]
+}

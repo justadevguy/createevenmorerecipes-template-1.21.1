@@ -89,6 +89,8 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
     private long blastTick = Long.MIN_VALUE / 2;
 
     private int lining;
+    /** Blows the current lining was fitted for ({@link #MAX_LINING} for a Refractory Lining, more for a Quartz one). */
+    private int liningMax = MAX_LINING;
     private int temperature = Temperature.AMBIENT;
     private int target = Temperature.AMBIENT;
     private int progress;
@@ -156,9 +158,20 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
         return lining;
     }
 
+    /** Blows the current lining was fitted for (its full size). */
+    public int liningMax() {
+        return liningMax;
+    }
+
     /** Restores the lining to {@value #MAX_LINING} blows. */
     public void reline() {
-        lining = MAX_LINING;
+        reline(MAX_LINING);
+    }
+
+    /** Fits a lining that lasts {@code blows} blows. */
+    public void reline(int blows) {
+        lining = blows;
+        liningMax = blows;
         markDirty();
     }
 
@@ -441,6 +454,7 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
     @Override
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putInt("Lining", lining);
+        compound.putInt("LiningMax", liningMax);
         compound.putInt("Temperature", temperature);
         compound.putInt("Target", target);
         compound.putInt("Progress", progress);
@@ -459,7 +473,8 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        lining = Math.max(0, Math.min(MAX_LINING, compound.getInt("Lining")));
+        liningMax = compound.contains("LiningMax") ? Math.max(MAX_LINING, compound.getInt("LiningMax")) : MAX_LINING;
+        lining = Math.max(0, Math.min(liningMax, compound.getInt("Lining")));
         temperature = compound.contains("Temperature") ? compound.getInt("Temperature") : Temperature.AMBIENT;
         target = compound.contains("Target") ? compound.getInt("Target") : Temperature.AMBIENT;
         progress = compound.getInt("Progress");
@@ -494,7 +509,7 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
             String.format("%.1f", FULL_AIR)), fullAir ? ChatFormatting.GREEN : ChatFormatting.GOLD));
         tooltip.add(line(Component.translatable(blastShown ? "createevenmorerecipes.bessemer.blast.yes"
             : "createevenmorerecipes.bessemer.blast.no"), blastShown ? ChatFormatting.GREEN : ChatFormatting.GOLD));
-        tooltip.add(line(Component.translatable("createevenmorerecipes.bessemer.lining", lining, MAX_LINING),
+        tooltip.add(line(Component.translatable("createevenmorerecipes.bessemer.lining", lining, liningMax),
             lining > 2 ? ChatFormatting.GRAY : ChatFormatting.RED));
         if (lining <= 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.bessemer.needs_relining"), ChatFormatting.RED));

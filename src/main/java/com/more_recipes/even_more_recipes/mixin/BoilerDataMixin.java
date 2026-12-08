@@ -13,6 +13,7 @@ import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.more_recipes.even_more_recipes.tiered_fluids.TieredBoiler;
 import com.more_recipes.even_more_recipes.tiered_fluids.TieredSteamEngineBlock;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
+import com.more_recipes.even_more_recipes.millworks.api.SteamConsumers;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.BoilerData;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -24,7 +25,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The boiler of a tiered tank (see FluidTier):
- * - only counts Steam Engines of its own tier as attached (Create's tanks keep counting only Create's engines),
+ * - only counts Steam Engines of its own tier as attached (Create's tanks keep counting only Create's engines); Millworks
+ *   steam consumers count on every boiler,
  * - shows that engine's stress capacity in its goggle tooltip,
  * - needs the tier's water multiplier per level (a compressed tier 10x its material's: Compressed Copper 100 mB/t
  *   instead of 10 mB/t),
@@ -71,6 +73,9 @@ public abstract class BoilerDataMixin implements TieredBoiler {
         remap = false)
     private boolean createevenmorerecipes$countMatchingEngines(BlockEntry<?> steamEngine, BlockState attached,
                                                                Operation<Boolean> original) {
+        // Millworks steam consumers (Steam Hammer, Steam Turbine) attach to any boiler and share it like engines
+        if (SteamConsumers.isConsumer(attached))
+            return true;
         if (createevenmorerecipes$tier != null)
             return attached.getBlock() instanceof TieredSteamEngineBlock engine && engine.tier() == createevenmorerecipes$tier;
         return original.call(steamEngine, attached);

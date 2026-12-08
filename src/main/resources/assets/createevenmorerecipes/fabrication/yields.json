@@ -754,6 +754,72 @@
     },
     {
       "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/pallet_rack",
+      "output": {
+        "id": "createevenmorerecipes:pallet_rack",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 2
+        },
+        {
+          "tag": "minecraft:wooden_slabs",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 2,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 6
+          },
+          {
+            "item": "minecraft:wooden_slabs",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/pneumatic_tube",
+      "output": {
+        "id": "createevenmorerecipes:pneumatic_tube",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/bronze",
+          "count": 2
+        },
+        {
+          "item": "minecraft:glass",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 6,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:bronze_sheet",
+            "count": 2
+          },
+          {
+            "item": "minecraft:glass",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
       "recipe": "createevenmorerecipes:stamping/powered_rail",
       "output": {
         "id": "minecraft:powered_rail",
@@ -871,6 +937,31 @@
           {
             "item": "createevenmorerecipes:steel_ingot",
             "count": 6
+          }
+        ]
+      },
+      "ratio": 1.5
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/steel_chute",
+      "output": {
+        "id": "createevenmorerecipes:steel_chute",
+        "count": 3
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/steel",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_sheet",
+            "count": 2
           }
         ]
       },
@@ -1694,6 +1785,39 @@
     },
     {
       "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/brazier",
+      "output": {
+        "id": "createevenmorerecipes:brazier",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 5
+          },
+          {
+            "item": "createevenmorerecipes:cast_iron_ingot",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 315
+      }
+    },
+    {
+      "machine": "sand_caster",
       "recipe": "createevenmorerecipes:sand_casting/cast_iron_bollard",
       "output": {
         "id": "createevenmorerecipes:cast_iron_bollard",
@@ -1979,6 +2103,47 @@
       "fluid": {
         "id": "createevenmorerecipes:molten_cast_iron",
         "amount": 10
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/semaphore_signal",
+      "output": {
+        "id": "createevenmorerecipes:semaphore_signal",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "minecraft:redstone_torch",
+          "count": 1
+        },
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:cast_iron_sheet",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:cast_iron_ingot",
+            "count": 2
+          },
+          {
+            "item": "minecraft:redstone_torch",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_cast_iron",
+        "amount": 135
       }
     },
     {

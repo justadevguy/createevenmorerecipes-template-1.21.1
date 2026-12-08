@@ -1,0 +1,154 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "drum": "createevenmorerecipes:block/millworks/roller_drum",
+    "particle": "createevenmorerecipes:block/millworks/roller_drum"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        6.0,
+        6
+      ],
+      "to": [
+        14,
+        10.0,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6.0,
+            14,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "east": {
+          "uv": [
+            6,
+            6.0,
+            10,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "south": {
+          "uv": [
+            2,
+            6.0,
+            14,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "west": {
+          "uv": [
+            6,
+            6.0,
+            10,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "up": {
+          "uv": [
+            2,
+            6,
+            14,
+            10
+          ],
+          "texture": "#drum"
+        },
+        "down": {
+          "uv": [
+            2,
+            6,
+            14,
+            10
+          ],
+          "texture": "#drum"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        6.0,
+        6
+      ],
+      "to": [
+        14,
+        10.0,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6.0,
+            14,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "east": {
+          "uv": [
+            6,
+            6.0,
+            10,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "south": {
+          "uv": [
+            2,
+            6.0,
+            14,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "west": {
+          "uv": [
+            6,
+            6.0,
+            10,
+            10.0
+          ],
+          "texture": "#drum"
+        },
+        "up": {
+          "uv": [
+            2,
+            6,
+            14,
+            10
+          ],
+          "texture": "#drum"
+        },
+        "down": {
+          "uv": [
+            2,
+            6,
+            14,
+            10
+          ],
+          "texture": "#drum"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          8.0
+        ]
+      }
+    }
+  ]
+}

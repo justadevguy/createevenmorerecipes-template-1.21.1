@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:polished_prismatic_quartz"
+  },
+  "result": {
+    "id": "createevenmorerecipes:prismatic_quartz_tile_stairs",
+    "count": 1
+  }
+}

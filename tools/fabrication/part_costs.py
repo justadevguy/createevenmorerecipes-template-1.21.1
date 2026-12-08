@@ -181,7 +181,7 @@ NONMETAL = {
     "minecraft:chest", "minecraft:barrel", "minecraft:string", "minecraft:leather", "minecraft:diamond",
     "minecraft:flint", "minecraft:stone_pressure_plate", "minecraft:redstone_torch", "minecraft:planks",
     "minecraft:andesite", "minecraft:obsidian_sheet", "create:polished_rose_quartz", "minecraft:log",
-    "minecraft:sleeper_slab", "minecraft:wool",
+    "minecraft:sleeper_slab", "minecraft:wool", "minecraft:glass", "minecraft:wooden_slabs",
 }
 
 
@@ -246,6 +246,15 @@ craft(_T_ + "cast_iron_bollard", 2, {CFLANGE: 1, CINGOT: 2})
 craft(_T_ + "cast_iron_door", 3, {CIS: 6})
 craft(_T_ + "steel_i_beam", 6, {STSH: 6, STING: 1})
 craft(_T_ + "pipe_rack", 4, {STROD: 4, STSH: 3})
+
+# ---- Millworks (M11): the crafting recipes of the sheet-built blocks that get a Fabrication route. Only these are listed;
+# the machines, tracks and Shipping Containers have no route (see guide/systems/millworks.md).
+_G_, _SL_ = "minecraft:glass", "minecraft:wooden_slabs"
+craft(_T_ + "steel_chute", 4, {STSH: 2})
+craft(_T_ + "pneumatic_tube", 6, {BSHT: 2, _G_: 1})
+craft(_T_ + "pallet_rack", 2, {STSH: 6, _SL_: 1})
+craft(_T_ + "brazier", 1, {CIS: 5, CINGOT: 2})
+craft(_T_ + "semaphore_signal", 1, {CIS: 1, CINGOT: 2, "minecraft:redstone_torch": 1})
 
 # ---- Create: shafts, gears, casings, kinetic parts -------------------------------------------------------------
 craft(SHAFT, 8, {AA: 2}, note="Create crafting: 4 per alloy")

@@ -94,6 +94,23 @@ public abstract class KineticWirelessBlock<T extends KineticBlockEntity> extends
             super(properties);
         }
 
+        /** Quartz Q9: an Ender Amplifier is fitted by right-click (one per receiver). */
+        @Override
+        protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state,
+                net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+                net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+            if (!com.more_recipes.even_more_recipes.quartz.ender.EnderAmplifier.matches(stack))
+                return super.useItemOn(stack, state, level, pos, player, hand, hit);
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof KineticReceiverBlockEntity receiver
+                && receiver.fitEnderAmplifier()) {
+                if (!player.getAbilities().instabuild)
+                    stack.shrink(1);
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
+                    net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 0.6f);
+            }
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+
         @Override
         public Class<KineticReceiverBlockEntity> getBlockEntityClass() {
             return KineticReceiverBlockEntity.class;

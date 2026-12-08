@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/millworks/compressed_steam_hammer/casing",
+    "casing": "createevenmorerecipes:block/millworks/compressed_steam_hammer/casing",
+    "head": "createevenmorerecipes:block/millworks/compressed_steam_hammer/head",
+    "rod": "createevenmorerecipes:block/millworks/compressed_steam_hammer/rod"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        23
+      ],
+      "to": [
+        9,
+        16,
+        25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#rod"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rod"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#rod"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rod"
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#rod"
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#rod"
+        }
+      }
+    }
+  ]
+}

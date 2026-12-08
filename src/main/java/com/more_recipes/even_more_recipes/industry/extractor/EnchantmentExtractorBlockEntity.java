@@ -131,7 +131,7 @@ public class EnchantmentExtractorBlockEntity extends WorkshopMachineBlockEntity<
     @Override
     protected void onRunsCompleted(ExtractingRecipe recipe, int runs) {
         if (level instanceof ServerLevel server)
-            server.playSound(null, worldPosition, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.8f,
+            machineSound(SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.8f,
                 0.9f + level.random.nextFloat() * 0.2f);
     }
 

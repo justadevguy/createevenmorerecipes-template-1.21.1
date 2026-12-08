@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/thermocouple"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/thermocouple",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/thermocouple",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/thermocouple",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/thermocouple",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/thermocouple",
+      "x": 90
+    }
+  }
+}

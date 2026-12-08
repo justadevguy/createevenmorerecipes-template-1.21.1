@@ -152,6 +152,14 @@ public class StormCollectorBlockEntity extends SmartBlockEntity implements IHave
         }
     }
 
+    /** Takes {@code amount} charge if there is that much (the Storm Engine, Quartz update): true if it did. */
+    public boolean drawCharge(int amount) {
+        if (amount <= 0 || charge < amount)
+            return false;
+        spendCharge(amount);
+        return true;
+    }
+
     private void spendCharge(int amount) {
         charge -= amount;
         dirty = true;

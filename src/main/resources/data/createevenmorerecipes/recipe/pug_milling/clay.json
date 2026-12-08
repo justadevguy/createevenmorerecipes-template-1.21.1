@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:pug_milling",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay"
+    }
+  ],
+  "processing_time": 100
+}

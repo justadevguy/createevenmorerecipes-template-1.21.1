@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    " S ",
+    " G "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:bowl"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rod"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "G": {
+      "item": "createevenmorerecipes:bronze_gear"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:anemometer"
+  }
+}

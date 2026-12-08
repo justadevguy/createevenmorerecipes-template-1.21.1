@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "IFI",
+    "III"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/cast_iron"
+    },
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "F": {
+      "item": "minecraft:smoker"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cooking_range"
+  }
+}

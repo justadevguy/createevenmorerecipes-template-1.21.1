@@ -172,7 +172,7 @@ public class SalvagerBlockEntity extends WorkshopMachineBlockEntity<SalvagingRec
     protected void onRunsCompleted(SalvagingRecipe recipe, int runs) {
         if (level instanceof ServerLevel server) {
             Vec3 at = Vec3.atCenterOf(worldPosition);
-            server.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f,
+            machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f,
                 0.8f + level.random.nextFloat() * 0.3f);
             if (scrapThisCycle)
                 FanAdvancements.awardNear(server, at, "industry/scrap_heap");

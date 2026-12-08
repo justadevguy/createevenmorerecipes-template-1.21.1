@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:polished_prismatic_quartz"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:prismatic_quartz_tiles"
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/cast_iron_casing",
+    "sheet": "createevenmorerecipes:block/cast_iron_sheet_block",
+    "pan": "createevenmorerecipes:block/millworks/mills_pan",
+    "stone": "minecraft:block/smooth_stone",
+    "particle": "createevenmorerecipes:block/cast_iron_casing"
+  },
+  "elements": [
+    {
+      "name": "yoke",
+      "from": [
+        2,
+        8,
+        7.5
+      ],
+      "to": [
+        14,
+        9.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6.5,
+            14,
+            8
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            2,
+            6.5,
+            14,
+            8
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "wheel_w",
+      "from": [
+        2.5,
+        5.2,
+        4.8
+      ],
+      "to": [
+        5.5,
+        11.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            4.2,
+            13.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "east": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            4.2,
+            5.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "west": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            4.8,
+            5.5,
+            11.2
+          ],
+          "texture": "#stone"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            4.8,
+            5.5,
+            11.2
+          ],
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "wheel_w_b",
+      "from": [
+        2.5,
+        5.2,
+        4.8
+      ],
+      "to": [
+        5.5,
+        11.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            4.2,
+            13.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "east": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            4.2,
+            5.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "west": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            4.8,
+            5.5,
+            11.2
+          ],
+          "texture": "#stone"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            4.8,
+            5.5,
+            11.2
+          ],
+          "texture": "#stone"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          4.0,
+          8.5,
+          8
+        ]
+      }
+    },
+    {
+      "name": "wheel_e",
+      "from": [
+        10.5,
+        5.2,
+        4.8
+      ],
+      "to": [
+        13.5,
+        11.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            4.2,
+            5.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "east": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            4.2,
+            13.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "west": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            4.8,
+            13.5,
+            11.2
+          ],
+          "texture": "#stone"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            4.8,
+            13.5,
+            11.2
+          ],
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "wheel_e_b",
+      "from": [
+        10.5,
+        5.2,
+        4.8
+      ],
+      "to": [
+        13.5,
+        11.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            4.2,
+            5.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "east": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            4.2,
+            13.5,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "west": {
+          "uv": [
+            4.8,
+            4.2,
+            11.2,
+            10.8
+          ],
+          "texture": "#stone"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            4.8,
+            13.5,
+            11.2
+          ],
+          "texture": "#stone"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            4.8,
+            13.5,
+            11.2
+          ],
+          "texture": "#stone"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          12.0,
+          8.5,
+          8
+        ]
+      }
+    }
+  ]
+}

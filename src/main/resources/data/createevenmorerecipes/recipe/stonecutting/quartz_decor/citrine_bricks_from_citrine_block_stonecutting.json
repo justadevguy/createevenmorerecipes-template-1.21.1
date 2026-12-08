@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:citrine_block"
+  },
+  "result": {
+    "id": "createevenmorerecipes:citrine_bricks",
+    "count": 1
+  }
+}

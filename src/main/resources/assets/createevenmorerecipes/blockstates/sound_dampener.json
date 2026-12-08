@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/quartz_machines/sound_dampener"
+    }
+  }
+}

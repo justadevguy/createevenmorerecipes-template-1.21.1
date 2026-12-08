@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/air_compressor_north"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/air_compressor_east"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/air_compressor_south"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/air_compressor_west"
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/millworks/air_compressor_up"
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/millworks/air_compressor_down"
+    }
+  }
+}

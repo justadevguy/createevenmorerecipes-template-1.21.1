@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bilge_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.bilge_pump.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.bilge_pump.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/water_tower",
+  "criteria": {
+    "bilge_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bilge_pump"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bilge_pump"
+    ]
+  ]
+}

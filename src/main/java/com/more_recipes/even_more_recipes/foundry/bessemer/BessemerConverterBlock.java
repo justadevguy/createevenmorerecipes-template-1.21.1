@@ -66,17 +66,18 @@ public class BessemerConverterBlock extends Block implements IBE<BessemerConvert
                                               InteractionHand hand, BlockHitResult hitResult) {
         if (stack.isEmpty())
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        boolean lining = BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(BessemerConverters.LINING_ITEM);
+        RefractoryLiningItem liningItem = stack.getItem() instanceof RefractoryLiningItem item ? item : null;
+        boolean lining = liningItem != null;
         boolean flux = stack.is(BessemerConverters.FLUX);
         if (!lining && !flux)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level.getBlockEntity(pos) instanceof BessemerConverterBlockEntity converter))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (lining) {
-            if (converter.lining() >= BessemerConverterBlockEntity.MAX_LINING)
+            if (converter.lining() >= liningItem.blows())
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!level.isClientSide) {
-                converter.reline();
+                converter.reline(liningItem.blows());
                 if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
                     com.more_recipes.even_more_recipes.foundry.FoundryAdvancements.BESSEMER_RELINE.get().trigger(serverPlayer);
                 if (!player.getAbilities().instabuild)

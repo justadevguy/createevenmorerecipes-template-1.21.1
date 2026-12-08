@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,greased=false": {
+      "model": "createevenmorerecipes:block/millworks/bronze_shaft_bushing/plain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,greased=false": {
+      "model": "createevenmorerecipes:block/millworks/bronze_shaft_bushing/plain"
+    },
+    "axis=z,greased=false": {
+      "model": "createevenmorerecipes:block/millworks/bronze_shaft_bushing/plain",
+      "x": 90
+    },
+    "axis=x,greased=true": {
+      "model": "createevenmorerecipes:block/millworks/bronze_shaft_bushing/greased",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,greased=true": {
+      "model": "createevenmorerecipes:block/millworks/bronze_shaft_bushing/greased"
+    },
+    "axis=z,greased=true": {
+      "model": "createevenmorerecipes:block/millworks/bronze_shaft_bushing/greased",
+      "x": 90
+    }
+  }
+}

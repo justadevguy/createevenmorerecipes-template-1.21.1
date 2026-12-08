@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:rendering",
+  "heat_requirement": "heated",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tallow"
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 4
+    }
+  ]
+}

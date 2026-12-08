@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/quartz_machines/null_field_generator"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/quartz_machines/null_field_generator",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/quartz_machines/null_field_generator",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

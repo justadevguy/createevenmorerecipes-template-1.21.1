@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/parallel_crystal_growth_chamber/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/parallel_crystal_growth_chamber/block",
+      "y": 90
+    }
+  }
+}

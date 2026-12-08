@@ -1,0 +1,297 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/cast_iron_casing",
+    "sheet": "createevenmorerecipes:block/cast_iron_sheet_block",
+    "pan": "createevenmorerecipes:block/millworks/mills_pan",
+    "grate": "createevenmorerecipes:block/millworks/mills_grate",
+    "particle": "createevenmorerecipes:block/cast_iron_casing"
+  },
+  "elements": [
+    {
+      "name": "drum_a",
+      "from": [
+        2,
+        4.8,
+        3.8
+      ],
+      "to": [
+        14,
+        13.2,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2.8,
+            14,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            2.8,
+            12.2,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "south": {
+          "uv": [
+            2,
+            2.8,
+            14,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            2.8,
+            12.2,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "up": {
+          "uv": [
+            2,
+            3.8,
+            14,
+            12.2
+          ],
+          "texture": "#grate"
+        },
+        "down": {
+          "uv": [
+            2,
+            3.8,
+            14,
+            12.2
+          ],
+          "texture": "#grate"
+        }
+      }
+    },
+    {
+      "name": "drum_b",
+      "from": [
+        2,
+        4.8,
+        3.8
+      ],
+      "to": [
+        14,
+        13.2,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2.8,
+            14,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            2.8,
+            12.2,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "south": {
+          "uv": [
+            2,
+            2.8,
+            14,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            2.8,
+            12.2,
+            11.2
+          ],
+          "texture": "#grate"
+        },
+        "up": {
+          "uv": [
+            2,
+            3.8,
+            14,
+            12.2
+          ],
+          "texture": "#grate"
+        },
+        "down": {
+          "uv": [
+            2,
+            3.8,
+            14,
+            12.2
+          ],
+          "texture": "#grate"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "rib_n",
+      "from": [
+        2,
+        8.5,
+        3.2
+      ],
+      "to": [
+        14,
+        9.5,
+        4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6.5,
+            14,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            11.2,
+            6.5,
+            12.8,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            2,
+            6.5,
+            14,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            6.5,
+            4.8,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            2,
+            3.2,
+            14,
+            4.8
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            2,
+            11.2,
+            14,
+            12.8
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "rib_s",
+      "from": [
+        2,
+        8.5,
+        11.2
+      ],
+      "to": [
+        14,
+        9.5,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6.5,
+            14,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            6.5,
+            4.8,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            2,
+            6.5,
+            14,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            11.2,
+            6.5,
+            12.8,
+            7.5
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            2,
+            11.2,
+            14,
+            12.8
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            2,
+            3.2,
+            14,
+            4.8
+          ],
+          "texture": "#sheet"
+        }
+      }
+    }
+  ]
+}

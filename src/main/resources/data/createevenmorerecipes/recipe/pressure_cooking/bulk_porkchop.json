@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:pressure_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cooked_porkchop",
+      "count": 3
+    }
+  ]
+}

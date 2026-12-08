@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:polished_smoky_quartz"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:smoky_quartz_tiles"
+  }
+}

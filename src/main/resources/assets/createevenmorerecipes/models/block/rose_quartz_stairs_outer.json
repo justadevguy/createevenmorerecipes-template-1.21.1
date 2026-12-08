@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "create:block/palettes/rose_quartz_top",
+    "top": "create:block/palettes/rose_quartz_top",
+    "side": "create:block/palettes/rose_quartz_side"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gas_lamp"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.gas_lamp.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.gas_lamp.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "gas_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gas_lamp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gas_lamp"
+    ]
+  ]
+}

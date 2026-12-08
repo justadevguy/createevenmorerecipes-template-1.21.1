@@ -1,0 +1,152 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flawless_prismatic_quartz"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.all_flawless.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.all_flawless.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/flawless",
+  "criteria": {
+    "has_rose_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_rose_quartz"
+          }
+        ]
+      }
+    },
+    "has_smoky_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_smoky_quartz"
+          }
+        ]
+      }
+    },
+    "has_frost_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_frost_quartz"
+          }
+        ]
+      }
+    },
+    "has_citrine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_citrine"
+          }
+        ]
+      }
+    },
+    "has_storm_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_storm_quartz"
+          }
+        ]
+      }
+    },
+    "has_ender_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_ender_quartz"
+          }
+        ]
+      }
+    },
+    "has_verdant_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_verdant_quartz"
+          }
+        ]
+      }
+    },
+    "has_ember_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_ember_quartz"
+          }
+        ]
+      }
+    },
+    "has_black_onyx": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_black_onyx"
+          }
+        ]
+      }
+    },
+    "has_prismatic_quartz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flawless_prismatic_quartz"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_rose_quartz"
+    ],
+    [
+      "has_smoky_quartz"
+    ],
+    [
+      "has_frost_quartz"
+    ],
+    [
+      "has_citrine"
+    ],
+    [
+      "has_storm_quartz"
+    ],
+    [
+      "has_ender_quartz"
+    ],
+    [
+      "has_verdant_quartz"
+    ],
+    [
+      "has_ember_quartz"
+    ],
+    [
+      "has_black_onyx"
+    ],
+    [
+      "has_prismatic_quartz"
+    ]
+  ]
+}

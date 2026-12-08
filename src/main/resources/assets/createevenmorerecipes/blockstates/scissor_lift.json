@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "createevenmorerecipes:block/millworks/scissor_lift/block"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/millworks/scissor_lift/block",
+      "y": 90
+    }
+  }
+}

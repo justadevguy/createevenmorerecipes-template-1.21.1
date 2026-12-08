@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlockEntity;
@@ -35,6 +37,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * <b>Stacking</b> ({@link #apply}): a faster grade replaces a slower one (the slower one's time is lost); the same speed
  * adds its time, up to {@link #MAX_TICKS} (or the single application's own length, if longer); a slower grade is
  * refused while a faster one lasts, so nothing is spent on it.
+ * <p>
+ * <b>Coolant</b>: a Workshop-base machine with a Coolant (or Prismatic) Tuning Crystal gets every application twice as
+ * long (and may stack to twice the cap); oilers pay the same, so they run it for half the fluid.
  * <p>
  * <b>Oilers</b> ({@link #topUpCost}): every {@link #CHECK_INTERVAL} ticks, a turning machine whose lubrication runs out
  * within {@link #TOP_UP_BELOW} ticks is given {@link #GRANT_TICKS} more, costing {@code GRANT_TICKS / ticksPerMb} mB
@@ -156,6 +161,9 @@ public final class Lubrications {
         if (level == null || level.isClientSide)
             return false;
         Lubricated lubricated = (Lubricated) be;
+        // Coolant Tuning Crystal: the lubricant lasts twice as long (this application, and the stacking cap).
+        int lasts = be instanceof WorkshopMachineBlockEntity<?> machine && machine.upgrades.hasEffect(CrystalEffect.COOLANT) ? 2 : 1;
+        ticks *= lasts;
         long now = level.getGameTime();
         Lubricant current = active(be);
         long until;
@@ -163,7 +171,7 @@ public final class Lubrications {
             until = now + ticks;
         } else if (lubricant.speed() == current.speed()) {
             long old = lubricated.createevenmorerecipes$getLubricatedUntil();
-            until = Math.min(now + Math.max(MAX_TICKS, ticks), Math.max(old, now) + ticks);
+            until = Math.min(now + Math.max(MAX_TICKS * lasts, ticks), Math.max(old, now) + ticks);
             if (until <= old)
                 return false;
         } else {
@@ -226,6 +234,7 @@ public final class Lubrications {
             return;
         RandomSource random = level.random;
         if (random.nextInt(40) != 0 || active(be) == null || !isMachine(be)
+            || be instanceof WorkshopMachineBlockEntity<?> silent && silent.isSilent()
             || !(be instanceof KineticBlockEntity kinetic) || kinetic.getSpeed() == 0)
             return;
         BlockPos pos = be.getBlockPos();

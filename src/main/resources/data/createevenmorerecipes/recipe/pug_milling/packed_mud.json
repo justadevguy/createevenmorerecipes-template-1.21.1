@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:pug_milling",
+  "ingredients": [
+    {
+      "item": "minecraft:mud"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:packed_mud"
+    }
+  ],
+  "processing_time": 40
+}

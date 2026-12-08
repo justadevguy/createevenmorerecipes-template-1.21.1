@@ -89,6 +89,7 @@ public class CreateEvenMoreRecipesClient {
         KineticClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
+        com.more_recipes.even_more_recipes.network.dispatch.client.DispatchClient.init(modEventBus); // Q14 Dispatch Core
 
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
@@ -123,10 +124,26 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorTiersClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.infuser.client.ChargeInfuserClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.infuser.client.InfuserTiersClient.init(modEventBus);
+        // Millworks update: partials, renderers, visuals and screens of its blocks
+        com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
         // Lubrication update: fluid tints, oilers, cans, Central Lubricator
         LubricationClient.init(modEventBus);
+        // Quartz update: Quartz Solution tint
+        com.more_recipes.even_more_recipes.quartz.client.QuartzClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.frost.client.FrostClient.init(modEventBus); // Q6 Frost
+        // Quartz Q13: Prism Lamp colour tint
+        com.more_recipes.even_more_recipes.quartz.prismatic.client.PrismaticClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.smoky.client.SmokyClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.rose.client.RoseQuartzClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.verdant.client.VerdantClient.init(modEventBus);
+        // Quartz Q1: Crystal Growth Chamber renderers and visuals
+        com.more_recipes.even_more_recipes.quartz.growth.client.GrowthChamberClient.init(modEventBus);
+        // Q12 Onyx: Null Field Generator shaft
+        com.more_recipes.even_more_recipes.quartz.onyx.client.OnyxClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.citrine.tower.client.SolarTowerClient.init(modEventBus); // Q7b Solar Tower
+        com.more_recipes.even_more_recipes.quartz.ender.client.EnderClient.init(modEventBus); // Q9 Ender
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
@@ -144,6 +161,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
         KineticClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
         FlotationClient.registerRenderers(event);
         AutoclaveClient.registerRenderers(event);
@@ -199,6 +217,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
         KineticClient.registerVisuals(event);
+        com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();
         CentrifugeClient.registerVisuals();
         AutoclaveClient.registerVisuals();
 

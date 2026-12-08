@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "SLS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "L": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:bucket_elevator"
+  }
+}

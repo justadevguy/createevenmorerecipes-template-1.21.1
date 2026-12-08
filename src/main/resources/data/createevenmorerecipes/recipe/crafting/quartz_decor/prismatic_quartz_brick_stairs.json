@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:prismatic_quartz_bricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:prismatic_quartz_brick_stairs"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/roller_conveyor"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/roller_conveyor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/roller_conveyor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/roller_conveyor",
+      "y": 270
+    }
+  }
+}

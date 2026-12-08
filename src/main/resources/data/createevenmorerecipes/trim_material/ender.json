@@ -1,0 +1,9 @@
+{
+  "asset_name": "ender",
+  "description": {
+    "color": "#2A9D86",
+    "translate": "trim_material.createevenmorerecipes.ender"
+  },
+  "ingredient": "createevenmorerecipes:ender_quartz",
+  "item_model_index": 0.06
+}

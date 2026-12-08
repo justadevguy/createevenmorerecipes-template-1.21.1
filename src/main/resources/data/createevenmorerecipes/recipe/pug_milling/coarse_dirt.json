@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:pug_milling",
+  "ingredients": [
+    {
+      "item": "minecraft:dirt"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:coarse_dirt",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

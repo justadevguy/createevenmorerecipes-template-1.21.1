@@ -1,0 +1,93 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:network_mechanism"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:prismatic_mechanism"
+    },
+    {
+      "chance": 8.0,
+      "id": "createevenmorerecipes:network_mechanism"
+    },
+    {
+      "chance": 5.0,
+      "id": "createevenmorerecipes:prismatic_tube"
+    },
+    {
+      "chance": 4.0,
+      "id": "createevenmorerecipes:flawless_prismatic_quartz"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:flawless_prismatic_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:prismatic_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:molten_quartz",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_prismatic_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_prismatic_mechanism"
+  }
+}

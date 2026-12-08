@@ -1,0 +1,146 @@
+{
+  "textures": {
+    "particle": "createevenmorerecipes:block/millworks/steam_hammer/casing",
+    "casing": "createevenmorerecipes:block/millworks/steam_hammer/casing",
+    "head": "createevenmorerecipes:block/millworks/steam_hammer/head",
+    "rod": "createevenmorerecipes:block/millworks/steam_hammer/rod"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        8,
+        20
+      ],
+      "to": [
+        12,
+        12,
+        28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            8
+          ],
+          "texture": "#head"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#head"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            8
+          ],
+          "texture": "#head"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#head"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#head"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#head"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        12,
+        22
+      ],
+      "to": [
+        10,
+        13,
+        26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            3,
+            10,
+            4
+          ],
+          "texture": "#rod"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            16,
+            4
+          ],
+          "texture": "#rod"
+        },
+        "south": {
+          "uv": [
+            6,
+            3,
+            10,
+            4
+          ],
+          "texture": "#rod"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            16,
+            4
+          ],
+          "texture": "#rod"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#rod"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#rod"
+        }
+      }
+    }
+  ]
+}

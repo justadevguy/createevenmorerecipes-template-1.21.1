@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "CTC",
+    "CKC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/cast_iron"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "K": {
+      "item": "create:basin"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rendering_vat"
+  }
+}

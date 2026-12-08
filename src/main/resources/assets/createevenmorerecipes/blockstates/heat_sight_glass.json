@@ -1,0 +1,119 @@
+{
+  "variants": {
+    "facing=north,heat=0": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_none"
+    },
+    "facing=north,heat=1": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_smouldering"
+    },
+    "facing=north,heat=2": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_kindled"
+    },
+    "facing=north,heat=3": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_seething"
+    },
+    "facing=north,heat=4": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_ultra"
+    },
+    "facing=east,heat=0": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_none",
+      "y": 90
+    },
+    "facing=east,heat=1": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_smouldering",
+      "y": 90
+    },
+    "facing=east,heat=2": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_kindled",
+      "y": 90
+    },
+    "facing=east,heat=3": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_seething",
+      "y": 90
+    },
+    "facing=east,heat=4": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_ultra",
+      "y": 90
+    },
+    "facing=south,heat=0": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_none",
+      "y": 180
+    },
+    "facing=south,heat=1": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_smouldering",
+      "y": 180
+    },
+    "facing=south,heat=2": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_kindled",
+      "y": 180
+    },
+    "facing=south,heat=3": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_seething",
+      "y": 180
+    },
+    "facing=south,heat=4": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_ultra",
+      "y": 180
+    },
+    "facing=west,heat=0": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_none",
+      "y": 270
+    },
+    "facing=west,heat=1": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_smouldering",
+      "y": 270
+    },
+    "facing=west,heat=2": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_kindled",
+      "y": 270
+    },
+    "facing=west,heat=3": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_seething",
+      "y": 270
+    },
+    "facing=west,heat=4": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_ultra",
+      "y": 270
+    },
+    "facing=up,heat=0": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_none",
+      "x": 270
+    },
+    "facing=up,heat=1": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_smouldering",
+      "x": 270
+    },
+    "facing=up,heat=2": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_kindled",
+      "x": 270
+    },
+    "facing=up,heat=3": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_seething",
+      "x": 270
+    },
+    "facing=up,heat=4": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_ultra",
+      "x": 270
+    },
+    "facing=down,heat=0": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_none",
+      "x": 90
+    },
+    "facing=down,heat=1": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_smouldering",
+      "x": 90
+    },
+    "facing=down,heat=2": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_kindled",
+      "x": 90
+    },
+    "facing=down,heat=3": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_seething",
+      "x": 90
+    },
+    "facing=down,heat=4": {
+      "model": "createevenmorerecipes:block/heat_sight_glass_ultra",
+      "x": 90
+    }
+  }
+}

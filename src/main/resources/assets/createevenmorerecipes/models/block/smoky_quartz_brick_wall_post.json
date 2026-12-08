@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "createevenmorerecipes:block/quartz_decor/smoky_quartz_bricks"
+  }
+}

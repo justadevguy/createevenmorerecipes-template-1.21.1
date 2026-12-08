@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polished_smoky_quartz"
+    },
+    {
+      "tag": "c:glass_panes"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:heat_sight_glass",
+    "count": 1
+  }
+}

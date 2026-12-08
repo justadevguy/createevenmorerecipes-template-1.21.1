@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:ender_quartz_block"
+  },
+  "result": {
+    "id": "createevenmorerecipes:ender_quartz_brick_slab",
+    "count": 2
+  }
+}

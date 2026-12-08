@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:water_tower"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.water_tower.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.water_tower.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "water_tower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:water_tower"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "water_tower"
+    ]
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#mark",
+    "glass": "createevenmorerecipes:block/millworks/pneumatic_tube_glass",
+    "band": "createevenmorerecipes:block/millworks/pneumatic_tube_band",
+    "hub": "createevenmorerecipes:block/millworks/pneumatic_tube_junction",
+    "mark": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        12.5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#mark"
+        },
+        "east": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4
+          ],
+          "texture": "#mark"
+        },
+        "west": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4
+          ],
+          "texture": "#mark"
+        },
+        "south": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4
+          ],
+          "texture": "#mark"
+        },
+        "north": {
+          "uv": [
+            5,
+            3.5,
+            11,
+            4
+          ],
+          "texture": "#mark"
+        }
+      }
+    }
+  ]
+}

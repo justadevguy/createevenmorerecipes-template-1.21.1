@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create:models/block/track/cross_d2_zo.obj",
+  "textures": {
+    "0": "createevenmorerecipes:block/millworks/bronze_track",
+    "1": "createevenmorerecipes:block/millworks/bronze_track_mip",
+    "2": "createevenmorerecipes:block/millworks/bronze_track_crossing",
+    "particle": "createevenmorerecipes:block/treated_planks"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:black_onyx_tiles"
+  },
+  "result": {
+    "id": "createevenmorerecipes:small_black_onyx_tiles",
+    "count": 1
+  }
+}

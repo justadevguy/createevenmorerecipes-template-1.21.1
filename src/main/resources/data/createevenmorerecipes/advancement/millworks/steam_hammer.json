@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steam_hammer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.steam_hammer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.steam_hammer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "steam_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steam_hammer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steam_hammer"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/prismatic_quartz_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/prismatic_quartz_block"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/prismatic_quartz_slab_top"
+    }
+  }
+}

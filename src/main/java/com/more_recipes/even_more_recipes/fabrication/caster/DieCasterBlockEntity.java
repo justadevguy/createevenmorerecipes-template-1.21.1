@@ -152,7 +152,7 @@ public class DieCasterBlockEntity extends WorkshopMachineBlockEntity<CastingReci
     }
 
     private void scanHeat() {
-        AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
         if (found.equals(heat))
             return;
         heat = found;
@@ -199,7 +199,7 @@ public class DieCasterBlockEntity extends WorkshopMachineBlockEntity<CastingReci
     protected void onRunsCompleted(CastingRecipe recipe, int runs) {
         if (level == null)
             return;
-        level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f,
+        machineSound(SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f,
             0.8f + level.random.nextFloat() * 0.2f);
         if (!(level instanceof ServerLevel server))
             return;

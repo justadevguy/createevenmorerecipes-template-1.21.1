@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/quartz_machines/onyx_ward_side",
+    "top": "createevenmorerecipes:block/quartz_machines/onyx_ward_top",
+    "bottom": "createevenmorerecipes:block/quartz_machines/onyx_ward_bottom"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "face=wall,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer"
+    },
+    "face=wall,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 90
+    },
+    "face=wall,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 180
+    },
+    "face=wall,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 270
+    },
+    "face=floor,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer"
+    },
+    "face=floor,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 90
+    },
+    "face=floor,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 180
+    },
+    "face=floor,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 270
+    },
+    "face=ceiling,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer"
+    },
+    "face=ceiling,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 90
+    },
+    "face=ceiling,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 180
+    },
+    "face=ceiling,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/steam_hammer",
+      "y": 270
+    }
+  }
+}

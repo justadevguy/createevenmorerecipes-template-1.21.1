@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WAW",
+    "CRC",
+    "CCC"
+  ],
+  "key": {
+    "W": {
+      "item": "create:millstone"
+    },
+    "A": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "C": {
+      "tag": "c:plates/cast_iron"
+    },
+    "R": {
+      "item": "create:crushing_wheel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:edge_runner_mill"
+  }
+}

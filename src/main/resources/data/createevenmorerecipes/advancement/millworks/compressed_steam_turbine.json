@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_steam_turbine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.compressed_steam_turbine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.compressed_steam_turbine.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/steam_turbine",
+  "criteria": {
+    "compressed_steam_turbine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_steam_turbine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_steam_turbine"
+    ]
+  ]
+}

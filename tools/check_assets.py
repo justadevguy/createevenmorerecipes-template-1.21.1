@@ -46,6 +46,7 @@ LANES = (
     "routed_mercury_still_lane",
     "parallel_stabilizing_bath_lane",
     "routed_stabilizing_bath_lane",
+    "parallel_crystal_growth_chamber_lane",
 )
 NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
 NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}

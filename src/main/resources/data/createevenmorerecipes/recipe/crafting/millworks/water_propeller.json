@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BSB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:water_propeller"
+  }
+}

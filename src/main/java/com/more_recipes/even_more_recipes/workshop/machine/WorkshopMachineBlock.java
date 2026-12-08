@@ -97,6 +97,18 @@ public abstract class WorkshopMachineBlock<BE extends WorkshopMachineBlockEntity
             item.setItem(remainder);
     }
 
+    /** Signal Tuning Crystal: a comparator reads the machine's progress (0 without the crystal). */
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        BE machine = getBlockEntity(level, pos);
+        return machine == null ? 0 : machine.comparatorSignal();
+    }
+
     @Override
     protected boolean isPathfindable(BlockState state, PathComputationType type) {
         return false;

@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:shell_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_chute",
+      "count": 3
+    }
+  ]
+}

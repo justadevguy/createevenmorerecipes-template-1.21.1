@@ -37,7 +37,7 @@ public class CoilWinderBlockEntity extends WorkshopMachineBlockEntity<CoilingRec
     @Override
     protected void onRunsCompleted(CoilingRecipe recipe, int runs) {
         if (level != null)
-            level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.4f,
+            machineSound(SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.4f,
                 1.1f + level.random.nextFloat() * 0.3f);
     }
 

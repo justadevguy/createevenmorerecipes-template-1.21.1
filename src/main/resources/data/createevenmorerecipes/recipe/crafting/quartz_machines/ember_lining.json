@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:polished_ember_quartz"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firebrick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ember_lining"
+  }
+}

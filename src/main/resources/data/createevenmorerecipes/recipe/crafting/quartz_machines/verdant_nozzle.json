@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:verdant_tube"
+    },
+    {
+      "item": "createevenmorerecipes:polished_verdant_quartz"
+    },
+    {
+      "tag": "c:plates/copper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:verdant_nozzle"
+  }
+}

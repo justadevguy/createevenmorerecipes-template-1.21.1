@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "SFS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:industrial_fan"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/quartz_decor/verdant_quartz_top",
+    "top": "createevenmorerecipes:block/quartz_decor/verdant_quartz_top",
+    "side": "createevenmorerecipes:block/quartz_decor/verdant_quartz_side"
+  }
+}

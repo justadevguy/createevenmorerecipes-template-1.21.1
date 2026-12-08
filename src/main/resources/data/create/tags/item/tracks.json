@@ -1,0 +1,8 @@
+{
+  "values": [
+    "createevenmorerecipes:cast_iron_track",
+    "createevenmorerecipes:bronze_track",
+    "createevenmorerecipes:steel_track"
+  ],
+  "replace": false
+}

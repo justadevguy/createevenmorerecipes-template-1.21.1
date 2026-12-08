@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/edge_runner_mill/block"
+    }
+  }
+}

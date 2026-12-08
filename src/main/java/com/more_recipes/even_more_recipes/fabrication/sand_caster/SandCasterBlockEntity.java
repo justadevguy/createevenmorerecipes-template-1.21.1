@@ -177,7 +177,7 @@ public class SandCasterBlockEntity extends WorkshopMachineBlockEntity<SandCastin
     }
 
     private void scanHeat() {
-        AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
         if (found.equals(heat))
             return;
         heat = found;
@@ -237,9 +237,9 @@ public class SandCasterBlockEntity extends WorkshopMachineBlockEntity<SandCastin
     protected void onRunsCompleted(SandCastingRecipe recipe, int runs) {
         if (level == null)
             return;
-        level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f,
+        machineSound(SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f,
             0.7f + level.random.nextFloat() * 0.2f);
-        level.playSound(null, worldPosition, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6f,
+        machineSound(SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6f,
             0.9f + level.random.nextFloat() * 0.2f);
     }
 

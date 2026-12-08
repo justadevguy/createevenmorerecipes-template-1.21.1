@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_track"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.track.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.track.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "track": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cast_iron_track",
+              "createevenmorerecipes:bronze_track",
+              "createevenmorerecipes:steel_track"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "track"
+    ]
+  ]
+}

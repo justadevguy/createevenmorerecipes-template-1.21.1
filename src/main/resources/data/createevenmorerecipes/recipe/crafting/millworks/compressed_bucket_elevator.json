@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "E": {
+      "item": "createevenmorerecipes:bucket_elevator"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "BEB",
+    "BTB",
+    "BEB"
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:compressed_bucket_elevator"
+  },
+  "show_notification": false
+}

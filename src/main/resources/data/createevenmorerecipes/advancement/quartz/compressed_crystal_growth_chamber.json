@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_crystal_growth_chamber"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.compressed_crystal_growth_chamber.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.compressed_crystal_growth_chamber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/crystal_growth_chamber",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_crystal_growth_chamber"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

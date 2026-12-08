@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/strongbox"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/strongbox",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/strongbox",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/strongbox",
+      "y": 270
+    }
+  }
+}

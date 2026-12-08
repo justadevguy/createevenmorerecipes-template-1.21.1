@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ETE"
+  ],
+  "key": {
+    "E": {
+      "item": "createevenmorerecipes:polished_ender_quartz"
+    },
+    "T": {
+      "item": "createevenmorerecipes:ender_tube"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ender_amplifier"
+  }
+}

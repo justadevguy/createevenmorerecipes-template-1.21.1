@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:quartz_refractory_lining"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.quartz_refractory_lining.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.quartz_refractory_lining.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/flawless",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:quartz_refractory_lining"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

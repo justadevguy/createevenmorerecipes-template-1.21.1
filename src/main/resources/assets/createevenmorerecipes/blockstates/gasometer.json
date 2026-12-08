@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/millworks/gasometer_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/gasometer_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/millworks/gasometer_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/millworks/gasometer_top"
+    }
+  }
+}

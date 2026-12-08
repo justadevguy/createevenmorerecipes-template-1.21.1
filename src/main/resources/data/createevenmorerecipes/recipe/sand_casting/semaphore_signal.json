@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:sand_casting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_cast_iron",
+      "amount": 135
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:semaphore_signal"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "createevenmorerecipes:block/millworks/steam_hammer/casing",
+    "casing": "createevenmorerecipes:block/millworks/steam_hammer/casing",
+    "head": "createevenmorerecipes:block/millworks/steam_hammer/head",
+    "rod": "createevenmorerecipes:block/millworks/steam_hammer/rod"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        1,
+        8
+      ],
+      "to": [
+        14,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            8,
+            15
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            8,
+            1,
+            16,
+            15
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            2,
+            0,
+            14,
+            8
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        0
+      ],
+      "to": [
+        11,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0,
+            11,
+            5
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            16,
+            5
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            11,
+            5
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            5
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            0,
+            11,
+            8
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            8,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        5
+      ],
+      "to": [
+        12,
+        12,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            11,
+            12
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            4,
+            8,
+            12
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            4,
+            5,
+            12,
+            8
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            12,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    }
+  ]
+}
