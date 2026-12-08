@@ -202,6 +202,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         NozzleInfo.registerCatalysts(registration);
         FabricationJEI.registerCatalysts(registration);
         HardwareJEI.registerCatalysts(registration);
+        QuartzJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());

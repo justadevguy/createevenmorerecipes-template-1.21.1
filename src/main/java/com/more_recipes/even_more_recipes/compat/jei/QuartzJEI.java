@@ -4,7 +4,11 @@ import java.util.List;
 
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
+import com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras;
+
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * JEI pages of the Quartz update. {@link CreateEvenMoreRecipesJEI} calls each method once; every stage adds ONE line
@@ -25,5 +29,15 @@ public final class QuartzJEI {
     static void registerRecipes(IRecipeRegistration registration) {
         // Q1 Crystal Growth Chamber
         CrystalGrowingCategory.registerInfo(registration);
+        // Q16a info pages for every other Quartz block and item
+        QuartzInfo.register(registration);
+    }
+
+    /** Our quartz items on Create's categories where they do the same work. */
+    static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        // Q15 Quartz Sandpaper polishes like Create's (it is a SandPaperItem, so every sandpaper_polishing recipe takes it)
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("create", "sandpaper_polishing"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type, QuartzExtras.QUARTZ_SANDPAPER.get()));
     }
 }
