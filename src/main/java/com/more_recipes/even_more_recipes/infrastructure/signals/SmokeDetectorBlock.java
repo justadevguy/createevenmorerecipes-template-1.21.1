@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.infrastructure.signals;
 
 import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.millworks.gas.GasWorks;
 
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
@@ -90,6 +91,9 @@ public class SmokeDetectorBlock extends FaceAttachedHorizontalDirectionalBlock {
                 continue;
             if (state.is(BlockTags.FIRE) || state.is(BlockTags.CAMPFIRES) && state.hasProperty(CampfireBlock.LIT)
                 && state.getValue(CampfireBlock.LIT))
+                return true;
+            // Millworks M2: leaking Gas Lamps and burning Braziers (block tag detector_smoke_sources)
+            if (state.is(GasWorks.DETECTOR_SMOKE_SOURCES) && GasWorks.isSmoking(state))
                 return true;
         }
         return !level.getEntitiesOfClass(LivingEntity.class, AABB.encapsulatingFullBlocks(min, max), LivingEntity::isOnFire).isEmpty();

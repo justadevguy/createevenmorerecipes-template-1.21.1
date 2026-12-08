@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:gas_street_light"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "createevenmorerecipes:gas_street_light",
+          "properties": {
+            "part": "bottom"
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "createevenmorerecipes:blocks/gas_street_light"
+}

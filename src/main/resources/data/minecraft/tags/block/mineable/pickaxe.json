@@ -458,6 +458,11 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:gas_lamp",
+    "createevenmorerecipes:gas_street_light",
+    "createevenmorerecipes:gasometer",
+    "createevenmorerecipes:brazier",
+    "createevenmorerecipes:coal_bunker"
   ]
 }
