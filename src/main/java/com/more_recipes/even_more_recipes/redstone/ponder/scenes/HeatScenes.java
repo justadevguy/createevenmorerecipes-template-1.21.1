@@ -309,7 +309,7 @@ public final class HeatScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().blockSurface(retortPos, Direction.NORTH))
-            .text("The Retort and the Still come in the same tiers as Create's machines: Compressed, Parallel, Routed and Compressed Parallel. They keep their rules: same temperatures, same recipes, same Coke and the same burner.");
+            .text("The Retort and the Still come in the same tiers as Create's machines: Compressed, Parallel and Routed. They keep their rules: same temperatures, same recipes, same Coke and the same burner.");
         scene.idle(140);
 
         scene.overlay().showText(130)
@@ -323,7 +323,7 @@ public final class HeatScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().blockSurface(stillPos, Direction.NORTH))
-            .text("Parallel machines work three in a row: the master takes the heat or the Coke, and the others share its temperature or its burner. Feed the master and the rest follow it.");
+            .text("Parallel machines work three in a row: the master takes the heat or the Coke, and the others share its temperature or its burner. Feed the master and the rest follow it. A Routed Retort sends packages down each lane's route; a Routed Still lets you wrench one face of each still as its only drain side.");
         scene.idle(140);
         scene.markAsFinished();
     }
