@@ -4603,7 +4603,7 @@
   "item.createevenmorerecipes.smoky_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): keeps the last heat level for _10 seconds_ after the heater drops.",
   "item.createevenmorerecipes.frost_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): lubricant on this machine lasts _2x_ as long.",
   "item.createevenmorerecipes.ender_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): outputs go to a paired Ender Receptacle within _64 blocks_.",
-  "item.createevenmorerecipes.verdant_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): _+25%_ chance on chanced outputs, only for recipes with no metal output.",
+  "item.createevenmorerecipes.verdant_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): _+25%%_ chance on chanced outputs, only for recipes with no metal output.",
   "item.createevenmorerecipes.onyx_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): no sound and no particles.",
   "item.createevenmorerecipes.prismatic_tuning_crystal.tooltip.summary": "Machine Upgrade (crystal slot): a Signal, Heat-Hold, Coolant and Silent Tuning Crystal in one.",
   "fluid_type.createevenmorerecipes.quartz_solution": "Quartz Solution",
