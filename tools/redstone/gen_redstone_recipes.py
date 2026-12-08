@@ -366,6 +366,12 @@ def scan_datapack(own):
                         [i.get("item") for i in data["ingredients"]] != [m("cinnabar_block")]:
                     fail("%s (decor) outputs line item %s other than 9 Purified Cinnabar from a Cinnabar Block" % (label, k))
             continue
+        if parts[:3] == ("crafting", "redstone", "gadget"):
+            # R9 gadgets: consume line items into a non-line, non-redstone block
+            _, red, out_line, ids_out = output_ge(data)
+            if red > EPS or out_line:
+                fail("%s (gadget) outputs redstone or a line item" % label)
+            continue
         fail("%s is not known to the redstone generator but uses line ids: %s. Add it to the allow-list "
              "in tools/redstone/gen_redstone_recipes.py after checking the ladder" % (label, ", ".join(sorted(hit))))
     return checked

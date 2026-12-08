@@ -19,6 +19,9 @@
     "createevenmorerecipes:charged_redstone_lattice",
     "createevenmorerecipes:supercharged_redstone_lattice",
     "createevenmorerecipes:stabilized_redstone_lattice",
-    "createevenmorerecipes:redstone_lattice_shard"
+    "createevenmorerecipes:redstone_lattice_shard",
+    "createevenmorerecipes:mercury_tilt_switch",
+    "createevenmorerecipes:capacitor_bank",
+    "createevenmorerecipes:signal_amplifier"
   ]
 }

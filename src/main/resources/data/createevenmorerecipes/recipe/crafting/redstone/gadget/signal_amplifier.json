@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TST",
+    "SLS"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    },
+    "L": {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:signal_amplifier",
+    "count": 2
+  }
+}
