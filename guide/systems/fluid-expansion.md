@@ -3,6 +3,7 @@
 About 60 new fluids, about 45 Bronze / Cast Iron / Steel / PVC machines and blocks, about 80 recipes on existing machines, four fluid mechanics (Corrosion, Viscosity, Gases, Cold) and a fluid Ultra heat source (Oxy-Hydrogen). Package `fluids/` (holder `FluidExpansion`, client `fluids/client/FluidExpansionClient`). Advancement root `fluids/root`. Version 1.0.41 (after the Smart Pump, 1.0.40). Keep this file up to date when changing the system.
 
 Status: spec written, nothing built.
+F0a (built): package `fluids/`: `FluidExpansion` (holder, hooked in the mod constructor, commonSetup, capabilities, creative tab), `ExpansionFluids` (61 fluids from spec strings; `ExpansionFluid` record with Kind/Flag), `SealedBucketItem` (tank-only buckets; plain `BucketItem` for the 8 placeable ones), `ExpansionLiquidBlock` (placeable effects, scheduled setting/boil-off, fluid interactions), `mechanics/FluidHazards`, `client/FluidExpansionClient`, `compat/jei/FluidExpansionJEI`; fluid tags, `fluid_expansion_buckets` item tag, `acid` damage type. NeoForge only auto-registers `FluidBucketWrapper` for exact `BucketItem`, so we register it for the sealed buckets.
 
 ## Rules (on top of CLAUDE.md "Rules that cross systems")
 

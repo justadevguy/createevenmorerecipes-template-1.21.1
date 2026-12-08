@@ -1,0 +1,12 @@
+{
+  "values": [
+    "createevenmorerecipes:molten_glass",
+    "createevenmorerecipes:flowing_molten_glass",
+    "createevenmorerecipes:molten_salt",
+    "createevenmorerecipes:flowing_molten_salt",
+    "createevenmorerecipes:molten_sulfur",
+    "createevenmorerecipes:flowing_molten_sulfur",
+    "createevenmorerecipes:molten_slag",
+    "createevenmorerecipes:flowing_molten_slag"
+  ]
+}
