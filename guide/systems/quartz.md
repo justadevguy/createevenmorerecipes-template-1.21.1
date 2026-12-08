@@ -358,6 +358,8 @@ Advancement tree in `advancement/quartz/` (35 files: the four original ones plus
 - **Mid** (parent `quartz/grown`, task): `thermocouple`, `solar_concentrator`, `tesla_coil`, `verdant_nozzle`, `ember_lining`, `onyx_ward`.
 - **End** (parent `quartz/flawless`, goal): `quartz_sequencer`, `quartz_refractory_lining`, `compressed_cryo_chiller`, `solar_tower` (triggers on Solar Receiver), `storm_engine`, `greenhouse` (triggers on Greenhouse Controller), `ember_core`, `null_field_generator`, `prismatic_mechanism`.
 - **Further:** `dispatch_core` (parent `quartz/prismatic_mechanism`, challenge); `all_flawless` (parent `quartz/flawless`, challenge) with ten `has_<type>` criteria, all required, one flawless crystal of each type.
+- Ender (added after Q9 merged): `ender_receptacle` (parent `grown`, task), `ender_relay` (parent `flawless`, goal).
+
 ## Q9 Ender (built)
 
 Package `quartz/ender/`, holder `Ender` (hooks in `CreateEvenMoreRecipes`: `init` + `register(modEventBus)` after `Verdant.init()`, `commonSetup` after `Verdant.commonSetup()`, `registerCapabilities` after Verdant's, `tabItems` right after `Quartz.tabItems()`; client `quartz/ender/client/EnderClient.init` after `VerdantClient.init`). Assets from `tools/quartz/gen_ender_blocks.py` (rerunnable). Recipes (hand-written) in `recipe/crafting/quartz_machines/{ender_lens,ender_amplifier,ender_receptacle,ender_relay}.json` as in the spec. Lang: one block at the end of `en_us.json`; the Ender Tuning Crystal's tooltip summary now says it is bound by right-clicking a receptacle. Pickaxe-mineable. Not checked in game visually (textures, the relay's slot boxes and recessed back, particles).
