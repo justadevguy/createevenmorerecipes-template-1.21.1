@@ -46,7 +46,7 @@ public final class TieredFluidPartials {
         casing = partial(tier, "fluid_pipe/casing");
         pumpCog = partial(tier, "mechanical_pump/cog");
         valvePointer = partial(tier, "fluid_valve/pointer");
-        engineSwaps = Map.of(
+        engineSwaps = !tier.hasSteamEngine() ? Map.of() : Map.of(
             AllPartialModels.ENGINE_PISTON, partial(tier, "steam_engine/piston"),
             AllPartialModels.ENGINE_LINKAGE, partial(tier, "steam_engine/linkage"),
             AllPartialModels.ENGINE_CONNECTOR, partial(tier, "steam_engine/shaft_connector"));

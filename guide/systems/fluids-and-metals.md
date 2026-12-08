@@ -35,3 +35,7 @@ Tiered fluid sets, Bronze/Steel/Blazesteel, Fluid Canisters and the Extreme Blaz
 **Extreme Blaze Burner** (`extreme_burner/`): Create's `HeatLevel` enum can't be extended, so Ultra is an extra `ULTRA` boolean blockstate property alongside `HEAT_LEVEL = SEETHING`. Create's machines therefore see Ultra as superheated. Render mixins swap in purple partials and the flame sprite shift when `ULTRA` is set.
 
 **Ember Core (Quartz Q11).** `ExtremeBlazeBurnerBlockEntity` has a saved `emberCore` flag (an `ember_core` item fitted by right-click, dropped on break through `quartz/ember/EmberLootModifier`, shown as a goggles line). While Ultra-heated and cored, the burner burns its fuel at half speed (the burn-time decrement is skipped every other tick by a Blaze Burner mixin calling `EmberLining.skipBurn`). The Extreme burner is still the only Ultra source. See `guide/systems/quartz.md` "Q11 Ember".
+
+## PVC tier (Fluid Expansion F5p)
+
+`FluidTier.PVC` (`pvc_`, `Material.PVC`: grade 0.5, base `WHITE_CONCRETE` with strength 1, corrosion resistant, `maxFluidTemperature` 400 K), not compressed, no steam engine (`FluidTier.hasSteamEngine()` false: `FluidSet` registers no engine and the client skips its partials, renderer and visual). Not gas rated. Set `PvcTier.FLUIDS` in `fluids/pvc/`. Melting above 400 K is `FluidDecay`'s. Details and recipes in `fluid-expansion.md` "PVC fluid tier (F5b)". Assets: `tools/fluids/gen_pvc_textures.py`.
