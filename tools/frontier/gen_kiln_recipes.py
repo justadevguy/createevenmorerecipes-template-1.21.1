@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the recipes of Frontier FR4 (the Pottery Kiln). Usage (from the repo root): python3 tools/frontier/gen_kiln_recipes.py
 
-Owns (never hand-edit): every file of `recipe/kiln_firing/` (the directory is rewritten) and the 16 glaze crafting
+Owns (never hand-edit): every file of `recipe/kiln_firing/` except its `redstone/` subdirectory (the Redstone generator's) and the 16 glaze crafting
 recipes `recipe/crafting/frontier/glaze_<colour>.json`. The Pottery Kiln's own crafting recipes
 (`recipe/crafting/frontier/pottery_kiln.json`, `compressed_pottery_kiln.json`) are hand-written.
 
@@ -54,8 +54,15 @@ def kiln(name, ingredients, results, time=100):
 
 
 def main():
+    # Everything but `redstone/` (tools/redstone/gen_redstone_recipes.py writes that subdirectory).
     if KILN.exists():
-        shutil.rmtree(KILN)
+        for entry in KILN.iterdir():
+            if entry.name == "redstone":
+                continue
+            if entry.is_dir():
+                shutil.rmtree(entry)
+            else:
+                entry.unlink()
 
     # Clay and ceramics.
     kiln("brick", [item("minecraft:clay_ball")], [result("minecraft:brick")])
