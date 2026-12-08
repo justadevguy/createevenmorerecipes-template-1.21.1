@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "ambientocclusion": false,
+  "flip_v": true,
+  "model": "create:models/block/track/ascending.obj",
+  "textures": {
+    "0": "createevenmorerecipes:block/millworks/cast_iron_track",
+    "1": "createevenmorerecipes:block/millworks/cast_iron_track_mip",
+    "particle": "createevenmorerecipes:block/cast_iron_sheet_block"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

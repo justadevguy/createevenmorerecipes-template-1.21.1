@@ -4489,5 +4489,11 @@
   "createevenmorerecipes.ponder.tag.infrastructure": "Infrastructure",
   "createevenmorerecipes.ponder.tag.infrastructure.description": "Gauges, sprinklers, hydrants, alarms, blast doors, silos and smokestacks that keep a factory running",
   "createevenmorerecipes.ponder.tag.lubrication": "Lubrication",
-  "createevenmorerecipes.ponder.tag.lubrication.description": "Oil and grease for faster machines: Drip Oilers, Oil Cans, greases and the Central Lubricator"
+  "createevenmorerecipes.ponder.tag.lubrication.description": "Oil and grease for faster machines: Drip Oilers, Oil Cans, greases and the Central Lubricator",
+  "block.createevenmorerecipes.cast_iron_track": "Cast Iron Train Track",
+  "block.createevenmorerecipes.cast_iron_track.tooltip.summary": "A Create train track with _Cast Iron_ rails and sleepers. Works with every train, signal and station exactly like the Train Track.",
+  "block.createevenmorerecipes.bronze_track": "Bronze Train Track",
+  "block.createevenmorerecipes.bronze_track.tooltip.summary": "A Create train track with _Bronze_ rails on _Treated Wood_ sleepers. Works with every train, signal and station exactly like the Train Track.",
+  "block.createevenmorerecipes.steel_track": "Steel Train Track",
+  "block.createevenmorerecipes.steel_track.tooltip.summary": "A Create train track with _Steel_ rails on grey concrete sleepers. Works with every train, signal and station exactly like the Train Track."
 }

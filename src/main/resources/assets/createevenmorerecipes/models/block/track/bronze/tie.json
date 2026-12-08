@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "render_type": "minecraft:cutout_mipped",
+  "model": "create:models/block/track/tie.obj",
+  "textures": {
+    "0": "createevenmorerecipes:block/millworks/bronze_track",
+    "1": "createevenmorerecipes:block/millworks/bronze_track_mip",
+    "2": "createevenmorerecipes:block/millworks/bronze_track_crossing",
+    "particle": "createevenmorerecipes:block/treated_planks"
+  }
+}

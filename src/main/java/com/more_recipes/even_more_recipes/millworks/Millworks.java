@@ -34,6 +34,7 @@ public final class Millworks {
         // M5b Fountains
 
         // M6a Tracks
+        com.more_recipes.even_more_recipes.millworks.track.MillTracks.init();
 
         // M6b Railway
 
@@ -186,6 +187,7 @@ public final class Millworks {
         // M5b Fountains
 
         // M6a Tracks
+        com.more_recipes.even_more_recipes.millworks.track.MillTracks.tabItems(items);
 
         // M6b Railway
 

@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create:models/block/track/diag_2.obj",
+  "textures": {
+    "0": "createevenmorerecipes:block/millworks/cast_iron_track",
+    "1": "createevenmorerecipes:block/millworks/cast_iron_track_mip",
+    "2": "createevenmorerecipes:block/millworks/cast_iron_track_crossing",
+    "particle": "createevenmorerecipes:block/cast_iron_sheet_block"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

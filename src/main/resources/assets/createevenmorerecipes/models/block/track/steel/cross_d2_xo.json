@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "create:models/block/track/cross_d2_xo.obj",
+  "textures": {
+    "0": "createevenmorerecipes:block/millworks/steel_track",
+    "1": "createevenmorerecipes:block/millworks/steel_track_mip",
+    "2": "createevenmorerecipes:block/millworks/steel_track_crossing",
+    "particle": "createevenmorerecipes:block/steel_sheet_block"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}
