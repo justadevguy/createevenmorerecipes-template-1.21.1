@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "distilling=false": {
+      "model": "createevenmorerecipes:block/mercury_still/block"
+    },
+    "distilling=true": {
+      "model": "createevenmorerecipes:block/mercury_still/block_lit"
+    }
+  }
+}
