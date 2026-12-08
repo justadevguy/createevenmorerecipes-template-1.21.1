@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soap",
+      "count": 2
+    }
+  ]
+}

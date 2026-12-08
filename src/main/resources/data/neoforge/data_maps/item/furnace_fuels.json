@@ -8,6 +8,9 @@
     },
     "createevenmorerecipes:coke_block": {
       "burn_time": 32000
+    },
+    "createevenmorerecipes:tallow": {
+      "burn_time": 800
     }
   }
 }

@@ -24,6 +24,7 @@ public final class MillworksJEI {
         // M1 Steam
         // M2 Gas and Fire
         // M3 Kitchen
+        MillworksKitchenJEI.addCategories(categories);
         // M4 Mills
         MillworksMillsJEI.addCategories(categories);
         // M5a Water
@@ -47,6 +48,7 @@ public final class MillworksJEI {
         // M2 Gas and Fire
         MillworksGasJEI.registerRecipes(registration);
         // M3 Kitchen
+        MillworksKitchenJEI.registerRecipes(registration);
         // M4 Mills
         MillworksMillsJEI.registerRecipes(registration);
         // M5a Water
@@ -72,6 +74,7 @@ public final class MillworksJEI {
         // M1 Steam
         // M2 Gas and Fire
         // M3 Kitchen
+        MillworksKitchenJEI.registerCatalysts(registration);
         // M4 Mills
         MillworksMillsJEI.registerCatalysts(registration);
         // M5a Water

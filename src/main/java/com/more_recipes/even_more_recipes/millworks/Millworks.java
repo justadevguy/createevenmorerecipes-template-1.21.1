@@ -29,6 +29,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.gas.GasWorks.init();
 
         // M3 Kitchen
+        com.more_recipes.even_more_recipes.millworks.kitchen.KitchenWorks.init();
 
         // M4 Mills
         com.more_recipes.even_more_recipes.millworks.mills.MillMachines.init();
@@ -74,6 +75,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.gas.GasWorks.register(modEventBus);
 
         // M3 Kitchen
+        com.more_recipes.even_more_recipes.millworks.kitchen.KitchenWorks.register(modEventBus);
 
         // M4 Mills
 
@@ -115,6 +117,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.gas.GasWorks.commonSetup();
 
         // M3 Kitchen
+        com.more_recipes.even_more_recipes.millworks.kitchen.KitchenWorks.commonSetup();
 
         // M4 Mills
         com.more_recipes.even_more_recipes.millworks.mills.MillMachines.commonSetup();
@@ -157,6 +160,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.gas.GasWorks.registerCapabilities(event);
 
         // M3 Kitchen
+        com.more_recipes.even_more_recipes.millworks.kitchen.KitchenWorks.registerCapabilities(event);
 
         // M4 Mills
         com.more_recipes.even_more_recipes.millworks.mills.MillMachines.registerCapabilities(event);
@@ -202,6 +206,7 @@ public final class Millworks {
         items.addAll(com.more_recipes.even_more_recipes.millworks.gas.GasWorks.tabItems());
 
         // M3 Kitchen
+        items.addAll(com.more_recipes.even_more_recipes.millworks.kitchen.KitchenWorks.tabItems());
 
         // M4 Mills
         items.addAll(com.more_recipes.even_more_recipes.millworks.mills.MillMachines.tabItems());
