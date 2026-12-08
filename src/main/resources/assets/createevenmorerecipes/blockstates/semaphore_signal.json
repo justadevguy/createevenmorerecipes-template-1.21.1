@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "half=lower,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_lower",
+      "y": 270
+    },
+    "half=upper,aspect=stop,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_stop",
+      "y": 270
+    },
+    "half=upper,aspect=caution,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_caution",
+      "y": 270
+    },
+    "half=upper,aspect=clear,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_clear",
+      "y": 270
+    },
+    "half=lower,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_lower"
+    },
+    "half=upper,aspect=stop,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_stop"
+    },
+    "half=upper,aspect=caution,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_caution"
+    },
+    "half=upper,aspect=clear,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_clear"
+    },
+    "half=lower,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_lower",
+      "y": 90
+    },
+    "half=upper,aspect=stop,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_stop",
+      "y": 90
+    },
+    "half=upper,aspect=caution,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_caution",
+      "y": 90
+    },
+    "half=upper,aspect=clear,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_clear",
+      "y": 90
+    },
+    "half=lower,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_lower",
+      "y": 180
+    },
+    "half=upper,aspect=stop,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_stop",
+      "y": 180
+    },
+    "half=upper,aspect=caution,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_caution",
+      "y": 180
+    },
+    "half=upper,aspect=clear,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/semaphore_signal_upper_clear",
+      "y": 180
+    }
+  }
+}

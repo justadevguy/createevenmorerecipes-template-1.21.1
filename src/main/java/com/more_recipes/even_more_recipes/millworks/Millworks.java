@@ -36,6 +36,7 @@ public final class Millworks {
         // M6a Tracks
 
         // M6b Railway
+        com.more_recipes.even_more_recipes.millworks.railway.RailWorks.init();
 
         // M7a Pneumatics
 
@@ -149,6 +150,7 @@ public final class Millworks {
         // M6a Tracks
 
         // M6b Railway
+        com.more_recipes.even_more_recipes.millworks.railway.RailWorks.registerCapabilities(event);
 
         // M7a Pneumatics
 
@@ -188,6 +190,7 @@ public final class Millworks {
         // M6a Tracks
 
         // M6b Railway
+        com.more_recipes.even_more_recipes.millworks.railway.RailWorks.tabItems(items);
 
         // M7a Pneumatics
 

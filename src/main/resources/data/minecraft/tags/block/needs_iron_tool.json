@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:train_loading_chute",
+    "createevenmorerecipes:railway_crossing_gate"
+  ]
+}

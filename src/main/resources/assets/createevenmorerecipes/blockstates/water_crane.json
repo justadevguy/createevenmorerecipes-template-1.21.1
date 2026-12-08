@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_middle"
+    },
+    "part=top,filling=false,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_idle"
+    },
+    "part=top,filling=true,facing=north": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_filling"
+    },
+    "part=top,filling=false,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_idle",
+      "y": 90
+    },
+    "part=top,filling=true,facing=east": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_filling",
+      "y": 90
+    },
+    "part=top,filling=false,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_idle",
+      "y": 180
+    },
+    "part=top,filling=true,facing=south": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_filling",
+      "y": 180
+    },
+    "part=top,filling=false,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_idle",
+      "y": 270
+    },
+    "part=top,filling=true,facing=west": {
+      "model": "createevenmorerecipes:block/millworks/water_crane_top_filling",
+      "y": 270
+    }
+  }
+}
