@@ -33,6 +33,7 @@ public final class FluidExpansionClient {
         com.more_recipes.even_more_recipes.fluids.bottler.client.BottlerClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.client.BronzeAClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.steelb.client.SteelBClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.settling.client.SettlingTankClient.init(modEventBus); // F3b
         com.more_recipes.even_more_recipes.fluids.dip.client.DipTankClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.vulcanizer.client.VulcanizerClient.init(modEventBus);
     }

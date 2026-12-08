@@ -32,6 +32,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.addCategories(categories);
         SteelBJEI.addCategories(categories);
+        BronzeBJEI.addCategories(categories); // F3b
     }
 
     static void register(IRecipeRegistration registration) {
@@ -55,6 +56,7 @@ final class FluidExpansionJEI {
         CastIronBJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.registerRecipes(registration);
+        BronzeBJEI.registerRecipes(registration);
         SteelBJEI.register(registration);
     }
 
