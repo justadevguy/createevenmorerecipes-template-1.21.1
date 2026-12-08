@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "Q",
+    "Q"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:chain"
+    },
+    "Q": {
+      "tag": "createevenmorerecipes:quartz/polished"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:crystal_chimes"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "frost",
+  "description": {
+    "color": "#9FDDF0",
+    "translate": "trim_material.createevenmorerecipes.frost"
+  },
+  "ingredient": "createevenmorerecipes:frost_quartz",
+  "item_model_index": 0.03
+}

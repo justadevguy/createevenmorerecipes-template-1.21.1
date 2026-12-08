@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ringing=false": {
+      "model": "createevenmorerecipes:block/crystal_chimes"
+    },
+    "ringing=true": {
+      "model": "createevenmorerecipes:block/crystal_chimes"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "rose",
+  "description": {
+    "color": "#E07A95",
+    "translate": "trim_material.createevenmorerecipes.rose"
+  },
+  "ingredient": "create:rose_quartz",
+  "item_model_index": 0.01
+}

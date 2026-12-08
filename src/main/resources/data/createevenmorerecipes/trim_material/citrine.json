@@ -1,0 +1,9 @@
+{
+  "asset_name": "citrine",
+  "description": {
+    "color": "#F0B83C",
+    "translate": "trim_material.createevenmorerecipes.citrine"
+  },
+  "ingredient": "createevenmorerecipes:citrine",
+  "item_model_index": 0.04
+}

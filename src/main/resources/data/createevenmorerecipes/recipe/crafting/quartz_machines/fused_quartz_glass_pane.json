@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:fused_quartz_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:fused_quartz_glass_pane"
+  }
+}
