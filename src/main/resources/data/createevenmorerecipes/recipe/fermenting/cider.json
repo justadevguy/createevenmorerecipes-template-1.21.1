@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "processing_time": 1800,
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cider",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 100
+    }
+  ]
+}

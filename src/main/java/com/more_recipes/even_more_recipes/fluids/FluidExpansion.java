@@ -36,6 +36,10 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.init();
         com.more_recipes.even_more_recipes.fluids.leacher.Leachers.init();
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.init();
+        com.more_recipes.even_more_recipes.fluids.tap.TreeTaps.init();
+        com.more_recipes.even_more_recipes.fluids.fermentation.FermentationVats.init();
+        com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.init();
+        com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -90,6 +94,10 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.leacher.Leachers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.tap.TreeTaps.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.fermentation.FermentationVats.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -115,6 +123,10 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.leacher.Leachers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.tap.TreeTaps.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.fermentation.FermentationVats.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.tabItems());
         return items;
     }
 }

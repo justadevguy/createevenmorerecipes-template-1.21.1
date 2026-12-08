@@ -36,6 +36,11 @@ public class ExpansionLiquidBlock extends LiquidBlock {
     public static final ResourceKey<DamageType> ACID =
         ResourceKey.create(Registries.DAMAGE_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "acid"));
 
+    /** Ticks a placed Brine source takes to dry into Salt Crust under a hot open sky (checked again that often). */
+    public static final int BRINE_DELAY = 1200;
+    /** Base temperature a biome needs for Brine to dry. */
+    public static final float BRINE_MIN_TEMPERATURE = 0.95f;
+
     private final String fluidId;
 
     public ExpansionLiquidBlock(FlowingFluid fluid, Properties properties, String fluidId) {
@@ -101,6 +106,7 @@ public class ExpansionLiquidBlock extends LiquidBlock {
             case "bitumen" -> 600;
             case "liquid_nitrogen" -> 200;
             case "liquid_concrete" -> 600;
+            case "brine" -> BRINE_DELAY;
             default -> 0;
         };
     }
@@ -126,6 +132,13 @@ public class ExpansionLiquidBlock extends LiquidBlock {
                     }
                 }
                 level.scheduleTick(pos, this, 200);
+            }
+            case "brine" -> {
+                // F3a: a source under open sky in a hot biome dries into Salt Crust; otherwise look again later.
+                if (level.canSeeSky(pos.above()) && level.getBiome(pos).value().getBaseTemperature() >= BRINE_MIN_TEMPERATURE)
+                    level.setBlockAndUpdate(pos, ExpansionItems.SALT_CRUST.get().defaultBlockState());
+                else
+                    level.scheduleTick(pos, this, BRINE_DELAY);
             }
             case "liquid_nitrogen" -> {
                 // Boils off: placed nitrogen does not last. (Placeholder for F-stage cryogenics.)

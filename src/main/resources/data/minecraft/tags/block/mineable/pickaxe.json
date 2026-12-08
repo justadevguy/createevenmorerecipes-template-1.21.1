@@ -822,6 +822,8 @@
     "createevenmorerecipes:hose_reel",
     "createevenmorerecipes:bottling_machine",
     "createevenmorerecipes:lye_leacher",
-    "createevenmorerecipes:condensing_coil"
+    "createevenmorerecipes:condensing_coil",
+    "createevenmorerecipes:evaporation_pan",
+    "createevenmorerecipes:seawater_intake"
   ]
 }
