@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/millworks/compressed_water_tower_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/compressed_water_tower_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/millworks/compressed_water_tower_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/millworks/compressed_water_tower_top"
+    }
+  }
+}

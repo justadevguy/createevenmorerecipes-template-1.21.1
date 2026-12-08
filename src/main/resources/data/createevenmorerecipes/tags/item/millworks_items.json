@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:water_tower",
+    "createevenmorerecipes:compressed_water_tower",
+    "createevenmorerecipes:pitcher_pump",
+    "createevenmorerecipes:hydraulic_ram",
+    "createevenmorerecipes:bilge_pump"
+  ]
 }

@@ -30,6 +30,7 @@ public final class Millworks {
         // M4 Mills
 
         // M5a Water
+        com.more_recipes.even_more_recipes.millworks.water.WaterWorks.init();
 
         // M5b Fountains
 
@@ -68,6 +69,7 @@ public final class Millworks {
         // M4 Mills
 
         // M5a Water
+        com.more_recipes.even_more_recipes.millworks.water.WaterWorks.register(modEventBus);
 
         // M5b Fountains
 
@@ -106,6 +108,7 @@ public final class Millworks {
         // M4 Mills
 
         // M5a Water
+        com.more_recipes.even_more_recipes.millworks.water.WaterWorks.commonSetup();
 
         // M5b Fountains
 
@@ -143,6 +146,7 @@ public final class Millworks {
         // M4 Mills
 
         // M5a Water
+        com.more_recipes.even_more_recipes.millworks.water.WaterWorks.registerCapabilities(event);
 
         // M5b Fountains
 
@@ -182,6 +186,7 @@ public final class Millworks {
         // M4 Mills
 
         // M5a Water
+        items.addAll(com.more_recipes.even_more_recipes.millworks.water.WaterWorks.tabItems());
 
         // M5b Fountains
 
