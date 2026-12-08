@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "minecraft:compass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:seismic_surveyor"
+  }
+}

@@ -800,6 +800,13 @@
     "createevenmorerecipes:ender_receptacle",
     "createevenmorerecipes:ender_relay",
     "createevenmorerecipes:pipe_heater",
-    "createevenmorerecipes:cold_plate"
+    "createevenmorerecipes:cold_plate",
+    "createevenmorerecipes:seismic_surveyor",
+    "createevenmorerecipes:wellhead",
+    "createevenmorerecipes:pumpjack",
+    "createevenmorerecipes:steel_pumpjack",
+    "createevenmorerecipes:pumpjack_top",
+    "createevenmorerecipes:steel_pumpjack_top",
+    "createevenmorerecipes:mud_pump"
   ]
 }

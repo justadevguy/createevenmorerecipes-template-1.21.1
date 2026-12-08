@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/oil/seismic_surveyor"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/oil/seismic_surveyor"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#createevenmorerecipes:oil_rich",
+  "features": "createevenmorerecipes:oil_seep",
+  "step": "lakes"
+}
