@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createevenmorerecipes:block/millworks/industrial_fan/block",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/industrial_fan/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/industrial_fan/block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/industrial_fan/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/millworks/industrial_fan/block"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/industrial_fan/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

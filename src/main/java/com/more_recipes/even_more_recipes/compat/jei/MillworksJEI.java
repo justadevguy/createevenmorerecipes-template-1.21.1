@@ -67,6 +67,7 @@ public final class MillworksJEI {
         // M9 Instruments
         MillworksInstrumentsJEI.registerRecipes(registration);
         // M10 Kinetic
+        MillworksKineticJEI.registerRecipes(registration);
         // M11 Fabrication routes
         // M12 Advancements
         // M13 Ponder
@@ -89,6 +90,7 @@ public final class MillworksJEI {
         // M8 Storage
         // M9 Instruments
         // M10 Kinetic
+        MillworksKineticJEI.registerCatalysts(registration);
         // M11 Fabrication routes
         // M12 Advancements
         // M13 Ponder

@@ -523,6 +523,9 @@
     "createevenmorerecipes:compressed_bucket_elevator",
     "createevenmorerecipes:roller_conveyor",
     "createevenmorerecipes:powered_roller_conveyor",
-    "createevenmorerecipes:item_counter"
+    "createevenmorerecipes:item_counter",
+    "createevenmorerecipes:industrial_fan",
+    "createevenmorerecipes:bronze_shaft_bushing",
+    "createevenmorerecipes:scissor_lift"
   ]
 }
