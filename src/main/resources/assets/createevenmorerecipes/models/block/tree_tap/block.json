@@ -1,0 +1,356 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/barrel_side",
+    "open": "minecraft:block/barrel_top_open",
+    "metal": "createevenmorerecipes:block/bronze_sheet_block",
+    "particle": "createevenmorerecipes:block/bronze_sheet_block"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        5,
+        7,
+        15
+      ],
+      "to": [
+        11,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            3,
+            11,
+            9
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            1,
+            9
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            5,
+            3,
+            11,
+            9
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            15,
+            3,
+            16,
+            9
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            1
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "name": "spile",
+      "from": [
+        7,
+        9,
+        8
+      ],
+      "to": [
+        9,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            8,
+            7
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            8,
+            5,
+            15,
+            7
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            7,
+            8,
+            9,
+            15
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            7,
+            1,
+            9,
+            8
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "name": "drip",
+      "from": [
+        7.5,
+        8,
+        8
+      ],
+      "to": [
+        8.5,
+        9,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            7,
+            8.5,
+            8
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            7,
+            8,
+            8
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            7,
+            8.5,
+            8
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            8,
+            7,
+            9.5,
+            8
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            8,
+            8.5,
+            9.5
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            8
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "name": "pot",
+      "from": [
+        4,
+        1,
+        3
+      ],
+      "to": [
+        12,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            12,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            13,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            12,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            11,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            3,
+            12,
+            11
+          ],
+          "texture": "#open"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            12,
+            13
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "rim",
+      "from": [
+        3.5,
+        6,
+        2.5
+      ],
+      "to": [
+        12.5,
+        7,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            9,
+            12.5,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            9,
+            13.5,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            9,
+            12.5,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            9,
+            11.5,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            2.5,
+            12.5,
+            11.5
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            4.5,
+            12.5,
+            13.5
+          ],
+          "texture": "#metal"
+        }
+      }
+    }
+  ]
+}

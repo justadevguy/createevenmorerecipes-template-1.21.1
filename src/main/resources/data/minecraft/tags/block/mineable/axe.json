@@ -35,6 +35,8 @@
     "createevenmorerecipes:iron_spring_crate",
     "createevenmorerecipes:steel_spring_crate",
     "createevenmorerecipes:paraffin_block",
-    "createevenmorerecipes:horse_gin"
+    "createevenmorerecipes:horse_gin",
+    "createevenmorerecipes:tree_tap",
+    "createevenmorerecipes:fermentation_vat"
   ]
 }

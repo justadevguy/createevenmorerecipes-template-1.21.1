@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BTB",
+    "BD "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "D": {
+      "item": "create:item_drain"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:evaporation_pan"
+  }
+}
