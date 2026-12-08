@@ -39,6 +39,9 @@
     "createevenmorerecipes:charged_redstone_lamp_brass",
     "createevenmorerecipes:charged_redstone_lamp_bronze",
     "createevenmorerecipes:charged_redstone_lamp_cast_iron",
-    "createevenmorerecipes:charged_redstone_lamp_steel"
+    "createevenmorerecipes:charged_redstone_lamp_steel",
+    "createevenmorerecipes:red_alloy_ingot",
+    "createevenmorerecipes:red_alloy_sheet",
+    "createevenmorerecipes:red_alloy_wire"
   ]
 }

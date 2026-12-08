@@ -6,6 +6,7 @@
     "#c:plates/forged_bronze",
     "#c:plates/hardened_steel",
     "#c:plates/cast_iron",
-    "#c:plates/galvanized_iron"
+    "#c:plates/galvanized_iron",
+    "#c:plates/red_alloy"
   ]
 }
