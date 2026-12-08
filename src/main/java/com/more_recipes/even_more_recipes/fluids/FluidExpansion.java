@@ -20,6 +20,7 @@ public final class FluidExpansion {
     /** Mod constructor: loading the holder registers the fluids, buckets and blocks. */
     public static void init() {
         ExpansionFluids.init();
+        ExpansionItems.init();
     }
 
     /** Mod constructor: our own registers (none yet; fluids ride on OreProcessing's registers, already bound). */
@@ -43,6 +44,7 @@ public final class FluidExpansion {
     /** The buckets, for the creative tab. */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(ExpansionItems.tabItems());
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
