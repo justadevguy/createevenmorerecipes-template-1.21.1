@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/fluid_expansion/sulfur_burner_side",
+    "down": "createevenmorerecipes:block/fluid_expansion/cast_iron_bottom",
+    "up": "createevenmorerecipes:block/fluid_expansion/sulfur_burner_top",
+    "north": "createevenmorerecipes:block/fluid_expansion/sulfur_burner_side",
+    "south": "createevenmorerecipes:block/fluid_expansion/sulfur_burner_side",
+    "east": "createevenmorerecipes:block/fluid_expansion/sulfur_burner_side",
+    "west": "createevenmorerecipes:block/fluid_expansion/sulfur_burner_side"
+  }
+}

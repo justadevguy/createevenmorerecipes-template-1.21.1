@@ -108,6 +108,12 @@ public final class SmokestackDraft {
     public static Draft of(Level level, BlockPos firstAbove, boolean compressedHost) {
         if (!level.isLoaded(firstAbove))
             return Draft.NONE;
+        // F4a: a Flue Gas Scrubber between the host and the column is transparent (the column starts above it).
+        if (level.getBlockState(firstAbove).is(com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.SCRUBBER.get())) {
+            firstAbove = firstAbove.above();
+            if (!level.isLoaded(firstAbove))
+                return Draft.NONE;
+        }
         Block bottom = level.getBlockState(firstAbove).getBlock();
         if (compressedHost && bottom == Smokestacks.COMPRESSED_SMOKESTACK.get())
             return new Draft(segments(level, firstAbove, bottom, COMPRESSED_CAP), true);

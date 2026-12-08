@@ -16,8 +16,13 @@ final class FluidExpansionJEI {
 
     private FluidExpansionJEI() {}
 
+    static void addCategories(java.util.List<com.simibubi.create.compat.jei.category.CreateRecipeCategory<?>> categories) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.addCategories(categories);
+    }
+
     static void register(IRecipeRegistration registration) {
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             Component text = Component.translatable(KEY + fluid.id());
             if (fluid.bucket() != null)

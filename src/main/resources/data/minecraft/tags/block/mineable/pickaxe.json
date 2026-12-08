@@ -810,6 +810,9 @@
     "createevenmorerecipes:steel_pumpjack",
     "createevenmorerecipes:pumpjack_top",
     "createevenmorerecipes:steel_pumpjack_top",
-    "createevenmorerecipes:mud_pump"
+    "createevenmorerecipes:mud_pump",
+    "createevenmorerecipes:pyrolysis_retort",
+    "createevenmorerecipes:sulfur_burner",
+    "createevenmorerecipes:flue_gas_scrubber"
   ]
 }

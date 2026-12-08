@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:pyrolysis",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:charcoal"
+    },
+    {
+      "id": "createevenmorerecipes:pyroligneous_acid",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:wood_gas",
+      "amount": 250
+    }
+  ]
+}

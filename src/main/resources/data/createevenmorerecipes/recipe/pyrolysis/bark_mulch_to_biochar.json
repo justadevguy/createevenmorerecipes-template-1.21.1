@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:pyrolysis",
+  "heat_requirement": "heated",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:biochar"
+    },
+    {
+      "id": "createevenmorerecipes:wood_gas",
+      "amount": 150
+    }
+  ]
+}
