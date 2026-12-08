@@ -22,6 +22,7 @@ public final class QuartzDevicePonderTags {
         "quartz_oscillator", "quartz_sequencer", "piezo_generator", "tesla_coil", "storm_engine",
         "growth_crystal", "greenhouse_controller", "sound_dampener", "onyx_ward", "null_field_generator",
         "prism_lamp", "crystal_chimes", "dispatch_core",
+        "ender_receptacle", "ender_tuning_crystal", "ender_relay", "ender_lens", "ender_amplifier",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {

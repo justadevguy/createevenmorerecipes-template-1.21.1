@@ -177,5 +177,53 @@ def dispatch_core():
     return s
 
 
+def ender_receptacle():
+    """A Jaw Crusher on a motor set into the plate (west), an Ender Receptacle four blocks east of it and an
+    extracting Andesite Funnel on the receptacle's east side with a barrel in front (the scene shows the funnel and
+    barrel late)."""
+    s = Structure("quartz_devices_ender_receptacle", 9, 4, 9)
+    motor(s, 1, 0, 4, "up")
+    s.put(1, 1, 4, ours("jaw_crusher"))
+    s.put(6, 1, 4, ours("ender_receptacle"))
+    s.put(7, 1, 4, "create:andesite_funnel", facing="east", extracting=True)
+    s.put(8, 1, 4, "minecraft:barrel", facing="up", open=False)
+    return s
+
+
+def ender_relay():
+    """Two Ender Relays on row z = 5, each with a chest on its working side (west and east ends), its own shaft and a
+    creative motor (x = 3 turning west, x = 7 turning east). The scene lays a Redstone Block on the west relay
+    (1,2,5) and turns both chests into tanks later."""
+    s = Structure("quartz_devices_ender_relay", 11, 4, 11)
+    s.put(0, 1, 5, "minecraft:chest", facing="east", type="single", waterlogged=False)
+    s.put(1, 1, 5, ours("ender_relay"), facing="west")
+    shaft(s, 2, 1, 5)
+    motor(s, 3, 1, 5, "west")
+    motor(s, 7, 1, 5, "east")
+    shaft(s, 8, 1, 5)
+    s.put(9, 1, 5, ours("ender_relay"), facing="east")
+    s.put(10, 1, 5, "minecraft:chest", facing="west", type="single", waterlogged=False)
+    return s
+
+
+def ender_upgrades():
+    """An Andesite Item Vacuum on a motor set into the plate (north west) and a wireless row on z = 6: motor,
+    Kinetic Transmitter, shafts, Kinetic Receiver (x = 6) and a shaft."""
+    s = Structure("quartz_devices_ender_upgrades", 9, 4, 9)
+    motor(s, 2, 0, 2, "up")
+    s.put(2, 1, 2, ours("andesite_item_vacuum"))
+    motor(s, 0, 1, 6, "east")
+    s.put(1, 1, 6, ours("kinetic_transmitter"), axis="x", linked=False)
+    shaft(s, 2, 1, 6)
+    shaft(s, 3, 1, 6)
+    shaft(s, 4, 1, 6)
+    shaft(s, 5, 1, 6)
+    s.put(6, 1, 6, ours("kinetic_receiver"), axis="x", linked=False)
+    shaft(s, 7, 1, 6)
+    shaft(s, 8, 1, 6)
+    return s
+
+
 STRUCTURES = [oscillator, sequencer, piezo, tesla, storm_engine, growth_crystal, greenhouse, sound_dampener,
-              onyx_ward, null_field, prism_lamp, crystal_chimes, dispatch_core]
+              onyx_ward, null_field, prism_lamp, crystal_chimes, dispatch_core, ender_receptacle, ender_relay,
+              ender_upgrades]

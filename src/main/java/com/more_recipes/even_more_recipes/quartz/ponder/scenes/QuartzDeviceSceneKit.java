@@ -2,6 +2,10 @@ package com.more_recipes.even_more_recipes.quartz.ponder.scenes;
 
 import com.more_recipes.even_more_recipes.frontier.storm.StormCollectorBlock;
 import com.more_recipes.even_more_recipes.frontier.storm.StormCollectorBlockEntity;
+import com.more_recipes.even_more_recipes.quartz.ender.EnderReceptacleBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.ponder.api.element.ElementLink;
@@ -12,10 +16,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * Helpers shared by the Quartz device scenes. Keep scene text out of here: {@code tools/gen_ponder_lang.py} numbers each
@@ -71,5 +78,48 @@ final class QuartzDeviceSceneKit {
 
     static void redstoneBlock(CreateSceneBuilder scene, BlockPos pos, boolean present) {
         scene.world().setBlock(pos, (present ? Blocks.REDSTONE_BLOCK : Blocks.AIR).defaultBlockState(), false);
+    }
+
+    // ---- Ender scenes (Q16e) -----------------------------------------------------------------------------------
+
+    @SuppressWarnings("unchecked")
+    private static final Class<WorkshopMachineBlockEntity<?>> MACHINE =
+        (Class<WorkshopMachineBlockEntity<?>>) (Class<?>) WorkshopMachineBlockEntity.class;
+
+    /** What a Workshop machine shows in goggles and drives its particles from (read from its sync packet). */
+    static void machineState(CreateSceneBuilder scene, BlockPos pos, State state) {
+        scene.world().modifyBlockEntity(pos, MACHINE, be -> {
+            var registries = be.getLevel().registryAccess();
+            CompoundTag tag = be.writeClient(new CompoundTag(), registries);
+            tag.putInt("State", state.ordinal());
+            be.readClient(tag, registries);
+        });
+    }
+
+    /** Puts a stack in a Workshop machine's input slot (replacing what was there). */
+    static void machineInput(CreateSceneBuilder scene, BlockPos pos, int slot, ItemStack stack) {
+        scene.world().modifyBlockEntity(pos, MACHINE, be -> be.inputInv.setStackInSlot(slot, stack.copy()));
+    }
+
+    /** Puts a stack in a slot of an Ender Receptacle (replacing what was there). */
+    static void receptacleSlot(CreateSceneBuilder scene, BlockPos pos, int slot, ItemStack stack) {
+        scene.world().modifyBlockEntity(pos, EnderReceptacleBlockEntity.class,
+            be -> be.inventory().setStackInSlot(slot, stack.copy()));
+    }
+
+    /** Puts a stack in the first slot of a chest. */
+    static void chestItem(CreateSceneBuilder scene, BlockPos pos, ItemStack stack) {
+        scene.world().modifyBlockEntity(pos, ChestBlockEntity.class, be -> be.setItem(0, stack.copy()));
+    }
+
+    /** Sets what a Create Fluid Tank holds (empty for none). */
+    static void tankFluid(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
+        scene.world().modifyBlockEntity(pos, FluidTankBlockEntity.class,
+            be -> be.getTankInventory().setFluid(fluid.copy()));
+    }
+
+    /** A frequency slot on the top face of an Ender Relay facing east or west (first slot nearer to the south). */
+    static Vec3 relaySlot(BlockPos pos, boolean first) {
+        return new Vec3(pos.getX() + .5, pos.getY() + 16.05 / 16, pos.getZ() + (first ? 13 : 3) / 16f);
     }
 }
