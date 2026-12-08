@@ -617,6 +617,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.init();
         // R3 Amalgamator
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.init();
+        com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.init();
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.init();
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.init();
         Lubrication.init();
@@ -704,6 +705,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
@@ -762,6 +764,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
@@ -830,6 +833,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
