@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:water_propeller",
+    "createevenmorerecipes:potion_fountain",
+    "createevenmorerecipes:diving_bell"
+  ]
 }
