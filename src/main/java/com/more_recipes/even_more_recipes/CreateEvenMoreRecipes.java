@@ -613,6 +613,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
         com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.init();
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.init();
+        com.more_recipes.even_more_recipes.redstone.bath.BathTiers.init();
         // R2 Mercury Still
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.init();
         com.more_recipes.even_more_recipes.redstone.still.StillTiers.init();
@@ -768,6 +769,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.bath.BathTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.registerCapabilities(event);
@@ -838,6 +840,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.bath.BathTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.still.StillTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);

@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.redstone.bath.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.more_recipes.even_more_recipes.redstone.bath.BathTiers;
 import com.more_recipes.even_more_recipes.redstone.bath.StabilizingBathBlockEntity;
 import com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
@@ -29,6 +30,8 @@ public final class StabilizingBathClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(StabilizingBaths.BATH_BE.get(), BathRenderer::new);
+        for (var type : BathTiers.types())
+            event.registerBlockEntityRenderer(type, BathRenderer::new);
     }
 
     public static class BathRenderer extends SafeBlockEntityRenderer<StabilizingBathBlockEntity> {
@@ -44,12 +47,14 @@ public final class StabilizingBathClient {
         @Override
         protected void renderSafe(StabilizingBathBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
                                   int light, int overlay) {
+            // A lane of a Parallel / Routed row shows its master's (shared) fluids.
+            StabilizingBathBlockEntity holder = be.tankHolder();
             float surface = FLOOR;
             for (int index : ORDER) {
-                FluidStack fluid = be.tanks[index].getFluid();
+                FluidStack fluid = holder.tanks[index].getFluid();
                 if (fluid.isEmpty())
                     continue;
-                float level = Mth.clamp(be.levels[index].getValue(partialTicks), 0, 1);
+                float level = Mth.clamp(holder.levels[index].getValue(partialTicks), 0, 1);
                 float height = Math.max(1 / 32f, level * (TOP - FLOOR) / 3f);
                 float next = surface + height;
                 NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid, WALL, surface, WALL, 1 - WALL, next, 1 - WALL,

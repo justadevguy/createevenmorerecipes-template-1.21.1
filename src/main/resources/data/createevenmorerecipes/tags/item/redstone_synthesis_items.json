@@ -62,6 +62,9 @@
     "createevenmorerecipes:routed_cinnabar_retort",
     "createevenmorerecipes:compressed_mercury_still",
     "createevenmorerecipes:parallel_mercury_still",
-    "createevenmorerecipes:routed_mercury_still"
+    "createevenmorerecipes:routed_mercury_still",
+    "createevenmorerecipes:compressed_stabilizing_bath",
+    "createevenmorerecipes:parallel_stabilizing_bath",
+    "createevenmorerecipes:routed_stabilizing_bath"
   ]
 }
