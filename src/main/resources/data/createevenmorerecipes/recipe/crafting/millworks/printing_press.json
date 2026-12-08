@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "CAC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/cast_iron"
+    },
+    "P": {
+      "item": "create:mechanical_press"
+    },
+    "A": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:printing_press"
+  }
+}

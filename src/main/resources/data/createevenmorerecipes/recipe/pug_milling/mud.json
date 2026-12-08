@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:pug_milling",
+  "ingredients": [
+    {
+      "item": "minecraft:dirt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mud"
+    }
+  ],
+  "processing_time": 40
+}

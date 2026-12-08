@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "P P",
+    "CAC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/cast_iron"
+    },
+    "P": {
+      "item": "create:sand_paper"
+    },
+    "A": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tumbler"
+  }
+}

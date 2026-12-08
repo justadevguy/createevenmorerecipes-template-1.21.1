@@ -25,6 +25,7 @@ public final class MillworksJEI {
         // M2 Gas and Fire
         // M3 Kitchen
         // M4 Mills
+        MillworksMillsJEI.addCategories(categories);
         // M5a Water
         // M5b Fountains
         // M6a Tracks
@@ -46,6 +47,7 @@ public final class MillworksJEI {
         // M2 Gas and Fire
         // M3 Kitchen
         // M4 Mills
+        MillworksMillsJEI.registerRecipes(registration);
         // M5a Water
         // M5b Fountains
         // M6a Tracks
@@ -66,6 +68,7 @@ public final class MillworksJEI {
         // M2 Gas and Fire
         // M3 Kitchen
         // M4 Mills
+        MillworksMillsJEI.registerCatalysts(registration);
         // M5a Water
         // M5b Fountains
         // M6a Tracks

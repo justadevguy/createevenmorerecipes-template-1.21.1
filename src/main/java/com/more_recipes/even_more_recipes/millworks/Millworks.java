@@ -28,6 +28,7 @@ public final class Millworks {
         // M3 Kitchen
 
         // M4 Mills
+        com.more_recipes.even_more_recipes.millworks.mills.MillMachines.init();
 
         // M5a Water
 
@@ -104,6 +105,7 @@ public final class Millworks {
         // M3 Kitchen
 
         // M4 Mills
+        com.more_recipes.even_more_recipes.millworks.mills.MillMachines.commonSetup();
 
         // M5a Water
 
@@ -141,6 +143,7 @@ public final class Millworks {
         // M3 Kitchen
 
         // M4 Mills
+        com.more_recipes.even_more_recipes.millworks.mills.MillMachines.registerCapabilities(event);
 
         // M5a Water
 
@@ -180,6 +183,7 @@ public final class Millworks {
         // M3 Kitchen
 
         // M4 Mills
+        items.addAll(com.more_recipes.even_more_recipes.millworks.mills.MillMachines.tabItems());
 
         // M5a Water
 

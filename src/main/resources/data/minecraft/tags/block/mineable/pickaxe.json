@@ -458,6 +458,10 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:edge_runner_mill",
+    "createevenmorerecipes:pug_mill",
+    "createevenmorerecipes:tumbler",
+    "createevenmorerecipes:printing_press"
   ]
 }
