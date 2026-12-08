@@ -660,6 +660,8 @@
     "createevenmorerecipes:tesla_coil",
     "createevenmorerecipes:storm_engine",
     "createevenmorerecipes:photocell",
-    "createevenmorerecipes:solar_concentrator"
+    "createevenmorerecipes:solar_concentrator",
+    "createevenmorerecipes:growth_crystal",
+    "createevenmorerecipes:greenhouse_controller"
   ]
 }

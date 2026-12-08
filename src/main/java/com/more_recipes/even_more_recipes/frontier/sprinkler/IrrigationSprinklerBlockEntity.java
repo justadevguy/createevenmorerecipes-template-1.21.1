@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.frontier.FrontierFluids;
 import com.more_recipes.even_more_recipes.growing.GrowingBlocks;
+import com.more_recipes.even_more_recipes.quartz.verdant.VerdantNozzle;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import dev.ryanhcode.sable.companion.SableCompanion;
@@ -95,10 +96,15 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
 
     /** Radius in blocks for a speed: 2 below 32 RPM, +1 every 32 RPM, 7 from 160 RPM; 0 when too slow. */
     public static int radiusFor(float rpm) {
+        return radiusFor(rpm, MAX_RADIUS);
+    }
+
+    /** As {@link #radiusFor(float)} with another cap (the Verdant Nozzle raises it to 9). */
+    public static int radiusFor(float rpm, int cap) {
         rpm = Math.abs(rpm);
         if (rpm < MIN_RPM)
             return 0;
-        return Mth.clamp(Mth.floor(2 + rpm / 32), MIN_RADIUS, MAX_RADIUS);
+        return Mth.clamp(Mth.floor(2 + rpm / 32), MIN_RADIUS, cap);
     }
 
     /** The mode a fluid gives, or null if the tank doesn't take it. */
@@ -135,9 +141,43 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     private final IFluidHandler fillOnly = new FillOnly();
     private int cooldown = INTERVAL;
     private boolean syncPending;
+    /** Quartz update (Q10): a fitted Verdant Nozzle raises the radius cap to {@link VerdantNozzle#MAX_RADIUS} and adds random ticks. */
+    private boolean verdantNozzle;
 
     public IrrigationSprinklerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    public boolean hasVerdantNozzle() {
+        return verdantNozzle;
+    }
+
+    /** Fits the Verdant Nozzle (server); false if one is already fitted. */
+    public boolean fitVerdantNozzle() {
+        if (verdantNozzle)
+            return false;
+        verdantNozzle = true;
+        setChanged();
+        syncPending = true;
+        return true;
+    }
+
+    /** The radius for the current speed, with the Verdant Nozzle's higher cap when fitted. */
+    public int radius() {
+        return radiusFor(getSpeed(), verdantNozzle ? VerdantNozzle.MAX_RADIUS : MAX_RADIUS);
+    }
+
+    /** Random ticks per pass in a mode, with the Verdant Nozzle's extra ones when fitted. */
+    public int randomTicksFor(Mode mode) {
+        return mode.randomTicks + (verdantNozzle ? VerdantNozzle.EXTRA_RANDOM_TICKS : 0);
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        if (verdantNozzle && level != null)
+            net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, VerdantNozzle.stack());
     }
 
     public IFluidHandler fillHandler() {
@@ -171,7 +211,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         if (--cooldown > 0)
             return;
         cooldown = INTERVAL;
-        int radius = radiusFor(getSpeed());
+        int radius = radius();
         Mode mode = mode();
         if (radius == 0 || mode == null || !(level instanceof ServerLevel server))
             return;
@@ -205,9 +245,10 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         // Random ticks: random positions, a few attempts per wanted tick, never a scan of the area.
         RandomSource random = server.random;
         int side = radius * 2 + 1;
-        int wanted = mode.randomTicks;
+        int total = randomTicksFor(mode);
+        int wanted = total;
         if (tank.getFluidAmount() >= mode.cost) {
-            for (int attempt = 0; attempt < mode.randomTicks * 4 && wanted > 0; attempt++) {
+            for (int attempt = 0; attempt < total * 4 && wanted > 0; attempt++) {
                 pos.set(worldPosition.getX() + random.nextInt(side) - radius,
                     worldPosition.getY() - random.nextInt(DEPTH + 1),
                     worldPosition.getZ() + random.nextInt(side) - radius);
@@ -255,7 +296,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
 
     /** A cheap ring of splashes at the edge of the reach, and a few droplets at the head. */
     private void clientTick() {
-        int radius = radiusFor(getSpeed());
+        int radius = radius();
         if (radius == 0 || tank.isEmpty() || level == null || level.getGameTime() % 2 != 0)
             return;
         RandomSource random = level.random;
@@ -281,12 +322,15 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     @Override
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        if (verdantNozzle)
+            compound.putBoolean("VerdantNozzle", true);
         super.write(compound, registries, clientPacket);
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         tank.readFromNBT(registries, compound.getCompound("Tank"));
+        verdantNozzle = compound.getBoolean("VerdantNozzle");
         super.read(compound, registries, clientPacket);
     }
 
@@ -295,7 +339,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
-        int radius = radiusFor(getSpeed());
+        int radius = radius();
         Mode mode = mode();
         if (radius > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.frontier.sprinkler.radius", radius, radius * 2 + 1),
@@ -309,8 +353,11 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
             tooltip.add(line(Component.translatable("createevenmorerecipes.frontier.sprinkler.fluid",
                 tank.getFluid().getHoverName(), tank.getFluidAmount(), CAPACITY), ChatFormatting.AQUA));
             tooltip.add(line(Component.translatable("createevenmorerecipes.frontier.sprinkler.mode." + mode.key,
-                mode.randomTicks, mode.cost), ChatFormatting.GRAY));
+                randomTicksFor(mode), mode.cost), ChatFormatting.GRAY));
         }
+        if (verdantNozzle)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.quartz.verdant.sprinkler_nozzle"),
+                ChatFormatting.GREEN));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

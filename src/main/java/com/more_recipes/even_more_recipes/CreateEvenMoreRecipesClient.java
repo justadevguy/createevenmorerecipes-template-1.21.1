@@ -127,6 +127,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.quartz.prismatic.client.PrismaticClient.init(modEventBus);
         com.more_recipes.even_more_recipes.quartz.smoky.client.SmokyClient.init(modEventBus);
         com.more_recipes.even_more_recipes.quartz.rose.client.RoseQuartzClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.verdant.client.VerdantClient.init(modEventBus);
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
