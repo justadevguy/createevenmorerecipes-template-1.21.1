@@ -96,5 +96,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.frontier.ponder.FrontierPonderTags.register(helper);
         com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderTags.register(helper);
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderTags.register(helper);
+        // The Quartz update's device scenes (same plugin)
+        com.more_recipes.even_more_recipes.quartz.ponder.QuartzDevicePonderTags.register(helper);
     }
 }
