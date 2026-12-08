@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:quartz_oscillator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.quartz_oscillator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.quartz_oscillator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:quartz_oscillator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

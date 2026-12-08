@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_cryo_chiller"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.compressed_cryo_chiller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.compressed_cryo_chiller.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/flawless",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cryo_chiller"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

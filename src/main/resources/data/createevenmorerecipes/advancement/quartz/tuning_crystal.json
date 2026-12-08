@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rose_tuning_crystal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.tuning_crystal.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.tuning_crystal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rose_tuning_crystal",
+              "createevenmorerecipes:smoky_tuning_crystal",
+              "createevenmorerecipes:frost_tuning_crystal",
+              "createevenmorerecipes:ender_tuning_crystal",
+              "createevenmorerecipes:verdant_tuning_crystal",
+              "createevenmorerecipes:onyx_tuning_crystal",
+              "createevenmorerecipes:prismatic_tuning_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}
