@@ -252,14 +252,23 @@ def tags():
 
 
 def lang():
+    """Keys already in the file are updated in place (so other generators that move their own block to the end of
+    the file, like gen_ponder_lang.py, never fight this one); missing keys are appended at the end."""
     lines = LANG.read_text().rstrip().split("\n")
     assert lines[-1] == "}"
-    mine = ['  "block.%s.%s": "%s"' % (MOD, i, NAMES[i]) for i in ALL_IDS]
-    keys = {'"block.%s.%s"' % (MOD, i) for i in ALL_IDS}
-    body = [l for l in lines[:-1] if l.split(":")[0].strip() not in keys]
-    body = [l.rstrip(",") if n == len(body) - 1 else l for n, l in enumerate(body)]
-    body[-1] = body[-1].rstrip(",") + ","
-    LANG.write_text("\n".join(body + [m + ("," if n < len(mine) - 1 else "") for n, m in enumerate(mine)] + ["}"]) + "\n")
+    wanted = {'"block.%s.%s"' % (MOD, i): '  "block.%s.%s": "%s"' % (MOD, i, NAMES[i]) for i in ALL_IDS}
+    body, seen = [], set()
+    for l in lines[:-1]:
+        key = l.split(":")[0].strip()
+        if key in wanted:
+            seen.add(key)
+            l = wanted[key] + ("," if l.rstrip().endswith(",") else "")
+        body.append(l)
+    missing = [line for key, line in wanted.items() if key not in seen]
+    if missing:
+        body[-1] = body[-1].rstrip(",") + ","
+        body += [m + ("," if n < len(missing) - 1 else "") for n, m in enumerate(missing)]
+    LANG.write_text("\n".join(body + ["}"]) + "\n")
 
 
 # ---- Recipes ----------------------------------------------------------------------------------------------------------
