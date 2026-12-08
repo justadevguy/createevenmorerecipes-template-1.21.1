@@ -1,0 +1,23 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    },
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    },
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    },
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 5
+    }
+  ]
+}

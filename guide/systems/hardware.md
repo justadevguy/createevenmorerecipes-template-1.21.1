@@ -15,7 +15,7 @@ Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushing
 
 | Thing | Ids |
 |---|---|
-| New parts (`Hardware`, simple items) | `copper_wire`, `gold_wire`, `iron_spring`, `steel_spring`, `bronze_bushing`, `steel_ball_bearing`, `steel_bolts`, `brass_gear` |
+| New parts (`Hardware`, simple items) | `copper_wire`, `gold_wire`, `red_alloy_wire` (Redstone R8, registered in `redstone/hardware/RedAlloy`; Trip Hammer 1 `c:plates/red_alloy` -> 4, Coil Winder 1 `c:ingots/red_alloy` -> 8; priced as copper in `part_costs.py`; alternatives for Redstone Link, Logistics Node / Filter in the `Signal blocks (Red Alloy Wire)` group), `iron_spring`, `steel_spring`, `bronze_bushing`, `steel_ball_bearing`, `steel_bolts`, `brass_gear` |
 | Part tags | `c:wires/{copper,gold,steel}` (+ `c:wires`), `c:springs/{iron,steel}` (+ `c:springs`), `c:bolts/steel` (+ `c:bolts`), `c:gears/brass` (added to `c:gears`) |
 | Mod tags | `createevenmorerecipes:hardware_parts` (24 entries: every small part, old and new, plus the four Offcuts; drives the "Used in" tooltip and the advancement root), `createevenmorerecipes:fasteners` (`iron_nails`, `bronze_rivets`, `steel_bolts`), `createevenmorerecipes:machine_upgrades` (the seven upgrades) |
 | Coil Winder (`hardware/coil/`, `CoilWinders`) | blocks `coil_winder`, `compressed_coil_winder`, `parallel_coil_winder`, `routed_coil_winder`, lane blocks `parallel_coil_winder_lane`, `routed_coil_winder_lane` (no item, no loot); recipe type `createevenmorerecipes:coiling` (dir `recipe/coiling/`, written by the Fabrication generator) |

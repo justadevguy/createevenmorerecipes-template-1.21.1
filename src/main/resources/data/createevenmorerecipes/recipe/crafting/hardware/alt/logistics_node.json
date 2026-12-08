@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "item": "create:package_filter"
+    },
+    {
+      "item": "create:package_filter"
+    },
+    {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    },
+    {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:logistics_node"
+  }
+}

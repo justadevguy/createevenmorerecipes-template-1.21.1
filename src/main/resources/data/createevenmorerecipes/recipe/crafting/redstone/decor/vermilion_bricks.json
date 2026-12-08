@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "BVB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "V": {
+      "item": "createevenmorerecipes:vermilion_powder"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:vermilion_bricks"
+  }
+}

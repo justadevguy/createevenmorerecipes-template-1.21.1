@@ -1,0 +1,26 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 3
+    }
+  ]
+}

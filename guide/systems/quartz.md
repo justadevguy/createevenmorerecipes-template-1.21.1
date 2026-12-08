@@ -59,7 +59,7 @@ Quartz below means `#c:gems/quartz`.
 - **Tubes:** shaped `P` over `S` -> 1 (P = polished, S = sheet: `#c:plates/iron` for smoky, frost, citrine, storm, verdant, onyx; `#c:plates/brass` ender; `#c:plates/steel` ember; `#c:plates/blazesteel` prismatic). Hardware alternative (`crafting/quartz/alt/`): shapeless S + 2 P + `copper_wire` + 2 `iron_nails` -> 2 (mirrors `crafting/hardware/alt/electron_tube`).
 - **Quartz Solution:** Mixer, heated, 2 quartz + 1000 mB water -> 1000 mB `quartz_solution`.
 - **Molten Quartz:** Steel Crucible (`crucible_smelting`), superheated, 100 ticks: `minecraft:quartz_block` -> 250 mB; 4 quartz -> 250 mB.
-- **Growing:** `crystal_growing/quartz/grown_<x>`: 1 polished + 250 mB `#crystal_growth_solutions`, heated, 200 ticks -> 2 grown. `flawless_<x>`: 1 grown + 500 mB, `ultra`, 400 ticks -> 1 flawless. All ten types.
+- **Growing:** `crystal_growing/quartz/grown_<x>`: 1 polished + 250 mB `#crystal_growth_solutions`, heated, 200 ticks -> 2 grown. `flawless_<x>`: 1 grown + 500 mB, `ultra`, 400 ticks -> 1 flawless. All ten types. Rose also has `flawless_rose_quartz_from_lattice` (Redstone R14): 1 grown + 1 `charged_redstone_lattice` + 250 mB, heated, 400 ticks -> 2.
 - **Budding:** shaped `QPQ`/`PFP`/`QPQ` (Q = `minecraft:quartz_block`, P = polished, F = flawless) -> 1. Nether: P = `minecraft:quartz`, F = `flawless_rough_quartz`.
 - **Tuning Crystals:** shaped `SPS`/`PGP`/`SPS` (S = `#c:plates/brass`, P = polished, G = grown) -> 1.
 

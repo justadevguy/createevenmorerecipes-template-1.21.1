@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/red_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_alloy_sheet"
+    }
+  ]
+}

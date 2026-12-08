@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "facing=up,tilt=0": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_0"
+    },
+    "facing=down,tilt=0": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_0",
+      "x": 180
+    },
+    "facing=north,tilt=0": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_0",
+      "x": 90
+    },
+    "facing=south,tilt=0": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_0",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tilt=0": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_0",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tilt=0": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_0",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,tilt=1": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_1"
+    },
+    "facing=down,tilt=1": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_1",
+      "x": 180
+    },
+    "facing=north,tilt=1": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_1",
+      "x": 90
+    },
+    "facing=south,tilt=1": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_1",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tilt=1": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_1",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tilt=1": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_1",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,tilt=2": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_2"
+    },
+    "facing=down,tilt=2": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_2",
+      "x": 180
+    },
+    "facing=north,tilt=2": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_2",
+      "x": 90
+    },
+    "facing=south,tilt=2": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_2",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tilt=2": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_2",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tilt=2": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_2",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,tilt=3": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_3"
+    },
+    "facing=down,tilt=3": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_3",
+      "x": 180
+    },
+    "facing=north,tilt=3": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_3",
+      "x": 90
+    },
+    "facing=south,tilt=3": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_3",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,tilt=3": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_3",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,tilt=3": {
+      "model": "createevenmorerecipes:block/mercury_tilt_switch_3",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

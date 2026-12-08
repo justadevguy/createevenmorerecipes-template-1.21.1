@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/redstone/gadget/capacitor_top",
+    "up": "createevenmorerecipes:block/redstone/gadget/capacitor_top",
+    "down": "createevenmorerecipes:block/redstone/gadget/capacitor_bottom",
+    "north": "createevenmorerecipes:block/redstone/gadget/capacitor_back",
+    "south": "createevenmorerecipes:block/redstone/gadget/capacitor_front",
+    "east": "createevenmorerecipes:block/redstone/gadget/capacitor_side_0",
+    "west": "createevenmorerecipes:block/redstone/gadget/capacitor_side_0"
+  }
+}

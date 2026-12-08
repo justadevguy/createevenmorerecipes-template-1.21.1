@@ -125,7 +125,20 @@ The Quartz update adds ten quartz types (Rose, Smoky, Frost, Citrine, Storm, End
   - The type end machines: Quartz Sequencer, Quartz Refractory Lining, Compressed Cryo Chiller, Solar Tower (Heliostats and Solar Receiver), Storm Engine, Greenhouse, Ember Core, Null Field Generator.
   - Prismatic Mechanism (on the Network Mechanism), then Ender Relay and the Dispatch Core (Network tier).
 
+## Redstone Synthesis (across stages 1.5 to 8)
+
+Renewable redstone from red rock (Crimsite, Netherrack, Red Sand, Granite, Red Sandstone) through a 22-step line. Every intermediate can be cashed out into redstone, and each rung pays more per Red Rock Grit, up to 2.5 at the end. Advancement root `redstone/root`. Details are in `guide/systems/redstone.md`.
+
+- **Frontier (Stage 1.5):** Jaw Crusher -> grit, wet sifting -> Cinnabar Flakes, Pottery Kiln, washing, drying, milling. Rungs L1 0.2 and L2 0.3. Byproducts: Red Silt bricks, Vermilion dye.
+- **Thermal (Stage 2):** heated mixing into slurry, Centrifuge, Flotation Cell. L3 0.45, L4 0.6.
+- **Foundry (Stage 2.5):** the **Cinnabar Retort** (needs 800 deg from the Blast Furnace temperature system) makes Quicksilver and Sulfur (gunpowder); the **Mercury Still** refines it. L5 0.8, L6 1.0. Red Alloy (ingot, sheet, wire) and the Mercury Tilt Switch.
+- **Industry (Stage 5):** the **Amalgamator** (Signal Amalgam), superheated mixing, Distillation (Charge Distillate, Red Vapor fuel), Cryo Chiller and Autoclave seed crystals. L7 1.25, L8 1.5. Capacitor Bank, Signal Amplifier.
+- **Kinetic (Stage 4 to 8):** the **Charge Infuser** (128 RPM), Storm Collector supercharging, the **Stabilizing Bath** (Refined Quicksilver + Coolant), crushing and milling. L9 1.8, L10 2.1, L11 2.5. The Charged Lattice also grows Flawless Rose Quartz without Ultra heat, and Refined Quicksilver fills iron plates into Electron Tubes.
+- **Tiers (Stage 3 and up):** Compressed, Parallel and Routed versions of the five machines.
+
 ## Caveats
+
+- The Redstone Synthesis update was checked on the game-test server only (recipes, machines and their tiers, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
 
 - The Quartz update was checked on the game-test server only (recipes, loot, advancements, budding growth, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
 

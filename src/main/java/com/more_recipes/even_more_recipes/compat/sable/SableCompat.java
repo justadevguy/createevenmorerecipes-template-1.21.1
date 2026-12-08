@@ -34,5 +34,19 @@ public final class SableCompat {
         return subLevel == null ? global : subLevel.logicalPose().transformPositionInverse(global);
     }
 
+    /**
+     * The angle in degrees (0 to 180) between {@code up}, a direction in the block's own frame, and world up, including the
+     * rotation of the sub-level the block is on. Returns -1 when the block is not on a sub-level (Sable absent too), so the
+     * caller falls back to the plain direction.
+     */
+    public static double tiltDegrees(Level level, BlockPos pos, net.minecraft.core.Direction up) {
+        SubLevelAccess subLevel = SableCompanion.INSTANCE.getContaining(level, pos);
+        if (subLevel == null)
+            return -1;
+        org.joml.Vector3d v = subLevel.logicalPose().orientation().transform(new org.joml.Vector3d(up.getStepX(), up.getStepY(), up.getStepZ()));
+        double length = v.length();
+        return length < 1.0E-9 ? 0 : Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, v.y / length))));
+    }
+
     private SableCompat() {}
 }

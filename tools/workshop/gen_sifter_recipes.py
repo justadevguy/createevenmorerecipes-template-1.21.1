@@ -565,6 +565,10 @@ def write_lang():
     return new != old
 
 
+RED_ROCK_TIME = 80
+RED_ROCK_RESULTS = [("%s:cinnabar_flakes" % MOD, 1, 1.0), ("%s:red_silt" % MOD, 1, 0.25)]
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     check_input_tags()
@@ -591,6 +595,19 @@ def main():
                 peak_results[group] = max(peak_results.get(group, 0), n_results)
                 suffix = "" if mode == "dry" else "_" + mode
                 wanted["%s_%s%s.json" % (group, mesh, suffix)] = recipe
+    # Redstone Synthesis step 2: wet-only Red Rock Grit -> Cinnabar Flakes (+ Red Silt), any mesh, no dry recipe.
+    # Flakes are not metal (the token check runs on them); the grit is only an input.
+    for tier, mesh in enumerate(MESHES):
+        results = [dict(id=item, **entry(count, chance)) for item, count, chance in RED_ROCK_RESULTS]
+        for item, count, chance in RED_ROCK_RESULTS:
+            organic(item, count, chance)
+        wanted["red_rock_grit_%s_wet.json" % mesh] = {
+            "type": "%s:sifting" % MOD,
+            "ingredients": [{"item": "%s:red_rock_grit" % MOD}, dict(WATER)],
+            "mesh": {"item": "%s:%s_mesh" % (MOD, MESHES[tier])},
+            "results": results,
+            "processing_time": round(RED_ROCK_TIME * TIME_FACTOR[tier]),
+        }
     for old in OUT.glob("*.json"):
         if old.name not in wanted:
             old.unlink()

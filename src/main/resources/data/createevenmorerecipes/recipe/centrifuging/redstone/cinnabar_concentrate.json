@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cinnabar_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cinnabar_concentrate",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:red_silt",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 250
+    }
+  ]
+}

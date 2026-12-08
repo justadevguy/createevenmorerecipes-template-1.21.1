@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/routed_amalgamator/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/routed_amalgamator/block",
+      "y": 90
+    }
+  }
+}

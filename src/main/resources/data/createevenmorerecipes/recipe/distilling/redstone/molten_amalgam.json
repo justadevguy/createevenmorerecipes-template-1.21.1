@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_amalgam",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:charge_distillate",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:red_vapor",
+      "amount": 250
+    }
+  ],
+  "levels": [
+    5,
+    8
+  ]
+}

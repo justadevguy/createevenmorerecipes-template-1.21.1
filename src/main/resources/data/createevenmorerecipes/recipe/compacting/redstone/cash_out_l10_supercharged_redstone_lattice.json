@@ -1,0 +1,41 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 21
+    }
+  ]
+}

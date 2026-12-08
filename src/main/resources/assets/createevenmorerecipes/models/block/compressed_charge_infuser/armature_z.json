@@ -1,0 +1,288 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "pole": "createevenmorerecipes:block/charge_infuser/pole",
+    "winding": "createevenmorerecipes:block/compressed_charge_infuser/winding",
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "particle": "createevenmorerecipes:block/compressed_charge_infuser/casing"
+  },
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        6,
+        6,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "north": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "name": "coil",
+      "from": [
+        4.5,
+        4.5,
+        4
+      ],
+      "to": [
+        11.5,
+        11.5,
+        12
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            12
+          ],
+          "texture": "#winding"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            12
+          ],
+          "texture": "#winding"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            12
+          ],
+          "texture": "#winding"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            4,
+            11.5,
+            12
+          ],
+          "texture": "#winding"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#winding"
+        },
+        "north": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#winding"
+        }
+      }
+    },
+    {
+      "name": "flange_low",
+      "from": [
+        4,
+        4,
+        3.5
+      ],
+      "to": [
+        12,
+        12,
+        4.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4,
+            11.5,
+            12,
+            12.5
+          ],
+          "texture": "#pole"
+        },
+        "east": {
+          "uv": [
+            4,
+            11.5,
+            12,
+            12.5
+          ],
+          "texture": "#pole"
+        },
+        "up": {
+          "uv": [
+            4,
+            11.5,
+            12,
+            12.5
+          ],
+          "texture": "#pole"
+        },
+        "west": {
+          "uv": [
+            4,
+            11.5,
+            12,
+            12.5
+          ],
+          "texture": "#pole"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#pole"
+        },
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#pole"
+        }
+      }
+    },
+    {
+      "name": "flange_high",
+      "from": [
+        4,
+        4,
+        11.5
+      ],
+      "to": [
+        12,
+        12,
+        12.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4,
+            3.5,
+            12,
+            4.5
+          ],
+          "texture": "#pole"
+        },
+        "east": {
+          "uv": [
+            4,
+            3.5,
+            12,
+            4.5
+          ],
+          "texture": "#pole"
+        },
+        "up": {
+          "uv": [
+            4,
+            3.5,
+            12,
+            4.5
+          ],
+          "texture": "#pole"
+        },
+        "west": {
+          "uv": [
+            4,
+            3.5,
+            12,
+            4.5
+          ],
+          "texture": "#pole"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#pole"
+        },
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#pole"
+        }
+      }
+    }
+  ]
+}

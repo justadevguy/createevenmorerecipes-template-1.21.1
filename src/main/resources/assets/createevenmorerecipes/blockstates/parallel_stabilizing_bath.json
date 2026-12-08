@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/parallel_stabilizing_bath/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/parallel_stabilizing_bath/block",
+      "y": 90
+    }
+  }
+}

@@ -54,6 +54,7 @@ RATIO_MIN, RATIO_MAX = F(135, 100), F(3, 2)
 NAILS, RIVET, BOLT = MOD + ":iron_nails", MOD + ":bronze_rivets", MOD + ":steel_bolts"
 IROD, SROD = MOD + ":iron_rod", MOD + ":steel_rod"
 CWIRE, GWIRE, SWIRE = MOD + ":copper_wire", MOD + ":gold_wire", MOD + ":steel_wire"
+RWIRE = MOD + ":red_alloy_wire"
 ISPRING, SSPRING = MOD + ":iron_spring", MOD + ":steel_spring"
 BRASS_GEAR = MOD + ":brass_gear"
 BUSHING, BEARING = MOD + ":bronze_bushing", MOD + ":steel_ball_bearing"
@@ -65,7 +66,7 @@ REDSTONE = "#c:dusts/redstone"
 #: Items that carry no metal in this cost model and no wood we count (typos in an ingredient id raise below).
 NEUTRAL = {
     "minecraft:redstone", "minecraft:cobblestone", "minecraft:glass", "minecraft:quartz", "minecraft:book",
-    "minecraft:string", "minecraft:crafting_table", "create:polished_rose_quartz", "create:cardboard_block",
+    "minecraft:string", "minecraft:paper", "minecraft:crafting_table", "create:polished_rose_quartz", "create:cardboard_block",
     "minecraft:dried_kelp", "minecraft:dried_kelp_block", "minecraft:leather", "minecraft:torch",
     "#c:barrels/wooden", "#c:plates/obsidian", "#c:stones", "#c:player_workstations/crafting_tables",
     "#minecraft:wool", "#minecraft:wooden_pressure_plates", "#create:sleepers", "#c:dusts/redstone", "minecraft:redstone_torch",
@@ -77,6 +78,11 @@ EXTRA = {
 }
 EXTRA["minecraft:lightning_rod"] = pc.raw_cost("minecraft:lightning_rod").metal()
 EXTRA["create:transmitter"] = pc.m(copper=27) + EXTRA["minecraft:lightning_rod"]
+# Redstone Synthesis R8: the signal blocks the Red Alloy alternatives start from, priced from their own recipes.
+EXTRA["create:redstone_link"] = (EXTRA["create:transmitter"] + pc.raw_cost(CASING_A).metal()) * F(1, 2)
+EXTRA["create:package_filter"] = pc.m(zinc=2)  # 2 zinc nuggets + wool
+EXTRA["createevenmorerecipes:logistics_node"] = (pc.raw_cost(TUBE).metal() * 2 + pc.BASE["create:brass_sheet"]
+                                                 + EXTRA["create:package_filter"] + pc.raw_cost(MOD + ":copper_wire").metal())
 WOOD = {"minecraft:stick": F(1, 2), "#c:rods/wooden": F(1, 2), "#minecraft:planks": F(1), "#minecraft:wooden_slabs": F(1, 2),
         "minecraft:bamboo": F(1), "createevenmorerecipes:treated_planks": F(1)}
 
@@ -261,6 +267,19 @@ shapeless(G_WIRE, "brass_tunnel", "create:brass_tunnel", 3,
           {TUBE: 1, "#c:ingots/brass": 2, "minecraft:dried_kelp": 2}, 2)
 shapeless(G_WIRE, "sequenced_gearshift", "create:sequenced_gearshift", 1, {CASING_B: 1, COG: 1, RIVET: 2},
           {CASING_B: 1, COG: 1, TUBE: 1}, 1)
+
+# ---- 4b. signal blocks (Red Alloy Wire, Redstone Synthesis R8) ---------------------------------------------------------------
+G_RED = "Signal blocks (Red Alloy Wire)"
+TRANSMITTER = "create:transmitter"
+shapeless(G_RED, "redstone_link", "create:redstone_link", 3, {TRANSMITTER: 1, CASING_A: 1, RWIRE: 2},
+          {TRANSMITTER: 1, CASING_A: 1}, 2)
+shapeless(G_RED, "logistics_node", MOD + ":logistics_node", 2,
+          {TUBE: 2, "#c:plates/brass": 2, "create:package_filter": 2, RWIRE: 2},
+          {TUBE: 2, "#c:plates/brass": 1, "create:package_filter": 1, CWIRE: 1}, 1)
+shapeless(G_RED, "logistics_filter", MOD + ":logistics_filter", 3,
+          {MOD + ":logistics_node": 2, "minecraft:paper": 3, RWIRE: 4},
+          {MOD + ":logistics_node": 1, "minecraft:paper": 1, CWIRE: 1}, 1)
+# No Advanced Redstone Link route: the cost model does not price the Logistics Mechanism it needs.
 
 # ---- 5. springs (Iron / Steel Springs) ---------------------------------------------------------------------------------------
 G_SPR = "Springs (Iron / Steel Springs)"

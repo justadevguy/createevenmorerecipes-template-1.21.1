@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "axis=x,facing=south,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit"
+    },
+    "axis=x,facing=south,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit"
+    },
+    "axis=x,facing=west,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 90
+    },
+    "axis=x,facing=west,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 90
+    },
+    "axis=x,facing=north,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 180
+    },
+    "axis=x,facing=north,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 180
+    },
+    "axis=x,facing=east,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 270
+    },
+    "axis=x,facing=east,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 270
+    },
+    "axis=x,facing=south,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit"
+    },
+    "axis=x,facing=south,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit"
+    },
+    "axis=x,facing=west,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 90
+    },
+    "axis=x,facing=west,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 90
+    },
+    "axis=x,facing=north,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 180
+    },
+    "axis=x,facing=north,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 180
+    },
+    "axis=x,facing=east,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 270
+    },
+    "axis=x,facing=east,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 270
+    },
+    "axis=z,facing=south,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit"
+    },
+    "axis=z,facing=south,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit"
+    },
+    "axis=z,facing=west,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 90
+    },
+    "axis=z,facing=west,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 90
+    },
+    "axis=z,facing=north,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 180
+    },
+    "axis=z,facing=north,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 180
+    },
+    "axis=z,facing=east,lit=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 270
+    },
+    "axis=z,facing=east,lit=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 270
+    },
+    "axis=z,facing=south,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit"
+    },
+    "axis=z,facing=south,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit"
+    },
+    "axis=z,facing=west,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 90
+    },
+    "axis=z,facing=west,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 90
+    },
+    "axis=z,facing=north,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 180
+    },
+    "axis=z,facing=north,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 180
+    },
+    "axis=z,facing=east,lit=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/unlit",
+      "y": 270
+    },
+    "axis=z,facing=east,lit=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_cinnabar_retort/lit",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:crystal_growing",
+  "heat_requirement": "heated",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grown_rose_quartz"
+    },
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:crystal_growth_solutions",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:flawless_rose_quartz",
+      "count": 2
+    }
+  ]
+}

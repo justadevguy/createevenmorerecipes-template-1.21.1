@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:flotation",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:frothing_agent",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:purified_cinnabar",
+      "count": 4
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 100
+    }
+  ]
+}

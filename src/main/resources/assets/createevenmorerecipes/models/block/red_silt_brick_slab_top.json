@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/redstone/red_silt_bricks",
+    "top": "createevenmorerecipes:block/redstone/red_silt_bricks",
+    "side": "createevenmorerecipes:block/redstone/red_silt_bricks"
+  }
+}

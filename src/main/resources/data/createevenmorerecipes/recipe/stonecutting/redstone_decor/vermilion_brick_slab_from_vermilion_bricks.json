@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:vermilion_bricks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:vermilion_brick_slab",
+    "count": 2
+  }
+}

@@ -10,6 +10,7 @@
     "createevenmorerecipes:kerosene",
     "createevenmorerecipes:fuel_gas",
     "createevenmorerecipes:glycerin",
-    "createevenmorerecipes:coke_oven_gas"
+    "createevenmorerecipes:coke_oven_gas",
+    "createevenmorerecipes:red_vapor"
   ]
 }
