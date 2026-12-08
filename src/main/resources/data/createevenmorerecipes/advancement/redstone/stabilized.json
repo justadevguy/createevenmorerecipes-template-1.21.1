@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stabilized_redstone_lattice"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.redstone.stabilized.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.redstone.stabilized.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:redstone/supercharged",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stabilized_redstone_lattice"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "PLP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "L": {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:charged_redstone_lamp_steel"
+  }
+}

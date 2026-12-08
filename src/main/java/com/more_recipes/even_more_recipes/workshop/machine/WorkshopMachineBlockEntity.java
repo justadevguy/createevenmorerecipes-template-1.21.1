@@ -330,6 +330,21 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return Component.translatable("createevenmorerecipes.workshop.status.needs_heat");
     }
 
+    /** The goggles status line of {@code state}; a machine may reword it. */
+    protected Component statusText(State state) {
+        return switch (state) {
+            case IDLE -> Component.translatable("createevenmorerecipes.workshop.status.idle").withStyle(ChatFormatting.GRAY);
+            case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
+                .withStyle(ChatFormatting.GREEN);
+            case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
+            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) requiredRpm())
+                .withStyle(ChatFormatting.GOLD);
+            case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
+            case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
+            case PAUSED -> Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
+        };
+    }
+
     // ---- Public API ---------------------------------------------------------------------------------------------
 
     @Override
@@ -421,6 +436,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return side == Direction.DOWN ? null : fluidHandler;
     }
 
+    /** The speed below which the machine makes no progress: the layout's minimum, or a machine's current recipe's own. */
+    public float requiredRpm() {
+        return layout.minRpm();
+    }
+
     /** The shaft's speed, or the Flywheel Upgrade's coasting speed while the shaft is at 0 (never rotation or stress). */
     protected float workingSpeed() {
         float speed = Math.abs(getSpeed());
@@ -445,7 +465,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
-        return speed < layout.minRpm() ? State.TOO_SLOW : State.RUNNING;
+        return speed < requiredRpm() ? State.TOO_SLOW : State.RUNNING;
     }
 
     public State clientState() {
@@ -521,7 +541,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         if (signalPaused)
             return;
         float speed = workingSpeed();
-        if (speed == 0 || speed < layout.minRpm())
+        if (speed == 0 || speed < requiredRpm())
             return;
 
         int time = processingTime(recipe);
@@ -750,17 +770,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         State state = state();
-        Component status = switch (state) {
-            case IDLE -> Component.translatable("createevenmorerecipes.workshop.status.idle").withStyle(ChatFormatting.GRAY);
-            case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
-                .withStyle(ChatFormatting.GREEN);
-            case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
-            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) layout.minRpm())
-                .withStyle(ChatFormatting.GOLD);
-            case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
-            case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
-            case PAUSED -> Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
-        };
+        Component status = statusText(state);
         tooltip.add(Component.literal("    ").append(status));
         if (compressed && layout.maxRuns() > 1)
             tooltip.add(Component.literal("    ").append(Component.translatable(

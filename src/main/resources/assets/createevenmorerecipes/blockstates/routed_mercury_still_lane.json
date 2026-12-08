@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "axis=x,distilling=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block"
+    },
+    "axis=x,distilling=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block"
+    },
+    "axis=x,distilling=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block_lit"
+    },
+    "axis=x,distilling=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block_lit"
+    },
+    "axis=z,distilling=false,positive=false": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block",
+      "y": 90
+    },
+    "axis=z,distilling=false,positive=true": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block",
+      "y": 90
+    },
+    "axis=z,distilling=true,positive=false": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block_lit",
+      "y": 90
+    },
+    "axis=z,distilling=true,positive=true": {
+      "model": "createevenmorerecipes:block/routed_mercury_still/block_lit",
+      "y": 90
+    }
+  }
+}

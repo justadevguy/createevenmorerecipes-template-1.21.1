@@ -211,6 +211,13 @@ def generate():
         recipe("crystal_growing", short(t[FLAWLESS]), processing(
             "createevenmorerecipes:crystal_growing", [item(t[GROWN]), fluid_tag(solutions, 500)],
             [out(t[FLAWLESS])], time=400, extra={"ultra": True}))
+    # Redstone R14 tie-in: a Charged Redstone Lattice grows Rose with plain heat, two at a time (the redstone generator's
+    # datapack scan allows this one recipe to consume a line item).
+    rose = TYPES["rose"]
+    recipe("crystal_growing", "flawless_rose_quartz_from_lattice", processing(
+        "createevenmorerecipes:crystal_growing",
+        [item(rose[GROWN]), item(M + "charged_redstone_lattice"), fluid_tag(solutions, 250)],
+        [out(rose[FLAWLESS], 2)], heat="heated", time=400))
 
     # --- Budding blocks --------------------------------------------------------------------------------------------------
     pattern = ["QPQ", "PFP", "QPQ"]

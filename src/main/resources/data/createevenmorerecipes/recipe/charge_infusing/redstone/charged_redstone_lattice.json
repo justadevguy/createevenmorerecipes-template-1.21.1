@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:charge_infusing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:faceted_redstone_lattice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:charged_redstone_lattice"
+    }
+  ],
+  "processing_time": 200,
+  "min_speed": 128
+}

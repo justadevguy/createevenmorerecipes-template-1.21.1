@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "createevenmorerecipes:sulfur"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:sulfur_block"
+  }
+}

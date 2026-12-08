@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:purified_cinnabar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.redstone.purified_cinnabar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.redstone.purified_cinnabar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:redstone/fine_vermilion",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:purified_cinnabar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

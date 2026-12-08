@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:redstone_seed_crystal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:charge_distillate",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:raw_redstone_crystal",
+      "count": 2
+    }
+  ]
+}

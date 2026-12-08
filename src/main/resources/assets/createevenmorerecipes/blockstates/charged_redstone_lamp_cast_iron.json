@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/charged_redstone_lamp_cast_iron"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/charged_redstone_lamp_cast_iron_on"
+    }
+  }
+}

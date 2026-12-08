@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:logistics_node"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_node"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    },
+    {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    },
+    {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    },
+    {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:logistics_filter"
+  }
+}

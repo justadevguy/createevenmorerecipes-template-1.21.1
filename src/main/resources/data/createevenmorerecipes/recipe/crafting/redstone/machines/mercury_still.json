@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GWG",
+    "PCP",
+    "PFP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "P": {
+      "tag": "c:plates/cast_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mercury_still"
+  }
+}

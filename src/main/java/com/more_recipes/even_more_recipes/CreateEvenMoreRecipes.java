@@ -610,6 +610,23 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.millworks.Millworks.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
+        // Redstone Synthesis update: items, fluids and recipe types (on the Workshop's registers)
+        com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.init();
+        com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.init();
+        com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
+        com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.init();
+        com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.init();
+        com.more_recipes.even_more_recipes.redstone.bath.BathTiers.init();
+        // R2 Mercury Still
+        com.more_recipes.even_more_recipes.redstone.still.MercuryStills.init();
+        com.more_recipes.even_more_recipes.redstone.still.StillTiers.init();
+        // R3 Amalgamator
+        com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.init();
+        com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.init();
+        com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.init();
+        com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.init();
+        com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.init();
+        com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
         Lubrication.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
@@ -717,6 +734,11 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
@@ -771,6 +793,8 @@ public class CreateEvenMoreRecipes {
         NetworkTier.registerCapabilities(event);
         KineticTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.registerCapabilities(event);
         FlotationCells.registerCapabilities(event);
         Autoclaves.registerCapabilities(event);
         Thermal.registerCapabilities(event);
@@ -778,12 +802,20 @@ public class CreateEvenMoreRecipes {
         Workshop.registerCapabilities(event);
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.bath.BathTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.registerCapabilities(event);
-        com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
@@ -846,6 +878,20 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.bath.BathTiers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.still.StillTiers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:vermilion_bricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:vermilion_brick_stairs"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:quicksilver_refining",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:spent_quicksilver",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:refined_quicksilver",
+      "amount": 900
+    }
+  ],
+  "processing_time": 300,
+  "heat_requirement": "heated"
+}

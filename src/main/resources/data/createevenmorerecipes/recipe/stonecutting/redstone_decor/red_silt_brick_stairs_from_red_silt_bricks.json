@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:red_silt_bricks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:red_silt_brick_stairs",
+    "count": 1
+  }
+}

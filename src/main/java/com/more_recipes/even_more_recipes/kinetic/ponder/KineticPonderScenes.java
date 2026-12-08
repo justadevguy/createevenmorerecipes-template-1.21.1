@@ -109,6 +109,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderScenes.register(helper);
         // The Lubrication update's scenes (same plugin)
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.redstone.ponder.RedstonePonderScenes.register(helper);
         // The Millworks update's scenes (same plugin)
         com.more_recipes.even_more_recipes.millworks.ponder.MillworksPonderScenes.register(helper);
         // The Quartz update's growth scenes (same plugin)

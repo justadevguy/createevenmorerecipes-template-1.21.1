@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vermilion_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:washed_vermilion"
+    }
+  ]
+}

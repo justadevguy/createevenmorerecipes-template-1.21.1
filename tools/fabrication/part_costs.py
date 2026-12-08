@@ -146,6 +146,8 @@ _metal("gold", GOLD_N, {"minecraft:gold_nugget": 1, "minecraft:gold_ingot": 9, "
 _metal("copper", COPPER_N, {"create:copper_nugget": 1, "minecraft:copper_ingot": 9, "create:copper_sheet": 9,
                             "minecraft:copper_block": 81, "createevenmorerecipes:copper_sheet_block": 81,
                             "createevenmorerecipes:copper_offcuts": 1})
+# Red Alloy (Redstone Synthesis R8): 1 copper ingot + 4 redstone (not metal here), priced as its copper, nugget for nugget.
+_metal("copper", COPPER_N, {"createevenmorerecipes:red_alloy_ingot": 9, "createevenmorerecipes:red_alloy_sheet": 9})
 _metal("zinc", ZINC_N, {"create:zinc_nugget": 1, "create:zinc_ingot": 9, "create:zinc_block": 81})
 _metal("brass", BRASS_N, {"create:brass_nugget": 1, "create:brass_ingot": 9, "create:brass_sheet": 9,
                           "create:brass_block": 81, "createevenmorerecipes:brass_sheet_block": 81,
@@ -164,8 +166,8 @@ BASE["minecraft:netherite_ingot"] = NETHERITE_N * 9 + GOLD_N * 36
 BASE["minecraft:netherite_scrap"] = NETHERITE_N * F(9, 4)
 
 #: metal -> (nugget vector, ids of this metal's gear/rod tags) for tag resolution
-METAL_NUGGET = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "brass": BRASS_N,
-                "bronze": BRONZE_N, "steel": STEEL_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
+METAL_NUGGET = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "red_alloy": COPPER_N, "zinc": ZINC_N,
+                "brass": BRASS_N, "bronze": BRONZE_N, "steel": STEEL_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
 TAG_UNITS = {"ingots": 9, "plates": 9, "nuggets": 1, "storage_blocks": 81}
 
 #: Molten fluids: id suffix -> nugget vector. 10 mB = 1 nugget.

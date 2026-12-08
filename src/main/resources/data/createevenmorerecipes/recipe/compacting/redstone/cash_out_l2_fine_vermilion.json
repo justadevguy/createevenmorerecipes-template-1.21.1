@@ -1,0 +1,41 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    },
+    {
+      "item": "createevenmorerecipes:fine_vermilion"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 3
+    }
+  ]
+}

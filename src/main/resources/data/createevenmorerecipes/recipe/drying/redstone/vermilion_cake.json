@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:drying",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:washed_vermilion"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vermilion_cake"
+    }
+  ]
+}

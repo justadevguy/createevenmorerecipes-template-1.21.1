@@ -117,6 +117,13 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.frontier.client.FrontierClient.init(modEventBus);
         // Infrastructure update: partials, renderers and visuals of its blocks
         com.more_recipes.even_more_recipes.infrastructure.client.InfrastructureClient.init(modEventBus);
+        // Redstone Synthesis update: its fluids
+        com.more_recipes.even_more_recipes.redstone.client.RedstoneSynthesisClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.redstone.bath.client.StabilizingBathClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorTiersClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.redstone.infuser.client.ChargeInfuserClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.redstone.infuser.client.InfuserTiersClient.init(modEventBus);
         // Millworks update: partials, renderers, visuals and screens of its blocks
         com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:amalgamating",
+  "ingredients": [
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:refined_quicksilver",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:signal_amalgam",
+      "count": 5
+    }
+  ],
+  "processing_time": 160
+}

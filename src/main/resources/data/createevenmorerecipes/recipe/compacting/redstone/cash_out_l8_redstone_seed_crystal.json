@@ -1,0 +1,17 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:redstone_seed_crystal"
+    },
+    {
+      "item": "createevenmorerecipes:redstone_seed_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 3
+    }
+  ]
+}

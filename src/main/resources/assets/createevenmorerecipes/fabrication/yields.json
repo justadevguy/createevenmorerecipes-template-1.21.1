@@ -3551,6 +3551,31 @@
     },
     {
       "machine": "coil_winder",
+      "recipe": "createevenmorerecipes:coiling/red_alloy_wire",
+      "output": {
+        "id": "createevenmorerecipes:red_alloy_wire",
+        "count": 8
+      },
+      "inputs": [
+        {
+          "tag": "c:ingots/red_alloy",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 4,
+        "inputs": [
+          {
+            "tag": "c:plates/red_alloy",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0
+    },
+    {
+      "machine": "coil_winder",
       "recipe": "createevenmorerecipes:coiling/steel_spring",
       "output": {
         "id": "createevenmorerecipes:steel_spring",

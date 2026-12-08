@@ -1,0 +1,103 @@
+package com.more_recipes.even_more_recipes.redstone.bath;
+
+import java.util.function.Supplier;
+
+import com.more_recipes.even_more_recipes.parallel.LaneBasins;
+import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+
+/**
+ * A side tub of a {@link ParallelStabilizingBathBlock}: a whole bath with its own item slots whose fluid tanks are its
+ * master's. No item, no drops of its own (its contents drop when it goes); breaking it breaks the master, and it
+ * disappears if its master goes.
+ */
+public class StabilizingBathLaneBlock extends StabilizingBathBlock {
+
+    public static final EnumProperty<Direction.Axis> ROW = ParallelStabilizingBathBlock.ROW;
+    /** True when this lane is on the positive side of its master along {@link #ROW}. */
+    public static final BooleanProperty POSITIVE = BooleanProperty.create("positive");
+
+    public StabilizingBathLaneBlock(Properties properties,
+                                    Supplier<? extends BlockEntityType<? extends StabilizingBathBlockEntity>> type) {
+        super(properties, type);
+        registerDefaultState(defaultBlockState().setValue(ROW, Direction.Axis.X).setValue(POSITIVE, true));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder.add(ROW, POSITIVE));
+    }
+
+    public static BlockPos masterPos(BlockState state, BlockPos pos) {
+        return pos.relative(state.getValue(ROW), state.getValue(POSITIVE) ? -1 : 1);
+    }
+
+    /** The lane's index into the master's routes (0, 1 = the master, 2). */
+    public static int laneIndex(BlockState state) {
+        return state.getValue(POSITIVE) ? LaneBasins.LANES - 1 : 0;
+    }
+
+    private static boolean hasMaster(LevelReader level, BlockState state, BlockPos pos) {
+        return level.getBlockState(masterPos(state, pos)).getBlock() instanceof ParallelStabilizingBathBlock;
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
+                                     BlockPos pos, BlockPos neighborPos) {
+        if (neighborPos.equals(masterPos(state, pos)) && !(neighborState.getBlock() instanceof ParallelStabilizingBathBlock))
+            return Blocks.AIR.defaultBlockState();
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide && hasMaster(level, state, pos)) {
+            BlockPos master = masterPos(state, pos);
+            if (player.isCreative())
+                level.removeBlock(master, false);
+            else
+                level.destroyBlock(master, true, player);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+        return originalState;
+    }
+
+    /** Routed tier: this lane's route screen. */
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (!hasMaster(context.getLevel(), state, context.getClickedPos()))
+            return InteractionResult.PASS;
+        return RoutedMachines.wrench(context, masterPos(state, context.getClickedPos()), laneIndex(state));
+    }
+
+    /** Picking up a lane alone would leave half a machine. */
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return new ItemStack(level.getBlockState(masterPos(state, pos)).getBlock());
+    }
+}
