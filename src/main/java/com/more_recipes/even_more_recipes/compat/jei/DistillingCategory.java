@@ -40,6 +40,8 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
 
     /** The purple of the Ultra flames, for the heat text. */
     private static final int ULTRA_COLOR = 0xB07CFF;
+    /** The blue of the cold requirement text. */
+    private static final int COLD_COLOR = 0x3A8FD6;
     private static final int WIDTH = 250;
     /** Top of the bottom row of outputs; each row up is {@link #ROW_STEP} higher. */
     private static final int BOTTOM_Y = 92;
@@ -63,6 +65,7 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
             .catalyst(Distillation.SEGMENT::get)
             .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.COLUMN::get)
             .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.SEGMENT::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE::get)
             .itemIcon(Distillation.COLUMN.get())
             .emptyBackground(WIDTH, HEAT_Y + 23)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "distilling"), DistillingCategory::new);
@@ -93,6 +96,9 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
                 .addRichTooltipCallback(addStochasticTooltip(output));
         }
 
+        if (recipe.isCold())
+            builder.addSlot(RecipeIngredientRole.CATALYST, 134, HEAT_Y + 1)
+                .addItemStack(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE_ITEM.toStack());
         HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, HEAT_Y + 1)
@@ -134,6 +140,12 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
 
         HeatCondition heat = recipe.heat();
         (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, HEAT_Y);
+        if (recipe.isCold()) {
+            AllGuiTextures.JEI_NO_HEAT_BAR.render(graphics, 4, HEAT_Y);
+            graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.distilling.cold",
+                Component.translatable("createevenmorerecipes.cold." + recipe.cold().key())), 9, HEAT_Y + 6, COLD_COLOR, false);
+            return;
+        }
         Component text = recipe.ultra() ? Component.translatable("createevenmorerecipes.recipe.autoclaving.ultra")
             : CreateLang.translateDirect(heat.getTranslationKey());
         graphics.drawString(font, text, 9, HEAT_Y + 6, recipe.ultra() ? ULTRA_COLOR : heat.getColor(), false);

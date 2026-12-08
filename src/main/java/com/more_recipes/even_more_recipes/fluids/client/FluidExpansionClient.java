@@ -19,6 +19,12 @@ public final class FluidExpansionClient {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(FluidExpansionClient::registerFluids);
         modEventBus.addListener(FluidExpansionClient::clientSetup);
+        // Pipe Heater: Cast Iron rims and connectors on its pipe ends (must run before models load).
+        var partials = com.more_recipes.even_more_recipes.tiered_fluids.client.TieredFluidPartials.of(
+            com.more_recipes.even_more_recipes.tiered_fluids.FluidTier.CAST_IRON);
+        com.simibubi.create.CreateClient.MODEL_SWAPPER.getCustomBlockModels().register(
+            com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.PIPE_HEATER.getId(),
+            model -> new com.more_recipes.even_more_recipes.tiered_fluids.client.TieredPipeAttachmentModel(model, partials));
     }
 
     private static ResourceLocation tex(String name) {
