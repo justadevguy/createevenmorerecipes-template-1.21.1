@@ -341,3 +341,12 @@ Package `quartz/ember/`: `Ember` (holder: items `ember_lining`, `ember_core`, st
 - **Recipes** (`recipe/crafting/quartz_machines/`): Ember Lining `PFP` (P `polished_ember_quartz`, F `firebrick`) -> 1; Ember Core `TFT`/`FBF`/`TFT` (F `flawless_ember_quartz`, T `ember_tube`, B `blazesteel_sheet_block`) -> 1.
 - **Assets:** `python3 tools/quartz/gen_ember_items.py` (item textures and models). Lang block at the end of `en_us.json`.
 - **Unchecked:** not run in game; the fitting handler, drops and goggles line are untested, and the fuel halving waits for the mixin.
+
+## Q14 Dispatch Core (built)
+
+`dispatch_core` in `network/dispatch/` (holder `Dispatch`, client `DispatchClient`); full notes in `guide/systems/network.md` ("Dispatch Core"). Plain-Java planner `DispatchPlanner`, block entity `DispatchCoreBlockEntity` (plans every 100 ticks), `DispatchCoreMenu` / `DispatchCoreScreen` (18 ghost goals + target boxes), `DispatchCorePackets.Configure`, `DispatchCoreDisplaySource`.
+- Hooks (`// Q14 Dispatch Core`): `Dispatch.register` after `NetworkTier.register`, `Dispatch.commonSetup` after `NetworkTier.commonSetup`, the creative tab entry right after `NetworkTier.tabItems()` (with the Network tier items), `DispatchClient.init` after `LogisticsNodeClient.register`.
+- Production Port API: `dispatch(crafts)` + `Status.PAUSED` (see network.md); unmanaged ports are unchanged.
+- Recipe `recipe/crafting/quartz_machines/dispatch_core.json` (`BMB`/`PNP`/`BCB` as specified; needs `prismatic_mechanism` from Q13). Assets from `tools/quartz/gen_dispatch_core.py` (the Network Monitor's texture recoloured onto the Prismatic ramp, child of `create:block/stock_ticker`; a rerun leaves `git status` clean). Lang is one block at the end of `en_us.json`; `mineable/pickaxe` entry.
+- Checked: `compileJava` (also `-Pwith_sable=true`, no mixins), `check_assets.py` 0 errors, `gen_quartz_recipes.py` 0 violations, a throwaway pure-Java test of the planner (chains of 3 levels, cycle, depth limit, missing, partial stock, shared ingredient, idle-first split, output per craft). Not checked in game: the screen layout, goggles, the Display Link, ports pausing / resuming against a real network.
+

@@ -79,10 +79,16 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
     private Status status;
     private ItemStack missing;
     private int promisedTotal;
+    /** Set by a Dispatch Core: crafts to keep stocked, valid until {@link #dispatchUntil}. Not managed when expired. */
+    private int dispatchDemand;
+    private long dispatchUntil = -1;
     /** Items sent per send, with the game time: the last minute's are kept for the Network Monitor. */
     private final java.util.ArrayDeque<long[]> sent = new java.util.ArrayDeque<>();
 
-    public enum Status { NO_MACHINE, NO_PRODUCT, NO_RECIPE, NO_FROGPORT, MISSING, STOCKED, REQUESTED }
+    public enum Status { NO_MACHINE, NO_PRODUCT, NO_RECIPE, NO_FROGPORT, MISSING, STOCKED, REQUESTED, PAUSED }
+
+    /** How long a Dispatch Core's say over this port lasts without being renewed (the core renews every 100 ticks). */
+    public static final int DISPATCH_HOLD = 250;
 
     public ProductionPortBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -155,6 +161,39 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
 
     public Status status() {
         return status;
+    }
+
+    /** Crafts' worth of ingredients this port keeps stocked at most ({@code Batches}). */
+    public int batches() {
+        return batches.getValue();
+    }
+
+    /** Items ordered from the network and not unpacked yet. */
+    public int openOrders() {
+        int total = 0;
+        for (RequestPromise promise : promises.flatten(false))
+            total += promise.promisedStack.count;
+        return total;
+    }
+
+    /**
+     * A Dispatch Core's say over this port: for the next {@link #DISPATCH_HOLD} ticks it only keeps
+     * {@code min(Batches, crafts)} crafts stocked ({@code 0} pauses ordering; finished items are still sent).
+     * A port no core renews returns to its own Batches by itself.
+     */
+    public void dispatch(int crafts) {
+        dispatchDemand = Math.max(0, crafts);
+        dispatchUntil = level == null ? -1 : level.getGameTime() + DISPATCH_HOLD;
+        setChanged();
+    }
+
+    /** Whether a Dispatch Core manages this port right now. */
+    public boolean isDispatched() {
+        return level != null && level.getGameTime() < dispatchUntil;
+    }
+
+    public int dispatchDemand() {
+        return dispatchDemand;
     }
 
     private void refreshCandidates() {
@@ -292,6 +331,11 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
             return Status.NO_FROGPORT;
 
         int wanted = batches.getValue();
+        if (isDispatched()) {
+            wanted = Math.min(wanted, dispatchDemand);
+            if (wanted <= 0)
+                return Status.PAUSED;
+        }
         List<ProductionRecipes.Need> needs = recipe.needs();
         int[] onHand = new int[needs.size()];
         int covered = Integer.MAX_VALUE;
@@ -382,8 +426,13 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         if (!missing.isEmpty())
             tag.put("Missing", missing.save(registries));
         tag.putInt("Promised", promisedTotal);
-        if (!clientPacket)
+        if (!clientPacket) {
             tag.put("Promises", promises.write(registries));
+            if (dispatchUntil >= 0) {
+                tag.putInt("DispatchDemand", dispatchDemand);
+                tag.putLong("DispatchUntil", dispatchUntil);
+            }
+        }
     }
 
     @Override
@@ -400,6 +449,10 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         promisedTotal = tag.getInt("Promised");
         if (!clientPacket && tag.contains("Promises"))
             promises = RequestPromiseQueue.read(tag.getCompound("Promises"), registries, this::setChanged);
+        if (!clientPacket) {
+            dispatchDemand = tag.getInt("DispatchDemand");
+            dispatchUntil = tag.contains("DispatchUntil") ? tag.getLong("DispatchUntil") : -1;
+        }
     }
 
     // --- goggles ---
@@ -434,6 +487,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
             statusText.append(": ").append(missing.getHoverName());
         tooltip.add(Component.literal("    ").append(statusText.withStyle(switch (status) {
             case STOCKED, REQUESTED -> ChatFormatting.GREEN;
+            case PAUSED -> ChatFormatting.GRAY;
             case MISSING -> ChatFormatting.GOLD;
             default -> ChatFormatting.RED;
         })));

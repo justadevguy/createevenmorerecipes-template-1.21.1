@@ -143,6 +143,7 @@
     "createevenmorerecipes:cargo_frogport",
     "createevenmorerecipes:production_port",
     "createevenmorerecipes:network_monitor",
+    "createevenmorerecipes:dispatch_core",
     "createevenmorerecipes:smooth_slag",
     "createevenmorerecipes:slag_bricks",
     "createevenmorerecipes:slag_brick_stairs",

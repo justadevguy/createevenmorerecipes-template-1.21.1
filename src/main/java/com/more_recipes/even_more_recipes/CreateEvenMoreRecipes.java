@@ -634,6 +634,7 @@ public class CreateEvenMoreRecipes {
         LogisticsNodes.register(modEventBus);
         // Network tier (Network Mechanism): loading the class adds its blocks, items and block entities
         NetworkTier.register(modEventBus);
+        com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         // Extension / Pressurized Nozzle: loading the class adds the blocks; its particle and Display Source registers
@@ -717,6 +718,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.commonSetup();
             com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.commonSetup();
             NetworkTier.commonSetup();
+            com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             KineticTier.commonSetup();
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.commonSetup();
             Nozzles.commonSetup();
@@ -857,6 +859,7 @@ public class CreateEvenMoreRecipes {
             event.accept(LogisticsNodes.FILTER);
             AdvancedLogistics.tabItems().forEach(event::accept);
             NetworkTier.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(event::accept); // Q14 Dispatch Core
             KineticTier.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
