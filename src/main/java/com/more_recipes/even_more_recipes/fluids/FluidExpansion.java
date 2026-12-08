@@ -21,6 +21,10 @@ public final class FluidExpansion {
     public static void init() {
         ExpansionFluids.init();
         ExpansionItems.init();
+        com.more_recipes.even_more_recipes.fluids.hose.Hoses.init();
+        com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.init();
+        com.more_recipes.even_more_recipes.fluids.leacher.Leachers.init();
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.init();
     }
 
     /** Mod constructor: our own registers (none yet; fluids ride on OreProcessing's registers, already bound). */
@@ -29,9 +33,17 @@ public final class FluidExpansion {
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         ExpansionLiquidBlock.registerInteractions();
+        com.more_recipes.even_more_recipes.fluids.hose.Hoses.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.leacher.Leachers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        com.more_recipes.even_more_recipes.fluids.hose.Hoses.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.leacher.Leachers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.registerCapabilities(event);
         // NeoForge's CapabilityHooks registers FluidBucketWrapper only for items whose class is exactly BucketItem,
         // so the placeable buckets already have the capability; the SealedBucketItem subclass needs it from us.
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
@@ -45,6 +57,10 @@ public final class FluidExpansion {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(ExpansionItems.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.hose.Hoses.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.leacher.Leachers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.tabItems());
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }

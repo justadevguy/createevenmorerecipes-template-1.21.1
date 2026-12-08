@@ -14,7 +14,17 @@ final class FluidExpansionJEI {
 
     private FluidExpansionJEI() {}
 
+    /** Stage hooks: one line per stage. */
+    static void addCategories(java.util.List<com.simibubi.create.compat.jei.category.CreateRecipeCategory<?>> categories) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.addCategories(categories);
+    }
+
+    static void registerCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.registerCatalysts(registration);
+    }
+
     static void register(IRecipeRegistration registration) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.register(registration);
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             Component text = Component.translatable(KEY + fluid.id());
             if (fluid.bucket() != null)

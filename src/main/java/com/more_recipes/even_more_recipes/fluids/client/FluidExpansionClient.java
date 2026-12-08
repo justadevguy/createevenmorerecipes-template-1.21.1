@@ -19,6 +19,8 @@ public final class FluidExpansionClient {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(FluidExpansionClient::registerFluids);
         modEventBus.addListener(FluidExpansionClient::clientSetup);
+        com.more_recipes.even_more_recipes.fluids.hose.client.HoseClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.bottler.client.BottlerClient.init(modEventBus);
     }
 
     private static ResourceLocation tex(String name) {

@@ -213,7 +213,8 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
         }
         if (progress < time) {
             float factor = heat == HeatLevel.SEETHING ? SUPERHEATED_FACTOR : 1f;
-            progress = Math.min(time, progress + speed * factor);
+            progress = Math.min(time, progress + speed * factor
+                * com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.speed(level, worldPosition));
         }
         int percent = progressPercent();
         if (percent != shownPercent) {
@@ -368,6 +369,7 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
             ChatFormatting.GRAY));
         tooltip.add(line(Component.translatable("createevenmorerecipes.mercury_still.heat",
             Component.translatable("createevenmorerecipes.mercury_still.heat." + heatKey())), ChatFormatting.GRAY));
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.addGoggleLine(tooltip, level, worldPosition, "mercury_still");
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         return true;
     }

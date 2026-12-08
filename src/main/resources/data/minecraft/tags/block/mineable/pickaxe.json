@@ -798,6 +798,10 @@
     "createevenmorerecipes:onyx_ward",
     "createevenmorerecipes:null_field_generator",
     "createevenmorerecipes:ender_receptacle",
-    "createevenmorerecipes:ender_relay"
+    "createevenmorerecipes:ender_relay",
+    "createevenmorerecipes:hose_reel",
+    "createevenmorerecipes:bottling_machine",
+    "createevenmorerecipes:lye_leacher",
+    "createevenmorerecipes:condensing_coil"
   ]
 }

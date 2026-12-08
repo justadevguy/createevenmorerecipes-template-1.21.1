@@ -177,6 +177,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         MillworksJEI.addCategories(categories);
         // Quartz update
         QuartzJEI.addCategories(categories);
+        // Fluid Expansion
+        FluidExpansionJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -214,6 +216,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FabricationJEI.registerCatalysts(registration);
         HardwareJEI.registerCatalysts(registration);
         QuartzJEI.registerCatalysts(registration);
+        FluidExpansionJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());
