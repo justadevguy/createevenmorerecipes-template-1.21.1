@@ -349,7 +349,7 @@ The generator owns `recipe/<type>/fluids/` for every existing type and every new
   - `coal_gas` (`cold: cryogenic`): Fuel Gas 500 (2), Crude Hydrogen 300 (6). Cheap hydrogen that is still crude and must be dried.
   - Cracking: `diesel_cracking` (Superheated) -> Gasoline 400 (7), Petroleum Gas 200 (8); `bitumen_cracking` (`ultra`) -> Fuel Oil 300 (2), Diesel 300 (4), Gasoline 150 (7).
 - **Steel Crucible** (`crucible_smelting/fluids/`): Salt -> Molten Salt 250 (Heated); Sulfur -> Molten Sulfur 250 (Heated); sand + Soda Ash -> Molten Glass 250 (Superheated); Slag -> Molten Slag 250 (Superheated).
-- **Blast Furnace / Bessemer**: optional Oxygen input (+25% speed) where their code allows a fluid boost; Molten Slag as a second output of the Bessemer instead of Slag items when a tank is attached. Only if cheap (Sonnet judges).
+- **Blast Furnace / Bessemer** (F8b: SKIPPED, the Blast Furnace controller has no fluid capability and the Bessemer's input tank only takes `molten_cast_iron`; a boost would need a new tank, GUI and mixin-free input path, not cheap): optional Oxygen input (+25% speed) where their code allows a fluid boost; Molten Slag as a second output of the Bessemer instead of Slag items when a tank is attached. Only if cheap (Sonnet judges).
 - **Autoclave**: Haber: Nitrogen 1000 + Crude Hydrogen 3000 (Superheated) -> Ammonia 2000; biomass (Bark Mulch / Rich Compost / kelp) + Water -> Bio-Crude 100 (Superheated); Zeolite Catalyst (clay + Lye + quartz).
 - **Cryo Chiller** (`chilling/fluids/`): Compressed Air 1000 (`cold: frozen`) -> Liquid Air 100; Brine 1000 + Packed Ice (`cold: chilled`) -> Chilled Brine 1000; CO2 1000 -> Dry Ice 2.
 - **Centrifuge**: Milk 1000 -> Cream 300 + Water 700 (faster than the Settling Tank); Sour Crude 1000 -> Sour Crude 900 + Brine 100.
@@ -359,14 +359,14 @@ The generator owns `recipe/<type>/fluids/` for every existing type and every new
 - **Mechanical Mixer** (`mixing/fluids/`): Varnish (Turpentine 500 + Plant Oil 500 + 1 Rosin, Heated -> 1000), Drilling Mud (2 clay balls + 1 Gypsum + 1000 Water), Slag Cement (Slag + Gypsum), Etching Acid (Sulfuric Acid 250 + Water 750 -> Etching Acid 1000, versus sulfur + water's 500), Liquid Fertilizer (Ammonia 250 + Water 750). Cement is a Pottery Kiln recipe (limestone + clay).
 - **Spout** (`filling/fluids/`): Varnish on planks (varnished), Latex on Waterproof Canvas -> Rubberised Canvas, Liquid Concrete into Formwork is the block's own logic.
 - **Extruder / Stamping Press**: Polyethylene -> Plastic Sheet (2.5x cap does not apply: not metal), PVC Resin -> PVC Pipe item (PVC tier pipes: 8 per resin via Extruder), Rubber -> Rubber Gasket (new hardware part, `c:gaskets/rubber`) and Hose.
-- **Fuel tables** (Java):
+- **Fuel tables** (Java, F8b built as `fluids/fuels/ExpansionFuels`, hooked in `FluidExpansion.commonSetup`; burner numbers: 100 mB keep a burner Kindled Diesel 1500, Methanol 700, Fish Oil 500, Wood Gas 600 ticks; combustion bucket seconds Diesel 375, Gasoline 450, LPG 400, Methanol 175, Fish Oil 125; `flare_fuels` and `lamp_gases` tags edited in place, F8a's generator must keep the entries):
   - `CombustionFluidFuel`: Diesel (burn 30 per mB), Gasoline (36), LPG (32), Methanol (14), Fish Oil (10).
   - `HeatExchangerFuel`: LPG SEETHING 25; Coal Gas KINDLED 30; Wood Gas KINDLED 40; Diesel KINDLED 20.
   - `BurnerFluidFuel` (Blaze Burner, Bellows, Kettle, Kiln, Pipe Heater): Diesel, Methanol, Fish Oil, Wood Gas.
   - Flare Stack (`flare_fuels` tag): every new GAS fluid, plus Benzene and Methanol.
   - Gas Lamps (`lamp_gases` tag): Coal Gas, Wood Gas, LPG, Petroleum Gas; **Argon Lamp** decor runs on Argon.
 - **Lubrication**: Base Oil 500 + Plant Oil 500 -> Gear Oil 1000 (mixing, Heated); Base Oil + Ethylene (Reactor, Superheated, Zeolite) -> Synthetic Lubricant (second route). Grease from Base Oil + Soap (Rendering Vat).
-- **TaCZ** (`tacz/`): Smokeless Powder may replace gunpowder in the ammo recipes this mod generates (a second recipe each, same output), see `tacz.md`.
+- **TaCZ** (`tacz/`, F8b built: `tools/tacz/gen_smokeless_ammo.py` writes `recipe/{mixing,sequenced_assembly}/smokeless/`, 5 twins of the 9mm mix and the four cartridge packs, same outputs; the Glock compacting recipe is a gun, not ammo, and has no twin): Smokeless Powder may replace gunpowder in the ammo recipes this mod generates (a second recipe each, same output), see `tacz.md`.
 - **Redstone tie-in**: Sulfur Burner accepts the tag `createevenmorerecipes:sulfur` (Brimstone and Redstone Synthesis's Sulfur); Red Vapor is a `flare_fuels` entry already.
 
 ## New items
@@ -382,7 +382,7 @@ Salt, Salt Crust (block), Rubber, Rubber Gasket (`c:gaskets/rubber`), Synthetic 
 
 ## Coolant tiers and Thermal Store (F9)
 
-- Cold Plate fuels and the Cooling Tower loop (F1). Bulk Freezing: a Cold Plate under the freezing catalyst at CRYOGENIC doubles Bulk Freezing speed (Frost booster rules in `quartz.md`).
+- Cold Plate fuels and the Cooling Tower loop (F1). Bulk Freezing (F8b built in `FanBoosters.isBooster`, no mixin, picked up at the next air current rebuild): a Cold Plate under the freezing catalyst at CRYOGENIC doubles Bulk Freezing speed (Frost booster rules in `quartz.md`).
 - Molten Salt Thermal Store, C11.
 
 ## Machine tiers (F10)
@@ -443,3 +443,5 @@ Every stage agent follows this on top of its own brief.
 - **Lang**: ONE contiguous block appended at the end of `en_us.json` (fix the previous last entry's comma): block/item names, Create-style `.tooltip.summary` / `.condition1` / `.behaviour1`, goggles and status strings, JEI category titles `createevenmorerecipes.recipe.<type>`, info pages. Numbers quoted exactly as coded.
 - **Docs**: update your rows / sections of this file to as-built and add `F<n> (built): ...` under Status.
 - **Verify**: `./gradlew compileJava --offline`; `python3 tools/check_assets.py` (0 errors); rerun your generator (git clean); a temporary game test per machine (CLAUDE.md "Game tests"; delete it and its structure before committing) run with `./gradlew runGameTestServer --offline`. Report what you built, test results, deviations, and anything not verified.
+
+F8b (built): `fluids/fuels/ExpansionFuels` (Combustion, Heat Exchanger and Burner fuels), `flare_fuels` + `lamp_gases` tags, Cold Plate (CRYOGENIC) Bulk Freezing booster in `quartz/boost/FanBoosters`, Smokeless Powder ammo twins (`tools/tacz/gen_smokeless_ammo.py`); Blast Furnace / Bessemer Oxygen boost skipped (no fluid input). Game-tested (fuels, tags, booster, recipes loaded), test deleted.

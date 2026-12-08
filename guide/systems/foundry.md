@@ -145,3 +145,4 @@ Client only; part of the mod's one Ponder plugin, hooked with one line each from
 - Unchecked in a client: camera framing and `scaleSceneView(.62)` of the 9x9 scenes, the Bellows / motor rigs, the Bessemer Converter's tilt in the Ponder world, `showControls` positions, the Pyrometer / Comparator / lamp placement, the Basin and Mixer in the Firebox scene.
 
 - **Flue Gas Scrubber (Fluid Expansion F4a)**: reads a formed Blast Furnace (`BlastFurnaceBlockEntity.isBurning()` through the box's top blocks or a Tuyere / Tap) and a Coke Oven valve / shell (controller BAKING) as hosts; see `fluid-expansion.md`.
+- **Oxygen boost (Fluid Expansion F8b)**: not built. The Blast Furnace controller has no fluid capability and the Bessemer's input tank takes only `molten_cast_iron`, so an Oxygen input needs a new tank and capability; left out.

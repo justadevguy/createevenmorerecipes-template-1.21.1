@@ -1,0 +1,60 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    {
+      "item": "createevenmorerecipes:smokeless_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "tacz:ammo",
+      "count": 50,
+      "components": {
+        "minecraft:custom_data": "{AmmoId:\"tacz:9mm\"}",
+        "minecraft:max_stack_size": 60
+      }
+    }
+  ]
+}
