@@ -170,6 +170,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(StabilizingCategory.create());
         categories.add(QuicksilverRefiningCategory.create());
         categories.add(AmalgamatingCategory.create());
+        categories.add(RetortingCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

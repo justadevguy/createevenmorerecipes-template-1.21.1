@@ -617,6 +617,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.init();
         // R3 Amalgamator
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.init();
+        com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.init();
         Lubrication.init();
         Lubrication.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -760,6 +761,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -825,6 +827,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);

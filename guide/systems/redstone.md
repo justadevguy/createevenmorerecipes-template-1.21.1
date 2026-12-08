@@ -9,6 +9,7 @@ R13 (built): 15 advancements in `advancement/redstone/` (under `redstone/root`):
 Status: spec written. R0 (foundation) built (see below); R3 (Amalgamator) built.
 
 **R3 (built)**: the Amalgamator, see the Amalgamator section at the end.
+Status: spec written. R0 (foundation) built. R1 (Cinnabar Retort) built.
 
 **R0a (built)**: `redstone/RedstoneSynthesis` registers the 19 items (static fields named like the ids, upper case; `FoilItem` for the three charged lattices), the 7 fluids (`CINNABAR_SLURRY`, `QUICKSILVER`, `REFINED_QUICKSILVER`, `SPENT_QUICKSILVER`, `MOLTEN_AMALGAM`, `CHARGE_DISTILLATE`, `RED_VAPOR`, each an `OreProcessing.Slurry`) and the five recipe types as `WorkshopRecipeType` fields `RETORTING`, `QUICKSILVER_REFINING`, `AMALGAMATING`, `CHARGE_INFUSING`, `STABILIZING` (`getType()` / `getSerializer()` / `getId()`). Recipe classes in `redstone/recipe/`: `RetortingRecipe` + `RetortingParams` (`minTemperature()`, `fluidResult()`, 1-9 item ingredients, 1-2 results total, at most 1 fluid), `QuicksilverRefiningRecipe` (`fluidInput()`, `fluidResult()`, `heat()`), `AmalgamatingRecipe` (1-4 item ingredients, `fluidInput()`), `ChargeInfusingRecipe` + `ChargeInfusingParams` (`minSpeed()`, default 128), `StabilizingRecipe` (1 item, 1-2 fluids, 1 item + at most 1 fluid result); each has `time()`. Red Vapor is a Blaze Burner fuel like Fuel Gas: 100 mB = 800 ticks (`RedstoneSynthesis.commonSetup`). `RedstoneSynthesisClient` tints the six slurries (the molten one is drawn by `OreProcessingClient`). Hooks: `CreateEvenMoreRecipes` (`init`, `commonSetup`, `tabItems`) and `CreateEvenMoreRecipesClient`. Items go in the Create base tab in ladder order.
 
@@ -33,6 +34,24 @@ Package `redstone/still/`: `MercuryStills` (holder: `STILL` machine via `Worksho
 - Assets: `tools/redstone/gen_mercury_still.py` (textures `textures/block/mercury_still/`, models, blockstate, item model, loot table). `mineable/pickaxe` and `redstone_synthesis_items` are hand-edited.
 - Recipe: `recipe/crafting/redstone/machines/mercury_still.json` (2 glass, copper wire, 4 `#c:plates/cast_iron`, Cast Iron Casing, fluid pipe: Cast Iron makes it Thermal-gated).
 - Testing: a temporary game test (Blaze Burner with creative fuel via reflection on `applyCreativeFuel`, 1000 mB quicksilver -> 1000 mB refined; no heater = nothing) passed and was removed.
+**R1 (built)**: the Cinnabar Retort, see "Cinnabar Retort" below.
+
+The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
+
+## Cinnabar Retort (R1)
+
+Package `redstone/retort/`: `CinnabarRetorts` (holder: `RETORT` machine, `init`, `registerCapabilities`, `tabItems`; constants `BASE_SPEED` 1.0 and `BASE_BATCH` 1), `CinnabarRetortBlock` (FACING + LIT, light 12 while lit, comparator = output slot fill, right-click Coke / ingredient puts it in, empty hand takes the outputs), `CinnabarRetortBlockEntity` (a `SmartBlockEntity` + `TemperatureSource` + `BellowsTarget` + `HotBlastTarget`; the constructor takes `speed` and `batch`, R11 passes other values), `RetortRecipes` (retorting recipes with merged counted requirements, cached per `RecipeManager`). JEI: `compat/jei/RetortingCategory` (id `retorting`, catalyst the retort, "Needs N degrees C (Band)", the fluid + items; it also registers the info page), one line in `CreateEvenMoreRecipesJEI`. Hooks in `CreateEvenMoreRecipes`: `init`, `registerCapabilities`, tab items. No client class: the model is static.
+
+Numbers (copied into lang and the JEI info page `createevenmorerecipes.info.redstone.cinnabar_retort`; change together):
+- Fuel slot takes `#c:coal_coke` only; 1 Coke burns 1600 ticks. A new Coke is lit only if a recipe has its ingredients, it is not stalled and no redstone signal is given (so an idle retort wastes no Coke).
+- While a Coke burns the target is 600 (no air), 950 (Bellows air: strength sum >= 0.5 within `Temperature.AIR_TIMEOUT`), 1150 (hot blast of strength >= 0.5, which also counts as air); otherwise ambient. `Temperature.step` every `Temperature.UPDATE_INTERVAL`.
+- Recipe pick: the hottest recipe the 6 input slots satisfy and the temperature reaches, else the coolest unreached one; re-picked every 10 ticks and when the inputs change (saved progress survives a reload). Progress only at temperature >= `min_temperature`, x1.5 above 1100, times `speed`. A finished cycle runs up to `batch` cycles if the tank and the 2 output slots fit them, else it waits (STALLED; delivery is retried every 5 ticks whatever the temperature). The Quicksilver tank is 4000 mB.
+- Items: top and sides = 6 input slots (only recipe ingredients) + fuel slot (Coke only), nothing extracted; bottom = the 2 output slots (extract only). Fluid: drain only, every side.
+- Goggles: Status (Idle / Too cold: needs N / Retorting n% / Stalled: output full / Out of fuel), temperature + band, target, fuel, Bellows air, hot blast, tank. Synced only on change (at most every 5 ticks).
+- Pyrometer: reads any `TemperatureSource` block entity, so it works on the retort with no change.
+- Recipe (hand-written, Thermal gate through Cast Iron): `recipe/crafting/redstone/machines/cinnabar_retort.json` (4 Cast Iron plates, 2 Cast Iron Casings, 2 Fluid Pipes, a Blast Furnace). Block is in `mineable/pickaxe` and at the end of `redstone_synthesis_items`.
+- Assets: `tools/redstone/gen_cinnabar_retort.py` (textures `textures/block/cinnabar_retort/`, models `block/cinnabar_retort/{lit,unlit}.json`, blockstate, item model, loot table); a rerun leaves `git status` clean.
+- Testing: a temporary game test (deleted again, 2 tests passed): with Coke, 5 Purified Cinnabar and Bellows + hot blast every tick it made 1000 mB Quicksilver + 1 Sulfur, emptied the inputs and showed LIT; without air it sat at 600 or less, did nothing and consumed nothing. Not looked at in a client: the model and its door texture.
 
 ## Rules (every stage follows these)
 

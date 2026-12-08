@@ -484,6 +484,7 @@
     "createevenmorerecipes:signal_amplifier",
     "createevenmorerecipes:stabilizing_bath",
     "createevenmorerecipes:mercury_still",
-    "createevenmorerecipes:amalgamator"
+    "createevenmorerecipes:amalgamator",
+    "createevenmorerecipes:cinnabar_retort"
   ]
 }
