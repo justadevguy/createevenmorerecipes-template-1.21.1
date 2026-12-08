@@ -112,7 +112,22 @@ The Infrastructure update adds working blocks to the metal tiers you already hav
 - **Steel (Stages 4 to 5):** Flow Meter, Relief Valve, Fluid Manifold (Thermal-gated), Steel Sprinkler, Factory Siren, Warning Beacon, Floodlight, Smoke Detector, E-Stop, Blast Door, Steel Scaffolding, Weighbridge, Steel Drum, Steel Silo, Steel and painted decor.
 - **Blazesteel (Stage 6):** Compressed Smokestack for the Compressed hosts.
 
+## Quartz (across stages 1 to 8)
+
+The Quartz update adds ten quartz types (Rose, Smoky, Frost, Citrine, Storm, Ender, Verdant, Ember, Black Onyx, Prismatic). Each type climbs the same ladder: infused, then polished, then tube, then grown (Crystal Growth Chamber), then flawless, then budding (renewable). Advancement root `quartz/root`. Details are in `guide/systems/quartz.md`.
+
+- **Early (Stage 1 to 1.5):** infused and polished quartz, decor and lamps, the Frost and Verdant fan boosters, Tuning Crystals (Machine Upgrade CRYSTAL slot, 1 or 2 on Compressed machines), Quartz Oscillator, Heat Sight Glass, Photocell, Piezo Generator, Growth Crystal, Sound Dampener, Prism and Prism Lamp, Crystal Chimes, Quartz Sandpaper, Ender Lens.
+- **Mid (Stages 2 to 5):**
+  - The Crystal Growth Chamber (Precision Mechanism) grows grown crystals, with its Compressed (Steel-graded) and Parallel tiers.
+  - Thermocouple (Foundry, Thermal Mechanism), Solar Concentrator (Thermal-gated), Tesla Coil (Kinetic tier), Verdant Nozzle, Ember Lining, Onyx Ward, Ender Receptacle and Amplifier.
+- **End (Stages 6 to 8):**
+  - Flawless crystals need Ultra heat, which only the Extreme Blaze Burner gives. Budding blocks are made from flawless crystals.
+  - The type end machines: Quartz Sequencer, Quartz Refractory Lining, Compressed Cryo Chiller, Solar Tower (Heliostats and Solar Receiver), Storm Engine, Greenhouse, Ember Core, Null Field Generator.
+  - Prismatic Mechanism (on the Network Mechanism), then Ender Relay and the Dispatch Core (Network tier).
+
 ## Caveats
+
+- The Quartz update was checked on the game-test server only (recipes, loot, advancements, budding growth, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
 
 - The Infrastructure update was only checked on the game-test server (placement, E-Stop, mixins, datapack load), not by eye: models, textures, renderers (Blast Door slide, Warning Beacon lens), particles and Ponder scenes are unchecked.
 
