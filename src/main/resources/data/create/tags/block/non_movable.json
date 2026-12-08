@@ -20,6 +20,10 @@
     "createevenmorerecipes:parallel_coil_winder",
     "createevenmorerecipes:parallel_coil_winder_lane",
     "createevenmorerecipes:routed_coil_winder",
-    "createevenmorerecipes:routed_coil_winder_lane"
+    "createevenmorerecipes:routed_coil_winder_lane",
+    "createevenmorerecipes:parallel_cinnabar_retort",
+    "createevenmorerecipes:parallel_cinnabar_retort_lane",
+    "createevenmorerecipes:routed_cinnabar_retort",
+    "createevenmorerecipes:routed_cinnabar_retort_lane"
   ]
 }

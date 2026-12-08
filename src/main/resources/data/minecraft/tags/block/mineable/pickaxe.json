@@ -486,6 +486,11 @@
     "createevenmorerecipes:mercury_still",
     "createevenmorerecipes:amalgamator",
     "createevenmorerecipes:cinnabar_retort",
+    "createevenmorerecipes:compressed_cinnabar_retort",
+    "createevenmorerecipes:parallel_cinnabar_retort",
+    "createevenmorerecipes:parallel_cinnabar_retort_lane",
+    "createevenmorerecipes:routed_cinnabar_retort",
+    "createevenmorerecipes:routed_cinnabar_retort_lane",
     "createevenmorerecipes:charge_infuser"
   ]
 }

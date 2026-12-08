@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.redstone.retort;
 
+import java.util.function.Supplier;
+
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -38,8 +40,16 @@ public class CinnabarRetortBlock extends Block implements IBE<CinnabarRetortBloc
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
+    private final Supplier<? extends BlockEntityType<? extends CinnabarRetortBlockEntity>> type;
+
     public CinnabarRetortBlock(Properties properties) {
+        this(properties, () -> CinnabarRetorts.RETORT.type().get());
+    }
+
+    /** Any tier: the block entity type is passed in. */
+    public CinnabarRetortBlock(Properties properties, Supplier<? extends BlockEntityType<? extends CinnabarRetortBlockEntity>> type) {
         super(properties);
+        this.type = type;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
 
@@ -74,7 +84,7 @@ public class CinnabarRetortBlock extends Block implements IBE<CinnabarRetortBloc
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
-        ItemStack left = coke ? ItemHandlerHelper.insertItem(retort.fuelInv, stack.copy(), false)
+        ItemStack left = coke ? ItemHandlerHelper.insertItem(retort.fuelTarget(), stack.copy(), false)
             : ItemHandlerHelper.insertItem(retort.inputInv, stack.copy(), false);
         int moved = stack.getCount() - left.getCount();
         if (moved > 0 && !player.getAbilities().instabuild)
@@ -135,7 +145,7 @@ public class CinnabarRetortBlock extends Block implements IBE<CinnabarRetortBloc
 
     @Override
     public BlockEntityType<? extends CinnabarRetortBlockEntity> getBlockEntityType() {
-        return CinnabarRetorts.RETORT.type().get();
+        return type.get();
     }
 
     @Override

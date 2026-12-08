@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "BXB",
+    "GTG"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:compressed_firebricks"
+    },
+    "X": {
+      "item": "createevenmorerecipes:cinnabar_retort"
+    },
+    "G": {
+      "tag": "c:gears/steel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_cinnabar_retort"
+  }
+}

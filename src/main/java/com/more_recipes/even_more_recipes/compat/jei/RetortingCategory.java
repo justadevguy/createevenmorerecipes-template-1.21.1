@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis;
 import com.more_recipes.even_more_recipes.redstone.recipe.RetortingRecipe;
 import com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts;
 import com.more_recipes.even_more_recipes.redstone.retort.RetortRecipes;
+import com.more_recipes.even_more_recipes.redstone.retort.RetortTiers;
 import com.more_recipes.even_more_recipes.foundry.heat.TemperatureBand;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -42,6 +43,9 @@ public class RetortingCategory extends CreateRecipeCategory<RetortingRecipe> {
         return new CreateRecipeCategory.Builder<RetortingRecipe>(RetortingRecipe.class)
             .addTypedRecipes(RedstoneSynthesis.RETORTING)
             .catalyst(CinnabarRetorts.RETORT.block()::get)
+            .catalyst(RetortTiers.COMPRESSED.block()::get)
+            .catalyst(RetortTiers.PARALLEL.block()::get)
+            .catalyst(RetortTiers.ROUTED.block()::get)
             .itemIcon(CinnabarRetorts.RETORT.block().get())
             .emptyBackground(178, 96)
             .build(WorkshopJEI.id("retorting"), RetortingCategory::new);
@@ -51,6 +55,8 @@ public class RetortingCategory extends CreateRecipeCategory<RetortingRecipe> {
     public void registerRecipes(IRecipeRegistration registration) {
         super.registerRecipes(registration);
         registration.addItemStackInfo(CinnabarRetorts.RETORT.stack(), Component.translatable("createevenmorerecipes.info.redstone.cinnabar_retort"));
+        for (var tier : RetortTiers.tabItems())
+            registration.addItemStackInfo(tier, Component.translatable("createevenmorerecipes.info.redstone.cinnabar_retort_tiers"));
     }
 
     @Override
