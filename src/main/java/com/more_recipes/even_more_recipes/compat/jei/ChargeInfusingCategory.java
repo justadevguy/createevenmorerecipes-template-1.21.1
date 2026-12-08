@@ -4,6 +4,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis;
 import com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers;
+import com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers;
 import com.more_recipes.even_more_recipes.redstone.recipe.ChargeInfusingRecipe;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -32,6 +33,9 @@ public class ChargeInfusingCategory extends CreateRecipeCategory<ChargeInfusingR
         return new CreateRecipeCategory.Builder<ChargeInfusingRecipe>(ChargeInfusingRecipe.class)
             .addTypedRecipes(RedstoneSynthesis.CHARGE_INFUSING)
             .catalyst(ChargeInfusers.INFUSER.block()::get)
+            .catalyst(InfuserTiers.COMPRESSED.block()::get)
+            .catalyst(InfuserTiers.PARALLEL.block()::get)
+            .catalyst(InfuserTiers.ROUTED.block()::get)
             .itemIcon(ChargeInfusers.INFUSER.block().get())
             .emptyBackground(178, 72)
             .build(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "charge_infusing"), ChargeInfusingCategory::new);

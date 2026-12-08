@@ -20,6 +20,10 @@
     "createevenmorerecipes:parallel_coil_winder",
     "createevenmorerecipes:parallel_coil_winder_lane",
     "createevenmorerecipes:routed_coil_winder",
-    "createevenmorerecipes:routed_coil_winder_lane"
+    "createevenmorerecipes:routed_coil_winder_lane",
+    "createevenmorerecipes:parallel_charge_infuser",
+    "createevenmorerecipes:parallel_charge_infuser_lane",
+    "createevenmorerecipes:routed_charge_infuser",
+    "createevenmorerecipes:routed_charge_infuser_lane"
   ]
 }

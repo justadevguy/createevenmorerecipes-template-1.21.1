@@ -619,6 +619,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.init();
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.init();
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.init();
+        com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
         Lubrication.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -705,6 +706,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
+            com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
             NetworkTier.commonSetup();
@@ -749,6 +751,7 @@ public class CreateEvenMoreRecipes {
         KineticTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.registerCapabilities(event);
         FlotationCells.registerCapabilities(event);
         Autoclaves.registerCapabilities(event);
         Thermal.registerCapabilities(event);
@@ -832,6 +835,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
