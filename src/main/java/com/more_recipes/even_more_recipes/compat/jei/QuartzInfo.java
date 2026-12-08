@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.quartz.QuartzType;
 import com.more_recipes.even_more_recipes.quartz.citrine.Citrine;
 import com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower;
 import com.more_recipes.even_more_recipes.quartz.ember.Ember;
+import com.more_recipes.even_more_recipes.quartz.ender.Ender;
 import com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras;
 import com.more_recipes.even_more_recipes.quartz.onyx.Onyx;
 import com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic;
@@ -96,6 +97,11 @@ final class QuartzInfo {
         registration.addItemStackInfo(Onyx.SOUND_DAMPENER.stack(), text("sound_dampener"));
         registration.addItemStackInfo(Onyx.ONYX_WARD.stack(), text("onyx_ward"));
         registration.addItemStackInfo(Onyx.NULL_FIELD_GENERATOR.stack(), text("null_field_generator"));
+        // Ender (Q9)
+        registration.addItemStackInfo(Ender.ENDER_LENS.toStack(), text("ender_lens"));
+        registration.addItemStackInfo(Ender.ENDER_AMPLIFIER.toStack(), text("ender_amplifier"));
+        registration.addItemStackInfo(Ender.RECEPTACLE.stack(), text("ender_receptacle"));
+        registration.addItemStackInfo(Ender.RELAY.stack(), text("ender_relay"));
 
         // Prismatic
         registration.addItemStackInfo(Prismatic.PRISM.toStack(), text("prism"));
