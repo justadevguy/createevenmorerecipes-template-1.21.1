@@ -33,6 +33,7 @@ public class ChillingCategory extends CreateRecipeCategory<ChillingRecipe> {
         return new CreateRecipeCategory.Builder<ChillingRecipe>(ChillingRecipe.class)
             .addTypedRecipes(Chillers.CHILLING)
             .catalyst(Chillers.CHILLER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.COMPRESSED_CHILLER.block()::get)
             .itemIcon(Chillers.CHILLER.block().get())
             .emptyBackground(178, 72)
             .build(ChillerJEI.id("chilling"), ChillingCategory::new);

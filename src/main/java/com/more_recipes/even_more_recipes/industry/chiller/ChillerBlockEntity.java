@@ -35,8 +35,15 @@ public class ChillerBlockEntity extends WorkshopMachineBlockEntity<ChillingRecip
 
     private static volatile @Nullable Sorted sorted;
 
+    /** Compressed: 2 input slots, 18 outputs, 32000 mB tanks, 16 runs per cycle (2x speed and 8x stress from the flag). */
+    public static final MachineLayout COMPRESSED_LAYOUT = LAYOUT.compressed();
+
     public ChillerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state, false, LAYOUT);
+        this(type, pos, state, false);
+    }
+
+    public ChillerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+        super(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
     }
 
     @Override

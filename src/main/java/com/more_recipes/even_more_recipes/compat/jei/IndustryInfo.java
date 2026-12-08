@@ -47,6 +47,7 @@ final class IndustryInfo {
         registration.addItemStackInfo(List.of(CompressedDistillation.COLUMN_ITEM.toStack(), CompressedDistillation.SEGMENT_ITEM.toStack()),
             Component.translatable(KEY + "compressed_distillation"));
         registration.addItemStackInfo(Chillers.CHILLER.stack(), Component.translatable(KEY + "cryo_chiller"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.COMPRESSED_CHILLER.stack(), Component.translatable(KEY + "compressed_cryo_chiller"));
         registration.addItemStackInfo(Salvagers.SALVAGER.stack(), Component.translatable(KEY + "salvager"));
         registration.addItemStackInfo(Salvagers.COMPRESSED_SALVAGER.stack(), Component.translatable(KEY + "compressed_salvager"));
         registration.addItemStackInfo(Extractors.EXTRACTOR.stack(), Component.translatable(KEY + "enchantment_extractor"));
