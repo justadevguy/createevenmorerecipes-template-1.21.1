@@ -4618,5 +4618,20 @@
   "advancements.createevenmorerecipes.quartz.flawless.title": "Without a Flaw",
   "advancements.createevenmorerecipes.quartz.flawless.description": "Grow a Flawless crystal on Ultra heat",
   "advancements.createevenmorerecipes.quartz.budding.title": "It Grows Back",
-  "advancements.createevenmorerecipes.quartz.budding.description": "Craft a Budding quartz block"
+  "advancements.createevenmorerecipes.quartz.budding.description": "Craft a Budding quartz block",
+  "block.createevenmorerecipes.sound_dampener": "Sound Dampener",
+  "block.createevenmorerecipes.sound_dampener.tooltip.summary": "A wool-lined panel with an onyx heart that _muffles_ the machinery around it.",
+  "block.createevenmorerecipes.sound_dampener.tooltip.condition1": "When placed",
+  "block.createevenmorerecipes.sound_dampener.tooltip.behaviour1": "Block sounds (machines, doors, pistons...) within _8 blocks_ play at _10%%_ volume. It works on your own client.",
+  "block.createevenmorerecipes.onyx_ward": "Onyx Ward",
+  "block.createevenmorerecipes.onyx_ward.tooltip.summary": "A black onyx totem that keeps the dark at bay.",
+  "block.createevenmorerecipes.onyx_ward.tooltip.condition1": "When placed in a loaded chunk",
+  "block.createevenmorerecipes.onyx_ward.tooltip.behaviour1": "No _hostile mobs_ spawn naturally within _16 blocks_. Spawners, spawn eggs and commands still work.",
+  "block.createevenmorerecipes.null_field_generator": "Null Field Generator",
+  "block.createevenmorerecipes.null_field_generator.tooltip.summary": "Hums at the edge of reality and _smothers blasts_ before they can break anything.",
+  "block.createevenmorerecipes.null_field_generator.tooltip.condition1": "When turned at _64 RPM_ or more",
+  "block.createevenmorerecipes.null_field_generator.tooltip.behaviour1": "Explosions centred within _24 blocks_ break no blocks. Entities still take damage.",
+  "createevenmorerecipes.null_field.goggles.title": "Null Field:",
+  "createevenmorerecipes.null_field.goggles.active": "Active: explosions within %s blocks break no blocks",
+  "createevenmorerecipes.null_field.goggles.idle": "Idle: needs %s RPM or more"
 }

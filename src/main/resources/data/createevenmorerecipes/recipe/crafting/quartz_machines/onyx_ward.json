@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "OTO",
+    "SSS"
+  ],
+  "key": {
+    "O": {
+      "item": "createevenmorerecipes:polished_black_onyx"
+    },
+    "T": {
+      "item": "createevenmorerecipes:onyx_tube"
+    },
+    "S": {
+      "item": "minecraft:polished_blackstone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:onyx_ward"
+  }
+}

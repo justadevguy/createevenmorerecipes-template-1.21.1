@@ -513,6 +513,9 @@
     "createevenmorerecipes:small_nether_quartz_bud",
     "createevenmorerecipes:medium_nether_quartz_bud",
     "createevenmorerecipes:large_nether_quartz_bud",
-    "createevenmorerecipes:nether_quartz_cluster"
+    "createevenmorerecipes:nether_quartz_cluster",
+    "createevenmorerecipes:sound_dampener",
+    "createevenmorerecipes:onyx_ward",
+    "createevenmorerecipes:null_field_generator"
   ]
 }
