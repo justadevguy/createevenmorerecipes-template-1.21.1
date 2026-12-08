@@ -1,0 +1,656 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_fluids/compressed_dip_tank/casing_bronze_casing",
+    "tank": "createevenmorerecipes:block/compressed_fluids/compressed_dip_tank/tank_fluid_tank",
+    "sheet": "createevenmorerecipes:block/compressed_fluids/compressed_dip_tank/sheet_bronze_sheet_block",
+    "particle": "createevenmorerecipes:block/compressed_fluids/compressed_dip_tank/casing_bronze_casing"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "wall_n",
+      "from": [
+        0,
+        5,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            14,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "wall_s",
+      "from": [
+        0,
+        5,
+        14
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            14,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "wall_w",
+      "from": [
+        0,
+        5,
+        2
+      ],
+      "to": [
+        2,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            2,
+            1,
+            14,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            14,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "wall_e",
+      "from": [
+        14,
+        5,
+        2
+      ],
+      "to": [
+        16,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            2,
+            1,
+            14,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            14,
+            1,
+            16,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            14,
+            11
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "rim_cap",
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        15.5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "chute_floor",
+      "from": [
+        4,
+        4,
+        -3
+      ],
+      "to": [
+        12,
+        6,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10,
+            12,
+            12
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            14,
+            10,
+            19,
+            12
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            4,
+            10,
+            12,
+            12
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            -3,
+            10,
+            2,
+            12
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            4,
+            -3,
+            12,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            4,
+            14,
+            12,
+            19
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "chute_wall_w",
+      "from": [
+        4,
+        6,
+        -3
+      ],
+      "to": [
+        5.5,
+        9,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            7,
+            12,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            14,
+            7,
+            19,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            5.5,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            -3,
+            7,
+            2,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            4,
+            -3,
+            5.5,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            4,
+            14,
+            5.5,
+            19
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "chute_wall_e",
+      "from": [
+        10.5,
+        6,
+        -3
+      ],
+      "to": [
+        12,
+        9,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            5.5,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            14,
+            7,
+            19,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            7,
+            12,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            -3,
+            7,
+            2,
+            10
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            -3,
+            12,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            14,
+            12,
+            19
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "rack_post",
+      "from": [
+        13,
+        15,
+        13
+      ],
+      "to": [
+        15,
+        18,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            -2,
+            3,
+            1
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            1,
+            -2,
+            3,
+            1
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            13,
+            -2,
+            15,
+            1
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            13,
+            -2,
+            15,
+            1
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            13,
+            13,
+            15,
+            15
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            15,
+            3
+          ],
+          "texture": "#sheet"
+        }
+      }
+    }
+  ]
+}

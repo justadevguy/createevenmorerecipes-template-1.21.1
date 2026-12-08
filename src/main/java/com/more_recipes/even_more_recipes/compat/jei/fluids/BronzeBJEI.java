@@ -176,6 +176,7 @@ public final class BronzeBJEI {
             return new CreateRecipeCategory.Builder<DippingRecipe>(DippingRecipe.class)
                 .addTypedRecipes(Dips.DIPPING)
                 .catalyst(Dips.TANK.block()::get)
+                .catalyst(Dips.COMPRESSED_TANK.block()::get)
                 .itemIcon(Dips.TANK.block().get())
                 .emptyBackground(178, 70)
                 .build(id("dipping"), DippingCategory::new);

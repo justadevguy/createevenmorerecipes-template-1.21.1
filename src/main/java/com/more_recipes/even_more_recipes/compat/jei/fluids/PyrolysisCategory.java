@@ -46,6 +46,7 @@ public class PyrolysisCategory extends CreateRecipeCategory<PyrolysisRecipe> {
         return new CreateRecipeCategory.Builder<PyrolysisRecipe>(PyrolysisRecipe.class)
             .addTypedRecipes(Pyrolysis.PYROLYSIS)
             .catalyst(Pyrolysis.RETORT::get)
+            .catalyst(Pyrolysis.COMPRESSED_RETORT::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(HeatExchangers.HEAT_EXCHANGER::get)
             .catalyst(SulfurBurners.SULFUR_BURNER::get)

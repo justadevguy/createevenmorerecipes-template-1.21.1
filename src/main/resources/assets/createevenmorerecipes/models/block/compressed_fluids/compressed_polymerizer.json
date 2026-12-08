@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/compressed_fluids/compressed_polymerizer/side_polymerizer_side",
+    "top": "createevenmorerecipes:block/compressed_fluids/compressed_polymerizer/top_polymerizer_top",
+    "bottom": "createevenmorerecipes:block/compressed_fluids/compressed_polymerizer/bottom_polymerizer_bottom",
+    "particle": "createevenmorerecipes:block/compressed_fluids/compressed_polymerizer/side_polymerizer_side"
+  }
+}

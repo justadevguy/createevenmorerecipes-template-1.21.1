@@ -970,6 +970,12 @@
     "createevenmorerecipes:compressed_bronze_smart_mechanical_pump",
     "createevenmorerecipes:compressed_cast_iron_smart_mechanical_pump",
     "createevenmorerecipes:compressed_steel_smart_mechanical_pump",
-    "createevenmorerecipes:compressed_blazesteel_smart_mechanical_pump"
+    "createevenmorerecipes:compressed_blazesteel_smart_mechanical_pump",
+    "createevenmorerecipes:compressed_fermentation_vat",
+    "createevenmorerecipes:compressed_dip_tank",
+    "createevenmorerecipes:compressed_pyrolysis_retort",
+    "createevenmorerecipes:compressed_chemical_reactor",
+    "createevenmorerecipes:compressed_electrolyzer",
+    "createevenmorerecipes:compressed_polymerizer"
   ]
 }

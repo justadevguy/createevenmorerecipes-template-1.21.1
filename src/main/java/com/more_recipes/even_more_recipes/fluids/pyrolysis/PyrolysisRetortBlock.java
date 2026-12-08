@@ -69,8 +69,7 @@ public class PyrolysisRetortBlock extends Block implements IBE<PyrolysisRetortBl
 
     @Override
     public BlockEntityType<? extends PyrolysisRetortBlockEntity> getBlockEntityType() {
-        // F10 registers the Compressed Retort with its own type and returns it here when compressed.
-        return Pyrolysis.RETORT_BE.get();
+        return compressed ? Pyrolysis.COMPRESSED_RETORT_BE.get() : Pyrolysis.RETORT_BE.get();
     }
 
     @Override
