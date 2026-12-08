@@ -21,20 +21,13 @@ final class FluidExpansionJEI {
 
     private FluidExpansionJEI() {}
 
-    static void addCategories(java.util.List<com.simibubi.create.compat.jei.category.CreateRecipeCategory<?>> categories) {
-        com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.addCategories(categories);
-    }
-
-    static void register(IRecipeRegistration registration) {
-        com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
-        com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
     /** Categories of the stage classes under {@code compat/jei/fluids/}. */
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.addCategories(categories);
         SteelAJEI.addCategories(categories);
     }
 
     static void register(IRecipeRegistration registration) {
-        SteelAJEI.register(registration);
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             Component text = Component.translatable(KEY + fluid.id());
             if (fluid.bucket() != null)
@@ -49,6 +42,9 @@ final class FluidExpansionJEI {
         info(registration, CrudeWorks.WELLHEAD_MACHINE.stack(), "wellhead");
         info(registration, CrudeWorks.MUD_PUMP.stack(), "mud_pump");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
+        com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
+        SteelAJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
