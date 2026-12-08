@@ -27,6 +27,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.addCategories(categories);
         SteelAJEI.addCategories(categories);
         CastIronBJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.addCategories(categories);
     }
 
     static void register(IRecipeRegistration registration) {
@@ -48,6 +49,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
         SteelAJEI.register(registration);
         CastIronBJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

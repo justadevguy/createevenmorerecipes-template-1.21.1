@@ -42,6 +42,7 @@
     "createevenmorerecipes:routed_stabilizing_bath",
     "createevenmorerecipes:routed_stabilizing_bath_lane",
     "createevenmorerecipes:parallel_crystal_growth_chamber",
-    "createevenmorerecipes:parallel_crystal_growth_chamber_lane"
+    "createevenmorerecipes:parallel_crystal_growth_chamber_lane",
+    "createevenmorerecipes:hose_reel"
   ]
 }

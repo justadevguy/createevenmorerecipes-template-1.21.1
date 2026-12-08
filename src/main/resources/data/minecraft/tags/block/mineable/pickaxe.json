@@ -818,6 +818,10 @@
     "createevenmorerecipes:electrolyzer",
     "createevenmorerecipes:glass_tank_furnace",
     "createevenmorerecipes:concrete_mixer",
-    "createevenmorerecipes:molten_salt_thermal_store"
+    "createevenmorerecipes:molten_salt_thermal_store",
+    "createevenmorerecipes:hose_reel",
+    "createevenmorerecipes:bottling_machine",
+    "createevenmorerecipes:lye_leacher",
+    "createevenmorerecipes:condensing_coil"
   ]
 }

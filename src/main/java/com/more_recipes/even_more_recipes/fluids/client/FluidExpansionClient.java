@@ -29,6 +29,8 @@ public final class FluidExpansionClient {
         com.more_recipes.even_more_recipes.fluids.loading.client.SteelCClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.reactor.client.ReactorClient.init(modEventBus);
         CastIronBClient.init(modEventBus); // F4b
+        com.more_recipes.even_more_recipes.fluids.hose.client.HoseClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.bottler.client.BottlerClient.init(modEventBus);
     }
 
     private static ResourceLocation tex(String name) {

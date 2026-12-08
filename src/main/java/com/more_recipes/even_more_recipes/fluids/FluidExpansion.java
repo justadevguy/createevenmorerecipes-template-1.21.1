@@ -32,6 +32,10 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.init();
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.init();
         com.more_recipes.even_more_recipes.fluids.electrolyzer.Electrolyzers.init();
+        com.more_recipes.even_more_recipes.fluids.hose.Hoses.init();
+        com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.init();
+        com.more_recipes.even_more_recipes.fluids.leacher.Leachers.init();
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -57,6 +61,10 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.commonSetup();
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.commonSetup();
         com.more_recipes.even_more_recipes.fluids.electrolyzer.Electrolyzers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.hose.Hoses.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.leacher.Leachers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -78,6 +86,10 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.hose.Hoses.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.leacher.Leachers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -99,6 +111,10 @@ public final class FluidExpansion {
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
+        items.addAll(com.more_recipes.even_more_recipes.fluids.hose.Hoses.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.leacher.Leachers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.tabItems());
         return items;
     }
 }

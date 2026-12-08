@@ -37,6 +37,7 @@
     "createevenmorerecipes:apple_brandy",
     "createevenmorerecipes:salt_crust",
     "createevenmorerecipes:chemical_reactor",
-    "createevenmorerecipes:electrolyzer"
+    "createevenmorerecipes:electrolyzer",
+    "createevenmorerecipes:hose"
   ]
 }

@@ -210,7 +210,8 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1));
+            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1)
+                * com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.speed(level, worldPosition));
         if (progress < time) {
             setFlags(false, false, true);
             return;
@@ -316,7 +317,8 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
         int max = compressed ? COMPRESSED_RUNS : 1;
         while (runs < max && recipe.matchesFluid(input.getFluid())) {
             List<ItemStack> items = new ArrayList<>(recipe.rollResults(level.random));
-            FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB, recipe.getFluidResults());
+            FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB,
+                com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.boostResults(level, worldPosition, recipe.getFluidResults()));
             if (fluids == null || !ProcessingOutputs.itemsFit(outputInv, items))
                 break;
             input.drain(recipe.fluidInput().amount(), IFluidHandler.FluidAction.EXECUTE);
@@ -398,6 +400,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
                 ChatFormatting.GREEN));
         if (active && needsHeat)
             tooltip.add(line(Component.translatable("createevenmorerecipes.pot_still.needs_heat"), ChatFormatting.RED));
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.addGoggleLine(tooltip, level, worldPosition, "pot_still");
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.pot_still.stalled"), ChatFormatting.RED));

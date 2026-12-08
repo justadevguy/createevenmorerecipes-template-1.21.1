@@ -44,6 +44,8 @@ Package `redstone/still/`: `MercuryStills` (holder: `STILL` machine via `Worksho
 - Recipe: `recipe/crafting/redstone/machines/mercury_still.json` (2 glass, copper wire, 4 `#c:plates/cast_iron`, Cast Iron Casing, fluid pipe: Cast Iron makes it Thermal-gated).
 - Testing: a temporary game test (Blaze Burner with creative fuel via reflection on `applyCreativeFuel`, 1000 mB quicksilver -> 1000 mB refined; no heater = nothing) passed and was removed.
 
+**Condensing Coil hook (Fluid Expansion B12).** `MercuryStillBlockEntity.tick` multiplies its progress step by `CondensingCoils.speed(level, pos)` (1.25 with a `condensing_coil` directly on top, 1 without; every tier, the Parallel / Routed lanes included since each still is a `MercuryStillBlockEntity`), and the goggles call `CondensingCoils.addGoggleLine`. See `fluid-expansion.md`.
+
 ### Mercury Still tiers (R11b, built)
 
 Holder `redstone/still/StillTiers` (init, capabilities and tab hooks in `CreateEvenMoreRecipes`; JEI: all three are catalysts of `QuicksilverRefiningCategory`). No Compressed Parallel tier. Base class change: `MercuryStillBlockEntity` got a `batch` constructor arg (runs per cycle), overridable `sampleHeat()` / `heatChanged()`, `heatLevel()` and `fluidHandler(side)`; a base Still (batch 1) behaves as before.

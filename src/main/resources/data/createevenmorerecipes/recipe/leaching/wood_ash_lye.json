@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:leaching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_ash"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lye",
+      "amount": 100
+    }
+  ],
+  "processing_time": 200
+}
