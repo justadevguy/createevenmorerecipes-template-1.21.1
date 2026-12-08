@@ -33,6 +33,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.addCategories(categories);
         SteelBJEI.addCategories(categories);
         BronzeBJEI.addCategories(categories); // F3b
+        com.more_recipes.even_more_recipes.compat.jei.fluids.GasJEI.addCategories(categories);
     }
 
     static void register(IRecipeRegistration registration) {
@@ -60,6 +61,7 @@ final class FluidExpansionJEI {
         SteelBJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.OxyBurnerJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.StorageGasJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.GasJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "create:mechanical_pump"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:mechanical_press"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gas_compressor"
+  }
+}
