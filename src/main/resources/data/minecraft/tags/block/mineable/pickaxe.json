@@ -798,6 +798,13 @@
     "createevenmorerecipes:onyx_ward",
     "createevenmorerecipes:null_field_generator",
     "createevenmorerecipes:ender_receptacle",
-    "createevenmorerecipes:ender_relay"
+    "createevenmorerecipes:ender_relay",
+    "createevenmorerecipes:seismic_surveyor",
+    "createevenmorerecipes:wellhead",
+    "createevenmorerecipes:pumpjack",
+    "createevenmorerecipes:steel_pumpjack",
+    "createevenmorerecipes:pumpjack_top",
+    "createevenmorerecipes:steel_pumpjack_top",
+    "createevenmorerecipes:mud_pump"
   ]
 }

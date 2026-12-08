@@ -20,17 +20,22 @@ public final class FluidExpansion {
     /** Mod constructor: loading the holder registers the fluids, buckets and blocks. */
     public static void init() {
         ExpansionFluids.init();
+        com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.init();
     }
 
-    /** Mod constructor: our own registers (none yet; fluids ride on OreProcessing's registers, already bound). */
-    public static void register(IEventBus modEventBus) {}
+    /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
+    public static void register(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.register(modEventBus);
+    }
 
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         ExpansionLiquidBlock.registerInteractions();
+        com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.registerCapabilities(event);
         // NeoForge's CapabilityHooks registers FluidBucketWrapper only for items whose class is exactly BucketItem,
         // so the placeable buckets already have the capability; the SealedBucketItem subclass needs it from us.
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
@@ -46,6 +51,7 @@ public final class FluidExpansion {
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
+        items.addAll(com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.tabItems());
         return items;
     }
 }

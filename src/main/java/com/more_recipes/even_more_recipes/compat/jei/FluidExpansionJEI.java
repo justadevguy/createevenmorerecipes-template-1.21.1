@@ -2,10 +2,12 @@ package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks;
 
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /** JEI info pages of the Fluid Expansion: one per fluid, on its bucket (gases: on the fluid itself). */
@@ -22,5 +24,16 @@ final class FluidExpansionJEI {
             else
                 registration.addIngredientInfo(new FluidStack(fluid.source().get(), 1000), NeoForgeTypes.FLUID_STACK, text);
         }
+        // F2 Oil deposits
+        info(registration, CrudeWorks.PUMPJACK_MACHINE.stack(), "pumpjack");
+        info(registration, CrudeWorks.STEEL_PUMPJACK_MACHINE.stack(), "steel_pumpjack");
+        info(registration, CrudeWorks.SURVEYOR.stack(), "seismic_surveyor");
+        info(registration, CrudeWorks.WELLHEAD_MACHINE.stack(), "wellhead");
+        info(registration, CrudeWorks.MUD_PUMP.stack(), "mud_pump");
+        info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
+    }
+
+    private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
+        registration.addItemStackInfo(stack, Component.translatable(KEY + id));
     }
 }
