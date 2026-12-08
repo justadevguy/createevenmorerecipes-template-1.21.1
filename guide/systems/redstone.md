@@ -4,6 +4,8 @@ A very long processing line that makes **renewable redstone** from red rock, spr
 
 Status: spec written. R0 (foundation) not started.
 
+R0b (built): `tools/redstone/gen_redstone_assets.py` writes the 19 item textures (`textures/item/redstone/`, recoloured vanilla / mod textures plus a few hand-drawn pixel maps) and `models/item/<id>.json`. Fluids need no textures: slurry / molten / gas fluids (including `red_vapor`, a slurry like `fuel_gas`) use the shared tinted textures.
+
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
 
 ## Rules (every stage follows these)
