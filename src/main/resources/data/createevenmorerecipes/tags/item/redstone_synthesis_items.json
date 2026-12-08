@@ -50,6 +50,9 @@
     "createevenmorerecipes:mercury_still",
     "createevenmorerecipes:amalgamator",
     "createevenmorerecipes:cinnabar_retort",
-    "createevenmorerecipes:charge_infuser"
+    "createevenmorerecipes:charge_infuser",
+    "createevenmorerecipes:compressed_mercury_still",
+    "createevenmorerecipes:parallel_mercury_still",
+    "createevenmorerecipes:routed_mercury_still"
   ]
 }

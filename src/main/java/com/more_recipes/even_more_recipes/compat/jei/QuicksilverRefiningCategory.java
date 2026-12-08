@@ -5,6 +5,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis;
 import com.more_recipes.even_more_recipes.redstone.recipe.QuicksilverRefiningRecipe;
 import com.more_recipes.even_more_recipes.redstone.still.MercuryStills;
+import com.more_recipes.even_more_recipes.redstone.still.StillTiers;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -37,6 +38,9 @@ public class QuicksilverRefiningCategory extends CreateRecipeCategory<Quicksilve
         return new CreateRecipeCategory.Builder<QuicksilverRefiningRecipe>(QuicksilverRefiningRecipe.class)
             .addTypedRecipes(RedstoneSynthesis.QUICKSILVER_REFINING)
             .catalyst(MercuryStills.STILL.block()::get)
+            .catalyst(StillTiers.COMPRESSED.block()::get)
+            .catalyst(StillTiers.PARALLEL.block()::get)
+            .catalyst(StillTiers.ROUTED.block()::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .itemIcon(MercuryStills.STILL.block().get())
             .emptyBackground(178, 90)

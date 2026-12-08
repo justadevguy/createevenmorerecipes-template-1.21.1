@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:mercury_still"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/cast_iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parallel_mercury_still"
+  }
+}

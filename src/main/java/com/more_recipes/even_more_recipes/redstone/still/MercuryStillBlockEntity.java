@@ -53,6 +53,8 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
     public enum State { IDLE, RUNNING, STALLED, NEEDS_HEAT }
 
     private final float speed;
+    /** Runs per cycle: a cycle takes {@code batch} times the recipe's input and gives {@code batch} times its output. */
+    private final int batch;
     public final FluidTank input;
     public final FluidTank output;
     private final IFluidHandler fluidHandler = new StillFluidHandler();
@@ -71,8 +73,14 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
     private @Nullable QuicksilverRefiningRecipe lastRecipe;
 
     public MercuryStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, float speed, int tankCapacity) {
+        this(type, pos, state, speed, tankCapacity, 1);
+    }
+
+    public MercuryStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, float speed, int tankCapacity,
+                                   int batch) {
         super(type, pos, state);
         this.speed = speed;
+        this.batch = batch;
         setLazyTickRate(10);
         input = new FluidTank(tankCapacity) {
             @Override
@@ -98,10 +106,15 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
         return fluidHandler;
     }
 
+    /** The handler a pipe on {@code side} sees (Routed rows limit where each lane can be drained). */
+    public IFluidHandler fluidHandler(@Nullable net.minecraft.core.Direction side) {
+        return fluidHandler;
+    }
+
     public State state() {
         if (stalled)
             return State.STALLED;
-        if (!active)
+        if (!active || (!running && !needsHeat))
             return State.IDLE;
         return needsHeat ? State.NEEDS_HEAT : State.RUNNING;
     }
@@ -140,12 +153,29 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
     }
 
     private void scanHeat() {
-        HeatLevel found = BlazeBurnerBlock.getHeatLevelOf(level.getBlockState(worldPosition.below()));
+        HeatLevel found = sampleHeat();
         if (found == heat)
             return;
         heat = found;
         recheck = true;
         markDirty();
+        heatChanged();
+    }
+
+    /** Where the heat comes from: the block below. Row lanes read their master's instead. */
+    protected HeatLevel sampleHeat() {
+        return BlazeBurnerBlock.getHeatLevelOf(level.getBlockState(worldPosition.below()));
+    }
+
+    /** Called after the heat level changed (the Parallel master tells its lanes). */
+    protected void heatChanged() {}
+
+    public HeatLevel heatLevel() {
+        return heat;
+    }
+
+    public int batch() {
+        return batch;
     }
 
     // ---- Processing ---------------------------------------------------------------------------------------------
@@ -175,6 +205,12 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
         }
 
         int time = recipe.time();
+        int needed = recipe.fluidInput().amount() * batch;
+        if (batch > 1 && progress <= 0 && input.getFluidAmount() < needed) {
+            // A bulk cycle starts only with its whole input in the tank.
+            setFlags(false, false, false);
+            return;
+        }
         if (progress < time) {
             float factor = heat == HeatLevel.SEETHING ? SUPERHEATED_FACTOR : 1f;
             progress = Math.min(time, progress + speed * factor);
@@ -189,11 +225,10 @@ public class MercuryStillBlockEntity extends SmartBlockEntity implements IHaveGo
             return;
         }
 
-        FluidStack result = recipe.fluidResult();
+        FluidStack result = batch == 1 ? recipe.fluidResult() : recipe.fluidResult().copyWithAmount(recipe.fluidResult().getAmount() * batch);
         if (output.fill(result, IFluidHandler.FluidAction.SIMULATE) == result.getAmount()
-            && input.drain(recipe.fluidInput().amount(), IFluidHandler.FluidAction.SIMULATE).getAmount()
-                == recipe.fluidInput().amount()) {
-            input.drain(recipe.fluidInput().amount(), IFluidHandler.FluidAction.EXECUTE);
+            && input.drain(needed, IFluidHandler.FluidAction.SIMULATE).getAmount() == needed) {
+            input.drain(needed, IFluidHandler.FluidAction.EXECUTE);
             output.fill(result, IFluidHandler.FluidAction.EXECUTE);
             progress = 0;
             setFlags(false, false, true);

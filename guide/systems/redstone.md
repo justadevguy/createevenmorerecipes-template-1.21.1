@@ -4,6 +4,8 @@ A very long processing line that makes **renewable redstone** from red rock, spr
 
 Status: spec written. R0 (foundation) built. R2 (built): the Mercury Still, see the section below.
 
+**R11b (built)**: the Compressed, Parallel and Routed Mercury Stills (`redstone/still/StillTiers`), see "Mercury Still tiers" below.
+
 R13 (built): 15 advancements in `advancement/redstone/` (under `redstone/root`): vermilion, fine_vermilion, purified_cinnabar, cinnabar_retort, sulfur, mercury_still, signal_amalgam, seed_crystal, raw_crystal, charged, supercharged, stabilized (goal), long_road (challenge), red_alloy, capacitor_bank. Lang keys under `advancements.createevenmorerecipes.redstone.<name>.*` (30 keys, one block after the root keys).
 **R8 (built)**: `redstone/hardware/RedAlloy` (3 items, one hook in `CreateEvenMoreRecipes` init and tab), `tools/redstone/gen_red_alloy_assets.py` (textures from vanilla copper ingot, Bronze Sheet and Steel Wire onto a 0xB3302A ramp, models), tags `c:ingots|plates|wires/red_alloy` (also in the `c:ingots`, `c:plates`, `c:wires` aggregates) and `hardware_parts`, the three ids at the end of `redstone_synthesis_items`, lang block before the advancement keys. See "Hardware (R8)".
 Status: spec written. R0 (foundation) built (see below); R3 (Amalgamator) built.
@@ -35,6 +37,16 @@ Package `redstone/still/`: `MercuryStills` (holder: `STILL` machine via `Worksho
 - Assets: `tools/redstone/gen_mercury_still.py` (textures `textures/block/mercury_still/`, models, blockstate, item model, loot table). `mineable/pickaxe` and `redstone_synthesis_items` are hand-edited.
 - Recipe: `recipe/crafting/redstone/machines/mercury_still.json` (2 glass, copper wire, 4 `#c:plates/cast_iron`, Cast Iron Casing, fluid pipe: Cast Iron makes it Thermal-gated).
 - Testing: a temporary game test (Blaze Burner with creative fuel via reflection on `applyCreativeFuel`, 1000 mB quicksilver -> 1000 mB refined; no heater = nothing) passed and was removed.
+
+### Mercury Still tiers (R11b, built)
+
+Holder `redstone/still/StillTiers` (init, capabilities and tab hooks in `CreateEvenMoreRecipes`; JEI: all three are catalysts of `QuicksilverRefiningCategory`). No Compressed Parallel tier. Base class change: `MercuryStillBlockEntity` got a `batch` constructor arg (runs per cycle), overridable `sampleHeat()` / `heatChanged()`, `heatLevel()` and `fluidHandler(side)`; a base Still (batch 1) behaves as before.
+
+- `compressed_mercury_still`: x2 speed (progress 2 per tick, so the 200-tick recipe takes 100), batch 4 (a cycle needs the whole 4,000 mB in the tank, gives 4,000 mB, needs the whole output to fit), 8,000 mB tanks, same heater rule (Superheated x1.5 on top). Recipe: Still + Thermal Mechanism + 4 Cast Iron Sheet Blocks + 2 Cast Iron Gears + Cast Iron plate (`MSG/SXS/GSB`).
+- `parallel_mercury_still` (+ `parallel_mercury_still_lane`, no item, no loot): row of three stills over the `axis` property (`ParallelStillBlock`, `StillLaneBlock` with `positive`, `ParallelStillBlockEntity`; same shape as the Parallel Coil Winder, non-movable, break-together, no wrench rotation). Only the master needs a heater below; each lane's `sampleHeat()` reads the master BE's heat level and the master calls `requestHeatScan()` on its lanes when its own heat changes (lanes also rescan every 10 ticks). Each still has its own 2,000 mB tanks and speed. Recipe: 3 Mercury Stills + Parallel Mechanism + 2 Cast Iron plates + Cast Iron Casing.
+- `routed_mercury_still` (+ lane): the Parallel row plus a per-still **drain side**. A fluid machine has no item packages to route, so Routed means: a wrench click on a still sets the clicked face as the only side its output can be drained from (same face again clears it; fill is always from any side); saved in NBT, shown in goggles and the action bar, enforced by a side filter wrapped around the fluid handler (`fluidHandler(side)`). Recipe: shapeless Parallel + Logistics Node + Logistics Mechanism.
+- Assets: `tools/redstone/gen_mercury_still.py` (the `TIERS` table: recoloured base, same model shape; row master and lane share one model, blockstates differ by `axis` / `positive`). Lang block after the Still's `jei_time` key.
+- Tested with a temporary game test (deleted): Compressed on a creative Blaze Burner (applied twice = Heated): 8000 in -> after one cycle 4000 out / 4000 in; Parallel row with a burner only under the master: the lane refined 1000 mB. Not tested: the Routed drain side, visuals.
 **R1 (built)**: the Cinnabar Retort, see "Cinnabar Retort" below.
 
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.

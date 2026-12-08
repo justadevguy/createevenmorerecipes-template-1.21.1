@@ -615,6 +615,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.init();
         // R2 Mercury Still
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.init();
+        com.more_recipes.even_more_recipes.redstone.still.StillTiers.init();
         // R3 Amalgamator
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.init();
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.init();
@@ -757,6 +758,7 @@ public class CreateEvenMoreRecipes {
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
@@ -829,6 +831,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.still.StillTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
