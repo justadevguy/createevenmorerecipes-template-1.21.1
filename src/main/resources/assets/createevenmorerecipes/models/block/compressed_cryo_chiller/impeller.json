@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/cryo_chiller/impeller",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_cryo_chiller/casing",
+    "vessel": "createevenmorerecipes:block/compressed_cryo_chiller/vessel",
+    "blade": "createevenmorerecipes:block/compressed_cryo_chiller/blade",
+    "particle": "createevenmorerecipes:block/compressed_cryo_chiller/casing"
+  }
+}

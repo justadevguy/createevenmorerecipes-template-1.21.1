@@ -173,6 +173,7 @@
     "createevenmorerecipes:glassworks",
     "createevenmorerecipes:compressed_glassworks",
     "createevenmorerecipes:cryo_chiller",
+    "createevenmorerecipes:compressed_cryo_chiller",
     "createevenmorerecipes:pressure_forge",
     "createevenmorerecipes:mechanism_fabricator",
     "createevenmorerecipes:salvager",

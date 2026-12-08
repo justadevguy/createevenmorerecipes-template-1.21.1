@@ -26,11 +26,23 @@
           }
         ]
       }
+    },
+    "compressed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_cryo_chiller"
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "got_it"
+      "got_it",
+      "compressed"
     ]
   ]
 }
