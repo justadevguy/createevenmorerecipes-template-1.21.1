@@ -374,6 +374,12 @@ def scan_datapack(own):
             if red > EPS or out_line or any(is_metal(i) for i in ids_out):
                 fail("%s (decor) outputs redstone, a line item or a metal" % label)
             continue
+        if parts[:3] == ("crafting", "redstone", "gadget"):
+            # R9 gadgets: consume line items into a non-line, non-redstone block
+            _, red, out_line, ids_out = output_ge(data)
+            if red > EPS or out_line:
+                fail("%s (gadget) outputs redstone or a line item" % label)
+            continue
         fail("%s is not known to the redstone generator but uses line ids: %s. Add it to the allow-list "
              "in tools/redstone/gen_redstone_recipes.py after checking the ladder" % (label, ", ".join(sorted(hit))))
     return checked

@@ -478,6 +478,9 @@
     "createevenmorerecipes:charged_redstone_lamp_brass",
     "createevenmorerecipes:charged_redstone_lamp_bronze",
     "createevenmorerecipes:charged_redstone_lamp_cast_iron",
-    "createevenmorerecipes:charged_redstone_lamp_steel"
+    "createevenmorerecipes:charged_redstone_lamp_steel",
+    "createevenmorerecipes:mercury_tilt_switch",
+    "createevenmorerecipes:capacitor_bank",
+    "createevenmorerecipes:signal_amplifier"
   ]
 }

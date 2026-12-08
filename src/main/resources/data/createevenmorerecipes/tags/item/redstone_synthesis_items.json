@@ -42,6 +42,9 @@
     "createevenmorerecipes:charged_redstone_lamp_steel",
     "createevenmorerecipes:red_alloy_ingot",
     "createevenmorerecipes:red_alloy_sheet",
-    "createevenmorerecipes:red_alloy_wire"
+    "createevenmorerecipes:red_alloy_wire",
+    "createevenmorerecipes:mercury_tilt_switch",
+    "createevenmorerecipes:capacitor_bank",
+    "createevenmorerecipes:signal_amplifier"
   ]
 }

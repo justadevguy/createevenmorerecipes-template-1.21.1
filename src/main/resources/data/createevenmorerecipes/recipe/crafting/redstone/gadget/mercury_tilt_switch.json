@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:mercury_tilt_switch",
+    "count": 2
+  }
+}
