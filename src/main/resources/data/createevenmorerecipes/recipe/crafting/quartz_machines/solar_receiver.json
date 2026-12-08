@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CFC",
+    "TMT",
+    "SKS"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:citrine_tube"
+    },
+    "F": {
+      "item": "createevenmorerecipes:flawless_citrine"
+    },
+    "T": {
+      "tag": "c:plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "K": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:solar_receiver"
+  }
+}
