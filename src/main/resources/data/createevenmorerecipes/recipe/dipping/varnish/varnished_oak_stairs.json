@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_stairs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:varnish",
+      "amount": 40
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:varnished_oak_stairs"
+    }
+  ],
+  "processing_time": 40
+}

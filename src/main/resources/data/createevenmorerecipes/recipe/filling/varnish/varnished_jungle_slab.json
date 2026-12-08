@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:jungle_slab"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:varnish",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:varnished_jungle_slab"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "createevenmorerecipes:block/fluids_decor/checkered_rubber_mat"
+  }
+}

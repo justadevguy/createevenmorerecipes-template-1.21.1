@@ -392,12 +392,12 @@ Parallel + Routed (Coil Winder / Bath pattern, `LANES` in `check_assets.py`): Ch
 
 ## Decor (F11, generators under `tools/fluids/`)
 
-- `gen_varnished_wood.py`: Varnished planks, stairs, slab for the 11 vanilla wood sets + bamboo (36 blocks), made in the Dip Tank (Varnish) or Spout; stonecutting between shapes.
+- `gen_varnished_wood.py` (**built, F11a**): Varnished planks, stairs, slab for the 11 wood sets that have planks in 1.21.1 (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, crimson, warped, bamboo; no pale oak) = 33 blocks, textures are the vanilla planks darkened, warmed and glossed. Made in the Dip Tank (`recipe/dipping/varnish/`: planks 50 mB, stairs 40, slab 25) or the Spout (`recipe/filling/varnish/`, same amounts); dipping stairs or slabs directly also works; stonecutting planks -> stairs / 2 slabs (`recipe/stonecutting/varnish/`) and crafting (`recipe/crafting/fluids_decor/varnished_*`). In the `planks` / `wooden_stairs` / `wooden_slabs` tags (block and item), `mineable/axe`. Not flammable.
 - `gen_concrete.py`: Poured Concrete in 16 colours (block, slab, stairs, wall: 64), Reinforced Concrete (blast resistance 1200; block, slab, stairs, wall), Concrete Barrier (Jersey barrier shape, grey and hazard-striped).
 - `gen_plastic.py`: Plastic Block in 16 colours + Plastic Panel (thin) 16 + Bakelite Tiles.
 - `gen_salt_decor.py`: Salt Block, Salt Bricks, Salt Lamp (light 12, pink salt tint).
-- `gen_rubber_decor.py`: Rubber Flooring (black, ribbed), Checkered Rubber Mat.
-- `gen_cladding.py`: Insulated Pipe Cladding (axis block, aluminium-foil look) in plain / banded.
+- `gen_rubber_decor.py` (**built, F11a**): Rubber Flooring (black, ribbed; block + slab; 4 from 2x2 Rubber, slab 6 from 3 flooring) and Checkered Rubber Mat (carpet, 3 from 2 Rubber). Decor only.
+- `gen_cladding.py` (**built, F11a**): Insulated Pipe Cladding (axis block, foil look) plain / banded; 6 from 5 iron plates (`#c:plates/iron`), 2 paper and a wool; banded = plain + iron nugget (and back). Purely decorative: it does NOT count as a heated pipe. Java: `fluids/decor/FluidDecorA` (38 blocks), hooked in `FluidExpansion.init` / `tabItems`.
 - Argon Lamp (Bronze cage, violet glow) from F6 assets.
 
 ## Ponder and advancements (F12)
@@ -443,3 +443,5 @@ Every stage agent follows this on top of its own brief.
 - **Lang**: ONE contiguous block appended at the end of `en_us.json` (fix the previous last entry's comma): block/item names, Create-style `.tooltip.summary` / `.condition1` / `.behaviour1`, goggles and status strings, JEI category titles `createevenmorerecipes.recipe.<type>`, info pages. Numbers quoted exactly as coded.
 - **Docs**: update your rows / sections of this file to as-built and add `F<n> (built): ...` under Status.
 - **Verify**: `./gradlew compileJava --offline`; `python3 tools/check_assets.py` (0 errors); rerun your generator (git clean); a temporary game test per machine (CLAUDE.md "Game tests"; delete it and its structure before committing) run with `./gradlew runGameTestServer --offline`. Report what you built, test results, deviations, and anything not verified.
+
+F11a (built): `fluids/decor/FluidDecorA` registers 38 blocks (33 varnished wood, Rubber Flooring + slab, Checkered Rubber Mat, 2 cladding); generators `tools/fluids/{gen_varnished_wood,gen_rubber_decor,gen_cladding}.py` share `fluids_decor_common.py`. Game-tested: a Dip Tank with Varnish turns oak planks into varnished oak planks.

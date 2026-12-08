@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:varnished_mangrove_planks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:varnished_mangrove_slab",
+    "count": 2
+  }
+}

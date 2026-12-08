@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:varnished_mangrove_planks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:varnished_mangrove_stairs"
+  }
+}

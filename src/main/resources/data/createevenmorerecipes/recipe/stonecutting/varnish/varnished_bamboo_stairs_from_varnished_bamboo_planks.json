@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:varnished_bamboo_planks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:varnished_bamboo_stairs",
+    "count": 1
+  }
+}
