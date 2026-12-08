@@ -1,6 +1,6 @@
 # Quartz update
 
-Ten quartz types, each with an early, a mid and an end-game stage, plus the Crystal Growth Chamber, budding blocks, Tuning Crystals, decor and the Dispatch Core. Package `quartz/` (holder `Quartz`, client `quartz/client/QuartzClient`). Advancement root `quartz/root`. Keep this file up to date when changing the system. Status: Q0 (foundation) in progress.
+Ten quartz types, each with an early, a mid and an end-game stage, plus the Crystal Growth Chamber, budding blocks, Tuning Crystals, decor and the Dispatch Core. Package `quartz/` (holder `Quartz`, client `quartz/client/QuartzClient`). Advancement root `quartz/root`. Keep this file up to date when changing the system. Status: Q0 (foundation) in progress; Q0a (core Java: types, registration, budding blocks, `crystal_growing` type) is done, assets / recipes / lang / Tuning Crystals / fan boosters are other Q0 stages.
 
 ## The quartz types (`QuartzType` enum)
 
@@ -87,3 +87,15 @@ Block tags `createevenmorerecipes:fan_boosters/freezing` (`frost_quartz_block`) 
 - Nothing turns an infused, polished, grown or flawless quartz back into Nether Quartz (`minecraft:quartz`, `#c:gems/quartz`) or into a lower step of its ladder.
 - No bud or cluster id appears in any recipe (they are loot-only); in particular none goes into `recipe/cutting/gem/` (the gem line's saw).
 - Ultra stays Extreme-Blaze-Burner-only; nothing here makes heat.
+
+## Code (Q0a)
+
+Package `quartz/`:
+- `QuartzType`: the enum (ROSE ... PRISMATIC, NETHER) with the ids of the table, colour (`colour()` / `argb()`), vanilla `MapColor`, and `registersInfused()` / `registersPolished()` / `registersTube()` (false for Create's Rose items and `Blazesteel.EMBER_QUARTZ`). NETHER has no ladder (`hasLadder()` false): its infused and polished are `minecraft:quartz`, its flawless is `flawless_rough_quartz`, no tube / grown.
+- `BudStage`: SMALL / MEDIUM / LARGE / CLUSTER with vanilla height, offset and light, and `blockId(type)`.
+- `Quartz`: the holder, loaded by `Quartz.init()` (one line in the mod constructor). Registers `cinder_quartz`, the new infused / polished / tube / grown / flawless items, 11 `BuddingQuartzBlock`s and 44 vanilla `AmethystClusterBlock` buds (all with block items), the fluids `quartz_solution` (`OreProcessing.slurry`) and `molten_quartz` (`OreProcessing.molten`). Lookups: `infused(type)` / `polished(type)` / `tube(type)` return the `Item` (Create's and Ember's included), `grown`, `flawless`, `budding`, `bud(type, stage)` and their `*Item` variants, `allBlocks()`, `tabItems()` (hooked into Create's base tab).
+- `BuddingQuartzBlock`: extends `AmethystBlock`; vanilla growth on its type's chain; `PushReaction.BLOCK`; drops itself through its loot table.
+- `growth/CrystalGrowing` (the `WorkshopRecipeType` `crystal_growing`), `CrystalGrowingRecipe` (1-2 items in, 1 fluid in, 1-2 items out, `heat()`, `heatSatisfied(AutoclaveHeat)`, `matches(IItemHandler, FluidStack)`, `consume`), `CrystalGrowingParams` (the `"ultra"` flag). The Autoclave's `AutoclaveHeat` is reused for heat.
+- `client/QuartzClient` (one line in `CreateEvenMoreRecipesClient`): tints Quartz Solution with the slurry textures. Molten Quartz is drawn by `OreProcessingClient` through `OreProcessing.allMolten()`.
+
+Block ids use the `<p>` prefix of the table: `small_<p>_bud`, `medium_<p>_bud`, `large_<p>_bud`, `<p>_cluster`, `budding_*`.
