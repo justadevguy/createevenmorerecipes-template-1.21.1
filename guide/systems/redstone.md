@@ -2,7 +2,7 @@
 
 A very long processing line that makes **renewable redstone** from red rock, spread over the whole progression (Frontier -> Thermal -> Foundry -> Industry -> Kinetic). It is a **ladder**: every intermediate on the ladder can be cashed out into redstone, and each step further up pays more per grit, so a player can stop at any tier. Package `redstone/` (holder `RedstoneSynthesis`, client `redstone/client/RedstoneSynthesisClient`). Advancement root `redstone/root`. Item tag `createevenmorerecipes:redstone_synthesis_items` (obtain any = root). Keep this file up to date when changing the system.
 
-Status: spec written. R0 (foundation) not started.
+Status: spec written. R0 (foundation) built. R2 (built): the Mercury Still, see the section below.
 
 R13 (built): 15 advancements in `advancement/redstone/` (under `redstone/root`): vermilion, fine_vermilion, purified_cinnabar, cinnabar_retort, sulfur, mercury_still, signal_amalgam, seed_crystal, raw_crystal, charged, supercharged, stabilized (goal), long_road (challenge), red_alloy, capacitor_bank. Lang keys under `advancements.createevenmorerecipes.redstone.<name>.*` (30 keys, one block after the root keys).
 **R8 (built)**: `redstone/hardware/RedAlloy` (3 items, one hook in `CreateEvenMoreRecipes` init and tab), `tools/redstone/gen_red_alloy_assets.py` (textures from vanilla copper ingot, Bronze Sheet and Steel Wire onto a 0xB3302A ramp, models), tags `c:ingots|plates|wires/red_alloy` (also in the `c:ingots`, `c:plates`, `c:wires` aggregates) and `hardware_parts`, the three ids at the end of `redstone_synthesis_items`, lang block before the advancement keys. See "Hardware (R8)".
@@ -17,6 +17,19 @@ R0c (built): `tools/redstone/gen_redstone_recipes.py` writes 38 recipes (jaw_cru
 **R5 (built)**: the Stabilizing Bath, package `redstone/bath/` (`StabilizingBaths` holder: block / item / BE type, capabilities, tab; `StabilizingBathBlock`, `StabilizingBathBlockEntity`, client `redstone/bath/client/StabilizingBathClient`, JEI `compat/jei/StabilizingCategory`). See "Stabilizing Bath" below.
 
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
+
+## Mercury Still (R2, built)
+
+Package `redstone/still/`: `MercuryStills` (holder: `STILL` machine via `WorkshopMachines.register`, `init`, `registerCapabilities`, `tabItems`; hooks in `CreateEvenMoreRecipes` init, capabilities and tab), `MercuryStillBlock` (property `distilling`, comparator = output fill, `neighborChanged` rescans heat; takes its BE type as a supplier so tiers can reuse it), `MercuryStillBlockEntity(type, pos, state, speed, tankCapacity)` (R11: pass other speed / capacity). Copy of the Pot Still logic (`frontier/still/`) for one fluid in / one fluid out:
+
+- Sits on a heater, `BlazeBurnerBlock.getHeatLevelOf(below)` read on lazy ticks (10) and neighbour changes; recipe `heat()` tested with `testBlazeBurner`; no heat = `NEEDS_HEAT`, nothing consumed. Implements `HeatDemander`. Seething (superheated) runs x1.5, speed 1 progress per tick, so `processing_time` is ticks (200 / 300).
+- Tanks: 2000 mB input (fill only fluids some recipe takes; a stuck input can be drained) and 2000 mB output (drain only), fluid capability on every side (and null). A cycle completes only if the output fits whole, else `STALLED` with progress kept.
+- Sync only on change (flags, tanks, progress percent), throttled to every 5 ticks. The `distilling` blockstate (set when the running flag changes) swaps to `block_lit.json` (bubbling quicksilver, light level 7); no renderer.
+- Goggles: Status (Idle / Needs heat / Distilling n% / Stalled: output full), Heat, both tanks. Lang block `block.createevenmorerecipes.mercury_still*`, `createevenmorerecipes.mercury_still.*`.
+- JEI: `compat/jei/QuicksilverRefiningCategory` (one line in `CreateEvenMoreRecipesJEI`; heat bar, time, Blaze Burner catalyst); title `createevenmorerecipes.recipe.quicksilver_refining`.
+- Assets: `tools/redstone/gen_mercury_still.py` (textures `textures/block/mercury_still/`, models, blockstate, item model, loot table). `mineable/pickaxe` and `redstone_synthesis_items` are hand-edited.
+- Recipe: `recipe/crafting/redstone/machines/mercury_still.json` (2 glass, copper wire, 4 `#c:plates/cast_iron`, Cast Iron Casing, fluid pipe: Cast Iron makes it Thermal-gated).
+- Testing: a temporary game test (Blaze Burner with creative fuel via reflection on `applyCreativeFuel`, 1000 mB quicksilver -> 1000 mB refined; no heater = nothing) passed and was removed.
 
 ## Rules (every stage follows these)
 

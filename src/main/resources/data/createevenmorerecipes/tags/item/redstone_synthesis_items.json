@@ -46,6 +46,7 @@
     "createevenmorerecipes:mercury_tilt_switch",
     "createevenmorerecipes:capacitor_bank",
     "createevenmorerecipes:signal_amplifier",
-    "createevenmorerecipes:stabilizing_bath"
+    "createevenmorerecipes:stabilizing_bath",
+    "createevenmorerecipes:mercury_still"
   ]
 }

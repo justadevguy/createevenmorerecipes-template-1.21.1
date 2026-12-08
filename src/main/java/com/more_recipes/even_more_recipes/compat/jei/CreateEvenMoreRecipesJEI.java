@@ -168,6 +168,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Frontier update
         FrontierJEI.addCategories(categories);
         categories.add(StabilizingCategory.create());
+        categories.add(QuicksilverRefiningCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

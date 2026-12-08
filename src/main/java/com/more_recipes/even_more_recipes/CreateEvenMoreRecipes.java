@@ -613,6 +613,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
         com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.init();
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.init();
+        // R2 Mercury Still
+        com.more_recipes.even_more_recipes.redstone.still.MercuryStills.init();
         Lubrication.init();
         Lubrication.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -747,6 +749,7 @@ public class CreateEvenMoreRecipes {
         Workshop.registerCapabilities(event);
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
@@ -816,6 +819,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
