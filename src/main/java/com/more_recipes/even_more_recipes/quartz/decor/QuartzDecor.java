@@ -68,7 +68,8 @@ public final class QuartzDecor {
         block("small_" + n + "_tiles", Block::new, props);
         block(n + "_pillar", RotatedPillarBlock::new, props);
         block(n + "_lamp", RedstoneLampBlock::new,
-            props.lightLevel(state -> state.getValue(RedstoneLampBlock.LIT) ? 15 : 0));
+            // A fresh Properties: lightLevel mutates, and the shared one would give every other block of the set the lamp's lambda.
+            properties(color).lightLevel(state -> state.getValue(RedstoneLampBlock.LIT) ? 15 : 0));
 
         stairsSlab(n, "", block, props);
         stairsSlab(n, "brick_", bricks, props);

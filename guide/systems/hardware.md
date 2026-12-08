@@ -280,3 +280,5 @@ Everything in this update: it was verified by compile, `tools/check_assets.py`, 
 ### Tuning Crystal effects (Quartz Q3)
 
 The crystal slot's effects (Signal, Heat-Hold, Coolant, Verdant, Silent, Prismatic) are implemented in the Workshop machine base; see "Q3 Tuning Crystal effects (built)" in `guide/systems/quartz.md`. `MachineUpgradeState.hasEffect` is now a bit test on a mask rebuilt by `recompute()`, safe every tick. New machine sounds must go through `WorkshopMachineBlockEntity.machineSound`, and a new heated machine must store `holdHeat(AutoclaveHeat.of(...))`.
+
+**Fitted stacks keep their components (Quartz Q9).** `MachineUpgradeState.Entry` is now `(item, face, stack)`: `fit(item, face, heldStack)` stores one item of the held stack, `removeLast` and `drops` give that stack back (so an Ender Tuning Crystal keeps its `ender_binding` component), and `fittedStack(item)` returns it (null if not fitted). NBT: the entry's `id` / `face` as before, plus `stack` (the saved item, only when it carries components); `write(compound, registries)` now takes the registries. `MachineUpgrades.tryFit` passes the held stack.

@@ -36,7 +36,8 @@ public final class MachineUpgradeState {
     /** Why an upgrade can't be fitted. */
     public enum Refusal { FULL, DUPLICATE }
 
-    private record Entry(MachineUpgradeItem item, Direction face) {}
+    /** {@code stack} is the fitted item as it was held (count 1), so data components (an Ender crystal's binding) survive. */
+    private record Entry(MachineUpgradeItem item, Direction face, ItemStack stack) {}
 
     private final WorkshopMachineBlockEntity<?> machine;
     private final List<Entry> entries = new ArrayList<>(2);
@@ -113,7 +114,12 @@ public final class MachineUpgradeState {
 
     /** Fits the upgrade (call after {@link #check}); {@code face} is the clicked face, the Loader's. */
     public void fit(MachineUpgradeItem item, Direction face) {
-        entries.add(new Entry(item, face));
+        fit(item, face, new ItemStack(item));
+    }
+
+    /** As {@link #fit(MachineUpgradeItem, Direction)}, keeping the held stack's components (one item of it). */
+    public void fit(MachineUpgradeItem item, Direction face, ItemStack held) {
+        entries.add(new Entry(item, face, held.copyWithCount(1)));
         if (item.kind() == MachineUpgradeItem.Kind.FLYWHEEL) {
             flywheelCharge = MachineUpgradeItem.FLYWHEEL_COAST_TICKS;
             flywheelRun = MachineUpgradeItem.FLYWHEEL_RECHARGE_TICKS;
@@ -122,20 +128,28 @@ public final class MachineUpgradeState {
         changed();
     }
 
+    /** The stack (components included) of the fitted upgrade {@code item}, or null if it is not fitted. */
+    public @Nullable ItemStack fittedStack(Item item) {
+        for (Entry entry : entries)
+            if (entry.item == item)
+                return entry.stack;
+        return null;
+    }
+
     /** Takes the last fitted upgrade out; empty if none. */
     public ItemStack removeLast() {
         if (entries.isEmpty())
             return ItemStack.EMPTY;
         Entry entry = entries.remove(entries.size() - 1);
         changed();
-        return new ItemStack(entry.item);
+        return entry.stack.copy();
     }
 
     /** Drops the stored upgrades as items (the machine was broken). */
     public List<ItemStack> drops() {
         List<ItemStack> stacks = new ArrayList<>();
         for (Entry entry : entries)
-            stacks.add(new ItemStack(entry.item));
+            stacks.add(entry.stack.copy());
         entries.clear();
         return stacks;
     }
@@ -287,7 +301,7 @@ public final class MachineUpgradeState {
 
     // ---- Saving -------------------------------------------------------------------------------------------------
 
-    public void write(CompoundTag compound) {
+    public void write(CompoundTag compound, HolderLookup.Provider registries) {
         if (entries.isEmpty())
             return;
         ListTag list = new ListTag();
@@ -295,6 +309,9 @@ public final class MachineUpgradeState {
             CompoundTag tag = new CompoundTag();
             tag.putString("id", BuiltInRegistries.ITEM.getKey(entry.item).toString());
             tag.putByte("face", (byte) entry.face.get3DDataValue());
+            // Only a stack with components (a bound Ender crystal) is saved whole.
+            if (!entry.stack.getComponentsPatch().isEmpty())
+                tag.put("stack", entry.stack.save(registries));
             list.add(tag);
         }
         compound.put("Upgrades", list);
@@ -311,8 +328,14 @@ public final class MachineUpgradeState {
             CompoundTag tag = (CompoundTag) raw;
             ResourceLocation id = ResourceLocation.tryParse(tag.getString("id"));
             Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
-            if (item instanceof MachineUpgradeItem upgrade)
-                entries.add(new Entry(upgrade, Direction.from3DDataValue(tag.getByte("face"))));
+            if (item instanceof MachineUpgradeItem upgrade) {
+                ItemStack stack = new ItemStack(upgrade);
+                if (tag.contains("stack", Tag.TAG_COMPOUND))
+                    stack = ItemStack.parseOptional(registries, tag.getCompound("stack"));
+                if (stack.isEmpty() || stack.getItem() != upgrade)
+                    stack = new ItemStack(upgrade);
+                entries.add(new Entry(upgrade, Direction.from3DDataValue(tag.getByte("face")), stack));
+            }
         }
         recompute();
         flywheelCharge = compound.getInt("FlywheelCharge");

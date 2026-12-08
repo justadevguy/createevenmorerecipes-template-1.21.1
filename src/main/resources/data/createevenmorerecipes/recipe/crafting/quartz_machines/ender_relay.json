@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "TMT",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/blazesteel"
+    },
+    "F": {
+      "item": "createevenmorerecipes:flawless_ender_quartz"
+    },
+    "T": {
+      "item": "createevenmorerecipes:ender_tube"
+    },
+    "M": {
+      "item": "createevenmorerecipes:prismatic_mechanism"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ender_relay"
+  }
+}

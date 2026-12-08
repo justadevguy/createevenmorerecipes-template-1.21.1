@@ -621,6 +621,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.init();
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.register(modEventBus);
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.init();
+        com.more_recipes.even_more_recipes.quartz.ender.Ender.init(); // Q9 Ender
+        com.more_recipes.even_more_recipes.quartz.ender.Ender.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -708,6 +710,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.commonSetup();
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.commonSetup();
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.ender.Ender.commonSetup(); // Q9 Ender
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.commonSetup();
@@ -764,6 +767,7 @@ public class CreateEvenMoreRecipes {
         Lubrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
     }
 
     // Add the example block item to the building blocks tab
@@ -825,6 +829,7 @@ public class CreateEvenMoreRecipes {
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.ender.Ender.tabItems().forEach(event::accept); // Q9 Ender
             com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(event::accept); // Q6 Frost

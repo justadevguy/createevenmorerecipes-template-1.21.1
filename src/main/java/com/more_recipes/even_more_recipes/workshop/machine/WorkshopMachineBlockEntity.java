@@ -305,10 +305,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
      * Where one run's item outputs (results and crafting remainders) go. Called twice per run: with
      * {@code simulate = true} for the room check (must change nothing), then with {@code false} once the run is
      * committed. Returns the stacks that still have to go into the output buffer; the default keeps all of them there.
-     * <b>Q9 hook (Ender Tuning Crystal):</b> override this (or branch on {@code upgrades.hasEffect(CrystalEffect.ENDER)})
-     * to send the stacks to a paired Ender Receptacle and return only what it did not take.
+     * With an Ender Tuning Crystal ({@code CrystalEffect.ENDER}) the stacks go to the bound Ender Receptacle first
+     * (Quartz Q9, {@code EnderRouting}); only what it did not take is returned.
      */
     protected List<ItemStack> routeOutput(List<ItemStack> items, boolean simulate) {
+        if (upgrades.hasEffect(CrystalEffect.ENDER))
+            return com.more_recipes.even_more_recipes.quartz.ender.EnderRouting.route(this, items, simulate);
         return items;
     }
 
@@ -702,7 +704,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         compound.putBoolean("Stalled", stalled);
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
-        upgrades.write(compound);
+        upgrades.write(compound, registries);
         if (inputTank != null)
             compound.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
         for (int i = 0; i < outputTanks.size(); i++)

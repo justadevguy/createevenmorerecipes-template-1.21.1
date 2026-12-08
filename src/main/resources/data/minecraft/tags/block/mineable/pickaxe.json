@@ -662,6 +662,8 @@
     "createevenmorerecipes:photocell",
     "createevenmorerecipes:solar_concentrator",
     "createevenmorerecipes:growth_crystal",
-    "createevenmorerecipes:greenhouse_controller"
+    "createevenmorerecipes:greenhouse_controller",
+    "createevenmorerecipes:ender_receptacle",
+    "createevenmorerecipes:ender_relay"
   ]
 }

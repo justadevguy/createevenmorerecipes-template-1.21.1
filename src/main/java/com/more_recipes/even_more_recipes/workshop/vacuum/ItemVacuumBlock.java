@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.vacuum;
 
+import com.more_recipes.even_more_recipes.quartz.ender.EnderLens;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 
@@ -47,6 +48,16 @@ public class ItemVacuumBlock extends KineticBlock implements IBE<ItemVacuumBlock
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hitResult) {
+        // Quartz Q9: an Ender Lens is fitted by right-click (one per vacuum).
+        if (EnderLens.matches(stack)) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof ItemVacuumBlockEntity vacuum && vacuum.fitEnderLens()) {
+                if (!player.getAbilities().instabuild)
+                    stack.shrink(1);
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
+                    net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 0.8f);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!stack.isEmpty())
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
