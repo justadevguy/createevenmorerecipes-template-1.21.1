@@ -1,8 +1,5 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
-import java.util.List;
-
-import com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronBJEI;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks;
@@ -12,13 +9,12 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.jei.fluids.SteelAJEI;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
-import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
-
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
+import com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronBJEI;
 
 /** JEI info pages of the Fluid Expansion: one per fluid, on its bucket (gases: on the fluid itself). */
 final class FluidExpansionJEI {
@@ -27,8 +23,6 @@ final class FluidExpansionJEI {
     private FluidExpansionJEI() {}
 
     /** Categories of the stage classes under {@code compat/jei/fluids/}. */
-    static void addCategories(List<CreateRecipeCategory<?>> categories) {
-    /** Categories of the Fluid Expansion stages (one hook line per stage). */
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.addCategories(categories);
         SteelAJEI.addCategories(categories);
@@ -50,10 +44,10 @@ final class FluidExpansionJEI {
         info(registration, CrudeWorks.WELLHEAD_MACHINE.stack(), "wellhead");
         info(registration, CrudeWorks.MUD_PUMP.stack(), "mud_pump");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
-        CastIronBJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
         SteelAJEI.register(registration);
+        CastIronBJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
