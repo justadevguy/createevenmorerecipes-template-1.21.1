@@ -89,6 +89,7 @@ public class CreateEvenMoreRecipesClient {
         KineticClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
+        com.more_recipes.even_more_recipes.network.dispatch.client.DispatchClient.init(modEventBus); // Q14 Dispatch Core
 
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
