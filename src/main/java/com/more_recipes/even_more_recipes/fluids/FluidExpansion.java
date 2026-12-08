@@ -25,12 +25,15 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.init();
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.init();
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.init();
+        com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.init();
+        com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.register(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
@@ -39,12 +42,10 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.commonSetup();
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.commonSetup();
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.registerCapabilities(event);
-        com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.registerCapabilities(event);
-        com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.registerCapabilities(event);
         // NeoForge's CapabilityHooks registers FluidBucketWrapper only for items whose class is exactly BucketItem,
         // so the placeable buckets already have the capability; the SealedBucketItem subclass needs it from us.
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
@@ -52,6 +53,11 @@ public final class FluidExpansion {
                 event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new FluidBucketWrapper(stack),
                     fluid.bucket().get());
         }
+        com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -61,10 +67,12 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.tabItems());
+        com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.tabItems(items);
+        com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.tabItems(items);
+        items.addAll(com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.tabItems());
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
-        items.addAll(com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.tabItems());
         return items;
     }
 }

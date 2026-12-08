@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,mode=load,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_load"
+    },
+    "facing=north,mode=load,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top"
+    },
+    "facing=north,mode=unload,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_unload"
+    },
+    "facing=north,mode=unload,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top"
+    },
+    "facing=east,mode=load,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_load",
+      "y": 90
+    },
+    "facing=east,mode=load,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top",
+      "y": 90
+    },
+    "facing=east,mode=unload,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_unload",
+      "y": 90
+    },
+    "facing=east,mode=unload,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top",
+      "y": 90
+    },
+    "facing=south,mode=load,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_load",
+      "y": 180
+    },
+    "facing=south,mode=load,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top",
+      "y": 180
+    },
+    "facing=south,mode=unload,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_unload",
+      "y": 180
+    },
+    "facing=south,mode=unload,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top",
+      "y": 180
+    },
+    "facing=west,mode=load,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_load",
+      "y": 270
+    },
+    "facing=west,mode=load,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top",
+      "y": 270
+    },
+    "facing=west,mode=unload,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom_unload",
+      "y": 270
+    },
+    "facing=west,mode=unload,part=top": {
+      "model": "createevenmorerecipes:block/fluids/fluid_loading_arm_top",
+      "y": 270
+    }
+  }
+}

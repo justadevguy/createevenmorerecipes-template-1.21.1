@@ -1,0 +1,107 @@
+{
+  "textures": {
+    "body": "createevenmorerecipes:block/fluids/loading_arm_body",
+    "frame": "createevenmorerecipes:block/fluids/rail_tank_frame",
+    "top": "createevenmorerecipes:block/fluids/loading_arm_top",
+    "boom": "createevenmorerecipes:block/fluids/loading_arm_boom",
+    "particle": "createevenmorerecipes:block/fluids/loading_arm_boom"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boom"
+        },
+        "south": {
+          "texture": "#boom"
+        },
+        "east": {
+          "texture": "#boom"
+        },
+        "west": {
+          "texture": "#boom"
+        },
+        "up": {
+          "texture": "#boom"
+        },
+        "down": {
+          "texture": "#boom"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        6.5,
+        10
+      ],
+      "to": [
+        9.5,
+        9.5,
+        29
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boom"
+        },
+        "south": {
+          "texture": "#boom"
+        },
+        "east": {
+          "texture": "#boom"
+        },
+        "west": {
+          "texture": "#boom"
+        },
+        "up": {
+          "texture": "#boom"
+        },
+        "down": {
+          "texture": "#boom"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5.5,
+        27
+      ],
+      "to": [
+        10.5,
+        10.5,
+        31.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boom"
+        },
+        "south": {
+          "texture": "#boom"
+        },
+        "east": {
+          "texture": "#boom"
+        },
+        "west": {
+          "texture": "#boom"
+        },
+        "up": {
+          "texture": "#boom"
+        },
+        "down": {
+          "texture": "#boom"
+        }
+      }
+    }
+  ]
+}

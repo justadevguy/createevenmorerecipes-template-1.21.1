@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/fluids/fluid_loading_arm_bottom",
+  "textures": {
+    "lamp": "createevenmorerecipes:block/fluids/loading_arm_lamp_unload"
+  }
+}

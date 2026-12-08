@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluids/rail_tank"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluids/rail_tank",
+      "y": 90
+    }
+  }
+}
