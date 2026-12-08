@@ -653,6 +653,9 @@
     "createevenmorerecipes:heliostat",
     "createevenmorerecipes:solar_receiver",
     "createevenmorerecipes:heat_sight_glass",
-    "createevenmorerecipes:thermocouple"
+    "createevenmorerecipes:thermocouple",
+    "createevenmorerecipes:piezo_generator",
+    "createevenmorerecipes:tesla_coil",
+    "createevenmorerecipes:storm_engine"
   ]
 }
