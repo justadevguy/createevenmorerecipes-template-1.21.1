@@ -275,7 +275,9 @@ R10 (built): holder `redstone/decor/RedstoneDecor.java` (vanilla `Block` / `Stai
 `cinnabar_block` (9 `purified_cinnabar`, and back: storage, no ge change), `polished_cinnabar` + `_stairs` / `_slab` / `_wall` (stonecutting from `cinnabar_block`), `vermilion_bricks` + `_stairs` / `_slab` / `_wall` (crafting 4 bricks + 1 `vermilion_powder` -> 4), `red_silt_bricks` + `_stairs` / `_slab` / `_wall` (4 `red_silt_brick`), `sulfur_block` (9 `sulfur` and back), and **Charged Redstone Lamps** `charged_redstone_lamp_<t>` for t in `andesite`, `copper`, `brass`, `bronze`, `cast_iron`, `steel` (a `RedstoneLampBlock`, light 15, frame of that material, crafted from 4 of its plate / alloy + 1 `charged_redstone_lattice` -> 4).
 
 ### Quartz tie-in (R14, after the Quartz update merges)
-`charged_redstone_lattice` becomes an end-stage input of Rose Quartz, plus a cheaper `create:electron_tube` route. Spec written when Quartz is on main.
+**R14 (built).** Two recipes, both generated:
+- `crystal_growing/quartz/flawless_rose_quartz_from_lattice` (`tools/quartz/gen_quartz_recipes.py`): 1 `grown_rose_quartz` + 1 `charged_redstone_lattice` + 250 mB `#crystal_growth_solutions`, **heated** (not Ultra), 400 ticks -> 2 `flawless_rose_quartz`. The base Ultra route (1 grown + 500 mB -> 1) stays. `scan_datapack` in `gen_redstone_recipes.py` allows this one file to consume a line item: it must give no redstone, no line item and no metal.
+- `filling/redstone/electron_tube` (`gen_redstone_recipes.py`): `#c:plates/iron` + 100 mB `refined_quicksilver` -> 1 `create:electron_tube` (a mercury-vapour tube, no Rose Quartz; 0.5 ge per tube against 8 redstone for a Rose Quartz).
 
 ## Stages
 

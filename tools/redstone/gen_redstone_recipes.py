@@ -168,6 +168,11 @@ add("splashing", "red_silt_clay", typed("create:splashing", ingredients=I("red_s
     results=[R("minecraft:clay_ball", chance=0.5)]), sub="byproduct")
 # Red Vapor is a fuel through a fluid tag and BurnerFluidFuel.register (R0a / R0d), not a recipe.
 
+# R14 Quartz tie-in: a cheaper Electron Tube, a mercury-vapour tube (no Rose Quartz). The Rose lattice growth route is
+# tools/quartz/gen_quartz_recipes.py's (allowed in scan_datapack).
+add("filling", "electron_tube", typed("create:filling",
+    ingredients=[{"tag": "c:plates/iron"}] + F("refined_quicksilver", 100), results=[R("create:electron_tube")]))
+
 
 # ---- Item / ge tables -------------------------------------------------------------------------------------------
 
@@ -373,6 +378,12 @@ def scan_datapack(own):
             _, red, out_line, ids_out = output_ge(data)
             if red > EPS or out_line or any(is_metal(i) for i in ids_out):
                 fail("%s (decor) outputs redstone, a line item or a metal" % label)
+            continue
+        if parts[:2] == ("crystal_growing", "quartz") and parts[2] == "flawless_rose_quartz_from_lattice.json":
+            # R14 Quartz tie-in: a Charged Lattice is used up growing Rose; no redstone or line item comes back
+            _, red, out_line, ids_out = output_ge(data)
+            if red > EPS or out_line or any(is_metal(i) for i in ids_out):
+                fail("%s (quartz tie-in) outputs redstone, a line item or a metal" % label)
             continue
         if parts[:3] == ("crafting", "redstone", "gadget"):
             # R9 gadgets: consume line items into a non-line, non-redstone block
