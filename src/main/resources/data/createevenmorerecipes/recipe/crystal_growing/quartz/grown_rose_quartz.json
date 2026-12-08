@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:crystal_growing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:crystal_growth_solutions",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grown_rose_quartz",
+      "count": 2
+    }
+  ]
+}

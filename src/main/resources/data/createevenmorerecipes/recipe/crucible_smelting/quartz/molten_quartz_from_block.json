@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:quartz_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_quartz",
+      "amount": 250
+    }
+  ]
+}

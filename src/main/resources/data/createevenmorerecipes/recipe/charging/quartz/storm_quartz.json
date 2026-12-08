@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:charging",
+  "charge": 500,
+  "ingredients": [
+    {
+      "item": "minecraft:quartz_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:storm_quartz",
+      "count": 4
+    }
+  ]
+}

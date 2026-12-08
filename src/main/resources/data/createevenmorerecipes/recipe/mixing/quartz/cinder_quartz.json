@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "item": "createevenmorerecipes:cinder_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cinder_quartz",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:citrine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polished_citrine"
+    }
+  ]
+}

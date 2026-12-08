@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:crystal_growing",
+  "ultra": true,
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grown_ender_quartz"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:crystal_growth_solutions",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:flawless_ender_quartz"
+    }
+  ]
+}

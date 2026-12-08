@@ -63,6 +63,10 @@ Quartz below means `#c:gems/quartz`.
 - **Budding:** shaped `QPQ`/`PFP`/`QPQ` (Q = `minecraft:quartz_block`, P = polished, F = flawless) -> 1. Nether: P = `minecraft:quartz`, F = `flawless_rough_quartz`.
 - **Tuning Crystals:** shaped `SPS`/`PGP`/`SPS` (S = `#c:plates/brass`, P = polished, G = grown) -> 1.
 
+### Recipes generator
+
+`python3 tools/quartz/gen_quartz_recipes.py` owns `recipe/{mixing,compacting,charging,freezing,haunting,sanding,sandpaper_polishing,mechanical_crafting,crafting,crucible_smelting,crystal_growing}/quartz/` (tubes and budding blocks in `crafting/quartz/`, hardware tubes in `crafting/quartz/alt/`, Tuning Crystals in `crafting/quartz/tuning/`) and `tags/fluid/crystal_growth_solutions.json`. It deletes those dirs and rewrites them (a rerun leaves `git status` clean), then checks the Rules below over every `recipe/**/*.json` in the repo and exits 1 on a violation. 89 recipes: mixing 8, crafting 36, crystal_growing 20, sanding 9, sandpaper_polishing 9, crucible_smelting 2, and one each of charging, compacting, freezing, haunting, mechanical_crafting. The fluid-tag ingredient is `{"type": "neoforge:tag", "tag": "createevenmorerecipes:crystal_growth_solutions", "amount": N}` (same shape as Create's `data/create/recipe/mixing/tea.json`). Growth recipes: grown has `heat_requirement: heated`, flawless has only `"ultra": true`. The second Ember Quartz route is `compacting/quartz/ember_quartz`; the Blazesteel update's `compacting/blazesteel/ember_quartz` stays. Rule (b) treats the ladder as infused < polished < grown < flawless of one type (`flawless_rough_quartz` is the gem line's, not a rung).
+
 ## Tuning Crystals (Q0 items and slot, Q3 effects)
 
 New `MachineUpgradeItem.Kind.CRYSTAL` with its **own slots**: 1, 2 on a Compressed machine, never shared with the other kinds; two copies of the same crystal are refused. Items (stack 16), with `CrystalEffect`:
