@@ -53,6 +53,9 @@
     "createevenmorerecipes:charge_infuser",
     "createevenmorerecipes:compressed_amalgamator",
     "createevenmorerecipes:parallel_amalgamator",
-    "createevenmorerecipes:routed_amalgamator"
+    "createevenmorerecipes:routed_amalgamator",
+    "createevenmorerecipes:compressed_charge_infuser",
+    "createevenmorerecipes:parallel_charge_infuser",
+    "createevenmorerecipes:routed_charge_infuser"
   ]
 }

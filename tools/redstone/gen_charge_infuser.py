@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Charge Infuser (Redstone R4) assets: textures, models, blockstate, item model and loot table.
+"""Generates the Charge Infuser (Redstone R4) and its tiers' (R11d) assets: textures, models, blockstate, item model and loot table.
 
 Usage (from the repo root): python3 tools/redstone/gen_charge_infuser.py
 
@@ -10,6 +10,12 @@ rotor spinning with the shaft (authored along Y for Flywheel, which turns it to 
 armature_z.json the same rotor authored along X / Z for the renderer used without Flywheel, item.json body and rotor.
 Textures (textures/block/charge_infuser/): winding, pole and glow, drawn here with fixed patterns, so a rerun changes
 nothing. The casing is the mod's own Steel Casing texture.
+
+Tiers (R11d): compressed_charge_infuser (dark steel casing, dark copper winding), parallel_charge_infuser and
+routed_charge_infuser (the Parallel / Routed tiers' andesite casing, the plain winding) get the same models under
+models/block/<id>/, textures/block/<id>/ for what differs, a blockstate, item model and loot table each. The two lanes
+(parallel_charge_infuser_lane, routed_charge_infuser_lane, no item, no loot table) reuse the master's models and
+blockstate variants (the lane's extra "positive" property is not part of the variant keys).
 """
 
 import json
@@ -17,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
-from workshop_common import ASSETS, MOD, ROOT, box, save_texture, write_model
+from workshop_common import ASSETS, MOD, ROOT, TEXTURES as TEXTURE_DIR, box, recolour, save_texture, write_model
 
 BASE = "charge_infuser"
 DATA = ROOT / "src/main/resources/data/createevenmorerecipes"
@@ -29,6 +35,14 @@ TEXTURES = {
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
 }
+STEEL_DARK = [(0.0, (18, 20, 26)), (0.5, (52, 56, 66)), (1.0, (104, 110, 124))]
+# id -> (casing source: None = this tier's own generated texture, or a mod texture path; dark winding)
+TIERS = {
+    "compressed_charge_infuser": ("dark", True),
+    "parallel_charge_infuser": ("block/parallel_kinetics/andesite_casing", False),
+    "routed_charge_infuser": ("block/routed_parallel_kinetics/andesite_casing", False),
+}
+LANES = {"parallel_charge_infuser": "parallel_charge_infuser_lane", "routed_charge_infuser": "routed_charge_infuser_lane"}
 GLOW_DATA = {"block_light": 15, "sky_light": 15, "ambient_occlusion": False}
 
 
@@ -56,7 +70,7 @@ def pole_texture():
     return img
 
 
-def winding_texture():
+def winding_texture(dark=False):
     from PIL import Image
     img = Image.new("RGBA", (16, 16))
     px = img.load()
@@ -73,6 +87,8 @@ def winding_texture():
             # A bright strand every few columns where the wire crosses.
             if (x + y // 3) % 5 == 0:
                 c = (226, 150, 96)
+            if dark:
+                c = tuple(round(v * 0.62) for v in c)
             px[x, y] = (max(0, min(255, c[0] + n)), max(0, min(255, c[1] + n)), max(0, min(255, c[2] + n)), 255)
     return img
 
@@ -157,8 +173,8 @@ def turned(elements, axis):
     return out
 
 
-def model(elements, keys, render_type=None):
-    out = {"parent": "minecraft:block/block", "textures": {k: TEXTURES[k] for k in keys} | {"particle": TEXTURES["casing"]}}
+def model(elements, keys, render_type=None, tex=TEXTURES):
+    out = {"parent": "minecraft:block/block", "textures": {k: tex[k] for k in keys} | {"particle": tex["casing"]}}
     if render_type:
         out["render_type"] = render_type
     out["elements"] = elements
@@ -170,40 +186,75 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+def tier_textures(tier):
+    """The texture map of a tier: its own casing and winding, the plain pole, glow and shaft."""
+    source, dark = TIERS[tier]
+    tex = dict(TEXTURES)
+    if source == "dark":
+        from PIL import Image
+        steel = Image.open(TEXTURE_DIR / "block/steel_casing.png").convert("RGBA")
+        save_texture("block/%s/casing" % tier, recolour(steel, STEEL_DARK))
+        tex["casing"] = "%s:block/%s/casing" % (MOD, tier)
+    else:
+        tex["casing"] = "%s:%s" % (MOD, source)
+    if dark:
+        save_texture("block/%s/winding" % tier, winding_texture(True))
+        tex["winding"] = "%s:block/%s/winding" % (MOD, tier)
+    return tex
+
+
+def write_models(base, tex):
+    body_keys = ("casing", "pole")
+    arm_keys = ("pole", "winding", "axis", "axis_top")
+    write_model("block/%s/block" % base, model(body(False), body_keys, tex=tex))
+    write_model("block/%s/block_working" % base, model(body(True), body_keys + ("glow",), "minecraft:cutout", tex=tex))
+    write_model("block/%s/armature" % base, model(armature_y(), arm_keys, tex=tex))
+    write_model("block/%s/armature_x" % base, model(turned(armature_y(), "x"), arm_keys, tex=tex))
+    write_model("block/%s/armature_z" % base, model(turned(armature_y(), "z"), arm_keys, tex=tex))
+    write_model("block/%s/item" % base, model(body(False) + turned(armature_y(), "x"),
+                                               tuple(dict.fromkeys(body_keys + arm_keys)), tex=tex))
+
+
+def write_blockstate(block_id, model_base):
+    variants = {}
+    for axis, rot in (("x", 0), ("z", 90)):
+        for working in ("false", "true"):
+            v = {"model": "%s:block/%s/%s" % (MOD, model_base, "block_working" if working == "true" else "block")}
+            if rot:
+                v["y"] = rot
+            variants["axis=%s,working=%s" % (axis, working)] = v
+    write_json(ASSETS / "blockstates" / (block_id + ".json"), {"variants": variants})
+
+
+def write_item_and_loot(block_id, model_base):
+    write_json(ASSETS / "models/item" / (block_id + ".json"), {"parent": "%s:block/%s/item" % (MOD, model_base)})
+    write_json(DATA / "loot_table/blocks" / (block_id + ".json"), {
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1.0,
+            "bonus_rolls": 0.0,
+            "entries": [{"type": "minecraft:item", "name": "%s:%s" % (MOD, block_id)}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}],
+        }],
+        "random_sequence": "%s:blocks/%s" % (MOD, block_id),
+    })
+
+
 def main():
     save_texture("block/%s/pole" % BASE, pole_texture())
     save_texture("block/%s/winding" % BASE, winding_texture())
     save_texture("block/%s/glow" % BASE, glow_texture())
 
-    body_keys = ("casing", "pole")
-    arm_keys = ("pole", "winding", "axis", "axis_top")
-    write_model("block/%s/block" % BASE, model(body(False), body_keys))
-    write_model("block/%s/block_working" % BASE, model(body(True), body_keys + ("glow",), "minecraft:cutout"))
-    write_model("block/%s/armature" % BASE, model(armature_y(), arm_keys))
-    write_model("block/%s/armature_x" % BASE, model(turned(armature_y(), "x"), arm_keys))
-    write_model("block/%s/armature_z" % BASE, model(turned(armature_y(), "z"), arm_keys))
-    write_model("block/%s/item" % BASE, model(body(False) + turned(armature_y(), "x"), tuple(dict.fromkeys(body_keys + arm_keys))))
-
-    variants = {}
-    for axis, rot in (("x", 0), ("z", 90)):
-        for working in ("false", "true"):
-            v = {"model": "%s:block/%s/%s" % (MOD, BASE, "block_working" if working == "true" else "block")}
-            if rot:
-                v["y"] = rot
-            variants["axis=%s,working=%s" % (axis, working)] = v
-    write_json(ASSETS / "blockstates" / (BASE + ".json"), {"variants": variants})
-    write_json(ASSETS / "models/item" / (BASE + ".json"), {"parent": "%s:block/%s/item" % (MOD, BASE)})
-    write_json(DATA / "loot_table/blocks" / (BASE + ".json"), {
-        "type": "minecraft:block",
-        "pools": [{
-            "rolls": 1.0,
-            "bonus_rolls": 0.0,
-            "entries": [{"type": "minecraft:item", "name": "%s:%s" % (MOD, BASE)}],
-            "conditions": [{"condition": "minecraft:survives_explosion"}],
-        }],
-        "random_sequence": "%s:blocks/%s" % (MOD, BASE),
-    })
-    print("Wrote the Charge Infuser textures, models, blockstate, item model and loot table.")
+    write_models(BASE, TEXTURES)
+    write_blockstate(BASE, BASE)
+    write_item_and_loot(BASE, BASE)
+    for tier in TIERS:
+        write_models(tier, tier_textures(tier))
+        write_blockstate(tier, tier)
+        write_item_and_loot(tier, tier)
+        if tier in LANES:
+            write_blockstate(LANES[tier], tier)
+    print("Wrote the Charge Infuser textures, models, blockstates, item models and loot tables (plain and tiers).")
 
 
 if __name__ == "__main__":

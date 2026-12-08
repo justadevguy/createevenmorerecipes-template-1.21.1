@@ -491,6 +491,11 @@
     "createevenmorerecipes:parallel_amalgamator",
     "createevenmorerecipes:parallel_amalgamator_lane",
     "createevenmorerecipes:routed_amalgamator",
-    "createevenmorerecipes:routed_amalgamator_lane"
+    "createevenmorerecipes:routed_amalgamator_lane",
+    "createevenmorerecipes:compressed_charge_infuser",
+    "createevenmorerecipes:parallel_charge_infuser",
+    "createevenmorerecipes:parallel_charge_infuser_lane",
+    "createevenmorerecipes:routed_charge_infuser",
+    "createevenmorerecipes:routed_charge_infuser_lane"
   ]
 }

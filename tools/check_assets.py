@@ -38,6 +38,10 @@ NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part",
 NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part",
            "parallel_coil_winder_lane", "routed_coil_winder_lane",
            "parallel_amalgamator_lane", "routed_amalgamator_lane"}
+           "parallel_charge_infuser_lane", "routed_charge_infuser_lane"}
+NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part",
+           "parallel_coil_winder_lane", "routed_coil_winder_lane",
+           "parallel_charge_infuser_lane", "routed_charge_infuser_lane"}
 
 
 def load(path):

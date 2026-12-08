@@ -122,6 +122,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorTiersClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.infuser.client.ChargeInfuserClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.redstone.infuser.client.InfuserTiersClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
         // Lubrication update: fluid tints, oilers, cans, Central Lubricator

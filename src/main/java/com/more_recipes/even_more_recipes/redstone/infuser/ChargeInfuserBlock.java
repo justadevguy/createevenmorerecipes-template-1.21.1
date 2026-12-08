@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.redstone.infuser;
 
+import java.util.function.Supplier;
+
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 import com.simibubi.create.content.kinetics.base.IRotate;
 
@@ -26,12 +28,17 @@ public class ChargeInfuserBlock extends WorkshopMachineBlock<ChargeInfuserBlockE
     public static final EnumProperty<Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
     public static final BooleanProperty WORKING = BooleanProperty.create("working");
 
+    private final Supplier<? extends BlockEntityType<? extends ChargeInfuserBlockEntity>> type;
+
     public ChargeInfuserBlock(Properties properties) {
-        this(properties, false);
+        this(properties, false, () -> ChargeInfusers.INFUSER.type().get());
     }
 
-    protected ChargeInfuserBlock(Properties properties, boolean compressed) {
+    /** A tier (Compressed, Parallel, Routed and the lanes): the block entity type is passed in. */
+    protected ChargeInfuserBlock(Properties properties, boolean compressed,
+                                 Supplier<? extends BlockEntityType<? extends ChargeInfuserBlockEntity>> type) {
         super(properties, compressed);
+        this.type = type;
         registerDefaultState(defaultBlockState().setValue(AXIS, Axis.X).setValue(WORKING, false));
     }
 
@@ -89,6 +96,6 @@ public class ChargeInfuserBlock extends WorkshopMachineBlock<ChargeInfuserBlockE
 
     @Override
     public BlockEntityType<? extends ChargeInfuserBlockEntity> getBlockEntityType() {
-        return ChargeInfusers.INFUSER.type().get();
+        return type.get();
     }
 }
