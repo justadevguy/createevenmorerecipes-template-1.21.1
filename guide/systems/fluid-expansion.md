@@ -4,6 +4,8 @@ About 60 new fluids, about 45 Bronze / Cast Iron / Steel / PVC machines and bloc
 
 Status: spec written, nothing built.
 
+F0c (built): lang block (177 keys) for fluids, buckets, fluid blocks, acid death message and JEI info.
+
 ## Rules (on top of CLAUDE.md "Rules that cross systems")
 
 - **Existing fluids are untouched**, with two exceptions the user asked for: Tar becomes **viscous** (÷4), and Etching Acid gets a cheaper source (Sulfuric Acid + Water, see Recipes). Nothing existing becomes corrosive.
