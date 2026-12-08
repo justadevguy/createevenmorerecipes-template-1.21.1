@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:red_rock_grit",
+    "createevenmorerecipes:cinnabar_flakes",
+    "createevenmorerecipes:vermilion_powder",
+    "createevenmorerecipes:washed_vermilion",
+    "createevenmorerecipes:vermilion_cake",
+    "createevenmorerecipes:fine_vermilion",
+    "createevenmorerecipes:cinnabar_concentrate",
+    "createevenmorerecipes:purified_cinnabar",
+    "createevenmorerecipes:sulfur",
+    "createevenmorerecipes:red_silt",
+    "createevenmorerecipes:red_silt_brick",
+    "createevenmorerecipes:signal_amalgam",
+    "createevenmorerecipes:redstone_seed_crystal",
+    "createevenmorerecipes:raw_redstone_crystal",
+    "createevenmorerecipes:faceted_redstone_lattice",
+    "createevenmorerecipes:charged_redstone_lattice",
+    "createevenmorerecipes:supercharged_redstone_lattice",
+    "createevenmorerecipes:stabilized_redstone_lattice",
+    "createevenmorerecipes:redstone_lattice_shard"
+  ]
+}

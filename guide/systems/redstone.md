@@ -8,6 +8,8 @@ Status: spec written. R0 (foundation) not started.
 
 R0b (built): `tools/redstone/gen_redstone_assets.py` writes the 19 item textures (`textures/item/redstone/`, recoloured vanilla / mod textures plus a few hand-drawn pixel maps) and `models/item/<id>.json`. Fluids need no textures: slurry / molten / gas fluids (including `red_vapor`, a slurry like `fuel_gas`) use the shared tinted textures.
 
+R0d (built): lang block (37 keys: 19 items, 7 fluids, 9 cash-out tooltips, advancement title and description under `advancements.createevenmorerecipes.redstone.root.*`, matching the Foundry root), `redstone_synthesis_items` item tag, `c:dusts/sulfur`, `quicksilvers` fluid tag, Red Vapor in `flare_fuels`, advancement `redstone/root` (icon `red_rock_grit`).
+
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
 
 ## Rules (every stage follows these)
