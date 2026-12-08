@@ -666,6 +666,9 @@
     "createevenmorerecipes:photocell",
     "createevenmorerecipes:solar_concentrator",
     "createevenmorerecipes:growth_crystal",
-    "createevenmorerecipes:greenhouse_controller"
+    "createevenmorerecipes:greenhouse_controller",
+    "createevenmorerecipes:sound_dampener",
+    "createevenmorerecipes:onyx_ward",
+    "createevenmorerecipes:null_field_generator"
   ]
 }

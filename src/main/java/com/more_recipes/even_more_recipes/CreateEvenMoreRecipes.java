@@ -622,6 +622,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.register(modEventBus);
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.init();
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.init();
+        // Q12 Onyx: Sound Dampener, Onyx Ward, Null Field Generator
+        com.more_recipes.even_more_recipes.quartz.onyx.Onyx.init();
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -722,6 +724,8 @@ public class CreateEvenMoreRecipes {
             Autoclaves.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
+            // Q12 Onyx: Null Field Generator stress.
+            com.more_recipes.even_more_recipes.quartz.onyx.Onyx.commonSetup();
 
             // Create's item tooltips, which Create adds to its own items through Registrate: the "Hold [Shift]"
             // description (from <description id>.tooltip.summary / .conditionN / .behaviourN lang keys; items
@@ -837,6 +841,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.onyx.Onyx.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

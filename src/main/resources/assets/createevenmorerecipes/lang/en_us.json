@@ -4912,5 +4912,20 @@
   "createevenmorerecipes.growth_chamber.needs_heat": "Needs more heat",
   "createevenmorerecipes.growth_chamber.needs_ultra": "Needs Ultra heat",
   "createevenmorerecipes.recipe.crystal_growing.ultra": "Requires Ultra heat",
-  "createevenmorerecipes.info.quartz.growth_chamber": "The Crystal Growth Chamber is turned from above (16 RPM or more; 4 SU per RPM, 32 Compressed, 12 for the Parallel row) and reads the heater directly below it: a Blaze Burner, Lava Heater, Heat Exchanger or Coke Firebox. Polished quartz grows into Grown quartz on a Heated burner; Grown quartz grows into Flawless quartz only on an Ultra Extreme Blaze Burner. Its 2,000 mB tank (8,000 Compressed) only takes growth solutions: Quartz Solution or Quartz Slurry. The Compressed chamber is 2x faster and does up to 16 runs per cycle; the Parallel one is three chambers in a row. Machine Upgrades, Tuning Crystals and lubricants work on every lane."
+  "createevenmorerecipes.info.quartz.growth_chamber": "The Crystal Growth Chamber is turned from above (16 RPM or more; 4 SU per RPM, 32 Compressed, 12 for the Parallel row) and reads the heater directly below it: a Blaze Burner, Lava Heater, Heat Exchanger or Coke Firebox. Polished quartz grows into Grown quartz on a Heated burner; Grown quartz grows into Flawless quartz only on an Ultra Extreme Blaze Burner. Its 2,000 mB tank (8,000 Compressed) only takes growth solutions: Quartz Solution or Quartz Slurry. The Compressed chamber is 2x faster and does up to 16 runs per cycle; the Parallel one is three chambers in a row. Machine Upgrades, Tuning Crystals and lubricants work on every lane.",
+  "block.createevenmorerecipes.sound_dampener": "Sound Dampener",
+  "block.createevenmorerecipes.sound_dampener.tooltip.summary": "A wool-lined panel with an onyx heart that _muffles_ the machinery around it.",
+  "block.createevenmorerecipes.sound_dampener.tooltip.condition1": "When placed",
+  "block.createevenmorerecipes.sound_dampener.tooltip.behaviour1": "Block sounds (machines, doors, pistons...) within _8 blocks_ play at _10%%_ volume. It works on your own client.",
+  "block.createevenmorerecipes.onyx_ward": "Onyx Ward",
+  "block.createevenmorerecipes.onyx_ward.tooltip.summary": "A black onyx totem that keeps the dark at bay.",
+  "block.createevenmorerecipes.onyx_ward.tooltip.condition1": "When placed in a loaded chunk",
+  "block.createevenmorerecipes.onyx_ward.tooltip.behaviour1": "No _hostile mobs_ spawn naturally within _16 blocks_. Spawners, spawn eggs and commands still work.",
+  "block.createevenmorerecipes.null_field_generator": "Null Field Generator",
+  "block.createevenmorerecipes.null_field_generator.tooltip.summary": "Hums at the edge of reality and _smothers blasts_ before they can break anything.",
+  "block.createevenmorerecipes.null_field_generator.tooltip.condition1": "When turned at _64 RPM_ or more",
+  "block.createevenmorerecipes.null_field_generator.tooltip.behaviour1": "Explosions centred within _24 blocks_ break no blocks. Entities still take damage.",
+  "createevenmorerecipes.null_field.goggles.title": "Null Field:",
+  "createevenmorerecipes.null_field.goggles.active": "Active: explosions within %s blocks break no blocks",
+  "createevenmorerecipes.null_field.goggles.idle": "Idle: needs %s RPM or more"
 }
