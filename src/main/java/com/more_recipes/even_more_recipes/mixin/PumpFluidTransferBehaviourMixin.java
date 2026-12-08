@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.more_recipes.even_more_recipes.smart_pump.SmartPumpControl;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 
@@ -17,6 +18,8 @@ public abstract class PumpFluidTransferBehaviourMixin {
             target = "Lcom/simibubi/create/content/fluids/pump/PumpBlockEntity;getSpeed()F"),
         remap = false)
     private float createevenmorerecipes$compressedPressure(PumpBlockEntity pump, Operation<Float> original) {
+        if (pump instanceof SmartPumpControl smart && !smart.isPumping())
+            return 0; // a Smart Mechanical Pump held still makes no pressure
         float speed = original.call(pump);
         FluidTier tier = FluidTier.of(pump.getBlockState());
         return tier != null ? speed * tier.pumpPressureMultiplier() : speed;

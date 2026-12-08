@@ -62,6 +62,8 @@
     "ParallelDeployerActivateMixin",
     "PipeNetworkSeparationMixin",
     "PumpBlockEntityMixin",
+    "SmartPumpFilterMixin",
+    "FluidNetworkSmartPumpMixin",
     "PumpBlockMixin",
     "PumpFluidTransferBehaviourMixin",
     "RedstoneLinkBlockEntityMixin",

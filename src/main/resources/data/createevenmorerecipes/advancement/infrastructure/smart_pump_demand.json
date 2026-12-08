@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "create:stock_link"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smart_pump_demand.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smart_pump_demand.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/smart_pump",
+  "criteria": {
+    "smart_pump_demand": {
+      "trigger": "createevenmorerecipes:smart_pump_demand"
+    }
+  },
+  "requirements": [
+    [
+      "smart_pump_demand"
+    ]
+  ]
+}
