@@ -167,6 +167,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(BlastSmeltingCategory.create());
         // Frontier update
         FrontierJEI.addCategories(categories);
+        // Redstone R4: Charge Infuser
+        categories.add(ChargeInfusingCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }

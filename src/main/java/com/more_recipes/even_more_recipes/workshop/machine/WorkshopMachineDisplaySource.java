@@ -55,7 +55,7 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
         return switch (machine.state()) {
             case RUNNING -> Component.translatable(KEY + "running", machine.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
-            case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.layout().minRpm());
+            case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.requiredRpm());
             case NO_POWER -> Component.translatable(KEY + "no_power");
             case NEEDS_HEAT -> Component.translatable(KEY + "needs_heat");
             case IDLE -> Component.translatable(KEY + "idle");

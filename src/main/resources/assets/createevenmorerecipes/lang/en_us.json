@@ -4526,5 +4526,14 @@
   "item.createevenmorerecipes.supercharged_redstone_lattice.tooltip.summary": "Kinetic step of _Redstone Synthesis_. _Compact 10_ into _21 Redstone_.",
   "item.createevenmorerecipes.redstone_lattice_shard.tooltip.summary": "End of _Redstone Synthesis_. _Mill_ into _Redstone_.",
   "advancements.createevenmorerecipes.redstone.root.title": "Redstone Synthesis",
-  "advancements.createevenmorerecipes.redstone.root.description": "Grind red rock into Red Rock Grit, the start of a very long road to redstone"
+  "advancements.createevenmorerecipes.redstone.root.description": "Grind red rock into Red Rock Grit, the start of a very long road to redstone",
+  "block.createevenmorerecipes.charge_infuser": "Charge Infuser",
+  "block.createevenmorerecipes.charge_infuser.tooltip.summary": "A spinning copper coil between two steel poles that _charges_ one item at a time. Turns a _Faceted Redstone Lattice_ into a _Charged_ one.",
+  "block.createevenmorerecipes.charge_infuser.tooltip.condition1": "When a shaft turns it from either end",
+  "block.createevenmorerecipes.charge_infuser.tooltip.behaviour1": "Charges what funnels, chutes or belts put in from the top and the sides, and gives it out from below. A recipe needs its own minimum speed (_128 RPM_ for the lattice) or the machine idles. Progress per tick is _RPM / 128_: a run takes _200_ ticks at 128 RPM and half that at 256. Needs _32_ stress units per RPM.",
+  "block.createevenmorerecipes.charge_infuser.tooltip.condition2": "When its output is full",
+  "block.createevenmorerecipes.charge_infuser.tooltip.behaviour2": "It _stalls_ until the result is taken out from below. A comparator reads the progress of the run, 0 to 15.",
+  "createevenmorerecipes.charge_infuser.speed": "Speed: %s RPM (needs %s)",
+  "createevenmorerecipes.jei.charge_infusing.needs": "Needs %s RPM",
+  "createevenmorerecipes.recipe.charge_infusing": "Charge Infusing"
 }
