@@ -37,7 +37,12 @@ public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<Electrol
     private static final int TIME_SCALE = MIN_RPM / (int) REFERENCE_RPM;
 
     public ElectrolyzerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
-        super(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
+        this(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
+    }
+
+    protected ElectrolyzerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
+                                      MachineLayout layout) {
+        super(type, pos, state, compressed, layout);
     }
 
     @Override

@@ -47,6 +47,10 @@ LANES = (
     "parallel_stabilizing_bath_lane",
     "routed_stabilizing_bath_lane",
     "parallel_crystal_growth_chamber_lane",
+    "parallel_chemical_reactor_lane",
+    "parallel_electrolyzer_lane",
+    "routed_chemical_reactor_lane",
+    "routed_electrolyzer_lane",
 )
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (

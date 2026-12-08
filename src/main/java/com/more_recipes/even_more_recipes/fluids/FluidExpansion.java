@@ -32,6 +32,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.init();
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.init();
         com.more_recipes.even_more_recipes.fluids.electrolyzer.Electrolyzers.init();
+        com.more_recipes.even_more_recipes.fluids.reactor.ReactorTiers.init();
+        com.more_recipes.even_more_recipes.fluids.electrolyzer.ElectrolyzerTiers.init();
         com.more_recipes.even_more_recipes.fluids.hose.Hoses.init();
         com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.init();
         com.more_recipes.even_more_recipes.fluids.leacher.Leachers.init();
@@ -70,6 +72,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.commonSetup();
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.commonSetup();
         com.more_recipes.even_more_recipes.fluids.electrolyzer.Electrolyzers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.reactor.ReactorTiers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.electrolyzer.ElectrolyzerTiers.commonSetup();
         com.more_recipes.even_more_recipes.fluids.hose.Hoses.commonSetup();
         com.more_recipes.even_more_recipes.fluids.bottler.Bottlers.commonSetup();
         com.more_recipes.even_more_recipes.fluids.leacher.Leachers.commonSetup();
@@ -89,6 +93,8 @@ public final class FluidExpansion {
         }
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.electrolyzer.Electrolyzers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.reactor.ReactorTiers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.electrolyzer.ElectrolyzerTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.registerCapabilities(event);
@@ -128,6 +134,8 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.reactor.Reactors.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.electrolyzer.Electrolyzers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.reactor.ReactorTiers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.electrolyzer.ElectrolyzerTiers.tabItems());
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
