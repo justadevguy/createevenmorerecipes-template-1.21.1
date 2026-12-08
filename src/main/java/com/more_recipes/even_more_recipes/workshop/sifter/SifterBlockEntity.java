@@ -145,7 +145,7 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         worn.hurtAndBreak(1, server, null, item -> broke[0] = true);
         inputInv.setStackInSlot(MESH_SLOT, worn);
         if (broke[0])
-            level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1f);
+            machineSound(SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1f);
     }
 
     @Override
@@ -173,7 +173,7 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         if (recipe.isWet())
             (usesLava(recipe) ? Sifters.HOT_WASH_TRIGGER : Sifters.WET_SIFTING_TRIGGER).get().triggerNear(level, worldPosition);
         if (level != null)
-            level.playSound(null, worldPosition, SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 0.5f, 0.9f + level.random.nextFloat() * 0.3f);
+            machineSound(SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 0.5f, 0.9f + level.random.nextFloat() * 0.3f);
     }
 
     // ---- Hand interaction ---------------------------------------------------------------------------------------

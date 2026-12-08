@@ -66,6 +66,12 @@ public class ComposterDrumBlockEntity extends WorkshopMachineBlockEntity<DrumCom
         super(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
     }
 
+    /** Organic: the Verdant Tuning Crystal boosts its chanced outputs. */
+    @Override
+    protected boolean organic() {
+        return true;
+    }
+
     @Override
     protected IRecipeTypeInfo recipeTypeInfo() {
         return ComposterDrums.DRUM_COMPOSTING;

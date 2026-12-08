@@ -9,9 +9,12 @@ import org.jetbrains.annotations.Nullable;
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
+import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -21,8 +24,14 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -75,7 +84,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public static final int DEFAULT_TIME = 100;
 
     /** What the machine is doing (goggles, Display Sources). Synced to the client. */
-    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NO_POWER, NEEDS_HEAT }
+    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NO_POWER, NEEDS_HEAT, PAUSED }
+
+    /** Heat-Hold Tuning Crystal: ticks a lost heat level still counts, from the scan that saw it drop. */
+    public static final int HEAT_HOLD_TICKS = 200;
+    /** Verdant Tuning Crystal: chanced outputs are multiplied by this (capped at 1). */
+    public static final float VERDANT_FACTOR = 1.25f;
+    private static final List<TagKey<Item>> METAL_TAGS = List.of(metalTag("ingots"), metalTag("nuggets"),
+        metalTag("raw_materials"), metalTag("dusts"), metalTag("plates"));
+
+    private static TagKey<Item> metalTag(String path) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+    }
 
     // Assigned after super(): see the class comment.
     protected final boolean compressed;
@@ -98,6 +118,13 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     // Client copies, from the last sync.
     private State clientState = State.IDLE;
     private int clientTime;
+    // Tuning Crystals (server). Signal: the pause read this tick and the comparator value last sent. Heat-Hold: the best
+    // heat seen, whether it is still what the heater gives, and when a drop was noticed.
+    private boolean signalPaused;
+    private int lastComparator;
+    private AutoclaveHeat heldHeat = AutoclaveHeat.NONE;
+    private boolean heldLive;
+    private long heldSince;
 
     protected WorkshopMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
                                          MachineLayout layout) {
@@ -196,7 +223,30 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The item results of one run (chances rolled). */
     protected List<ItemStack> rollItemResults(R recipe) {
+        if (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) && !hasMetalOutput(recipe))
+            return recipe.rollResults(verdantChances(recipe.getRollableResults()), level.random);
         return recipe.rollResults(level.random);
+    }
+
+    /** True if any result of the recipe is an ingot, nugget, raw material, dust or plate (Verdant never boosts those recipes). */
+    private static boolean hasMetalOutput(ProcessingRecipe<?, ?> recipe) {
+        for (ProcessingOutput output : recipe.getRollableResults()) {
+            ItemStack stack = output.getStack();
+            for (TagKey<Item> tag : METAL_TAGS)
+                if (stack.is(tag))
+                    return true;
+        }
+        return false;
+    }
+
+    /** The outputs with every chance below 1 multiplied by {@value #VERDANT_FACTOR} (at most 1). */
+    private static List<ProcessingOutput> verdantChances(List<ProcessingOutput> outputs) {
+        List<ProcessingOutput> boosted = new ArrayList<>(outputs.size());
+        for (ProcessingOutput output : outputs) {
+            float chance = output.getChance();
+            boosted.add(chance >= 1 ? output : new ProcessingOutput(output.getStack(), Math.min(1, chance * VERDANT_FACTOR)));
+        }
+        return boosted;
     }
 
     /** The fluid results of one run. */
@@ -251,10 +301,28 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return false;
     }
 
+    /**
+     * Where one run's item outputs (results and crafting remainders) go. Called twice per run: with
+     * {@code simulate = true} for the room check (must change nothing), then with {@code false} once the run is
+     * committed. Returns the stacks that still have to go into the output buffer; the default keeps all of them there.
+     * With an Ender Tuning Crystal ({@code CrystalEffect.ENDER}) the stacks go to the bound Ender Receptacle first
+     * (Quartz Q9, {@code EnderRouting}); only what it did not take is returned.
+     */
+    protected List<ItemStack> routeOutput(List<ItemStack> items, boolean simulate) {
+        if (upgrades.hasEffect(CrystalEffect.ENDER))
+            return com.more_recipes.even_more_recipes.quartz.ender.EnderRouting.route(this, items, simulate);
+        return items;
+    }
+
+    /** Whether the Verdant Tuning Crystal works on this machine (an organic one). Default false. */
+    protected boolean organic() {
+        return false;
+    }
+
     /** Called on the server after a cycle completed {@code runs} runs (advancements, sounds). */
     protected void onRunsCompleted(R recipe, int runs) {}
 
-    /** Called every client tick (particles); {@link #clientState()} says what the server is doing. */
+    /** Called every client tick (particles; not at all with a Silent Tuning Crystal); {@link #clientState()} says what the server is doing. */
     protected void clientTick() {}
 
     /** The goggles line for {@link State#NEEDS_HEAT} (default: the Pressure Forge's "Needs Ultra heat"). */
@@ -271,6 +339,68 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     public MachineLayout layout() {
         return layout;
+    }
+
+    // ---- Tuning Crystals ----------------------------------------------------------------------------------------
+
+    /** Silent Tuning Crystal fitted: the machine plays no sounds and spawns no particles. Works on both sides. */
+    public boolean isSilent() {
+        return upgrades.hasEffect(CrystalEffect.SILENT);
+    }
+
+    /** Plays a machine sound at the machine unless it is silenced. Use this instead of {@code level.playSound}. */
+    protected final void machineSound(SoundEvent sound, SoundSource source, float volume, float pitch) {
+        if (level != null && !isSilent())
+            level.playSound(null, worldPosition, sound, source, volume, pitch);
+    }
+
+    /**
+     * Heat-Hold Tuning Crystal. A heated machine passes each heat scan result through this and stores what it returns
+     * (instead of the raw heat): with the crystal, a lost heat level still counts for {@value #HEAT_HOLD_TICKS} ticks
+     * counted from the scan that noticed the drop (scans run on neighbour changes and every lazy tick, so a hold lasts
+     * up to about 10 ticks longer). Without the crystal it returns {@code live}. Server only.
+     */
+    protected final AutoclaveHeat holdHeat(AutoclaveHeat live) {
+        if (level == null || !upgrades.hasEffect(CrystalEffect.HEAT_HOLD)) {
+            heldHeat = AutoclaveHeat.NONE;
+            heldLive = false;
+            return live;
+        }
+        long now = level.getGameTime();
+        if (heatRank(live) >= heatRank(heldHeat)) {
+            heldHeat = live;
+            heldLive = true;
+            return live;
+        }
+        if (heldLive) {
+            heldLive = false;
+            heldSince = now;
+        }
+        if (now - heldSince <= HEAT_HOLD_TICKS)
+            return heldHeat;
+        heldHeat = live;
+        heldLive = true;
+        return live;
+    }
+
+    private static int heatRank(AutoclaveHeat heat) {
+        return heat.level().ordinal() * 2 + (heat.ultra() ? 1 : 0);
+    }
+
+    /** Comparator output: progress x 15 with a Signal Tuning Crystal (0 when idle), else 0. */
+    public int comparatorSignal() {
+        if (!upgrades.hasEffect(CrystalEffect.SIGNAL) || currentRecipe == null)
+            return 0;
+        int time = processingTime(currentRecipe);
+        if (time <= 0)
+            return 0;
+        int value = (int) Math.min(15, progress * 15 / time);
+        return progress > 0 ? Math.max(1, value) : 0;
+    }
+
+    /** Signal Tuning Crystal: whether a redstone signal is pausing the machine (server; as of the last tick). */
+    public boolean isSignalPaused() {
+        return signalPaused;
     }
 
     public RecipeType<R> recipeType() {
@@ -310,6 +440,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             return State.STALLED;
         if (currentRecipe == null)
             return State.IDLE;
+        if (signalPaused)
+            return State.PAUSED;
         float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
@@ -349,7 +481,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         if (level == null)
             return;
         if (level.isClientSide) {
-            clientTick();
+            if (!isSilent())
+                clientTick();
             return;
         }
         if (dirty && level.getGameTime() % 5 == 0) {
@@ -359,13 +492,34 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         upgrades.serverTick();
         upgrades.flywheelTick(Math.abs(getSpeed()), layout.minRpm());
+        boolean paused = upgrades.hasEffect(CrystalEffect.SIGNAL) && level.hasNeighborSignal(worldPosition);
+        if (paused != signalPaused) {
+            signalPaused = paused;
+            markDirty();
+        }
+        processTick();
+        if (lastComparator != 0 || upgrades.hasEffect(CrystalEffect.SIGNAL))
+            updateComparator();
+    }
 
+    /** Tells neighbouring comparators when {@link #comparatorSignal} changed (and once more when the crystal is removed). */
+    private void updateComparator() {
+        int now = comparatorSignal();
+        if (now == lastComparator)
+            return;
+        lastComparator = now;
+        level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+    }
+
+    private void processTick() {
         R recipe = activeRecipe();
         if (recipe == null) {
             progress = 0;
             setStalled(false);
             return;
         }
+        if (signalPaused)
+            return;
         float speed = workingSpeed();
         if (speed == 0 || speed < layout.minRpm())
             return;
@@ -424,12 +578,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             List<ItemStack> items = new ArrayList<>(rollItemResults(recipe));
             items.addAll(remainders(recipe));
             FluidStack[] tanks = routeFluids(fluidResults(recipe));
-            if (tanks == null || !itemsFit(items))
+            if (tanks == null || !itemsFit(routeOutput(items, true)))
                 break;
             consume(recipe);
             for (int i = 0; i < tanks.length; i++)
                 outputTanks.get(i).setFluid(tanks[i]);
-            for (ItemStack stack : items)
+            for (ItemStack stack : routeOutput(items, false))
                 ItemHandlerHelper.insertItemStacked(outputInv, stack, false);
             runs++;
         }
@@ -519,6 +673,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The fitted upgrades changed (server): save, sync, and make the network count the new stress. */
     public void onUpgradesChanged() {
+        if (!upgrades.hasEffect(CrystalEffect.SIGNAL))
+            signalPaused = false;
         markDirty();
         if (level != null && !level.isClientSide && hasNetwork())
             getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
@@ -548,7 +704,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         compound.putBoolean("Stalled", stalled);
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
-        upgrades.write(compound);
+        upgrades.write(compound, registries);
         if (inputTank != null)
             compound.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
         for (int i = 0; i < outputTanks.size(); i++)
@@ -603,6 +759,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
             case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
+            case PAUSED -> Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
         };
         tooltip.add(Component.literal("    ").append(status));
         if (compressed && layout.maxRuns() > 1)

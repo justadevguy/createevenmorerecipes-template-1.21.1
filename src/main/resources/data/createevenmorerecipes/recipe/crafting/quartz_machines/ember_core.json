@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TFT",
+    "FBF",
+    "TFT"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:flawless_ember_quartz"
+    },
+    "T": {
+      "item": "createevenmorerecipes:ember_tube"
+    },
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ember_core"
+  }
+}

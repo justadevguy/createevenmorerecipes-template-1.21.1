@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QPQ",
+    "PFP",
+    "QPQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "P": {
+      "item": "createevenmorerecipes:polished_black_onyx"
+    },
+    "F": {
+      "item": "createevenmorerecipes:flawless_black_onyx"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:budding_black_onyx"
+  }
+}

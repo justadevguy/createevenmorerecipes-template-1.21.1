@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:smoky_quartz_tiles"
+  },
+  "result": {
+    "id": "createevenmorerecipes:small_smoky_quartz_tiles",
+    "count": 1
+  }
+}

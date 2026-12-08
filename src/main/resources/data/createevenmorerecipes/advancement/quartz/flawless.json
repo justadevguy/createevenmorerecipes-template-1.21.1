@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flawless_prismatic_quartz"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.flawless.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.flawless.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/grown",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:quartz/flawless"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

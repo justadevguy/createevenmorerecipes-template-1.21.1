@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/black_onyx_brick_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/black_onyx_bricks"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/black_onyx_brick_slab_top"
+    }
+  }
+}

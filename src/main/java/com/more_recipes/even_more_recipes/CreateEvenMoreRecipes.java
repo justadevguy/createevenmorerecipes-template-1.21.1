@@ -612,12 +612,36 @@ public class CreateEvenMoreRecipes {
         Hardware.register(modEventBus);
         Lubrication.init();
         Lubrication.register(modEventBus);
+        // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
+        com.more_recipes.even_more_recipes.quartz.Quartz.init();
+        com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
+        com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
+        com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
+        com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
+        com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.init();
+        com.more_recipes.even_more_recipes.quartz.citrine.Citrine.init();
+        com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.init(); // Q7b Solar Tower
+        com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.register(modEventBus);
+        // Quartz Q4 (Rose): Quartz Oscillator and Sequencer
+        com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.init();
+        com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.register(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.verdant.Verdant.init();
+        com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.init();
+        // Q12 Onyx: Sound Dampener, Onyx Ward, Null Field Generator
+        com.more_recipes.even_more_recipes.quartz.onyx.Onyx.init();
+        com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.init();
+        com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.register(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.ember.Ember.init(); // Q11 Ember
+        com.more_recipes.even_more_recipes.quartz.ember.Ember.register(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.ender.Ender.init(); // Q9 Ender
+        com.more_recipes.even_more_recipes.quartz.ender.Ender.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
         LogisticsNodes.register(modEventBus);
         // Network tier (Network Mechanism): loading the class adds its blocks, items and block entities
         NetworkTier.register(modEventBus);
+        com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         // Extension / Pressurized Nozzle: loading the class adds the blocks; its particle and Display Source registers
@@ -696,8 +720,16 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.commonSetup(); // Q6 Frost
+            com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.citrine.Citrine.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.verdant.Verdant.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.ender.Ender.commonSetup(); // Q9 Ender
             NetworkTier.commonSetup();
+            com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             KineticTier.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.commonSetup();
             Nozzles.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
             Centrifuges.commonSetup();
@@ -707,6 +739,8 @@ public class CreateEvenMoreRecipes {
             Autoclaves.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
+            // Q12 Onyx: Null Field Generator stress.
+            com.more_recipes.even_more_recipes.quartz.onyx.Onyx.commonSetup();
 
             // Create's item tooltips, which Create adds to its own items through Registrate: the "Hold [Shift]"
             // description (from <description id>.tooltip.summary / .conditionN / .behaviourN lang keys; items
@@ -750,6 +784,10 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
+        com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
     }
 
     // Add the example block item to the building blocks tab
@@ -811,6 +849,21 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.ember.Ember.tabItems().forEach(event::accept); // Q11 Ember
+            com.more_recipes.even_more_recipes.quartz.ender.Ender.tabItems().forEach(event::accept); // Q9 Ender
+            com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(event::accept); // Q6 Frost
+            com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.citrine.Citrine.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.tabItems().forEach(event::accept); // Q7b Solar Tower
+            com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.onyx.Onyx.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
@@ -820,6 +873,7 @@ public class CreateEvenMoreRecipes {
             event.accept(LogisticsNodes.FILTER);
             AdvancedLogistics.tabItems().forEach(event::accept);
             NetworkTier.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(event::accept); // Q14 Dispatch Core
             KineticTier.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);

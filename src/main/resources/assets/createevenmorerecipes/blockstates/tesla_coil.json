@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/tesla_coil",
+      "uvlock": true,
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/tesla_coil",
+      "uvlock": true
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/tesla_coil",
+      "uvlock": true,
+      "x": 90,
+      "y": 180
+    }
+  }
+}

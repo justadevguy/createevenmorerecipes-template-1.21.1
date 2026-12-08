@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:rose_quartz_bricks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:rose_quartz_brick_stairs",
+    "count": 1
+  }
+}

@@ -157,7 +157,7 @@ public class GearHobberBlockEntity extends WorkshopMachineBlockEntity<HobbingRec
         worn.hurtAndBreak(1, server, null, item -> broke[0] = true);
         inputInv.setStackInSlot(HOB_SLOT, worn);
         if (broke[0]) {
-            level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1f);
+            machineSound(SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1f);
             FanAdvancements.awardNear(server, Vec3.atCenterOf(worldPosition), "fabrication/worn_hob");
         }
     }
@@ -183,7 +183,7 @@ public class GearHobberBlockEntity extends WorkshopMachineBlockEntity<HobbingRec
             FanAdvancements.awardNear(server, Vec3.atCenterOf(worldPosition), "fabrication/cool_cuts");
         coolantThisCycle = false;
         if (level != null)
-            level.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3f,
+            machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3f,
                 1.2f + level.random.nextFloat() * 0.3f);
     }
 

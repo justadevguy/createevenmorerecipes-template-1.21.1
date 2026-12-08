@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:ember_fittings",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "create:blocks/blaze_burner"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "create:blocks/lit_blaze_burner"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "createevenmorerecipes:blocks/extreme_blaze_burner"
+        }
+      ]
+    }
+  ]
+}

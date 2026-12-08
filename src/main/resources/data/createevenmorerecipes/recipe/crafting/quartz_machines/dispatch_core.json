@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "PNP",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/blazesteel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:prismatic_mechanism"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "N": {
+      "item": "createevenmorerecipes:network_monitor"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dispatch_core"
+  }
+}

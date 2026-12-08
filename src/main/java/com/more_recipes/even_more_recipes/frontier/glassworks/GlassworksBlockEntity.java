@@ -168,7 +168,7 @@ public class GlassworksBlockEntity extends WorkshopMachineBlockEntity<Glassblowi
     }
 
     private void scanHeat() {
-        AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
         if (found.equals(heat))
             return;
         heat = found;
@@ -222,7 +222,7 @@ public class GlassworksBlockEntity extends WorkshopMachineBlockEntity<Glassblowi
     protected void onRunsCompleted(GlassblowingRecipe recipe, int runs) {
         if (level == null)
             return;
-        level.playSound(null, worldPosition, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5f,
+        machineSound(SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5f,
             0.9f + level.random.nextFloat() * 0.2f);
     }
 

@@ -1,0 +1,9 @@
+{
+  "asset_name": "ember",
+  "description": {
+    "color": "#E2622B",
+    "translate": "trim_material.createevenmorerecipes.ember"
+  },
+  "ingredient": "createevenmorerecipes:ember_quartz",
+  "item_model_index": 0.08
+}

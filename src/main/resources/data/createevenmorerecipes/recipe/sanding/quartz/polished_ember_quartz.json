@@ -1,0 +1,13 @@
+{
+  "type": "createevenmorerecipes:sanding",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ember_quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polished_ember_quartz"
+    }
+  ]
+}

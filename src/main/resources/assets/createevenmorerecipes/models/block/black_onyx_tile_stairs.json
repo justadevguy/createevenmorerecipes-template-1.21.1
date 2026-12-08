@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/quartz_decor/black_onyx_tiles",
+    "top": "createevenmorerecipes:block/quartz_decor/black_onyx_tiles",
+    "side": "createevenmorerecipes:block/quartz_decor/black_onyx_tiles"
+  }
+}

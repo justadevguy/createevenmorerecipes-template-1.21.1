@@ -44,8 +44,10 @@ public final class FoundryMaterials {
 
     public static final DeferredItem<Item> FIRECLAY_BALL = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("fireclay_ball");
     public static final DeferredItem<Item> FIREBRICK = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("firebrick");
-    public static final DeferredItem<Item> REFRACTORY_LINING = CreateEvenMoreRecipes.ITEMS.registerSimpleItem(
-        "refractory_lining", new Item.Properties().stacksTo(16));
+    public static final DeferredItem<com.more_recipes.even_more_recipes.foundry.bessemer.RefractoryLiningItem> REFRACTORY_LINING =
+        CreateEvenMoreRecipes.ITEMS.registerItem("refractory_lining",
+            props -> new com.more_recipes.even_more_recipes.foundry.bessemer.RefractoryLiningItem(props, 8),
+            new Item.Properties().stacksTo(16));
 
     public static final DeferredBlock<Block> FIREBRICKS = CreateEvenMoreRecipes.BLOCKS.registerSimpleBlock(
         "firebricks", firebrickProperties());

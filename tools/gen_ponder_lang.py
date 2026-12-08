@@ -36,6 +36,8 @@ PONDERS = [
     (JAVA / "infrastructure/ponder", "InfrastructurePonderTags.java"),
     (JAVA / "lubrication/ponder", "LubricationPonderTags.java"),
     (JAVA / "millworks/ponder", "MillworksPonderTags.java"),
+    (JAVA / "quartz/ponder", "QuartzPonderTags.java"),
+    (JAVA / "quartz/ponder", "QuartzDevicePonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
@@ -63,7 +65,8 @@ def jstr(s):
 
 def scene_entries():
     entries = []
-    paths = [path for ponder, _ in PONDERS for path in sorted((ponder / "scenes").glob("*.java"))]
+    # A package may list several tags classes (the Quartz update has two): read its scenes once.
+    paths = list(dict.fromkeys(path for ponder, _ in PONDERS for path in sorted((ponder / "scenes").glob("*.java"))))
     for path in paths:
         source = path.read_text(encoding="utf-8")
         events = sorted([(m.start(), "title", m) for m in TITLE.finditer(source)]

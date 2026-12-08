@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:storm_quartz_tiles"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:storm_quartz_tile_slab"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:polished_black_onyx"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:black_onyx_tiles"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "storm",
+  "description": {
+    "color": "#6C8FE0",
+    "translate": "trim_material.createevenmorerecipes.storm"
+  },
+  "ingredient": "createevenmorerecipes:storm_quartz",
+  "item_model_index": 0.05
+}

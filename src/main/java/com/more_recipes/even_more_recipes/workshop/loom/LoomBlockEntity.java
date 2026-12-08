@@ -48,6 +48,12 @@ public class LoomBlockEntity extends WorkshopMachineBlockEntity<WeavingRecipe> {
         super(type, pos, state, false, LAYOUT);
     }
 
+    /** Organic: the Verdant Tuning Crystal boosts its chanced outputs. */
+    @Override
+    protected boolean organic() {
+        return true;
+    }
+
     @Override
     protected IRecipeTypeInfo recipeTypeInfo() {
         return Looms.WEAVING;

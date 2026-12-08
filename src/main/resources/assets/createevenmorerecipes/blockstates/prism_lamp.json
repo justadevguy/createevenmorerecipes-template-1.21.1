@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "lit": "false"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/prism_lamp"
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/prism_lamp_on"
+      }
+    }
+  ]
+}

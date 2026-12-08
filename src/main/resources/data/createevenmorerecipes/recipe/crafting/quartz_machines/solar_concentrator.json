@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "PMP",
+    "PBP"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:polished_citrine"
+    },
+    "T": {
+      "item": "createevenmorerecipes:citrine_tube"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "B": {
+      "item": "minecraft:blast_furnace"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:solar_concentrator"
+  }
+}

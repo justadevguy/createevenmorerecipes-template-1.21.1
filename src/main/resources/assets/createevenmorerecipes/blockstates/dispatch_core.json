@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "createevenmorerecipes:block/dispatch_core",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/dispatch_core"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/dispatch_core",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/dispatch_core",
+      "y": 270
+    }
+  }
+}

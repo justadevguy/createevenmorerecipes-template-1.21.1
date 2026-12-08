@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
+import com.more_recipes.even_more_recipes.quartz.ender.EnderAmplifier;
 import com.simibubi.create.content.kinetics.KineticNetwork;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -90,6 +91,8 @@ public class KineticReceiverBlockEntity extends GeneratingKineticBlockEntity {
     private int holdoff;
     private int grace;
     private boolean dirtySync;
+    /** Quartz Q9: a fitted Ender Amplifier lifts this receiver's hearing range to {@link EnderAmplifier#RANGE}. */
+    private boolean enderAmplifier;
 
     public KineticReceiverBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -100,6 +103,34 @@ public class KineticReceiverBlockEntity extends GeneratingKineticBlockEntity {
         super.addBehaviours(behaviours);
         link = new WirelessLinkBehaviour(this, false, () -> refreshSoon = true);
         behaviours.add(link);
+    }
+
+    /** How far this receiver hears a transmitter: {@link WirelessNetwork#RANGE}, or the Ender Amplifier's when fitted. */
+    public int range() {
+        return enderAmplifier ? EnderAmplifier.RANGE : WirelessNetwork.RANGE;
+    }
+
+    public boolean hasEnderAmplifier() {
+        return enderAmplifier;
+    }
+
+    /** Fits the Ender Amplifier (server); false if one is already fitted. */
+    public boolean fitEnderAmplifier() {
+        if (enderAmplifier)
+            return false;
+        enderAmplifier = true;
+        refreshSoon = true;
+        setChanged();
+        sendData();
+        return true;
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        if (enderAmplifier && level != null)
+            net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, EnderAmplifier.stack());
     }
 
     public WirelessLinkBehaviour link() {
@@ -194,7 +225,7 @@ public class KineticReceiverBlockEntity extends GeneratingKineticBlockEntity {
         List<KineticTransmitterBlockEntity> candidates = WirelessNetwork.on(level, link.frequency());
         for (KineticTransmitterBlockEntity candidate : candidates) {
             double d2 = SableCompat.distanceSqr(level, worldPosition, candidate.getBlockPos());
-            if (d2 > (double) WirelessNetwork.RANGE * WirelessNetwork.RANGE || d2 >= (double) nearest * nearest)
+            if (d2 > (double) range() * range() || d2 >= (double) nearest * nearest)
                 continue;
             nearest = (float) Math.sqrt(d2);
             transmitter = candidate;
@@ -417,6 +448,8 @@ public class KineticReceiverBlockEntity extends GeneratingKineticBlockEntity {
         compound.putFloat("GeneratedSpeed", genSpeed);
         compound.putFloat("Offered", offered);
         compound.putString("Status", status.name());
+        if (enderAmplifier)
+            compound.putBoolean("EnderAmplifier", true);
         if (transmitterPos != null)
             compound.put("Transmitter", NbtUtils.writeBlockPos(transmitterPos));
         if (clientPacket)
@@ -433,6 +466,7 @@ public class KineticReceiverBlockEntity extends GeneratingKineticBlockEntity {
         } catch (IllegalArgumentException e) {
             status = Status.NO_TRANSMITTER;
         }
+        enderAmplifier = compound.getBoolean("EnderAmplifier");
         transmitterPos = NbtUtils.readBlockPos(compound, "Transmitter").orElse(null);
         if (clientPacket)
             distance = compound.getFloat("Distance");
@@ -460,6 +494,9 @@ public class KineticReceiverBlockEntity extends GeneratingKineticBlockEntity {
         if (genSpeed != 0)
             KineticTransmitterBlockEntity.line(tooltip, Component.translatable("createevenmorerecipes.kinetic_wireless.offered",
                 Component.literal(KineticTransmitterBlockEntity.su(offered)).withStyle(ChatFormatting.AQUA)), ChatFormatting.GRAY);
+        if (enderAmplifier)
+            KineticTransmitterBlockEntity.line(tooltip, Component.translatable("createevenmorerecipes.quartz.ender.amplifier.goggles",
+                EnderAmplifier.RANGE), ChatFormatting.DARK_AQUA);
         if (status == Status.LOOP)
             KineticTransmitterBlockEntity.line(tooltip, Component.translatable("createevenmorerecipes.kinetic_wireless.loop_hint"),
                 ChatFormatting.DARK_GRAY);

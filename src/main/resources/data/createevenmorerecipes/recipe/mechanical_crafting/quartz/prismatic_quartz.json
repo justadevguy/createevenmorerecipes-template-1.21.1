@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "ABC",
+    "DEF",
+    "GHI"
+  ],
+  "key": {
+    "A": {
+      "item": "create:polished_rose_quartz"
+    },
+    "B": {
+      "item": "createevenmorerecipes:polished_smoky_quartz"
+    },
+    "C": {
+      "item": "createevenmorerecipes:polished_frost_quartz"
+    },
+    "D": {
+      "item": "createevenmorerecipes:polished_citrine"
+    },
+    "E": {
+      "item": "createevenmorerecipes:polished_storm_quartz"
+    },
+    "F": {
+      "item": "createevenmorerecipes:polished_ender_quartz"
+    },
+    "G": {
+      "item": "createevenmorerecipes:polished_verdant_quartz"
+    },
+    "H": {
+      "item": "createevenmorerecipes:polished_ember_quartz"
+    },
+    "I": {
+      "item": "createevenmorerecipes:polished_black_onyx"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:prismatic_quartz"
+  },
+  "show_notification": false
+}

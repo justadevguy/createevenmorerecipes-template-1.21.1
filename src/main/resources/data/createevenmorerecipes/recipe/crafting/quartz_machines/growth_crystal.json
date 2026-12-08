@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PVP",
+    "BBB"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:polished_verdant_quartz"
+    },
+    "V": {
+      "item": "createevenmorerecipes:verdant_tube"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:growth_crystal"
+  }
+}

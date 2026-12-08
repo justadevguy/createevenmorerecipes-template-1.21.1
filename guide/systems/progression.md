@@ -98,7 +98,7 @@ Steel is made in a superheated mixer (or, the hard way, in the Bessemer Converte
 ## Stage 8: Compressed tiers and late extras
 
 - **Compressed machines** are graded by sheet block: Bronze, Steel and Blazesteel. Each is built from its base machine, three sheet blocks, a Thermal Mechanism and two gears. The Compressed Parallel factory gauge needs four Blazesteel Sheet Blocks. See `guide/systems/compressed.md` and `guide/systems/parallel.md`.
-- **Network tier** adds the Smart Logistics Node, which has a route cost and smart filtering. The Dispatch Core is a later phase. See `guide/systems/network.md`.
+- **Network tier** adds the Smart Logistics Node, which has a route cost and smart filtering. The Dispatch Core (Quartz update, Q14) drives its Production Ports from stock goals. See `guide/systems/network.md`.
 - **TaCZ automation** (needs TaCZ): the Mechanical Gunsmith, an ammo line (Mechanical Saw, then Sequenced Assembly into cartridge packs), and Deployers that load and fire guns. See `guide/systems/tacz.md`.
 - **Fabrication** (built): one boilerplate-part machine per metal tier, each at a better yield than crafting and capped at 2.5x. They sit in the stages above: Stamping Press early (stage 1), Extruder after the Thermal gate (stage 2), Sand Caster with Cast Iron (stage 2.5, 2.1x), Gear Hobber with the Kinetic tier and Steel (stage 4), Die Caster at Blazesteel and Ultra heat (stage 6). The Parallel and Routed Stamping Presses follow the Parallel and Logistics Mechanisms (stage 3). See `guide/systems/fabrication.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
@@ -112,7 +112,22 @@ The Infrastructure update adds working blocks to the metal tiers you already hav
 - **Steel (Stages 4 to 5):** Flow Meter, Relief Valve, Fluid Manifold (Thermal-gated), Steel Sprinkler, Factory Siren, Warning Beacon, Floodlight, Smoke Detector, E-Stop, Blast Door, Steel Scaffolding, Weighbridge, Steel Drum, Steel Silo, Steel and painted decor.
 - **Blazesteel (Stage 6):** Compressed Smokestack for the Compressed hosts.
 
+## Quartz (across stages 1 to 8)
+
+The Quartz update adds ten quartz types (Rose, Smoky, Frost, Citrine, Storm, Ender, Verdant, Ember, Black Onyx, Prismatic). Each type climbs the same ladder: infused, then polished, then tube, then grown (Crystal Growth Chamber), then flawless, then budding (renewable). Advancement root `quartz/root`. Details are in `guide/systems/quartz.md`.
+
+- **Early (Stage 1 to 1.5):** infused and polished quartz, decor and lamps, the Frost and Verdant fan boosters, Tuning Crystals (Machine Upgrade CRYSTAL slot, 1 or 2 on Compressed machines), Quartz Oscillator, Heat Sight Glass, Photocell, Piezo Generator, Growth Crystal, Sound Dampener, Prism and Prism Lamp, Crystal Chimes, Quartz Sandpaper, Ender Lens.
+- **Mid (Stages 2 to 5):**
+  - The Crystal Growth Chamber (Precision Mechanism) grows grown crystals, with its Compressed (Steel-graded) and Parallel tiers.
+  - Thermocouple (Foundry, Thermal Mechanism), Solar Concentrator (Thermal-gated), Tesla Coil (Kinetic tier), Verdant Nozzle, Ember Lining, Onyx Ward, Ender Receptacle and Amplifier.
+- **End (Stages 6 to 8):**
+  - Flawless crystals need Ultra heat, which only the Extreme Blaze Burner gives. Budding blocks are made from flawless crystals.
+  - The type end machines: Quartz Sequencer, Quartz Refractory Lining, Compressed Cryo Chiller, Solar Tower (Heliostats and Solar Receiver), Storm Engine, Greenhouse, Ember Core, Null Field Generator.
+  - Prismatic Mechanism (on the Network Mechanism), then Ender Relay and the Dispatch Core (Network tier).
+
 ## Caveats
+
+- The Quartz update was checked on the game-test server only (recipes, loot, advancements, budding growth, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
 
 - The Infrastructure update was only checked on the game-test server (placement, E-Stop, mixins, datapack load), not by eye: models, textures, renderers (Blast Door slide, Warning Beacon lens), particles and Ponder scenes are unchecked.
 

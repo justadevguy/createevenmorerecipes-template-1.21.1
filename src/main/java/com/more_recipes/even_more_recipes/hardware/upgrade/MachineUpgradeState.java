@@ -27,7 +27,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * The upgrades fitted to one Workshop-base machine: the stored list (NBT {@code Upgrades}, synced to the client), the
- * combined factors and the Loader. A normal machine holds 1 upgrade, a Compressed one 2 of different kinds. The
+ * combined factors and the Loader. A normal machine holds 1 upgrade, a Compressed one 2 of different kinds, plus Tuning Crystals in their own slots (1 / 2). The
  * Loader acts only on the server, every {@value MachineUpgradeItem#PULSE_TICKS} ticks, through
  * {@link BlockCapabilityCache}s on the two neighbours. Nothing here ever adds output: the Loader only moves items.
  */
@@ -36,12 +36,15 @@ public final class MachineUpgradeState {
     /** Why an upgrade can't be fitted. */
     public enum Refusal { FULL, DUPLICATE }
 
-    private record Entry(MachineUpgradeItem item, Direction face) {}
+    /** {@code stack} is the fitted item as it was held (count 1), so data components (an Ender crystal's binding) survive. */
+    private record Entry(MachineUpgradeItem item, Direction face, ItemStack stack) {}
 
     private final WorkshopMachineBlockEntity<?> machine;
     private final List<Entry> entries = new ArrayList<>(2);
     private float speedFactor = 1;
     private float stressFactor = 1;
+    /** Bit {@code 1 << effect.ordinal()} per {@link CrystalEffect} some fitted crystal gives (Prismatic counted); see {@link #recompute}. */
+    private int effectMask;
 
     // Flywheel (server, saved with the list): momentum left in ticks, ticks of continuous running since the last stop,
     // and the last speed (RPM, absolute value) the machine ran at. Never generates stress or rotation.
@@ -71,23 +74,52 @@ public final class MachineUpgradeState {
         return stressFactor;
     }
 
+    /** Slots for the non-crystal kinds. */
     public int capacity() {
         return machine.isCompressed() ? 2 : 1;
     }
 
-    /** Null if {@code item} can be fitted. */
+    /** Slots for Tuning Crystals, counted apart from {@link #capacity}. */
+    public int crystalCapacity() {
+        return machine.isCompressed() ? 2 : 1;
+    }
+
+    /**
+     * Null if {@code item} can be fitted. Tuning Crystals have their own slots ({@link #crystalCapacity}) and refuse
+     * only a second copy of the same crystal; every other kind shares {@link #capacity} with one upgrade per kind.
+     */
     public @Nullable Refusal check(MachineUpgradeItem item) {
-        if (entries.size() >= capacity())
-            return Refusal.FULL;
-        for (Entry entry : entries)
-            if (entry.item.kind() == item.kind())
+        boolean crystal = item.kind() == MachineUpgradeItem.Kind.CRYSTAL;
+        int used = 0;
+        for (Entry entry : entries) {
+            if ((entry.item.kind() == MachineUpgradeItem.Kind.CRYSTAL) != crystal)
+                continue;
+            used++;
+            if (crystal ? entry.item == item : entry.item.kind() == item.kind())
                 return Refusal.DUPLICATE;
+        }
+        if (used >= (crystal ? crystalCapacity() : capacity()))
+            return Refusal.FULL;
         return null;
+    }
+
+    /**
+     * Whether a fitted Tuning Crystal gives {@code effect}. A bit test on a mask rebuilt whenever the list changes
+     * ({@link #recompute}), so it is free to call every tick. The Prismatic crystal counts as Signal, Heat-Hold,
+     * Coolant and Silent too.
+     */
+    public boolean hasEffect(CrystalEffect effect) {
+        return (effectMask & (1 << effect.ordinal())) != 0;
     }
 
     /** Fits the upgrade (call after {@link #check}); {@code face} is the clicked face, the Loader's. */
     public void fit(MachineUpgradeItem item, Direction face) {
-        entries.add(new Entry(item, face));
+        fit(item, face, new ItemStack(item));
+    }
+
+    /** As {@link #fit(MachineUpgradeItem, Direction)}, keeping the held stack's components (one item of it). */
+    public void fit(MachineUpgradeItem item, Direction face, ItemStack held) {
+        entries.add(new Entry(item, face, held.copyWithCount(1)));
         if (item.kind() == MachineUpgradeItem.Kind.FLYWHEEL) {
             flywheelCharge = MachineUpgradeItem.FLYWHEEL_COAST_TICKS;
             flywheelRun = MachineUpgradeItem.FLYWHEEL_RECHARGE_TICKS;
@@ -96,20 +128,28 @@ public final class MachineUpgradeState {
         changed();
     }
 
+    /** The stack (components included) of the fitted upgrade {@code item}, or null if it is not fitted. */
+    public @Nullable ItemStack fittedStack(Item item) {
+        for (Entry entry : entries)
+            if (entry.item == item)
+                return entry.stack;
+        return null;
+    }
+
     /** Takes the last fitted upgrade out; empty if none. */
     public ItemStack removeLast() {
         if (entries.isEmpty())
             return ItemStack.EMPTY;
         Entry entry = entries.remove(entries.size() - 1);
         changed();
-        return new ItemStack(entry.item);
+        return entry.stack.copy();
     }
 
     /** Drops the stored upgrades as items (the machine was broken). */
     public List<ItemStack> drops() {
         List<ItemStack> stacks = new ArrayList<>();
         for (Entry entry : entries)
-            stacks.add(new ItemStack(entry.item));
+            stacks.add(entry.stack.copy());
         entries.clear();
         return stacks;
     }
@@ -123,12 +163,18 @@ public final class MachineUpgradeState {
 
     private void recompute() {
         float speed = 1, stress = 1;
+        int mask = 0;
         for (Entry entry : entries) {
             speed *= entry.item.speedFactor();
             stress *= entry.item.stressFactor();
+            if (entry.item instanceof TuningCrystalItem crystal)
+                for (CrystalEffect effect : CrystalEffect.values())
+                    if (crystal.effect().provides(effect))
+                        mask |= 1 << effect.ordinal();
         }
         speedFactor = speed;
         stressFactor = stress;
+        effectMask = mask;
     }
 
     // ---- Flywheel -----------------------------------------------------------------------------------------------
@@ -255,7 +301,7 @@ public final class MachineUpgradeState {
 
     // ---- Saving -------------------------------------------------------------------------------------------------
 
-    public void write(CompoundTag compound) {
+    public void write(CompoundTag compound, HolderLookup.Provider registries) {
         if (entries.isEmpty())
             return;
         ListTag list = new ListTag();
@@ -263,6 +309,9 @@ public final class MachineUpgradeState {
             CompoundTag tag = new CompoundTag();
             tag.putString("id", BuiltInRegistries.ITEM.getKey(entry.item).toString());
             tag.putByte("face", (byte) entry.face.get3DDataValue());
+            // Only a stack with components (a bound Ender crystal) is saved whole.
+            if (!entry.stack.getComponentsPatch().isEmpty())
+                tag.put("stack", entry.stack.save(registries));
             list.add(tag);
         }
         compound.put("Upgrades", list);
@@ -279,8 +328,14 @@ public final class MachineUpgradeState {
             CompoundTag tag = (CompoundTag) raw;
             ResourceLocation id = ResourceLocation.tryParse(tag.getString("id"));
             Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
-            if (item instanceof MachineUpgradeItem upgrade)
-                entries.add(new Entry(upgrade, Direction.from3DDataValue(tag.getByte("face"))));
+            if (item instanceof MachineUpgradeItem upgrade) {
+                ItemStack stack = new ItemStack(upgrade);
+                if (tag.contains("stack", Tag.TAG_COMPOUND))
+                    stack = ItemStack.parseOptional(registries, tag.getCompound("stack"));
+                if (stack.isEmpty() || stack.getItem() != upgrade)
+                    stack = new ItemStack(upgrade);
+                entries.add(new Entry(upgrade, Direction.from3DDataValue(tag.getByte("face")), stack));
+            }
         }
         recompute();
         flywheelCharge = compound.getInt("FlywheelCharge");
@@ -305,6 +360,7 @@ public final class MachineUpgradeState {
                     : "createevenmorerecipes.upgrade.goggles.loader", item.pushPerPulse(), MachineUpgradeItem.PULL_PER_PULSE,
                     entry.face.getName());
                 case FLYWHEEL -> Component.translatable("createevenmorerecipes.upgrade.goggles.flywheel", flywheelPercent());
+                case CRYSTAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.crystal", item.getDescription());
             };
             tooltip.add(Component.literal("    ").append(item.getDescription().copy().withStyle(ChatFormatting.AQUA))
                 .append(Component.literal(": ").withStyle(ChatFormatting.DARK_GRAY))

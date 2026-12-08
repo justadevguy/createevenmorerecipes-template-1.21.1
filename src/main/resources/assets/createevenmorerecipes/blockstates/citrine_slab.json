@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/citrine_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/citrine_block"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/citrine_slab_top"
+    }
+  }
+}
