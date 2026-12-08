@@ -33,7 +33,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Feeding Trough. 9 slots that only take breeding food (see {@link AnimalFood}). Every {@value #INTERVAL} ticks, adult
+ * The Feeding Trough. 9 slots that only take breeding food (the `feeding_trough_food` item tag, see {@link AnimalFood}). Every {@value #INTERVAL} ticks, adult
  * animals within {@value #RANGE} blocks that are not in love and can fall in love, and whose food is in the trough, are put
  * in love (one item each) while fewer than the cap (scroll value 2 to 32, default 12) animals of their type stand within
  * {@value #COUNT_RANGE} blocks. One box query around the trough's global position (so it works on a Sable sub-level).
