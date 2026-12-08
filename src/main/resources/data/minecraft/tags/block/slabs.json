@@ -59,6 +59,23 @@
     "createevenmorerecipes:prismatic_quartz_tile_slab",
     "createevenmorerecipes:rose_quartz_slab",
     "createevenmorerecipes:rose_quartz_brick_slab",
-    "createevenmorerecipes:salt_brick_slab"
+    "createevenmorerecipes:salt_brick_slab",
+    "createevenmorerecipes:white_poured_concrete_slab",
+    "createevenmorerecipes:orange_poured_concrete_slab",
+    "createevenmorerecipes:magenta_poured_concrete_slab",
+    "createevenmorerecipes:light_blue_poured_concrete_slab",
+    "createevenmorerecipes:yellow_poured_concrete_slab",
+    "createevenmorerecipes:lime_poured_concrete_slab",
+    "createevenmorerecipes:pink_poured_concrete_slab",
+    "createevenmorerecipes:gray_poured_concrete_slab",
+    "createevenmorerecipes:light_gray_poured_concrete_slab",
+    "createevenmorerecipes:cyan_poured_concrete_slab",
+    "createevenmorerecipes:purple_poured_concrete_slab",
+    "createevenmorerecipes:blue_poured_concrete_slab",
+    "createevenmorerecipes:brown_poured_concrete_slab",
+    "createevenmorerecipes:green_poured_concrete_slab",
+    "createevenmorerecipes:red_poured_concrete_slab",
+    "createevenmorerecipes:black_poured_concrete_slab",
+    "createevenmorerecipes:reinforced_concrete_slab"
   ]
 }

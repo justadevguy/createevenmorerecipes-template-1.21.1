@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:poured_concrete"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:concrete_barrier"
+  }
+}

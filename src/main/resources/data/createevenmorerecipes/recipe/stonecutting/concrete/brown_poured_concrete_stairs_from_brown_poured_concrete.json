@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:brown_poured_concrete"
+  },
+  "result": {
+    "id": "createevenmorerecipes:brown_poured_concrete_stairs",
+    "count": 1
+  }
+}

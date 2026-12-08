@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/concrete/purple_poured_concrete",
+    "top": "createevenmorerecipes:block/concrete/purple_poured_concrete",
+    "side": "createevenmorerecipes:block/concrete/purple_poured_concrete"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:light_blue_poured_concrete"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:light_blue_poured_concrete_wall"
+  }
+}
