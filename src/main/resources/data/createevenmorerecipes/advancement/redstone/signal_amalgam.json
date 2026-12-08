@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:signal_amalgam"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.redstone.signal_amalgam.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.redstone.signal_amalgam.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:redstone/mercury_still",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:signal_amalgam"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

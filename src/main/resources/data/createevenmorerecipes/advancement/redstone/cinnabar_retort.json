@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cinnabar_retort"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.redstone.cinnabar_retort.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.redstone.cinnabar_retort.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:redstone/purified_cinnabar",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cinnabar_retort"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
