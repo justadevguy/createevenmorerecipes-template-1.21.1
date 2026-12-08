@@ -2,6 +2,7 @@
 
 A very long processing line that makes **renewable redstone** from red rock, spread over the whole progression (Frontier -> Thermal -> Foundry -> Industry -> Kinetic). It is a **ladder**: every intermediate on the ladder can be cashed out into redstone, and each step further up pays more per grit, so a player can stop at any tier. Package `redstone/` (holder `RedstoneSynthesis`, client `redstone/client/RedstoneSynthesisClient`). Advancement root `redstone/root`. Item tag `createevenmorerecipes:redstone_synthesis_items` (obtain any = root). Keep this file up to date when changing the system.
 
+R12b (built): Ponder scenes of the Steel group (Amalgamator, Charge Infuser, Stabilizing Bath), see "Ponder (R12b)" at the end. Not checked by eye.
 Status: spec written. R0 (foundation) built. R2 (built): the Mercury Still, see the section below.
 
 R13 (built): 15 advancements in `advancement/redstone/` (under `redstone/root`): vermilion, fine_vermilion, purified_cinnabar, cinnabar_retort, sulfur, mercury_still, signal_amalgam, seed_crystal, raw_crystal, charged, supercharged, stabilized (goal), long_road (challenge), red_alloy, capacitor_bank. Lang keys under `advancements.createevenmorerecipes.redstone.<name>.*` (30 keys, one block after the root keys).
@@ -266,3 +267,11 @@ Numbers: `LAYOUT = new MachineLayout(4, 4, 2000, 0, 0, 1, 0)` = 4 input slots, 4
 Recipe (crafting, hand-written): `recipe/crafting/redstone/machines/amalgamator.json` (steel casing, steel plates, Whisk, Fluid Tanks, Thermal Mechanism). Assets: `python3 tools/redstone/gen_amalgamator.py` writes `textures/block/amalgamator/{window,silver}.png` (the body reuses `steel_casing`), `models/block/amalgamator/{block,stirrer,item}.json` (body is cutout), blockstate, item model and loot table; a rerun leaves `git status` clean. Lang: one block at the end of `en_us.json`. Tags: `mineable/pickaxe`, last entry of `redstone_synthesis_items`.
 
 Testing: a temporary game test (deleted again, passed): 1000 mB Refined Quicksilver through the side fluid handler (water refused), 2 Glowstone Dust + 1 Sulfur through the side item handler (dirt refused), a Creative Motor above facing down; 5 Signal Amalgam appear in the below handler, the tank is empty, the top has no handlers. Not looked at in a client: the vat and stirrer models and the window texture.
+
+## Ponder (R12b, built; not checked by eye)
+
+Group class `redstone/ponder/scenes/SteelScenes` (helpers in `SteelSceneKit`, no text), structures from `tools/ponder/redstone_steel.py` (`ponder/redstone/{amalgamator,charge_infuser,stabilizing_bath}.nbt`), tagged `REDSTONE_SYNTHESIS`. Each scene is registered on the base, `compressed_`, `parallel_` and `routed_` ids of its machine.
+
+- `redstone/amalgamator` "Mixing Signal Amalgam": shaft from above (8 SU/RPM), Refined Quicksilver piped in (1,000 mB), 2 Glowstone Dust + Sulfur by funnel, 160 ticks at 32 RPM (320 at 16), 5 Signal Amalgam out below by chute, oil speeds (x1.25 / x1.5 / x2).
+- `redstone/charge_infuser` "Charging Lattices": shaft through the side (32 SU/RPM), Too slow below 128 RPM (shown at 32), 200 ticks at 128 RPM and 100 at 256, comparator + lamp for progress, Charged Lattice out, then the Storm Collector (400 charge) for the Supercharged Lattice.
+- `redstone/stabilizing_bath` "Sealing the Charge": Refined Quicksilver and Coolant piped in, Supercharged Lattice dipped (waits with Coolant missing), 200 ticks, 100 mB of each, Stabilized Lattice and 100 mB Spent Quicksilver out, back to a heated Mercury Still (1,000 -> 900 mB).
