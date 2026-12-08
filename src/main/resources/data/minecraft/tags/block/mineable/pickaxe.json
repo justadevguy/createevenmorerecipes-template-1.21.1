@@ -483,6 +483,7 @@
     "createevenmorerecipes:capacitor_bank",
     "createevenmorerecipes:signal_amplifier",
     "createevenmorerecipes:stabilizing_bath",
-    "createevenmorerecipes:mercury_still"
+    "createevenmorerecipes:mercury_still",
+    "createevenmorerecipes:amalgamator"
   ]
 }
