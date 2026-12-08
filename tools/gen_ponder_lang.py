@@ -35,6 +35,7 @@ PONDERS = [
     (JAVA / "frontier/ponder", "FrontierPonderTags.java"),
     (JAVA / "infrastructure/ponder", "InfrastructurePonderTags.java"),
     (JAVA / "lubrication/ponder", "LubricationPonderTags.java"),
+    (JAVA / "redstone/ponder", "RedstonePonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
