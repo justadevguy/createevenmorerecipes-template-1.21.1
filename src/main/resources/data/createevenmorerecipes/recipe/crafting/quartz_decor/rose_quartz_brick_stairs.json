@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:rose_quartz_bricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:rose_quartz_brick_stairs"
+  }
+}

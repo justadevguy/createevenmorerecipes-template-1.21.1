@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:polished_ember_quartz"
+  },
+  "result": {
+    "id": "createevenmorerecipes:small_ember_quartz_tiles",
+    "count": 1
+  }
+}

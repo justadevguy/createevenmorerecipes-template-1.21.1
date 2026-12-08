@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:citrine_tiles"
+  },
+  "result": {
+    "id": "createevenmorerecipes:small_citrine_tiles",
+    "count": 1
+  }
+}

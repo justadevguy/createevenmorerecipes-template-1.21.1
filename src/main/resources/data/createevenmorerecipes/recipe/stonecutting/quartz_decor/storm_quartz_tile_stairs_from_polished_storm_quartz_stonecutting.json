@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:polished_storm_quartz"
+  },
+  "result": {
+    "id": "createevenmorerecipes:storm_quartz_tile_stairs",
+    "count": 1
+  }
+}

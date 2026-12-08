@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:verdant_quartz_block"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:verdant_quartz_stairs"
+  }
+}

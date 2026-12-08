@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:black_onyx_block"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:black_onyx_stairs"
+  }
+}

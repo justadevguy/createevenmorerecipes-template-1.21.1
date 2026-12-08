@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:frost_quartz_tiles"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:frost_quartz_tile_stairs"
+  }
+}

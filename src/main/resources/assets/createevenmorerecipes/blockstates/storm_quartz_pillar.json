@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/storm_quartz_pillar"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/storm_quartz_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/storm_quartz_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

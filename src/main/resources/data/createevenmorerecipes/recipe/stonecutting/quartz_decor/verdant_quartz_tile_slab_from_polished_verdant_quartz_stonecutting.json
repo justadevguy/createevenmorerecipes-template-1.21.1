@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:polished_verdant_quartz"
+  },
+  "result": {
+    "id": "createevenmorerecipes:verdant_quartz_tile_slab",
+    "count": 2
+  }
+}

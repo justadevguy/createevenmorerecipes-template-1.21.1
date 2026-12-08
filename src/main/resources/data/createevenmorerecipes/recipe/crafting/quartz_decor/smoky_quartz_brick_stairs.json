@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:smoky_quartz_bricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:smoky_quartz_brick_stairs"
+  }
+}
