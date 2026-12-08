@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:settling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crude_oil",
+      "amount": 900
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 100
+    }
+  ],
+  "processing_time": 600
+}

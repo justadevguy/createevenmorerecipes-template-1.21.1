@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_chiseled_copper"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:pickling_acids",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:chiseled_copper"
+    }
+  ],
+  "processing_time": 40
+}

@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronBJEI;
 import com.more_recipes.even_more_recipes.compat.jei.fluids.SteelBJEI;
+import com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeBJEI;
 
 /** JEI info pages of the Fluid Expansion: one per fluid, on its bucket (gases: on the fluid itself). */
 final class FluidExpansionJEI {
