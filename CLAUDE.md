@@ -132,6 +132,7 @@ These hold everywhere, whether or not you read a guide:
   - Quartz Q14 Dispatch Core: `python3 tools/quartz/gen_dispatch_core.py` writes its texture (the Network Monitor's recoloured to the Prismatic ramp), models, blockstate and loot table; a rerun leaves `git status` clean.
   - Quartz Q9 Ender: `python3 tools/quartz/gen_ender_blocks.py` writes the Ender Lens and Ender Amplifier textures and item models and the Ender Receptacle and Ender Relay textures, models, blockstates, item models and loot tables; a rerun leaves `git status` clean.
   - Fluid Expansion F0d: `python3 tools/fluids/gen_item_textures.py` writes the textures and item models of the shared Fluid Expansion items and the Salt Crust block's assets and loot table; a rerun leaves `git status` clean.
+  - Fluid Expansion F1b: `python3 tools/fluids/gen_f1_blocks.py` writes the Pipe Heater's and Cold Plate's textures (`textures/block/{pipe_heater,cold_plate}/`), models, blockstates, item models and loot tables; a rerun leaves `git status` clean.
   - Nozzle vent textures (`textures/block/{extension,pressurized}_nozzle/vent_{open,closed}.png`): `tools/gen_nozzle_textures.py`.
   - Fluid Expansion F0: `python3 tools/fluids/gen_fluid_textures.py` writes the oily / gas / cryo fluid textures, the 45 bucket textures and item models, and the 8 fluid blocks' blockstates and models; a rerun leaves `git status` clean.
   - Ponder structures (`assets/createevenmorerecipes/ponder/*.nbt`): `tools/gen_ponder_structures.py`; Ponder lang keys: `tools/gen_ponder_lang.py`.

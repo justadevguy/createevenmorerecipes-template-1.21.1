@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "cold=none": {
+      "model": "createevenmorerecipes:block/cold_plate/none"
+    },
+    "cold=chilled": {
+      "model": "createevenmorerecipes:block/cold_plate/chilled"
+    },
+    "cold=frozen": {
+      "model": "createevenmorerecipes:block/cold_plate/frozen"
+    },
+    "cold=cryogenic": {
+      "model": "createevenmorerecipes:block/cold_plate/cryogenic"
+    }
+  }
+}
