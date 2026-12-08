@@ -45,6 +45,7 @@
     "createevenmorerecipes:red_alloy_wire",
     "createevenmorerecipes:mercury_tilt_switch",
     "createevenmorerecipes:capacitor_bank",
-    "createevenmorerecipes:signal_amplifier"
+    "createevenmorerecipes:signal_amplifier",
+    "createevenmorerecipes:stabilizing_bath"
   ]
 }

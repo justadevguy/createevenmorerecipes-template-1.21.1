@@ -481,6 +481,7 @@
     "createevenmorerecipes:charged_redstone_lamp_steel",
     "createevenmorerecipes:mercury_tilt_switch",
     "createevenmorerecipes:capacitor_bank",
-    "createevenmorerecipes:signal_amplifier"
+    "createevenmorerecipes:signal_amplifier",
+    "createevenmorerecipes:stabilizing_bath"
   ]
 }
