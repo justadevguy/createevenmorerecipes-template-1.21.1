@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CHC",
+    "CTC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/cast_iron"
+    },
+    "H": {
+      "item": "minecraft:chest"
+    },
+    "T": {
+      "item": "minecraft:tripwire_hook"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:strongbox"
+  }
+}

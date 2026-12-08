@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/millworks/light_blue_shipping_container_top",
+    "front": "createevenmorerecipes:block/millworks/light_blue_shipping_container_front",
+    "side": "createevenmorerecipes:block/millworks/light_blue_shipping_container_side"
+  }
+}

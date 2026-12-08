@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/pallet_rack"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/pallet_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/pallet_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/pallet_rack",
+      "y": 270
+    }
+  }
+}

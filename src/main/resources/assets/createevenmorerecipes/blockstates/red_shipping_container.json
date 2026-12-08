@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/red_shipping_container"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/red_shipping_container",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/red_shipping_container",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/red_shipping_container",
+      "y": 270
+    }
+  }
+}
