@@ -2,6 +2,7 @@
 
 A very long processing line that makes **renewable redstone** from red rock, spread over the whole progression (Frontier -> Thermal -> Foundry -> Industry -> Kinetic). It is a **ladder**: every intermediate on the ladder can be cashed out into redstone, and each step further up pays more per grit, so a player can stop at any tier. Package `redstone/` (holder `RedstoneSynthesis`, client `redstone/client/RedstoneSynthesisClient`). Advancement root `redstone/root`. Item tag `createevenmorerecipes:redstone_synthesis_items` (obtain any = root). Keep this file up to date when changing the system.
 
+R12a (built): Ponder scenes for the Cinnabar Retort and Mercury Still, see "Ponder" below.
 Status: spec written. R0 (foundation) built. R2 (built): the Mercury Still, see the section below.
 
 R13 (built): 15 advancements in `advancement/redstone/` (under `redstone/root`): vermilion, fine_vermilion, purified_cinnabar, cinnabar_retort, sulfur, mercury_still, signal_amalgam, seed_crystal, raw_crystal, charged, supercharged, stabilized (goal), long_road (challenge), red_alloy, capacitor_bank. Lang keys under `advancements.createevenmorerecipes.redstone.<name>.*` (30 keys, one block after the root keys).
@@ -260,3 +261,11 @@ Numbers: `LAYOUT = new MachineLayout(4, 4, 2000, 0, 0, 1, 0)` = 4 input slots, 4
 Recipe (crafting, hand-written): `recipe/crafting/redstone/machines/amalgamator.json` (steel casing, steel plates, Whisk, Fluid Tanks, Thermal Mechanism). Assets: `python3 tools/redstone/gen_amalgamator.py` writes `textures/block/amalgamator/{window,silver}.png` (the body reuses `steel_casing`), `models/block/amalgamator/{block,stirrer,item}.json` (body is cutout), blockstate, item model and loot table; a rerun leaves `git status` clean. Lang: one block at the end of `en_us.json`. Tags: `mineable/pickaxe`, last entry of `redstone_synthesis_items`.
 
 Testing: a temporary game test (deleted again, passed): 1000 mB Refined Quicksilver through the side fluid handler (water refused), 2 Glowstone Dust + 1 Sulfur through the side item handler (dirt refused), a Creative Motor above facing down; 5 Signal Amalgam appear in the below handler, the tank is empty, the top has no handlers. Not looked at in a client: the vat and stirrer models and the window texture.
+
+## Ponder (R12)
+
+### R12a (built, scenes not checked in a client): `redstone/ponder/scenes/HeatScenes` + package-private `HeatSceneKit`
+Structures from `tools/ponder/redstone_heat.py` (`ponder/redstone/<name>.nbt`); text inline in `HeatScenes` (read by `tools/gen_ponder_lang.py`). Every scene is tagged `REDSTONE_SYNTHESIS` and registered on all four tier ids of its machine (ids of tiers that do not exist yet are harmless). `HeatSceneKit` scripts the machines (Ponder runs no server logic): Retort slots / tank / temperature / progress through public fields and `clientData`, Still tanks and flags the same way, the Hot Blast Stove like the Foundry kit.
+- `redstone/cinnabar_retort` "Roasting Cinnabar" (retort, tiers, Purified Cinnabar): 5 Purified Cinnabar + Coke; 600 C with no air (too cold, 800 needed); Pyrometer on top (Warm band); a Bellows brings 950 C (Hot); a Hot Blast Stove 1150 C and x1.5 (133 ticks instead of 200); 1000 mB Quicksilver in the 4000 mB tank + Sulfur in the output slots; a wall Lever (redstone signal) stops it lighting a new Coke.
+- `redstone/mercury_still` "Refining Quicksilver" (still, tiers, Refined Quicksilver): the Still on a Blaze Burner, piped Quicksilver in (2000 mB tanks), 200 ticks to 1000 mB Refined, Seething x1.5, Spent Quicksilver -> 900 mB Refined in 300 ticks.
+- `redstone/heat_tiers` "Retort and Still Tiers" (all eight tier ids): base blocks in the structure, text only: Compressed x2 and 4 runs, Parallel three in a row sharing the master's temperature / burner. Re-check the text against R11 when it lands.
