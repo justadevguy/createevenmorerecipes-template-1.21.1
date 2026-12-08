@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "TXT",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "X": {
+      "item": "create:mechanical_mixer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:chemical_reactor"
+  }
+}

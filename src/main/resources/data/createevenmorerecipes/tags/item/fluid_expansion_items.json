@@ -35,6 +35,8 @@
     "createevenmorerecipes:cider_bottle",
     "createevenmorerecipes:mead_bottle",
     "createevenmorerecipes:apple_brandy",
-    "createevenmorerecipes:salt_crust"
+    "createevenmorerecipes:salt_crust",
+    "createevenmorerecipes:chemical_reactor",
+    "createevenmorerecipes:electrolyzer"
   ]
 }

@@ -813,6 +813,8 @@
     "createevenmorerecipes:mud_pump",
     "createevenmorerecipes:pyrolysis_retort",
     "createevenmorerecipes:sulfur_burner",
-    "createevenmorerecipes:flue_gas_scrubber"
+    "createevenmorerecipes:flue_gas_scrubber",
+    "createevenmorerecipes:chemical_reactor",
+    "createevenmorerecipes:electrolyzer"
   ]
 }

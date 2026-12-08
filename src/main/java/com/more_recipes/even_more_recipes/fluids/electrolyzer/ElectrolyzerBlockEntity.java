@@ -1,0 +1,126 @@
+package com.more_recipes.even_more_recipes.fluids.electrolyzer;
+
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
+import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * The Electrolyzer: splits one fluid into up to three (Purified Brine into Chlorine, Crude Hydrogen and Lye; Distilled
+ * Water into Crude Hydrogen and Oxygen). A Workshop machine with an 8000 mB input tank, three 4000 mB output tanks and
+ * one electrode slot: it only runs with a Copper Electrode in it, which takes 1 damage per run. Needs {@value #MIN_RPM}
+ * RPM and 32 SU per RPM; a recipe's {@code processing_time} is its length at 64 RPM (the base's 16 RPM reference is
+ * scaled by 4).
+ */
+public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<ElectrolyzingRecipe> {
+
+    public static final int MIN_RPM = 64;
+    /** Stress per RPM. */
+    public static final double STRESS_IMPACT = 32;
+    /** One electrode slot (input slot 0), no item outputs. */
+    public static final MachineLayout LAYOUT = MachineLayout.items(1, 0).withInputTank(8000).withOutputTanks(3, 4000)
+        .withMinRpm(MIN_RPM);
+    public static final MachineLayout COMPRESSED_LAYOUT = LAYOUT.compressed();
+    /** The base reference speed is 16 RPM, recipe times are at 64 RPM. */
+    private static final int TIME_SCALE = MIN_RPM / (int) REFERENCE_RPM;
+
+    public ElectrolyzerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+        super(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
+    }
+
+    @Override
+    protected IRecipeTypeInfo recipeTypeInfo() {
+        return Electrolyzers.ELECTROLYZING;
+    }
+
+    /** A recipe whose fluid is in the tank, and a Copper Electrode in the electrode slot. */
+    @Override
+    protected boolean matches(ElectrolyzingRecipe recipe) {
+        return hasElectrode() && super.matches(recipe);
+    }
+
+    /** One run's fluid, then 1 damage to the electrode (it breaks at full wear). */
+    @Override
+    protected List<ItemStack> consume(ElectrolyzingRecipe recipe) {
+        List<ItemStack> remainders = super.consume(recipe);
+        ItemStack electrode = inputInv.getStackInSlot(0);
+        int damage = electrode.getDamageValue() + 1;
+        if (damage >= electrode.getMaxDamage())
+            inputInv.setStackInSlot(0, ItemStack.EMPTY);
+        else {
+            ItemStack worn = electrode.copy();
+            worn.setDamageValue(damage);
+            inputInv.setStackInSlot(0, worn);
+        }
+        return remainders;
+    }
+
+    public boolean hasElectrode() {
+        return inputInv.getStackInSlot(0).is(ExpansionItems.COPPER_ELECTRODE.get());
+    }
+
+    /** Only the electrode goes into the one input slot. */
+    @Override
+    protected boolean canInsert(int slot, ItemStack stack) {
+        return stack.is(ExpansionItems.COPPER_ELECTRODE.get());
+    }
+
+    @Override
+    protected int inputSlotLimit(int slot) {
+        return 1;
+    }
+
+    @Override
+    protected int processingTime(ElectrolyzingRecipe recipe) {
+        return super.processingTime(recipe) * TIME_SCALE;
+    }
+
+    /**
+     * HOOK for the Cold Plate (Fluid Expansion F1/F9): speed factor from a Chilled plate under or beside the machine.
+     * 1.0 for now; Opus wires +50% (1.5) later.
+     */
+    protected float coldBoost() {
+        return 1.0f;
+    }
+
+    @Override
+    protected float speedMultiplier() {
+        return super.speedMultiplier() * coldBoost();
+    }
+
+    /** The electrode is missing while there is fluid to split. */
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        boolean shown = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        ItemStack electrode = inputInv.getStackInSlot(0);
+        tooltip.add(Component.literal("    ").append(electrode.isEmpty()
+            ? Component.translatable("createevenmorerecipes.electrolyzer.no_electrode").withStyle(ChatFormatting.RED)
+            : Component.translatable("createevenmorerecipes.electrolyzer.electrode", electrode.getHoverName(),
+                electrode.getMaxDamage() - electrode.getDamageValue(), electrode.getMaxDamage())
+                .withStyle(ChatFormatting.GRAY)));
+        return shown;
+    }
+
+    /** Bubbles rising from the cell while it runs. */
+    @Override
+    protected void clientTick() {
+        if (clientState() != State.RUNNING || level == null)
+            return;
+        RandomSource random = level.random;
+        if (random.nextInt(3) != 0)
+            return;
+        level.addParticle(ParticleTypes.BUBBLE, worldPosition.getX() + 0.3 + random.nextDouble() * 0.4,
+            worldPosition.getY() + 0.75, worldPosition.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.04, 0);
+    }
+}

@@ -39,6 +39,7 @@ The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechani
 - The **Extruder** (Fabrication, Bronze tier): shafts, rods, pipes, nails and chains at about 2x crafting. It needs a Heated burner below it, and Plant Oil or Gear Oil lubricates it.
 - The **Coil Winder** (Hardware, Bronze tier: Thermal Mechanism, Copper Casing, Bronze Gears and Bushings): wire and springs at 2x. Its Compressed tier takes Steel; the Parallel Coil Winder (three Coil Winders + a Parallel Mechanism) and the Routed one follow the Parallel and Logistics Mechanisms (stage 3).
 - Cast Iron (Stage 2.5), then Steel, and later the Blazesteel gate.
+- The **Chemical Mechanism** (Fluid Expansion F5a, built on a Thermal Mechanism with a Rubber Gasket, Steel Bolt, Glass Pane and Cast Iron Flange; no Plastic or PVC) gates the Steel chemistry machines: the **Chemical Reactor** (acids, soda ash, dry hydrogen, sulfur, formaldehyde, phenol, synthetic lubricant, smokeless powder) and the **Electrolyzer** (Purified Brine and Distilled Water into chlorine, hydrogen, lye and oxygen).
 
 Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the Extreme Blaze Burner and the Steel Canister each contain one. The rule is in `guide/systems/thermal.md`.
 

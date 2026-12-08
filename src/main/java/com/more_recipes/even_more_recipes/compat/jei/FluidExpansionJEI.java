@@ -4,6 +4,11 @@ import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks;
 
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.compat.jei.fluids.SteelAJEI;
+import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
+
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
@@ -23,6 +28,13 @@ final class FluidExpansionJEI {
     static void register(IRecipeRegistration registration) {
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
+    /** Categories of the stage classes under {@code compat/jei/fluids/}. */
+    static void addCategories(List<CreateRecipeCategory<?>> categories) {
+        SteelAJEI.addCategories(categories);
+    }
+
+    static void register(IRecipeRegistration registration) {
+        SteelAJEI.register(registration);
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             Component text = Component.translatable(KEY + fluid.id());
             if (fluid.bucket() != null)

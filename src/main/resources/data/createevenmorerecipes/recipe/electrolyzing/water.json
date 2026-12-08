@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:electrolyzing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:distilled_water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:crude_hydrogen",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:oxygen",
+      "amount": 500
+    }
+  ]
+}
