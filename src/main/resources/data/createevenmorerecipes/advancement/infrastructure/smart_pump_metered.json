@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:smart_mechanical_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smart_pump_metered.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smart_pump_metered.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/smart_pump",
+  "criteria": {
+    "smart_pump_metered": {
+      "trigger": "createevenmorerecipes:smart_pump_metered"
+    }
+  },
+  "requirements": [
+    [
+      "smart_pump_metered"
+    ]
+  ]
+}

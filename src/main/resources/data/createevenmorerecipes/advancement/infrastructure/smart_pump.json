@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:smart_mechanical_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smart_pump.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.infrastructure.smart_pump.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:infrastructure/root",
+  "criteria": {
+    "smart_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:smart_mechanical_pumps"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "smart_pump"
+    ]
+  ]
+}
