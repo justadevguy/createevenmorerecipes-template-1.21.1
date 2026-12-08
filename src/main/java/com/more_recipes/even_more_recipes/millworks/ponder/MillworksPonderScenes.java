@@ -20,6 +20,7 @@ public final class MillworksPonderScenes {
         // P1 Steam, gas, kitchen, mills, water
 
         // P2 Logistics, railway, kinetics, instruments
+        com.more_recipes.even_more_recipes.millworks.ponder.scenes.MillworksLogisticsScenes.register(helper);
 
     }
 }
