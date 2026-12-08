@@ -4,7 +4,7 @@
 Usage (from the repo root, needs Pillow): python3 tools/fluids/gen_item_textures.py
 
 Owns (all under src/main/resources/):
-  assets/createevenmorerecipes/textures/item/fluid_expansion/<id>.png: 16x16 textures of the 36 shared Fluid
+  assets/createevenmorerecipes/textures/item/fluid_expansion/<id>.png: 16x16 textures of the 39 shared Fluid
       Expansion items (not the buckets: gen_fluid_textures.py), each a vanilla / Create / mod texture recoloured
       through a ramp, then lightly edited (speckles, rings, cones)
   assets/createevenmorerecipes/models/item/<id>.json: their item/generated models
@@ -172,6 +172,67 @@ def bottle(key, rp, noise=6):
     return item(key, mc("honey_bottle"), rp, noise)
 
 
+def pipe_patch():
+    rows = [
+        "................",
+        ".KKKKKKKKKKKKKK.",
+        ".KbbbbbbbbbbbbK.",
+        ".KbPPPPPPPPPPbK.",
+        ".KbPrPPPPPPrPbK.",
+        ".KbPPppppppPPbK.",
+        ".KbPPppppppPPbK.",
+        ".KbPPppppppPPbK.",
+        ".KbPPppppppPPbK.",
+        ".KbPPppppppPPbK.",
+        ".KbPPppppppPPbK.",
+        ".KbPrPPPPPPrPbK.",
+        ".KbPPPPPPPPPPbK.",
+        ".KbbbbbbbbbbbbK.",
+        ".KKKKKKKKKKKKKK.",
+        "................",
+    ]
+    pal = {"K": "050506", "b": "1C1C20", "P": "9AA0A6", "p": "AEB4BA", "r": "4A4E54"}
+    return shade(draw(rows, pal), "pipe_patch", 6)
+
+
+def corroded_pipe():
+    rows = [
+        "................",
+        "............KK..",
+        "...........KcoK.",
+        "..........KcooK.",
+        ".........KcooK..",
+        "........KcoGoK..",
+        ".......KcooHK...",
+        "......KcooGoK...",
+        ".....KcoooKK....",
+        "....KcoGooK.....",
+        "...KcooooK......",
+        "..KcoGooK.......",
+        ".KcooooK........",
+        ".KooGoK.........",
+        "..KKK...........",
+        "................",
+    ]
+    pal = {"K": "2A1608", "c": "D07A44", "o": "9A5A2C", "G": "3E9A7C", "H": "000000"}
+    img = draw(rows, pal)
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if px[x, y] == (0, 0, 0, 255):
+                px[x, y] = (0, 0, 0, 0)  # the hole
+    img = shade(img, "corroded_pipe", 14)
+    return speckle(img, "corroded_pipe_rust", "6A3A18", 8)
+
+
+def corroded_tank_plate():
+    img = recolour(create_texture("item/iron_sheet"), ramp("3A1A0A", "8A4A22", "C07A3C"))
+    img = shade(img, "corroded_tank_plate", 22)
+    img = speckle(img, "ctp_dark", "2A1206", 18)
+    img = speckle(img, "ctp_green", "4A8A6A", 6)
+    return speckle(img, "ctp_orange", "D88A44", 8)
+
+
 def make_items():
     sugar, slime, nugget = mc("sugar"), mc("slime_ball"), mc("iron_nugget")
     gp, flint, charc = mc("gunpowder"), mc("flint"), mc("charcoal")
@@ -220,6 +281,9 @@ def make_items():
     I["zeolite_catalyst"] = item("zeolite_catalyst", clay, ramp("78A078", "A8D0A0", "D4F0CC"), 5, ("F4FFF0", 6))
     I["copper_electrode"] = electrode()
     I["ceramic_nozzle"] = nozzle()
+    I["pipe_patch"] = pipe_patch()
+    I["corroded_pipe"] = corroded_pipe()
+    I["corroded_tank_plate"] = corroded_tank_plate()
     I["butter"] = item("butter", mc("gold_ingot"), ramp("C8A838", "F4DC70", "FFF6B0"), 4)
     I["maple_syrup_bottle"] = bottle("maple_syrup_bottle", ramp("3A1604", "8A3C0A", "D07418"))
     I["cider_bottle"] = bottle("cider_bottle", ramp("7A4E0C", "D09A26", "F4D060"))
