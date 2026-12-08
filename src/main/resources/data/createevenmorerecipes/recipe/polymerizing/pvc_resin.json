@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethylene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pvc_resin",
+      "count": 2
+    }
+  ]
+}

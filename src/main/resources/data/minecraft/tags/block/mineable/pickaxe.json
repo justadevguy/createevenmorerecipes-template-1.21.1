@@ -798,6 +798,13 @@
     "createevenmorerecipes:onyx_ward",
     "createevenmorerecipes:null_field_generator",
     "createevenmorerecipes:ender_receptacle",
-    "createevenmorerecipes:ender_relay"
+    "createevenmorerecipes:ender_relay",
+    "createevenmorerecipes:hydrotreater",
+    "createevenmorerecipes:steam_cracker",
+    "createevenmorerecipes:polymerizer",
+    "createevenmorerecipes:prilling_tower",
+    "createevenmorerecipes:prilling_tower_segment",
+    "createevenmorerecipes:cooling_tower",
+    "createevenmorerecipes:cooling_tower_segment"
   ]
 }
