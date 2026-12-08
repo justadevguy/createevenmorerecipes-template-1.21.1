@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/citrine_lamp"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/citrine_lamp_on"
+    }
+  }
+}

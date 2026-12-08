@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/black_onyx_tile_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/black_onyx_tiles"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/black_onyx_tile_slab_top"
+    }
+  }
+}

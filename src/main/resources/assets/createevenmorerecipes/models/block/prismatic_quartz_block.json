@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/quartz_decor/prismatic_quartz_top",
+    "side": "createevenmorerecipes:block/quartz_decor/prismatic_quartz_side"
+  }
+}

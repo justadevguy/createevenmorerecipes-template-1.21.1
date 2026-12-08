@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:citrine_bricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:citrine_brick_stairs"
+  }
+}

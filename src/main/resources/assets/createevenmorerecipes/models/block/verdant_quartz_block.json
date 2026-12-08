@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/quartz_decor/verdant_quartz_top",
+    "side": "createevenmorerecipes:block/quartz_decor/verdant_quartz_side"
+  }
+}

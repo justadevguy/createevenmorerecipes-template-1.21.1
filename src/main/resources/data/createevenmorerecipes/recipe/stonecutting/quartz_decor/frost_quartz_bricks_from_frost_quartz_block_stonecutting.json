@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:frost_quartz_block"
+  },
+  "result": {
+    "id": "createevenmorerecipes:frost_quartz_bricks",
+    "count": 1
+  }
+}

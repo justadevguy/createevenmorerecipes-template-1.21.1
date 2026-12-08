@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:prismatic_quartz_block"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:prismatic_quartz_pillar"
+  }
+}

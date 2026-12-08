@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/quartz_decor/prismatic_quartz_bricks",
+    "top": "createevenmorerecipes:block/quartz_decor/prismatic_quartz_bricks",
+    "side": "createevenmorerecipes:block/quartz_decor/prismatic_quartz_bricks"
+  }
+}
