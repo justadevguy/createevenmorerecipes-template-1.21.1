@@ -621,6 +621,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.init();
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.register(modEventBus);
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.init();
+        com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.init();
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -708,6 +709,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.commonSetup();
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.commonSetup();
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.commonSetup();
@@ -764,6 +766,7 @@ public class CreateEvenMoreRecipes {
         Lubrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -833,6 +836,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

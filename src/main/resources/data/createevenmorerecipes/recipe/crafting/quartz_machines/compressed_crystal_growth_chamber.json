@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:crystal_growth_chamber"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    },
+    "B": {
+      "tag": "c:bolts/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_crystal_growth_chamber"
+  }
+}
