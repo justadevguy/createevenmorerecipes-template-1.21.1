@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSF",
+    "GLG",
+    "FGF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:firebrick"
+    },
+    "S": {
+      "item": "createevenmorerecipes:flawless_smoky_quartz"
+    },
+    "G": {
+      "item": "createevenmorerecipes:grown_smoky_quartz"
+    },
+    "L": {
+      "item": "createevenmorerecipes:refractory_lining"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:quartz_refractory_lining",
+    "count": 1
+  }
+}
