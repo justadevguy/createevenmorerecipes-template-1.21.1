@@ -17,6 +17,7 @@
     "BearingContraptionSteelSailMixin",
     "BeltDeployerCallbacksMixin",
     "BlazeBurnerBlockEntityInvoker",
+    "BlazeBurnerEmberLiningMixin",
     "BlazeBurnerFuelAccessor",
     "BlockEntityConfigurationPacketMixin",
     "BlockMovementChecksSteelBearingMixin",
