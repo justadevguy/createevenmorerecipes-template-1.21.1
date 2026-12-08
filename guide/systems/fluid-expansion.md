@@ -6,6 +6,7 @@ Status: spec written, nothing built.
 F0b (built): `tools/fluids/gen_fluid_textures.py` writes the oily / gas / cryo fluid textures, 45 bucket textures + item models, and the 8 placeable fluids' blockstates + particle-only models; `check_assets.py` skips item/loot for the 8 fluid blocks (`FLUID_BLOCKS`).
 
 F0c (built): lang block (177 keys) for fluids, buckets, fluid blocks, acid death message and JEI info.
+F0a (built): package `fluids/`: `FluidExpansion` (holder, hooked in the mod constructor, commonSetup, capabilities, creative tab), `ExpansionFluids` (61 fluids from spec strings; `ExpansionFluid` record with Kind/Flag), `SealedBucketItem` (tank-only buckets; plain `BucketItem` for the 8 placeable ones), `ExpansionLiquidBlock` (placeable effects, scheduled setting/boil-off, fluid interactions), `mechanics/FluidHazards`, `client/FluidExpansionClient`, `compat/jei/FluidExpansionJEI`; fluid tags, `fluid_expansion_buckets` item tag, `acid` damage type. NeoForge only auto-registers `FluidBucketWrapper` for exact `BucketItem`, so we register it for the sealed buckets.
 
 ## Rules (on top of CLAUDE.md "Rules that cross systems")
 
