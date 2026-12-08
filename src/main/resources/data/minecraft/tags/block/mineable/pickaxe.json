@@ -651,6 +651,8 @@
     "createevenmorerecipes:rose_quartz_brick_wall",
     "createevenmorerecipes:prism_lamp",
     "createevenmorerecipes:heliostat",
-    "createevenmorerecipes:solar_receiver"
+    "createevenmorerecipes:solar_receiver",
+    "createevenmorerecipes:heat_sight_glass",
+    "createevenmorerecipes:thermocouple"
   ]
 }

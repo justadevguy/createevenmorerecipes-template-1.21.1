@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/quartz/thermocouple/side",
+    "north": "createevenmorerecipes:block/quartz/thermocouple/front",
+    "south": "createevenmorerecipes:block/cast_iron_casing_opening",
+    "east": "createevenmorerecipes:block/quartz/thermocouple/side",
+    "west": "createevenmorerecipes:block/quartz/thermocouple/side",
+    "up": "createevenmorerecipes:block/quartz/thermocouple/side",
+    "down": "createevenmorerecipes:block/quartz/thermocouple/side"
+  }
+}
