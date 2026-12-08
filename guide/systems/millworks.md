@@ -173,7 +173,14 @@ Scenes (structure scripts `tools/ponder/millworks_*.py` via `tools/gen_ponder_st
 
 **P2 built** (`millworks/ponder/scenes/MillworksLogisticsScenes`, structures `tools/ponder/millworks_p2.py` -> `ponder/millworks/<name>.nbt`): `millworks/pneumatic_tubes` (tube, junction, endpoint, air compressor: extract endpoint, filtered junction, two insert endpoints, then an Encased Fan, then the compressor), `millworks/bucket_elevator` (bucket elevator, compressed, item counter; a hopper feeds the bottom, the Compressed column is swapped in by `setBlock`), `millworks/semaphore_signal` (semaphore, buffer stop, crossing gate on a plain track; the Train Signal itself is only shown as an item icon, no signal block entity), `millworks/water_crane` (static: pump + pipe feed, a casing / tank stand-in carriage, spout `filling` state, water poured into the carriage tank by hand), `millworks/bronze_bushing` (greasing twice, `greased` state), `millworks/scissor_lift` (platform section moved up 5 blocks with `RestOffset` set in steps so the arms follow), `millworks/engine_telegraph` (sender / receiver set through block entity NBT, lamp lit by hand). Not done: Steel Chute and Train Loading Chute (optional). Travelling tube / elevator items are floating item icons. Not checked in a client (only compile, asset check and server start): the elevator and lift renderers inside a Ponder world, the fan / compressor look, and whether the stress reduction text matches goggles.
 
-### M14 Mixin hooks (Opus) — Spec
-- `BoilerDataMixin`: count `SteamConsumers` as engines (done with the shared APIs).
-- `KineticNetworkLubricationMixin` / new `KineticNetworkStressReducerMixin`: `StressReducers` (done with the shared APIs).
-- Whatever M7b (chute) reports. (M10 needed no mixin: the fan speed goes through `FanBoost.multiplierFor`.)
+### M14 Mixin hooks (Opus) — Built
+- `BoilerDataMixin`: counts `SteamConsumers` as attached engines on every boiler; `BoilerDataAccessor` exposes Create's private `getActualHeat(int)` for `SteamConsumers.boilerPower`.
+- `KineticNetworkStressReducerMixin`: `StressReducers` (Bronze Shaft Bushing), multiplied with Gear Oil's factor.
+- Verified: a game test placing all 73 Millworks blocks (default states, 100 ticks) passed, also with `-Pwith_sable=true`, and every Millworks mixin applied next to Sable's own `BoilerData` mixin; the client loaded every Millworks model and texture with no warning (after the Brazier blockstate fix).
+- Not done (optional): Create's private `ChuteBlockEntity.getTargetChute(BlockState)` / `getInputChute(Direction)` link a Steel Chute's item flow with a Create chute directly above or below it (they only test `AbstractChuteBlock.isChute`). A mixin comparing the two chutes' classes there would keep the kinds apart; nothing breaks without it.
+- M10 needed no mixin: the Industrial Fan's 2x goes through `FanBoost.multiplierFor`.
+
+## Open items (not checked by eye)
+- Nothing of the update has been looked at in a world: models, textures, renderers, screens, Ponder scenes.
+- Static parts that could animate: the shafts of the Pressure Cooker, Rendering Vat and Air Compressor; the Railway Crossing Gate arm reaches 2 blocks, not 3 (a BER would fix it).
+- Sable: the Brazier's ignite check and the railway blocks' train queries use plain AABBs, so they see nothing on a sub-level; tube item rendering is not Sable-aware.
