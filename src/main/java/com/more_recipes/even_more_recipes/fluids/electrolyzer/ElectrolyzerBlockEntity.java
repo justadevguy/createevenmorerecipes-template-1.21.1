@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fluids.electrolyzer;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
@@ -86,12 +87,21 @@ public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<Electrol
         return super.processingTime(recipe) * TIME_SCALE;
     }
 
-    /**
-     * HOOK for the Cold Plate (Fluid Expansion F1/F9): speed factor from a Chilled plate under or beside the machine.
-     * 1.0 for now; Opus wires +50% (1.5) later.
-     */
+    /** Speed factor with a Cold Plate at CHILLED or colder on any side (Fluid Expansion, "Cold"). */
+    public static final float COLD_BOOST = 1.5f;
+
+    /** Best Cold Plate level around the block, rescanned on lazy tick (never per tick). */
+    private ColdLevel cold = ColdLevel.NONE;
+
+    @Override
+    public void lazyTick() {
+        super.lazyTick();
+        if (level != null && !level.isClientSide)
+            cold = ColdLevel.around(level, worldPosition);
+    }
+
     protected float coldBoost() {
-        return 1.0f;
+        return cold.satisfies(ColdLevel.CHILLED) ? COLD_BOOST : 1.0f;
     }
 
     @Override

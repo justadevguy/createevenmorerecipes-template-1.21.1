@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids.polymerizer;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemCore;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemKineticBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemRecipe;
@@ -35,9 +36,21 @@ public class PolymerizerBlockEntity extends ChemKineticBlockEntity implements Co
         return compressed;
     }
 
-    /** Speed boost of a Cold Plate on a side of the machine (F1 Cold wires this later); 1.0 for now. */
+    /** Speed factor with a Cold Plate at CHILLED or colder on any side (Fluid Expansion, "Cold"). */
+    public static final float COLD_BOOST = 1.25f;
+
+    /** Best Cold Plate level around the block, rescanned on lazy tick (never per tick). */
+    private ColdLevel cold = ColdLevel.NONE;
+
+    @Override
+    public void lazyTick() {
+        super.lazyTick();
+        if (level != null && !level.isClientSide)
+            cold = ColdLevel.around(level, worldPosition);
+    }
+
     public float coldBoost() {
-        return 1.0f;
+        return cold.satisfies(ColdLevel.CHILLED) ? COLD_BOOST : 1.0f;
     }
 
     @Override

@@ -18,7 +18,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 /** The Concrete Mixer's spinning drum (partial with the shaft below) and the Formwork's wet concrete level. */
 public final class ConcreteClient {
 
-    public static final PartialModel DRUM = SpinningPartRenderer.partial("concrete_mixer/drum");
+    public static final PartialModel DRUM = SpinningPartRenderer.partial("cast_iron_b/concrete_mixer/drum");
 
     private ConcreteClient() {}
 
