@@ -40,6 +40,11 @@ public class FermentingRecipe extends StandardProcessingRecipe<SingleRecipeInput
         return matchItems(items, false) && matchFluids(tanks, false);
     }
 
+    /** True if this recipe has item inputs and the slots hold one run's (fluids ignored; the Routed row waits on those). */
+    public boolean matchesItems(ItemStackHandler items) {
+        return !ingredients.isEmpty() && matchItems(items, false);
+    }
+
     /** Takes one run's inputs (call only after {@link #canRun}). */
     public void consume(ItemStackHandler items, FluidTank[] tanks) {
         matchItems(items, true);

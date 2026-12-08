@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,positive=false": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block"
+    },
+    "facing=north,positive=true": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block"
+    },
+    "facing=east,positive=false": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block",
+      "y": 90
+    },
+    "facing=east,positive=true": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block",
+      "y": 90
+    },
+    "facing=south,positive=false": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block",
+      "y": 180
+    },
+    "facing=south,positive=true": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block",
+      "y": 180
+    },
+    "facing=west,positive=false": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block",
+      "y": 270
+    },
+    "facing=west,positive=true": {
+      "model": "createevenmorerecipes:block/routed_dip_tank/block",
+      "y": 270
+    }
+  }
+}

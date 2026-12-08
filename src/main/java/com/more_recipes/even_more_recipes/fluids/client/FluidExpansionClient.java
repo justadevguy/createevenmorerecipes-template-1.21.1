@@ -36,6 +36,7 @@ public final class FluidExpansionClient {
         com.more_recipes.even_more_recipes.fluids.settling.client.SettlingTankClient.init(modEventBus); // F3b
         com.more_recipes.even_more_recipes.fluids.dip.client.DipTankClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.vulcanizer.client.VulcanizerClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.dip.client.DipRowClient.init(modEventBus);
     }
 
     private static ResourceLocation tex(String name) {
