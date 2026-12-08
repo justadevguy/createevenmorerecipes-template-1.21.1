@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "create:encased_fan"
+        },
+        {
+          "item": "createevenmorerecipes:industrial_fan"
+        }
+      ]
+    },
+    {
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:air_intake"
+  }
+}

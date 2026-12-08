@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/air_intake/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/air_intake/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/air_intake/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/air_intake/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/air_intake/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/air_intake/block",
+      "x": 90
+    }
+  }
+}

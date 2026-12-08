@@ -45,6 +45,9 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.blender.Blender.init();
         com.more_recipes.even_more_recipes.fluids.dip.Dips.init();
         com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.init();
+        com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.init();
+        com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.init();
+        com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -76,6 +79,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.commonSetup();
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -110,6 +115,9 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.blender.Blender.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.dip.Dips.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -144,6 +152,9 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.blender.Blender.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.dip.Dips.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.tabItems());
         return items;
     }
 }
