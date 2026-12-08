@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.redstone.amalgamator;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 import com.simibubi.create.foundation.item.ItemHelper;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -13,8 +15,17 @@ import net.minecraft.world.level.block.state.BlockState;
 /** The Amalgamator (see {@link AmalgamatorBlockEntity}): a steel vat turned by a shaft from the TOP. */
 public class AmalgamatorBlock extends WorkshopMachineBlock<AmalgamatorBlockEntity> {
 
+    private final Supplier<? extends BlockEntityType<? extends AmalgamatorBlockEntity>> type;
+
     public AmalgamatorBlock(Properties properties) {
-        super(properties, false);
+        this(properties, false, () -> Amalgamators.AMALGAMATOR.type().get());
+    }
+
+    /** Any tier (R11c): the block entity type is passed in. */
+    public AmalgamatorBlock(Properties properties, boolean compressed,
+                            Supplier<? extends BlockEntityType<? extends AmalgamatorBlockEntity>> type) {
+        super(properties, compressed);
+        this.type = type;
     }
 
     @Override
@@ -29,7 +40,7 @@ public class AmalgamatorBlock extends WorkshopMachineBlock<AmalgamatorBlockEntit
 
     @Override
     public BlockEntityType<? extends AmalgamatorBlockEntity> getBlockEntityType() {
-        return Amalgamators.AMALGAMATOR.type().get();
+        return type.get();
     }
 
     @Override

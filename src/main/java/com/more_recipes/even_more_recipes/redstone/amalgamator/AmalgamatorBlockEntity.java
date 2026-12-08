@@ -44,7 +44,13 @@ public class AmalgamatorBlockEntity extends WorkshopMachineBlockEntity<Amalgamat
     private int lastSignal;
 
     public AmalgamatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MachineLayout layout, float speedFactor) {
-        super(type, pos, state, false, layout);
+        this(type, pos, state, layout, speedFactor, false);
+    }
+
+    /** R11c: {@code compressed} marks the Compressed tier (goggles batch line); {@code speedFactor} already holds its x2. */
+    public AmalgamatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MachineLayout layout, float speedFactor,
+                                  boolean compressed) {
+        super(type, pos, state, compressed, layout);
         this.speedFactor = speedFactor;
     }
 

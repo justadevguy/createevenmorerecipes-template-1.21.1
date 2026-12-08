@@ -38,6 +38,9 @@ public class AmalgamatingCategory extends CreateRecipeCategory<AmalgamatingRecip
         return new CreateRecipeCategory.Builder<AmalgamatingRecipe>(AmalgamatingRecipe.class)
             .addTypedRecipes(RedstoneSynthesis.AMALGAMATING)
             .catalyst(Amalgamators.AMALGAMATOR.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.COMPRESSED_AMALGAMATOR.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.PARALLEL_AMALGAMATOR.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.ROUTED_AMALGAMATOR.block()::get)
             .itemIcon(Amalgamators.AMALGAMATOR.block().get())
             .emptyBackground(178, 78)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "amalgamating"), AmalgamatingCategory::new);
