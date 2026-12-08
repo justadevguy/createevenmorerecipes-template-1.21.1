@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:shipping_container"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.shipping_container.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.shipping_container.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "shipping_container": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:shipping_container"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "shipping_container"
+    ]
+  ]
+}

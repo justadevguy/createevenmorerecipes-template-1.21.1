@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tower_clock"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.tower_clock.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.tower_clock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "tower_clock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:tower_clock"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tower_clock"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:anemometer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.anemometer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.anemometer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "anemometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:anemometer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "anemometer"
+    ]
+  ]
+}

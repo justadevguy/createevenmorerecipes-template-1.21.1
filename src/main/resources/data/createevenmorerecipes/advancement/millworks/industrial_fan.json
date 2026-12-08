@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:industrial_fan"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.industrial_fan.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.industrial_fan.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "industrial_fan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:industrial_fan"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "industrial_fan"
+    ]
+  ]
+}

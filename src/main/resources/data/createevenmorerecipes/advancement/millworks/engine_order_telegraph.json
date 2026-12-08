@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:engine_order_telegraph"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.engine_order_telegraph.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.engine_order_telegraph.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/root",
+  "criteria": {
+    "engine_order_telegraph": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:engine_order_telegraph"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "engine_order_telegraph"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:railway_crossing_gate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.railway_crossing_gate.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.railway_crossing_gate.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/semaphore_signal",
+  "criteria": {
+    "railway_crossing_gate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:railway_crossing_gate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "railway_crossing_gate"
+    ]
+  ]
+}

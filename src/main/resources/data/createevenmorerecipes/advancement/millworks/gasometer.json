@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:gasometer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.gasometer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.gasometer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/gas_lamp",
+  "criteria": {
+    "gasometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:gasometer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gasometer"
+    ]
+  ]
+}

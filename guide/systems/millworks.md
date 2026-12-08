@@ -159,7 +159,8 @@ No mixins. Game-tested (temporary tests, deleted): a Scissor Lift on a Creative 
 ### M11 Fabrication routes — Spec (after M1-M10)
 Add each new Cast Iron / Bronze / Steel block whose recipe is mostly sheets to `tools/fabrication/part_costs.py` routes exactly as `guide/systems/infrastructure.md` I11 did, run the Fabrication generator chain, 2.5x checked.
 
-### M12 Advancements — Spec (after M1-M10)
+### M12 Advancements — Built
+Built as specified: `advancement/millworks/` (34 files), all `inventory_changed`; titles in `en_us.json`.
 `advancement/millworks/`: root (any `#millworks_items`) → `steam_hammer` → `steam_turbine` → `compressed_steam_turbine`; root → `vertical_boiler`; root → `gas_lamp` → `gasometer`; root → `cooking_range` → `pressure_cooker` → `rendering_vat` ("Waste Not"); root → `edge_runner_mill`, `printing_press` ("Hot off the Press"); root → `water_tower` → `pitcher_pump`, `bilge_pump`, `diving_bell` ("Deep Breath"); root → any track → `semaphore_signal` → `water_crane`, `railway_crossing_gate`, `train_loading_chute`; root → `pneumatic_tube` → `air_compressor`; root → `bucket_elevator`, `item_counter`; root → `strongbox`, `shipping_container`, `postbox` ("Return to Sender"); root → `tower_clock`, `engine_order_telegraph` ("Full Ahead"), `anemometer`; root → `industrial_fan`, `bronze_shaft_bushing`, `scissor_lift`. All `inventory_changed` triggers unless named.
 
 ### M13 Ponder — Spec (after the stage it shows)

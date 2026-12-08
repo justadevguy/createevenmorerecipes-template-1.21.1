@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:diving_bell"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.millworks.diving_bell.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.millworks.diving_bell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:millworks/water_tower",
+  "criteria": {
+    "diving_bell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:diving_bell"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "diving_bell"
+    ]
+  ]
+}
