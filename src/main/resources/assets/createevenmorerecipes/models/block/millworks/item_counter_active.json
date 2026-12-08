@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "side": "createevenmorerecipes:block/millworks/item_counter_side",
+    "front": "createevenmorerecipes:block/millworks/item_counter_front_active",
+    "particle": "createevenmorerecipes:block/millworks/item_counter_side",
+    "up": "#side",
+    "down": "#side",
+    "east": "#side",
+    "west": "#side",
+    "south": "#side",
+    "north": "#front"
+  }
+}

@@ -40,6 +40,7 @@ public final class Millworks {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.init();
 
         // M8 Storage
 
@@ -78,6 +79,7 @@ public final class Millworks {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.register(modEventBus);
 
         // M8 Storage
 
@@ -116,6 +118,7 @@ public final class Millworks {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.commonSetup();
 
         // M8 Storage
 
@@ -153,6 +156,7 @@ public final class Millworks {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.registerCapabilities(event);
 
         // M8 Storage
 
@@ -192,6 +196,7 @@ public final class Millworks {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.tabItems(items);
 
         // M8 Storage
 

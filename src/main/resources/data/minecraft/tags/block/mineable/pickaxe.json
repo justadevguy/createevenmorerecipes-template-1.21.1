@@ -458,6 +458,12 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:steel_chute",
+    "createevenmorerecipes:bucket_elevator",
+    "createevenmorerecipes:compressed_bucket_elevator",
+    "createevenmorerecipes:roller_conveyor",
+    "createevenmorerecipes:powered_roller_conveyor",
+    "createevenmorerecipes:item_counter"
   ]
 }

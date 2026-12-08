@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "createevenmorerecipes:block/millworks/bucket_chain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createevenmorerecipes:block/millworks/compressed_bucket_chain"
+    }
+  ]
+}

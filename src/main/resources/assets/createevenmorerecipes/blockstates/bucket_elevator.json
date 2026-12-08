@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,part=single": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_single"
+    },
+    "facing=north,part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_bottom"
+    },
+    "facing=north,part=middle": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_middle"
+    },
+    "facing=north,part=top": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_top"
+    },
+    "facing=east,part=single": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_single",
+      "y": 90
+    },
+    "facing=east,part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_bottom",
+      "y": 90
+    },
+    "facing=east,part=middle": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_middle",
+      "y": 90
+    },
+    "facing=east,part=top": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_top",
+      "y": 90
+    },
+    "facing=south,part=single": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_single",
+      "y": 180
+    },
+    "facing=south,part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_bottom",
+      "y": 180
+    },
+    "facing=south,part=middle": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_middle",
+      "y": 180
+    },
+    "facing=south,part=top": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_top",
+      "y": 180
+    },
+    "facing=west,part=single": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_single",
+      "y": 270
+    },
+    "facing=west,part=bottom": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_bottom",
+      "y": 270
+    },
+    "facing=west,part=middle": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_middle",
+      "y": 270
+    },
+    "facing=west,part=top": {
+      "model": "createevenmorerecipes:block/millworks/bucket_elevator_top",
+      "y": 270
+    }
+  }
+}

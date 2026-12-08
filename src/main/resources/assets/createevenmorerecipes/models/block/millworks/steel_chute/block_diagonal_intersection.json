@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/chute/block_diagonal_intersection",
+  "textures": {
+    "3": "createevenmorerecipes:block/millworks/steel_chute",
+    "4": "createevenmorerecipes:block/millworks/steel_chute_large",
+    "5": "createevenmorerecipes:block/millworks/steel_chute_hole",
+    "particle": "createevenmorerecipes:block/steel_sheet_block"
+  }
+}

@@ -32,6 +32,7 @@ public final class MillworksClient {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.client.ConveyanceClient.init(modEventBus);
 
         // M8 Storage
 
