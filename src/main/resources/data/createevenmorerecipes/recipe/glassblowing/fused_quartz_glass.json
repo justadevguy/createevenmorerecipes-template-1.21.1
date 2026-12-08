@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_quartz",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fused_quartz_glass",
+      "count": 2
+    }
+  ]
+}

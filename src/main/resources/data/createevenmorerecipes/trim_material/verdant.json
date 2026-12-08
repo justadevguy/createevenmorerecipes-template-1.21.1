@@ -1,0 +1,9 @@
+{
+  "asset_name": "verdant",
+  "description": {
+    "color": "#6DBE45",
+    "translate": "trim_material.createevenmorerecipes.verdant"
+  },
+  "ingredient": "createevenmorerecipes:verdant_quartz",
+  "item_model_index": 0.07
+}

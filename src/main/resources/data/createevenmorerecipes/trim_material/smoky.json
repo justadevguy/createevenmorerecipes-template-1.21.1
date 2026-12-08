@@ -1,0 +1,9 @@
+{
+  "asset_name": "smoky",
+  "description": {
+    "color": "#9C8A7E",
+    "translate": "trim_material.createevenmorerecipes.smoky"
+  },
+  "ingredient": "createevenmorerecipes:smoky_quartz",
+  "item_model_index": 0.02
+}

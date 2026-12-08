@@ -1,0 +1,9 @@
+{
+  "asset_name": "onyx",
+  "description": {
+    "color": "#8E7CB0",
+    "translate": "trim_material.createevenmorerecipes.onyx"
+  },
+  "ingredient": "createevenmorerecipes:black_onyx",
+  "item_model_index": 0.09
+}
