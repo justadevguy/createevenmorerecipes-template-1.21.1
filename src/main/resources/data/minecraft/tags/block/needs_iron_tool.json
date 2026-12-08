@@ -3,6 +3,10 @@
     "createevenmorerecipes:gasometer",
     "createevenmorerecipes:train_loading_chute",
     "createevenmorerecipes:railway_crossing_gate",
-    "createevenmorerecipes:air_compressor"
+    "createevenmorerecipes:air_compressor",
+    "createevenmorerecipes:steel_chute",
+    "createevenmorerecipes:bucket_elevator",
+    "createevenmorerecipes:compressed_bucket_elevator",
+    "createevenmorerecipes:item_counter"
   ]
 }

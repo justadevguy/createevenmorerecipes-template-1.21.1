@@ -50,6 +50,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.init();
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.init();
 
         // M8 Storage
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.init();
@@ -94,6 +95,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.register(modEventBus);
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.register(modEventBus);
 
         // M8 Storage
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.register(modEventBus);
@@ -140,6 +142,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.commonSetup();
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.commonSetup();
 
         // M8 Storage
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.commonSetup();
@@ -185,6 +188,7 @@ public final class Millworks {
         // M7a Pneumatics
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.registerCapabilities(event);
 
         // M8 Storage
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.registerCapabilities(event);
@@ -234,6 +238,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.tabItems(items);
 
         // M7b Conveyance
+        com.more_recipes.even_more_recipes.millworks.conveyance.Conveyance.tabItems(items);
 
         // M8 Storage
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.tabItems(items);
