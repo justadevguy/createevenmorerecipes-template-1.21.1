@@ -617,6 +617,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
         com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.init();
         com.more_recipes.even_more_recipes.quartz.citrine.Citrine.init();
+        com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.init(); // Q7b Solar Tower
+        com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.register(modEventBus);
         // Quartz Q4 (Rose): Quartz Oscillator and Sequencer
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.init();
         com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.register(modEventBus);
@@ -851,6 +853,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.tabItems().forEach(event::accept); // Q7b Solar Tower
             com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(event::accept);

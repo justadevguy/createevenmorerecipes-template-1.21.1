@@ -133,6 +133,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.quartz.growth.client.GrowthChamberClient.init(modEventBus);
         // Q12 Onyx: Null Field Generator shaft
         com.more_recipes.even_more_recipes.quartz.onyx.client.OnyxClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.citrine.tower.client.SolarTowerClient.init(modEventBus); // Q7b Solar Tower
         com.more_recipes.even_more_recipes.quartz.ender.client.EnderClient.init(modEventBus); // Q9 Ender
     }
 
