@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/instruments/engine_order_telegraph"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/instruments/engine_order_telegraph",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/instruments/engine_order_telegraph",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/instruments/engine_order_telegraph",
+      "y": 270
+    }
+  }
+}

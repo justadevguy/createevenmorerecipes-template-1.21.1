@@ -36,6 +36,7 @@ public final class MillworksClient {
         // M8 Storage
 
         // M9 Instruments
+        com.more_recipes.even_more_recipes.millworks.instruments.client.MillInstrumentsClient.init(modEventBus);
 
         // M10 Kinetic
 

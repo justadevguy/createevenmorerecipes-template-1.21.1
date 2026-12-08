@@ -1,4 +1,12 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:tower_clock",
+    "createevenmorerecipes:engine_order_telegraph",
+    "createevenmorerecipes:weather_vane",
+    "createevenmorerecipes:anemometer",
+    "createevenmorerecipes:barometer",
+    "createevenmorerecipes:feeding_trough",
+    "createevenmorerecipes:bronze_handwheel"
+  ]
 }
