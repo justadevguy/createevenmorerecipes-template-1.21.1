@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:cyan_poured_concrete"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:cyan_poured_concrete_slab"
+  }
+}

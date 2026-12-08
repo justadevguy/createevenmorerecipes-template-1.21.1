@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "createevenmorerecipes:block/concrete/red_poured_concrete"
+  }
+}

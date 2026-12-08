@@ -45,6 +45,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.blender.Blender.init();
         com.more_recipes.even_more_recipes.fluids.dip.Dips.init();
         com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.init();
+        com.more_recipes.even_more_recipes.fluids.decor.ConcreteDecor.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -144,6 +145,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.blender.Blender.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.dip.Dips.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.decor.ConcreteDecor.tabItems());
         return items;
     }
 }

@@ -21,8 +21,8 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 
 /**
  * The Formwork: a wooden mould (half a block high) that takes 250 mB of Liquid Concrete from a pipe, a Spout or a fluid
- * container. Once full it sets for 600 ticks and turns into vanilla concrete: light gray, or the colour of the dye in its
- * slot. Right-click with a dye to load the slot, with an empty hand to take the dye back.
+ * container. Once full it sets for 600 ticks and turns into Poured Concrete: light gray, or the colour of the dye in its
+ * slot, or Reinforced Concrete with a steel rod (rebar) in the rebar slot. Right-click with a dye to load the slot, with an empty hand to take the dye back.
  */
 public class FormworkBlock extends Block implements IBE<FormworkBlockEntity>, IWrenchable {
 
@@ -49,6 +49,11 @@ public class FormworkBlock extends Block implements IBE<FormworkBlockEntity>, IW
                     player.getInventory().placeItemBackInInventory(held.copy());
                     form.dyeInv.setStackInSlot(0, ItemStack.EMPTY);
                 }
+                ItemStack rebar = form.rebarInv.getStackInSlot(0);
+                if (!rebar.isEmpty()) {
+                    player.getInventory().placeItemBackInInventory(rebar.copy());
+                    form.rebarInv.setStackInSlot(0, ItemStack.EMPTY);
+                }
             });
             return ItemInteractionResult.SUCCESS;
         }
@@ -57,6 +62,16 @@ public class FormworkBlock extends Block implements IBE<FormworkBlockEntity>, IW
                 return ItemInteractionResult.SUCCESS;
             withBlockEntityDo(level, pos, form -> {
                 ItemStack rest = form.dyeInv.insertItem(0, stack.copy(), false);
+                if (!player.getAbilities().instabuild)
+                    player.setItemInHand(hand, rest);
+            });
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (stack.is(FormworkBlockEntity.REBAR)) {
+            if (level.isClientSide)
+                return ItemInteractionResult.SUCCESS;
+            withBlockEntityDo(level, pos, form -> {
+                ItemStack rest = form.rebarInv.insertItem(0, stack.copy(), false);
                 if (!player.getAbilities().instabuild)
                     player.setItemInHand(hand, rest);
             });

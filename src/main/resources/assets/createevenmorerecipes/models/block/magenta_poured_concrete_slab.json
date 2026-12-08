@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/concrete/magenta_poured_concrete",
+    "top": "createevenmorerecipes:block/concrete/magenta_poured_concrete",
+    "side": "createevenmorerecipes:block/concrete/magenta_poured_concrete"
+  }
+}

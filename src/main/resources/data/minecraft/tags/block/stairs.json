@@ -59,6 +59,23 @@
     "createevenmorerecipes:prismatic_quartz_brick_stairs",
     "createevenmorerecipes:prismatic_quartz_tile_stairs",
     "createevenmorerecipes:rose_quartz_stairs",
-    "createevenmorerecipes:rose_quartz_brick_stairs"
+    "createevenmorerecipes:rose_quartz_brick_stairs",
+    "createevenmorerecipes:white_poured_concrete_stairs",
+    "createevenmorerecipes:orange_poured_concrete_stairs",
+    "createevenmorerecipes:magenta_poured_concrete_stairs",
+    "createevenmorerecipes:light_blue_poured_concrete_stairs",
+    "createevenmorerecipes:yellow_poured_concrete_stairs",
+    "createevenmorerecipes:lime_poured_concrete_stairs",
+    "createevenmorerecipes:pink_poured_concrete_stairs",
+    "createevenmorerecipes:gray_poured_concrete_stairs",
+    "createevenmorerecipes:light_gray_poured_concrete_stairs",
+    "createevenmorerecipes:cyan_poured_concrete_stairs",
+    "createevenmorerecipes:purple_poured_concrete_stairs",
+    "createevenmorerecipes:blue_poured_concrete_stairs",
+    "createevenmorerecipes:brown_poured_concrete_stairs",
+    "createevenmorerecipes:green_poured_concrete_stairs",
+    "createevenmorerecipes:red_poured_concrete_stairs",
+    "createevenmorerecipes:black_poured_concrete_stairs",
+    "createevenmorerecipes:reinforced_concrete_stairs"
   ]
 }
