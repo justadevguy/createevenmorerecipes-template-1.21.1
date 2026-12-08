@@ -4526,5 +4526,21 @@
   "item.createevenmorerecipes.supercharged_redstone_lattice.tooltip.summary": "Kinetic step of _Redstone Synthesis_. _Compact 10_ into _21 Redstone_.",
   "item.createevenmorerecipes.redstone_lattice_shard.tooltip.summary": "End of _Redstone Synthesis_. _Mill_ into _Redstone_.",
   "advancements.createevenmorerecipes.redstone.root.title": "Redstone Synthesis",
-  "advancements.createevenmorerecipes.redstone.root.description": "Grind red rock into Red Rock Grit, the start of a very long road to redstone"
+  "advancements.createevenmorerecipes.redstone.root.description": "Grind red rock into Red Rock Grit, the start of a very long road to redstone",
+  "block.createevenmorerecipes.stabilizing_bath": "Stabilizing Bath",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.summary": "An open _steel tub_ that dips a _Supercharged Redstone Lattice_ in _Refined Quicksilver_ and _Coolant_ until it holds its charge. It needs no shaft and no heat.",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.condition1": "When fluids are piped in",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.behaviour1": "Two input tanks of _2000 mB_ each take Refined Quicksilver and Coolant from any side. A fluid goes into the tank that already holds it, else an empty one.",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.condition2": "When a lattice goes in",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.behaviour2": "Right-click with it, or feed it from above or the sides. Each lattice uses _100 mB_ of each fluid and takes _10 seconds_, and comes out as a Stabilized Redstone Lattice from below.",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.condition3": "When it is done",
+  "block.createevenmorerecipes.stabilizing_bath.tooltip.behaviour3": "The quicksilver is left as _100 mB Spent Quicksilver_ in a 2000 mB output tank you can drain from any side. A finished dip _waits_ until the output slot and the tank have room. A comparator reads the output slot.",
+  "createevenmorerecipes.stabilizing_bath.state": "Status: %s",
+  "createevenmorerecipes.stabilizing_bath.state.idle": "Idle",
+  "createevenmorerecipes.stabilizing_bath.state.stabilizing": "Stabilizing %s%%",
+  "createevenmorerecipes.stabilizing_bath.state.stalled": "Stalled: output full",
+  "createevenmorerecipes.stabilizing_bath.state.missing": "Missing fluid: %s",
+  "createevenmorerecipes.stabilizing_bath.dipping": "Dipping: %s x %s",
+  "createevenmorerecipes.recipe.stabilizing": "Stabilizing",
+  "createevenmorerecipes.recipe.stabilizing.time": "Dips in %s s"
 }

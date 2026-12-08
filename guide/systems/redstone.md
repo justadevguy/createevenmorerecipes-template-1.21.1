@@ -11,6 +11,8 @@ R0b (built): `tools/redstone/gen_redstone_assets.py` writes the 19 item textures
 R0d (built): lang block (37 keys: 19 items, 7 fluids, 9 cash-out tooltips, advancement title and description under `advancements.createevenmorerecipes.redstone.root.*`, matching the Foundry root), `redstone_synthesis_items` item tag, `c:dusts/sulfur`, `quicksilvers` fluid tag, Red Vapor in `flare_fuels`, advancement `redstone/root` (icon `red_rock_grit`).
 R0c (built): `tools/redstone/gen_redstone_recipes.py` writes 38 recipes (jaw_crushing 3, kiln_firing 2, splashing 2, drying 1, milling 2, mixing 5, centrifuging 1, flotation 1, retorting 1, quicksilver_refining 2, amalgamating 1, distilling 1, chilling 1, autoclaving 1, cutting 1, charge_infusing 1, charging 1, stabilizing 1, crushing 1, compacting 8, crafting 1) plus the 7 wet `red_rock_grit` sifting recipes (one per mesh) from `tools/workshop/gen_sifter_recipes.py`. L11 is step 22; L1-L10 are `cash_out_l<n>_*`. It checks ge balance, ladder values, the 2.5 cap, no loops (Spent Quicksilver is the allowed wearing catalyst), no metal outputs and scans the datapack for unknown recipes using line ids (sifting `red_rock_grit_*` and `recipe/*/redstone_decor/` are allowed). Only `crafting/redstone/byproduct/` is owned in crafting; machine crafting recipes may go in `crafting/redstone/` but must be allow-listed in the script if they use line ids. Distilling uses `levels` [5, 8] (superheated, not ultra). Sifter wet time = 80 x mesh factor, 100 mB water.
 
+**R5 (built)**: the Stabilizing Bath, package `redstone/bath/` (`StabilizingBaths` holder: block / item / BE type, capabilities, tab; `StabilizingBathBlock`, `StabilizingBathBlockEntity`, client `redstone/bath/client/StabilizingBathClient`, JEI `compat/jei/StabilizingCategory`). See "Stabilizing Bath" below.
+
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
 
 ## Rules (every stage follows these)
@@ -172,3 +174,17 @@ R11 (later) adds `compressed_<id>`, `parallel_<id>`, `routed_<id>` for each (see
 - **R1-R5** the machines (each with its JEI category, goggles, assets script, lang block); **R8** Red Alloy; **R9** gadgets; **R10** decor; **R13** advancements (parallel after R0).
 - **R11** Compressed / Parallel / Routed tiers; **R12** Ponder (after R1-R5).
 - **R14** Quartz tie-in; final integration (CLAUDE.md row, progression.md, version).
+
+## Stabilizing Bath (R5)
+
+Steel-tier, non-kinetic, needs no heat. Sibling of the Galvanizing Vat (`frontier/galvanizing/`), runs `RedstoneSynthesis.STABILIZING`.
+
+- **Classes**: `StabilizingBaths` (hooks: `init` and `registerCapabilities` / `tabItems` in `CreateEvenMoreRecipes`, `StabilizingBathClient.init` in the client class, one line in `CreateEvenMoreRecipesJEI`), `StabilizingBathBlock` (right-click with a usable part dips it into the input slot; empty hand takes the output; comparator = output slot fill), `StabilizingBathBlockEntity`.
+- **Tiering**: `StabilizingBathBlockEntity.Params(tankCapacity, batch, speed)`, `STEEL` = 2000 mB, 1, x1. R11 subclasses pass their own `Params` to the protected constructor (progress per tick = `speed`, parts per cycle = `batch`, fluid use and results scale with the count).
+- **Tanks**: two input tanks (2000 mB each, accept only fluids some stabilizing recipe uses; a fluid goes into the tank already holding it, else an empty one) and one output tank (2000 mB, drain only). One handler for every side; `getTanks` = 3.
+- **Items**: slot 0 input (recipe parts only), slot 1 output. Capability by side: top / sides insert only, below extract only, null side both. Belts through `DirectBeltInputBehaviour`.
+- **Cycle**: idle, takes up to `batch` parts if both fluids are in the tanks (else state `MISSING_FLUID`, goggles name the first missing fluid), runs `time()` ticks / speed, then uses the fluids and makes the results only if the output slot and the output tank have room (else `STALLED` at full progress, nothing used). Today's recipe: 200 ticks, 100 mB Refined Quicksilver + 100 mB Coolant per lattice -> 100 mB Spent Quicksilver.
+- **Goggles**: Idle / Missing fluid: X / Stabilizing n% / Stalled: output full, plus the three tanks.
+- **Renderer** (`StabilizingBathClient.BathRenderer`, no Flywheel visual: not kinetic): the three fluids stacked in the cavity (Spent at the bottom, then the input tanks, each up to a third of the depth, smoothed) and the dipped part sinking in and out like the Galvanizing Vat.
+- **Assets**: `tools/redstone/gen_stabilizing_bath.py` (steel tub on a steel-casing frame, frosted rim, silvery inside; all opaque so no cutout). Crafting `recipe/crafting/redstone/machines/stabilizing_bath.json` (2 `#c:plates/steel`, 2 `steel_casing`, `thermal_mechanism`, 2 `cauldron`, `fluid_pipe`: Thermal gate). Lang is one block at the end of `en_us.json`; `mineable/pickaxe` and `redstone_synthesis_items` entries.
+- **Tested** with a temporary game test (deleted): fills Coolant and Refined Quicksilver into separate tanks, refuses Quicksilver, refuses draining inputs, inserts a Supercharged lattice and polls for a Stabilized lattice, 100 mB Spent Quicksilver in the output tank and 1800 mB left; and with no Coolant the lattice stays queued, nothing is used and the state is `MISSING_FLUID`.
