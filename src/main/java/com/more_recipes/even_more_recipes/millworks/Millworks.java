@@ -38,6 +38,7 @@ public final class Millworks {
         // M6b Railway
 
         // M7a Pneumatics
+        com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.init();
 
         // M7b Conveyance
 
@@ -76,6 +77,7 @@ public final class Millworks {
         // M6b Railway
 
         // M7a Pneumatics
+        com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.register(modEventBus);
 
         // M7b Conveyance
 
@@ -114,6 +116,7 @@ public final class Millworks {
         // M6b Railway
 
         // M7a Pneumatics
+        com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.commonSetup();
 
         // M7b Conveyance
 
@@ -190,6 +193,7 @@ public final class Millworks {
         // M6b Railway
 
         // M7a Pneumatics
+        com.more_recipes.even_more_recipes.millworks.pneumatic.Pneumatics.tabItems(items);
 
         // M7b Conveyance
 

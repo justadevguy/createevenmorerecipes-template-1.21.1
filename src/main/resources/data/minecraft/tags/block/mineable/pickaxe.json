@@ -458,6 +458,10 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:pneumatic_tube",
+    "createevenmorerecipes:pneumatic_tube_junction",
+    "createevenmorerecipes:pneumatic_tube_endpoint",
+    "createevenmorerecipes:air_compressor"
   ]
 }

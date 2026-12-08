@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TST",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:pneumatic_tube"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:pneumatic_tube_junction"
+  }
+}

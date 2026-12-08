@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:pneumatic_tube",
+    "createevenmorerecipes:pneumatic_tube_junction",
+    "createevenmorerecipes:pneumatic_tube_endpoint",
+    "createevenmorerecipes:air_compressor"
+  ]
 }

@@ -51,6 +51,7 @@ public final class MillworksJEI {
         // M6a Tracks
         // M6b Railway
         // M7a Pneumatics
+        MillworksPneumaticJEI.registerRecipes(registration);
         // M7b Conveyance
         // M8 Storage
         // M9 Instruments

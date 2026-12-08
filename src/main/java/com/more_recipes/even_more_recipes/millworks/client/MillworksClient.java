@@ -30,6 +30,7 @@ public final class MillworksClient {
         // M6b Railway
 
         // M7a Pneumatics
+        com.more_recipes.even_more_recipes.millworks.pneumatic.client.PneumaticsClient.init(modEventBus);
 
         // M7b Conveyance
 
