@@ -4,6 +4,8 @@ A very long processing line that makes **renewable redstone** from red rock, spr
 
 Status: spec written. R0 (foundation) not started.
 
+R0c (built): `tools/redstone/gen_redstone_recipes.py` writes 38 recipes (jaw_crushing 3, kiln_firing 2, splashing 2, drying 1, milling 2, mixing 5, centrifuging 1, flotation 1, retorting 1, quicksilver_refining 2, amalgamating 1, distilling 1, chilling 1, autoclaving 1, cutting 1, charge_infusing 1, charging 1, stabilizing 1, crushing 1, compacting 8, crafting 1) plus the 7 wet `red_rock_grit` sifting recipes (one per mesh) from `tools/workshop/gen_sifter_recipes.py`. L11 is step 22; L1-L10 are `cash_out_l<n>_*`. It checks ge balance, ladder values, the 2.5 cap, no loops (Spent Quicksilver is the allowed wearing catalyst), no metal outputs and scans the datapack for unknown recipes using line ids (sifting `red_rock_grit_*` and `recipe/*/redstone_decor/` are allowed). Only `crafting/redstone/byproduct/` is owned in crafting; machine crafting recipes may go in `crafting/redstone/` but must be allow-listed in the script if they use line ids. Distilling uses `levels` [5, 8] (superheated, not ultra). Sifter wet time = 80 x mesh factor, 100 mB water.
+
 The existing gem line (`redstone_ore_chunk` -> `rough_redstone`, see `ore-refining.md`) is untouched; this line is separate and starts from rock, not ore.
 
 ## Rules (every stage follows these)
