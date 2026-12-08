@@ -1,4 +1,8 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:industrial_fan",
+    "createevenmorerecipes:bronze_shaft_bushing",
+    "createevenmorerecipes:scissor_lift"
+  ]
 }

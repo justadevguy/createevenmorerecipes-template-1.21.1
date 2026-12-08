@@ -38,6 +38,7 @@ public final class MillworksClient {
         // M9 Instruments
 
         // M10 Kinetic
+        com.more_recipes.even_more_recipes.millworks.kinetic.client.MillKineticsClient.init(modEventBus);
 
         // M11 Fabrication routes
 

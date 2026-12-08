@@ -1,0 +1,284 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "collar": "createevenmorerecipes:block/millworks/bronze_shaft_bushing_collar",
+    "particle": "createevenmorerecipes:block/millworks/bronze_shaft_bushing_collar",
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top"
+  },
+  "elements": [
+    {
+      "name": "Shaft",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#axis"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#axis_top"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        5,
+        4.5
+      ],
+      "to": [
+        11.5,
+        11,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            5,
+            11.5,
+            11
+          ],
+          "texture": "#collar"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            5,
+            11.5,
+            11
+          ],
+          "texture": "#collar"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            5,
+            11.5,
+            11
+          ],
+          "texture": "#collar"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            5,
+            11.5,
+            11
+          ],
+          "texture": "#collar"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#collar"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#collar"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        4,
+        3.5
+      ],
+      "to": [
+        12.5,
+        5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            11,
+            12.5,
+            12
+          ],
+          "texture": "#collar"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            11,
+            12.5,
+            12
+          ],
+          "texture": "#collar"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            11,
+            12.5,
+            12
+          ],
+          "texture": "#collar"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            11,
+            12.5,
+            12
+          ],
+          "texture": "#collar"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#collar"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#collar"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        11,
+        3.5
+      ],
+      "to": [
+        12.5,
+        12,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            4,
+            12.5,
+            5
+          ],
+          "texture": "#collar"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            4,
+            12.5,
+            5
+          ],
+          "texture": "#collar"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            4,
+            12.5,
+            5
+          ],
+          "texture": "#collar"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            4,
+            12.5,
+            5
+          ],
+          "texture": "#collar"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#collar"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#collar"
+        }
+      }
+    }
+  ]
+}

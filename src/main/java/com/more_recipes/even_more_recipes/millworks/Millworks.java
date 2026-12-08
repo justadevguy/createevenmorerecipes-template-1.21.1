@@ -46,6 +46,7 @@ public final class Millworks {
         // M9 Instruments
 
         // M10 Kinetic
+        com.more_recipes.even_more_recipes.millworks.kinetic.MillKinetics.init();
 
         // M11 Fabrication routes
 
@@ -84,6 +85,7 @@ public final class Millworks {
         // M9 Instruments
 
         // M10 Kinetic
+        com.more_recipes.even_more_recipes.millworks.kinetic.MillKinetics.register(modEventBus);
 
         // M11 Fabrication routes
 
@@ -122,6 +124,7 @@ public final class Millworks {
         // M9 Instruments
 
         // M10 Kinetic
+        com.more_recipes.even_more_recipes.millworks.kinetic.MillKinetics.commonSetup();
 
         // M11 Fabrication routes
 
@@ -198,6 +201,7 @@ public final class Millworks {
         // M9 Instruments
 
         // M10 Kinetic
+        items.addAll(com.more_recipes.even_more_recipes.millworks.kinetic.MillKinetics.tabItems());
 
         // M11 Fabrication routes
 

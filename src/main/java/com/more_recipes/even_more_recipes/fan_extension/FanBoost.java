@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fan_extension;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.IAirCurrentSource;
+import com.more_recipes.even_more_recipes.millworks.kinetic.IndustrialFans;
 import com.more_recipes.even_more_recipes.nozzle.NozzleOutlet;
 
 import net.minecraft.core.BlockPos;
@@ -86,6 +87,7 @@ public final class FanBoost {
                 && extension.getBlockState().getValue(FanExtensionBlock.FACING) == side.getOpposite())
                 best = Math.max(best, extension.getProcessingMultiplier());
         }
-        return best;
+        // M10: an Industrial Fan processes 2x as fast by itself (multiplied with its extension).
+        return best * IndustrialFans.processingMultiplier(fan);
     }
 }

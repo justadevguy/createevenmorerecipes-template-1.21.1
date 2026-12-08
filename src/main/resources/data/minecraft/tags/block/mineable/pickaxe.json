@@ -458,6 +458,9 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:industrial_fan",
+    "createevenmorerecipes:bronze_shaft_bushing",
+    "createevenmorerecipes:scissor_lift"
   ]
 }
