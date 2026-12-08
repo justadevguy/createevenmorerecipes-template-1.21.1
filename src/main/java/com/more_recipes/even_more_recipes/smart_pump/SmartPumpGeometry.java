@@ -15,24 +15,32 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class SmartPumpGeometry {
 
-    /** Model side of the output flange carrying the fluid filter slot. */
-    public static final Direction FILTER_SIDE = Direction.NORTH;
-    /** Model point (voxels) of the filter slot: centre of the output flange's north face. */
-    public static final Vec3 FILTER_POINT = new Vec3(8, 14.5, 2);
+    // On a horizontal pump (the usual case) model +Z is world UP and model +-X are the horizontal sides, so the filter
+    // slot and the label sit on top, where they can be reached and read; on a vertical pump they face sideways.
+
+    /** Model side of the output flange carrying the fluid filter slot (the top of a horizontal pump). */
+    public static final Direction FILTER_SIDE = Direction.SOUTH;
+    /** Model point (voxels) of the filter slot: centre of the output flange's south face. */
+    public static final Vec3 FILTER_POINT = new Vec3(8, 14.5, 14);
 
     /** Model side of the output flange carrying the Stock Demand item slot (shown in Stock Demand mode only). */
-    public static final Direction DEMAND_SIDE = Direction.SOUTH;
-    /** Model point (voxels) of the demand slot: centre of the output flange's south face. */
-    public static final Vec3 DEMAND_POINT = new Vec3(8, 14.5, 14);
+    public static final Direction DEMAND_SIDE = Direction.WEST;
+    /** Model point (voxels) of the demand slot: centre of the output flange's west face. */
+    public static final Vec3 DEMAND_POINT = new Vec3(2, 14.5, 8);
+
+    /** Model side of the output flange carrying the mode scroll box. */
+    public static final Direction MODE_SIDE = Direction.EAST;
+    /** Model point (voxels) of the mode scroll box: centre of the output flange's east face. */
+    public static final Vec3 MODE_POINT = new Vec3(14, 14.5, 8);
 
     /**
-     * The two display plates for the live mB/t label, on the input flange's west and east faces. Each plate is a
-     * model element 10 voxels long (z 3..13) and 2 voxels tall (y 0.5..2.5), 0.1 voxel proud of the flange:
-     * west plate x 1.9..2, east plate x 14..14.1. Text goes just outside the plate (x 1.89 / 14.11), centred at
-     * y 1.5, z 8, at most 9.5 voxels wide and about 1.6 voxels tall.
+     * The two display plates for the live mB/t label, on the input flange's north and south faces. Each plate is a
+     * model element 10 voxels long (x 3..13) and 2 voxels tall (y 0.5..2.5), 0.1 voxel proud of the flange:
+     * north plate z 1.9..2, south plate z 14..14.1. Text goes just outside the plate (z 1.89 / 14.11), centred at
+     * x 8, y 1.5, at most 9.5 voxels wide and about 1.6 voxels tall, running along model x.
      */
-    public static final Direction[] LABEL_SIDES = { Direction.WEST, Direction.EAST };
-    public static final Vec3[] LABEL_POINTS = { new Vec3(1.89, 1.5, 8), new Vec3(14.11, 1.5, 8) };
+    public static final Direction[] LABEL_SIDES = { Direction.NORTH, Direction.SOUTH };
+    public static final Vec3[] LABEL_POINTS = { new Vec3(8, 1.5, 1.89), new Vec3(8, 1.5, 14.11) };
 
     private static final float DEG = (float) (Math.PI / 180);
 

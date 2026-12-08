@@ -16,7 +16,8 @@ model (which has the cog baked in) still shows the tier's cog. The brass is Crea
 tier. `display.png` is the dark 16x16 display plate for the mB/t label.
 
 Models (`models/block/smart_pump/{block_base,item_base}.json`): Create's `mechanical_pump/block.json` / `item.json`
-elements, verbatim, plus two display plates. In the block model they sit on the input flange's west and east faces
+elements, verbatim, plus two display plates. In the block model they sit on the input flange's north and south faces (model space; the top and bottom of a
+horizontal pump)
 (fixed positions, see `smart_pump/SmartPumpGeometry.java`, which draws the label text just outside them). In the item
 model (the pump lies along X there, the cog is part of the model) they sit on the top of both flanges instead, because
 the block model's positions would be inside the flange. The plates sample the band rows 6..9 of display.png. Per id:
@@ -126,7 +127,7 @@ def plate(frm, to, outward):
     for d in ("north", "east", "south", "west", "up", "down"):
         if d == outward:
             faces[d] = {"uv": list(PLATE_UV), "texture": "#plate"}
-        elif d == {"west": "east", "east": "west", "up": "down"}[outward]:
+        elif d == {"west": "east", "east": "west", "north": "south", "south": "north", "up": "down"}[outward]:
             continue  # against the flange
         else:
             faces[d] = {"uv": list(EDGE_UV), "texture": "#plate"}
@@ -156,7 +157,7 @@ def main():
 
     write_json(ASSETS / "models/block/smart_pump/block_base.json", base_model(
         "assets/create/models/block/mechanical_pump/block.json",
-        [plate([1.9, 0.5, 3], [2, 2.5, 13], "west"), plate([14, 0.5, 3], [14.1, 2.5, 13], "east")]))
+        [plate([3, 0.5, 1.9], [13, 2.5, 2], "north"), plate([3, 0.5, 14], [13, 2.5, 14.1], "south")]))
     write_json(ASSETS / "models/block/smart_pump/item_base.json", base_model(
         "assets/create/models/block/mechanical_pump/item.json",
         [item_plate([0.5, 14, 3], [2.5, 14.1, 13]), item_plate([13.5, 14, 3], [15.5, 14.1, 13])]))
