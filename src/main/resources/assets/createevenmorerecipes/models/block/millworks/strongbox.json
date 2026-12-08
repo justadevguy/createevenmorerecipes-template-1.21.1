@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/millworks/strongbox_top",
+    "front": "createevenmorerecipes:block/millworks/strongbox_front",
+    "side": "createevenmorerecipes:block/millworks/strongbox_side"
+  }
+}

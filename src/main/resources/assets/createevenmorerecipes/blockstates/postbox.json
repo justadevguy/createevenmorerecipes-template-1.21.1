@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/millworks/postbox"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/millworks/postbox",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/millworks/postbox",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/millworks/postbox",
+      "y": 270
+    }
+  }
+}

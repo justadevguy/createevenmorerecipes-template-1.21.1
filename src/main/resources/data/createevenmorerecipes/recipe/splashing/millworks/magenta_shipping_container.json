@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:magenta_shipping_container"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:shipping_container"
+    }
+  ]
+}

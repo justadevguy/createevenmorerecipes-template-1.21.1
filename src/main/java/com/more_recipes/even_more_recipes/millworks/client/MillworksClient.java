@@ -34,6 +34,7 @@ public final class MillworksClient {
         // M7b Conveyance
 
         // M8 Storage
+        com.more_recipes.even_more_recipes.millworks.storage.client.MillStorageClient.init(modEventBus);
 
         // M9 Instruments
 

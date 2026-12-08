@@ -42,6 +42,7 @@ public final class Millworks {
         // M7b Conveyance
 
         // M8 Storage
+        com.more_recipes.even_more_recipes.millworks.storage.MillStorage.init();
 
         // M9 Instruments
 
@@ -80,6 +81,7 @@ public final class Millworks {
         // M7b Conveyance
 
         // M8 Storage
+        com.more_recipes.even_more_recipes.millworks.storage.MillStorage.register(modEventBus);
 
         // M9 Instruments
 
@@ -118,6 +120,7 @@ public final class Millworks {
         // M7b Conveyance
 
         // M8 Storage
+        com.more_recipes.even_more_recipes.millworks.storage.MillStorage.commonSetup();
 
         // M9 Instruments
 
@@ -155,6 +158,7 @@ public final class Millworks {
         // M7b Conveyance
 
         // M8 Storage
+        com.more_recipes.even_more_recipes.millworks.storage.MillStorage.registerCapabilities(event);
 
         // M9 Instruments
 
@@ -194,6 +198,7 @@ public final class Millworks {
         // M7b Conveyance
 
         // M8 Storage
+        com.more_recipes.even_more_recipes.millworks.storage.MillStorage.tabItems(items);
 
         // M9 Instruments
 

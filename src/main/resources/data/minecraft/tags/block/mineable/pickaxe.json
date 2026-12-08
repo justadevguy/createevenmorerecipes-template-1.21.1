@@ -458,6 +458,26 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:strongbox",
+    "createevenmorerecipes:shipping_container",
+    "createevenmorerecipes:white_shipping_container",
+    "createevenmorerecipes:orange_shipping_container",
+    "createevenmorerecipes:magenta_shipping_container",
+    "createevenmorerecipes:light_blue_shipping_container",
+    "createevenmorerecipes:yellow_shipping_container",
+    "createevenmorerecipes:lime_shipping_container",
+    "createevenmorerecipes:pink_shipping_container",
+    "createevenmorerecipes:gray_shipping_container",
+    "createevenmorerecipes:light_gray_shipping_container",
+    "createevenmorerecipes:cyan_shipping_container",
+    "createevenmorerecipes:purple_shipping_container",
+    "createevenmorerecipes:blue_shipping_container",
+    "createevenmorerecipes:brown_shipping_container",
+    "createevenmorerecipes:green_shipping_container",
+    "createevenmorerecipes:red_shipping_container",
+    "createevenmorerecipes:black_shipping_container",
+    "createevenmorerecipes:pallet_rack",
+    "createevenmorerecipes:postbox"
   ]
 }
