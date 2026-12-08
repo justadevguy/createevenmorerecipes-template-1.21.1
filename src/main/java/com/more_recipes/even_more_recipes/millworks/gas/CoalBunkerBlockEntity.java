@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.millworks.gas;
 
+import com.more_recipes.even_more_recipes.mixin.BlazeBurnerBlockEntityInvoker;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -51,10 +54,19 @@ public class CoalBunkerBlockEntity extends RandomizableContainerBlockEntity {
             }
         if (slot < 0)
             return;
+        ItemStack one = items.get(slot).copyWithCount(1);
+        // Create's Blaze Burner has no item handler: feed it the way Create's own fuel insertion does
+        if (level.getBlockEntity(worldPosition.below()) instanceof BlazeBurnerBlockEntity burner) {
+            BlazeBurnerBlockEntityInvoker invoker = (BlazeBurnerBlockEntityInvoker) burner;
+            if (invoker.createevenmorerecipes$tryUpdateFuel(one, false, true)) {
+                invoker.createevenmorerecipes$tryUpdateFuel(one, false, false);
+                removeItem(slot, 1);
+            }
+            return;
+        }
         IItemHandler target = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.below(), Direction.UP);
         if (target == null)
             return;
-        ItemStack one = items.get(slot).copyWithCount(1);
         if (!ItemHandlerHelper.insertItem(target, one, true).isEmpty())
             return;
         ItemHandlerHelper.insertItem(target, one, false);
