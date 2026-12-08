@@ -499,6 +499,10 @@
     "createevenmorerecipes:red_shipping_container",
     "createevenmorerecipes:black_shipping_container",
     "createevenmorerecipes:pallet_rack",
-    "createevenmorerecipes:postbox"
+    "createevenmorerecipes:postbox",
+    "createevenmorerecipes:edge_runner_mill",
+    "createevenmorerecipes:pug_mill",
+    "createevenmorerecipes:tumbler",
+    "createevenmorerecipes:printing_press"
   ]
 }

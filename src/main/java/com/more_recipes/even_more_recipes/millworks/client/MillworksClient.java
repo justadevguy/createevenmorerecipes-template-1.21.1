@@ -23,6 +23,7 @@ public final class MillworksClient {
         // M3 Kitchen
 
         // M4 Mills
+        com.more_recipes.even_more_recipes.millworks.mills.client.MillMachinesClient.init(modEventBus);
 
         // M5a Water
         com.more_recipes.even_more_recipes.millworks.water.client.WaterWorksClient.init();
