@@ -10,6 +10,8 @@ rule: non-metal yields beat vanilla by at most 1.5x), checked below:
   2 glass -> 3 bottles (crafting 1 glass -> 1 bottle: 1.5x);  glass + 3 amethyst shards -> 2 tinted glass (crafting
   4 shards + 1 glass -> 2: 1.33x on shards);  8 glass + 1 dye -> 8 stained glass (crafting 1x);  stained glass -> 3
   stained panes (1.13x);  glass -> Create's four framed / tiled glasses 1:1;  fulgurite -> 4 tinted glass.
+Exempt from the check (EXEMPT below): items with no vanilla recipe to compare with. Quartz update Q13: 4 glass +
+1 quartz -> 1 Prism.
 Recipe ids: the pane recipe is `glass_pane` and every other recipe taking only plain glass is `glass_to_<x>`, so with no
 filter set a stack of glass makes panes first (the machine sorts by id after the number of different ingredients).
 """
@@ -28,6 +30,11 @@ CHECKS = {
     "glass_pane": (16 / 6, 3 / 1),
     "glass_to_bottles": (1 / 1, 3 / 2),
     "glass_to_tinted_glass": (2 / 4, 2 / 3),
+}
+
+# Recipes with no vanilla equivalent, so no ratio to hold to 1.5x (they still have to be listed here on purpose).
+EXEMPT = {
+    "glass_quartz_to_prism": "Prism (Quartz update Q13) has no vanilla recipe",
 }
 
 
@@ -54,6 +61,8 @@ def main():
     recipe("glass_to_bottles", [item(glass)] * 2, [result("minecraft:glass_bottle", 3)], 60)
     recipe("glass_to_tinted_glass", [item(glass)] + [item("minecraft:amethyst_shard")] * 3,
            [result("minecraft:tinted_glass", 2)], 60)
+    recipe("glass_quartz_to_prism", [item(glass)] * 4 + [item("minecraft:quartz")],
+           [result("createevenmorerecipes:prism")], 80)
     for glass_id in ("framed_glass", "horizontal_framed_glass", "vertical_framed_glass", "tiled_glass"):
         recipe("glass_to_" + glass_id, [item(glass)], [result("create:" + glass_id)], 40)
     for colour in COLOURS:
@@ -66,7 +75,7 @@ def main():
     bad = [n for n, (vanilla, ours) in CHECKS.items() if ours / vanilla > 1.5 + 1e-9]
     if bad:
         raise SystemExit("Yield above 1.5x vanilla: " + ", ".join(bad))
-    print("Wrote %d glassblowing recipes." % len(list(OUT.glob("*.json"))))
+    print("Wrote %d glassblowing recipes (%d exempt from the 1.5x check)." % (len(list(OUT.glob("*.json"))), len(EXEMPT)))
 
 
 if __name__ == "__main__":

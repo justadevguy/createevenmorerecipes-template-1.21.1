@@ -4752,5 +4752,12 @@
   "block.createevenmorerecipes.rose_quartz_slab": "Rose Quartz Slab",
   "block.createevenmorerecipes.rose_quartz_brick_slab": "Rose Quartz Brick Slab",
   "block.createevenmorerecipes.rose_quartz_wall": "Rose Quartz Wall",
-  "block.createevenmorerecipes.rose_quartz_brick_wall": "Rose Quartz Brick Wall"
+  "block.createevenmorerecipes.rose_quartz_brick_wall": "Rose Quartz Brick Wall",
+  "item.createevenmorerecipes.prism": "Prism",
+  "item.createevenmorerecipes.prism.tooltip.summary": "A glass _prism_ that splits light into a rainbow. Made in the _Glassworks_ from glass and quartz. Crafts the _Prism Lamp_.",
+  "block.createevenmorerecipes.prism_lamp": "Prism Lamp",
+  "block.createevenmorerecipes.prism_lamp.tooltip.summary": "A redstone lamp that, while _powered_, shines at full brightness and steps through _seven colours_, one per second. Unpowered, it does nothing.",
+  "item.createevenmorerecipes.prismatic_mechanism": "Prismatic Mechanism",
+  "item.createevenmorerecipes.incomplete_prismatic_mechanism": "Incomplete Prismatic Mechanism",
+  "item.createevenmorerecipes.prismatic_mechanism.tooltip.summary": "The crafting part of the _Prismatic_ quartz machines: a _Network Mechanism_ finished with a _Flawless Prismatic Quartz_, a _Prismatic Tube_ and _Molten Quartz_."
 }
