@@ -4945,5 +4945,20 @@
   "trim_material.createevenmorerecipes.verdant": "Verdant Quartz Material",
   "trim_material.createevenmorerecipes.ember": "Ember Quartz Material",
   "trim_material.createevenmorerecipes.onyx": "Onyx Material",
-  "trim_material.createevenmorerecipes.prismatic": "Prismatic Quartz Material"
+  "trim_material.createevenmorerecipes.prismatic": "Prismatic Quartz Material",
+  "item.createevenmorerecipes.ember_lining": "Ember Lining",
+  "item.createevenmorerecipes.ember_lining.tooltip.summary": "Right-click a _Blaze Burner_ to fit it. Its solid fuel lasts twice as long.",
+  "item.createevenmorerecipes.ember_lining.tooltip.condition1": "When fitted to a Blaze Burner",
+  "item.createevenmorerecipes.ember_lining.tooltip.behaviour1": "Fuel and Blaze Cakes burn _half as fast_, so each lasts twice as long. It does not fit an Extreme Blaze Burner (that takes an Ember Core). It drops when the burner is broken; sneak with empty hands to take it out.",
+  "item.createevenmorerecipes.ember_core": "Ember Core",
+  "item.createevenmorerecipes.ember_core.tooltip.summary": "Right-click an _Extreme Blaze Burner_ to fit it. Ultra heat costs half the fuel.",
+  "item.createevenmorerecipes.ember_core.tooltip.condition1": "When fitted to an Extreme Blaze Burner",
+  "item.createevenmorerecipes.ember_core.tooltip.behaviour1": "While Ultra-heated, the burner uses _half as much_ fuel, so a Blaze Cake lasts twice as long. An Extreme Blaze Burner is still the only source of Ultra heat. It drops when the burner is broken; sneak with empty hands to take it out.",
+  "createevenmorerecipes.quartz.ember.lining_fitted": "Ember Lining fitted: the fuel lasts twice as long",
+  "createevenmorerecipes.quartz.ember.lining_present": "This burner already has an Ember Lining",
+  "createevenmorerecipes.quartz.ember.lining_removed": "Took the Ember Lining out of the burner",
+  "createevenmorerecipes.quartz.ember.core_fitted": "Ember Core fitted: Ultra heat costs half the fuel",
+  "createevenmorerecipes.quartz.ember.core_present": "This burner already has an Ember Core",
+  "createevenmorerecipes.quartz.ember.core_removed": "Took the Ember Core out of the burner",
+  "createevenmorerecipes.quartz.ember.core_goggle": "Ember Core: Ultra heat uses half the fuel"
 }
