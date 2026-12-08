@@ -54,6 +54,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.init();
 
         // M9 Instruments
+        com.more_recipes.even_more_recipes.millworks.instruments.MillInstruments.init();
 
         // M10 Kinetic
 
@@ -96,6 +97,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.register(modEventBus);
 
         // M9 Instruments
+        com.more_recipes.even_more_recipes.millworks.instruments.MillInstruments.register(modEventBus);
 
         // M10 Kinetic
 
@@ -140,6 +142,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.commonSetup();
 
         // M9 Instruments
+        com.more_recipes.even_more_recipes.millworks.instruments.MillInstruments.commonSetup();
 
         // M10 Kinetic
 
@@ -184,6 +187,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.registerCapabilities(event);
 
         // M9 Instruments
+        com.more_recipes.even_more_recipes.millworks.instruments.MillInstruments.registerCapabilities(event);
 
         // M10 Kinetic
 
@@ -231,6 +235,7 @@ public final class Millworks {
         com.more_recipes.even_more_recipes.millworks.storage.MillStorage.tabItems(items);
 
         // M9 Instruments
+        com.more_recipes.even_more_recipes.millworks.instruments.MillInstruments.tabItems(items);
 
         // M10 Kinetic
 

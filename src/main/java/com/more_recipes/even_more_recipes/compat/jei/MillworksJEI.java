@@ -63,6 +63,7 @@ public final class MillworksJEI {
         // M8 Storage
         MillworksStorageJEI.register(registration);
         // M9 Instruments
+        MillworksInstrumentsJEI.registerRecipes(registration);
         // M10 Kinetic
         // M11 Fabrication routes
         // M12 Advancements
