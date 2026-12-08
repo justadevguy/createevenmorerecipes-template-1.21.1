@@ -12,6 +12,10 @@ data/createevenmorerecipes):
     textures/block/stabilizing_bath/{body,band,rim,inside}.png
     models/block/stabilizing_bath/block.json, models/item/stabilizing_bath.json, blockstates/stabilizing_bath.json
     loot_table/blocks/stabilizing_bath.json
+Redstone R11e tiers (compressed / parallel / routed_stabilizing_bath, plus the two lane blocks that reuse the Parallel /
+Routed models): the same tub model under textures/block/<id>/{body,band,rim,inside}.png recoloured (dark copper,
+red, magenta), the Compressed frame a dark-copper steel casing and the Parallel / Routed frames the Parallel / Routed
+casings; blockstates (the rows by `axis`, the lanes by `axis` and `positive`), item models and the three loot tables.
 The tag entries (mineable/pickaxe, redstone_synthesis_items) are hand-appended lines, not written here. Everything is
 opaque (no transparent pixels), so no cutout render type is needed.
 """
@@ -22,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
-from workshop_common import ASSETS, ROOT, box, save_texture, write_model  # noqa: E402
+from workshop_common import ASSETS, DARK_COPPER, ROOT, TEXTURES, box, recolour, save_texture, write_model  # noqa: E402
 
 from PIL import Image  # noqa: E402
 
@@ -125,7 +129,18 @@ def band_box(frm, to, name):
     return el
 
 
-def model():
+RED = [(0.0, (40, 10, 10)), (0.5, (140, 36, 32)), (1.0, (214, 96, 84))]
+MAGENTA = [(0.0, (40, 10, 38)), (0.5, (136, 40, 130)), (1.0, (210, 100, 200))]
+
+# Tier id -> (ramp, frame texture (None: generated), blockstate kind)
+TIERS = {
+    "compressed_stabilizing_bath": (DARK_COPPER, None, "single"),
+    "parallel_stabilizing_bath": (RED, "createevenmorerecipes:block/parallel_kinetics/andesite_casing", "row"),
+    "routed_stabilizing_bath": (MAGENTA, "createevenmorerecipes:block/routed_parallel_kinetics/andesite_casing", "row"),
+}
+
+
+def model(prefix="stabilizing_bath", frame="createevenmorerecipes:block/steel_casing"):
     els = []
     # Four andesite legs and the base plate.
     for x0, z0 in ((0, 0), (13, 0), (0, 13), (13, 13)):
@@ -152,12 +167,12 @@ def model():
     return {
         "parent": "minecraft:block/block",
         "textures": {
-            "frame": "createevenmorerecipes:block/steel_casing",
-            "body": "createevenmorerecipes:block/stabilizing_bath/body",
-            "band": "createevenmorerecipes:block/stabilizing_bath/band",
-            "rim": "createevenmorerecipes:block/stabilizing_bath/rim",
-            "inside": "createevenmorerecipes:block/stabilizing_bath/inside",
-            "particle": "createevenmorerecipes:block/stabilizing_bath/body",
+            "frame": frame,
+            "body": f"createevenmorerecipes:block/{prefix}/body",
+            "band": f"createevenmorerecipes:block/{prefix}/band",
+            "rim": f"createevenmorerecipes:block/{prefix}/rim",
+            "inside": f"createevenmorerecipes:block/{prefix}/inside",
+            "particle": f"createevenmorerecipes:block/{prefix}/body",
         },
         "elements": els,
     }
@@ -168,7 +183,44 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+def loot(block):
+    return {
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1.0,
+            "bonus_rolls": 0.0,
+            "entries": [{"type": "minecraft:item", "name": "createevenmorerecipes:" + block}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}],
+        }],
+        "random_sequence": "createevenmorerecipes:blocks/" + block,
+    }
+
+
+def tiers():
+    from PIL import Image
+    for tid, (ramp, frame, kind) in TIERS.items():
+        for name, img in (("body", body()), ("band", band()), ("rim", rim())):
+            save_texture(f"block/{tid}/{name}", recolour(img, ramp))
+        save_texture(f"block/{tid}/inside", inside())
+        if frame is None:
+            frame = f"createevenmorerecipes:block/{tid}/frame"
+            save_texture(f"block/{tid}/frame", recolour(Image.open(TEXTURES / "block/steel_casing.png"), ramp))
+        write_model(f"block/{tid}/block", model(tid, frame))
+        write_model(f"item/{tid}", {"parent": f"createevenmorerecipes:block/{tid}/block"})
+        mdl = f"createevenmorerecipes:block/{tid}/block"
+        if kind == "single":
+            write_json(ASSETS / f"blockstates/{tid}.json", {"variants": {"": {"model": mdl}}})
+        else:
+            write_json(ASSETS / f"blockstates/{tid}.json", {"variants": {
+                "axis=x": {"model": mdl}, "axis=z": {"model": mdl, "y": 90}}})
+            write_json(ASSETS / f"blockstates/{tid}_lane.json", {"variants": {
+                f"axis={a},positive={p}": ({"model": mdl} if a == "x" else {"model": mdl, "y": 90})
+                for a in ("x", "z") for p in ("false", "true")}})
+        write_json(DATA / f"loot_table/blocks/{tid}.json", loot(tid))
+
+
 def main():
+    tiers()
     for name, img in (("body", body()), ("band", band()), ("rim", rim()), ("inside", inside())):
         save_texture("block/stabilizing_bath/" + name, img)
     write_model("block/stabilizing_bath/block", model())

@@ -89,9 +89,9 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         LerpedFloat.linear().startWithValue(0)};
 
     private boolean levelInit;
-    private ItemStack dipping = ItemStack.EMPTY;
-    private float progress;
-    private int time = StabilizingRecipe.DEFAULT_TIME;
+    protected ItemStack dipping = ItemStack.EMPTY;
+    protected float progress;
+    protected int time = StabilizingRecipe.DEFAULT_TIME;
     private State state = State.IDLE;
     private String missing = "";
     private boolean dirty;
@@ -116,7 +116,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         inputInv = new ItemStackHandler(1) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
-                return recipeFor(stack) != null;
+                return canTakeInput(stack);
             }
 
             @Override
@@ -150,7 +150,12 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         return current.recipes();
     }
 
-    private @Nullable StabilizingRecipe recipeFor(ItemStack stack) {
+    /** Whether the input slot takes this stack (a part some recipe dips; the Routed tier also takes packages). */
+    protected boolean canTakeInput(ItemStack stack) {
+        return recipeFor(stack) != null;
+    }
+
+    protected @Nullable StabilizingRecipe recipeFor(ItemStack stack) {
         if (level == null || stack.isEmpty())
             return null;
         for (RecipeHolder<StabilizingRecipe> holder : recipes())
@@ -171,7 +176,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
     }
 
     /** The input tank that holds a fluid matching the ingredient with at least {@code amount} mB, or null. */
-    private @Nullable FluidTank tankFor(SizedFluidIngredient ing, int amount) {
+    protected @Nullable FluidTank tankFor(SizedFluidIngredient ing, int amount) {
         for (int i = 0; i < OUT_TANK; i++) {
             FluidStack fluid = tanks[i].getFluid();
             if (!fluid.isEmpty() && ing.ingredient().test(fluid) && fluid.getAmount() >= amount)
@@ -181,14 +186,14 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
     }
 
     /** The first fluid ingredient of the recipe the tanks cannot cover for {@code count} parts, or null if all are there. */
-    private @Nullable SizedFluidIngredient missingFluid(StabilizingRecipe recipe, int count) {
+    protected @Nullable SizedFluidIngredient missingFluid(StabilizingRecipe recipe, int count) {
         for (SizedFluidIngredient ing : recipe.getFluidIngredients())
             if (tankFor(ing, ing.amount() * count) == null)
                 return ing;
         return null;
     }
 
-    private static String fluidKey(SizedFluidIngredient ing) {
+    protected static String fluidKey(SizedFluidIngredient ing) {
         FluidStack[] fluids = ing.getFluids();
         return fluids.length == 0 ? "" : BuiltInRegistries.FLUID.getKey(fluids[0].getFluid()).toString();
     }
@@ -202,7 +207,26 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
     }
 
     public IFluidHandler fluidHandler() {
+        bindTanks();
         return fluidHandler;
+    }
+
+    /** Whether this block entity holds its own tanks (and saves them); a lane of a row uses its master's. */
+    protected boolean ownsTanks() {
+        return true;
+    }
+
+    /** Lanes: point {@link #tanks} at the master's tanks. Called before every use of the tanks. */
+    protected void bindTanks() {}
+
+    /** The block entity whose tanks, fill levels and fluids this one shows (itself, or a lane's master). */
+    public StabilizingBathBlockEntity tankHolder() {
+        return this;
+    }
+
+    /** Hook of the Routed tier: runs the whole cycle for a package in the input slot. True if it did. */
+    protected boolean tickPackage() {
+        return false;
     }
 
     public State state() {
@@ -232,6 +256,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         super.tick();
         if (level == null)
             return;
+        bindTanks();
         if (level.isClientSide) {
             clientTick();
             return;
@@ -244,6 +269,8 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
     }
 
     private void tickDipping() {
+        if (tickPackage())
+            return;
         if (dipping.isEmpty()) {
             progress = 0;
             ItemStack input = inputInv.getStackInSlot(0);
@@ -326,7 +353,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         setState(State.IDLE, "");
     }
 
-    private void setState(State value, String missingFluid) {
+    protected void setState(State value, String missingFluid) {
         if (state == value && missing.equals(missingFluid))
             return;
         state = value;
@@ -334,7 +361,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         markDirty();
     }
 
-    private void markDirty() {
+    protected void markDirty() {
         dirty = true;
         setChanged();
     }
@@ -370,7 +397,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         compound.putInt("Time", time);
         compound.putInt("State", state.ordinal());
         compound.putString("Missing", missing);
-        for (int i = 0; i < TANKS; i++)
+        for (int i = 0; ownsTanks() && i < TANKS; i++)
             compound.put("Tank" + i, tanks[i].writeToNBT(registries, new CompoundTag()));
         compound.put("Input", inputInv.serializeNBT(registries));
         compound.put("Output", outputInv.serializeNBT(registries));
@@ -385,7 +412,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
         State[] states = State.values();
         state = states[Math.floorMod(compound.getInt("State"), states.length)];
         missing = compound.getString("Missing");
-        for (int i = 0; i < TANKS; i++)
+        for (int i = 0; ownsTanks() && i < TANKS; i++)
             tanks[i].readFromNBT(registries, compound.getCompound("Tank" + i));
         inputInv.deserializeNBT(registries, compound.getCompound("Input"));
         outputInv.deserializeNBT(registries, compound.getCompound("Output"));
@@ -407,6 +434,7 @@ public class StabilizingBathBlockEntity extends SmartBlockEntity implements IHav
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        bindTanks();
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         Component status = switch (state) {
             case IDLE -> Component.translatable("createevenmorerecipes.stabilizing_bath.state.idle");

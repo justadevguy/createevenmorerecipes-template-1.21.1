@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.redstone.bath;
 
+import java.util.function.Supplier;
+
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -30,8 +32,16 @@ public class StabilizingBathBlock extends Block implements IBE<StabilizingBathBl
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 15, 16);
 
+    private final Supplier<? extends BlockEntityType<? extends StabilizingBathBlockEntity>> type;
+
     public StabilizingBathBlock(Properties properties) {
+        this(properties, () -> StabilizingBaths.BATH_BE.get());
+    }
+
+    /** A tier of the bath: the same block under its own block entity type. */
+    public StabilizingBathBlock(Properties properties, Supplier<? extends BlockEntityType<? extends StabilizingBathBlockEntity>> type) {
         super(properties);
+        this.type = type;
     }
 
     @Override
@@ -99,7 +109,7 @@ public class StabilizingBathBlock extends Block implements IBE<StabilizingBathBl
 
     @Override
     public BlockEntityType<? extends StabilizingBathBlockEntity> getBlockEntityType() {
-        return StabilizingBaths.BATH_BE.get();
+        return type.get();
     }
 
     @Override

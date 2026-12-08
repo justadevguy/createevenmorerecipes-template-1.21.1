@@ -4,6 +4,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis;
+import com.more_recipes.even_more_recipes.redstone.bath.BathTiers;
 import com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths;
 import com.more_recipes.even_more_recipes.redstone.recipe.StabilizingRecipe;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -32,6 +33,9 @@ public class StabilizingCategory extends CreateRecipeCategory<StabilizingRecipe>
         return new CreateRecipeCategory.Builder<StabilizingRecipe>(StabilizingRecipe.class)
             .addTypedRecipes(RedstoneSynthesis.STABILIZING)
             .catalyst(StabilizingBaths.BATH::get)
+            .catalyst(BathTiers.COMPRESSED_BATH::get)
+            .catalyst(BathTiers.PARALLEL.master()::get)
+            .catalyst(BathTiers.ROUTED.master()::get)
             .itemIcon(StabilizingBaths.BATH.get())
             .emptyBackground(178, 80)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "stabilizing"), StabilizingCategory::new);
