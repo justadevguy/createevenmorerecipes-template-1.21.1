@@ -81,4 +81,9 @@ public class QuicksilverRefiningRecipe extends StandardProcessingRecipe<SingleRe
     protected boolean canSpecifyDuration() {
         return true;
     }
+
+    @Override
+    protected boolean canRequireHeat() {
+        return true;
+    }
 }
