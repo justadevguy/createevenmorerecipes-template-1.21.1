@@ -1,6 +1,6 @@
 # Quartz update
 
-Ten quartz types, each with an early, a mid and an end-game stage, plus the Crystal Growth Chamber, budding blocks, Tuning Crystals, decor and the Dispatch Core. Package `quartz/` (holder `Quartz`, client `quartz/client/QuartzClient`). Advancement root `quartz/root`. Keep this file up to date when changing the system. Status: Q0 (foundation) in progress; Q0a (core Java: types, registration, budding blocks, `crystal_growing` type) is done, assets / recipes / lang / Tuning Crystals / fan boosters are other Q0 stages.
+Ten quartz types, each with an early, a mid and an end-game stage, plus the Crystal Growth Chamber, budding blocks, Tuning Crystals, decor and the Dispatch Core. Package `quartz/` (holder `Quartz`, client `quartz/client/QuartzClient`). Advancement root `quartz/root`. Keep this file up to date when changing the system. Status: Q0 (foundation) built and merged on `quartz-update`: items, budding blocks, fluids, `crystal_growing` type, 89 generated recipes, assets, lang, tags, advancements, CRYSTAL upgrade slot (effects are Q3) and fan boosters. Datapack load checked on the game-test server (all recipes, loot tables and advancements load; a budding block grows to clusters) and the client loads with no asset errors; not checked by eye. The fan booster +1 is untested in game. Q1-Q16 not started.
 
 ## The quartz types (`QuartzType` enum)
 
