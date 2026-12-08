@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluid_expansion/salt/salt_bricks",
+    "top": "createevenmorerecipes:block/fluid_expansion/salt/salt_bricks",
+    "side": "createevenmorerecipes:block/fluid_expansion/salt/salt_bricks"
+  }
+}

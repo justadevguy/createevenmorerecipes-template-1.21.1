@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:purple_plastic_block"
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:purple_plastic_panel"
+  }
+}
