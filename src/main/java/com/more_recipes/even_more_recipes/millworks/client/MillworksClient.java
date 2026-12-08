@@ -1,0 +1,51 @@
+package com.more_recipes.even_more_recipes.millworks.client;
+
+import net.neoforged.bus.api.IEventBus;
+
+/**
+ * Client side of the Millworks update. Each stage adds ONE line under its own comment (its own
+ * {@code <stage>/client/} class does the work: partials, renderers, visuals, screens, model swaps), so parallel stages
+ * only add lines. Partial models must be created here (client construction), before models load.
+ */
+public final class MillworksClient {
+
+    private MillworksClient() {}
+
+    /** From the client mod constructor. */
+    public static void init(IEventBus modEventBus) {
+        // M1 Steam
+
+        // M2 Gas and Fire
+
+        // M3 Kitchen
+
+        // M4 Mills
+
+        // M5a Water
+
+        // M5b Fountains
+
+        // M6a Tracks
+
+        // M6b Railway
+
+        // M7a Pneumatics
+
+        // M7b Conveyance
+
+        // M8 Storage
+
+        // M9 Instruments
+
+        // M10 Kinetic
+
+        // M11 Fabrication routes
+
+        // M12 Advancements
+
+        // M13 Ponder
+
+        // M14 Mixin hooks (Opus)
+
+    }
+}

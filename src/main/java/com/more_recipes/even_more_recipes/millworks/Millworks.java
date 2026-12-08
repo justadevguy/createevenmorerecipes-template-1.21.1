@@ -1,0 +1,212 @@
+package com.more_recipes.even_more_recipes.millworks;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+/**
+ * The Millworks update: industrial blocks in Cast Iron (steam, gas, kitchen, mills, railway, town), Bronze (weather,
+ * water, pneumatics) and Steel (logistics, railway, power). See {@code guide/systems/millworks.md}.
+ *
+ * Every stage has its own sub-package and sub-holder, hooked in with ONE line per method below, directly under its own
+ * comment (keep the blank line after it), so parallel branches only add lines. A stage never reads another stage's
+ * Java fields: it refers to the other stage's blocks and items by id or tag. Shared APIs live in {@code millworks/api/}.
+ */
+public final class Millworks {
+
+    private Millworks() {}
+
+    /** Called from the mod constructor: loading the holders adds their blocks, items and block entities. */
+    public static void init() {
+        // M1 Steam
+
+        // M2 Gas and Fire
+
+        // M3 Kitchen
+
+        // M4 Mills
+
+        // M5a Water
+
+        // M5b Fountains
+
+        // M6a Tracks
+
+        // M6b Railway
+
+        // M7a Pneumatics
+
+        // M7b Conveyance
+
+        // M8 Storage
+
+        // M9 Instruments
+
+        // M10 Kinetic
+
+        // M11 Fabrication routes
+
+        // M12 Advancements
+
+        // M13 Ponder
+
+        // M14 Mixin hooks (Opus)
+
+    }
+
+    /** Called from the mod constructor: our own registers (recipe types, Display Sources, menus, triggers, ...). */
+    public static void register(IEventBus modEventBus) {
+        // M1 Steam
+
+        // M2 Gas and Fire
+
+        // M3 Kitchen
+
+        // M4 Mills
+
+        // M5a Water
+
+        // M5b Fountains
+
+        // M6a Tracks
+
+        // M6b Railway
+
+        // M7a Pneumatics
+
+        // M7b Conveyance
+
+        // M8 Storage
+
+        // M9 Instruments
+
+        // M10 Kinetic
+
+        // M11 Fabrication routes
+
+        // M12 Advancements
+
+        // M13 Ponder
+
+        // M14 Mixin hooks (Opus)
+
+    }
+
+    /** Common setup, inside {@code enqueueWork}: stress values, BoilerHeater, Display Sources, mounted storage. */
+    public static void commonSetup() {
+        // M1 Steam
+
+        // M2 Gas and Fire
+
+        // M3 Kitchen
+
+        // M4 Mills
+
+        // M5a Water
+
+        // M5b Fountains
+
+        // M6a Tracks
+
+        // M6b Railway
+
+        // M7a Pneumatics
+
+        // M7b Conveyance
+
+        // M8 Storage
+
+        // M9 Instruments
+
+        // M10 Kinetic
+
+        // M11 Fabrication routes
+
+        // M12 Advancements
+
+        // M13 Ponder
+
+        // M14 Mixin hooks (Opus)
+
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // M1 Steam
+
+        // M2 Gas and Fire
+
+        // M3 Kitchen
+
+        // M4 Mills
+
+        // M5a Water
+
+        // M5b Fountains
+
+        // M6a Tracks
+
+        // M6b Railway
+
+        // M7a Pneumatics
+
+        // M7b Conveyance
+
+        // M8 Storage
+
+        // M9 Instruments
+
+        // M10 Kinetic
+
+        // M11 Fabrication routes
+
+        // M12 Advancements
+
+        // M13 Ponder
+
+        // M14 Mixin hooks (Opus)
+
+    }
+
+    /** Creative tab entries (Create's base tab), in order. */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        // M1 Steam
+
+        // M2 Gas and Fire
+
+        // M3 Kitchen
+
+        // M4 Mills
+
+        // M5a Water
+
+        // M5b Fountains
+
+        // M6a Tracks
+
+        // M6b Railway
+
+        // M7a Pneumatics
+
+        // M7b Conveyance
+
+        // M8 Storage
+
+        // M9 Instruments
+
+        // M10 Kinetic
+
+        // M11 Fabrication routes
+
+        // M12 Advancements
+
+        // M13 Ponder
+
+        // M14 Mixin hooks (Opus)
+
+        return items;
+    }
+}

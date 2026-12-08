@@ -605,6 +605,9 @@ public class CreateEvenMoreRecipes {
         // Infrastructure update: working Bronze / Cast Iron / Steel infrastructure blocks and decor
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.init();
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.register(modEventBus);
+        // Millworks update: industrial Cast Iron / Bronze / Steel blocks
+        com.more_recipes.even_more_recipes.millworks.Millworks.init();
+        com.more_recipes.even_more_recipes.millworks.Millworks.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
         Lubrication.init();
@@ -690,6 +693,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
+            com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
             NetworkTier.commonSetup();
@@ -743,6 +747,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
     }
@@ -803,6 +808,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
