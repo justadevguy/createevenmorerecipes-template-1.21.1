@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/solar_receiver/off"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/solar_receiver/off"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/solar_receiver/kindled"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/solar_receiver/kindled"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/solar_receiver/seething"
+    }
+  }
+}

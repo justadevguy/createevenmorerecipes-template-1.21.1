@@ -1,0 +1,148 @@
+{
+  "textures": {
+    "casing": "createevenmorerecipes:block/steel_casing",
+    "frame": "createevenmorerecipes:block/steel_polished",
+    "mirror": "createevenmorerecipes:block/heliostat/mirror",
+    "particle": "createevenmorerecipes:block/steel_polished"
+  },
+  "elements": [
+    {
+      "name": "frame",
+      "from": [
+        2,
+        11,
+        2
+      ],
+      "to": [
+        14,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            14,
+            5
+          ],
+          "texture": "#frame"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            14,
+            5
+          ],
+          "texture": "#frame"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            14,
+            5
+          ],
+          "texture": "#frame"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            14,
+            5
+          ],
+          "texture": "#frame"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#frame"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "mirror",
+      "from": [
+        3,
+        12,
+        3
+      ],
+      "to": [
+        13,
+        12.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3.5,
+            13,
+            4
+          ],
+          "texture": "#mirror"
+        },
+        "east": {
+          "uv": [
+            3,
+            3.5,
+            13,
+            4
+          ],
+          "texture": "#mirror"
+        },
+        "south": {
+          "uv": [
+            3,
+            3.5,
+            13,
+            4
+          ],
+          "texture": "#mirror"
+        },
+        "west": {
+          "uv": [
+            3,
+            3.5,
+            13,
+            4
+          ],
+          "texture": "#mirror"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#mirror"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#mirror"
+        }
+      }
+    }
+  ]
+}
