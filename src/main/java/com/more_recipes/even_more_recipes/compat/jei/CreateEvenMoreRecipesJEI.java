@@ -178,6 +178,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Quartz update
         QuartzJEI.addCategories(categories);
         // Fluid Expansion
+        // Fluid Expansion update
         FluidExpansionJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));

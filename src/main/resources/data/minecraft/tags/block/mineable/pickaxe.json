@@ -815,6 +815,9 @@
     "createevenmorerecipes:sulfur_burner",
     "createevenmorerecipes:flue_gas_scrubber",
     "createevenmorerecipes:chemical_reactor",
-    "createevenmorerecipes:electrolyzer"
+    "createevenmorerecipes:electrolyzer",
+    "createevenmorerecipes:glass_tank_furnace",
+    "createevenmorerecipes:concrete_mixer",
+    "createevenmorerecipes:molten_salt_thermal_store"
   ]
 }

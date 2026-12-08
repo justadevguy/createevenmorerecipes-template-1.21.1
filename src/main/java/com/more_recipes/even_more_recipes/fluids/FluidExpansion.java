@@ -36,6 +36,8 @@ public final class FluidExpansion {
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
     public static void register(IEventBus modEventBus) {
+        CastIronB.init(); // F4b
+        CastIronB.register(modEventBus); // F4b
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.register(modEventBus);
@@ -46,6 +48,7 @@ public final class FluidExpansion {
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         ExpansionLiquidBlock.registerInteractions();
+        CastIronB.commonSetup(); // F4b
         com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.commonSetup();
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.commonSetup();
         com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks.commonSetup();
@@ -57,6 +60,7 @@ public final class FluidExpansion {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        CastIronB.registerCapabilities(event); // F4b
         // NeoForge's CapabilityHooks registers FluidBucketWrapper only for items whose class is exactly BucketItem,
         // so the placeable buckets already have the capability; the SealedBucketItem subclass needs it from us.
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
@@ -79,6 +83,7 @@ public final class FluidExpansion {
     /** The buckets, for the creative tab. */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(CastIronB.tabItems()); // F4b
         items.addAll(ExpansionItems.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.tabItems());
