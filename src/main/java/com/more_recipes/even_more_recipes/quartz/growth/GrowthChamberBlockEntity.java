@@ -86,7 +86,7 @@ public class GrowthChamberBlockEntity extends WorkshopMachineBlockEntity<Crystal
     }
 
     private void scanHeat() {
-        AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
         if (found.equals(heat))
             return;
         heat = found;
@@ -157,7 +157,7 @@ public class GrowthChamberBlockEntity extends WorkshopMachineBlockEntity<Crystal
     @Override
     protected void onRunsCompleted(CrystalGrowingRecipe recipe, int runs) {
         if (level != null)
-            level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8f,
+            machineSound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8f,
                 0.9f + level.random.nextFloat() * 0.3f);
     }
 
