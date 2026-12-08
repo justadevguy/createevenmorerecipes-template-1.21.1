@@ -122,6 +122,7 @@ public class CreateEvenMoreRecipesClient {
         LubricationClient.init(modEventBus);
         // Quartz update: Quartz Solution tint
         com.more_recipes.even_more_recipes.quartz.client.QuartzClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.rose.client.RoseQuartzClient.init(modEventBus);
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
