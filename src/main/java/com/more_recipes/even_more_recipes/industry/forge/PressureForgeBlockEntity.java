@@ -70,7 +70,7 @@ public class PressureForgeBlockEntity extends WorkshopMachineBlockEntity<Forging
     }
 
     private void scanHeat() {
-        AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
         if (found.equals(heat))
             return;
         heat = found;
@@ -116,7 +116,7 @@ public class PressureForgeBlockEntity extends WorkshopMachineBlockEntity<Forging
     @Override
     protected void onRunsCompleted(ForgingRecipe recipe, int runs) {
         if (level != null)
-            level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f,
+            machineSound(SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f,
                 0.7f + level.random.nextFloat() * 0.2f);
     }
 

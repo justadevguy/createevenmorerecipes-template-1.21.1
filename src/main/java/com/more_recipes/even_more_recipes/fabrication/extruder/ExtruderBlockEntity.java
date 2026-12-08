@@ -245,7 +245,7 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
     }
 
     private void scanHeat() {
-        AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
         if (found.equals(heat))
             return;
         heat = found;
@@ -295,7 +295,7 @@ public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRec
             return;
         boolean lubricatedRun = ranLubricated;
         ranLubricated = false;
-        level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.4f,
+        machineSound(SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.4f,
             0.8f + level.random.nextFloat() * 0.2f);
         if (lubricatedRun && level instanceof ServerLevel server)
             FanAdvancements.awardNear(server, Vec3.atCenterOf(worldPosition), "fabrication/well_lubricated");

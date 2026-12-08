@@ -42,6 +42,8 @@ public final class MachineUpgradeState {
     private final List<Entry> entries = new ArrayList<>(2);
     private float speedFactor = 1;
     private float stressFactor = 1;
+    /** Bit {@code 1 << effect.ordinal()} per {@link CrystalEffect} some fitted crystal gives (Prismatic counted); see {@link #recompute}. */
+    private int effectMask;
 
     // Flywheel (server, saved with the list): momentum left in ticks, ticks of continuous running since the last stop,
     // and the last speed (RPM, absolute value) the machine ran at. Never generates stress or rotation.
@@ -101,15 +103,12 @@ public final class MachineUpgradeState {
     }
 
     /**
-     * Whether a fitted Tuning Crystal gives {@code effect}. Pure: reads the stored list (at most a handful of
-     * entries), so it is safe to call every tick; hot callers may cache it until {@code onUpgradesChanged}. The
-     * Prismatic crystal counts as Signal, Heat-Hold, Coolant and Silent too.
+     * Whether a fitted Tuning Crystal gives {@code effect}. A bit test on a mask rebuilt whenever the list changes
+     * ({@link #recompute}), so it is free to call every tick. The Prismatic crystal counts as Signal, Heat-Hold,
+     * Coolant and Silent too.
      */
     public boolean hasEffect(CrystalEffect effect) {
-        for (Entry entry : entries)
-            if (entry.item instanceof TuningCrystalItem crystal && crystal.effect().provides(effect))
-                return true;
-        return false;
+        return (effectMask & (1 << effect.ordinal())) != 0;
     }
 
     /** Fits the upgrade (call after {@link #check}); {@code face} is the clicked face, the Loader's. */
@@ -150,12 +149,18 @@ public final class MachineUpgradeState {
 
     private void recompute() {
         float speed = 1, stress = 1;
+        int mask = 0;
         for (Entry entry : entries) {
             speed *= entry.item.speedFactor();
             stress *= entry.item.stressFactor();
+            if (entry.item instanceof TuningCrystalItem crystal)
+                for (CrystalEffect effect : CrystalEffect.values())
+                    if (crystal.effect().provides(effect))
+                        mask |= 1 << effect.ordinal();
         }
         speedFactor = speed;
         stressFactor = stress;
+        effectMask = mask;
     }
 
     // ---- Flywheel -----------------------------------------------------------------------------------------------
