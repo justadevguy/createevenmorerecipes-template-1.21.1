@@ -13,7 +13,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 /**
  * Amalgamating ({@code createevenmorerecipes:amalgamating}), the Amalgamator: 1 to 4 item ingredients (a repeated
  * entry is a count), exactly one fluid ingredient, 1 to 2 (optionally chanced) item results, {@code processing_time}
- * in ticks at 64 RPM. The machine matches by its own slots and tank.
+ * in ticks at 32 RPM. The machine matches by its own slots and tank.
  */
 public class AmalgamatingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
 

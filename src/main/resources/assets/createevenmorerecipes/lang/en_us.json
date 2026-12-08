@@ -4526,5 +4526,17 @@
   "item.createevenmorerecipes.supercharged_redstone_lattice.tooltip.summary": "Kinetic step of _Redstone Synthesis_. _Compact 10_ into _21 Redstone_.",
   "item.createevenmorerecipes.redstone_lattice_shard.tooltip.summary": "End of _Redstone Synthesis_. _Mill_ into _Redstone_.",
   "advancements.createevenmorerecipes.redstone.root.title": "Redstone Synthesis",
-  "advancements.createevenmorerecipes.redstone.root.description": "Grind red rock into Red Rock Grit, the start of a very long road to redstone"
+  "advancements.createevenmorerecipes.redstone.root.description": "Grind red rock into Red Rock Grit, the start of a very long road to redstone",
+  "block.createevenmorerecipes.amalgamator": "Amalgamator",
+  "block.createevenmorerecipes.amalgamator.tooltip.summary": "A _steel vat_ with a stirrer that works _Refined Quicksilver_ together with powders into _Signal Amalgam_: _1000 mB_ of Refined Quicksilver, 2 Glowstone Dust and 1 Sulfur make 5 Signal Amalgam.",
+  "block.createevenmorerecipes.amalgamator.tooltip.condition1": "When powered from the top",
+  "block.createevenmorerecipes.amalgamator.tooltip.behaviour1": "A shaft enters from the _top_. A run takes its listed time at _32 RPM_ and is faster the faster it turns, and needs _8_ stress units per RPM. Oils and greases speed it up.",
+  "block.createevenmorerecipes.amalgamator.tooltip.condition2": "When items or fluid are put in",
+  "block.createevenmorerecipes.amalgamator.tooltip.behaviour2": "Four input slots and a _2000 mB_ tank take items and fluid from the _sides_ (funnels, chutes, belts, arms, pipes). Results leave from _below_ through 4 output slots.",
+  "block.createevenmorerecipes.amalgamator.tooltip.condition3": "When its output is full",
+  "block.createevenmorerecipes.amalgamator.tooltip.behaviour3": "It _stalls_ until there is room. A comparator reads how full the output is.",
+  "createevenmorerecipes.amalgamator.status.running": "Amalgamating: %s%%",
+  "createevenmorerecipes.amalgamator.status.no_power": "Needs rotation",
+  "createevenmorerecipes.recipe.amalgamating": "Amalgamating",
+  "createevenmorerecipes.recipe.amalgamating.time": "Stirs for %s s at 32 RPM"
 }

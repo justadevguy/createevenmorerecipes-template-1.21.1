@@ -262,6 +262,20 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return Component.translatable("createevenmorerecipes.workshop.status.needs_heat");
     }
 
+    /** The goggles status line of {@code state}; a machine may reword it. */
+    protected Component statusText(State state) {
+        return switch (state) {
+            case IDLE -> Component.translatable("createevenmorerecipes.workshop.status.idle").withStyle(ChatFormatting.GRAY);
+            case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
+                .withStyle(ChatFormatting.GREEN);
+            case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
+            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) layout.minRpm())
+                .withStyle(ChatFormatting.GOLD);
+            case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
+            case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
+        };
+    }
+
     // ---- Public API ---------------------------------------------------------------------------------------------
 
     @Override
@@ -594,16 +608,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         State state = state();
-        Component status = switch (state) {
-            case IDLE -> Component.translatable("createevenmorerecipes.workshop.status.idle").withStyle(ChatFormatting.GRAY);
-            case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
-                .withStyle(ChatFormatting.GREEN);
-            case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
-            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) layout.minRpm())
-                .withStyle(ChatFormatting.GOLD);
-            case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
-            case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
-        };
+        Component status = statusText(state);
         tooltip.add(Component.literal("    ").append(status));
         if (compressed && layout.maxRuns() > 1)
             tooltip.add(Component.literal("    ").append(Component.translatable(
