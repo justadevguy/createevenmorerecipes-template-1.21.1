@@ -276,3 +276,7 @@ Everything in this update: it was verified by compile, `tools/check_assets.py`, 
 - "Used in" tooltips (index build time with a large recipe set).
 - Ponder: funnel / depot placement and flapping in the Coil Winder scene, the chest / barrel appearing in the upgrade scene, structure size and camera framing of the 10x4x7 nail gun scene (scaled to .7), whether the glue particles show on the moved section (positions are in the moved coordinates, z = 3), and `.whileSneaking()` control icons.
 - The 75 alternatives and five mechanism routes in a real run (yields are generator-checked, not played); the Mechanism Fabricator alternatives.
+
+### Tuning Crystal effects (Quartz Q3)
+
+The crystal slot's effects (Signal, Heat-Hold, Coolant, Verdant, Silent, Prismatic) are implemented in the Workshop machine base; see "Q3 Tuning Crystal effects (built)" in `guide/systems/quartz.md`. `MachineUpgradeState.hasEffect` is now a bit test on a mask rebuilt by `recompute()`, safe every tick. New machine sounds must go through `WorkshopMachineBlockEntity.machineSound`, and a new heated machine must store `holdHeat(AutoclaveHeat.of(...))`.

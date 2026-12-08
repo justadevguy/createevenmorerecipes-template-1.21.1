@@ -54,7 +54,7 @@ public class MechanismFabricatorBlockEntity extends WorkshopMachineBlockEntity<F
     @Override
     protected void onRunsCompleted(FabricatingRecipe recipe, int runs) {
         if (level != null)
-            level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.3f,
+            machineSound(SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.3f,
                 1.4f + level.random.nextFloat() * 0.2f);
     }
 

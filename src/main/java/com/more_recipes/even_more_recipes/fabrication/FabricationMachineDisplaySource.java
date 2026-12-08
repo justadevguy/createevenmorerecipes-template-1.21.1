@@ -60,6 +60,7 @@ public class FabricationMachineDisplaySource extends DisplaySource {
             case TOO_SLOW -> Component.translatable(KEY + "too_slow", (int) machine.layout().minRpm());
             case NO_POWER -> Component.translatable(KEY + "no_power");
             case NEEDS_HEAT -> Component.translatable(machine instanceof ExtruderBlockEntity || machine instanceof SandCasterBlockEntity ? KEY + "needs_heater" : KEY + "needs_ultra");
+            case PAUSED -> Component.translatable(KEY + "paused");
             case IDLE -> Component.translatable(KEY + "idle");
         };
     }
