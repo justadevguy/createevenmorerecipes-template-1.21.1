@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "createevenmorerecipes:item/millworks/soap"
+    "layer0": "createevenmorerecipes:item/fluid_expansion/soap"
   }
 }
