@@ -79,6 +79,7 @@
     "CampfireAccessor",
     "AirCurrentHoneyMixin",
     "AirCurrentNozzleMixin",
+    "AirCurrentBoosterMixin",
     "BeehiveBlockMixin",
     "TripAnvilBeltBlockEntityMixin",
     "TripAnvilBeltBlockMixin",

@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.more_recipes.even_more_recipes.fan_extension.FanBoost;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.growing.Growing;
+import com.more_recipes.even_more_recipes.quartz.boost.FanBoosters;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessing;
@@ -21,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * Speeds up fan processing. Each tick Create counts an item's processing timer down by one.
  * When a fan has a running extension, we repeat that step (2x, 4x or 6x per tick), stopping as soon
  * as the item is processed, so the result is the same as normal processing, only sooner.
+ * A Quartz fan booster adds +1 to the multiplier of its segment ({@link FanBoosters}).
  * Bulk Growing gets half the boost ({@link Growing#boost}; a fraction is a chance of one more step).
  * A processed item in a Growing or Sanding current also awards the first-use advancements.
  */
@@ -58,9 +60,11 @@ public abstract class FanProcessingMixin {
 
     /** Steps per tick: the Fan Extension boost, or Growing's half of it (floor, plus one with the fraction as chance). */
     private static int steps(FanProcessingType type, RandomSource random) {
+        // A Quartz fan booster (Frost / Verdant Quartz Block) next to the segment's catalyst adds +1 to the total.
+        int total = FanBoost.current() + FanBoosters.bonusFor(type);
         if (type != Growing.FAN_TYPE.get())
-            return FanBoost.current();
-        float boost = Growing.boost(FanBoost.current());
+            return total;
+        float boost = Growing.boost(total);
         int whole = (int) boost;
         return random.nextFloat() < boost - whole ? whole + 1 : whole;
     }

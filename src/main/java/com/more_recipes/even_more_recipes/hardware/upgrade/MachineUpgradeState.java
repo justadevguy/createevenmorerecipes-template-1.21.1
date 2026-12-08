@@ -27,7 +27,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * The upgrades fitted to one Workshop-base machine: the stored list (NBT {@code Upgrades}, synced to the client), the
- * combined factors and the Loader. A normal machine holds 1 upgrade, a Compressed one 2 of different kinds. The
+ * combined factors and the Loader. A normal machine holds 1 upgrade, a Compressed one 2 of different kinds, plus Tuning Crystals in their own slots (1 / 2). The
  * Loader acts only on the server, every {@value MachineUpgradeItem#PULSE_TICKS} ticks, through
  * {@link BlockCapabilityCache}s on the two neighbours. Nothing here ever adds output: the Loader only moves items.
  */
@@ -71,18 +71,45 @@ public final class MachineUpgradeState {
         return stressFactor;
     }
 
+    /** Slots for the non-crystal kinds. */
     public int capacity() {
         return machine.isCompressed() ? 2 : 1;
     }
 
-    /** Null if {@code item} can be fitted. */
+    /** Slots for Tuning Crystals, counted apart from {@link #capacity}. */
+    public int crystalCapacity() {
+        return machine.isCompressed() ? 2 : 1;
+    }
+
+    /**
+     * Null if {@code item} can be fitted. Tuning Crystals have their own slots ({@link #crystalCapacity}) and refuse
+     * only a second copy of the same crystal; every other kind shares {@link #capacity} with one upgrade per kind.
+     */
     public @Nullable Refusal check(MachineUpgradeItem item) {
-        if (entries.size() >= capacity())
-            return Refusal.FULL;
-        for (Entry entry : entries)
-            if (entry.item.kind() == item.kind())
+        boolean crystal = item.kind() == MachineUpgradeItem.Kind.CRYSTAL;
+        int used = 0;
+        for (Entry entry : entries) {
+            if ((entry.item.kind() == MachineUpgradeItem.Kind.CRYSTAL) != crystal)
+                continue;
+            used++;
+            if (crystal ? entry.item == item : entry.item.kind() == item.kind())
                 return Refusal.DUPLICATE;
+        }
+        if (used >= (crystal ? crystalCapacity() : capacity()))
+            return Refusal.FULL;
         return null;
+    }
+
+    /**
+     * Whether a fitted Tuning Crystal gives {@code effect}. Pure: reads the stored list (at most a handful of
+     * entries), so it is safe to call every tick; hot callers may cache it until {@code onUpgradesChanged}. The
+     * Prismatic crystal counts as Signal, Heat-Hold, Coolant and Silent too.
+     */
+    public boolean hasEffect(CrystalEffect effect) {
+        for (Entry entry : entries)
+            if (entry.item instanceof TuningCrystalItem crystal && crystal.effect().provides(effect))
+                return true;
+        return false;
     }
 
     /** Fits the upgrade (call after {@link #check}); {@code face} is the clicked face, the Loader's. */
@@ -305,6 +332,7 @@ public final class MachineUpgradeState {
                     : "createevenmorerecipes.upgrade.goggles.loader", item.pushPerPulse(), MachineUpgradeItem.PULL_PER_PULSE,
                     entry.face.getName());
                 case FLYWHEEL -> Component.translatable("createevenmorerecipes.upgrade.goggles.flywheel", flywheelPercent());
+                case CRYSTAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.crystal", item.getDescription());
             };
             tooltip.add(Component.literal("    ").append(item.getDescription().copy().withStyle(ChatFormatting.AQUA))
                 .append(Component.literal(": ").withStyle(ChatFormatting.DARK_GRAY))
