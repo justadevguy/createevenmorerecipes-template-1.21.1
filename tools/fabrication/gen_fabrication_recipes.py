@@ -218,6 +218,16 @@ for _mat in ("bronze", "steel"):
 STAMPING.parts.append(Part(out=_T + "steel_shutter", inputs={"#c:ingots/steel": 1}, extra={"die": _T + "frame_die", "processing_time": 1}))
 
 
+# Millworks (M11): Shell Die for the Steel Chute and Pneumatic Tube, Frame Die for the Pallet Rack. One ingot a unit, no Offcut.
+STAMPING.parts += [
+    Part(out=_T + "steel_chute", inputs={"#c:ingots/steel": 1}, extra={"die": _T + "shell_die", "processing_time": 1}),
+    Part(out=_T + "pneumatic_tube", inputs={"#c:ingots/bronze": 1}, nonmetal={"minecraft:glass": F(1, 6)},
+         extra={"die": _T + "shell_die", "processing_time": 1}),
+    Part(out=_T + "pallet_rack", inputs={"#c:ingots/steel": 1}, nonmetal={"#minecraft:wooden_slabs": F(1, 2)},
+         extra={"die": _T + "frame_die", "processing_time": 1}),
+]
+
+
 # --- Gear Hobber (Steel, stage 4) ------------------------------------------------------------------------------------
 # Inputs are the crafting inputs of each part (shafts + planks for cogs, a casing + cogwheels for boxes). The Hob is not an
 # ingredient. `processing_time` is in ticks at 16 RPM (half with Coolant).
@@ -312,6 +322,12 @@ SAND_CASTING.parts += [
 SAND_CASTING.parts += [
     Part(_T + n, {}, fluid=(_MCI, 90), flask=_SAND, extra=_SC)
     for n in ("cast_iron_checker_plate", "cast_iron_pillar", "cast_iron_bollard", "cast_iron_door")
+]
+
+# Millworks (M11): the Brazier (7 ingots' worth in crafting, 3.5 here) and the Semaphore Signal (3 ingots' worth, 1.5 here).
+SAND_CASTING.parts += [
+    Part(_T + "brazier", {}, fluid=(_MCI, 315), flask=_SAND, extra=_SC),
+    Part(_T + "semaphore_signal", {}, nonmetal={"minecraft:redstone_torch": 1}, fluid=(_MCI, 135), flask=_SAND, extra=_SC),
 ]
 
 
