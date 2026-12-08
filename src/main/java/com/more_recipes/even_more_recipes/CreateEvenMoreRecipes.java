@@ -619,6 +619,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.init();
         com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.init();
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.init();
+        com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.init();
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.init();
         com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
@@ -771,6 +772,7 @@ public class CreateEvenMoreRecipes {
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -838,6 +840,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);

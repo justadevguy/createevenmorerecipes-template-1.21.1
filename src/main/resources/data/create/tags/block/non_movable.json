@@ -28,6 +28,10 @@
     "createevenmorerecipes:parallel_charge_infuser",
     "createevenmorerecipes:parallel_charge_infuser_lane",
     "createevenmorerecipes:routed_charge_infuser",
-    "createevenmorerecipes:routed_charge_infuser_lane"
+    "createevenmorerecipes:routed_charge_infuser_lane",
+    "createevenmorerecipes:parallel_cinnabar_retort",
+    "createevenmorerecipes:parallel_cinnabar_retort_lane",
+    "createevenmorerecipes:routed_cinnabar_retort",
+    "createevenmorerecipes:routed_cinnabar_retort_lane"
   ]
 }

@@ -40,6 +40,8 @@ LANES = (
     "routed_amalgamator_lane",
     "parallel_charge_infuser_lane",
     "routed_charge_infuser_lane",
+    "parallel_cinnabar_retort_lane",
+    "routed_cinnabar_retort_lane",
 )
 NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
 NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
