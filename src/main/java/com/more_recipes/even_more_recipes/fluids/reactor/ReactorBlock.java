@@ -101,7 +101,7 @@ public class ReactorBlock extends KineticBlock implements IBE<ReactorBlockEntity
 
     @Override
     public BlockEntityType<? extends ReactorBlockEntity> getBlockEntityType() {
-        return Reactors.REACTOR_BE.get();
+        return compressed ? Reactors.COMPRESSED_REACTOR_BE.get() : Reactors.REACTOR_BE.get();
     }
 
     @Override

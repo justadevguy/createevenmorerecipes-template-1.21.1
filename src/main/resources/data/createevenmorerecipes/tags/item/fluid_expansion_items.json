@@ -38,6 +38,12 @@
     "createevenmorerecipes:salt_crust",
     "createevenmorerecipes:chemical_reactor",
     "createevenmorerecipes:electrolyzer",
-    "createevenmorerecipes:hose"
+    "createevenmorerecipes:hose",
+    "createevenmorerecipes:compressed_fermentation_vat",
+    "createevenmorerecipes:compressed_dip_tank",
+    "createevenmorerecipes:compressed_pyrolysis_retort",
+    "createevenmorerecipes:compressed_chemical_reactor",
+    "createevenmorerecipes:compressed_electrolyzer",
+    "createevenmorerecipes:compressed_polymerizer"
   ]
 }

@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -39,7 +40,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * (fill into the first two, drain from the last two); the item handler takes input items in slots 0-3 and gives
  * output items from slots 4-12.
  */
-public class FermentationVatBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class FermentationVatBlockEntity extends SmartBlockEntity implements CompressedMachine, IHaveGoggleInformation {
 
     public static final int INPUT_CAPACITY = 8000;
     public static final int FLUID_OUT_CAPACITY = 4000;
@@ -50,9 +51,13 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements IHav
     /** What the Vat is doing, for goggles. */
     public enum State { IDLE, RUNNING, STALLED }
 
-    public final FluidTank[] inputs = {tank(INPUT_CAPACITY, true), tank(INPUT_CAPACITY, true)};
-    public final FluidTank fluidOut = tank(FLUID_OUT_CAPACITY, false);
-    public final FluidTank gasOut = tank(GAS_OUT_CAPACITY, false);
+    /** Tank size factor of the Compressed Vat. */
+    public static final int COMPRESSED_FACTOR = 8;
+
+    private final boolean compressed;
+    public final FluidTank[] inputs;
+    public final FluidTank fluidOut;
+    public final FluidTank gasOut;
     public final ItemStackHandler inputInv = new ItemStackHandler(INPUT_SLOTS) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -79,7 +84,22 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements IHav
     private @Nullable FermentingRecipe recipe;
 
     public FermentationVatBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this(type, pos, state, false);
+    }
+
+    /** {@code compressed}: 8x tanks and {@value CompressedMachine#SPEED_MULTIPLIER}x speed (F10a). */
+    public FermentationVatBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
+        this.compressed = compressed;
+        int factor = compressed ? COMPRESSED_FACTOR : 1;
+        inputs = new FluidTank[] {tank(INPUT_CAPACITY * factor, true), tank(INPUT_CAPACITY * factor, true)};
+        fluidOut = tank(FLUID_OUT_CAPACITY * factor, false);
+        gasOut = tank(GAS_OUT_CAPACITY * factor, false);
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return compressed;
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -115,7 +135,7 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements IHav
     /** The fluid output tank's fill level, 0 to 15 (at least 1 with anything in it). */
     public int comparatorSignal() {
         int amount = fluidOut.getFluidAmount();
-        return amount <= 0 ? 0 : Math.max(1, amount * 15 / FLUID_OUT_CAPACITY);
+        return amount <= 0 ? 0 : Math.max(1, amount * 15 / fluidOut.getCapacity());
     }
 
     private void markDirty() {
@@ -205,7 +225,7 @@ public class FermentationVatBlockEntity extends SmartBlockEntity implements IHav
             return;
         }
         if (progress < recipeTime)
-            progress++;
+            progress += compressed ? SPEED_MULTIPLIER : 1;
         if (progress < recipeTime) {
             setFlags(true, false);
             return;

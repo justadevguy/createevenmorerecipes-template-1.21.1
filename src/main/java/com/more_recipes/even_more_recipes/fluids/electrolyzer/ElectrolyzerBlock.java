@@ -43,6 +43,6 @@ public class ElectrolyzerBlock extends WorkshopMachineBlock<ElectrolyzerBlockEnt
 
     @Override
     public BlockEntityType<? extends ElectrolyzerBlockEntity> getBlockEntityType() {
-        return Electrolyzers.ELECTROLYZER.type().get();
+        return isCompressed() ? Electrolyzers.COMPRESSED_ELECTROLYZER.type().get() : Electrolyzers.ELECTROLYZER.type().get();
     }
 }

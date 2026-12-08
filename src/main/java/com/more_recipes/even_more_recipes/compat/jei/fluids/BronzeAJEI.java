@@ -56,6 +56,7 @@ public final class BronzeAJEI {
         categories.add(new CreateRecipeCategory.Builder<FermentingRecipe>(FermentingRecipe.class)
             .addTypedRecipes(FermentationVats.FERMENTING)
             .catalyst(FermentationVats.VAT.block()::get)
+            .catalyst(FermentationVats.COMPRESSED_VAT.block()::get)
             .itemIcon(FermentationVats.VAT.block().get())
             .emptyBackground(178, 90)
             .build(id("fermenting"), FermentingCategory::new));

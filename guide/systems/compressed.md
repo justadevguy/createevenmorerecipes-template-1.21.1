@@ -20,3 +20,7 @@ Compressed Spout/Item Drain, compressed kinetic machines and Ultra Glue. Moved v
 ## Ultra Glue
 
 **Ultra Glue**: a plain `SuperGlueItem` registered with 20x Create's durability (99). Create's glue code mostly tests `instanceof SuperGlueItem`, so it works unchanged. The two places that test `AllItems.SUPER_GLUE.isIn` (off-hand glue on block place, sticky chassis sides) are widened by `SuperGlueHandlerMixin` and `AbstractChassisBlockMixin`. Schematic requirements still name Super Glue.
+
+## Fluid Expansion Compressed machines (F10a)
+
+Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer and Polymerizer (`fluids/<machine>/`, Bronze / Cast Iron / Steel graded sheet block plus Thermal or Chemical Mechanism). 2x speed, 8x tanks, 8x stress on the kinetic ones, up to 16 runs on the Retort, Reactor and Electrolyzer. Details and numbers in `guide/systems/fluid-expansion.md` ("Machine tiers (F10)"); assets from `tools/fluids/gen_compressed_fluids.py`.

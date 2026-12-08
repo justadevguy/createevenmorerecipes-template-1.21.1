@@ -21,6 +21,7 @@ public final class SteelBClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Hydrotreaters.BE.get(), TopShaftRenderer::new);
         event.registerBlockEntityRenderer(Polymerizers.BE.get(), TopShaftRenderer::new);
+        event.registerBlockEntityRenderer(Polymerizers.COMPRESSED_BE.get(), TopShaftRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
@@ -28,6 +29,8 @@ public final class SteelBClient {
             SimpleBlockEntityVisualizer.builder(Hydrotreaters.BE.get())
                 .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
             SimpleBlockEntityVisualizer.builder(Polymerizers.BE.get())
+                .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
+            SimpleBlockEntityVisualizer.builder(Polymerizers.COMPRESSED_BE.get())
                 .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
         });
     }

@@ -48,6 +48,7 @@ public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
         return new CreateRecipeCategory.Builder<ReactingRecipe>(ReactingRecipe.class)
             .addTypedRecipes(Reactors.REACTING)
             .catalyst(Reactors.REACTOR::get)
+            .catalyst(Reactors.COMPRESSED_REACTOR::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
             .itemIcon(Reactors.REACTOR.get())

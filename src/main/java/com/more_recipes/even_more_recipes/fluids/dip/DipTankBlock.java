@@ -136,7 +136,7 @@ public class DipTankBlock extends Block implements IBE<DipTankBlockEntity>, IWre
 
     @Override
     public BlockEntityType<? extends DipTankBlockEntity> getBlockEntityType() {
-        return Dips.TANK.type().get();
+        return compressed ? Dips.COMPRESSED_TANK.type().get() : Dips.TANK.type().get();
     }
 
     @Override

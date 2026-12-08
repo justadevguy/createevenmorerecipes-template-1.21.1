@@ -31,6 +31,7 @@ public class ElectrolyzingCategory extends CreateRecipeCategory<ElectrolyzingRec
         return new CreateRecipeCategory.Builder<ElectrolyzingRecipe>(ElectrolyzingRecipe.class)
             .addTypedRecipes(Electrolyzers.ELECTROLYZING)
             .catalyst(Electrolyzers.ELECTROLYZER.block()::get)
+            .catalyst(Electrolyzers.COMPRESSED_ELECTROLYZER.block()::get)
             .itemIcon(Electrolyzers.ELECTROLYZER.block().get())
             .emptyBackground(178, 72)
             .build(SteelAJEI.id("electrolyzing"), ElectrolyzingCategory::new);

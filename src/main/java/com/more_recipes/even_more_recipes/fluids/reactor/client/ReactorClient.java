@@ -28,13 +28,20 @@ public final class ReactorClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Reactors.REACTOR_BE.get(), ReactorRenderer::new);
+        event.registerBlockEntityRenderer(Reactors.COMPRESSED_REACTOR_BE.get(), ReactorRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(Reactors.REACTOR_BE.get())
-            .factory(SingleAxisRotatingVisual.ofZ(AllPartialModels.SHAFT_HALF))
-            .skipVanillaRender(be -> true)
-            .apply());
+        event.enqueueWork(() -> {
+            SimpleBlockEntityVisualizer.builder(Reactors.REACTOR_BE.get())
+                .factory(SingleAxisRotatingVisual.ofZ(AllPartialModels.SHAFT_HALF))
+                .skipVanillaRender(be -> true)
+                .apply();
+            SimpleBlockEntityVisualizer.builder(Reactors.COMPRESSED_REACTOR_BE.get())
+                .factory(SingleAxisRotatingVisual.ofZ(AllPartialModels.SHAFT_HALF))
+                .skipVanillaRender(be -> true)
+                .apply();
+        });
     }
 
     public static class ReactorRenderer extends KineticBlockEntityRenderer<ReactorBlockEntity> {

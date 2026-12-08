@@ -24,8 +24,19 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public class FermentationVatBlock extends Block implements IBE<FermentationVatBlockEntity> {
 
+    private final boolean compressed;
+
     public FermentationVatBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    public FermentationVatBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
+    }
+
+    public boolean isCompressed() {
+        return compressed;
     }
 
     @Override
@@ -95,6 +106,6 @@ public class FermentationVatBlock extends Block implements IBE<FermentationVatBl
 
     @Override
     public BlockEntityType<? extends FermentationVatBlockEntity> getBlockEntityType() {
-        return FermentationVats.VAT.type().get();
+        return compressed ? FermentationVats.COMPRESSED_VAT.type().get() : FermentationVats.VAT.type().get();
     }
 }

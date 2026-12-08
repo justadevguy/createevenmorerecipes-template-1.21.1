@@ -21,8 +21,14 @@ public final class FermentationVats {
         (type, pos, state) -> new FermentationVatBlockEntity(type, pos, state),
         WorkshopMachines.properties(MapColor.COLOR_BROWN));
 
+    public static final Machine<FermentationVatBlock, FermentationVatBlockEntity> COMPRESSED_VAT = WorkshopMachines.register(
+        "compressed_fermentation_vat", props -> new FermentationVatBlock(props, true),
+        (type, pos, state) -> new FermentationVatBlockEntity(type, pos, state, true),
+        WorkshopMachines.properties(MapColor.COLOR_BROWN));
+
     static {
         WorkshopMachines.armPoint("fermentation_vat", VAT.block());
+        WorkshopMachines.armPoint("compressed_fermentation_vat", COMPRESSED_VAT.block());
     }
 
     private FermentationVats() {}
@@ -33,9 +39,11 @@ public final class FermentationVats {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VAT.type().get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VAT.type().get(), (be, side) -> be.itemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_VAT.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED_VAT.type().get(), (be, side) -> be.itemHandler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(VAT.stack());
+        return List.of(VAT.stack(), COMPRESSED_VAT.stack());
     }
 }

@@ -835,6 +835,12 @@
     "createevenmorerecipes:settling_tank",
     "createevenmorerecipes:inline_fluid_mixer",
     "createevenmorerecipes:dip_tank",
-    "createevenmorerecipes:vulcanizer"
+    "createevenmorerecipes:vulcanizer",
+    "createevenmorerecipes:compressed_fermentation_vat",
+    "createevenmorerecipes:compressed_dip_tank",
+    "createevenmorerecipes:compressed_pyrolysis_retort",
+    "createevenmorerecipes:compressed_chemical_reactor",
+    "createevenmorerecipes:compressed_electrolyzer",
+    "createevenmorerecipes:compressed_polymerizer"
   ]
 }

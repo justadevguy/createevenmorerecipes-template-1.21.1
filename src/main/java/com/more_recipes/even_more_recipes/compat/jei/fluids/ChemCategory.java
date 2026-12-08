@@ -46,9 +46,12 @@ public class ChemCategory extends CreateRecipeCategory<ChemRecipe> {
     }
 
     public static CreateRecipeCategory<ChemRecipe> create(ChemRecipe.Kind kind, ItemLike machine) {
-        return new CreateRecipeCategory.Builder<ChemRecipe>(ChemRecipe.class)
+        var builder = new CreateRecipeCategory.Builder<ChemRecipe>(ChemRecipe.class)
             .addTypedRecipes(kind.type)
-            .catalyst(() -> machine)
+            .catalyst(() -> machine);
+        if (kind == ChemRecipe.Kind.POLYMERIZING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers.COMPRESSED_POLYMERIZER::get);
+        return builder
             .itemIcon(machine)
             .emptyBackground(178, 103)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, kind.id),

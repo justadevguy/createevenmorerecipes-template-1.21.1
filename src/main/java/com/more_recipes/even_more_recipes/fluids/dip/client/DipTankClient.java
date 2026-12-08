@@ -30,6 +30,7 @@ public final class DipTankClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Dips.TANK.type().get(), DipRenderer::new);
+        event.registerBlockEntityRenderer(Dips.COMPRESSED_TANK.type().get(), DipRenderer::new);
     }
 
     public static class DipRenderer extends SafeBlockEntityRenderer<DipTankBlockEntity> {

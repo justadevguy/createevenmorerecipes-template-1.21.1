@@ -23,8 +23,15 @@ public final class Dips {
         (type, pos, state) -> new DipTankBlockEntity(type, pos, state, false),
         WorkshopMachines.properties(MapColor.COLOR_ORANGE));
 
+    public static final Machine<DipTankBlock, DipTankBlockEntity> COMPRESSED_TANK = WorkshopMachines.register(
+        "compressed_dip_tank",
+        props -> new DipTankBlock(props, true),
+        (type, pos, state) -> new DipTankBlockEntity(type, pos, state, true),
+        WorkshopMachines.properties(MapColor.COLOR_ORANGE));
+
     static {
         WorkshopMachines.armPoint("dip_tank", TANK.block());
+        WorkshopMachines.armPoint("compressed_dip_tank", COMPRESSED_TANK.block());
     }
 
     private Dips() {}
@@ -36,9 +43,12 @@ public final class Dips {
         BlockEntityType<DipTankBlockEntity> type = TANK.type().get();
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler(side));
+        BlockEntityType<DipTankBlockEntity> compressed = COMPRESSED_TANK.type().get();
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, compressed, (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, compressed, (be, side) -> be.itemHandler(side));
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(TANK.stack());
+        return List.of(TANK.stack(), COMPRESSED_TANK.stack());
     }
 }
