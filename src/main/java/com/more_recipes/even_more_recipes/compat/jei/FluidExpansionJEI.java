@@ -15,6 +15,7 @@ final class FluidExpansionJEI {
     private FluidExpansionJEI() {}
 
     static void register(IRecipeRegistration registration) {
+        com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             Component text = Component.translatable(KEY + fluid.id());
             if (fluid.bucket() != null)
