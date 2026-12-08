@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pneumatic_tube"
+    },
+    {
+      "item": "create:andesite_funnel"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:pneumatic_tube_endpoint"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_core"
+      }
+    },
+    {
+      "when": {
+        "output": "north"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output_north"
+      }
+    },
+    {
+      "when": {
+        "output": "east"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output_east"
+      }
+    },
+    {
+      "when": {
+        "output": "south"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output_south"
+      }
+    },
+    {
+      "when": {
+        "output": "west"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output_west"
+      }
+    },
+    {
+      "when": {
+        "output": "up"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output_up"
+      }
+    },
+    {
+      "when": {
+        "output": "down"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_junction_output_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/millworks/pneumatic_tube_arm_down"
+      }
+    }
+  ]
+}

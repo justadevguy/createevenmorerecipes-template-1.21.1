@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:gasometer",
     "createevenmorerecipes:train_loading_chute",
-    "createevenmorerecipes:railway_crossing_gate"
+    "createevenmorerecipes:railway_crossing_gate",
+    "createevenmorerecipes:air_compressor"
   ]
 }
