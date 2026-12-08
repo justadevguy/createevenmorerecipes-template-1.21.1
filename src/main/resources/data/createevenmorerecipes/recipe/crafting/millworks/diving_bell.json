@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BGB",
+    "S S"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:diving_bell"
+  }
+}

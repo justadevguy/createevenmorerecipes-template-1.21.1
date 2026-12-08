@@ -461,6 +461,9 @@
     "createevenmorerecipes:central_lubricator",
     "createevenmorerecipes:cast_iron_track",
     "createevenmorerecipes:bronze_track",
-    "createevenmorerecipes:steel_track"
+    "createevenmorerecipes:steel_track",
+    "createevenmorerecipes:water_propeller",
+    "createevenmorerecipes:potion_fountain",
+    "createevenmorerecipes:diving_bell"
   ]
 }

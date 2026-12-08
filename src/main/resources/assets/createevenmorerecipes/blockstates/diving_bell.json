@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "createevenmorerecipes:block/diving_bell/standing"
+    },
+    "hanging=true": {
+      "model": "createevenmorerecipes:block/diving_bell/hanging"
+    }
+  }
+}

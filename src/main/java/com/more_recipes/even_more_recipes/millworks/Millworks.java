@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.millworks;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.millworks.water.fountain.FountainWorks;
+
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -32,6 +34,7 @@ public final class Millworks {
         // M5a Water
 
         // M5b Fountains
+        FountainWorks.init();
 
         // M6a Tracks
         com.more_recipes.even_more_recipes.millworks.track.MillTracks.init();
@@ -109,6 +112,7 @@ public final class Millworks {
         // M5a Water
 
         // M5b Fountains
+        FountainWorks.commonSetup();
 
         // M6a Tracks
 
@@ -146,6 +150,7 @@ public final class Millworks {
         // M5a Water
 
         // M5b Fountains
+        FountainWorks.registerCapabilities(event);
 
         // M6a Tracks
 
@@ -185,6 +190,7 @@ public final class Millworks {
         // M5a Water
 
         // M5b Fountains
+        items.addAll(FountainWorks.tabItems());
 
         // M6a Tracks
         com.more_recipes.even_more_recipes.millworks.track.MillTracks.tabItems(items);

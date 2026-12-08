@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.millworks.client;
 
+import com.more_recipes.even_more_recipes.millworks.water.fountain.client.FountainWorksClient;
+
 import net.neoforged.bus.api.IEventBus;
 
 /**
@@ -24,6 +26,7 @@ public final class MillworksClient {
         // M5a Water
 
         // M5b Fountains
+        FountainWorksClient.init(modEventBus);
 
         // M6a Tracks
         com.more_recipes.even_more_recipes.millworks.track.client.MillTracksClient.init(modEventBus);
