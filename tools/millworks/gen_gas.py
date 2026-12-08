@@ -278,8 +278,9 @@ def brazier():
 
     block_model("brazier", textures, els(False))
     block_model("brazier_lit", textures, els(True))
-    variants = {"blaze=%s" % n: {"model": mref("brazier_lit" if n == "kindled" else "brazier")}
-                for n in ("none", "smouldering", "kindled", "seething")}
+    # every value of Create's BlazeBurnerBlock.HEAT_LEVEL, or the blockstate fails to load (the Brazier only uses none / kindled)
+    variants = {"blaze=%s" % n: {"model": mref("brazier_lit" if n in ("kindled", "seething") else "brazier")}
+                for n in ("none", "smouldering", "fading", "kindled", "seething")}
     write("blockstates/brazier.json", {"variants": variants})
     item_model("brazier", mref("brazier"))
     loot("brazier")
