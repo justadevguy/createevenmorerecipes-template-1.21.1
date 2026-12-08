@@ -3,6 +3,7 @@
     "#c:ingots/bronze",
     "#c:ingots/steel",
     "#c:ingots/blazesteel",
-    "#c:ingots/cast_iron"
+    "#c:ingots/cast_iron",
+    "#c:ingots/red_alloy"
   ]
 }

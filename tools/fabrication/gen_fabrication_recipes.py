@@ -319,6 +319,7 @@ SAND_CASTING.parts += [
 COILING.parts += [
     Part(_T + "copper_wire", {"#c:ingots/copper": 1}, extra={"processing_time": 80}),
     Part(_T + "gold_wire", {"#c:ingots/gold": 1}, extra={"processing_time": 80}),
+    Part(_T + "red_alloy_wire", {"#c:ingots/red_alloy": 1}, extra={"processing_time": 80}),  # Redstone R8
     Part(_T + "iron_spring", {_T + "iron_rod": 2}, extra={"processing_time": 100}),
     Part(_T + "steel_spring", {_T + "steel_wire": 2}, extra={"processing_time": 100}),
 ]

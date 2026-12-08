@@ -609,6 +609,7 @@ public class CreateEvenMoreRecipes {
         Hardware.register(modEventBus);
         // Redstone Synthesis update: items, fluids and recipe types (on the Workshop's registers)
         com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.init();
+        com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
         Lubrication.init();
         Lubrication.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
@@ -807,6 +808,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
