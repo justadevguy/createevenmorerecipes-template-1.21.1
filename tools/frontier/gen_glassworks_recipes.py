@@ -35,6 +35,7 @@ CHECKS = {
 # Recipes with no vanilla equivalent, so no ratio to hold to 1.5x (they still have to be listed here on purpose).
 EXEMPT = {
     "glass_quartz_to_prism": "Prism (Quartz update Q13) has no vanilla recipe",
+    "fused_quartz_glass": "Fused Quartz Glass (Quartz update Q15) has no vanilla recipe",
 }
 
 
@@ -71,12 +72,10 @@ def main():
         recipe("stained_glass_pane_" + colour, [item(stained)], [result("minecraft:%s_stained_glass_pane" % colour, 3)], 40)
     recipe("fulgurite_to_tinted_glass", [item("createevenmorerecipes:fulgurite")], [result("minecraft:tinted_glass", 4)], 80,
            heat="superheated")
-    # Quartz Q15: Fused Quartz Glass has no vanilla recipe, so it is exempt from the 1.5x check (listed on purpose).
-    # 250 mB Molten Quartz (from the Glassworks' input tank) + 1 sand -> 2 glass.
+    # Quartz Q15 (exempt, see EXEMPT): 250 mB Molten Quartz (from the Glassworks' input tank) + 1 sand -> 2 glass.
     recipe("fused_quartz_glass", [{"tag": "c:sands"}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:molten_quartz", "amount": 250}],
            [result("createevenmorerecipes:fused_quartz_glass", 2)], 60)
-    NO_VANILLA_EQUIVALENT_Q15 = {"fused_quartz_glass"}
-    assert NO_VANILLA_EQUIVALENT_Q15.isdisjoint(CHECKS)
+    assert set(EXEMPT).isdisjoint(CHECKS)
 
     bad = [n for n, (vanilla, ours) in CHECKS.items() if ours / vanilla > 1.5 + 1e-9]
     if bad:
