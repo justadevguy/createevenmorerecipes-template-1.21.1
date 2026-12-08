@@ -8,8 +8,11 @@ import net.minecraft.world.item.Item;
  */
 public class MachineUpgradeItem extends Item {
 
-    /** Machines hold at most one upgrade of each kind (one upgrade, or two on a Compressed machine). */
-    public enum Kind { BEARING, GEARSET, LOADER, FLYWHEEL }
+    /**
+     * Machines hold at most one upgrade of each kind (one upgrade, or two on a Compressed machine). CRYSTAL (Tuning
+     * Crystals) has its own slots on top of those: 1, or 2 on a Compressed machine, never two of the same crystal.
+     */
+    public enum Kind { BEARING, GEARSET, LOADER, FLYWHEEL, CRYSTAL }
 
     /** Flywheel: ticks the machine keeps working at its last speed once the shaft stops (5 s). */
     public static final int FLYWHEEL_COAST_TICKS = 100;

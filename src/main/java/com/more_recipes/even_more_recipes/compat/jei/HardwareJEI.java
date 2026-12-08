@@ -45,7 +45,10 @@ public final class HardwareJEI {
                 case GEARSET -> "gearset";
                 case LOADER -> "loader";
                 case FLYWHEEL -> "flywheel";
+                case CRYSTAL -> "crystal";
             })));
+        com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->
+            registration.addItemStackInfo(crystal, Component.translatable("createevenmorerecipes.info.hardware.upgrade.crystal")));
     }
 
     /** Hardware machines as catalysts on Create's own pages. */

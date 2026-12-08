@@ -55,6 +55,7 @@ public final class Hardware {
         MachineUpgrades.init();
         NailGuns.init();
         HardwareStorage.init();
+        com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, ...). */
@@ -63,6 +64,7 @@ public final class Hardware {
         MachineUpgrades.register(modEventBus);
         NailGuns.register(modEventBus);
         HardwareStorage.register(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, Display Sources, ... */
@@ -93,6 +95,7 @@ public final class Hardware {
         items.add(BRASS_GEAR.toStack());
         items.addAll(CoilWinders.tabItems());
         items.addAll(MachineUpgrades.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems());
         items.addAll(NailGuns.tabItems());
         items.addAll(HardwareStorage.tabItems());
         return items;
