@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_planks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:varnish",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:varnished_cherry_planks"
+    }
+  ]
+}

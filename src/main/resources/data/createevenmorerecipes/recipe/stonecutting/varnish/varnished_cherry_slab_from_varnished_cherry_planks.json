@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:varnished_cherry_planks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:varnished_cherry_slab",
+    "count": 2
+  }
+}

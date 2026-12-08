@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:varnished_birch_planks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:varnished_birch_slab",
+    "count": 2
+  }
+}

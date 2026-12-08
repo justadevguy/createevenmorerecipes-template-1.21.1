@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/fluids_decor/insulated_pipe_cladding"
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluids_decor/insulated_pipe_cladding",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluids_decor/insulated_pipe_cladding",
+      "x": 90
+    }
+  }
+}

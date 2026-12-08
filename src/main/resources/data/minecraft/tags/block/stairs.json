@@ -77,6 +77,17 @@
     "createevenmorerecipes:green_poured_concrete_stairs",
     "createevenmorerecipes:red_poured_concrete_stairs",
     "createevenmorerecipes:black_poured_concrete_stairs",
-    "createevenmorerecipes:reinforced_concrete_stairs"
+    "createevenmorerecipes:reinforced_concrete_stairs",
+    "createevenmorerecipes:varnished_oak_stairs",
+    "createevenmorerecipes:varnished_spruce_stairs",
+    "createevenmorerecipes:varnished_birch_stairs",
+    "createevenmorerecipes:varnished_jungle_stairs",
+    "createevenmorerecipes:varnished_acacia_stairs",
+    "createevenmorerecipes:varnished_dark_oak_stairs",
+    "createevenmorerecipes:varnished_mangrove_stairs",
+    "createevenmorerecipes:varnished_cherry_stairs",
+    "createevenmorerecipes:varnished_crimson_stairs",
+    "createevenmorerecipes:varnished_warped_stairs",
+    "createevenmorerecipes:varnished_bamboo_stairs"
   ]
 }

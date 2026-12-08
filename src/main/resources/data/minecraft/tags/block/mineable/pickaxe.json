@@ -951,6 +951,10 @@
     "createevenmorerecipes:pvc_glass_fluid_pipe",
     "createevenmorerecipes:pvc_mechanical_pump",
     "createevenmorerecipes:pvc_smart_fluid_pipe",
-    "createevenmorerecipes:pvc_fluid_valve"
+    "createevenmorerecipes:pvc_fluid_valve",
+    "createevenmorerecipes:rubber_flooring",
+    "createevenmorerecipes:rubber_flooring_slab",
+    "createevenmorerecipes:insulated_pipe_cladding",
+    "createevenmorerecipes:insulated_pipe_cladding_banded"
   ]
 }
