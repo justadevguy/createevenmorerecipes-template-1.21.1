@@ -43,6 +43,8 @@ public final class MillworksPonderTags {
         "bilge_pump",
 
         // P2 Logistics, railway, kinetics, instruments
+        "pneumatic_tube", "pneumatic_tube_junction", "pneumatic_tube_endpoint", "air_compressor", "bucket_elevator", "compressed_bucket_elevator", "item_counter",
+        "semaphore_signal", "buffer_stop", "railway_crossing_gate", "water_crane", "bronze_shaft_bushing", "scissor_lift", "engine_order_telegraph",
 
     };
 

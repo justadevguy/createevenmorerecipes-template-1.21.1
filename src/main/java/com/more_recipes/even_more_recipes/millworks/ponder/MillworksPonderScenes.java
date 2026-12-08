@@ -21,6 +21,7 @@ public final class MillworksPonderScenes {
         com.more_recipes.even_more_recipes.millworks.ponder.scenes.MillworksIndustryScenes.register(helper);
 
         // P2 Logistics, railway, kinetics, instruments
+        com.more_recipes.even_more_recipes.millworks.ponder.scenes.MillworksLogisticsScenes.register(helper);
 
     }
 }
