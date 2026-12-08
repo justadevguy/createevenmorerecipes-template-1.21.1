@@ -4848,5 +4848,19 @@
   "createevenmorerecipes.solar_concentrator.status.shaded": "Needs 2 open sides",
   "createevenmorerecipes.citrine_lens.lens": "Lens:",
   "createevenmorerecipes.citrine_lens.none": "No lens fitted",
-  "createevenmorerecipes.citrine_lens.beam": "Beam: %s lights"
+  "createevenmorerecipes.citrine_lens.beam": "Beam: %s lights",
+  "block.createevenmorerecipes.quartz_oscillator": "Quartz Oscillator",
+  "block.createevenmorerecipes.quartz_oscillator.tooltip.summary": "A redstone clock locked to _world time_: it pulses its front for _1 tick_ whenever the game time is a multiple of its period (2 ticks to 60 seconds). Every Oscillator with the same period stays _in sync_.",
+  "block.createevenmorerecipes.quartz_sequencer": "Quartz Sequencer",
+  "block.createevenmorerecipes.quartz_sequencer.tooltip.summary": "Plays a pattern of _16 steps_, each an output strength from 0 to 15. Every _rising edge_ on the back moves one step on; the front outputs the current step's strength and a comparator reads the _step number_. Right-click to edit the pattern.",
+  "createevenmorerecipes.quartz_oscillator.period": "Period",
+  "createevenmorerecipes.quartz_oscillator.goggles.title": "Quartz Oscillator",
+  "createevenmorerecipes.quartz_oscillator.goggles.period": "Period: %s",
+  "createevenmorerecipes.quartz_oscillator.goggles.next": "Next pulse in %s ticks",
+  "createevenmorerecipes.quartz_sequencer.goggles.title": "Quartz Sequencer",
+  "createevenmorerecipes.quartz_sequencer.goggles.step": "Step %s, output %s",
+  "createevenmorerecipes.quartz_sequencer.hint": "Click or drag a column; right click sets 0",
+  "createevenmorerecipes.quartz_sequencer.tooltip": "Step %s: strength %s",
+  "createevenmorerecipes.quartz_sequencer.clear": "Clear",
+  "createevenmorerecipes.quartz_sequencer.reset": "Back to step 1"
 }

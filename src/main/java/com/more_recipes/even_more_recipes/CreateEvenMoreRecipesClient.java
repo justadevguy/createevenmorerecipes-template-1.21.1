@@ -126,6 +126,7 @@ public class CreateEvenMoreRecipesClient {
         // Quartz Q13: Prism Lamp colour tint
         com.more_recipes.even_more_recipes.quartz.prismatic.client.PrismaticClient.init(modEventBus);
         com.more_recipes.even_more_recipes.quartz.smoky.client.SmokyClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.quartz.rose.client.RoseQuartzClient.init(modEventBus);
     }
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.

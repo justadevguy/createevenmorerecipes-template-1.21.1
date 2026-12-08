@@ -617,6 +617,9 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
         com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.init();
         com.more_recipes.even_more_recipes.quartz.citrine.Citrine.init();
+        // Quartz Q4 (Rose): Quartz Oscillator and Sequencer
+        com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.init();
+        com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.register(modEventBus);
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -825,6 +828,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
