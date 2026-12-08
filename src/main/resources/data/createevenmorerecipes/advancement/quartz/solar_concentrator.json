@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:solar_concentrator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.solar_concentrator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.solar_concentrator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/grown",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:solar_concentrator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:citrine_lamp"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.quartz.quartz_lamp.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.quartz.quartz_lamp.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:quartz/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:smoky_quartz_lamp",
+              "createevenmorerecipes:frost_quartz_lamp",
+              "createevenmorerecipes:citrine_lamp",
+              "createevenmorerecipes:storm_quartz_lamp",
+              "createevenmorerecipes:ender_quartz_lamp",
+              "createevenmorerecipes:verdant_quartz_lamp",
+              "createevenmorerecipes:ember_quartz_lamp",
+              "createevenmorerecipes:black_onyx_lamp",
+              "createevenmorerecipes:prismatic_quartz_lamp"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}
