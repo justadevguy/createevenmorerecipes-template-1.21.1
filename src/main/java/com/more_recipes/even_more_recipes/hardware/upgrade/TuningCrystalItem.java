@@ -13,6 +13,15 @@ public class TuningCrystalItem extends MachineUpgradeItem {
         this.effect = effect;
     }
 
+    /** The Ender crystal shows what it is bound to (Quartz Q9). */
+    @Override
+    public void appendHoverText(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
+                                java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        if (effect == CrystalEffect.ENDER)
+            com.more_recipes.even_more_recipes.quartz.ender.EnderBinding.addTooltip(stack, tooltip);
+    }
+
     public CrystalEffect effect() {
         return effect;
     }

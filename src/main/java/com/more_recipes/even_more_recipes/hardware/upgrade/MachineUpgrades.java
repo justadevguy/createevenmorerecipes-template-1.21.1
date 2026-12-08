@@ -109,7 +109,7 @@ public final class MachineUpgrades {
                 ? "createevenmorerecipes.upgrade.full" : "createevenmorerecipes.upgrade.duplicate"), true);
             return InteractionResult.FAIL;
         }
-        machine.upgrades.fit(item, face);
+        machine.upgrades.fit(item, face, player.getItemInHand(hand));
         if (!player.getAbilities().instabuild)
             player.getItemInHand(hand).shrink(1);
         player.displayClientMessage(Component.translatable("createevenmorerecipes.upgrade.fitted", item.getDescription()), true);

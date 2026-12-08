@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.quartz.ender.EnderLens;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -87,6 +88,8 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     private int xp;
     private boolean syncPending;
     private boolean awarded;
+    /** Quartz Q9: a fitted Ender Lens widens the reach by {@link EnderLens#EXTRA_RADIUS} blocks. */
+    private boolean enderLens;
     /** Ticks to skip before the next scan: an empty scan backs off, so idle vacuums are cheap. */
     private int idle;
 
@@ -108,7 +111,23 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
 
     /** Pull radius in blocks at a speed (0 when too slow). */
     public double radiusFor(float rpm) {
-        return tier.radiusFor(rpm);
+        double radius = tier.radiusFor(rpm);
+        // Quartz Q9: a fitted Ender Lens adds 2 blocks (only while the vacuum runs at all).
+        return radius > 0 && enderLens ? radius + EnderLens.EXTRA_RADIUS : radius;
+    }
+
+    public boolean hasEnderLens() {
+        return enderLens;
+    }
+
+    /** Fits the Ender Lens (server); false if one is already fitted. */
+    public boolean fitEnderLens() {
+        if (enderLens)
+            return false;
+        enderLens = true;
+        setChanged();
+        notifyUpdate();
+        return true;
     }
 
     public IItemHandler handler() {
@@ -149,7 +168,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
             syncPending = false;
             sendData();
         }
-        double radius = tier.radiusFor(getSpeed());
+        double radius = radiusFor(getSpeed());
         if (radius == 0)
             return;
         // A full buffer only looks again now and then.
@@ -308,7 +327,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
 
     /** Glyphs drift in from the edge of the reach and are sucked into the block. */
     private void clientTick() {
-        double radius = tier.radiusFor(getSpeed());
+        double radius = radiusFor(getSpeed());
         if (radius == 0 || level == null)
             return;
         RandomSource random = level.random;
@@ -344,6 +363,9 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     public void destroy() {
         super.destroy();
         ItemHelper.dropContents(level, worldPosition, buffer);
+        if (enderLens && level != null)
+            net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, EnderLens.stack());
         if (xp > 0 && level instanceof ServerLevel server)
             ExperienceOrb.award(server, Vec3.atCenterOf(worldPosition), xp);
     }
@@ -352,6 +374,8 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.put("Buffer", buffer.serializeNBT(registries));
         compound.putInt("Xp", xp);
+        if (enderLens)
+            compound.putBoolean("EnderLens", true);
         super.write(compound, registries, clientPacket);
     }
 
@@ -359,6 +383,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         buffer.deserializeNBT(registries, compound.getCompound("Buffer"));
         xp = compound.getInt("Xp");
+        enderLens = compound.getBoolean("EnderLens");
         super.read(compound, registries, clientPacket);
     }
 
@@ -367,7 +392,7 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
-        double radius = tier.radiusFor(getSpeed());
+        double radius = radiusFor(getSpeed());
         if (radius > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.radius",
                 String.format("%.1f", radius)), ChatFormatting.GREEN));
@@ -381,6 +406,9 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
                 used++;
         tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.buffer", used, slots),
             used == slots ? ChatFormatting.RED : ChatFormatting.GRAY));
+        if (enderLens)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.quartz.ender.lens.goggles", EnderLens.EXTRA_RADIUS),
+                ChatFormatting.DARK_AQUA));
         if (xp > 0)
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.xp", xp), ChatFormatting.DARK_GREEN));
         if (filtering != null && !filtering.getFilter().isEmpty())

@@ -670,6 +670,8 @@
     "createevenmorerecipes:greenhouse_controller",
     "createevenmorerecipes:sound_dampener",
     "createevenmorerecipes:onyx_ward",
-    "createevenmorerecipes:null_field_generator"
+    "createevenmorerecipes:null_field_generator",
+    "createevenmorerecipes:ender_receptacle",
+    "createevenmorerecipes:ender_relay"
   ]
 }

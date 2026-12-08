@@ -32,6 +32,14 @@ public class WirelessLinkBehaviour extends LinkBehaviour {
         this.onChange = onChange;
     }
 
+    /** With other frequency slots (the Ender Relay's, Quartz Q9); {@code transmitter} false keeps it out of {@link WirelessNetwork}. */
+    public WirelessLinkBehaviour(SmartBlockEntity be, boolean transmitter, Runnable onChange,
+                                 java.util.function.Function<Boolean, ? extends ValueBoxTransform.Dual> slots) {
+        super(be, ValueBoxTransform.Dual.makeSlots(slots));
+        this.transmitter = transmitter;
+        this.onChange = onChange;
+    }
+
     public Couple<Frequency> frequency() {
         return getNetworkKey();
     }
