@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "createevenmorerecipes:block/fluids/horton_shell",
+    "shell": "createevenmorerecipes:block/fluids/horton_shell",
+    "leg": "createevenmorerecipes:block/fluids/horton_leg",
+    "cap": "createevenmorerecipes:block/fluids/horton_cap"
+  },
+  "elements": []
+}

@@ -50,6 +50,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.pvc.PvcTier.init();
         com.more_recipes.even_more_recipes.fluids.decor.FluidDecorA.init();
         com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.init();
+        com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.init();
+        com.more_recipes.even_more_recipes.fluids.argonlamp.ArgonLamps.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -61,6 +63,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.register(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
@@ -82,6 +85,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.commonSetup();
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.commonSetup();
         com.more_recipes.even_more_recipes.fluids.fuels.ExpansionFuels.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -117,6 +121,8 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.dip.Dips.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.argonlamp.ArgonLamps.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -156,6 +162,8 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.pvc.PvcTier.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.decor.FluidDecorA.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.argonlamp.ArgonLamps.tabItems());
         return items;
     }
 }
