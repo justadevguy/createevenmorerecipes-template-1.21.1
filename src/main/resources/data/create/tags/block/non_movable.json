@@ -32,6 +32,10 @@
     "createevenmorerecipes:parallel_cinnabar_retort",
     "createevenmorerecipes:parallel_cinnabar_retort_lane",
     "createevenmorerecipes:routed_cinnabar_retort",
-    "createevenmorerecipes:routed_cinnabar_retort_lane"
+    "createevenmorerecipes:routed_cinnabar_retort_lane",
+    "createevenmorerecipes:parallel_mercury_still",
+    "createevenmorerecipes:parallel_mercury_still_lane",
+    "createevenmorerecipes:routed_mercury_still",
+    "createevenmorerecipes:routed_mercury_still_lane"
   ]
 }
