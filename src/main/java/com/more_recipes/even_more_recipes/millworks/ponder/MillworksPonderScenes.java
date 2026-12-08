@@ -18,6 +18,7 @@ public final class MillworksPonderScenes {
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         // P1 Steam, gas, kitchen, mills, water
+        com.more_recipes.even_more_recipes.millworks.ponder.scenes.MillworksIndustryScenes.register(helper);
 
         // P2 Logistics, railway, kinetics, instruments
 

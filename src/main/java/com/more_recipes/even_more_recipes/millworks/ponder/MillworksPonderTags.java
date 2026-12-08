@@ -22,6 +22,25 @@ public final class MillworksPonderTags {
     /** Every item with a Millworks scene: add new ones here as well as in {@link MillworksPonderScenes}. */
     public static final String[] ITEMS = {
         // P1 Steam, gas, kitchen, mills, water
+        "vertical_boiler",
+        "steam_hammer",
+        "compressed_steam_hammer",
+        "steam_turbine",
+        "compressed_steam_turbine",
+        "gas_lamp",
+        "gas_street_light",
+        "gasometer",
+        "brazier",
+        "coal_bunker",
+        "cooking_range",
+        "pressure_cooker",
+        "rendering_vat",
+        "edge_runner_mill",
+        "pug_mill",
+        "tumbler",
+        "water_tower",
+        "compressed_water_tower",
+        "bilge_pump",
 
         // P2 Logistics, railway, kinetics, instruments
 
