@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:polished_cinnabar"
+  },
+  "result": {
+    "id": "createevenmorerecipes:polished_cinnabar_stairs",
+    "count": 1
+  }
+}

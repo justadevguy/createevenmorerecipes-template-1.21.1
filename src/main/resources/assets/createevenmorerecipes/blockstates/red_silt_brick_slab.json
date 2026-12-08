@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/red_silt_brick_slab"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/red_silt_brick_slab_top"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/red_silt_bricks"
+    }
+  }
+}

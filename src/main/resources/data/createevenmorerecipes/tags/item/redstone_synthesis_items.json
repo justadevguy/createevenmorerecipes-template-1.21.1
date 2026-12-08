@@ -19,6 +19,26 @@
     "createevenmorerecipes:charged_redstone_lattice",
     "createevenmorerecipes:supercharged_redstone_lattice",
     "createevenmorerecipes:stabilized_redstone_lattice",
-    "createevenmorerecipes:redstone_lattice_shard"
+    "createevenmorerecipes:redstone_lattice_shard",
+    "createevenmorerecipes:cinnabar_block",
+    "createevenmorerecipes:polished_cinnabar",
+    "createevenmorerecipes:vermilion_bricks",
+    "createevenmorerecipes:red_silt_bricks",
+    "createevenmorerecipes:sulfur_block",
+    "createevenmorerecipes:polished_cinnabar_stairs",
+    "createevenmorerecipes:polished_cinnabar_slab",
+    "createevenmorerecipes:polished_cinnabar_wall",
+    "createevenmorerecipes:vermilion_brick_stairs",
+    "createevenmorerecipes:vermilion_brick_slab",
+    "createevenmorerecipes:vermilion_brick_wall",
+    "createevenmorerecipes:red_silt_brick_stairs",
+    "createevenmorerecipes:red_silt_brick_slab",
+    "createevenmorerecipes:red_silt_brick_wall",
+    "createevenmorerecipes:charged_redstone_lamp_andesite",
+    "createevenmorerecipes:charged_redstone_lamp_copper",
+    "createevenmorerecipes:charged_redstone_lamp_brass",
+    "createevenmorerecipes:charged_redstone_lamp_bronze",
+    "createevenmorerecipes:charged_redstone_lamp_cast_iron",
+    "createevenmorerecipes:charged_redstone_lamp_steel"
   ]
 }

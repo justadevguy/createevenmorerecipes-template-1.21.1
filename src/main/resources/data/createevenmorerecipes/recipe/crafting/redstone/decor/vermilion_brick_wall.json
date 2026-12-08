@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:vermilion_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:vermilion_brick_wall"
+  }
+}
