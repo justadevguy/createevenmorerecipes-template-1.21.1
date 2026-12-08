@@ -6585,5 +6585,15 @@
   "item.createevenmorerecipes.cider_bottle": "Bottle of Cider",
   "item.createevenmorerecipes.mead_bottle": "Bottle of Mead",
   "item.createevenmorerecipes.apple_brandy": "Apple Brandy",
-  "block.createevenmorerecipes.salt_crust": "Salt Crust"
+  "block.createevenmorerecipes.salt_crust": "Salt Crust",
+    "item.createevenmorerecipes.pipe_patch": "Pipe Patch",
+    "item.createevenmorerecipes.pipe_patch.tooltip.summary": "Right-click a _rusting_ or _leaking_ pipe, pump, valve or tank to clear its _corrosion_.",
+    "item.createevenmorerecipes.corroded_pipe": "Corroded Pipe",
+    "item.createevenmorerecipes.corroded_pipe.tooltip.summary": "What is left of a pipe that _burst_ from corrosion.",
+    "item.createevenmorerecipes.corroded_tank_plate": "Corroded Tank Plate",
+    "item.createevenmorerecipes.corroded_tank_plate.tooltip.summary": "What is left of a tank block that _burst_ from corrosion.",
+    "createevenmorerecipes.fluids.corrosion.none": "No corrosion here",
+    "createevenmorerecipes.fluids.corrosion.patched": "Patched (it was %s)",
+    "createevenmorerecipes.fluids.corrosion.stage.1": "rusting",
+    "createevenmorerecipes.fluids.corrosion.stage.2": "leaking"
 }

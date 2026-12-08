@@ -55,23 +55,34 @@ public enum FluidTier implements StringRepresentable {
      * of an ultraHeat material (like every compressed tier's) only take heat from Ultra-heated Extreme Blaze Burners.
      */
     public enum Material {
-        COPPER(1, Blocks.COPPER_BLOCK, false),
-        IRON(1, Blocks.IRON_BLOCK, false),
-        GALVANIZED(1.5, Blocks.IRON_BLOCK, false),
-        BRONZE(2, Blocks.COPPER_BLOCK, false),
-        CAST_IRON(3, Blocks.IRON_BLOCK, false),
-        STEEL(4, Blocks.IRON_BLOCK, false),
-        BLAZESTEEL(8, Blocks.IRON_BLOCK, true);
+        COPPER(1, Blocks.COPPER_BLOCK, false, false),
+        IRON(1, Blocks.IRON_BLOCK, false, false),
+        GALVANIZED(1.5, Blocks.IRON_BLOCK, false, true),
+        BRONZE(2, Blocks.COPPER_BLOCK, false, false),
+        CAST_IRON(3, Blocks.IRON_BLOCK, false, true),
+        STEEL(4, Blocks.IRON_BLOCK, false, true),
+        BLAZESTEEL(8, Blocks.IRON_BLOCK, true, true);
 
         /** Multiplies every stat; fractional (Galvanized 1.5), so int stats are rounded at their call sites. */
         public final double grade;
         public final Block baseBlock;
         public final boolean ultraHeat;
+        /** Fluid Expansion corrosion: corrosive fluids don't rust this material's pipes and tanks. */
+        public final boolean corrosionResistant;
+        /** Fluid Expansion: the hottest fluid (FluidType temperature, K) this material carries before it melts. */
+        public final int maxFluidTemperature;
 
-        Material(double grade, Block baseBlock, boolean ultraHeat) {
+        Material(double grade, Block baseBlock, boolean ultraHeat, boolean corrosionResistant) {
+            this(grade, baseBlock, ultraHeat, corrosionResistant, Integer.MAX_VALUE);
+        }
+
+        Material(double grade, Block baseBlock, boolean ultraHeat, boolean corrosionResistant,
+                 int maxFluidTemperature) {
             this.grade = grade;
             this.baseBlock = baseBlock;
             this.ultraHeat = ultraHeat;
+            this.corrosionResistant = corrosionResistant;
+            this.maxFluidTemperature = maxFluidTemperature;
         }
     }
 
@@ -94,6 +105,16 @@ public enum FluidTier implements StringRepresentable {
     /** Whether this tier's boilers only take heat from Ultra-heated Extreme Blaze Burners (see BoilerDataMixin). */
     public boolean needsUltraHeat() {
         return compressed || material.ultraHeat;
+    }
+
+    /** Fluid Expansion: corrosive fluids don't rust this tier's blocks (Galvanized, Cast Iron, Steel, Blazesteel). */
+    public boolean corrosionResistant() {
+        return material.corrosionResistant;
+    }
+
+    /** Fluid Expansion: tanks of this tier hold gases without leaking (grade 2 and up, and every Compressed tier). */
+    public boolean gasRated() {
+        return compressed || material.grade >= 2;
     }
 
     public double tankCapacityMultiplier() {

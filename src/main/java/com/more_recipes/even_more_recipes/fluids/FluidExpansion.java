@@ -21,6 +21,7 @@ public final class FluidExpansion {
     public static void init() {
         ExpansionFluids.init();
         ExpansionItems.init();
+        com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.init();
     }
 
     /** Mod constructor: our own registers (none yet; fluids ride on OreProcessing's registers, already bound). */
@@ -29,6 +30,7 @@ public final class FluidExpansion {
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         ExpansionLiquidBlock.registerInteractions();
+        com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -45,6 +47,7 @@ public final class FluidExpansion {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(ExpansionItems.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.tabItems());
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
