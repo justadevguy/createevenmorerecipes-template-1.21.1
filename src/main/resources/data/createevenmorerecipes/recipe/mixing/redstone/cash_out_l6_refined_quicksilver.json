@@ -1,0 +1,16 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:refined_quicksilver",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 5
+    }
+  ]
+}

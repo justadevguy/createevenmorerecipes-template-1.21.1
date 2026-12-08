@@ -1,0 +1,26 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:vermilion_powder"
+    },
+    {
+      "item": "createevenmorerecipes:vermilion_powder"
+    },
+    {
+      "item": "createevenmorerecipes:vermilion_powder"
+    },
+    {
+      "item": "createevenmorerecipes:vermilion_powder"
+    },
+    {
+      "item": "createevenmorerecipes:vermilion_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 1
+    }
+  ]
+}
