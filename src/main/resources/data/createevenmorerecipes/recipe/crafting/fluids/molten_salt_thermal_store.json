@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "tag": "c:plates/cast_iron"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:molten_salt_thermal_store"
+  }
+}

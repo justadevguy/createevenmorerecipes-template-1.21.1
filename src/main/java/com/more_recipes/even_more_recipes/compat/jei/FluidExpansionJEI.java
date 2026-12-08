@@ -1,7 +1,12 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronBJEI;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+
+import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -14,7 +19,13 @@ final class FluidExpansionJEI {
 
     private FluidExpansionJEI() {}
 
+    /** Categories of the Fluid Expansion stages (one hook line per stage). */
+    static void addCategories(List<CreateRecipeCategory<?>> categories) {
+        CastIronBJEI.addCategories(categories);
+    }
+
     static void register(IRecipeRegistration registration) {
+        CastIronBJEI.register(registration);
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             Component text = Component.translatable(KEY + fluid.id());
             if (fluid.bucket() != null)

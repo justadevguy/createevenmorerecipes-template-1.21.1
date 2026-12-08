@@ -19,6 +19,7 @@ public final class FluidExpansionClient {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(FluidExpansionClient::registerFluids);
         modEventBus.addListener(FluidExpansionClient::clientSetup);
+        CastIronBClient.init(modEventBus); // F4b
     }
 
     private static ResourceLocation tex(String name) {

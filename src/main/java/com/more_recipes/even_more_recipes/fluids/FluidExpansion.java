@@ -21,17 +21,22 @@ public final class FluidExpansion {
     public static void init() {
         ExpansionFluids.init();
         ExpansionItems.init();
+        CastIronB.init(); // F4b
     }
 
     /** Mod constructor: our own registers (none yet; fluids ride on OreProcessing's registers, already bound). */
-    public static void register(IEventBus modEventBus) {}
+    public static void register(IEventBus modEventBus) {
+        CastIronB.register(modEventBus); // F4b
+    }
 
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         ExpansionLiquidBlock.registerInteractions();
+        CastIronB.commonSetup(); // F4b
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        CastIronB.registerCapabilities(event); // F4b
         // NeoForge's CapabilityHooks registers FluidBucketWrapper only for items whose class is exactly BucketItem,
         // so the placeable buckets already have the capability; the SealedBucketItem subclass needs it from us.
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
@@ -45,6 +50,7 @@ public final class FluidExpansion {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(ExpansionItems.tabItems());
+        items.addAll(CastIronB.tabItems()); // F4b
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.bucket() != null) items.add(fluid.bucket().toStack());
         }
