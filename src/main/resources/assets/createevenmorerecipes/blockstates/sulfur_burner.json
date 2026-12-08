@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/sulfur_burner"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/sulfur_burner"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/sulfur_burner"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/sulfur_burner_lit"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/sulfur_burner_lit"
+    }
+  }
+}

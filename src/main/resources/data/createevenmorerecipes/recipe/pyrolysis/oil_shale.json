@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:pyrolysis",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:oil_shale"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:shale_ash"
+    },
+    {
+      "id": "createevenmorerecipes:shale_oil",
+      "amount": 250
+    }
+  ]
+}

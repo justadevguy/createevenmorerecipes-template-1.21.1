@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:pyrolysis",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coke"
+    },
+    {
+      "id": "createevenmorerecipes:coal_tar",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:coal_gas",
+      "amount": 300
+    }
+  ]
+}

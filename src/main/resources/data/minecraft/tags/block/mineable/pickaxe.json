@@ -798,6 +798,9 @@
     "createevenmorerecipes:onyx_ward",
     "createevenmorerecipes:null_field_generator",
     "createevenmorerecipes:ender_receptacle",
-    "createevenmorerecipes:ender_relay"
+    "createevenmorerecipes:ender_relay",
+    "createevenmorerecipes:pyrolysis_retort",
+    "createevenmorerecipes:sulfur_burner",
+    "createevenmorerecipes:flue_gas_scrubber"
   ]
 }
