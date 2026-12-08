@@ -48,8 +48,12 @@ LANES = (
     "routed_stabilizing_bath_lane",
     "parallel_crystal_growth_chamber_lane",
 )
-NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
-NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
+# Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
+FLUID_BLOCKS = (
+    "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
+)
+NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
+NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
 
 
 def load(path):
