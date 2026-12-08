@@ -90,7 +90,7 @@ def pyrometer():
     furnace(s, {(3, 3, 4): ("blast_furnace_tuyere", "west")}, formed=True)
     s.put(2, 3, 4, ours("pyrometer"), facing="west", band=0)
     s.put(1, 2, 4, "create:andesite_casing")
-    s.put(1, 3, 4, "minecraft:comparator", facing="west", mode="compare", powered=False)
+    s.put(1, 3, 4, "minecraft:comparator", facing="east", mode="compare", powered=False)
     s.put(0, 3, 4, "minecraft:redstone_lamp", lit=False)
     return s
 
