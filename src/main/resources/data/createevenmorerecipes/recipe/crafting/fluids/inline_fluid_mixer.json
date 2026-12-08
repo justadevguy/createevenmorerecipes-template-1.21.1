@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FPF",
+    "WMF"
+  ],
+  "key": {
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "W": {
+      "item": "create:whisk"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:inline_fluid_mixer"
+  }
+}

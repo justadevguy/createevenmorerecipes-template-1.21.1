@@ -1,0 +1,674 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/infrastructure/bronze_casing",
+    "tank": "createevenmorerecipes:block/bronze_fluid_tank/fluid_tank",
+    "sheet": "createevenmorerecipes:block/bronze_sheet_block",
+    "particle": "createevenmorerecipes:block/infrastructure/bronze_casing"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "wall_n",
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            3,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "wall_s",
+      "from": [
+        1,
+        3,
+        13
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            3,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            3
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "wall_w",
+      "from": [
+        1,
+        3,
+        3
+      ],
+      "to": [
+        3,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            13,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            1,
+            4,
+            3,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            13,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            3,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            3,
+            13
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "wall_e",
+      "from": [
+        13,
+        3,
+        3
+      ],
+      "to": [
+        15,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            4,
+            3,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            13,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            13,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            13,
+            3,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            13,
+            3,
+            15,
+            13
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "floor",
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        4,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "flange",
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            16,
+            4
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "flange_top_n",
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "flange_top_s",
+      "from": [
+        0,
+        12,
+        13
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "flange_top_w",
+      "from": [
+        0,
+        12,
+        3
+      ],
+      "to": [
+        3,
+        14,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            3,
+            3,
+            13
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "flange_top_e",
+      "from": [
+        13,
+        12,
+        3
+      ],
+      "to": [
+        16,
+        14,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            3,
+            16,
+            13
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "relief_stack",
+      "from": [
+        12,
+        14,
+        12
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            4,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            4,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            15,
+            15
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            12,
+            1,
+            15,
+            4
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "gauge_post",
+      "from": [
+        1,
+        14,
+        1
+      ],
+      "to": [
+        4,
+        15,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            1,
+            15,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            12,
+            1,
+            15,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            4,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            4,
+            2
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            1,
+            12,
+            4,
+            15
+          ],
+          "texture": "#sheet"
+        }
+      }
+    }
+  ]
+}

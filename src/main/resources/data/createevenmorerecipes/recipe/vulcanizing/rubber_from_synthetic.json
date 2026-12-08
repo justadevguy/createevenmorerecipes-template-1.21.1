@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:vulcanizing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:synthetic_rubber_blend"
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_rubber_blend"
+    },
+    {
+      "tag": "createevenmorerecipes:sulfur"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubber",
+      "count": 3
+    }
+  ],
+  "processing_time": 200
+}

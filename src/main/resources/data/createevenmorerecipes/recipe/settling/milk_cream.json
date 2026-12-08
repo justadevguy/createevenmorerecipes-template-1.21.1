@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:settling",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:milk",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cream",
+      "amount": 250
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 700
+    }
+  ],
+  "processing_time": 1200
+}

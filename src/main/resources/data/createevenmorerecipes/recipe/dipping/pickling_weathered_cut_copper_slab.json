@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_cut_copper_slab"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:pickling_acids",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cut_copper_slab"
+    }
+  ],
+  "processing_time": 40
+}
