@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:stabilizing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:refined_quicksilver",
+      "amount": 100
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coolant",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stabilized_redstone_lattice"
+    },
+    {
+      "id": "createevenmorerecipes:spent_quicksilver",
+      "amount": 100
+    }
+  ],
+  "processing_time": 200
+}

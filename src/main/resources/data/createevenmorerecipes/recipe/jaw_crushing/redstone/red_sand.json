@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:red_sand"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_rock_grit",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,71 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    },
+    {
+      "item": "createevenmorerecipes:cinnabar_concentrate"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 9
+    }
+  ]
+}

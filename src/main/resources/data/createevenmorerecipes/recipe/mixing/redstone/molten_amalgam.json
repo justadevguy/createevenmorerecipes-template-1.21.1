@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    },
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    },
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    },
+    {
+      "item": "createevenmorerecipes:signal_amalgam"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_amalgam",
+      "amount": 1000
+    }
+  ],
+  "heat_requirement": "superheated"
+}

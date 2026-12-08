@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:jaw_crushing",
+  "ingredients": [
+    {
+      "item": "create:crimsite"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_rock_grit"
+    },
+    {
+      "id": "createevenmorerecipes:red_rock_grit",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cinnabar_flakes"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vermilion_powder"
+    }
+  ],
+  "processing_time": 100
+}

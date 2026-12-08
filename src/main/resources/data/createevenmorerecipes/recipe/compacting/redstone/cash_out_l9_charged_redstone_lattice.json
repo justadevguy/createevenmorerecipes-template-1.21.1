@@ -1,0 +1,26 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    },
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 9
+    }
+  ]
+}

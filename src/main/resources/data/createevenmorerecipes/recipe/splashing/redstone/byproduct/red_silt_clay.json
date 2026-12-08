@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_silt"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.5
+    }
+  ]
+}

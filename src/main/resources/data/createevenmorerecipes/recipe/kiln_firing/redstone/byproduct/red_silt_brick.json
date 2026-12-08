@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_silt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_silt_brick"
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:retorting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    },
+    {
+      "item": "createevenmorerecipes:purified_cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:quicksilver",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:sulfur",
+      "count": 1
+    }
+  ],
+  "processing_time": 200,
+  "min_temperature": 800
+}

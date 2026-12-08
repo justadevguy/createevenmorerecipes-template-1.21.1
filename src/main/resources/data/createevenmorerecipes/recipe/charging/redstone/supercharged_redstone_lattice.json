@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:charging",
+  "charge": 400,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:supercharged_redstone_lattice",
+      "count": 1
+    }
+  ]
+}
