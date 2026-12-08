@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "TMT",
+    "SCS"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:flawless_storm_quartz"
+    },
+    "T": {
+      "item": "createevenmorerecipes:storm_tube"
+    },
+    "M": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:storm_engine"
+  }
+}

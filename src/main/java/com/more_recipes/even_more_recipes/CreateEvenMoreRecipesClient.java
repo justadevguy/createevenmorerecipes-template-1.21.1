@@ -139,6 +139,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
         KineticClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
         FlotationClient.registerRenderers(event);
         AutoclaveClient.registerRenderers(event);
@@ -194,6 +195,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
         KineticClient.registerVisuals(event);
+        com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();
         CentrifugeClient.registerVisuals();
         AutoclaveClient.registerVisuals();
 
