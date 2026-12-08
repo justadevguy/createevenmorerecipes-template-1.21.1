@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/charged_redstone_lamp_copper"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/charged_redstone_lamp_copper_on"
+    }
+  }
+}

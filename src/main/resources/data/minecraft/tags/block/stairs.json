@@ -27,6 +27,9 @@
     "createevenmorerecipes:red_painted_steel_plating_stairs",
     "createevenmorerecipes:black_painted_steel_plating_stairs",
     "createevenmorerecipes:riveted_bronze_plating_stairs",
-    "createevenmorerecipes:cast_iron_checker_plate_stairs"
+    "createevenmorerecipes:cast_iron_checker_plate_stairs",
+    "createevenmorerecipes:polished_cinnabar_stairs",
+    "createevenmorerecipes:vermilion_brick_stairs",
+    "createevenmorerecipes:red_silt_brick_stairs"
   ]
 }

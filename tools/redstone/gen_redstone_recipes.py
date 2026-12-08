@@ -357,14 +357,22 @@ def scan_datapack(own):
             check_recipe(label, data, None, False)
             continue
         if len(parts) > 2 and parts[1] == "redstone_decor":
-            # storage blocks: 9 purified_cinnabar <-> 1 cinnabar_block is ge-neutral; no other line item comes out
+            # storage blocks: 9 purified_cinnabar / sulfur <-> 1 block is ge-neutral; no other line item comes out
             _, red, out_line, ids_out = output_ge(data)
             if red > EPS:
                 fail("%s (decor) outputs redstone" % label)
+            blocks = {m("purified_cinnabar"): m("cinnabar_block"), m("sulfur"): m("sulfur_block")}
             for k in out_line:
-                if k != m("purified_cinnabar") or data.get("ingredients") and \
-                        [i.get("item") for i in data["ingredients"]] != [m("cinnabar_block")]:
-                    fail("%s (decor) outputs line item %s other than 9 Purified Cinnabar from a Cinnabar Block" % (label, k))
+                if k not in blocks or data.get("ingredients") and \
+                        [i.get("item") for i in data["ingredients"]] != [blocks[k]]:
+                    fail("%s (decor) outputs line item %s other than 9 of it from its storage block" % (label, k))
+            continue
+        if parts[:3] == ("crafting", "redstone", "decor"):
+            # R10 decor (bricks, sulfur-free blocks, Charged Redstone Lamps): consumes a line item, but must not
+            # output redstone or any line item (nothing here ever gives a line item back).
+            _, red, out_line, ids_out = output_ge(data)
+            if red > EPS or out_line or any(is_metal(i) for i in ids_out):
+                fail("%s (decor) outputs redstone, a line item or a metal" % label)
             continue
         fail("%s is not known to the redstone generator but uses line ids: %s. Add it to the allow-list "
              "in tools/redstone/gen_redstone_recipes.py after checking the ladder" % (label, ", ".join(sorted(hit))))

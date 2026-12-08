@@ -458,6 +458,26 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:cinnabar_block",
+    "createevenmorerecipes:polished_cinnabar",
+    "createevenmorerecipes:vermilion_bricks",
+    "createevenmorerecipes:red_silt_bricks",
+    "createevenmorerecipes:sulfur_block",
+    "createevenmorerecipes:polished_cinnabar_stairs",
+    "createevenmorerecipes:polished_cinnabar_slab",
+    "createevenmorerecipes:polished_cinnabar_wall",
+    "createevenmorerecipes:vermilion_brick_stairs",
+    "createevenmorerecipes:vermilion_brick_slab",
+    "createevenmorerecipes:vermilion_brick_wall",
+    "createevenmorerecipes:red_silt_brick_stairs",
+    "createevenmorerecipes:red_silt_brick_slab",
+    "createevenmorerecipes:red_silt_brick_wall",
+    "createevenmorerecipes:charged_redstone_lamp_andesite",
+    "createevenmorerecipes:charged_redstone_lamp_copper",
+    "createevenmorerecipes:charged_redstone_lamp_brass",
+    "createevenmorerecipes:charged_redstone_lamp_bronze",
+    "createevenmorerecipes:charged_redstone_lamp_cast_iron",
+    "createevenmorerecipes:charged_redstone_lamp_steel"
   ]
 }

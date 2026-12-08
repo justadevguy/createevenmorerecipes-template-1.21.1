@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:red_silt_brick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:red_silt_bricks"
+  }
+}
