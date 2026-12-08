@@ -458,6 +458,11 @@
     "createevenmorerecipes:compressed_smokestack",
     "createevenmorerecipes:drip_oiler",
     "createevenmorerecipes:compressed_drip_oiler",
-    "createevenmorerecipes:central_lubricator"
+    "createevenmorerecipes:central_lubricator",
+    "createevenmorerecipes:vertical_boiler",
+    "createevenmorerecipes:steam_hammer",
+    "createevenmorerecipes:compressed_steam_hammer",
+    "createevenmorerecipes:steam_turbine",
+    "createevenmorerecipes:compressed_steam_turbine"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:steam_turbine",
+    "createevenmorerecipes:compressed_steam_turbine",
+    "createevenmorerecipes:compressed_steam_hammer"
+  ]
+}

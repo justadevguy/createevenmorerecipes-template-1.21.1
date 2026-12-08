@@ -22,6 +22,7 @@ public final class Millworks {
     /** Called from the mod constructor: loading the holders adds their blocks, items and block entities. */
     public static void init() {
         // M1 Steam
+        com.more_recipes.even_more_recipes.millworks.steam.SteamWorks.init();
 
         // M2 Gas and Fire
 
@@ -60,6 +61,7 @@ public final class Millworks {
     /** Called from the mod constructor: our own registers (recipe types, Display Sources, menus, triggers, ...). */
     public static void register(IEventBus modEventBus) {
         // M1 Steam
+        com.more_recipes.even_more_recipes.millworks.steam.SteamWorks.register(modEventBus);
 
         // M2 Gas and Fire
 
@@ -98,6 +100,7 @@ public final class Millworks {
     /** Common setup, inside {@code enqueueWork}: stress values, BoilerHeater, Display Sources, mounted storage. */
     public static void commonSetup() {
         // M1 Steam
+        com.more_recipes.even_more_recipes.millworks.steam.SteamWorks.commonSetup();
 
         // M2 Gas and Fire
 
@@ -135,6 +138,7 @@ public final class Millworks {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         // M1 Steam
+        com.more_recipes.even_more_recipes.millworks.steam.SteamWorks.registerCapabilities(event);
 
         // M2 Gas and Fire
 
@@ -174,6 +178,7 @@ public final class Millworks {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         // M1 Steam
+        items.addAll(com.more_recipes.even_more_recipes.millworks.steam.SteamWorks.tabItems());
 
         // M2 Gas and Fire
 

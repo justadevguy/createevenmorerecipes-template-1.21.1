@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:vertical_boiler",
+    "createevenmorerecipes:steam_hammer",
+    "createevenmorerecipes:compressed_steam_hammer",
+    "createevenmorerecipes:steam_turbine",
+    "createevenmorerecipes:compressed_steam_turbine"
+  ]
 }

@@ -14,6 +14,7 @@ public final class MillworksClient {
     /** From the client mod constructor. */
     public static void init(IEventBus modEventBus) {
         // M1 Steam
+        com.more_recipes.even_more_recipes.millworks.steam.client.SteamWorksClient.init(modEventBus);
 
         // M2 Gas and Fire
 

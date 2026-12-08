@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "ITI",
+    "IFI"
+  ],
+  "key": {
+    "P": {
+      "item": "createevenmorerecipes:smokestack"
+    },
+    "I": {
+      "tag": "c:plates/cast_iron"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:vertical_boiler"
+  }
+}
