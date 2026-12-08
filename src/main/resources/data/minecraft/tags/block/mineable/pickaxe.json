@@ -656,6 +656,8 @@
     "createevenmorerecipes:thermocouple",
     "createevenmorerecipes:piezo_generator",
     "createevenmorerecipes:tesla_coil",
-    "createevenmorerecipes:storm_engine"
+    "createevenmorerecipes:storm_engine",
+    "createevenmorerecipes:photocell",
+    "createevenmorerecipes:solar_concentrator"
   ]
 }
