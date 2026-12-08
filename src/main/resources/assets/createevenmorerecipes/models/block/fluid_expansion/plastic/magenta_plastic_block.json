@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/fluid_expansion/plastic/magenta_plastic_block"
+  }
+}

@@ -31,6 +31,7 @@ F0a (built): package `fluids/`: `FluidExpansion` (holder, hooked in the mod cons
 F3b (built): the Bronze machines B5-B8, base versions only, one package each under `fluids/` (`settling/`, `blender/`, `dip/`, `vulcanizer/`, each with a sub-holder `Settling` / `Blender` / `Dips` / `Vulcanizers` hooked in `FluidExpansion.init` / `registerCapabilities` / `tabItems` and a `client/` renderer hooked in `FluidExpansionClient`), recipe types `settling`, `blending`, `dipping`, `vulcanizing`, `compat/jei/fluids/BronzeBJEI` (4 categories + 4 info pages, hooked through `FluidExpansionJEI.addCategories` / `register`), `tools/fluids/gen_bronze_b.py` (models, blockstates, item models, loot tables, the 4 types' recipes incl. the 63 pickling recipes, the `pickling_acids` fluid tag, the 4 crafting recipes). Details under "Bronze (F3)" rows B5-B8. Game tests (temporary, deleted): settling Seawater -> Brine 600 + Water 400; blending Coolant 750+250 -> 1000 (outlet face refuses fill); dipping 2 Oxidized Copper in Sulfuric Acid -> 2 Copper Blocks into a chest in front, 50 mB used; vulcanizing 250 Latex + Sulfur on a Kindled Blaze Burner -> 2 Rubber. Not looked at in a client: the four block models, the fluid layers and the JEI pages.
 
 F4b (built): C6 Glass Tank Furnace, C7 Concrete Mixer, C8 Formwork, C11 Molten Salt Thermal Store; see "As built (F4b)" under the Cast Iron table. Game-tested (7 temporary tests, deleted), visuals and Display Source / goggle text not checked by eye.
+F11c (built): `fluids/decor/PlasticSaltDecor` (39 blocks, hooked with one `init` and one `tabItems` line in `FluidExpansion`), `PlasticPanelBlock`, `SaltLampBlock`; generators `tools/fluids/gen_plastic.py` and `gen_salt_decor.py` (shared helpers in `tools/fluids/decor_common.py`). Pure decor, not game-tested, visuals not checked by eye.
 
 ## Rules (on top of CLAUDE.md "Rules that cross systems")
 
@@ -394,8 +395,8 @@ Parallel + Routed (Coil Winder / Bath pattern, `LANES` in `check_assets.py`): Ch
 
 - `gen_varnished_wood.py`: Varnished planks, stairs, slab for the 11 vanilla wood sets + bamboo (36 blocks), made in the Dip Tank (Varnish) or Spout; stonecutting between shapes.
 - `gen_concrete.py`: Poured Concrete in 16 colours (block, slab, stairs, wall: 64), Reinforced Concrete (blast resistance 1200; block, slab, stairs, wall), Concrete Barrier (Jersey barrier shape, grey and hazard-striped).
-- `gen_plastic.py`: Plastic Block in 16 colours + Plastic Panel (thin) 16 + Bakelite Tiles.
-- `gen_salt_decor.py`: Salt Block, Salt Bricks, Salt Lamp (light 12, pink salt tint).
+- `gen_plastic.py` (F11c, built): `<colour>_plastic_block` x16 (glossy flat texture with a diagonal sheen), `<colour>_plastic_panel` x16 (`PlasticPanelBlock`, 2-px plate, `facing` = the way its outer face points, placed on the clicked face), `bakelite_tiles`. Recipes in `recipe/crafting/plastic/`: 4 Plastic Sheets + dye -> 4 blocks, 8 blocks (tag `plastic_blocks`) + dye -> 8 re-dyed, 4 Bakelite Sheets -> 4 tiles; `recipe/stonecutting/plastic/`: block -> 4 panels. Java `fluids/decor/PlasticSaltDecor`.
+- `gen_salt_decor.py` (F11c, built): `salt_block` (4 Salt -> 1, 1 -> 4 Salt), `salt_bricks` (4 blocks -> 4, stonecutting 1:1), `salt_brick_slab` / `_stairs` / `_wall` (crafting and stonecutting), `salt_lamp` (`SaltLampBlock`, light 12, 8x12x8 shape; Salt Block + Torch). Recipes in `recipe/{crafting,stonecutting}/salt/`. 39 decor blocks in all with F11c.
 - `gen_rubber_decor.py`: Rubber Flooring (black, ribbed), Checkered Rubber Mat.
 - `gen_cladding.py`: Insulated Pipe Cladding (axis block, aluminium-foil look) in plain / banded.
 - Argon Lamp (Bronze cage, violet glow) from F6 assets.

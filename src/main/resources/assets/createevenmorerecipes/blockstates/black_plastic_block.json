@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/fluid_expansion/plastic/black_plastic_block"
+    }
+  }
+}

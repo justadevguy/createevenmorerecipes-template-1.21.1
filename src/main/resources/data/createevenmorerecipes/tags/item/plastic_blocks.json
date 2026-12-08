@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:white_plastic_block",
+    "createevenmorerecipes:orange_plastic_block",
+    "createevenmorerecipes:magenta_plastic_block",
+    "createevenmorerecipes:light_blue_plastic_block",
+    "createevenmorerecipes:yellow_plastic_block",
+    "createevenmorerecipes:lime_plastic_block",
+    "createevenmorerecipes:pink_plastic_block",
+    "createevenmorerecipes:gray_plastic_block",
+    "createevenmorerecipes:light_gray_plastic_block",
+    "createevenmorerecipes:cyan_plastic_block",
+    "createevenmorerecipes:purple_plastic_block",
+    "createevenmorerecipes:blue_plastic_block",
+    "createevenmorerecipes:brown_plastic_block",
+    "createevenmorerecipes:green_plastic_block",
+    "createevenmorerecipes:red_plastic_block",
+    "createevenmorerecipes:black_plastic_block"
+  ]
+}
