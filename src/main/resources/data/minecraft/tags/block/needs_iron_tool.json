@@ -7,6 +7,9 @@
     "createevenmorerecipes:steel_chute",
     "createevenmorerecipes:bucket_elevator",
     "createevenmorerecipes:compressed_bucket_elevator",
-    "createevenmorerecipes:item_counter"
+    "createevenmorerecipes:item_counter",
+    "createevenmorerecipes:steam_turbine",
+    "createevenmorerecipes:compressed_steam_turbine",
+    "createevenmorerecipes:compressed_steam_hammer"
   ]
 }

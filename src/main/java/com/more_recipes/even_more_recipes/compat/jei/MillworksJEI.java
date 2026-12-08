@@ -22,6 +22,7 @@ public final class MillworksJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // M1 Steam
+        MillworksSteamJEI.addCategories(categories);
         // M2 Gas and Fire
         // M3 Kitchen
         MillworksKitchenJEI.addCategories(categories);
@@ -45,6 +46,7 @@ public final class MillworksJEI {
     /** Info pages and extra recipes. */
     static void registerRecipes(IRecipeRegistration registration) {
         // M1 Steam
+        MillworksSteamJEI.registerRecipes(registration);
         // M2 Gas and Fire
         MillworksGasJEI.registerRecipes(registration);
         // M3 Kitchen
@@ -76,6 +78,7 @@ public final class MillworksJEI {
 
     static void registerCatalysts(IRecipeCatalystRegistration registration) {
         // M1 Steam
+        MillworksSteamJEI.registerCatalysts(registration);
         // M2 Gas and Fire
         // M3 Kitchen
         MillworksKitchenJEI.registerCatalysts(registration);

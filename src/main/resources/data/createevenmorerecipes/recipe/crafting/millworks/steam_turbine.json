@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "TRT",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "R": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:steam_turbine"
+  }
+}

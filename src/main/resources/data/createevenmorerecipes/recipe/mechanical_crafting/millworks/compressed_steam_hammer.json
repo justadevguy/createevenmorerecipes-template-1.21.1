@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steam_hammer"
+    },
+    "H": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "BSB",
+    "BHB",
+    "BTB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_steam_hammer"
+  },
+  "show_notification": false
+}

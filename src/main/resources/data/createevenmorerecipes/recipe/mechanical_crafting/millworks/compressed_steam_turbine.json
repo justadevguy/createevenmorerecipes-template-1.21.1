@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steam_turbine"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "BTB",
+    "BMB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_steam_turbine"
+  },
+  "show_notification": false
+}
