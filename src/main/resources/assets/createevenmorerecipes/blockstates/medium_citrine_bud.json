@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createevenmorerecipes:block/medium_citrine_bud",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/medium_citrine_bud",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/medium_citrine_bud",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/medium_citrine_bud",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/medium_citrine_bud"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/medium_citrine_bud",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
