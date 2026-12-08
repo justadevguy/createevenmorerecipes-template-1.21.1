@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:prilling",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ammonium_nitrate"
+    }
+  ]
+}

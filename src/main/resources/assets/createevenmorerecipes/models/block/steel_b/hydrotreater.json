@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/steel_b/hydrotreater_side",
+    "top": "createevenmorerecipes:block/steel_b/hydrotreater_top",
+    "bottom": "createevenmorerecipes:block/steel_b/hydrotreater_bottom",
+    "particle": "createevenmorerecipes:block/steel_b/hydrotreater_side"
+  }
+}

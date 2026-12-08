@@ -40,6 +40,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.fermentation.FermentationVats.init();
         com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.init();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.init();
+        com.more_recipes.even_more_recipes.fluids.steelb.SteelB.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -70,6 +71,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.leacher.Leachers.commonSetup();
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.steelb.SteelB.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -99,6 +101,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.fermentation.FermentationVats.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.steelb.SteelB.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -128,6 +131,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.fermentation.FermentationVats.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.steelb.SteelB.tabItems());
         return items;
     }
 }

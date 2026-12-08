@@ -824,6 +824,13 @@
     "createevenmorerecipes:lye_leacher",
     "createevenmorerecipes:condensing_coil",
     "createevenmorerecipes:evaporation_pan",
-    "createevenmorerecipes:seawater_intake"
+    "createevenmorerecipes:seawater_intake",
+    "createevenmorerecipes:hydrotreater",
+    "createevenmorerecipes:steam_cracker",
+    "createevenmorerecipes:polymerizer",
+    "createevenmorerecipes:prilling_tower",
+    "createevenmorerecipes:prilling_tower_segment",
+    "createevenmorerecipes:cooling_tower",
+    "createevenmorerecipes:cooling_tower_segment"
   ]
 }

@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronBJEI;
+import com.more_recipes.even_more_recipes.compat.jei.fluids.SteelBJEI;
 
 /** JEI info pages of the Fluid Expansion: one per fluid, on its bucket (gases: on the fluid itself). */
 final class FluidExpansionJEI {
@@ -29,6 +30,7 @@ final class FluidExpansionJEI {
         CastIronBJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.addCategories(categories);
+        SteelBJEI.addCategories(categories);
     }
 
     static void register(IRecipeRegistration registration) {
@@ -52,6 +54,7 @@ final class FluidExpansionJEI {
         CastIronBJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.registerRecipes(registration);
+        SteelBJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
