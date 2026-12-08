@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/quartz/solar_concentrator_side_lit",
+    "down": "createevenmorerecipes:block/forged_bronze_sheet_block",
+    "up": "createevenmorerecipes:block/quartz/solar_concentrator_top_lit",
+    "north": "createevenmorerecipes:block/quartz/solar_concentrator_side_lit",
+    "south": "createevenmorerecipes:block/quartz/solar_concentrator_side_lit",
+    "east": "createevenmorerecipes:block/quartz/solar_concentrator_side_lit",
+    "west": "createevenmorerecipes:block/quartz/solar_concentrator_side_lit"
+  }
+}
