@@ -101,6 +101,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .catalystStack(() -> namedFan("fan_melting"))
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .doubleItemIcon(AllItems.PROPELLER.get(), AllBlocks.BLAZE_BURNER.get())
             .emptyBackground(178, 72)
             .build(id("fan_melting"), info -> new FanBurnerCategory<>(info,
@@ -112,6 +113,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .addTypedRecipes(BulkRecipeTypes.FLUXING)
             .catalystStack(() -> namedFan("fan_fluxing"))
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .doubleItemIcon(AllItems.PROPELLER.get(), CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get())
             .emptyBackground(178, 72)
             .build(id("fan_fluxing"), info -> new FanBurnerCategory<>(info,
@@ -142,6 +144,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .catalyst(Autoclaves.COMPRESSED_AUTOCLAVE::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .itemIcon(Autoclaves.AUTOCLAVE.get())
             .emptyBackground(178, 103)
             .build(id("autoclaving"), AutoclavingCategory::new));

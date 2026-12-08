@@ -71,7 +71,7 @@ public class PressureForgingCategory extends CreateRecipeCategory<ForgingRecipe>
                 .addRichTooltipCallback(addStochasticTooltip(output));
         }
         builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, 81)
-            .addItemStack(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance());
+            .addItemStacks(java.util.List.of(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get().asItem().getDefaultInstance(), com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER_ITEM.toStack()));
     }
 
     @Override

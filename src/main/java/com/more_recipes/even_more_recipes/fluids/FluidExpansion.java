@@ -49,6 +49,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.decor.ConcreteDecor.init();
         com.more_recipes.even_more_recipes.fluids.pvc.PvcTier.init();
         com.more_recipes.even_more_recipes.fluids.decor.FluidDecorA.init();
+        com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -115,6 +116,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.blender.Blender.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.dip.Dips.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.vulcanizer.Vulcanizers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -153,6 +155,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.decor.ConcreteDecor.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.pvc.PvcTier.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.decor.FluidDecorA.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.tabItems());
         return items;
     }
 }

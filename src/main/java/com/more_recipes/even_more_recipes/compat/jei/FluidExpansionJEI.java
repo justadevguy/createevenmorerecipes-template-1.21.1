@@ -58,6 +58,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.registerRecipes(registration);
         BronzeBJEI.registerRecipes(registration);
         SteelBJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.OxyBurnerJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

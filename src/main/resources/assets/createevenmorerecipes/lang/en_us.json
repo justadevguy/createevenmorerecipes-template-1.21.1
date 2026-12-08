@@ -7293,5 +7293,21 @@
   "block.createevenmorerecipes.rubber_flooring_slab": "Rubber Flooring Slab",
   "block.createevenmorerecipes.checkered_rubber_mat": "Checkered Rubber Mat",
   "block.createevenmorerecipes.insulated_pipe_cladding": "Insulated Pipe Cladding",
-  "block.createevenmorerecipes.insulated_pipe_cladding_banded": "Banded Insulated Pipe Cladding"
+  "block.createevenmorerecipes.insulated_pipe_cladding_banded": "Banded Insulated Pipe Cladding",
+  "block.createevenmorerecipes.oxy_hydrogen_burner": "Oxy-Hydrogen Burner",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.summary": "A Steel burner that burns _Dry Hydrogen_ with _Liquid Oxygen_ through two Ceramic Nozzles: an _Ultra_ heat source with no Blaze Cake, for Bulk Fluxing and Ultra recipes.",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.condition1": "While lit",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.behaviour1": "It is lit when it is not powered by redstone, both nozzle slots hold a Ceramic Nozzle and the tanks hold fuel. Every 20 ticks it burns 40 mB of Dry Hydrogen and 5 mB of Liquid Oxygen. Basins and machines above it, and a Fan behind it, read Ultra heat.",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.condition2": "Tanks and cylinders",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.behaviour2": "Two fill-only 4000 mB tanks (only Dry Hydrogen, only Liquid Oxygen). Two cylinder slots take any item holding one of the two fluids and move 100 mB per 10 ticks into the matching tank.",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.condition3": "Ceramic Nozzles",
+  "block.createevenmorerecipes.oxy_hydrogen_burner.tooltip.behaviour3": "Each nozzle takes 1 damage per 100 lit ticks (64 durability) and breaks at full wear; the burner then goes out. It gives no heat to boilers.",
+  "createevenmorerecipes.oxy_burner.state": "Status: %s",
+  "createevenmorerecipes.oxy_burner.lit": "Lit (Ultra)",
+  "createevenmorerecipes.oxy_burner.powered": "Switched off (redstone)",
+  "createevenmorerecipes.oxy_burner.no_nozzles": "Needs 2 Ceramic Nozzles",
+  "createevenmorerecipes.oxy_burner.no_fuel": "No fuel",
+  "createevenmorerecipes.oxy_burner.nozzle_empty": "Nozzle: empty",
+  "createevenmorerecipes.oxy_burner.nozzle_wear": "Nozzle: %s / %s left",
+  "createevenmorerecipes.info.fluids.oxy_hydrogen_burner": "The Oxy-Hydrogen Burner is an Ultra heat source with no Blaze Cake and no boss fight, but a long line. Its fuel is a long line: Dry Hydrogen comes only from the Reactor (acid drying), Liquid Oxygen only from the cryogenic Distillation Column (level 6, on a Cold Plate), and the Ceramic Nozzles from the Pottery Kiln. It burns 40 mB Dry Hydrogen and 5 mB Liquid Oxygen per 20 ticks while lit (not redstone-powered, 2 nozzles); each nozzle wears 1 per 100 lit ticks (64). Lit it reads Superheated and Ultra to Basins, Autoclaves, Distillation and Bulk Fluxing, but it gives boilers nothing."
 }

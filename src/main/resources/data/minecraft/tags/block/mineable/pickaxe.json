@@ -955,6 +955,7 @@
     "createevenmorerecipes:rubber_flooring",
     "createevenmorerecipes:rubber_flooring_slab",
     "createevenmorerecipes:insulated_pipe_cladding",
-    "createevenmorerecipes:insulated_pipe_cladding_banded"
+    "createevenmorerecipes:insulated_pipe_cladding_banded",
+    "createevenmorerecipes:oxy_hydrogen_burner"
   ]
 }
