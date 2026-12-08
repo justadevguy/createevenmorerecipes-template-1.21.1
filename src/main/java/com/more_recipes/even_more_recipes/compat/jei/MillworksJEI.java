@@ -47,6 +47,7 @@ public final class MillworksJEI {
         // M3 Kitchen
         // M4 Mills
         // M5a Water
+        MillworksWaterJEI.registerRecipes(registration);
         // M5b Fountains
         MillworksFountainJEI.registerRecipes(registration);
         // M6a Tracks

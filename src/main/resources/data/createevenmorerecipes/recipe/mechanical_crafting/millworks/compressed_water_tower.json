@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "W": {
+      "item": "createevenmorerecipes:water_tower"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "pattern": [
+    "BMB",
+    "BWB",
+    "BMB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_water_tower"
+  },
+  "show_notification": false
+}
