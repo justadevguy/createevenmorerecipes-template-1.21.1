@@ -43,5 +43,8 @@ public final class InfrastructurePonderTags {
         var tag = helper.addToTag(INFRASTRUCTURE);
         for (String item : ITEMS)
             tag.add(KineticPonder.id(item));
+        // Smart Mechanical Pump scenes (all 14 tiers)
+        for (var pump : com.more_recipes.even_more_recipes.smart_pump.SmartPumps.ALL)
+            tag.add(pump.item().getId());
     }
 }

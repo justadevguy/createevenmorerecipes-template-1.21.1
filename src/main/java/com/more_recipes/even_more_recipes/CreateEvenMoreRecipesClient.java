@@ -94,6 +94,7 @@ public class CreateEvenMoreRecipesClient {
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
         TieredFluidsClient.init();
+        com.more_recipes.even_more_recipes.smart_pump.client.SmartPumpsClient.init(); // Smart Mechanical Pumps
         ParallelClient.init();
         UltraBurnerPartials.init();
         CompressedSpoutPartials.init();
@@ -157,6 +158,7 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
         TieredFluidsClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.smart_pump.client.SmartPumpsClient.registerRenderers(event);
         // Parallel machines' moving parts when Flywheel is off.
         ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
@@ -214,6 +216,7 @@ public class CreateEvenMoreRecipesClient {
                 .apply();
         // Engines, glass pipes, pumps and valves of every fluid tier; encased pipe casing connectivity.
         TieredFluidsClient.registerVisuals(event);
+        com.more_recipes.even_more_recipes.smart_pump.client.SmartPumpsClient.registerVisuals(event);
         ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();

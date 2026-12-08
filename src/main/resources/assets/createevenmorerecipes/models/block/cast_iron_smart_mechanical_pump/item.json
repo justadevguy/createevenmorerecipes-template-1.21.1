@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/smart_pump/item_base",
+  "textures": {
+    "4": "createevenmorerecipes:block/smart_pump/cast_iron_pump",
+    "particle": "createevenmorerecipes:block/smart_pump/cast_iron_pump"
+  }
+}

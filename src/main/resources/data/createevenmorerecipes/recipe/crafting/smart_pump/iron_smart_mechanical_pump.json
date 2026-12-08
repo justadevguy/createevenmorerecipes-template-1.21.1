@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_mechanical_pump"
+    },
+    {
+      "item": "createevenmorerecipes:iron_smart_fluid_pipe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:iron_smart_mechanical_pump"
+  }
+}
