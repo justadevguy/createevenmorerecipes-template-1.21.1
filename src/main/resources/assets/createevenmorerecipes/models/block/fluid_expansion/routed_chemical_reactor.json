@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/fluid_expansion/chemical_reactor",
+  "textures": {
+    "band": "createevenmorerecipes:block/fluid_expansion/routed_reactor_band",
+    "top": "createevenmorerecipes:block/fluid_expansion/routed_reactor_top",
+    "particle": "createevenmorerecipes:block/fluid_expansion/routed_reactor_band"
+  }
+}

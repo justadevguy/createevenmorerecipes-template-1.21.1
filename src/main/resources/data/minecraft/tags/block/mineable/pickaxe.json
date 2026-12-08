@@ -990,6 +990,14 @@
     "createevenmorerecipes:routed_dip_tank",
     "createevenmorerecipes:routed_dip_tank_lane",
     "createevenmorerecipes:routed_fermentation_vat",
-    "createevenmorerecipes:routed_fermentation_vat_lane"
+    "createevenmorerecipes:routed_fermentation_vat_lane",
+    "createevenmorerecipes:parallel_chemical_reactor",
+    "createevenmorerecipes:parallel_chemical_reactor_lane",
+    "createevenmorerecipes:parallel_electrolyzer",
+    "createevenmorerecipes:parallel_electrolyzer_lane",
+    "createevenmorerecipes:routed_chemical_reactor",
+    "createevenmorerecipes:routed_chemical_reactor_lane",
+    "createevenmorerecipes:routed_electrolyzer",
+    "createevenmorerecipes:routed_electrolyzer_lane"
   ]
 }

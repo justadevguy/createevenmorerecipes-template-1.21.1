@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluid_expansion/parallel_chemical_reactor"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluid_expansion/parallel_chemical_reactor",
+      "y": 90
+    }
+  }
+}

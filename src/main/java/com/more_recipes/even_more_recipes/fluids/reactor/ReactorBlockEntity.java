@@ -462,7 +462,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
     }
 
     /** True if some recipe has an item ingredient that takes this item. */
-    private boolean isRecipeItem(ItemStack stack) {
+    protected boolean isRecipeItem(ItemStack stack) {
         if (level == null || stack.isEmpty())
             return false;
         for (RecipeHolder<ReactingRecipe> holder : recipes())
@@ -485,6 +485,11 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
     /** True if a click with this stack could put it in a slot (catalyst slot first, then the input slots). */
     public boolean acceptsByHand(ItemStack stack) {
         return isCatalyst(stack) || isRecipeItem(stack);
+    }
+
+    /** Hook of the Routed tier: takes a stack other than recipe items (a package) from the item handler; returns what is left (the same instance if it took nothing). */
+    protected ItemStack insertExtra(ItemStack stack, boolean simulate) {
+        return stack;
     }
 
     /** Puts a stack into the catalyst slot or the input slots; returns what did not fit. */
@@ -746,8 +751,10 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot < INPUT_SLOTS)
-                return inputInv.insertItem(slot, stack, simulate);
+            if (slot < INPUT_SLOTS) {
+                ItemStack rest = insertExtra(stack, simulate);
+                return rest != stack ? rest : inputInv.insertItem(slot, stack, simulate);
+            }
             return slot == CATALYST ? catalystInv.insertItem(0, stack, simulate) : stack;
         }
 

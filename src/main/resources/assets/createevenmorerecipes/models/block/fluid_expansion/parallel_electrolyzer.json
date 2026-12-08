@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluid_expansion/electrolyzer",
+  "textures": {
+    "body": "createevenmorerecipes:block/fluid_expansion/parallel_electrolyzer_body",
+    "particle": "createevenmorerecipes:block/fluid_expansion/parallel_electrolyzer_body"
+  }
+}

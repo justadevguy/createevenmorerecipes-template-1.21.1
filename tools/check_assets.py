@@ -51,6 +51,10 @@ LANES = (
     "routed_dip_tank_lane",
     "parallel_fermentation_vat_lane",
     "routed_fermentation_vat_lane",
+    "parallel_chemical_reactor_lane",
+    "parallel_electrolyzer_lane",
+    "routed_chemical_reactor_lane",
+    "routed_electrolyzer_lane",
 )
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (

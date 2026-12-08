@@ -71,5 +71,6 @@ final class FluidExpansionJEI {
     static void registerCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.registerCatalysts(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.RowTiersJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.ChemTiersJEI.registerCatalysts(registration);
     }
 }
