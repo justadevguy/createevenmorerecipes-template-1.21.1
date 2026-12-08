@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:pressure_cooking",
+  "heat_requirement": "heated",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:beetroot_soup"
+    }
+  ]
+}

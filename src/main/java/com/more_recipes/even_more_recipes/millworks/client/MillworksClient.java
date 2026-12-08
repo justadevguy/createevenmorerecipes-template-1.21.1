@@ -18,6 +18,7 @@ public final class MillworksClient {
         // M2 Gas and Fire
 
         // M3 Kitchen
+        com.more_recipes.even_more_recipes.millworks.kitchen.client.KitchenWorksClient.init(modEventBus);
 
         // M4 Mills
 

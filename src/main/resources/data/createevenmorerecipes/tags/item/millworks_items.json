@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "createevenmorerecipes:cooking_range",
+    "createevenmorerecipes:pressure_cooker",
+    "createevenmorerecipes:rendering_vat",
+    "createevenmorerecipes:tallow",
+    "createevenmorerecipes:soap"
+  ]
 }

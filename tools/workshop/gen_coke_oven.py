@@ -352,6 +352,8 @@ def recipes():
     fuels_path = DATA.parent / "neoforge/data_maps/item/furnace_fuels.json"
     fuels = json.loads(fuels_path.read_text()) if fuels_path.exists() else {"values": {}}
     fuels["values"].update({MOD + ":coke": {"burn_time": 3200}, MOD + ":coke_block": {"burn_time": 32000}})
+    # Millworks M3 Kitchen: Tallow burns 800 ticks.
+    fuels["values"][MOD + ":tallow"] = {"burn_time": 800}
     write_json(fuels_path, fuels)
 
 
