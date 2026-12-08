@@ -4672,5 +4672,14 @@
   "block.createevenmorerecipes.charged_redstone_lamp_brass": "Charged Redstone Lamp (Brass)",
   "block.createevenmorerecipes.charged_redstone_lamp_bronze": "Charged Redstone Lamp (Bronze)",
   "block.createevenmorerecipes.charged_redstone_lamp_cast_iron": "Charged Redstone Lamp (Cast Iron)",
-  "block.createevenmorerecipes.charged_redstone_lamp_steel": "Charged Redstone Lamp (Steel)"
+  "block.createevenmorerecipes.charged_redstone_lamp_steel": "Charged Redstone Lamp (Steel)",
+  "block.createevenmorerecipes.charge_infuser": "Charge Infuser",
+  "block.createevenmorerecipes.charge_infuser.tooltip.summary": "A spinning copper coil between two steel poles that _charges_ one item at a time. Turns a _Faceted Redstone Lattice_ into a _Charged_ one.",
+  "block.createevenmorerecipes.charge_infuser.tooltip.condition1": "When a shaft turns it from either end",
+  "block.createevenmorerecipes.charge_infuser.tooltip.behaviour1": "Charges what funnels, chutes or belts put in from the top and the sides, and gives it out from below. A recipe needs its own minimum speed (_128 RPM_ for the lattice) or the machine idles. Progress per tick is _RPM / 128_: a run takes _200_ ticks at 128 RPM and half that at 256. Needs _32_ stress units per RPM.",
+  "block.createevenmorerecipes.charge_infuser.tooltip.condition2": "When its output is full",
+  "block.createevenmorerecipes.charge_infuser.tooltip.behaviour2": "It _stalls_ until the result is taken out from below. A comparator reads the progress of the run, 0 to 15.",
+  "createevenmorerecipes.charge_infuser.speed": "Speed: %s RPM (needs %s)",
+  "createevenmorerecipes.jei.charge_infusing.needs": "Needs %s RPM",
+  "createevenmorerecipes.recipe.charge_infusing": "Charge Infusing"
 }

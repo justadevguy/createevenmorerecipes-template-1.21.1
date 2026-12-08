@@ -269,7 +269,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
                 .withStyle(ChatFormatting.GREEN);
             case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
-            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) layout.minRpm())
+            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) requiredRpm())
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
             case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
@@ -305,6 +305,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return side == Direction.DOWN ? null : fluidHandler;
     }
 
+    /** The speed below which the machine makes no progress: the layout's minimum, or a machine's current recipe's own. */
+    public float requiredRpm() {
+        return layout.minRpm();
+    }
+
     /** The shaft's speed, or the Flywheel Upgrade's coasting speed while the shaft is at 0 (never rotation or stress). */
     protected float workingSpeed() {
         float speed = Math.abs(getSpeed());
@@ -327,7 +332,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
-        return speed < layout.minRpm() ? State.TOO_SLOW : State.RUNNING;
+        return speed < requiredRpm() ? State.TOO_SLOW : State.RUNNING;
     }
 
     public State clientState() {
@@ -381,7 +386,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             return;
         }
         float speed = workingSpeed();
-        if (speed == 0 || speed < layout.minRpm())
+        if (speed == 0 || speed < requiredRpm())
             return;
 
         int time = processingTime(recipe);

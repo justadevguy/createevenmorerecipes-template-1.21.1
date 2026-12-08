@@ -171,6 +171,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(QuicksilverRefiningCategory.create());
         categories.add(AmalgamatingCategory.create());
         categories.add(RetortingCategory.create());
+        // Redstone R4: Charge Infuser
+        categories.add(ChargeInfusingCategory.create());
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
