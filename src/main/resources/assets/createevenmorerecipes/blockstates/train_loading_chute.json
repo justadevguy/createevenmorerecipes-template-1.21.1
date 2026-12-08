@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "mode=load": {
+      "model": "createevenmorerecipes:block/millworks/train_loading_chute_load"
+    },
+    "mode=unload": {
+      "model": "createevenmorerecipes:block/millworks/train_loading_chute_unload"
+    }
+  }
+}

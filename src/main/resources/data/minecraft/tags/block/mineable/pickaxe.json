@@ -474,6 +474,11 @@
     "createevenmorerecipes:gas_street_light",
     "createevenmorerecipes:gasometer",
     "createevenmorerecipes:brazier",
-    "createevenmorerecipes:coal_bunker"
+    "createevenmorerecipes:coal_bunker",
+    "createevenmorerecipes:semaphore_signal",
+    "createevenmorerecipes:buffer_stop",
+    "createevenmorerecipes:water_crane",
+    "createevenmorerecipes:train_loading_chute",
+    "createevenmorerecipes:railway_crossing_gate"
   ]
 }

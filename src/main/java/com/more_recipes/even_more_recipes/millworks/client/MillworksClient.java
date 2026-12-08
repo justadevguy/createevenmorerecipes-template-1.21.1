@@ -34,6 +34,7 @@ public final class MillworksClient {
         com.more_recipes.even_more_recipes.millworks.track.client.MillTracksClient.init(modEventBus);
 
         // M6b Railway
+        com.more_recipes.even_more_recipes.millworks.railway.client.RailWorksClient.init(modEventBus);
 
         // M7a Pneumatics
 
