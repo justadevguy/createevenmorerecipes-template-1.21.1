@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/compressed_crystal_growth_chamber/block"
+    }
+  }
+}

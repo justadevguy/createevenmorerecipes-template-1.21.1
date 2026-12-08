@@ -21,7 +21,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * Crystal growing: 1 to 2 item ingredients (a repeated entry is a count) and exactly one fluid in, 1 to 2 (optionally
- * chanced) items out. Create's standard processing JSON; {@code processing_time} is in ticks at 64 RPM and
+ * chanced) items out. Create's standard processing JSON; {@code processing_time} is in ticks at 16 RPM (the Workshop scale) and
  * {@code heat_requirement} is none, heated or superheated as usual. The optional {@code "ultra": true} asks for an
  * Ultra-heated Extreme Blaze Burner (and implies superheated); non-ultra recipes run in any Growth Chamber. Like the
  * Autoclave, the machine matches a recipe by its input slots and tank, not through the item-based {@code matches}.

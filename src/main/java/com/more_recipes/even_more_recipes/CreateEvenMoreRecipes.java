@@ -611,6 +611,7 @@ public class CreateEvenMoreRecipes {
         Lubrication.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
+        com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.init();
         // Parallel machines (Parallel Mechanism tier): loading the class adds their blocks, items and block entities
         ParallelMachines.init();
         // Logistics Node: its menu, packets and (by loading the class) its item
@@ -694,6 +695,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.commonSetup();
             NetworkTier.commonSetup();
             KineticTier.commonSetup();
             Nozzles.commonSetup();
@@ -747,6 +749,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.infrastructure.Infrastructure.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -808,6 +811,7 @@ public class CreateEvenMoreRecipes {
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(event::accept);
             event.accept(PARALLEL_MECHANISM);
             event.accept(PARALLEL_FACTORY_GAUGE);
             event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);

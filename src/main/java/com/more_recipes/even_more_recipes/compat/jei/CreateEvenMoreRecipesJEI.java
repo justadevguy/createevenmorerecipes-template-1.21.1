@@ -167,6 +167,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(BlastSmeltingCategory.create());
         // Frontier update
         FrontierJEI.addCategories(categories);
+        // Quartz update
+        QuartzJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -185,6 +187,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         LubricationJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
         FrontierJEI.registerRecipes(registration);
+        QuartzJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
         registration.addIngredientInfo(new ItemStack(SteelActors.STEEL_DRILL_ITEM.get()), VanillaTypes.ITEM_STACK,
