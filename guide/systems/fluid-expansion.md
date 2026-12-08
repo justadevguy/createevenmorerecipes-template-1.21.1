@@ -5,6 +5,8 @@ About 60 new fluids, about 45 Bronze / Cast Iron / Steel / PVC machines and bloc
 Status: spec written, nothing built.
 F0b (built): `tools/fluids/gen_fluid_textures.py` writes the oily / gas / cryo fluid textures, 45 bucket textures + item models, and the 8 placeable fluids' blockstates + particle-only models; `check_assets.py` skips item/loot for the 8 fluid blocks (`FLUID_BLOCKS`).
 
+F0c (built): lang block (177 keys) for fluids, buckets, fluid blocks, acid death message and JEI info.
+
 ## Rules (on top of CLAUDE.md "Rules that cross systems")
 
 - **Existing fluids are untouched**, with two exceptions the user asked for: Tar becomes **viscous** (÷4), and Etching Acid gets a cheaper source (Sulfuric Acid + Water, see Recipes). Nothing existing becomes corrosive.
