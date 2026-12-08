@@ -255,7 +255,7 @@ def make_items():
     I["cement"] = item("cement", gp, ramp("505050", "808080", "B0B0AC"), 10)
     I["slag_cement"] = item("slag_cement", gp, ramp("2A2220", "4E433C", "74675C"), 10)
     I["wood_ash"] = item("wood_ash", gp, ramp("808078", "B0B0A8", "D8D8D0"), 10)
-    I["soap"] = item("soap", brick, ramp("A090C0", "C8BCE0", "EAE2F8"), 5)
+    # soap: already registered by Millworks (KitchenWorks.SOAP), which owns its texture and model.
     I["rosin"] = item("rosin", mc("glowstone_dust"), ramp("7A4A0C", "D8962A", "FFE07A"), 8)
     I["oil_shale"] = item("oil_shale", flint, ramp("201A16", "4A4038", "7A6E62"), 12)
     I["shale_ash"] = item("shale_ash", gp, ramp("4A3A34", "86614A", "B08A70"), 10)
