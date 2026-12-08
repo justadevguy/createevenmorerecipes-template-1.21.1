@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "levels": [
+    1,
+    2,
+    4,
+    7,
+    8
+  ],
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bio_crude",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tar",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:fuel_oil",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 100
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 50
+    }
+  ],
+  "processing_time": 200
+}

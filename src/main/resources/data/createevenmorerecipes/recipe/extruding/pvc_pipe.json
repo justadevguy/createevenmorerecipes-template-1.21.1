@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:extruding",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pvc_pipe",
+      "count": 8
+    }
+  ]
+}

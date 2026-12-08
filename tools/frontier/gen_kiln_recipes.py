@@ -84,6 +84,13 @@ def main():
         kiln(dst, [item("minecraft:" + src)], [result("minecraft:" + dst)])
     kiln("nether_brick", [item("minecraft:netherrack")], [result("minecraft:nether_brick")])
 
+    # Fluid Expansion F8a: Cement (limestone and clay, for the Concentrate Mixer's Liquid Concrete) and the Ceramic Nozzle
+    # (refractory Firebricks and clay, fired long).
+    kiln("cement", [item("create:limestone"), item("create:limestone"), item("minecraft:clay_ball")],
+         [result("%s:cement" % MOD, 2)], 200)
+    kiln("ceramic_nozzle", [item("%s:firebrick" % MOD)] * 3 + [item("minecraft:clay_ball")] * 2,
+         [result("%s:ceramic_nozzle" % MOD)], 300)
+
     # Odds and ends.
     kiln("sponge", [item("minecraft:wet_sponge")], [result("minecraft:sponge")])
     kiln("dried_kelp", [item("minecraft:kelp")], [result("minecraft:dried_kelp")])

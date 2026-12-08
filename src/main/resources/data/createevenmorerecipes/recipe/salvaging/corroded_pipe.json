@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:corroded_pipe"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:copper_nugget"
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.6875
+    }
+  ]
+}

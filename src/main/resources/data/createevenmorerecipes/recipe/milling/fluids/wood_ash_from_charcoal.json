@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_ash",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:wood_ash",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:oil_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:salmon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fish_oil",
+      "amount": 100
+    }
+  ],
+  "processing_time": 100
+}

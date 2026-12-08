@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:corroded_tank_plate"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:copper_nugget",
+      "count": 6
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.75
+    }
+  ]
+}

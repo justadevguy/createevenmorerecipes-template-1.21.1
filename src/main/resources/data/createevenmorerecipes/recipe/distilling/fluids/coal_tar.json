@@ -1,0 +1,40 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "levels": [
+    1,
+    3,
+    5,
+    6
+  ],
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coal_tar",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bitumen",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:phenol",
+      "amount": 100
+    },
+    {
+      "id": "createevenmorerecipes:benzene",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 100
+    },
+    {
+      "id": "createevenmorerecipes:coke",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 200
+}

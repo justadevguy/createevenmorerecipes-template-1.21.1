@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:rendering",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "item": "createevenmorerecipes:tallow"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soap",
+      "count": 3
+    }
+  ],
+  "processing_time": 100
+}

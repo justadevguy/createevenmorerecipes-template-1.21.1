@@ -9,10 +9,9 @@ Writes (all under src/main/resources/):
   window model (Settling Tank) and boxes in the Bronze textures that already exist (bronze_casing, bronze_sheet_block,
   bronze_fluid_tank/*); models/item/<id>.json; blockstates/<id>.json (Mixer by `axis`, Dip Tank by `facing`);
   data/.../loot_table/blocks/<id>.json
-- data/createevenmorerecipes/tags/fluid/pickling_acids.json
-- data/createevenmorerecipes/recipe/{settling,blending,dipping,vulcanizing}/ and recipe/crafting/fluids/<machine>.json
-  (the spec's recipes of these four types; the pickling recipes are one per copper input). F8's generator takes these dirs
-  over later, so keep them exactly as specced.
+- data/createevenmorerecipes/recipe/crafting/fluids/<machine>.json
+  (The recipes of settling / blending / dipping / vulcanizing and the `pickling_acids` tag moved to
+  tools/fluids/gen_fluid_recipes.py in F8a.)
 Needs only the standard library (no textures are written: the Bronze ones are reused).
 """
 
@@ -201,17 +200,6 @@ def ires(iid, count=1):
     return {"id": iid} if count == 1 else {"id": iid, "count": count}
 
 
-def recipe(rtype, name, ingredients, results, time=None, heat=None):
-    r = {"type": "%s:%s" % (MOD, rtype)}
-    if heat:
-        r["heat_requirement"] = heat
-    r["ingredients"] = ingredients
-    r["results"] = results
-    if time:
-        r["processing_time"] = time
-    write_json(DATA / "recipe" / rtype / (name + ".json"), r)
-
-
 def crafting(name, pattern, key):
     write_json(DATA / "recipe/crafting/fluids" / (name + ".json"), {
         "type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern, "key": key,
@@ -220,42 +208,6 @@ def crafting(name, pattern, key):
 
 def recipes():
     m = lambda n: "%s:%s" % (MOD, n)  # noqa: E731
-    # Settling
-    recipe("settling", "seawater", [fluid(m("seawater"), 1000)], [fres(m("brine"), 600), fres("minecraft:water", 400)], 600)
-    recipe("settling", "crude_oil_knockout", [fluid(m("crude_oil"), 1000)],
-           [fres(m("crude_oil"), 900), fres(m("brine"), 100)], 600)
-    recipe("settling", "milk_cream", [fluid_tag("c:milk", 1000)], [fres(m("cream"), 250), fres("minecraft:water", 700)], 1200)
-    recipe("settling", "spent_oil_sludge", [fluid(m("spent_oil"), 1000)],
-           [fres(m("spent_oil"), 800), ires(m("oil_sludge"))], 1200)
-    # Blending (the amounts are the ratio)
-    recipe("blending", "coolant", [fluid(m("distilled_water"), 750), fluid(m("glycerin"), 250)], [fres(m("coolant"), 1000)])
-    recipe("blending", "gear_oil", [fluid(m("base_oil"), 500), fluid(m("plant_oil"), 500)], [fres(m("gear_oil"), 1000)])
-    # Dipping
-    recipe("dipping", "rubberised_canvas", [item(m("waterproof_canvas")), fluid(m("latex"), 100)],
-           [ires(m("rubberised_canvas"))], 40)
-    waxed = ["", "waxed_"]
-    states = ["", "exposed_", "weathered_", "oxidized_"]
-    families = {"copper_block": None, "cut_copper": None, "cut_copper_stairs": None, "cut_copper_slab": None,
-                "chiseled_copper": None, "copper_grate": None, "copper_bulb": None, "copper_door": None,
-                "copper_trapdoor": None}
-    for family in families:
-        # copper_block is "copper" with a state prefix ("exposed_copper"), but the plain / waxed ones keep "_block".
-        base = "copper" if family == "copper_block" else family
-        plain = family
-        for w in waxed:
-            for s in states:
-                if w == "" and s == "":
-                    continue
-                iid = "minecraft:" + w + (s + base if s else plain)
-                recipe("dipping", "pickling_" + iid.split(":")[1], [item(iid), fluid_tag("%s:pickling_acids" % MOD, 25)],
-                       [ires("minecraft:" + plain)], 40)
-    write_json(DATA / "tags/fluid/pickling_acids.json", {"values": [
-        m("sulfuric_acid"), m("flowing_sulfuric_acid"), m("hydrochloric_acid"), m("flowing_hydrochloric_acid")]})
-    # Vulcanizing
-    recipe("vulcanizing", "rubber_from_latex", [fluid(m("latex"), 250), tag("%s:sulfur" % MOD)],
-           [ires(m("rubber"), 2)], 200, "heated")
-    recipe("vulcanizing", "rubber_from_synthetic", [item(m("synthetic_rubber_blend")), item(m("synthetic_rubber_blend")),
-                                                   tag("%s:sulfur" % MOD)], [ires(m("rubber"), 3)], 200, "heated")
     # Crafting (every Bronze machine has a Thermal Mechanism)
     mech = item(m("thermal_mechanism"))
     plates = tag("c:plates/bronze")
