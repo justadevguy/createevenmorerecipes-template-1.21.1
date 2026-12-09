@@ -24,6 +24,8 @@ B7 Cap raisers: blocks bronze/cast_iron/steel_heat_sink (8 fin plates on a coppe
 B8a Tools: items maintenance_kit (toolbox) and maintenance_tablet (brass slate).
 B8b Service: blocks service_bay / compressed_service_bay (encased shaft, steel casing with three sight glasses,
 brass / bronze trim) and service_gauge (dial plate, facing like the Coolant Jacket, lamp lit when powered).
+B12 Fluid Expansion grades: items rubber_isolator, zeolite_reagent (vial); blocks oxygen_lance (steel plate, body with
+an oxygen-blue sight slot, ceramic tip; facing) and compressed_oxygen_lance (cube_bottom_top, steel, blue window).
 """
 
 import sys
@@ -695,6 +697,112 @@ def gen_service():
         for f, r in FACING_ROT.items() for p in (False, True)}})
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B12 Fluid Expansion grades
+# ---------------------------------------------------------------------------------------------------------------------
+
+RUBBER = ramp("#141414", "#222224", "#333338", "#46464c", "#5c5c64")
+ZEOLITE = ramp("#6a5a3a", "#9a8a5e", "#c4b68a", "#e0d6b0", "#f6f0dc")
+OXYGEN = ramp("#1c3c7a", "#2e5cb4", "#4f86e0", "#86b2f4", "#c8dcff")
+CERAMIC = ramp("#8a7a6a", "#b0a090", "#d0c4b4", "#e8dfd2", "#faf6ee")
+
+
+def rubber_isolator():
+    """A black rubber block bonded between two steel plates, a steel spring visible through its middle."""
+    img = new()
+    px = img.load()
+    rect(px, 2, 2, 13, 3, pick(STEEL, 0.6))
+    for x in range(2, 14):
+        px[x, 2] = pick(STEEL, 0.9)
+    for y in range(4, 12):
+        for x in range(3, 13):
+            t = 0.6 - 0.35 * (x - 3) / 9 + (0.12 if (x * 3 + y * 5) % 9 == 0 else 0)
+            px[x, y] = pick(RUBBER, t)
+    for y in range(5, 11):
+        if y % 2:
+            for x in range(6, 10):
+                px[x, y] = pick(STEEL, 0.85 - 0.1 * (x - 6))
+    rect(px, 2, 12, 13, 13, pick(STEEL, 0.45))
+    for x in range(2, 14):
+        px[x, 13] = pick(STEEL, 0.2)
+    for x, y in outline(img):
+        px[x, y] = pick(RUBBER, 0.0)
+    return img
+
+
+def lance_body():
+    """Steel body of the lance: plate with a band of oxygen blue through a sight slot."""
+    img = plate(STEEL, True)
+    px = img.load()
+    for x in range(4, 12):
+        px[x, 7] = pick(STEEL, 0.1)
+        px[x, 8] = pick(OXYGEN, 0.8 if x % 2 else 0.6)
+        px[x, 9] = pick(STEEL, 0.1)
+    return img
+
+
+def lance_tip():
+    """The ceramic tip (the burner's Ceramic Nozzle) with a dark bore."""
+    img = plate(CERAMIC, False)
+    px = img.load()
+    rect(px, 6, 6, 9, 9, pick(CERAMIC, 0.2))
+    rect(px, 7, 7, 8, 8, pick(OXYGEN, 0.3))
+    return img
+
+
+def compressed_lance_side():
+    img = plate(STEEL, False)
+    px = img.load()
+    for y in range(3, 10):
+        for x in range(4, 12):
+            if x in (4, 11) or y in (3, 9):
+                px[x, y] = pick(STEEL, 0.05)
+            else:
+                px[x, y] = pick(OXYGEN, 0.85 - 0.45 * (y - 4) / 4)
+    for x, y in ((5, 4), (6, 4), (5, 5)):
+        px[x, y] = pick(OXYGEN, 1.0)
+    rect(px, 7, 11, 8, 13, pick(CERAMIC, 0.6))
+    for x, y in ((2, 2), (13, 2), (2, 12), (13, 12)):
+        px[x, y] = pick(STEEL, 0.95)
+    return img
+
+
+def compressed_lance_top():
+    img = plate(STEEL, True)
+    px = img.load()
+    for y in range(5, 11):
+        for x in range(5, 11):
+            d = abs(x - 7.5) + abs(y - 7.5)
+            px[x, y] = pick(CERAMIC, 0.9 - d * 0.12) if d < 3.5 else pick(STEEL, 0.2)
+    rect(px, 7, 7, 8, 8, pick(OXYGEN, 0.5))
+    return img
+
+
+def gen_fe_grades():
+    save(rubber_isolator(), "item/maintenance/rubber_isolator.png")
+    item_model("rubber_isolator")
+    save(vial(ZEOLITE, cork=STEEL), "item/maintenance/zeolite_reagent.png")
+    item_model("zeolite_reagent")
+    save(lance_body(), "block/maintenance/oxygen_lance_body.png")
+    save(lance_tip(), "block/maintenance/oxygen_lance_tip.png")
+    tex = "%s:block/maintenance/" % MOD
+    write_json("models/block/oxygen_lance.json", {
+        "textures": {"body": tex + "oxygen_lance_body", "steel": tex + "cutting_fluid_nozzle_steel",
+                     "tip": tex + "oxygen_lance_tip", "particle": tex + "oxygen_lance_body"},
+        "elements": [
+            cube_element([4, 0, 4], [12, 2, 12], "steel"),
+            cube_element([6, 2, 6], [10, 9, 10], "body"),
+            cube_element([7, 9, 7], [9, 13, 9], "tip"),
+        ],
+    })
+    write_json("models/item/oxygen_lance.json", {"parent": "%s:block/oxygen_lance" % MOD,
+                                                 "display": oiler_item_display()})
+    facing_blockstate("oxygen_lance")
+    save(compressed_lance_side(), "block/maintenance/compressed_oxygen_lance_side.png")
+    save(compressed_lance_top(), "block/maintenance/compressed_oxygen_lance_top.png")
+    cube_block("compressed_oxygen_lance", "compressed_oxygen_lance_side", "compressed_oxygen_lance_top")
+
+
 if __name__ == "__main__":
     gen_cooling()
     gen_damping()
@@ -705,3 +813,4 @@ if __name__ == "__main__":
     gen_cap_raisers()
     gen_tools()
     gen_service()
+    gen_fe_grades()

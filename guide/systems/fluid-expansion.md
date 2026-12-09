@@ -23,17 +23,17 @@
     - Molten Salt Thermal Store: `318-318`, 1.8 KB
   - Steel (F5; Chemical Mechanism): `321-346`, 11.0 KB
 - Steel F5a as built (Chemical Mechanism, Chemical Reactor, Electrolyzer): `347-348`, 0.1 KB
-- Oxy-Hydrogen line (F7): `359-380`, 3.3 KB
-- Recipes on existing machines (F8, `tools/fluids/gen_fluid_recipes.py`): `390-395`, 2.2 KB
-- New items: `428-431`, 0.6 KB
-- PVC fluid tier (F5b): `432-435`, 0.5 KB
-- Coolant tiers and Thermal Store (F9): `440-444`, 0.4 KB
-- Machine tiers (F10): `445-452`, 3.4 KB
-- Decor (F11, generators under `tools/fluids/`): `460-475`, 3.9 KB
-- Ponder and advancements (F12): `476-486`, 2.6 KB
-  - Advancements as built (Opus): `487-493`, 4.1 KB
-- Stages and agents: `494-518`, 2.3 KB
-- Agent brief (common to every build stage): `519-522`, 0.1 KB
+- Oxy-Hydrogen line (F7): `359-381`, 3.7 KB
+- Recipes on existing machines (F8, `tools/fluids/gen_fluid_recipes.py`): `391-396`, 2.2 KB
+- New items: `429-432`, 0.6 KB
+- PVC fluid tier (F5b): `433-436`, 0.5 KB
+- Coolant tiers and Thermal Store (F9): `441-445`, 0.4 KB
+- Machine tiers (F10): `446-453`, 3.4 KB
+- Decor (F11, generators under `tools/fluids/`): `461-476`, 3.9 KB
+- Ponder and advancements (F12): `477-487`, 2.6 KB
+  - Advancements as built (Opus): `488-494`, 4.1 KB
+- Stages and agents: `495-519`, 2.3 KB
+- Agent brief (common to every build stage): `520-523`, 0.1 KB
 <!-- /contents -->
 
 About 60 new fluids, about 45 Bronze / Cast Iron / Steel / PVC machines and blocks, about 80 recipes on existing machines, four fluid mechanics (Corrosion, Viscosity, Gases, Cold) and a fluid Ultra heat source (Oxy-Hydrogen). Package `fluids/` (holder `FluidExpansion`, client `fluids/client/FluidExpansionClient`). Advancement root `fluids/root`. Version 1.0.41 (after the Smart Pump, 1.0.40). Keep this file up to date when changing the system.
@@ -375,6 +375,7 @@ No boss, about 12 steps over Bronze, Cast Iron and Steel:
    - Block tag `fan_processing_catalysts/fluxing` (and `melting`), so **Bulk Fluxing works through it** (`FluxingFanType` checks the ULTRA property).
    - **No `BoilerHeater` entry**: boilers get no heat from it (the user chose machines + fluxing).
    - JEI: Ultra recipes list it as a second catalyst next to the Extreme Blaze Burner.
+   - Maintenance (`maintenance.md` B12): its nozzle wear, the Electrolyzer electrode and every chemical-machine catalyst (`ChemCore.owner`, the Reactor's `wearCatalyst`) go through `MachineBuffs.wearDamage`, so Cutting Fluid slows them. Chilled Brine, Liquid Nitrogen, Oxygen and Liquid Oxygen are Maintenance buff fluids (Coolant Jacket, Oxygen Lance, Service Bay).
 
 **F3a as built (B1-B4 and Brine drying).** Hand-copied numbers are in the lang tooltips and `info.fluids.*` pages.
 

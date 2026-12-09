@@ -25,6 +25,8 @@ public final class BuffState {
     float wearCarry;
     /** Server: game time at which a stress / capacity / pressure change must be pushed (0 = none pending). */
     long refreshAt;
+    /** Server, not saved: game time a heater last used fuel ({@link MachineBuffs#running}; B12 Oxygen Lance). */
+    long lastBurn = Long.MIN_VALUE;
 
     public @Nullable BuffGrade grade(BuffChannel channel) {
         return grades[channel.ordinal()];

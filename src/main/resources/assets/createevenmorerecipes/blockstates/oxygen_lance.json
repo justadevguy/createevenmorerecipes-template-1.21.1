@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createevenmorerecipes:block/oxygen_lance"
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/oxygen_lance",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/oxygen_lance",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/oxygen_lance",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/oxygen_lance",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/oxygen_lance",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

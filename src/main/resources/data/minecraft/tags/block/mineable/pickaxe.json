@@ -1011,6 +1011,8 @@
     "createevenmorerecipes:overclock_governor",
     "createevenmorerecipes:service_bay",
     "createevenmorerecipes:compressed_service_bay",
-    "createevenmorerecipes:service_gauge"
+    "createevenmorerecipes:service_gauge",
+    "createevenmorerecipes:oxygen_lance",
+    "createevenmorerecipes:compressed_oxygen_lance"
   ]
 }

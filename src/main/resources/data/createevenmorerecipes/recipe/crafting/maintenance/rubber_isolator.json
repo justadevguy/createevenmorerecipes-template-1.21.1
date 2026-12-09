@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "item": "createevenmorerecipes:steel_spring"
+    },
+    {
+      "item": "createevenmorerecipes:steel_spring"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:rubber_isolator"
+  }
+}

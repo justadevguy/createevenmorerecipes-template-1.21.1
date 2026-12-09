@@ -26,6 +26,8 @@ public class ServiceBayDisplaySource extends DisplaySource {
         lines.add(Component.translatable(KEY + "cool", mb(bay.coolTank())));
         lines.add(Component.translatable(KEY + "cut", mb(bay.cutTank())));
         lines.add(Component.translatable(KEY + "spent", mb(bay.spentTank())));
+        if (!bay.returnTank().isEmpty())
+            lines.add(Component.translatable(KEY + "return", mb(bay.returnTank())));
         return lines;
     }
 

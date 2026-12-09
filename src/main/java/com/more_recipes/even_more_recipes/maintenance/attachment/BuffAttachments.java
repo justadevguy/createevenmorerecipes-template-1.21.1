@@ -31,7 +31,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Maintenance attachments (one shared block entity class, {@link BuffAttachmentBlockEntity}): Coolant Jacket and
- * Compressed Coolant Jacket (B1, Cooling); Cutting Fluid Nozzle and Compressed Cutting Fluid Nozzle (B3). Hooked into {@code Maintenance} with one line per method.
+ * Compressed Coolant Jacket (B1, Cooling); Cutting Fluid Nozzle and Compressed Cutting Fluid Nozzle (B3); Oxygen Lance
+ * and Compressed Oxygen Lance (B12, Fuel Economy on heaters). Hooked into {@code Maintenance} with one line per method.
  */
 public final class BuffAttachments {
 
@@ -83,6 +84,30 @@ public final class BuffAttachments {
             (pos, state) -> new BuffAttachmentBlockEntity(BuffAttachments.COMPRESSED_CUTTING_FLUID_NOZZLE_BE.get(), pos,
                 state, BuffChannel.CUTTING, true), COMPRESSED_CUTTING_FLUID_NOZZLE.get()).build(null));
 
+    // ---- B12 Oxygen Lance (Fuel Economy on heaters) ------------------------------------------------------------------
+    public static final DeferredBlock<BuffAttachmentBlock> OXYGEN_LANCE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "oxygen_lance", props -> new BuffAttachmentBlock(props, Shapes.or(Block.box(4, 0, 4, 12, 2, 12),
+            Block.box(6, 2, 6, 10, 9, 10), Block.box(7, 9, 7, 9, 13, 9)),
+            () -> BuffAttachments.OXYGEN_LANCE_BE.get()),
+        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1.5f, 6.0f)
+            .noOcclusion());
+    public static final DeferredItem<BlockItem> OXYGEN_LANCE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(OXYGEN_LANCE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BuffAttachmentBlockEntity>> OXYGEN_LANCE_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("oxygen_lance", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new BuffAttachmentBlockEntity(BuffAttachments.OXYGEN_LANCE_BE.get(), pos, state,
+                BuffChannel.FUEL, false), OXYGEN_LANCE.get()).build(null));
+
+    public static final DeferredBlock<CompressedBuffAttachmentBlock> COMPRESSED_OXYGEN_LANCE =
+        CreateEvenMoreRecipes.BLOCKS.registerBlock("compressed_oxygen_lance",
+            props -> new CompressedBuffAttachmentBlock(props, () -> BuffAttachments.COMPRESSED_OXYGEN_LANCE_BE.get()),
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.0f, 6.0f));
+    public static final DeferredItem<BlockItem> COMPRESSED_OXYGEN_LANCE_ITEM =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(COMPRESSED_OXYGEN_LANCE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BuffAttachmentBlockEntity>> COMPRESSED_OXYGEN_LANCE_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("compressed_oxygen_lance", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new BuffAttachmentBlockEntity(BuffAttachments.COMPRESSED_OXYGEN_LANCE_BE.get(), pos,
+                state, BuffChannel.FUEL, true), COMPRESSED_OXYGEN_LANCE.get()).build(null));
+
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
     public static final DeferredHolder<DisplaySource, BuffAttachmentDisplaySource> DISPLAY_SOURCE =
@@ -99,12 +124,12 @@ public final class BuffAttachments {
     /** Every attachment block, for the Display Source and capabilities. */
     private static List<Block> blocks() {
         return List.of(COOLANT_JACKET.get(), COMPRESSED_COOLANT_JACKET.get(), CUTTING_FLUID_NOZZLE.get(),
-            COMPRESSED_CUTTING_FLUID_NOZZLE.get());
+            COMPRESSED_CUTTING_FLUID_NOZZLE.get(), OXYGEN_LANCE.get(), COMPRESSED_OXYGEN_LANCE.get());
     }
 
     private static List<BlockEntityType<BuffAttachmentBlockEntity>> types() {
         return List.of(COOLANT_JACKET_BE.get(), COMPRESSED_COOLANT_JACKET_BE.get(), CUTTING_FLUID_NOZZLE_BE.get(),
-            COMPRESSED_CUTTING_FLUID_NOZZLE_BE.get());
+            COMPRESSED_CUTTING_FLUID_NOZZLE_BE.get(), OXYGEN_LANCE_BE.get(), COMPRESSED_OXYGEN_LANCE_BE.get());
     }
 
     public static void commonSetup() {
@@ -123,6 +148,8 @@ public final class BuffAttachments {
         items.add(COMPRESSED_COOLANT_JACKET_ITEM.toStack());
         items.add(CUTTING_FLUID_NOZZLE_ITEM.toStack());
         items.add(COMPRESSED_CUTTING_FLUID_NOZZLE_ITEM.toStack());
+        items.add(OXYGEN_LANCE_ITEM.toStack());
+        items.add(COMPRESSED_OXYGEN_LANCE_ITEM.toStack());
         return items;
     }
 

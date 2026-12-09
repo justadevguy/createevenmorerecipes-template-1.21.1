@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei;
 import java.util.List;
 import java.util.Map;
 
+import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.MaintenanceFluids;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
@@ -26,14 +27,15 @@ public final class MaintenanceJEI {
     /** Page -> item ids that show it. */
     private static final Map<String, List<String>> PAGES = Map.ofEntries(
         Map.entry("cooling", List.of("ice_pack", "packed_ice_pack", "blue_ice_pack", "coolant_jacket", "compressed_coolant_jacket")),
-        Map.entry("damping", List.of("felt_pad", "cork_mount", "spring_mount")),
+        Map.entry("damping", List.of("felt_pad", "cork_mount", "spring_mount", "rubber_isolator")),
         Map.entry("cutting", List.of("cutting_fluid_nozzle", "compressed_cutting_fluid_nozzle")),
-        Map.entry("fuel", List.of("fuel_stabilizer", "combustion_catalyst", "blazing_additive")),
+        Map.entry("fuel", List.of("fuel_stabilizer", "combustion_catalyst", "blazing_additive", "oxygen_lance",
+            "compressed_oxygen_lance")),
         Map.entry("overdrive", List.of("overdrive_charge", "supercharged_overdrive_charge", "overdrive_coil")),
         Map.entry("overdrive_coil", List.of("overdrive_coil")),
-        Map.entry("byproduct", List.of("sorting_reagent", "refining_reagent", "prismatic_reagent")),
+        Map.entry("byproduct", List.of("sorting_reagent", "refining_reagent", "zeolite_reagent", "prismatic_reagent")),
         Map.entry("attachment", List.of("coolant_jacket", "compressed_coolant_jacket", "cutting_fluid_nozzle",
-            "compressed_cutting_fluid_nozzle")),
+            "compressed_cutting_fluid_nozzle", "oxygen_lance", "compressed_oxygen_lance")),
         Map.entry("speed_cap", List.of("bronze_heat_sink", "cast_iron_heat_sink", "steel_heat_sink", "overclock_governor")),
         Map.entry("kit", List.of("maintenance_kit")),
         Map.entry("tablet", List.of("maintenance_tablet")),
@@ -53,12 +55,21 @@ public final class MaintenanceJEI {
         fluid(registration, MaintenanceFluids.SOLUBLE_OIL, "cutting");
         fluid(registration, MaintenanceFluids.SULFURIZED_CUTTING_OIL, "cutting");
         fluid(registration, MaintenanceFluids.SYNTHETIC_CUTTING_FLUID, "cutting");
+        // B12: Fluid Expansion fluids that are buffs
+        fluid(registration, ExpansionFluids.CHILLED_BRINE.source().get(), "cooling");
+        fluid(registration, ExpansionFluids.LIQUID_NITROGEN.source().get(), "cooling", "speed_cap");
+        fluid(registration, ExpansionFluids.OXYGEN.source().get(), "fuel");
+        fluid(registration, ExpansionFluids.LIQUID_OXYGEN.source().get(), "fuel");
     }
 
     private static void fluid(IRecipeRegistration registration, OreProcessing.Slurry slurry, String... pages) {
+        fluid(registration, slurry.source().get(), pages);
+    }
+
+    private static void fluid(IRecipeRegistration registration, net.minecraft.world.level.material.Fluid fluid, String... pages) {
         Component[] text = new Component[pages.length];
         for (int i = 0; i < pages.length; i++)
             text[i] = Component.translatable(KEY + pages[i]);
-        registration.addIngredientInfo(new FluidStack(slurry.source().get(), 1000), NeoForgeTypes.FLUID_STACK, text);
+        registration.addIngredientInfo(new FluidStack(fluid, 1000), NeoForgeTypes.FLUID_STACK, text);
     }
 }

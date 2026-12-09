@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
+import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.BuffItem;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.content.kinetics.KineticNetwork;
@@ -31,14 +32,17 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * Service Bay: three fluid tanks (lubricant, coolant, cutting fluid), a Spent Oil tank and buff item slots on a shaft.
+ * Service Bay: three fluid tanks (lubricant, coolant, cutting fluid), a Spent Oil tank, a coolant return tank (B12) and
+ * buff item slots on a shaft.
  * Every {@value #PASS_TICKS} ticks (staggered) while turning it walks its kinetic network and services up to
  * {@link #maxMachines()} machines within {@link #range()} blocks: each fluid channel by the attachments' top-up rule
  * ({@link Lubrications#topUpCost}, {@link MachineBuffs#topUpCost}: {@link MachineBuffs#GRANT_TICKS} more when under
  * {@link MachineBuffs#TOP_UP_BELOW}), each item channel with the best item it accepts once the channel is about to run
  * out ({@link MachineBuffs#wantsItem}). Oil and cutting fluid give half back as Spent Oil; a full Spent Oil tank stops
- * those two. The Compressed one has {@value #COMPRESSED_FACTOR}x tanks, 27 slots, twice the range and machines.
- * Tanks are saved under {@code Lube}, {@code Cool}, {@code Cut}, {@code Spent}, {@code SpentCarry}, which the mounted
+ * those two. Coolant gives back what {@link BuffReturns} says (Spent Coolant, Brine, Nitrogen) into the return tank,
+ * which stops it the same way. The Compressed one has {@value #COMPRESSED_FACTOR}x tanks, 27 slots, twice the range and machines.
+ * Tanks are saved under {@code Lube}, {@code Cool}, {@code Cut}, {@code Spent}, {@code SpentCarry}, {@code Return},
+ * {@code ReturnCarry}, which the mounted
  * behaviour ({@link ServiceBayMovementBehaviour}) reads too.
  */
 public class ServiceBayBlockEntity extends KineticBlockEntity {
@@ -58,9 +62,12 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
     private final FluidTank coolTank;
     private final FluidTank cutTank;
     private final FluidTank spentTank;
+    /** B12: what coolant gives back (Spent Coolant, Brine, Nitrogen; one fluid at a time). */
+    private final FluidTank returnTank;
     private final ItemStackHandler items;
     private final IFluidHandler fluidHandler;
     private float spentCarry;
+    private float returnCarry;
     private int serviced;
     private boolean dirty;
 
@@ -72,6 +79,7 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         coolTank = tank(tank, stack -> channelOf(stack) == BuffChannel.COOLING);
         cutTank = tank(tank, stack -> channelOf(stack) == BuffChannel.CUTTING);
         spentTank = tank(spentCapacity(compressed), stack -> stack.getFluid() == LubricationFluids.SPENT_OIL.source().get());
+        returnTank = tank(spentCapacity(compressed), stack -> BuffReturns.isReturnFluid(stack.getFluid()));
         items = new ItemStackHandler(compressed ? COMPRESSED_SLOTS : SLOTS) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
@@ -145,6 +153,10 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         return spentTank;
     }
 
+    public FluidTank returnTank() {
+        return returnTank;
+    }
+
     public ItemStackHandler items() {
         return items;
     }
@@ -210,8 +222,8 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
                 any = true;
             }
         }
-        any |= fluidGrant(machine, coolTank, false);
-        any |= fluidGrant(machine, cutTank, true);
+        any |= fluidGrant(machine, coolTank, true);
+        any |= fluidGrant(machine, cutTank, false);
         for (BuffChannel channel : BuffChannel.VALUES) {
             if (channel == BuffChannel.OVERDRIVE || channel == BuffChannel.COOLDOWN || channel == BuffChannel.GOVERNOR
                 || !MachineBuffs.accepts(machine, channel))
@@ -223,20 +235,26 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         return any;
     }
 
-    private boolean fluidGrant(BlockEntity machine, FluidTank tank, boolean spent) {
+    /** Coolant gives back into {@link #returnTank}, cutting fluid into the Spent Oil tank ({@link BuffReturns}). */
+    private boolean fluidGrant(BlockEntity machine, FluidTank tank, boolean cooling) {
         if (tank.isEmpty())
             return false;
         BuffGrade grade = BuffGrades.forFluid(tank.getFluid().getFluid());
         if (grade == null)
             return false;
         int cost = MachineBuffs.topUpCost(machine, grade);
-        if (cost <= 0 || tank.getFluidAmount() < cost || spent && !spentRoom(cost))
+        FluidTank out = cooling ? returnTank : spentTank;
+        float carry = cooling ? returnCarry : spentCarry;
+        if (cost <= 0 || tank.getFluidAmount() < cost || !BuffReturns.room(out, carry, grade, cost))
             return false;
         if (!MachineBuffs.apply(machine, grade, MachineBuffs.GRANT_TICKS))
             return false;
         tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
-        if (spent)
-            addSpent(cost);
+        carry = BuffReturns.give(out, carry, grade, cost);
+        if (cooling)
+            returnCarry = carry;
+        else
+            spentCarry = carry;
         return true;
     }
 
@@ -308,6 +326,8 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         compound.put("Cut", cutTank.writeToNBT(registries, new CompoundTag()));
         compound.put("Spent", spentTank.writeToNBT(registries, new CompoundTag()));
         compound.putFloat("SpentCarry", spentCarry);
+        compound.put("Return", returnTank.writeToNBT(registries, new CompoundTag()));
+        compound.putFloat("ReturnCarry", returnCarry);
         compound.put("Items", items.serializeNBT(registries));
         compound.putInt("Serviced", serviced);
         super.write(compound, registries, clientPacket);
@@ -320,6 +340,8 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         cutTank.readFromNBT(registries, compound.getCompound("Cut"));
         spentTank.readFromNBT(registries, compound.getCompound("Spent"));
         spentCarry = compound.getFloat("SpentCarry");
+        returnTank.readFromNBT(registries, compound.getCompound("Return"));
+        returnCarry = compound.getFloat("ReturnCarry");
         if (compound.contains("Items")) {
             ItemStackHandler loaded = new ItemStackHandler();
             loaded.deserializeNBT(registries, compound.getCompound("Items"));
@@ -347,24 +369,31 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
         if (spentTank.getSpace() == 0)
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "spent_full"))
                 .withStyle(ChatFormatting.RED));
+        if (returnTank.getSpace() == 0)
+            tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "return_full"))
+                .withStyle(ChatFormatting.RED));
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         return true;
     }
 
-    /** Tanks 0-2 take lubricant, coolant and cutting fluid (fill only, routed by fluid); tank 3 gives Spent Oil. */
+    /**
+     * Tanks 0-2 take lubricant, coolant and cutting fluid (fill only, routed by fluid); tank 3 gives Spent Oil and tank
+     * 4 what coolant gave back (drain only; an unspecified drain empties Spent Oil first).
+     */
     private class Tanks implements IFluidHandler {
         private FluidTank tank(int t) {
             return switch (t) {
                 case 0 -> lubeTank;
                 case 1 -> coolTank;
                 case 2 -> cutTank;
-                default -> spentTank;
+                case 3 -> spentTank;
+                default -> returnTank;
             };
         }
 
         @Override
         public int getTanks() {
-            return 4;
+            return 5;
         }
 
         @Override
@@ -392,12 +421,13 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
 
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
-            return spentTank.drain(resource, action);
+            FluidStack drained = spentTank.drain(resource, action);
+            return drained.isEmpty() ? returnTank.drain(resource, action) : drained;
         }
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            return spentTank.drain(maxDrain, action);
+            return spentTank.isEmpty() ? returnTank.drain(maxDrain, action) : spentTank.drain(maxDrain, action);
         }
     }
 }

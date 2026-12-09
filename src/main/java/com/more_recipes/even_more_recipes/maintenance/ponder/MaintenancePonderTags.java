@@ -18,9 +18,10 @@ public final class MaintenancePonderTags {
 
     /** Every item with a Maintenance scene: add new ones here as well as in {@code MaintenanceScenes}. */
     public static final String[] MAINTENANCE_ITEMS = {
-        "ice_pack", "packed_ice_pack", "blue_ice_pack", "felt_pad", "cork_mount", "spring_mount",
-        "sorting_reagent", "refining_reagent", "prismatic_reagent", "maintenance_kit", "maintenance_tablet",
+        "ice_pack", "packed_ice_pack", "blue_ice_pack", "felt_pad", "cork_mount", "spring_mount", "rubber_isolator",
+        "sorting_reagent", "refining_reagent", "zeolite_reagent", "prismatic_reagent", "maintenance_kit", "maintenance_tablet",
         "coolant_jacket", "compressed_coolant_jacket", "cutting_fluid_nozzle", "compressed_cutting_fluid_nozzle",
+        "oxygen_lance", "compressed_oxygen_lance",
         "fuel_stabilizer", "combustion_catalyst", "blazing_additive",
         "overdrive_charge", "supercharged_overdrive_charge", "overdrive_coil",
         "bronze_heat_sink", "cast_iron_heat_sink", "steel_heat_sink", "overclock_governor",

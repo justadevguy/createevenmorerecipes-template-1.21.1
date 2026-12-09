@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
+import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -51,7 +52,7 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
     /** Item ids of the blocks and tools that give buffs, looked up at runtime. */
     static final List<String> CATALYST_IDS = List.of("drip_oiler", "compressed_drip_oiler", "central_lubricator",
         "oil_can", "steel_oil_can", "coolant_jacket", "compressed_coolant_jacket", "cutting_fluid_nozzle",
-        "compressed_cutting_fluid_nozzle", "overdrive_coil", "service_bay", "compressed_service_bay", "maintenance_kit",
+        "compressed_cutting_fluid_nozzle", "oxygen_lance", "compressed_oxygen_lance", "overdrive_coil", "service_bay", "compressed_service_bay", "maintenance_kit",
         "service_gauge", "maintenance_tablet");
 
     private static final String KEY = "createevenmorerecipes.maintenance.jei.";
@@ -64,7 +65,7 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
         return new CreateRecipeCategory.Builder<BuffRecipe>(BuffRecipe.class)
             .addRecipes(MachineBuffsCategory::load)
             .itemIcon(LubricationJEI.optional("maintenance_kit").orElse(Lubrication.GREASE.get()))
-            .emptyBackground(178, 60)
+            .emptyBackground(178, 70)
             .build(LubricationJEI.id("machine_buffs"), MachineBuffsCategory::new);
     }
 
@@ -155,6 +156,10 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
         };
         if (extra != null)
             graphics.drawString(font, extra.copy().withStyle(ChatFormatting.DARK_GRAY), 4, 46, 0x808080, false);
+        BuffReturns.Return ret = BuffReturns.of(grade);
+        if (ret != null)
+            graphics.drawString(font, Component.translatable(KEY + "returns", new FluidStack(ret.fluid().get(), 1).getHoverName(),
+                Lubrications.formatFactor(ret.ratio())).withStyle(ChatFormatting.DARK_GRAY), 4, 56, 0x808080, false);
     }
 
     /** Every block and tool that gives buffs, every grease and buff item, as catalysts; missing ones are skipped. */

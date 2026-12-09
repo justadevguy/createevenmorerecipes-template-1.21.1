@@ -39,7 +39,7 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
                                      ChemCore.Layout layout, boolean heated) {
         super(type, pos, state);
         this.heated = heated;
-        this.core = new ChemCore(kind, layout, this::markDirty);
+        this.core = new ChemCore(kind, layout, this::markDirty).owner(this);
         setLazyTickRate(10);
     }
 
@@ -167,6 +167,7 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.chem.heat",
                 Component.translatable("createevenmorerecipes.chem.heat." + heat.key()))));
         goggleExtras(tooltip);
+        com.more_recipes.even_more_recipes.maintenance.MachineBuffs.addGoggleLines(this, tooltip); // Maintenance buffs
         containedFluidTooltip(tooltip, isPlayerSneaking, core.fluidHandler);
         return true;
     }

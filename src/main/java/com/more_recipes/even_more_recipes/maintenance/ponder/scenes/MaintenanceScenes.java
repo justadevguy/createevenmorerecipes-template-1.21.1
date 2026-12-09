@@ -51,11 +51,11 @@ public final class MaintenanceScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         ResourceLocation tag = MaintenancePonderTags.MAINTENANCE;
         helper.forComponents(id("ice_pack"), id("packed_ice_pack"), id("blue_ice_pack"), id("felt_pad"),
-                id("cork_mount"), id("spring_mount"), id("sorting_reagent"), id("refining_reagent"),
-                id("prismatic_reagent"), id("maintenance_kit"), id("maintenance_tablet"))
+                id("cork_mount"), id("spring_mount"), id("rubber_isolator"), id("sorting_reagent"), id("refining_reagent"),
+                id("zeolite_reagent"), id("prismatic_reagent"), id("maintenance_kit"), id("maintenance_tablet"))
             .addStoryBoard("maintenance/buff_items", MaintenanceScenes::buffItems, tag);
         helper.forComponents(id("coolant_jacket"), id("compressed_coolant_jacket"), id("cutting_fluid_nozzle"),
-                id("compressed_cutting_fluid_nozzle"))
+                id("compressed_cutting_fluid_nozzle"), id("oxygen_lance"), id("compressed_oxygen_lance"))
             .addStoryBoard("maintenance/attachments", MaintenanceScenes::attachments, tag);
         helper.forComponents(id("fuel_stabilizer"), id("combustion_catalyst"), id("blazing_additive"))
             .addStoryBoard("maintenance/fuel_economy", MaintenanceScenes::fuelEconomy, tag);
@@ -112,7 +112,7 @@ public final class MaintenanceScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(millPos))
-            .text("Channels multiply with each other and with oil. Damping lowers stress (Felt Pad x0.9, Cork Mount x0.8, Spring Mount x0.7); on a generator it raises capacity instead.");
+            .text("Channels multiply with each other and with oil. Damping lowers stress (Felt Pad x0.9, Cork Mount x0.8, Spring Mount x0.7, Rubber Isolator x0.6); on a generator it raises capacity instead.");
         scene.idle(120);
 
         scene.overlay().showControls(util.vector().topOf(millPos), Pointing.DOWN, 50).rightClick()
@@ -124,7 +124,7 @@ public final class MaintenanceScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(millPos))
-            .text("Byproduct Recovery raises the chance of chanced outputs: Sorting Reagent x1.1, Refining x1.25, Prismatic x1.5. It never touches a recipe that makes metal.");
+            .text("Byproduct Recovery raises the chance of chanced outputs: Sorting Reagent x1.1, Refining x1.25, Zeolite x1.35, Prismatic x1.5. It never touches a recipe that makes metal.");
         scene.idle(130);
 
         scene.overlay().showText(110)
@@ -224,7 +224,7 @@ public final class MaintenanceScenes {
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().topOf(millPos))
-            .text("It tops the machine up 12 seconds at a time. Water gives x1.1 (24 mB a top-up), Coolant x1.3 (12 mB) and Cryo Coolant x1.5 (8 mB), which also raises the speed cap by 0.5.");
+            .text("It tops the machine up 12 seconds at a time. Water gives x1.1 (24 mB a top-up), Coolant x1.3 (12 mB), Chilled Brine x1.4 (10 mB), and Cryo Coolant (8 mB) or Liquid Nitrogen (4 mB) x1.5 with the speed cap raised by 0.5.");
         scene.idle(140);
 
         scene.world().showSection(saw, Direction.DOWN);
@@ -263,7 +263,7 @@ public final class MaintenanceScenes {
             .placeNearTarget()
             .colored(PonderPalette.RED)
             .pointAt(util.vector().blockSurface(nozzlePos, Direction.UP))
-            .text("Half of the cutting fluid comes back as Spent Oil in the nozzle's own 2,000 mB tank: pump it out, or the nozzle stops.");
+            .text("Used fluid comes back into a 2,000 mB return tank: half the cutting fluid as Spent Oil, Coolant as Spent Coolant, Chilled Brine as Brine, Liquid Nitrogen as 4x Nitrogen. Pump it out, or the attachment stops.");
         scene.idle(130);
 
         scene.overlay().showText(130)
@@ -271,6 +271,14 @@ public final class MaintenanceScenes {
             .placeNearTarget()
             .pointAt(util.vector().topOf(jacketPos))
             .text("The Compressed versions are full blocks that serve all six neighbours from 8,000 mB tanks. A comparator reads how full any of them is.");
+        scene.idle(140);
+
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(jacketPos))
+            .text("An Oxygen Lance does the same for heaters (Blaze Burners, Coke Fireboxes, Hot Blast Stoves...): Oxygen makes their fuel last x1.5 (24 mB a top-up), Liquid Oxygen x2 (8 mB).");
         scene.idle(140);
         scene.markAsFinished();
     }

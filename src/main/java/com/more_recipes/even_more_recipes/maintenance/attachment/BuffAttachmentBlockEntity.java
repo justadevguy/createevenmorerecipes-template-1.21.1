@@ -5,11 +5,11 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
+import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
@@ -26,24 +26,23 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
- * The tanks and brain of a Maintenance attachment: the Coolant Jacket (Cooling) and the Cutting Fluid Nozzle (Cutting
- * Fluid), and their Compressed versions (all six neighbours, {@link #COMPRESSED_FACTOR}x tanks). Every
- * {@link Lubrications#CHECK_INTERVAL} ticks (staggered) each target that needs it gets {@link MachineBuffs#GRANT_TICKS}
- * more for {@link MachineBuffs#topUpCost} mB, as Drip Oilers do. Cutting fluids give back half as Spent Oil (a full
- * Spent Oil tank stops the nozzle); cooling gives nothing back.
+ * The tanks and brain of a Maintenance attachment: the Coolant Jacket (Cooling), the Cutting Fluid Nozzle (Cutting
+ * Fluid) and the Oxygen Lance (Fuel Economy, on heaters; B12), and their Compressed versions (all six neighbours,
+ * {@link #COMPRESSED_FACTOR}x tanks). Every {@link Lubrications#CHECK_INTERVAL} ticks (staggered) each target that needs
+ * it gets {@link MachineBuffs#GRANT_TICKS} more for {@link MachineBuffs#topUpCost} mB, as Drip Oilers do. What the
+ * grade gives back ({@link BuffReturns}: Spent Oil, Spent Coolant, Brine, Nitrogen) goes to the return tank (Jacket and
+ * Nozzle only); a return tank that can't take it stops that grade. Water and oxygen give nothing back.
  */
 public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
     public static final int FLUID_CAPACITY = 1000;
     public static final int SPENT_CAPACITY = 2000;
     public static final int COMPRESSED_FACTOR = 8;
-    public static final float SPENT_FRACTION = Lubrications.SPENT_OIL_FRACTION;
     private static final int SEND_INTERVAL = 10;
     private static final String KEY = "createevenmorerecipes.maintenance.attachment.";
 
@@ -77,8 +76,9 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
                 }
             }
         };
-        spentTank = channel == BuffChannel.CUTTING ? new FluidTank(SPENT_CAPACITY * factor,
-            stack -> stack.getFluid() == spentFluid()) {
+        // Return tank (B12: Cooling too): whatever the paid grade gives back, one fluid at a time (BuffReturns).
+        spentTank = channel == BuffChannel.CUTTING || channel == BuffChannel.COOLING ? new FluidTank(SPENT_CAPACITY * factor,
+            stack -> BuffReturns.isReturnFluid(stack.getFluid())) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -90,10 +90,6 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
     private boolean accepts(FluidStack stack) {
         BuffGrade grade = BuffGrades.forFluid(stack.getFluid());
         return grade != null && grade.channel() == channel;
-    }
-
-    private static Fluid spentFluid() {
-        return LubricationFluids.SPENT_OIL.source().get();
     }
 
     public BuffChannel channel() {
@@ -168,16 +164,12 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
             int cost = MachineBuffs.topUpCost(target, grade);
             if (cost <= 0 || tank.getFluidAmount() < cost)
                 continue;
-            float produced = spentRemainder + (spentTank == null ? 0 : cost * SPENT_FRACTION);
-            int whole = (int) produced;
-            if (spentTank != null && whole > spentTank.getSpace())
+            if (!BuffReturns.room(spentTank, spentRemainder, grade, cost))
                 continue;
             if (!MachineBuffs.apply(target, grade, MachineBuffs.GRANT_TICKS))
                 continue;
             tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
-            if (spentTank != null && whole > 0)
-                spentTank.fill(new FluidStack(spentFluid(), whole), IFluidHandler.FluidAction.EXECUTE);
-            spentRemainder = produced - whole;
+            spentRemainder = BuffReturns.give(spentTank, spentRemainder, grade, cost);
             setChanged();
         }
     }
@@ -224,7 +216,8 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
             .withStyle(channel.color()));
         if (spentTank != null)
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "spent", spentTank.getFluidAmount(),
-                spentTank.getCapacity())).withStyle(spentTank.getSpace() == 0 ? ChatFormatting.RED : ChatFormatting.GRAY));
+                spentTank.getCapacity(), spentTank.isEmpty() ? Component.translatable(KEY + "empty")
+                    : spentTank.getFluid().getHoverName())).withStyle(spentTank.getSpace() == 0 ? ChatFormatting.RED : ChatFormatting.GRAY));
         List<BlockEntity> targets = targets();
         if (targets.isEmpty())
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "no_machine"))
@@ -242,7 +235,7 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
 
     // ---- Capability ---------------------------------------------------------------------------------------------
 
-    /** Tank 0 takes the channel's fluids and gives none; tank 1 (cutting only) gives Spent Oil and takes none. */
+    /** Tank 0 takes the channel's fluids and gives none; tank 1 (Cooling, Cutting) gives the return fluid and takes none. */
     private class Handler implements IFluidHandler {
         @Override
         public int getTanks() {

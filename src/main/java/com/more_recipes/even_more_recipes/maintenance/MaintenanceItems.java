@@ -23,6 +23,7 @@ public final class MaintenanceItems {
     public static final DeferredItem<BuffItem> FELT_PAD = item(BuffGrades.FELT_PAD, false);
     public static final DeferredItem<BuffItem> CORK_MOUNT = item(BuffGrades.CORK_MOUNT, false);
     public static final DeferredItem<BuffItem> SPRING_MOUNT = item(BuffGrades.SPRING_MOUNT, false);
+    public static final DeferredItem<BuffItem> RUBBER_ISOLATOR = item(BuffGrades.RUBBER_ISOLATOR, false); // B12
 
     // ---- B4 Fuel Economy -------------------------------------------------------------------------------------------
     public static final DeferredItem<BuffItem> FUEL_STABILIZER = item(BuffGrades.FUEL_STABILIZER, false);
@@ -36,6 +37,7 @@ public final class MaintenanceItems {
     // ---- B6 Byproduct Recovery --------------------------------------------------------------------------------------
     public static final DeferredItem<BuffItem> SORTING_REAGENT = item(BuffGrades.SORTING_REAGENT, false);
     public static final DeferredItem<BuffItem> REFINING_REAGENT = item(BuffGrades.REFINING_REAGENT, false);
+    public static final DeferredItem<BuffItem> ZEOLITE_REAGENT = item(BuffGrades.ZEOLITE_REAGENT, false); // B12
     public static final DeferredItem<BuffItem> PRISMATIC_REAGENT = item(BuffGrades.PRISMATIC_REAGENT, false);
 
     private MaintenanceItems() {}

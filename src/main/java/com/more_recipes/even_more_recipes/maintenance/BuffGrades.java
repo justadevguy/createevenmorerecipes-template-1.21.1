@@ -27,11 +27,14 @@ public final class BuffGrades {
     public static final BuffGrade PACKED_ICE_PACK = add("packed_ice_pack", BuffChannel.COOLING, 1.2f, 12_000, 0, 0);
     public static final BuffGrade COOLANT = add("coolant", BuffChannel.COOLING, 1.3f, 0, 20, 0);
     public static final BuffGrade BLUE_ICE_PACK = add("blue_ice_pack", BuffChannel.COOLING, 1.3f, 24_000, 0, 0);
+    public static final BuffGrade CHILLED_BRINE = add("chilled_brine", BuffChannel.COOLING, 1.4f, 0, 24, 0);
     public static final BuffGrade CRYO_COOLANT = add("cryo_coolant", BuffChannel.COOLING, 1.5f, 0, 30, 0.5f);
+    public static final BuffGrade LIQUID_NITROGEN = add("liquid_nitrogen", BuffChannel.COOLING, 1.5f, 0, 60, 0.5f);
     // Damping (stress; generators 2 - value capacity)
     public static final BuffGrade FELT_PAD = add("felt_pad", BuffChannel.DAMPING, 0.9f, 24_000, 0, 0);
     public static final BuffGrade CORK_MOUNT = add("cork_mount", BuffChannel.DAMPING, 0.8f, 36_000, 0, 0);
     public static final BuffGrade SPRING_MOUNT = add("spring_mount", BuffChannel.DAMPING, 0.7f, 48_000, 0, 0);
+    public static final BuffGrade RUBBER_ISOLATOR = add("rubber_isolator", BuffChannel.DAMPING, 0.6f, 60_000, 0, 0);
     // Cutting Fluid (wear)
     public static final BuffGrade SOLUBLE_OIL = add("soluble_oil", BuffChannel.CUTTING, 0.75f, 0, 20, 0);
     public static final BuffGrade SULFURIZED_CUTTING_OIL = add("sulfurized_cutting_oil", BuffChannel.CUTTING, 0.5f, 0, 40, 0);
@@ -39,13 +42,16 @@ public final class BuffGrades {
     // Fuel Economy (burn time)
     public static final BuffGrade FUEL_STABILIZER = add("fuel_stabilizer", BuffChannel.FUEL, 1.25f, 12_000, 0, 0);
     public static final BuffGrade COMBUSTION_CATALYST = add("combustion_catalyst", BuffChannel.FUEL, 1.5f, 24_000, 0, 0);
+    public static final BuffGrade OXYGEN = add("oxygen", BuffChannel.FUEL, 1.5f, 0, 10, 0);
     public static final BuffGrade BLAZING_ADDITIVE = add("blazing_additive", BuffChannel.FUEL, 2.0f, 48_000, 0, 0);
+    public static final BuffGrade LIQUID_OXYGEN = add("liquid_oxygen", BuffChannel.FUEL, 2.0f, 0, 30, 0);
     // Overdrive (burst)
     public static final BuffGrade OVERDRIVE_CHARGE = add("overdrive_charge", BuffChannel.OVERDRIVE, 2.0f, 600, 0, 0);
     public static final BuffGrade SUPERCHARGED_OVERDRIVE_CHARGE = add("supercharged_overdrive_charge", BuffChannel.OVERDRIVE, 2.0f, 1_200, 0, 0);
     // Byproduct Recovery (chance)
     public static final BuffGrade SORTING_REAGENT = add("sorting_reagent", BuffChannel.BYPRODUCT, 1.1f, 12_000, 0, 0);
     public static final BuffGrade REFINING_REAGENT = add("refining_reagent", BuffChannel.BYPRODUCT, 1.25f, 24_000, 0, 0);
+    public static final BuffGrade ZEOLITE_REAGENT = add("zeolite_reagent", BuffChannel.BYPRODUCT, 1.35f, 30_000, 0, 0);
     public static final BuffGrade PRISMATIC_REAGENT = add("prismatic_reagent", BuffChannel.BYPRODUCT, 1.5f, 36_000, 0, 0);
     // Internal
     public static final BuffGrade COOLDOWN = add("cooldown", BuffChannel.COOLDOWN, 1, 0, 0, 0);

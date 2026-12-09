@@ -86,10 +86,20 @@ public final class MachineBuffs {
             return false;
         return switch (channel) {
             case COOLING, OVERDRIVE, COOLDOWN, GOVERNOR -> Lubrications.isMachine(be);
-            case CUTTING, BYPRODUCT -> Lubrications.isProcessingMachine(be);
+            case CUTTING -> Lubrications.isProcessingMachine(be) || isWearMachine(be);
+            case BYPRODUCT -> Lubrications.isProcessingMachine(be);
             case DAMPING -> Lubrications.isMachine(be) || isGenerator(be);
             case FUEL -> isHeater(be);
         };
+    }
+
+    /**
+     * Fluid Expansion machines whose only Cutting Fluid effect is slower wear (B12): chemical machines (catalysts), the
+     * Oxy-Hydrogen Burner (nozzles). The Reactor and Electrolyzer are already processing machines.
+     */
+    public static boolean isWearMachine(@Nullable BlockEntity be) {
+        return be instanceof com.more_recipes.even_more_recipes.fluids.steelb.ChemMachine
+            || be instanceof com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurnerBlockEntity;
     }
 
     /** The block entity at {@code pos} that takes {@code channel} (Lubrication proxies followed), or null. */
@@ -267,6 +277,7 @@ public final class MachineBuffs {
 
     /** The Fuel Economy factor of a heater (1 when none). */
     public static float burnFactor(@Nullable BlockEntity be) {
+        markBurn(be);
         BuffGrade fuel = active(be, BuffChannel.FUEL);
         return fuel == null ? 1 : fuel.value();
     }
@@ -279,6 +290,7 @@ public final class MachineBuffs {
         BuffState state = state(be);
         if (state == null)
             return true;
+        state.lastBurn = now(be);
         BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
         if (fuel == null)
             return true;
@@ -295,6 +307,7 @@ public final class MachineBuffs {
         BuffState state = state(be);
         if (state == null || amount <= 0)
             return amount;
+        state.lastBurn = now(be);
         BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
         if (fuel == null)
             return amount;
@@ -439,9 +452,27 @@ public final class MachineBuffs {
         return remainingTicks(be, grade.channel()) < TOP_UP_BELOW;
     }
 
-    /** A kinetic block entity that turns, or any other buffable block entity. */
+    /** How long after its last fuel use a heater still counts as {@link #running} (fed by the burn hooks). */
+    public static final int HEATER_IDLE_TICKS = 40;
+
+    /**
+     * A kinetic block entity that turns; a heater that used fuel within {@link #HEATER_IDLE_TICKS} (or has never been
+     * buffed, so the first top-up can start it); any other buffable block entity. Server side only.
+     */
     public static boolean running(@Nullable BlockEntity be) {
-        return !(be instanceof KineticBlockEntity kinetic) || kinetic.getSpeed() != 0;
+        if (be instanceof KineticBlockEntity kinetic)
+            return kinetic.getSpeed() != 0;
+        if (isHeater(be)) {
+            BuffState state = state(be);
+            return state == null || state.lastBurn >= now(be) - HEATER_IDLE_TICKS;
+        }
+        return true;
+    }
+
+    private static void markBurn(@Nullable BlockEntity be) {
+        BuffState state = state(be);
+        if (state != null)
+            state.lastBurn = now(be);
     }
 
     /** After any change: save, sync the client, push network / pump changes, schedule the expiry push. */

@@ -2,8 +2,13 @@ package com.more_recipes.even_more_recipes.maintenance;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
+import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
+import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
 import com.more_recipes.even_more_recipes.maintenance.cap.CapRaisers;
 import com.more_recipes.even_more_recipes.maintenance.overdrive.OverdriveCoils;
@@ -13,6 +18,7 @@ import com.more_recipes.even_more_recipes.maintenance.tools.MaintenanceTools;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -58,9 +64,28 @@ public final class Maintenance {
         fluid(MaintenanceFluids.SOLUBLE_OIL, BuffGrades.SOLUBLE_OIL);
         fluid(MaintenanceFluids.SULFURIZED_CUTTING_OIL, BuffGrades.SULFURIZED_CUTTING_OIL);
         fluid(MaintenanceFluids.SYNTHETIC_CUTTING_FLUID, BuffGrades.SYNTHETIC_CUTTING_FLUID);
+        // B12 Fluid Expansion grades and return fluids
+        fluid(ExpansionFluids.CHILLED_BRINE, BuffGrades.CHILLED_BRINE);
+        fluid(ExpansionFluids.LIQUID_NITROGEN, BuffGrades.LIQUID_NITROGEN);
+        fluid(ExpansionFluids.OXYGEN, BuffGrades.OXYGEN);
+        fluid(ExpansionFluids.LIQUID_OXYGEN, BuffGrades.LIQUID_OXYGEN);
+        Supplier<Fluid> spentOil = () -> LubricationFluids.SPENT_OIL.source().get();
+        Supplier<Fluid> spentCoolant = () -> ExpansionFluids.SPENT_COOLANT.source().get();
+        BuffReturns.register(BuffGrades.SOLUBLE_OIL, spentOil, Lubrications.SPENT_OIL_FRACTION);
+        BuffReturns.register(BuffGrades.SULFURIZED_CUTTING_OIL, spentOil, Lubrications.SPENT_OIL_FRACTION);
+        BuffReturns.register(BuffGrades.SYNTHETIC_CUTTING_FLUID, spentOil, Lubrications.SPENT_OIL_FRACTION);
+        BuffReturns.register(BuffGrades.COOLANT, spentCoolant, 1);
+        BuffReturns.register(BuffGrades.CRYO_COOLANT, spentCoolant, 1);
+        BuffReturns.register(BuffGrades.CHILLED_BRINE, () -> ExpansionFluids.BRINE.source().get(), 1);
+        BuffReturns.register(BuffGrades.LIQUID_NITROGEN, () -> ExpansionFluids.NITROGEN.source().get(), 4);
         BuffAttachments.commonSetup();
         CapRaisers.commonSetup();
         ServiceBays.commonSetup();
+    }
+
+    private static void fluid(ExpansionFluid fluid, BuffGrade grade) {
+        BuffGrades.registerFluid(fluid.source().get(), grade);
+        BuffGrades.registerFluid(fluid.flowing().get(), grade);
     }
 
     private static void fluid(com.more_recipes.even_more_recipes.ore_processing.OreProcessing.Slurry slurry, BuffGrade grade) {

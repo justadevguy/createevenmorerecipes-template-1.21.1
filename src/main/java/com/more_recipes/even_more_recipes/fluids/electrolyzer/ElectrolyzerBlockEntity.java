@@ -61,10 +61,12 @@ public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<Electrol
     protected List<ItemStack> consume(ElectrolyzingRecipe recipe) {
         List<ItemStack> remainders = super.consume(recipe);
         ItemStack electrode = inputInv.getStackInSlot(0);
-        int damage = electrode.getDamageValue() + 1;
-        if (damage >= electrode.getMaxDamage())
+        // Maintenance Cutting Fluid: the electrode may skip this run's wear.
+        int wear = level == null ? 1 : com.more_recipes.even_more_recipes.maintenance.MachineBuffs.wearDamage(this, 1, level.random);
+        int damage = electrode.getDamageValue() + wear;
+        if (wear > 0 && damage >= electrode.getMaxDamage())
             inputInv.setStackInSlot(0, ItemStack.EMPTY);
-        else {
+        else if (wear > 0) {
             ItemStack worn = electrode.copy();
             worn.setDamageValue(damage);
             inputInv.setStackInSlot(0, worn);
