@@ -2,31 +2,31 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   ],
   "results": [

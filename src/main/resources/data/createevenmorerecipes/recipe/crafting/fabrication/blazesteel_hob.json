@@ -8,13 +8,13 @@
   ],
   "key": {
     "R": {
-      "tag": "c:rods/blazesteel"
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
     },
     "P": {
-      "tag": "c:plates/blazesteel"
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
     },
     "G": {
-      "tag": "c:gears/hardened_steel"
+      "tag": "createevenmorerecipes:gated/gears/hardened_steel"
     }
   },
   "result": {

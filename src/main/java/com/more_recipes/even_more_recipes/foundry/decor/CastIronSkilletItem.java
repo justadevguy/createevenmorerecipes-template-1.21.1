@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.Block;
  */
 public class CastIronSkilletItem extends SwordItem {
 
-    private static final TagKey<Item> CAST_IRON_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/cast_iron"));
+    private static final TagKey<Item> CAST_IRON_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "gated/ingots/cast_iron"));
 
     public static final Tier TIER = new Tier() {
         @Override

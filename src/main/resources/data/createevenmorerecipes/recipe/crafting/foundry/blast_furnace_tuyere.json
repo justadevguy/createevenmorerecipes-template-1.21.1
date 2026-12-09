@@ -6,7 +6,7 @@
       "item": "createevenmorerecipes:firebricks"
     },
     {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     {
       "item": "create:fluid_pipe"

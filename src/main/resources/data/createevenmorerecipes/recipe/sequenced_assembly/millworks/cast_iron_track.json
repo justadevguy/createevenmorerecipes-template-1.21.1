@@ -1,7 +1,7 @@
 {
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "tag": "c:plates/cast_iron"
+    "tag": "createevenmorerecipes:gated/plates/cast_iron"
   },
   "results": [
     {

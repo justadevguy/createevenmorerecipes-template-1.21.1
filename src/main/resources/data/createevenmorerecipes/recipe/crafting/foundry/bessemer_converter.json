@@ -20,7 +20,7 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     "G": {
-      "tag": "c:gears/cast_iron"
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
     },
     "H": {
       "item": "create:fluid_tank"

@@ -11,7 +11,7 @@
       "item": "minecraft:glass_pane"
     },
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "B": {
       "item": "createevenmorerecipes:bronze_bushing"

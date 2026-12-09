@@ -307,13 +307,13 @@ def main():
 
     # Recipes.
     shaped("crafting/millworks/strongbox.json", ["CCC", "CHC", "CTC"], {
-        "C": {"tag": "c:plates/cast_iron"}, "H": {"item": "minecraft:chest"}, "T": {"item": "minecraft:tripwire_hook"}}, "strongbox")
+        "C": {"tag": "createevenmorerecipes:gated/plates/cast_iron"}, "H": {"item": "minecraft:chest"}, "T": {"item": "minecraft:tripwire_hook"}}, "strongbox")
     shaped("crafting/millworks/shipping_container.json", ["SSS", "SBS", "SSS"], {
-        "S": {"tag": "c:plates/steel"}, "B": {"item": "minecraft:barrel"}}, "shipping_container")
+        "S": {"tag": "createevenmorerecipes:gated/plates/steel"}, "B": {"item": "minecraft:barrel"}}, "shipping_container")
     shaped("crafting/millworks/pallet_rack.json", ["S S", "SPS", "S S"], {
-        "S": {"tag": "c:plates/steel"}, "P": {"tag": "minecraft:wooden_slabs"}}, "pallet_rack", 2)
+        "S": {"tag": "createevenmorerecipes:gated/plates/steel"}, "P": {"tag": "minecraft:wooden_slabs"}}, "pallet_rack", 2)
     shaped("crafting/millworks/postbox.json", ["CCC", "CHC", "CRC"], {
-        "C": {"tag": "c:plates/cast_iron"}, "H": {"item": "minecraft:chest"}, "R": {"item": "minecraft:red_dye"}}, "postbox")
+        "C": {"tag": "createevenmorerecipes:gated/plates/cast_iron"}, "H": {"item": "minecraft:chest"}, "R": {"item": "minecraft:red_dye"}}, "postbox")
     for c in COLOURS:
         bid = c + "_shipping_container"
         wjson(DATA / "recipe/crafting/millworks/container" / (bid + ".json"), {

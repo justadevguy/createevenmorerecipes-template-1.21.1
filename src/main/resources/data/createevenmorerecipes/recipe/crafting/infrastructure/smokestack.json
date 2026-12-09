@@ -8,10 +8,10 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     },
     "F": {
-      "tag": "c:flanges/cast_iron"
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
     }
   },
   "result": {

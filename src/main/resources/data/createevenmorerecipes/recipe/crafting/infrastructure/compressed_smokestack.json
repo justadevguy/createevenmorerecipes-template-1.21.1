@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:smokestack"
     },
     "P": {
-      "tag": "c:plates/blazesteel"
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
     },
     "B": {
       "item": "createevenmorerecipes:blazesteel_sheet_block"

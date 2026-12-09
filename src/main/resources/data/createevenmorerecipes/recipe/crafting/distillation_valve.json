@@ -17,7 +17,7 @@
       "item": "create:mechanical_pump"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   },
   "result": {

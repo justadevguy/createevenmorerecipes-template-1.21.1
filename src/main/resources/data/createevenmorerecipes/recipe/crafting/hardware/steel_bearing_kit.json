@@ -14,7 +14,7 @@
       "item": "createevenmorerecipes:bronze_bearing_kit"
     },
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   },
   "result": {

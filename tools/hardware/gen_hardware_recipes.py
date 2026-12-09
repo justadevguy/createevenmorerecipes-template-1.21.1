@@ -456,7 +456,7 @@ FABS = {
     "logistics_mechanism": (MOD + ":logistics_mechanism", [(item("create:precision_mechanism"), 1), (item(TUBE), 2),
                                                            (tag("c:plates/gold"), 2), (item(CWIRE), 4)], 100, None),
     "parallel_mechanism": (MOD + ":parallel_mechanism", [(item(MOD + ":logistics_mechanism"), 1),
-                                                         (item("create:polished_rose_quartz"), 2), (tag("c:plates/steel"), 1),
+                                                         (item("create:polished_rose_quartz"), 2), (tag("createevenmorerecipes:gated/plates/steel"), 1),
                                                          (item(GWIRE), 4)], 140, ("minecraft:lava", 100)),
     "kinetic_mechanism": (MOD + ":kinetic_mechanism", [(item(MOD + ":parallel_mechanism"), 1), (item(BEARING), 2),
                                                        (item(SSPRING), 2), (item(MOD + ":blazesteel_rod"), 1)], 250,
@@ -492,8 +492,8 @@ OFFCUTS = [  # (file, offcut item, offcut count, part, part count, strikes)
 
 #: Brittle Cast Iron: (file, tag, offcuts out, strikes). 1 ingot / plate = 9 nuggets; the Offcuts are 1 nugget each.
 BRITTLE = [
-    ("cast_iron_ingot_cracks", "c:ingots/cast_iron", 6, 3),
-    ("cast_iron_plate_cracks", "c:plates/cast_iron", 6, 3),
+    ("cast_iron_ingot_cracks", "createevenmorerecipes:gated/ingots/cast_iron", 6, 3),
+    ("cast_iron_plate_cracks", "createevenmorerecipes:gated/plates/cast_iron", 6, 3),
 ]
 CI_OFFCUTS = MOD + ":cast_iron_offcuts"
 

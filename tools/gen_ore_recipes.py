@@ -51,6 +51,8 @@ LANG = ROOT / "src/main/resources/assets/createevenmorerecipes/lang/en_us.json"
 ORE = "ore"
 REFINERY = "refinery"
 ALLOY = "alloy"
+# Metals whose recipes take our private gated/ tags, so other mods' Steel, Bronze, ... can't skip the gates.
+GATED_METALS = ("steel", "bronze", "cast_iron", "blazesteel", "galvanized_iron", "hardened_steel", "red_alloy")
 GEM = "gem"
 OWNED_DIRS = (ORE, REFINERY, ALLOY, GEM)
 _written = set()
@@ -530,7 +532,7 @@ def melt_to_molten(m):
 
 def remelt(m):
     """mixing (superheated): an ingot back into molten metal, 1:1, so ingots can be cast into other shapes."""
-    ingredient = item(m.ingot) if m.ingot == "minecraft:netherite_scrap" else {"tag": "c:ingots/" + m.id}
+    ingredient = item(m.ingot) if m.ingot == "minecraft:netherite_scrap" else {"tag": ("createevenmorerecipes:gated/ingots/" if m.id in GATED_METALS else "c:ingots/") + m.id}
     write("mixing", m.id + "_remelt", with_cond(cond(m), {
         "type": "create:mixing",
         "heat_requirement": "superheated",
@@ -929,7 +931,7 @@ def alloy_molten():
         awrite("mixing", alloy + "_remelt", {
             "type": "create:mixing",
             "heat_requirement": "superheated",
-            "ingredients": [{"tag": "c:ingots/" + alloy}],
+            "ingredients": [{"tag": "createevenmorerecipes:gated/ingots/" + alloy}],
             "results": [result(molten, amount=INGOT_MB)],
         })
         awrite("mixing", alloy + "_crystal_melt", {

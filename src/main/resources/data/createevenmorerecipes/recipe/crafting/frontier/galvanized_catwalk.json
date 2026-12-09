@@ -7,7 +7,7 @@
   ],
   "key": {
     "M": {
-      "tag": "c:plates/galvanized_iron"
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
     },
     "B": {
       "item": "createevenmorerecipes:galvanized_iron_bars"

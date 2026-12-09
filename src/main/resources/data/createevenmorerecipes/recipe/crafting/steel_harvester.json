@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "B": {
       "item": "create:mechanical_harvester"

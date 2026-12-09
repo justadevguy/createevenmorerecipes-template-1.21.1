@@ -17,7 +17,7 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     "R": {
-      "tag": "c:flanges/cast_iron"
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
     }
   },
   "result": {

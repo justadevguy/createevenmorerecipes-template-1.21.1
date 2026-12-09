@@ -62,8 +62,8 @@ METALS = {
 MATERIAL_NAMES = {"andesite": "Andesite", "copper": "Copper", "brass": "Brass", "bronze": "Bronze",
                   "cast_iron": "Cast Iron", "steel": "Steel"}
 PLATE = {"andesite": {"item": "create:andesite_alloy"}, "copper": {"tag": "c:plates/copper"},
-         "brass": {"tag": "c:plates/brass"}, "bronze": {"tag": "c:plates/bronze"},
-         "cast_iron": {"tag": "c:plates/cast_iron"}, "steel": {"tag": "c:plates/steel"}}
+         "brass": {"tag": "c:plates/brass"}, "bronze": {"tag": "createevenmorerecipes:gated/plates/bronze"},
+         "cast_iron": {"tag": "createevenmorerecipes:gated/plates/cast_iron"}, "steel": {"tag": "createevenmorerecipes:gated/plates/steel"}}
 
 # (base id, stairs, slab, wall) of the three families
 FAMILIES = [("polished_cinnabar", "polished_cinnabar_stairs", "polished_cinnabar_slab", "polished_cinnabar_wall"),

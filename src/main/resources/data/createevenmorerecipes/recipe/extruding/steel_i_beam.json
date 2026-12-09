@@ -3,13 +3,13 @@
   "processing_time": 80,
   "ingredients": [
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     },
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     },
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     }
   ],
   "results": [

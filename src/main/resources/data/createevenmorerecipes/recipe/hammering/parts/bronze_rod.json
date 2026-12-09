@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:hammering",
   "ingredients": [
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     }
   ],
   "results": [

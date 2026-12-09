@@ -46,7 +46,7 @@
           "item": "createevenmorerecipes:incomplete_kinetic_mechanism"
         },
         {
-          "tag": "c:plates/steel"
+          "tag": "createevenmorerecipes:gated/plates/steel"
         }
       ],
       "results": [

@@ -12,7 +12,7 @@
       "item": "createevenmorerecipes:steel_sheet_block"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     }
   ],
   "result": {

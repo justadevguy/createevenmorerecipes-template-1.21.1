@@ -37,9 +37,9 @@ BLAZESTEEL_ROD = {"item": "createevenmorerecipes:blazesteel_rod"}
 # name -> (where its assembly lives, gear ingredients, processing_time in ticks at 64 RPM)
 MECHANISMS = {
     "precision_mechanism": ("create", [{"tag": "c:gears/iron"}], 100),
-    "logistics_mechanism": ("ours", [{"tag": "c:gears/bronze"}], 150),
-    "thermal_mechanism": ("ours", [{"tag": "c:gears/bronze"}], 150),
-    "parallel_mechanism": ("ours", [{"tag": "c:gears/steel"}], 200),
+    "logistics_mechanism": ("ours", [{"tag": "createevenmorerecipes:gated/gears/bronze"}], 150),
+    "thermal_mechanism": ("ours", [{"tag": "createevenmorerecipes:gated/gears/bronze"}], 150),
+    "parallel_mechanism": ("ours", [{"tag": "createevenmorerecipes:gated/gears/steel"}], 200),
     "network_mechanism": ("ours", [HARDENED_GEAR, BLAZESTEEL_ROD], 300),
     "kinetic_mechanism": ("ours", [HARDENED_GEAR, BLAZESTEEL_ROD], 300),
 }

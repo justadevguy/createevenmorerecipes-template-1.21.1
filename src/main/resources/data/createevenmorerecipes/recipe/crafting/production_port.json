@@ -11,7 +11,7 @@
       "item": "create:factory_gauge"
     },
     "S": {
-      "tag": "c:plates/blazesteel"
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
     },
     "P": {
       "item": "createevenmorerecipes:compressed_packager"

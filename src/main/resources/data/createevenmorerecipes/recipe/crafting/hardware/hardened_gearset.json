@@ -8,7 +8,7 @@
   ],
   "key": {
     "H": {
-      "tag": "c:gears/hardened_steel"
+      "tag": "createevenmorerecipes:gated/gears/hardened_steel"
     },
     "S": {
       "item": "createevenmorerecipes:steel_gearset"

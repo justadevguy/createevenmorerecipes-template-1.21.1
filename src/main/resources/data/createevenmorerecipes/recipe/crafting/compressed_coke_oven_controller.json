@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:steel_sheet_block"
     },
     "T": {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     },
     "B": {
       "item": "createevenmorerecipes:compressed_coke_oven_bricks"
