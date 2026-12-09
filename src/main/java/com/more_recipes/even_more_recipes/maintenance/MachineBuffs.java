@@ -192,14 +192,16 @@ public final class MachineBuffs {
 
     /**
      * The speed cap: {@link #BASE_CAP} + the best adjacent {@link CapRaiser} + active grades' cap bonus (Cryo Coolant,
-     * Overclock Governor) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}. Cached for {@link #CAP_CACHE_TICKS}.
+     * Overclock Governor) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}. Cached for {@link #CAP_CACHE_TICKS}
+     * on machines with buff state; computed fresh for the rest.
      */
     public static float cap(@Nullable BlockEntity be) {
-        BuffState state = state(be);
-        if (state == null || be.getLevel() == null)
+        if (be == null || be.getLevel() == null)
             return BASE_CAP;
+        BuffState state = state(be);
         long now = now(be);
-        if (state.capCheckedAt != Long.MIN_VALUE && now >= state.capCheckedAt && now - state.capCheckedAt < CAP_CACHE_TICKS)
+        if (state != null && state.capCheckedAt != Long.MIN_VALUE && now >= state.capCheckedAt
+            && now - state.capCheckedAt < CAP_CACHE_TICKS)
             return state.capCache;
         float cap = BASE_CAP;
         Level level = be.getLevel();
@@ -214,16 +216,21 @@ public final class MachineBuffs {
                 sink = Math.max(sink, raiser.capBonus());
         }
         cap += sink;
-        for (BuffChannel channel : BuffChannel.VALUES) {
-            BuffGrade grade = state.active(channel, now);
-            if (grade != null)
-                cap += grade.capBonus();
-        }
+        if (state != null)
+            for (BuffChannel channel : BuffChannel.VALUES) {
+                BuffGrade grade = state.active(channel, now);
+                if (grade != null)
+                    cap += grade.capBonus();
+            }
         if (be instanceof WorkshopMachineBlockEntity<?> machine && machine.upgrades.hasEffect(CrystalEffect.PRISMATIC))
             cap += PRISMATIC_CAP;
-        state.capCache = Math.min(MAX_CAP, cap);
-        state.capCheckedAt = now;
-        return state.capCache;
+        cap = Math.min(MAX_CAP, cap);
+        // Without buff state nothing can reach the cap (only goggles and the Tablet ask), so it is not cached.
+        if (state != null) {
+            state.capCache = cap;
+            state.capCheckedAt = now;
+        }
+        return cap;
     }
 
     /** Damping on a machine: the stress multiplier (with Bearing Kits never below {@link #STRESS_FLOOR}), else 1. */

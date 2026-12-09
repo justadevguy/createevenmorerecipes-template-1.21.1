@@ -6670,5 +6670,16 @@
   "item.createevenmorerecipes.refining_reagent": "Refining Reagent",
   "item.createevenmorerecipes.refining_reagent.tooltip.summary": "Right-click a processing machine: chanced byproducts roll _x1.25_ as often for _20 minutes_. Never on a recipe that makes metal.",
   "item.createevenmorerecipes.prismatic_reagent": "Prismatic Reagent",
-  "item.createevenmorerecipes.prismatic_reagent.tooltip.summary": "Right-click a processing machine: chanced byproducts roll _x1.5_ as often for _30 minutes_. With a _Verdant Tuning Crystal_ the total still stops at _x1.5_. Never on a recipe that makes metal."
+  "item.createevenmorerecipes.prismatic_reagent.tooltip.summary": "Right-click a processing machine: chanced byproducts roll _x1.5_ as often for _30 minutes_. With a _Verdant Tuning Crystal_ the total still stops at _x1.5_. Never on a recipe that makes metal.",
+  "block.createevenmorerecipes.bronze_heat_sink": "Bronze Heat Sink",
+  "block.createevenmorerecipes.bronze_heat_sink.tooltip.summary": "Place it _touching a machine_ (any face) to raise that machine's _speed cap_ from x4 by _+0.25_. Only the best Heat Sink touching a machine counts.",
+  "block.createevenmorerecipes.cast_iron_heat_sink": "Cast Iron Heat Sink",
+  "block.createevenmorerecipes.cast_iron_heat_sink.tooltip.summary": "Place it _touching a machine_ to raise its _speed cap_ by _+0.5_. Only the best Heat Sink touching a machine counts.",
+  "block.createevenmorerecipes.steel_heat_sink": "Steel Heat Sink",
+  "block.createevenmorerecipes.steel_heat_sink.tooltip.summary": "Place it _touching a machine_ to raise its _speed cap_ by _+1_. Only the best Heat Sink touching a machine counts. Caps never go past _x6_.",
+  "block.createevenmorerecipes.overclock_governor": "Overclock Governor",
+  "block.createevenmorerecipes.overclock_governor.tooltip.summary": "Put it on a shaft: while it turns, every machine on its _kinetic network_ within _32 blocks_ gets _+1_ speed cap. One Governor per network counts; caps never go past _x6_.",
+  "block.createevenmorerecipes.overclock_governor.tooltip.condition1": "When it stops",
+  "block.createevenmorerecipes.overclock_governor.tooltip.behaviour1": "The lift fades within _20 seconds_ (also when the network is overstressed).",
+  "createevenmorerecipes.maintenance.governor.governed": "Governing %s machines (within %s blocks)"
 }

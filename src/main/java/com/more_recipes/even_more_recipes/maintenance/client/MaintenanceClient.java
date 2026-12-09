@@ -15,6 +15,7 @@ public final class MaintenanceClient {
     /** From the client mod constructor. */
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(MaintenanceClient::registerFluids);
+        com.more_recipes.even_more_recipes.maintenance.cap.client.CapRaisersClient.init(modEventBus);
     }
 
     private static void registerFluids(RegisterClientExtensionsEvent event) {

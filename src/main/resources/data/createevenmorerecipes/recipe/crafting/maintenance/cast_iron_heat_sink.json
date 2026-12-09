@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CSC",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_heat_sink"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_heat_sink"
+  }
+}

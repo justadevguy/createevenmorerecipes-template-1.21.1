@@ -817,6 +817,10 @@
     "createevenmorerecipes:compressed_coolant_jacket",
     "createevenmorerecipes:cutting_fluid_nozzle",
     "createevenmorerecipes:compressed_cutting_fluid_nozzle",
-    "createevenmorerecipes:overdrive_coil"
+    "createevenmorerecipes:overdrive_coil",
+    "createevenmorerecipes:bronze_heat_sink",
+    "createevenmorerecipes:cast_iron_heat_sink",
+    "createevenmorerecipes:steel_heat_sink",
+    "createevenmorerecipes:overclock_governor"
   ]
 }

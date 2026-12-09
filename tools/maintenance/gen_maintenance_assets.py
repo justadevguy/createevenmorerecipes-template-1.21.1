@@ -19,6 +19,8 @@ B4 Fuel Economy: items fuel_stabilizer (briquette), combustion_catalyst and blaz
 B5 Overdrive: items overdrive_charge, supercharged_overdrive_charge (cells); block overdrive_coil (cube_bottom_top,
 brass frame round a copper winding, redstone core; powered=true swaps to the _on textures with a violet core).
 B6 Byproduct Recovery: items sorting_reagent (grit pouch), refining_reagent and prismatic_reagent (vials).
+B7 Cap raisers: blocks bronze/cast_iron/steel_heat_sink (8 fin plates on a copper core, cutout) and overclock_governor
+(the Create encased shaft model with a dial on a steel casing side, per axis like the Kinetic Monitor).
 """
 
 import sys
@@ -481,6 +483,93 @@ def gen_byproduct():
         item_model(name)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B7 Cap raisers
+# ---------------------------------------------------------------------------------------------------------------------
+
+CAST_IRON = ramp("#1e1e22", "#33343a", "#4c4e56", "#686b75", "#8a8e98")
+SINK_METALS = (("bronze", BRONZE), ("cast_iron", CAST_IRON), ("steel", STEEL))
+
+
+def fin_face(r):
+    """The flat face of a fin plate: brushed metal with a copper ring where the core passes through."""
+    img = plate(r, False)
+    px = img.load()
+    for y in range(3, 13):
+        for x in range(3, 13):
+            if x in (3, 12) or y in (3, 12):
+                px[x, y] = pick(COPPER, 0.35)
+            elif 4 <= x <= 11 and 4 <= y <= 11:
+                px[x, y] = pick(COPPER, 0.75 - 0.35 * (x + y - 8) / 14)
+    return img
+
+
+def fin_side(r):
+    """Fin edges seen from the side: one bright row per fin (even rows), copper core in the gaps."""
+    img = new()
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if y % 2 == 0:
+                px[x, y] = pick(r, 0.85 - 0.5 * x / 15)
+            else:
+                px[x, y] = pick(COPPER, 0.3 - 0.15 * x / 15)
+    return img
+
+
+def heat_sink_model(metal):
+    tex = "%s:block/maintenance/" % MOD
+    faces_fin = {"up": {"texture": "#fin"}, "down": {"texture": "#fin"}}
+    elements = [{"from": [4, 0, 4], "to": [12, 16, 12], "faces": {
+        d: {"texture": "#core"} for d in ("north", "south", "east", "west")}}]
+    for y in range(0, 16, 2):
+        side = {"texture": "#side", "uv": [0, 15 - y, 16, 16 - y]}
+        elements.append({"from": [0, y, 0], "to": [16, y + 1, 16], "faces": dict(faces_fin, **{
+            d: dict(side) for d in ("north", "south", "east", "west")})})
+    write_json("models/block/%s_heat_sink.json" % metal, {
+        "render_type": "minecraft:cutout",
+        "textures": {"fin": tex + "%s_heat_sink_fin" % metal, "side": tex + "%s_heat_sink_side" % metal,
+                     "core": tex + "heat_sink_core", "particle": tex + "%s_heat_sink_fin" % metal},
+        "elements": elements})
+    write_json("models/item/%s_heat_sink.json" % metal, {"parent": "%s:block/%s_heat_sink" % (MOD, metal)})
+    write_json("blockstates/%s_heat_sink.json" % metal, {"variants": {"": {"model": "%s:block/%s_heat_sink" % (MOD, metal)}}})
+
+
+def governor_side():
+    """Steel casing with a governor dial: a brass bezel, a red needle past the end of the scale."""
+    from PIL import Image
+    img = Image.open(Path(__file__).resolve().parents[2] / "src/main/resources/assets" / MOD
+                     / "textures/block/steel_casing.png").convert("RGBA").crop((0, 0, 16, 16))
+    px = img.load()
+    for y in range(4, 12):
+        for x in range(4, 12):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d <= 4.2:
+                px[x, y] = pick(BRASS, 0.55) if d > 3.2 else pick(GLASS, 0.85 - 0.08 * d)
+    for x, y in ((5, 9), (5, 7), (6, 5), (8, 5), (10, 6)):
+        px[x, y] = pick(GUNMETAL, 0.2)
+    for x, y in ((8, 8), (9, 7), (10, 7)):
+        px[x, y] = (200, 40, 40, 255)
+    px[7, 8] = pick(GUNMETAL, 0.0)
+    return img
+
+
+def gen_cap_raisers():
+    for metal, r in SINK_METALS:
+        save(fin_face(r), "block/maintenance/%s_heat_sink_fin.png" % metal)
+        save(fin_side(r), "block/maintenance/%s_heat_sink_side.png" % metal)
+        heat_sink_model(metal)
+    save(plate(COPPER, False), "block/maintenance/heat_sink_core.png")
+    save(governor_side(), "block/maintenance/overclock_governor_side.png")
+    side = "%s:block/maintenance/overclock_governor_side" % MOD
+    write_json("models/block/overclock_governor.json", {"parent": "create:block/encased_shaft/block", "textures": {
+        "casing": side, "opening": "%s:block/steel_casing_opening" % MOD, "particle": side}})
+    write_json("models/item/overclock_governor.json", {"parent": "%s:block/overclock_governor" % MOD})
+    rot = {"x": {"x": 90, "y": 90}, "y": {}, "z": {"x": 90, "y": 180}}
+    write_json("blockstates/overclock_governor.json", {"variants": {
+        "axis=%s" % a: dict({"model": "%s:block/overclock_governor" % MOD, "uvlock": True}, **r) for a, r in rot.items()}})
+
+
 if __name__ == "__main__":
     gen_cooling()
     gen_damping()
@@ -488,3 +577,4 @@ if __name__ == "__main__":
     gen_fuel()
     gen_overdrive()
     gen_byproduct()
+    gen_cap_raisers()

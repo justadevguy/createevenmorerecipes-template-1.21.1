@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
+import com.more_recipes.even_more_recipes.maintenance.cap.CapRaisers;
 import com.more_recipes.even_more_recipes.maintenance.overdrive.OverdriveCoils;
 
 import net.minecraft.world.InteractionResult;
@@ -31,6 +32,7 @@ public final class Maintenance {
         MaintenanceItems.init();
         BuffAttachments.init();
         OverdriveCoils.init();
+        CapRaisers.init();
     }
 
     /** Called from the mod constructor: our own registers and game-bus listeners. */
@@ -50,6 +52,7 @@ public final class Maintenance {
         fluid(MaintenanceFluids.SULFURIZED_CUTTING_OIL, BuffGrades.SULFURIZED_CUTTING_OIL);
         fluid(MaintenanceFluids.SYNTHETIC_CUTTING_FLUID, BuffGrades.SYNTHETIC_CUTTING_FLUID);
         BuffAttachments.commonSetup();
+        CapRaisers.commonSetup();
     }
 
     private static void fluid(com.more_recipes.even_more_recipes.ore_processing.OreProcessing.Slurry slurry, BuffGrade grade) {
@@ -67,6 +70,7 @@ public final class Maintenance {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(BuffAttachments.tabItems());
         items.addAll(OverdriveCoils.tabItems());
+        items.addAll(CapRaisers.tabItems());
         items.addAll(MaintenanceItems.tabItems());
         return items;
     }
