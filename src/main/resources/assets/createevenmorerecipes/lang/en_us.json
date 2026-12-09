@@ -6647,5 +6647,11 @@
   "block.createevenmorerecipes.compressed_cutting_fluid_nozzle": "Compressed Cutting Fluid Nozzle",
   "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.summary": "A big nozzle block that sprays cutting fluid on _every machine touching it_.",
   "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.condition1": "When piped cutting fluid",
-  "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.behaviour1": "Holds _8,000 mB_ and serves up to _6 machines_. Spent Oil tank: _16,000 mB_."
+  "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.behaviour1": "Holds _8,000 mB_ and serves up to _6 machines_. Spent Oil tank: _16,000 mB_.",
+  "item.createevenmorerecipes.fuel_stabilizer": "Fuel Stabilizer",
+  "item.createevenmorerecipes.fuel_stabilizer.tooltip.summary": "Right-click a _heater_ (Blaze Burner, Coke Firebox, Hot Blast Stove, Vertical Boiler, Cooking Range, Combustion Engine, Pottery Kiln, Copper Kettle) so its fuel burns _x1.25_ longer for _10 minutes_. Mechanical Arms and funnels into a Coke Firebox can feed it too.",
+  "item.createevenmorerecipes.combustion_catalyst": "Combustion Catalyst",
+  "item.createevenmorerecipes.combustion_catalyst.tooltip.summary": "Right-click a heater: fuel burns _x1.5_ longer for _20 minutes_.",
+  "item.createevenmorerecipes.blazing_additive": "Blazing Additive",
+  "item.createevenmorerecipes.blazing_additive.tooltip.summary": "Right-click a heater: fuel burns _x2_ longer for _40 minutes_. With an _Ember Lining_ a Blaze Burner's fuel lasts up to _x4_."
 }

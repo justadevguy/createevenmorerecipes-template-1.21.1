@@ -105,6 +105,7 @@
     "MillstoneByproductMixin",
     "MillstoneLubricationMixin",
     "SawByproductMixin",
+    "BlazeBurnerAdditiveMixin",
     "SmartBlockEntityBuffMixin",
     "CrushingControllerByproductMixin",
     "MixerLubricationMixin",

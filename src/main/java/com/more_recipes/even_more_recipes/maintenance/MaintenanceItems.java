@@ -24,6 +24,11 @@ public final class MaintenanceItems {
     public static final DeferredItem<BuffItem> CORK_MOUNT = item(BuffGrades.CORK_MOUNT, false);
     public static final DeferredItem<BuffItem> SPRING_MOUNT = item(BuffGrades.SPRING_MOUNT, false);
 
+    // ---- B4 Fuel Economy -------------------------------------------------------------------------------------------
+    public static final DeferredItem<BuffItem> FUEL_STABILIZER = item(BuffGrades.FUEL_STABILIZER, false);
+    public static final DeferredItem<BuffItem> COMBUSTION_CATALYST = item(BuffGrades.COMBUSTION_CATALYST, false);
+    public static final DeferredItem<BuffItem> BLAZING_ADDITIVE = item(BuffGrades.BLAZING_ADDITIVE, true);
+
     private MaintenanceItems() {}
 
     private static DeferredItem<BuffItem> item(BuffGrade grade, boolean fireResistant) {

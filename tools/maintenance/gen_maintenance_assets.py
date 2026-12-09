@@ -15,6 +15,7 @@ B1 Cooling: items ice_pack, packed_ice_pack, blue_ice_pack (textures/item/mainte
 B2 Damping: items felt_pad, cork_mount, spring_mount.
 B3 Cutting Fluid: blocks cutting_fluid_nozzle (steel plate, sight-slot body, brass spout) and
 compressed_cutting_fluid_nozzle (cube_bottom_top, bronze with an amber window and a spout).
+B4 Fuel Economy: items fuel_stabilizer (briquette), combustion_catalyst and blazing_additive (vials).
 """
 
 import sys
@@ -310,7 +311,68 @@ def gen_cutting():
                "compressed_cutting_fluid_nozzle_top")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B4 Fuel Economy
+# ---------------------------------------------------------------------------------------------------------------------
+
+CHARCOAL = ramp("#1a1612", "#2c2620", "#45392e", "#5e4e3e", "#7a6650")
+TALLOW = ramp("#9c8a5a", "#c2b07a", "#ddd09a", "#eee4b8", "#faf4dc")
+SULFUR = ramp("#7a6a10", "#b09a1c", "#d8c232", "#ecdc5a", "#fbf2a0")
+BLAZE = ramp("#7a1e04", "#c4420c", "#f07a18", "#ffb43a", "#fff0a0")
+GLASS = ramp("#6d8f98", "#97b8c0", "#c8e2e8", "#eef9fb")
+
+
+def briquette():
+    """Fuel Stabilizer: a charcoal briquette wrapped in a tallow band."""
+    img = new()
+    px = img.load()
+    for y in range(4, 13):
+        for x in range(3, 13):
+            if (x, y) in ((3, 4), (12, 4), (3, 12), (12, 12)):
+                continue
+            t = 0.55 - 0.35 * (x - 3) / 9 + (0.2 if (x * 3 + y * 5) % 7 == 0 else 0)
+            px[x, y] = pick(CHARCOAL, t)
+    for x in range(3, 13):
+        for y in (7, 8, 9):
+            px[x, y] = pick(TALLOW, 0.75 - 0.4 * (x - 3) / 9 - (0.15 if y == 9 else 0))
+    for x, y in outline(img):
+        px[x, y] = pick(CHARCOAL, 0.0)
+    return img
+
+
+def vial(liquid, cork=LEATHER, glow=False):
+    """A stoppered glass vial: neck at the top, a round body holding the liquid."""
+    img = new()
+    px = img.load()
+    rect(px, 6, 1, 9, 2, pick(cork, 0.6))
+    px[6, 1] = pick(cork, 0.85)
+    rect(px, 6, 3, 9, 4, pick(GLASS, 0.5))
+    for y in range(5, 15):
+        for x in range(3, 13):
+            dx, dy = x - 7.5, y - 9.5
+            if dx * dx / 25 + dy * dy / 25 > 1.0:
+                continue
+            if y <= 6:
+                px[x, y] = pick(GLASS, 0.7)
+            else:
+                t = 0.85 - 0.5 * (x - 3) / 9 - 0.15 * (y - 7) / 7
+                px[x, y] = pick(liquid, t + (0.15 if glow and (x + y) % 4 == 0 else 0))
+    px[5, 8] = pick(GLASS, 1.0)
+    px[5, 9] = pick(GLASS, 0.9)
+    for x, y in outline(img):
+        px[x, y] = pick(GLASS, 0.0) if not glow else pick(liquid, 0.0)
+    return img
+
+
+def gen_fuel():
+    for name, img in (("fuel_stabilizer", briquette()), ("combustion_catalyst", vial(SULFUR)),
+                      ("blazing_additive", vial(BLAZE, cork=GUNMETAL, glow=True))):
+        save(img, "item/maintenance/%s.png" % name)
+        item_model(name)
+
+
 if __name__ == "__main__":
     gen_cooling()
     gen_damping()
     gen_cutting()
+    gen_fuel()

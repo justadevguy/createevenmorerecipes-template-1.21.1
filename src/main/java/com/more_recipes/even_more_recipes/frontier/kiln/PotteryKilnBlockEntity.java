@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.kiln;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +54,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * input or fuel no recipe or fuel table can use any more may be taken back); fluids from every side (fill the fuel
  * tank, drain the output tank).
  */
-public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, BellowsTarget {
+public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, BellowsTarget, BuffHeater {
 
     public static final int RUNS = 8;
     public static final int COMPRESSED_RUNS = 32;
@@ -311,7 +313,7 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
             dirty = false;
             sendData();
         }
-        if (burnTime > 0)
+        if (burnTime > 0 && MachineBuffs.burnStep(this)) // Maintenance Fuel Economy
             burnTime--;
         if (inputsChanged) {
             inputsChanged = false;

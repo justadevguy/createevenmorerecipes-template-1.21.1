@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.foundry.firebox;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
@@ -49,7 +51,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * Stove with strength of at least {@value #MIN_BLAST_STRENGTH} arrived within {@link Temperature#AIR_TIMEOUT} ticks.
  * Without it a Superheated demand stays KINDLED and burns nothing (the goggles say a hot blast is needed).
  */
-public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, HotBlastTarget {
+public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, HotBlastTarget, BuffHeater {
 
     public static final int UNITS_PER_COKE = 2400;
     public static final int SEETHING_RATE = 8;
@@ -197,7 +199,7 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
                     fuelUnits = Math.round(units / draft.fuel());
                 }
             }
-            fuelUnits = Math.max(0, fuelUnits - rate);
+            fuelUnits = Math.max(0, fuelUnits - MachineBuffs.burnScale(this, rate)); // Maintenance Fuel Economy
             if (syncCooldown-- <= 0) {
                 syncCooldown = SYNC_INTERVAL - 1;
                 changed = true;
@@ -338,6 +340,15 @@ public class CokeFireboxBlockEntity extends SmartBlockEntity implements IHaveGog
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            // Maintenance: a Fuel Economy additive fed in by a funnel is applied, one at a time, not stored.
+            if (stack.getItem() instanceof com.more_recipes.even_more_recipes.maintenance.BuffItem additive
+                && additive.grade().channel() == com.more_recipes.even_more_recipes.maintenance.BuffChannel.FUEL) {
+                if (!MachineBuffs.canApply(CokeFireboxBlockEntity.this, additive.grade()))
+                    return stack;
+                if (!simulate)
+                    MachineBuffs.apply(CokeFireboxBlockEntity.this, additive.grade(), additive.grade().ticks());
+                return stack.copyWithCount(stack.getCount() - 1);
+            }
             return inventory.insertItem(slot, stack, simulate);
         }
 
