@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "DT "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "D": {
+      "item": "create:item_drain"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dip_tank"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:jungle_stairs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:varnish",
+      "amount": 40
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:varnished_jungle_stairs"
+    }
+  ],
+  "processing_time": 40
+}

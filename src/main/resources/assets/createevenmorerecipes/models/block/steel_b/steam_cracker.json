@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/steel_b/steam_cracker_side",
+    "top": "createevenmorerecipes:block/steel_b/steam_cracker_top",
+    "bottom": "createevenmorerecipes:block/steel_b/steam_cracker_bottom",
+    "particle": "createevenmorerecipes:block/steel_b/steam_cracker_side"
+  }
+}

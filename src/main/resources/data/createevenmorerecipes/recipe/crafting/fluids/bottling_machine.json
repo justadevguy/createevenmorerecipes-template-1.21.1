@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "create:spout"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "item": "create:depot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bottling_machine"
+  }
+}

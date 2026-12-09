@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:varnished_crimson_planks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:varnished_crimson_slab"
+  }
+}

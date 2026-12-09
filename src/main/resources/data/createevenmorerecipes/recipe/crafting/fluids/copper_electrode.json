@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "R"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:copper_electrode"
+  }
+}

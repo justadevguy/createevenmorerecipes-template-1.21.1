@@ -177,6 +177,12 @@ def build():
     add(Salvage("minecraft:powered_rail", {GOLD: nuggets(6) / 6, STICK: Fraction(1, 6), "minecraft:redstone": Fraction(1, 6)}, time=40))
     add(Salvage("minecraft:detector_rail", {IRON: nuggets(6) / 6, "minecraft:redstone": Fraction(1, 6)}, time=40))
     add(Salvage("minecraft:activator_rail", {IRON: nuggets(6) / 6, STICK: Fraction(2, 6)}, time=40))
+    # Fluid Expansion F8a: what a corroded copper pipe / tank leaves behind. Not priced by part_costs (they are not
+    # crafted): a pipe is about 2.25 copper nuggets of a Fluid Pipe, a tank plate one ingot's 9; the Salvager gives back
+    # a little less (floor of 75%), and a repaired block never costs more than it returns.
+    for item, nugs, time in (("corroded_pipe", Fraction(9, 4), 60), ("corroded_tank_plate", Fraction(9), 80)):
+        sv = Salvage("createevenmorerecipes:" + item, {"create:copper_nugget": nugs}, time=time)
+        recipes.append((sv, dict(sv.cost)))
     return recipes
 
 

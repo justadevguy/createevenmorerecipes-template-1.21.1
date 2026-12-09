@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/fluids_decor/rubber_flooring_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/fluids_decor/rubber_flooring"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/fluids_decor/rubber_flooring_slab_top"
+    }
+  }
+}

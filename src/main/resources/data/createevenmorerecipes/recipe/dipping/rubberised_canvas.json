@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:latex",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubberised_canvas"
+    }
+  ],
+  "processing_time": 40
+}

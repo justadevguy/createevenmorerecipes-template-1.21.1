@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sulfuric_acid_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.sulfuric.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.sulfuric.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sulfuric_acid_bucket",
+              "createevenmorerecipes:sulfuric_acid"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

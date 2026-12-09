@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:glass_melting",
+  "heat_requirement": "heated",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    },
+    {
+      "item": "createevenmorerecipes:soda_ash"
+    },
+    {
+      "item": "createevenmorerecipes:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_glass",
+      "amount": 250
+    }
+  ]
+}

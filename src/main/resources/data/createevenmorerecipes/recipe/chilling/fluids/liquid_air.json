@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "cold": "frozen",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:compressed_air",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_air",
+      "amount": 100
+    }
+  ],
+  "processing_time": 200
+}

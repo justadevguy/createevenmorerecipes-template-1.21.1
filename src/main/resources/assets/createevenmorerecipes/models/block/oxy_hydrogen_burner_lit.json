@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_side_lit",
+    "down": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_bottom",
+    "up": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_top_lit",
+    "north": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_side_lit",
+    "south": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_side_lit",
+    "east": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_side_lit",
+    "west": "createevenmorerecipes:block/fluid_expansion/oxy_hydrogen_burner_side_lit"
+  }
+}

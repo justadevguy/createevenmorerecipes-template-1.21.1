@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sour_crude",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sour_crude",
+      "amount": 900
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 100
+    }
+  ],
+  "processing_time": 100
+}

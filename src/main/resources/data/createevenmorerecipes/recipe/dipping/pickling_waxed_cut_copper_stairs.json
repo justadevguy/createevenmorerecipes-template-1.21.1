@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:waxed_cut_copper_stairs"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:pickling_acids",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cut_copper_stairs"
+    }
+  ],
+  "processing_time": 40
+}

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class Chillers {
 
-    public static final WorkshopRecipeType CHILLING = WorkshopRecipeType.create("chilling", ChillingRecipe::new);
+    public static final WorkshopRecipeType CHILLING = WorkshopRecipeType.create("chilling", ChillingRecipe.Serializer::new);
 
     public static final Machine<ChillerBlock, ChillerBlockEntity> CHILLER = WorkshopMachines.register("cryo_chiller",
         ChillerBlock::new,

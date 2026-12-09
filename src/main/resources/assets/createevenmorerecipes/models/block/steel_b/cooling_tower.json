@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/steel_b/cooling_tower_side",
+    "top": "createevenmorerecipes:block/steel_b/cooling_tower_top",
+    "bottom": "createevenmorerecipes:block/steel_b/cooling_tower_bottom",
+    "particle": "createevenmorerecipes:block/steel_b/cooling_tower_side"
+  }
+}

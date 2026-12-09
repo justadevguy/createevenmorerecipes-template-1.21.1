@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethylene",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polyethylene_pellets",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "cold": "cryogenic",
+  "levels": [
+    2,
+    6
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coal_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:crude_hydrogen",
+      "amount": 300
+    }
+  ],
+  "processing_time": 200
+}

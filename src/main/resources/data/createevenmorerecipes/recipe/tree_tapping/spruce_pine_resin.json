@@ -1,0 +1,8 @@
+{
+  "type": "createevenmorerecipes:tree_tapping",
+  "log": "#minecraft:spruce_logs",
+  "result": {
+    "id": "createevenmorerecipes:pine_resin",
+    "amount": 25
+  }
+}

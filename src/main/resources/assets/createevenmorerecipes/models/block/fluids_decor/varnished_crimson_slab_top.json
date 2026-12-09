@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids_decor/varnished_crimson_planks",
+    "top": "createevenmorerecipes:block/fluids_decor/varnished_crimson_planks",
+    "side": "createevenmorerecipes:block/fluids_decor/varnished_crimson_planks"
+  }
+}

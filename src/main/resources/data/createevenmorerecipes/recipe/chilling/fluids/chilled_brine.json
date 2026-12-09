@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "cold": "chilled",
+  "ingredients": [
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brine",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chilled_brine",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 200
+}

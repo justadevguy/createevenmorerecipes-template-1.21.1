@@ -226,7 +226,8 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
             if (burnTime > 0) {
                 nowRunning = true;
                 nowDistilled = isDistilledWater(water.getFluid());
-                water.drain(WATER_USE, IFluidHandler.FluidAction.EXECUTE);
+                water.drain(com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.kettleWaterUse(level, worldPosition, WATER_USE),
+                    IFluidHandler.FluidAction.EXECUTE);
                 burnTime = Math.max(0, burnTime - boost / MachineBuffs.burnFactor(this)); // Maintenance Fuel Economy
             }
         }
@@ -356,6 +357,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
         if (boost > 1f)
             tooltip.add(line(Component.translatable("createevenmorerecipes.kettle.bellows",
                 Component.literal("x" + trim(boost)).withStyle(ChatFormatting.GOLD)), ChatFormatting.GRAY));
+        com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.addGoggleLine(tooltip, level, worldPosition, "kettle");
         float waterSeconds = water.getFluidAmount() / (float) WATER_USE / 20f;
         tooltip.add(line(Component.translatable("createevenmorerecipes.kettle.water",
             Component.literal(water.getFluidAmount() + " / " + WATER_CAPACITY + " mB").withStyle(ChatFormatting.AQUA),

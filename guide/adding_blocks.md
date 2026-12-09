@@ -33,6 +33,22 @@ All paths start at `src/main/resources/` unless they're Java files.
 > **Watch the folder names.** These must be exact: `blockstates` (plural), `loot_table` (singular),
 > `loot_table/blocks` (plural), `tags/block` (singular).
 
+Every block needs a blockstate, models, a loot table, a lang entry, and an entry in
+`data/minecraft/tags/block/mineable/*.json`. Then run `python3 tools/check_assets.py`
+and `python3 tools/check_gated_tags.py`.
+
+---
+
+# Rendering gotchas (this mod)
+
+These are the mistakes that show up only in game or in the client log:
+
+- Textures with transparent pixels need `"render_type": "minecraft:cutout"` (or `cutout_mipped`) in the block model JSON, or the gaps render black.
+- A baked-model wrapper that merges several models must only return each sub-model's quads for render layers that model declares. Plain models return their quads for any layer, so see-through parts get drawn again in the solid layer as black. `TieredPipeAttachmentModel.getQuads` shows the fix.
+- `display` transforms (`rotation`, `translation`, `scale`) in model JSON must be 3-element arrays; a 2-element one only fails in the client log (`check_assets.py` and the build miss it).
+- Blockstate variant keys use the property's real name, not the field name: a `HORIZONTAL_AXIS` is `axis`, a `FACING` is `facing`. A wrong key silently matches nothing (the block renders as the missing model) and again only the client log says so.
+- Most compressed models are child JSONs that `parent` Create's model and override its texture keys (`#0`, `#1`, ...). Textures are recoloured placeholders of Create's.
+
 ---
 
 # Step 1: Textures

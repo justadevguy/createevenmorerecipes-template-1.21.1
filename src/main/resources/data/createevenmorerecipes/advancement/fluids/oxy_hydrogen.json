@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:oxy_hydrogen_burner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.oxy_hydrogen.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.oxy_hydrogen.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/cryogenic",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:fluids_oxy_hydrogen",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

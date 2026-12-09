@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "create:fluid_pipe"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:argon_lamp"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:red_poured_concrete"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:red_poured_concrete_stairs"
+  }
+}

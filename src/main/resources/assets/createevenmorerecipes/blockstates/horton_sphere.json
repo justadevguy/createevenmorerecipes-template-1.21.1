@@ -1,0 +1,220 @@
+{
+  "variants": {
+    "column=single,facing=north,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_single"
+    },
+    "column=single,facing=east,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_single"
+    },
+    "column=single,facing=south,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_single"
+    },
+    "column=single,facing=west,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_single"
+    },
+    "column=single,facing=north,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_bottom"
+    },
+    "column=single,facing=east,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_bottom"
+    },
+    "column=single,facing=south,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_bottom"
+    },
+    "column=single,facing=west,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_bottom"
+    },
+    "column=single,facing=north,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_middle"
+    },
+    "column=single,facing=east,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_middle"
+    },
+    "column=single,facing=south,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_middle"
+    },
+    "column=single,facing=west,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_middle"
+    },
+    "column=single,facing=north,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_top"
+    },
+    "column=single,facing=east,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_top"
+    },
+    "column=single,facing=south,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_top"
+    },
+    "column=single,facing=west,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_single_top"
+    },
+    "column=corner,facing=north,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_single"
+    },
+    "column=corner,facing=east,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_single",
+      "y": 90
+    },
+    "column=corner,facing=south,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_single",
+      "y": 180
+    },
+    "column=corner,facing=west,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_single",
+      "y": 270
+    },
+    "column=corner,facing=north,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_bottom"
+    },
+    "column=corner,facing=east,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_bottom",
+      "y": 90
+    },
+    "column=corner,facing=south,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_bottom",
+      "y": 180
+    },
+    "column=corner,facing=west,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_bottom",
+      "y": 270
+    },
+    "column=corner,facing=north,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_middle"
+    },
+    "column=corner,facing=east,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_middle",
+      "y": 90
+    },
+    "column=corner,facing=south,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_middle",
+      "y": 180
+    },
+    "column=corner,facing=west,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_middle",
+      "y": 270
+    },
+    "column=corner,facing=north,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_top"
+    },
+    "column=corner,facing=east,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_top",
+      "y": 90
+    },
+    "column=corner,facing=south,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_top",
+      "y": 180
+    },
+    "column=corner,facing=west,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_corner_top",
+      "y": 270
+    },
+    "column=edge,facing=north,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_single"
+    },
+    "column=edge,facing=east,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_single",
+      "y": 90
+    },
+    "column=edge,facing=south,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_single",
+      "y": 180
+    },
+    "column=edge,facing=west,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_single",
+      "y": 270
+    },
+    "column=edge,facing=north,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_bottom"
+    },
+    "column=edge,facing=east,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_bottom",
+      "y": 90
+    },
+    "column=edge,facing=south,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_bottom",
+      "y": 180
+    },
+    "column=edge,facing=west,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_bottom",
+      "y": 270
+    },
+    "column=edge,facing=north,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_middle"
+    },
+    "column=edge,facing=east,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_middle",
+      "y": 90
+    },
+    "column=edge,facing=south,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_middle",
+      "y": 180
+    },
+    "column=edge,facing=west,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_middle",
+      "y": 270
+    },
+    "column=edge,facing=north,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_top"
+    },
+    "column=edge,facing=east,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_top",
+      "y": 90
+    },
+    "column=edge,facing=south,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_top",
+      "y": 180
+    },
+    "column=edge,facing=west,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_edge_top",
+      "y": 270
+    },
+    "column=center,facing=north,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_single"
+    },
+    "column=center,facing=east,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_single"
+    },
+    "column=center,facing=south,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_single"
+    },
+    "column=center,facing=west,part=single": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_single"
+    },
+    "column=center,facing=north,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_bottom"
+    },
+    "column=center,facing=east,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_bottom"
+    },
+    "column=center,facing=south,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_bottom"
+    },
+    "column=center,facing=west,part=bottom": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_bottom"
+    },
+    "column=center,facing=north,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_middle"
+    },
+    "column=center,facing=east,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_middle"
+    },
+    "column=center,facing=south,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_middle"
+    },
+    "column=center,facing=west,part=middle": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_middle"
+    },
+    "column=center,facing=north,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_top"
+    },
+    "column=center,facing=east,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_top"
+    },
+    "column=center,facing=south,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_top"
+    },
+    "column=center,facing=west,part=top": {
+      "model": "createevenmorerecipes:block/fluids/horton_center_top"
+    }
+  }
+}

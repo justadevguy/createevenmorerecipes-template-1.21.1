@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.quartz.boost;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.freezing.Freezing;
 import com.more_recipes.even_more_recipes.growing.Growing;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
@@ -16,12 +17,13 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Quartz fan boosters: a block of {@link #FREEZING} (Frost Quartz Block) touching a catalyst of a Bulk Freezing segment,
  * or of {@link #GROWING} (Verdant Quartz Block) touching one of a Bulk Growing segment, adds +1 to that segment's
  * processing multiplier (on top of the Fan Extension's; Growing's half rule applies to the total). One booster or
- * several: +1 at most per segment.
+ * several: +1 at most per segment. A Cold Plate at CRYOGENIC also counts as a Freezing booster ({@link #isBooster}).
  * <p>
  * The work is done once per {@code AirCurrent.rebuild} ({@code AirCurrentBoosterMixin}): {@link #scan} samples the
  * current's segment type at every whole offset and marks the offsets of boosted segments. Each tick the mixin only
@@ -108,11 +110,19 @@ public final class FanBoosters {
                 continue;
             for (Direction face : Direction.values()) {
                 BlockPos side = pos.relative(face);
-                if (level.isLoaded(side) && level.getBlockState(side).is(booster))
+                if (level.isLoaded(side) && isBooster(level.getBlockState(side), booster))
                     return true;
             }
         }
         return false;
+    }
+
+    /**
+     * A block of the booster tag, or (Freezing only) a Cold Plate at CRYOGENIC: Liquid Nitrogen in a plate doubles
+     * Bulk Freezing like a Frost Quartz Block (Fluid Expansion F8b). Not stacked: +1 at most per segment.
+     */
+    public static boolean isBooster(BlockState state, TagKey<Block> booster) {
+        return state.is(booster) || (booster == FREEZING && ColdLevel.of(state) == ColdLevel.CRYOGENIC);
     }
 
     /** Before an entity at {@code offset} blocks from the source is processed. */

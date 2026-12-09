@@ -1,6 +1,7 @@
 {
   "values": [
     "create:blaze_burner",
-    "createevenmorerecipes:extreme_blaze_burner"
+    "createevenmorerecipes:extreme_blaze_burner",
+    "createevenmorerecipes:oxy_hydrogen_burner"
   ]
 }

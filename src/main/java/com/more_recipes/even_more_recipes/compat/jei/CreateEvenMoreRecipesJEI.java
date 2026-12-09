@@ -101,6 +101,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .catalystStack(() -> namedFan("fan_melting"))
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .doubleItemIcon(AllItems.PROPELLER.get(), AllBlocks.BLAZE_BURNER.get())
             .emptyBackground(178, 72)
             .build(id("fan_melting"), info -> new FanBurnerCategory<>(info,
@@ -112,6 +113,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .addTypedRecipes(BulkRecipeTypes.FLUXING)
             .catalystStack(() -> namedFan("fan_fluxing"))
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .doubleItemIcon(AllItems.PROPELLER.get(), CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER.get())
             .emptyBackground(178, 72)
             .build(id("fan_fluxing"), info -> new FanBurnerCategory<>(info,
@@ -142,6 +144,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .catalyst(Autoclaves.COMPRESSED_AUTOCLAVE::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)
             .catalyst(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.oxyburner.OxyBurners.OXY_BURNER::get)
             .itemIcon(Autoclaves.AUTOCLAVE.get())
             .emptyBackground(178, 103)
             .build(id("autoclaving"), AutoclavingCategory::new));
@@ -177,6 +180,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         MillworksJEI.addCategories(categories);
         // Quartz update
         QuartzJEI.addCategories(categories);
+        // Fluid Expansion
+        // Fluid Expansion update
+        FluidExpansionJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -188,6 +194,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         ThermalInfo.register(registration);
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
+        FluidExpansionJEI.register(registration);
         FoundryInfo.register(registration);
         SmartPumpInfo.register(registration);
         InfrastructureInfo.register(registration);
@@ -215,6 +222,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FabricationJEI.registerCatalysts(registration);
         HardwareJEI.registerCatalysts(registration);
         QuartzJEI.registerCatalysts(registration);
+        FluidExpansionJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());

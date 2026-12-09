@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/lu_z",
+  "textures": {
+    "0": "createevenmorerecipes:block/pvc_fluid_pipe/pipes_connected",
+    "particle": "createevenmorerecipes:block/pvc_fluid_pipe/pipes"
+  }
+}

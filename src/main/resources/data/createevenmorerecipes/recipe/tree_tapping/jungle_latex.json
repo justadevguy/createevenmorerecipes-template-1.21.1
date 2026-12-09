@@ -1,0 +1,8 @@
+{
+  "type": "createevenmorerecipes:tree_tapping",
+  "log": "#minecraft:jungle_logs",
+  "result": {
+    "id": "createevenmorerecipes:latex",
+    "amount": 25
+  }
+}

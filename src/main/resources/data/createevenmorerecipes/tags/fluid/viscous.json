@@ -1,0 +1,32 @@
+{
+  "values": [
+    "createevenmorerecipes:tar",
+    "createevenmorerecipes:flowing_tar",
+    "createevenmorerecipes:crude_oil",
+    "createevenmorerecipes:flowing_crude_oil",
+    "createevenmorerecipes:sour_crude",
+    "createevenmorerecipes:flowing_sour_crude",
+    "createevenmorerecipes:shale_oil",
+    "createevenmorerecipes:flowing_shale_oil",
+    "createevenmorerecipes:bio_crude",
+    "createevenmorerecipes:flowing_bio_crude",
+    "createevenmorerecipes:bitumen",
+    "createevenmorerecipes:flowing_bitumen",
+    "createevenmorerecipes:drilling_mud",
+    "createevenmorerecipes:flowing_drilling_mud",
+    "createevenmorerecipes:coal_tar",
+    "createevenmorerecipes:flowing_coal_tar",
+    "createevenmorerecipes:pine_resin",
+    "createevenmorerecipes:flowing_pine_resin",
+    "createevenmorerecipes:latex",
+    "createevenmorerecipes:flowing_latex",
+    "createevenmorerecipes:maple_syrup",
+    "createevenmorerecipes:flowing_maple_syrup",
+    "createevenmorerecipes:molten_glass",
+    "createevenmorerecipes:flowing_molten_glass",
+    "createevenmorerecipes:molten_slag",
+    "createevenmorerecipes:flowing_molten_slag",
+    "createevenmorerecipes:liquid_concrete",
+    "createevenmorerecipes:flowing_liquid_concrete"
+  ]
+}

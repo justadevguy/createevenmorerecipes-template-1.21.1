@@ -11,6 +11,24 @@
     "createevenmorerecipes:fuel_gas",
     "createevenmorerecipes:glycerin",
     "createevenmorerecipes:coke_oven_gas",
-    "createevenmorerecipes:red_vapor"
+    "createevenmorerecipes:red_vapor",
+    "createevenmorerecipes:petroleum_gas",
+    "createevenmorerecipes:ethylene",
+    "createevenmorerecipes:propylene",
+    "createevenmorerecipes:chlorine",
+    "createevenmorerecipes:crude_hydrogen",
+    "createevenmorerecipes:dry_hydrogen",
+    "createevenmorerecipes:oxygen",
+    "createevenmorerecipes:compressed_air",
+    "createevenmorerecipes:nitrogen",
+    "createevenmorerecipes:argon",
+    "createevenmorerecipes:carbon_dioxide",
+    "createevenmorerecipes:ammonia",
+    "createevenmorerecipes:hydrogen_sulfide",
+    "createevenmorerecipes:sulfur_dioxide",
+    "createevenmorerecipes:wood_gas",
+    "createevenmorerecipes:coal_gas",
+    "createevenmorerecipes:benzene",
+    "createevenmorerecipes:methanol"
   ]
 }

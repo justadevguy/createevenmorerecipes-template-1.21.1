@@ -69,7 +69,7 @@ public record BoilerReport(@Nullable FluidTier tier, Block tank, int tankSize, i
         boolean passive = boiler.isPassive(size);
 
         float efficiency = engines == 0 ? 0 : Math.max(0, Math.min(1, boiler.getEngineEfficiency(size)));
-        Block engine = tier == null ? AllBlocks.STEAM_ENGINE.get() : FluidSet.of(tier).engine.get();
+        Block engine = tier == null ? AllBlocks.STEAM_ENGINE.get() : FluidSet.of(tier).engineBlock();
         double stress = efficiency * 16 * engines * BlockStressValues.getCapacity(engine);
 
         Limit limit;

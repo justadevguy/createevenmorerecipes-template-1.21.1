@@ -34,6 +34,7 @@ public class ChillingCategory extends CreateRecipeCategory<ChillingRecipe> {
             .addTypedRecipes(Chillers.CHILLING)
             .catalyst(Chillers.CHILLER.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.COMPRESSED_CHILLER.block()::get)
+            .catalyst(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE::get)
             .itemIcon(Chillers.CHILLER.block().get())
             .emptyBackground(178, 72)
             .build(ChillerJEI.id("chilling"), ChillingCategory::new);
@@ -72,6 +73,13 @@ public class ChillingCategory extends CreateRecipeCategory<ChillingRecipe> {
     protected void draw(ChillingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
         AllGuiTextures.JEI_ARROW.render(graphics, 52, 33);
         AllGuiTextures.JEI_ARROW.render(graphics, 90, 33);
+        if (recipe.cold() != com.more_recipes.even_more_recipes.fluids.cold.ColdLevel.NONE) {
+            GuiGameElement.of(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE_ITEM.get()).at(4, 52).render(graphics);
+            graphics.drawString(net.minecraft.client.Minecraft.getInstance().font,
+                net.minecraft.network.chat.Component.translatable("createevenmorerecipes.recipe.chilling.cold",
+                    net.minecraft.network.chat.Component.translatable("createevenmorerecipes.cold." + recipe.cold().key())),
+                24, 56, 0x3A8FD6, false);
+        }
         GuiGameElement.of(Chillers.CHILLER.block().get().asItem())
             .scale(1.6)
             .at(66, 6)

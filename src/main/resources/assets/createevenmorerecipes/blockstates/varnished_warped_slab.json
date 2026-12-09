@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/fluids_decor/varnished_warped_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/fluids_decor/varnished_warped_planks"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/fluids_decor/varnished_warped_slab_top"
+    }
+  }
+}

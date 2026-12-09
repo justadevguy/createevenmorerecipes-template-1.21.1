@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "create:limestone"
+    },
+    {
+      "item": "create:limestone"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cement",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

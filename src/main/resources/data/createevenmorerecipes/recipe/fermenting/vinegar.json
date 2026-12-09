@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "processing_time": 2400,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cider",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vinegar",
+      "amount": 1000
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "tag": "minecraft:logs_that_burn"
+  },
+  "result": {
+    "id": "createevenmorerecipes:wood_ash"
+  },
+  "cookingtime": 600,
+  "experience": 0.0
+}

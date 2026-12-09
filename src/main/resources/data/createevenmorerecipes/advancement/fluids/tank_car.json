@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rail_tank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.tank_car.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.tank_car.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/black_gold",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rail_tank",
+              "createevenmorerecipes:compressed_rail_tank"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

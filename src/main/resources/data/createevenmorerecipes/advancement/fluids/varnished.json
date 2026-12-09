@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:varnished_oak_planks"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.varnished.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.varnished.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/rubber",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:varnished_oak_planks",
+              "createevenmorerecipes:varnished_spruce_planks",
+              "createevenmorerecipes:varnished_birch_planks",
+              "createevenmorerecipes:varnished_jungle_planks",
+              "createevenmorerecipes:varnished_acacia_planks",
+              "createevenmorerecipes:varnished_dark_oak_planks",
+              "createevenmorerecipes:varnished_mangrove_planks",
+              "createevenmorerecipes:varnished_cherry_planks",
+              "createevenmorerecipes:varnished_crimson_planks",
+              "createevenmorerecipes:varnished_warped_planks",
+              "createevenmorerecipes:varnished_bamboo_planks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

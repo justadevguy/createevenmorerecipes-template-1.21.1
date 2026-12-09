@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.fluids.cold.ColdDemander;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -17,6 +19,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -52,6 +55,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * does ({@link AutoclaveHeat}). A recipe whose heat isn't met never makes progress or consumes; among the recipes the
  * input matches, the hottest one the heat satisfies is run (ultra, superheated, heated, none).
  * <p>
+ * <b>Cold.</b> A recipe may need a Cold Plate ({@link ColdLevel}) instead of heat: the best plate on the 4 horizontal sides
+ * and below is scanned with the heat, and the column is a {@link ColdDemander} so the plate drains only while there is work.
+ * <p>
  * <b>Speed.</b> Progress per tick is {@link #baseSpeed()} x reflux x (1 + level bonus). Reflux is
  * {@value #REFLUX_PER_LEVEL} per spare level (levels above the recipe's top fraction), at most
  * {@value #MAX_REFLUX_LEVELS} levels; the level bonus is the sum of the levels' {@link DistillationLevel#speedBonus()}
@@ -67,7 +73,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * and the protected constructor are for a compressed subclass.
  */
 public class DistillationColumnBlockEntity extends SmartBlockEntity
-    implements IHaveGoggleInformation, com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander {
+    implements IHaveGoggleInformation, com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander,
+    ColdDemander {
 
     public static final int TANK_CAPACITY = 4000;
     public static final int OUTPUT_SLOTS = 9;
@@ -99,6 +106,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     /** The level block entities found by the last scan, level 1 first (server only). */
     private final List<DistillationLevel> tower = new ArrayList<>();
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
+    /** The best Cold Plate on the 4 horizontal sides and below, cached with the heat scan. */
+    private ColdLevel cold = ColdLevel.NONE;
     /** The active recipe's id (synced, so goggles can name it on the client). */
     private @Nullable ResourceLocation recipeId;
     private @Nullable DistillingRecipe recipe;
@@ -176,6 +185,17 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         return heat;
     }
 
+    /** The cold of the Cold Plates beside and below the column, as last scanned. */
+    public ColdLevel cold() {
+        return cold;
+    }
+
+    /** True if the active recipe waits for a Cold Plate rather than for heat. */
+    public boolean needsCold() {
+        DistillingRecipe active = activeRecipe();
+        return active != null && active.isCold();
+    }
+
     public int progressPercent() {
         DistillingRecipe active = activeRecipe();
         return active == null ? 0 : Math.min(100, (int) (progress * 100 / active.time()));
@@ -211,9 +231,18 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     @Override
     public com.simibubi.create.content.processing.recipe.HeatCondition heatDemand() {
         DistillingRecipe current = recipe;
-        if (current == null || stalled || current.ultra() || input.isEmpty())
+        if (current == null || stalled || current.ultra() || current.isCold() || input.isEmpty())
             return com.simibubi.create.content.processing.recipe.HeatCondition.NONE;
         return current.heat();
+    }
+
+    /** What a Cold Plate beside the column must supply: the active recipe's cold, so a plate drains only while there is work. */
+    @Override
+    public ColdLevel coldDemand() {
+        DistillingRecipe current = recipe;
+        if (current == null || stalled || input.isEmpty())
+            return ColdLevel.NONE;
+        return current.cold();
     }
 
     @Override
@@ -227,6 +256,13 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         AutoclaveHeat found = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
         if (!found.equals(heat)) {
             heat = found;
+            recheck = true;
+            markDirty();
+        }
+        ColdLevel foundCold = ColdLevel.around(level, worldPosition,
+            Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN);
+        if (foundCold != cold) {
+            cold = foundCold;
             recheck = true;
             markDirty();
         }
@@ -302,7 +338,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             setFlags(false, false, false);
             return;
         }
-        if (!current.heatSatisfied(heat)) {
+        if (!current.conditionsSatisfied(heat, cold)) {
             setFlags(false, false, true);
             return;
         }
@@ -364,8 +400,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     }
 
     /**
-     * The recipe the input tank satisfies: the hottest one whose heat is met (ultra, superheated, heated, none), or
-     * the first match if none is met (it then waits for heat). Searches again only after the input or the heat
+     * The recipe the input tank satisfies: the most demanding one whose heat or cold is met (ultra, superheated,
+     * heated, none; or the cold level), or the first match if none is met (it then waits for heat or cold). Searches again only after the input or the heat
      * changed, or once the current recipe no longer matches.
      */
     private @Nullable DistillingRecipe findRecipe() {
@@ -383,8 +419,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             DistillingRecipe candidate = holder.value();
             if (!candidate.matches(fluid))
                 continue;
-            boolean satisfied = candidate.heatSatisfied(heat);
-            if (found == null || (satisfied && (!foundSatisfied || candidate.heatRank() > found.value().heatRank()))) {
+            boolean satisfied = candidate.conditionsSatisfied(heat, cold);
+            if (found == null || (satisfied && (!foundSatisfied || candidate.rank() > found.value().rank()))) {
                 found = holder;
                 foundSatisfied = satisfied;
             }
@@ -515,6 +551,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         compound.putFloat("LevelBonus", levelBonus);
         compound.putInt("HeatLevel", heat.level().ordinal());
         compound.putBoolean("HeatUltra", heat.ultra());
+        compound.putInt("ColdLevel", cold.ordinal());
         if (recipeId != null)
             compound.putString("Recipe", recipeId.toString());
         compound.put("Input", input.writeToNBT(registries, new CompoundTag()));
@@ -534,6 +571,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         HeatLevel[] heatLevels = HeatLevel.values();
         heat = new AutoclaveHeat(heatLevels[Math.max(0, Math.min(heatLevels.length - 1, compound.getInt("HeatLevel")))],
             compound.getBoolean("HeatUltra"));
+        cold = ColdLevel.byOrdinal(compound.getInt("ColdLevel"));
         ResourceLocation id = compound.contains("Recipe") ? ResourceLocation.tryParse(compound.getString("Recipe")) : null;
         if (clientPacket) {
             recipeId = id;
@@ -581,7 +619,10 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             case RUNNING -> Component.translatable("createevenmorerecipes.distillation.running", progressPercent())
                 .withStyle(ChatFormatting.GREEN);
             case STALLED -> Component.translatable("createevenmorerecipes.distillation.stalled").withStyle(ChatFormatting.RED);
-            case NEEDS_HEAT -> Component.translatable("createevenmorerecipes.distillation.needs_heat",
+            case NEEDS_HEAT -> active != null && active.isCold()
+                ? Component.translatable("createevenmorerecipes.distillation.needs_cold",
+                    Component.translatable("createevenmorerecipes.cold." + active.cold().key())).withStyle(ChatFormatting.RED)
+                : Component.translatable("createevenmorerecipes.distillation.needs_heat",
                 active == null ? "" : active.ultra()
                     ? Component.translatable("createevenmorerecipes.autoclave.heat.ultra")
                     : CreateLang.translateDirect(active.getRequiredHeat().getTranslationKey()))
@@ -606,8 +647,12 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
                     .withStyle(ChatFormatting.GOLD)));
         }
 
-        tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.heat",
-            Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())).withStyle(ChatFormatting.GRAY)));
+        if (active != null && active.isCold())
+            tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.cold",
+                Component.translatable("createevenmorerecipes.cold." + cold.key())).withStyle(ChatFormatting.AQUA)));
+        else
+            tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.heat",
+                Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())).withStyle(ChatFormatting.GRAY)));
         tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.levels", levels,
             DistillingRecipe.MAX_LEVELS).withStyle(ChatFormatting.GRAY)));
 

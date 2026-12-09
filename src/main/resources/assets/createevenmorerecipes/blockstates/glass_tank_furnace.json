@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/cast_iron_b/glass_tank_furnace/block"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/cast_iron_b/glass_tank_furnace/block_lit"
+    }
+  }
+}

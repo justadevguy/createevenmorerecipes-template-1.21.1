@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "item": "create:mechanical_mixer"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:concrete_mixer"
+  }
+}

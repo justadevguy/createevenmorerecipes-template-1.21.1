@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "cold": "frozen",
+  "levels": [
+    1,
+    4,
+    6
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_air",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 700
+    },
+    {
+      "id": "createevenmorerecipes:argon",
+      "amount": 10
+    },
+    {
+      "id": "createevenmorerecipes:liquid_oxygen",
+      "amount": 200
+    }
+  ],
+  "processing_time": 200
+}

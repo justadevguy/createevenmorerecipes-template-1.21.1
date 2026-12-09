@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluid_expansion/parallel_electrolyzer"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluid_expansion/parallel_electrolyzer",
+      "y": 90
+    }
+  }
+}

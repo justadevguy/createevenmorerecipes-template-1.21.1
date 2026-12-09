@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:steam_cracking",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:petroleum_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethylene",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:propylene",
+      "amount": 200
+    }
+  ]
+}

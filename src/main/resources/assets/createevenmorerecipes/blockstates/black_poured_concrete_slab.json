@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/black_poured_concrete_slab"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/black_poured_concrete_slab_top"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/black_poured_concrete"
+    }
+  }
+}

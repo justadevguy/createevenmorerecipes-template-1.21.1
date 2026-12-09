@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/fluids_decor/varnished_cherry_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/fluids_decor/varnished_cherry_planks"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/fluids_decor/varnished_cherry_slab_top"
+    }
+  }
+}

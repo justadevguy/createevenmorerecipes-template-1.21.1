@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/oil/steel_pumpjack"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/oil/steel_pumpjack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/oil/steel_pumpjack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/oil/steel_pumpjack",
+      "y": 270
+    }
+  }
+}

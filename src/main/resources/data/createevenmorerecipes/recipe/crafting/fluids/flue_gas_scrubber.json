@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    " S ",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "F": {
+      "item": "create:fluid_tank"
+    },
+    "S": {
+      "item": "createevenmorerecipes:smokestack"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:flue_gas_scrubber"
+  }
+}

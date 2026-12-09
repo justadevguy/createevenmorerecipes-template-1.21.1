@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "createevenmorerecipes:rubber_flooring"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:rubber_flooring_slab"
+  }
+}

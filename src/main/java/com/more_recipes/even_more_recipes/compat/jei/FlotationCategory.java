@@ -42,7 +42,7 @@ public class FlotationCategory extends CreateRecipeCategory<FlotationRecipe> {
     }
 
     /** The ingredient entries with repeated ones merged into a count, in recipe order. */
-    static Map<Ingredient, Integer> merged(List<Ingredient> ingredients) {
+    public static Map<Ingredient, Integer> merged(List<Ingredient> ingredients) {
         Map<String, Ingredient> byKey = new LinkedHashMap<>();
         Map<Ingredient, Integer> counts = new LinkedHashMap<>();
         for (Ingredient ingredient : ingredients) {
