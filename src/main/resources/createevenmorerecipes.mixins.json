@@ -112,7 +112,8 @@
     "PressingBehaviourLubricationMixin",
     "SawLubricationMixin",
     "BlockBreakingMovementLubricationMixin",
-    "ContraptionLubricationMixin"
+    "ContraptionLubricationMixin",
+    "ContraptionBuffMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

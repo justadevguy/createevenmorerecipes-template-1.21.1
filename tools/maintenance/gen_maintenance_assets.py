@@ -22,6 +22,8 @@ B6 Byproduct Recovery: items sorting_reagent (grit pouch), refining_reagent and 
 B7 Cap raisers: blocks bronze/cast_iron/steel_heat_sink (8 fin plates on a copper core, cutout) and overclock_governor
 (the Create encased shaft model with a dial on a steel casing side, per axis like the Kinetic Monitor).
 B8a Tools: items maintenance_kit (toolbox) and maintenance_tablet (brass slate).
+B8b Service: blocks service_bay / compressed_service_bay (encased shaft, steel casing with three sight glasses,
+brass / bronze trim) and service_gauge (dial plate, facing like the Coolant Jacket, lamp lit when powered).
 """
 
 import sys
@@ -622,6 +624,76 @@ def gen_tools():
         save(img, "item/maintenance/%s.png" % name)
         item_model(name)
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B8b Service Bay and Service Gauge
+# ---------------------------------------------------------------------------------------------------------------------
+
+CUT = ramp("#5a4208", "#8a6a14", "#c09a2a", "#e6c254", "#f8e69a")
+
+
+def bay_side(trim):
+    """Steel casing with three sight glasses (oil, coolant, cutting fluid) above a vent strip; trim colours the rim."""
+    from PIL import Image
+    img = Image.open(Path(__file__).resolve().parents[2] / "src/main/resources/assets" / MOD
+                     / "textures/block/steel_casing.png").convert("RGBA").crop((0, 0, 16, 16))
+    px = img.load()
+    for i, liquid in enumerate((OIL, COOLANT, CUT)):
+        x0 = 3 + i * 4
+        for y in range(3, 10):
+            for x in range(x0, x0 + 3):
+                if y == 3 or y == 9:
+                    px[x, y] = pick(trim, 0.6)
+                else:
+                    px[x, y] = pick(liquid, 0.85 - 0.08 * (y - 4)) if y >= 5 else pick(GLASS, 0.8)
+    for x in range(3, 13):
+        px[x, 11] = pick(GUNMETAL, 0.1 if x % 2 else 0.35)
+        px[x, 12] = pick(trim, 0.45)
+    return img
+
+
+def gauge_face(lit):
+    """The Service Gauge's dial: brass plate, a round dial with a needle, a lamp in the corner."""
+    img = plate(BRASS, True)
+    px = img.load()
+    for y in range(3, 13):
+        for x in range(3, 13):
+            d = ((x - 7.5) ** 2 + (y - 8) ** 2) ** 0.5
+            if d <= 4.6:
+                px[x, y] = pick(GUNMETAL, 0.3) if d > 3.8 else pick(GLASS, 0.9 - 0.06 * d)
+    for x, y in ((6, 9), (7, 8), (8, 7), (9, 6)):
+        px[x, y] = (200, 40, 40, 255)
+    px[7, 8] = pick(GUNMETAL, 0.0)
+    for x, y in ((12, 2), (13, 2), (12, 3), (13, 3)):
+        px[x, y] = (255, 70, 60, 255) if lit else (90, 20, 20, 255)
+    return img
+
+
+def gen_service():
+    tex = "%s:block/maintenance/" % MOD
+    rot = {"x": {"x": 90, "y": 90}, "y": {}, "z": {"x": 90, "y": 180}}
+    for name, trim in (("service_bay", BRASS), ("compressed_service_bay", BRONZE)):
+        save(bay_side(trim), "block/maintenance/%s_side.png" % name)
+        write_json("models/block/%s.json" % name, {"parent": "create:block/encased_shaft/block", "textures": {
+            "casing": tex + name + "_side", "opening": "%s:block/steel_casing_opening" % MOD, "particle": tex + name + "_side"}})
+        write_json("models/item/%s.json" % name, {"parent": "%s:block/%s" % (MOD, name)})
+        write_json("blockstates/%s.json" % name, {"variants": {
+            "axis=%s" % a: dict({"model": "%s:block/%s" % (MOD, name), "uvlock": True}, **r) for a, r in rot.items()}})
+    for lit in (False, True):
+        suffix = "_on" if lit else ""
+        save(gauge_face(lit), "block/maintenance/service_gauge_face%s.png" % suffix)
+        write_json("models/block/service_gauge%s.json" % suffix, {
+            "textures": {"face": tex + "service_gauge_face" + suffix, "side": tex + "attachment_brass",
+                         "particle": tex + "attachment_brass"},
+            "elements": [{"from": [2, 0, 2], "to": [14, 3, 14], "faces": {
+                "up": {"texture": "#face"}, "down": {"texture": "#side"},
+                "north": {"texture": "#side", "uv": [2, 13, 14, 16]}, "south": {"texture": "#side", "uv": [2, 13, 14, 16]},
+                "east": {"texture": "#side", "uv": [2, 13, 14, 16]}, "west": {"texture": "#side", "uv": [2, 13, 14, 16]}}}]})
+    write_json("models/item/service_gauge.json", {"parent": "%s:block/service_gauge" % MOD,
+                                                  "display": oiler_item_display()})
+    write_json("blockstates/service_gauge.json", {"variants": {
+        "facing=%s,powered=%s" % (f, str(p).lower()): dict({"model": "%s:block/service_gauge%s" % (MOD, "_on" if p else "")}, **r)
+        for f, r in FACING_ROT.items() for p in (False, True)}})
+
 
 if __name__ == "__main__":
     gen_cooling()
@@ -632,3 +704,4 @@ if __name__ == "__main__":
     gen_byproduct()
     gen_cap_raisers()
     gen_tools()
+    gen_service()

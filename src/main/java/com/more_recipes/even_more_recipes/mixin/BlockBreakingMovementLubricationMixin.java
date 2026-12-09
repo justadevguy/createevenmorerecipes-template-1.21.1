@@ -19,6 +19,9 @@ public abstract class BlockBreakingMovementLubricationMixin {
     @ModifyReturnValue(method = "getBlockBreakingSpeed", at = @At("RETURN"), remap = false)
     private float createevenmorerecipes$lubricate(float speed, MovementContext context) {
         Lubricant lubricant = LubricatedContraption.active(context.contraption, context.world);
-        return lubricant == null ? speed : speed * lubricant.speed();
+        // Maintenance: a mounted Service Bay's Cooling and Cutting Fluid too, together at most the x4 base cap.
+        float factor = (lubricant == null ? 1 : lubricant.speed())
+            * com.more_recipes.even_more_recipes.maintenance.service.BuffedContraption.factor(context.contraption, context.world);
+        return factor == 1 ? speed : speed * Math.min(factor, com.more_recipes.even_more_recipes.maintenance.MachineBuffs.BASE_CAP);
     }
 }

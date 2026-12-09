@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
 import com.more_recipes.even_more_recipes.maintenance.cap.CapRaisers;
 import com.more_recipes.even_more_recipes.maintenance.overdrive.OverdriveCoils;
+import com.more_recipes.even_more_recipes.maintenance.service.ServiceBays;
 import com.more_recipes.even_more_recipes.maintenance.tools.MachineTool;
 import com.more_recipes.even_more_recipes.maintenance.tools.MaintenanceTools;
 
@@ -36,6 +37,7 @@ public final class Maintenance {
         OverdriveCoils.init();
         CapRaisers.init();
         MaintenanceTools.init();
+        ServiceBays.init();
     }
 
     /** Called from the mod constructor: our own registers and game-bus listeners. */
@@ -43,6 +45,7 @@ public final class Maintenance {
         MaintenanceAdvancements.register(modEventBus);
         BuffAttachments.register(modEventBus);
         MaintenanceTools.register(modEventBus);
+        ServiceBays.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Maintenance::onRightClickBlock);
     }
 
@@ -57,6 +60,7 @@ public final class Maintenance {
         fluid(MaintenanceFluids.SYNTHETIC_CUTTING_FLUID, BuffGrades.SYNTHETIC_CUTTING_FLUID);
         BuffAttachments.commonSetup();
         CapRaisers.commonSetup();
+        ServiceBays.commonSetup();
     }
 
     private static void fluid(com.more_recipes.even_more_recipes.ore_processing.OreProcessing.Slurry slurry, BuffGrade grade) {
@@ -67,6 +71,7 @@ public final class Maintenance {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         BuffAttachments.registerCapabilities(event);
         OverdriveCoils.registerCapabilities(event);
+        ServiceBays.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -76,6 +81,7 @@ public final class Maintenance {
         items.addAll(OverdriveCoils.tabItems());
         items.addAll(CapRaisers.tabItems());
         items.addAll(MaintenanceTools.tabItems());
+        items.addAll(ServiceBays.tabItems());
         items.addAll(MaintenanceItems.tabItems());
         return items;
     }

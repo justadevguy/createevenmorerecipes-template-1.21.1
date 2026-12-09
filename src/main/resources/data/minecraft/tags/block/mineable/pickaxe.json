@@ -821,6 +821,9 @@
     "createevenmorerecipes:bronze_heat_sink",
     "createevenmorerecipes:cast_iron_heat_sink",
     "createevenmorerecipes:steel_heat_sink",
-    "createevenmorerecipes:overclock_governor"
+    "createevenmorerecipes:overclock_governor",
+    "createevenmorerecipes:service_bay",
+    "createevenmorerecipes:compressed_service_bay",
+    "createevenmorerecipes:service_gauge"
   ]
 }
