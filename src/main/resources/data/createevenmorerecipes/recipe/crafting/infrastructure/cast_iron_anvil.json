@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:cast_iron_sheet_block"
     },
     "I": {
-      "tag": "c:ingots/cast_iron"
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
     }
   },
   "result": {

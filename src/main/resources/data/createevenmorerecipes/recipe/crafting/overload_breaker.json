@@ -18,7 +18,7 @@
       "item": "createevenmorerecipes:kinetic_mechanism"
     },
     {
-      "tag": "c:springs/steel"
+      "tag": "createevenmorerecipes:gated/springs/steel"
     }
   ],
   "result": {

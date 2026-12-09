@@ -8,13 +8,13 @@
   ],
   "key": {
     "G": {
-      "tag": "c:gears/bronze"
+      "tag": "createevenmorerecipes:gated/gears/bronze"
     },
     "M": {
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "C": {
       "item": "create:copper_casing"

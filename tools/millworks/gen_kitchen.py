@@ -414,7 +414,7 @@ def other_recipes():
         "type": "create:mixing", "heat_requirement": "heated",
         "ingredients": [item(tallow), item(tallow), item("minecraft:kelp"), water(250)],
         "results": [result("%s:soap" % MOD, 2)]})
-    cast = {"S": tag("c:plates/cast_iron"), "I": tag("c:ingots/cast_iron")}
+    cast = {"S": tag("createevenmorerecipes:gated/plates/cast_iron"), "I": tag("createevenmorerecipes:gated/ingots/cast_iron")}
 
     def shaped(name, pattern, key, out, count=1):
         write_json(RECIPES / ("crafting/millworks/%s.json" % name), {

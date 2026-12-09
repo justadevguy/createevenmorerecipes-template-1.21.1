@@ -8,7 +8,7 @@
   ],
   "key": {
     "I": {
-      "tag": "c:ingots/cast_iron"
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
     },
     "S": {
       "item": "minecraft:stick"

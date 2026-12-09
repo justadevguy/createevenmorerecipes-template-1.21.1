@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:brass_gear"
     },
     "S": {
-      "tag": "c:springs/steel"
+      "tag": "createevenmorerecipes:gated/springs/steel"
     },
     "L": {
       "item": "createevenmorerecipes:spring_loader"

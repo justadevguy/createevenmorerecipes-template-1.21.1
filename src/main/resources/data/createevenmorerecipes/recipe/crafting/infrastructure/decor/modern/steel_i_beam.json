@@ -8,10 +8,10 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "I": {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     }
   },
   "result": {

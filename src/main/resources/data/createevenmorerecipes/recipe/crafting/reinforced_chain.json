@@ -11,7 +11,7 @@
       "item": "minecraft:chain"
     },
     "S": {
-      "tag": "c:plates/blazesteel"
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
     }
   },
   "result": {

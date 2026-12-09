@@ -9,10 +9,10 @@
       "item": "createevenmorerecipes:blazesteel_sheet_block"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   ],
   "result": {

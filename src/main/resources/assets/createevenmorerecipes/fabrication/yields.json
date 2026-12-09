@@ -196,7 +196,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 1
         }
       ],
@@ -221,7 +221,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 4
         }
       ],
@@ -246,7 +246,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 8
         }
       ],
@@ -761,7 +761,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 2
         },
         {
@@ -794,7 +794,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 2
         },
         {
@@ -897,7 +897,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 2
         }
       ],
@@ -926,7 +926,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -951,7 +951,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -976,7 +976,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 4
         }
       ],
@@ -1001,7 +1001,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 2
         }
       ],
@@ -1030,7 +1030,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 5
         }
       ],
@@ -1059,7 +1059,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 8
         }
       ],
@@ -1114,7 +1114,7 @@
           "count": 8
         },
         {
-          "tag": "c:ingots/blazesteel",
+          "tag": "createevenmorerecipes:gated/ingots/blazesteel",
           "count": 1
         }
       ],
@@ -1144,7 +1144,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 1
         }
       ],
@@ -1174,7 +1174,7 @@
           "count": 8
         },
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 1
         }
       ],
@@ -1204,7 +1204,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 1
         }
       ],
@@ -1213,7 +1213,7 @@
         "output_count": 6,
         "inputs": [
           {
-            "tag": "c:plates/bronze",
+            "tag": "createevenmorerecipes:gated/plates/bronze",
             "count": 1
           }
         ]
@@ -1230,7 +1230,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/bronze",
+          "tag": "createevenmorerecipes:gated/ingots/bronze",
           "count": 1
         }
       ],
@@ -1239,7 +1239,7 @@
         "output_count": 2,
         "inputs": [
           {
-            "tag": "c:ingots/bronze",
+            "tag": "createevenmorerecipes:gated/ingots/bronze",
             "count": 1
           }
         ]
@@ -1256,7 +1256,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/cast_iron",
+          "tag": "createevenmorerecipes:gated/ingots/cast_iron",
           "count": 2
         }
       ],
@@ -1290,7 +1290,7 @@
           "count": 8
         },
         {
-          "tag": "c:ingots/cast_iron",
+          "tag": "createevenmorerecipes:gated/ingots/cast_iron",
           "count": 1
         }
       ],
@@ -1492,7 +1492,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 2
         }
       ],
@@ -1582,7 +1582,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -1591,7 +1591,7 @@
         "output_count": 6,
         "inputs": [
           {
-            "tag": "c:ingots/steel",
+            "tag": "createevenmorerecipes:gated/ingots/steel",
             "count": 1
           }
         ]
@@ -1608,7 +1608,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -1638,7 +1638,7 @@
           "count": 8
         },
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -1668,7 +1668,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 3
         }
       ],
@@ -1698,7 +1698,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -1707,7 +1707,7 @@
         "output_count": 2,
         "inputs": [
           {
-            "tag": "c:ingots/steel",
+            "tag": "createevenmorerecipes:gated/ingots/steel",
             "count": 1
           }
         ]
@@ -1724,7 +1724,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/steel",
+          "tag": "createevenmorerecipes:gated/ingots/steel",
           "count": 1
         }
       ],
@@ -1733,7 +1733,7 @@
         "output_count": 4,
         "inputs": [
           {
-            "tag": "c:plates/steel",
+            "tag": "createevenmorerecipes:gated/plates/steel",
             "count": 1
           }
         ]
@@ -2201,7 +2201,7 @@
         "output_count": 1,
         "inputs": [
           {
-            "tag": "c:plates/steel",
+            "tag": "createevenmorerecipes:gated/plates/steel",
             "count": 2
           }
         ]
@@ -2279,7 +2279,7 @@
       },
       "inputs": [
         {
-          "tag": "c:plates/bronze",
+          "tag": "createevenmorerecipes:gated/plates/bronze",
           "count": 8
         }
       ],
@@ -2288,7 +2288,7 @@
         "output_count": 1,
         "inputs": [
           {
-            "tag": "c:plates/bronze",
+            "tag": "createevenmorerecipes:gated/plates/bronze",
             "count": 2
           }
         ]
@@ -2708,7 +2708,7 @@
       },
       "inputs": [
         {
-          "tag": "c:plates/steel",
+          "tag": "createevenmorerecipes:gated/plates/steel",
           "count": 8
         }
       ],
@@ -2717,7 +2717,7 @@
         "output_count": 1,
         "inputs": [
           {
-            "tag": "c:plates/steel",
+            "tag": "createevenmorerecipes:gated/plates/steel",
             "count": 2
           }
         ]
@@ -2938,7 +2938,7 @@
         "output_count": 2,
         "inputs": [
           {
-            "tag": "c:plates/bronze",
+            "tag": "createevenmorerecipes:gated/plates/bronze",
             "count": 1
           }
         ]
@@ -3430,7 +3430,7 @@
         "output_count": 2,
         "inputs": [
           {
-            "tag": "c:plates/steel",
+            "tag": "createevenmorerecipes:gated/plates/steel",
             "count": 1
           }
         ]
@@ -3558,7 +3558,7 @@
       },
       "inputs": [
         {
-          "tag": "c:ingots/red_alloy",
+          "tag": "createevenmorerecipes:gated/ingots/red_alloy",
           "count": 1
         }
       ],
@@ -3567,7 +3567,7 @@
         "output_count": 4,
         "inputs": [
           {
-            "tag": "c:plates/red_alloy",
+            "tag": "createevenmorerecipes:gated/plates/red_alloy",
             "count": 1
           }
         ]
@@ -3592,7 +3592,7 @@
         "output_count": 2,
         "inputs": [
           {
-            "tag": "c:ingots/steel",
+            "tag": "createevenmorerecipes:gated/ingots/steel",
             "count": 1
           }
         ]

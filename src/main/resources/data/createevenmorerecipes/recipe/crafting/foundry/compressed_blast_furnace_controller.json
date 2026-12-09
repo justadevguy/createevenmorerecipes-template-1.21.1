@@ -17,7 +17,7 @@
       "item": "createevenmorerecipes:blast_furnace_controller"
     },
     "G": {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     },
     "T": {
       "item": "createevenmorerecipes:thermal_mechanism"

@@ -376,8 +376,8 @@ NONMETAL.update({"minecraft:diamond"})
 # --------------------------------------------------------------------------------------------------------------
 # Tags and recipe-JSON parsing
 # --------------------------------------------------------------------------------------------------------------
-_TAG_RE = re.compile(r"^c:(ingots|plates|nuggets|storage_blocks)/([a-z_]+)$")
-_PART_TAG_RE = re.compile(r"^c:(gears|rods|wires|springs|bolts)/([a-z_]+)$")
+_TAG_RE = re.compile(r"^(?:c:|createevenmorerecipes:gated/)(ingots|plates|nuggets|storage_blocks)/([a-z_]+)$")
+_PART_TAG_RE = re.compile(r"^(?:c:|createevenmorerecipes:gated/)(gears|rods|wires|springs|bolts)/([a-z_]+)$")
 _PART_NAME = {"gears": "gear", "rods": "rod", "wires": "wire", "springs": "spring", "bolts": "bolts"}
 #: tags that stand for one specific item of this mod / Create
 TAG_ITEMS = {"c:barrels/wooden": "minecraft:barrel", "c:dusts/redstone": REDSTONE, "minecraft:planks": PLANK}

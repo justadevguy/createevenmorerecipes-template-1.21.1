@@ -601,7 +601,7 @@ def main():
     i_beam_models()
     pipe_rack_models()
 
-    P, I, R = "#c:plates/steel", "#c:ingots/steel", "#c:rods/steel"
+    P, I, R = "#createevenmorerecipes:gated/plates/steel", "#createevenmorerecipes:gated/ingots/steel", "#createevenmorerecipes:gated/rods/steel"
     bolts = "%s:steel_bolts" % MOD
     sp = "%s:steel_plating" % MOD
     craft_shaped("steel_plating", ["PB", "BP"], {"P": P, "B": bolts}, "steel_plating", 4)

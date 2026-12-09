@@ -15,7 +15,7 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   ],
   "result": {

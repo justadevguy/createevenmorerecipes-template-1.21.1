@@ -11,7 +11,7 @@
       "item": "create:shaft"
     },
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "T": {
       "item": "create:fluid_tank"

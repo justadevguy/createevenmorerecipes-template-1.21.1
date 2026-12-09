@@ -17,7 +17,7 @@
       "item": "createevenmorerecipes:steel_fluid_pipe"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   },
   "result": {

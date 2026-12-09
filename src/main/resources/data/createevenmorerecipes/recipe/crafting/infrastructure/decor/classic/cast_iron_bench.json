@@ -10,7 +10,7 @@
       "item": "createevenmorerecipes:treated_planks"
     },
     "F": {
-      "tag": "c:flanges/cast_iron"
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
     }
   },
   "result": {

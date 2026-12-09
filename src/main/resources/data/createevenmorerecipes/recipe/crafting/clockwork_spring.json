@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "I": {
       "item": "minecraft:iron_ingot"
@@ -20,7 +20,7 @@
       "item": "create:shaft"
     },
     "S": {
-      "tag": "c:springs/steel"
+      "tag": "createevenmorerecipes:gated/springs/steel"
     }
   },
   "result": {

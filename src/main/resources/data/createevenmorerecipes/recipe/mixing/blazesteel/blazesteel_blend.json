@@ -3,16 +3,16 @@
   "heat_requirement": "superheated",
   "ingredients": [
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     },
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     },
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     },
     {
-      "tag": "c:ingots/steel"
+      "tag": "createevenmorerecipes:gated/ingots/steel"
     },
     {
       "item": "minecraft:netherite_scrap"

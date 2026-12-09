@@ -23,7 +23,7 @@
       "item": "create:transmitter"
     },
     {
-      "tag": "c:gears/bronze"
+      "tag": "createevenmorerecipes:gated/gears/bronze"
     }
   ],
   "results": [

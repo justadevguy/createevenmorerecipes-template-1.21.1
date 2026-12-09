@@ -1,7 +1,7 @@
 {
   "type": "minecraft:stonecutting",
   "ingredient": {
-    "tag": "c:plates/steel"
+    "tag": "createevenmorerecipes:gated/plates/steel"
   },
   "result": {
     "id": "createevenmorerecipes:steel_catwalk",

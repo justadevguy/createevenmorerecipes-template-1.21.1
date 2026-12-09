@@ -8,13 +8,13 @@
   ],
   "key": {
     "R": {
-      "tag": "c:rods/steel"
+      "tag": "createevenmorerecipes:gated/rods/steel"
     },
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "G": {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     }
   },
   "result": {

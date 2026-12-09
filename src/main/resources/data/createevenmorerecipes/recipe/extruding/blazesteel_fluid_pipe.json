@@ -27,7 +27,7 @@
       "item": "createevenmorerecipes:steel_fluid_pipe"
     },
     {
-      "tag": "c:ingots/blazesteel"
+      "tag": "createevenmorerecipes:gated/ingots/blazesteel"
     }
   ],
   "results": [
