@@ -1,0 +1,32 @@
+{
+  "values": [
+    "createevenmorerecipes:sour_crude",
+    "createevenmorerecipes:flowing_sour_crude",
+    "createevenmorerecipes:brine",
+    "createevenmorerecipes:flowing_brine",
+    "createevenmorerecipes:purified_brine",
+    "createevenmorerecipes:flowing_purified_brine",
+    "createevenmorerecipes:chilled_brine",
+    "createevenmorerecipes:flowing_chilled_brine",
+    "createevenmorerecipes:lye",
+    "createevenmorerecipes:flowing_lye",
+    "createevenmorerecipes:chlorine",
+    "createevenmorerecipes:flowing_chlorine",
+    "createevenmorerecipes:sulfuric_acid",
+    "createevenmorerecipes:flowing_sulfuric_acid",
+    "createevenmorerecipes:nitric_acid",
+    "createevenmorerecipes:flowing_nitric_acid",
+    "createevenmorerecipes:hydrochloric_acid",
+    "createevenmorerecipes:flowing_hydrochloric_acid",
+    "createevenmorerecipes:acetic_acid",
+    "createevenmorerecipes:flowing_acetic_acid",
+    "createevenmorerecipes:hydrogen_sulfide",
+    "createevenmorerecipes:flowing_hydrogen_sulfide",
+    "createevenmorerecipes:sulfur_dioxide",
+    "createevenmorerecipes:flowing_sulfur_dioxide",
+    "createevenmorerecipes:phenol",
+    "createevenmorerecipes:flowing_phenol",
+    "createevenmorerecipes:pyroligneous_acid",
+    "createevenmorerecipes:flowing_pyroligneous_acid"
+  ]
+}

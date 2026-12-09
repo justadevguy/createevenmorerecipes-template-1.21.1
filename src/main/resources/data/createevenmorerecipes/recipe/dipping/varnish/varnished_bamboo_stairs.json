@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo_stairs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:varnish",
+      "amount": 40
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:varnished_bamboo_stairs"
+    }
+  ],
+  "processing_time": 40
+}

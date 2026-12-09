@@ -38,8 +38,12 @@ public class DistillationDisplaySource extends DisplaySource {
         if (mode != 2)
             lines.add(status(column));
         if (mode == 0) {
-            lines.add(Component.translatable(KEY + "heat", Component.translatable(
-                "createevenmorerecipes.autoclave.heat." + column.heat().key())));
+            if (column.needsCold())
+                lines.add(Component.translatable(KEY + "cold", Component.translatable(
+                    "createevenmorerecipes.cold." + column.cold().key())));
+            else
+                lines.add(Component.translatable(KEY + "heat", Component.translatable(
+                    "createevenmorerecipes.autoclave.heat." + column.heat().key())));
             lines.add(Component.translatable(KEY + "height", column.levels(), DistillingRecipe.MAX_LEVELS));
             lines.add(Component.translatable(KEY + "reflux", Math.round(column.refluxBonus() * 100)));
         }
@@ -58,7 +62,7 @@ public class DistillationDisplaySource extends DisplaySource {
         return switch (column.state()) {
             case RUNNING -> Component.translatable(KEY + "running", column.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
-            case NEEDS_HEAT -> Component.translatable(KEY + "needs_heat");
+            case NEEDS_HEAT -> Component.translatable(KEY + (column.needsCold() ? "needs_cold" : "needs_heat"));
             case IDLE -> Component.translatable(KEY + "idle");
         };
     }

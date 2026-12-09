@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "processing_time": 1800,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "create:honey",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mead",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 100
+    }
+  ]
+}

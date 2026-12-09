@@ -89,7 +89,8 @@ public final class TieredFluidsClient {
             // Draws the fluid inside the tank.
             event.registerBlockEntityRenderer(set.tankBe.get(), FluidTankRenderer::new);
             // Engine piston and linkage (SteamEngineRendererMixin picks the recoloured parts).
-            event.registerBlockEntityRenderer(set.engineBe.get(), SteamEngineRenderer::new);
+            if (set.engineBe != null)
+                event.registerBlockEntityRenderer(set.engineBe.get(), SteamEngineRenderer::new);
             // Fluid inside glass pipes, and the pump cog.
             event.registerBlockEntityRenderer(set.glassPipeBe.get(), TransparentStraightPipeRenderer::new);
             event.registerBlockEntityRenderer(set.pumpBe.get(), context -> new TieredPumpRenderer(context, partials));
@@ -104,10 +105,11 @@ public final class TieredFluidsClient {
         for (FluidSet set : FluidSet.all()) {
             TieredFluidPartials partials = TieredFluidPartials.of(set.tier);
             // Engine piston and linkage (SteamEngineVisualMixin picks the recoloured parts).
-            SimpleBlockEntityVisualizer.builder(set.engineBe.get())
-                .factory(SteamEngineVisual::new)
-                .skipVanillaRender(be -> true)
-                .apply();
+            if (set.engineBe != null)
+                SimpleBlockEntityVisualizer.builder(set.engineBe.get())
+                    .factory(SteamEngineVisual::new)
+                    .skipVanillaRender(be -> true)
+                    .apply();
             // Fluid inside glass pipes.
             SimpleBlockEntityVisualizer.builder(set.glassPipeBe.get())
                 .factory(GlassPipeVisual::new)

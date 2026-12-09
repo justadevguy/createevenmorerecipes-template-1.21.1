@@ -11,24 +11,24 @@
   - FR4 Pottery Kiln (`frontier/kiln/`, holder `PotteryKilns`) - built: `94-104`, 6.3 KB
   - FR5 Horse Gin (`frontier/horse_gin/`, holder `HorseGins`) - built: `105-106`, 0.9 KB
     - Rendering.: `111-117`, 2.1 KB
-  - FR6 Copper Kettle (`frontier/kettle/`, holder `CopperKettles`) - built: `118-127`, 3.6 KB
-  - FR7 Pot Still (`frontier/still/`, holder `PotStills`) - built: `128-129`, 1.0 KB
-  - FR8 Bulk Weathering (`frontier/weathering/`, holder `Weathering`) - built: `141-147`, 1.5 KB
-  - FR9 Irrigation Sprinkler (`frontier/sprinkler/`, holder `Sprinklers`) - built: `148-157`, 4.5 KB
-  - FR10 Galvanizing Vat (`frontier/galvanizing/`, holder `GalvanizingVats`) - built: `158-159`, 1.1 KB
-  - FR11 Galvanized Casing and Decor (`frontier/galvanized/`, holder `GalvanizedDecor`) - built: `173-185`, 4.1 KB
-  - FR12 Galvanized fluid tier (`tiered_fluids/`) - built: `186-191`, 2.5 KB
-  - FR13 Brass Crafting Bench (`frontier/bench/`, holder `CraftingBenches`) - built: `192-200`, 4.8 KB
-  - FR14 Glassworks (`frontier/glassworks/`, holder `Glassworks`) - built: `201-202`, 1.1 KB
-    - Recipes: `206-217`, 1.6 KB
-  - FR15 Brass Lathe (`frontier/lathe/`, holder `Lathes`) - built: `225-226`, 0.9 KB
-    - Which recipe: `227-233`, 3.0 KB
-  - FR16 Storm Collector (`frontier/storm/`, holder `StormCollectors`) - built: `234-235`, 0.9 KB
-  - FR17 Catwalks (`frontier/catwalk/`, holder `Catwalks`) - built: `245-246`, 0.8 KB
-  - FR18 Andesite Alloy Decor (`frontier/andesite_decor/`, holder `AndesiteDecor`) - built: `254-260`, 2.7 KB
-  - FR19 Copper Tools (`frontier/copper_tools/`, holder `CopperTools`) - built: `261-272`, 4.5 KB
-  - FR20 Galvanized Item Vacuum (`workshop/vacuum/`, no Frontier hooks) - built: `273-277`, 2.5 KB
-  - FR21 Ponder and Advancements - built: `278-291`, 2.5 KB
+  - FR6 Copper Kettle (`frontier/kettle/`, holder `CopperKettles`) - built: `118-129`, 4.0 KB
+  - FR7 Pot Still (`frontier/still/`, holder `PotStills`) - built: `130-131`, 1.0 KB
+  - FR8 Bulk Weathering (`frontier/weathering/`, holder `Weathering`) - built: `145-151`, 1.5 KB
+  - FR9 Irrigation Sprinkler (`frontier/sprinkler/`, holder `Sprinklers`) - built: `152-161`, 4.5 KB
+  - FR10 Galvanizing Vat (`frontier/galvanizing/`, holder `GalvanizingVats`) - built: `162-163`, 1.1 KB
+  - FR11 Galvanized Casing and Decor (`frontier/galvanized/`, holder `GalvanizedDecor`) - built: `177-189`, 4.1 KB
+  - FR12 Galvanized fluid tier (`tiered_fluids/`) - built: `190-195`, 2.5 KB
+  - FR13 Brass Crafting Bench (`frontier/bench/`, holder `CraftingBenches`) - built: `196-204`, 4.8 KB
+  - FR14 Glassworks (`frontier/glassworks/`, holder `Glassworks`) - built: `205-206`, 1.1 KB
+    - Recipes: `210-221`, 1.6 KB
+  - FR15 Brass Lathe (`frontier/lathe/`, holder `Lathes`) - built: `229-230`, 0.9 KB
+    - Which recipe: `231-237`, 3.0 KB
+  - FR16 Storm Collector (`frontier/storm/`, holder `StormCollectors`) - built: `238-239`, 0.9 KB
+  - FR17 Catwalks (`frontier/catwalk/`, holder `Catwalks`) - built: `249-250`, 0.8 KB
+  - FR18 Andesite Alloy Decor (`frontier/andesite_decor/`, holder `AndesiteDecor`) - built: `258-264`, 2.7 KB
+  - FR19 Copper Tools (`frontier/copper_tools/`, holder `CopperTools`) - built: `265-276`, 4.5 KB
+  - FR20 Galvanized Item Vacuum (`workshop/vacuum/`, no Frontier hooks) - built: `277-281`, 2.5 KB
+  - FR21 Ponder and Advancements - built: `282-295`, 2.5 KB
 <!-- /contents -->
 
 The pre-Bronze tiers between the Workshop machines (Stage 1) and the Thermal gate (Stage 2): **Andesite** (Andesite Mechanism), **Copper** (fluids and steam), **Zinc** (Galvanized Iron, a fluid tier at grade 1.5) and **Brass** (Precision Mechanism). Package `frontier/`, holder `Frontier` (one line per stage per method), client `frontier/client/FrontierClient`, JEI `compat/jei/FrontierJEI`, fluids `FrontierFluids`, triggers `FrontierAdvancements`, advancement root `frontier/root` (item tag `createevenmorerecipes:frontier_items`).
@@ -125,6 +125,8 @@ Holder `Tanning` (`init()`, `commonSetup()`, `registerCapabilities(event)`, `tab
 - Assets by `tools/frontier/gen_copper_kettle.py`: models `copper_kettle` / `copper_kettle_lit` (Create copper casing firebox 13 deep so the shaft sticks out, octagonal copper body, lid, spout, pressure gauge; both models and the item model), textures `block/copper_kettle/{front,front_lit,gauge}.png`, blockstate, loot table. Crafting `recipe/crafting/frontier/copper_kettle.json` `SPS`/`SFS`/`CMC` (S = `#c:plates/copper`, P = `create:fluid_pipe`, F = `minecraft:furnace`, C = `create:copper_casing`, M = `andesite_mechanism`). In `mineable/pickaxe` and `frontier_items`.
 - JEI: `compat/jei/CopperKettleInfo` (`createevenmorerecipes.info.frontier.copper_kettle`, numbers copied from the block entity). Advancement `frontier/copper_kettle` ("Put the Kettle On", parent `frontier/root`, the code trigger). Lang: one block at the end of `en_us.json` (name, Create tooltip keys, goggle keys `createevenmorerecipes.kettle.*`, info page, advancement text).
 
+**Condensing Coil hook (Fluid Expansion B12).** `CopperKettleBlockEntity.tick` drains `CondensingCoils.kettleWaterUse(level, pos, WATER_USE)` instead of `WATER_USE`: with a `condensing_coil` directly on top it is 4, 4, 4, 3 mB over four game ticks (3.75 average, 25% less than 5); the "has water" check still needs 5 mB. Goggles add `CondensingCoils.addGoggleLine`. See `fluid-expansion.md`.
+
 ### FR7 Pot Still (`frontier/still/`, holder `PotStills`) - built
 `pot_still` (Copper) and `compressed_pot_still` (Bronze), plus the `spent_grain` item. Not kinetic and not on the Workshop machine base: `PotStillBlockEntity` is a stripped copy of the Steel Crucible (`SmartBlockEntity` + `CompressedMachine` + `IHaveGoggleInformation` + `HeatDemander`, so a Heat Exchanger below fires for it). Holder `PotStills`: `init()`, `register(bus)` and `commonSetup()` (both empty: the recipe type rides on `WorkshopRecipeType`'s registers, the arm points on `WorkshopMachines`'), `registerCapabilities(event)`, `tabItems()` (Still, Compressed Still, Spent Grain). One hook line per method under `// FR7 Pot Still` in `Frontier`, `FrontierJEI.addCategories` and `FrontierJEI.registerRecipes`; no client class (no renderer: the pot is closed copper, so there is no fluid window). The trigger `FrontierAdvancements.POT_STILL` (`createevenmorerecipes:frontier_pot_still`) is a conditionless `PlayerTrigger`.
 - **Recipe type** `createevenmorerecipes:pot_distilling` (`PotDistillingRecipe`, Create's standard processing JSON via `WorkshopRecipeType.create`): no item ingredients, exactly 1 fluid ingredient, up to 2 fluid results and 1 (optionally chanced) item result, `heat_requirement` none / heated / superheated, `processing_time` in ticks (default 100). Recipes in `recipe/pot_distilling/`: `ethanol_from_mash` (1000 mB Mash -> 250 mB Ethanol + 1 Spent Grain, heated, 200), `distilled_water` (1000 mB water -> 1000 mB Distilled Water, heated, 100), `tar_from_creosote` (1000 mB Creosote -> 500 mB Tar, superheated, 200). Plant Oil is not distilled here (no creosote from plants).
@@ -137,6 +139,8 @@ Holder `Tanning` (`init()`, `commonSetup()`, `registerCapabilities(event)`, `tab
 - **JEI**: `compat/jei/PotDistillingCategory` (title `createevenmorerecipes.recipe.pot_distilling`: the input fluid, the Still, up to 2 fluids and the item with its chance, and Create's heat bar with the Blaze Burner / Blaze Cake, as the Crucible's page; catalysts both Stills and the Blaze Burner), `PotStillInfo` (info pages `createevenmorerecipes.info.frontier.pot_still` for both Stills and `.spent_grain`; their numbers are copied by hand).
 - **Assets**: `tools/frontier/gen_pot_still.py` (models `block/pot_still/block` (copper pot on a Copper Casing base, octagonal belly, stepped shoulder, neck and a swan-neck pipe to the north edge) and the child `block/compressed_pot_still/block` with the bronze-recoloured `textures/block/compressed_pot_still/{casing,copper,band}`; both blockstates (`facing` -> `y` 0/90/180/270), loot tables, item models, and the Spent Grain texture + item model). `mineable/pickaxe` and `frontier_items` entries are hand-edited. Lang: one block at the end of `en_us.json` (`createevenmorerecipes.pot_still.*` goggle keys). Advancement `frontier/pot_still` ("Moonshiner", parent `frontier/root`, fires when any run finishes, for players within 16 blocks).
 - **Tested** with a temporary game test (deleted): Mash -> 250 mB Ethanol + Spent Grain on a Kindled burner, lava refused, no heat waits with nothing consumed, Creosote waits on Kindled and gives 500 mB Tar once Seething, Compressed Still turns 8000 mB water into 8000 mB Distilled Water in one cycle. The crafting recipe needs FR1's `andesite_mechanism` to parse. The models and the steam have not been looked at in a client.
+
+**Condensing Coil hooks (Fluid Expansion B12).** Three one-line hooks in `PotStillBlockEntity`, all reading `CondensingCoils.has(level, pos)` (a `condensing_coil` directly above): progress per tick x `CondensingCoils.speed` (1.25; stacks with the Compressed 2x), the fluid results of a run go through `CondensingCoils.boostResults` (Distilled Water x1.1, rounded; the recipe object is untouched, the rounding happens per run so batches of 16 each get it) before `routeFluids`, and the goggles call `addGoggleLine`. See `fluid-expansion.md`.
 
 ### FR8 Bulk Weathering (`frontier/weathering/`, holder `Weathering`) - built
 - Classes: `Weathering` (recipe type `createevenmorerecipes:weathering`, serializer, fan type `createevenmorerecipes:weathering`, `CATALYSTS`), `WeatheringType` (fan processing type, priority **525**, particles teal-green `0x4FB39A`), `WeatheringRecipe` (one item in, up to 12 out). Copied from `drying/`.

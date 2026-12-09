@@ -1,0 +1,8 @@
+{
+  "type": "createevenmorerecipes:tree_tapping",
+  "log": "#minecraft:dark_oak_logs",
+  "result": {
+    "id": "createevenmorerecipes:tree_sap",
+    "amount": 25
+  }
+}

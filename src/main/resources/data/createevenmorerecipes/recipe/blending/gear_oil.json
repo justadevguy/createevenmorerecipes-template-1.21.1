@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:blending",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gear_oil",
+      "amount": 1000
+    }
+  ]
+}

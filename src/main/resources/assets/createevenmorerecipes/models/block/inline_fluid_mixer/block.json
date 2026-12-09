@@ -1,0 +1,908 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "sheet": "createevenmorerecipes:block/bronze_sheet_block",
+    "casing": "createevenmorerecipes:block/infrastructure/bronze_casing",
+    "tank": "createevenmorerecipes:block/bronze_fluid_tank/fluid_tank",
+    "particle": "createevenmorerecipes:block/bronze_sheet_block"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "inlet_flange",
+      "from": [
+        2.5,
+        0,
+        2.5
+      ],
+      "to": [
+        13.5,
+        2,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            14,
+            13.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            14,
+            13.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            14,
+            13.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            14,
+            13.5,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "outlet_flange",
+      "from": [
+        3,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "outlet_lip",
+      "from": [
+        5.5,
+        15,
+        5.5
+      ],
+      "to": [
+        10.5,
+        16.2,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            -0.2,
+            10.5,
+            1
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            -0.2,
+            10.5,
+            1
+          ],
+          "texture": "#tank"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            -0.2,
+            10.5,
+            1
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            -0.2,
+            10.5,
+            1
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "name": "inlet_west",
+      "from": [
+        0,
+        5.5,
+        5.5
+      ],
+      "to": [
+        4,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            5.5,
+            16,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            0,
+            5.5,
+            4,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            0,
+            5.5,
+            4,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            0,
+            5.5,
+            4,
+            10.5
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "inlet_east",
+      "from": [
+        12,
+        5.5,
+        5.5
+      ],
+      "to": [
+        16,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.5,
+            4,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            12,
+            5.5,
+            16,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            12,
+            5.5,
+            16,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            12,
+            5.5,
+            16,
+            10.5
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "inlet_north",
+      "from": [
+        5.5,
+        5.5,
+        0
+      ],
+      "to": [
+        10.5,
+        10.5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            12,
+            5.5,
+            16,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            0,
+            5.5,
+            4,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            4
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            16
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "inlet_south",
+      "from": [
+        5.5,
+        5.5,
+        12
+      ],
+      "to": [
+        10.5,
+        10.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "east": {
+          "uv": [
+            0,
+            5.5,
+            4,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "west": {
+          "uv": [
+            12,
+            5.5,
+            16,
+            10.5
+          ],
+          "texture": "#sheet"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            16
+          ],
+          "texture": "#sheet"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            4
+          ],
+          "texture": "#sheet"
+        }
+      }
+    },
+    {
+      "name": "collar_west",
+      "from": [
+        0,
+        5,
+        5
+      ],
+      "to": [
+        1.5,
+        11,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            5,
+            16,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            1.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            0,
+            5,
+            1.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            0,
+            5,
+            1.5,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "collar_east",
+      "from": [
+        14.5,
+        5,
+        5
+      ],
+      "to": [
+        16,
+        11,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5,
+            1.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            14.5,
+            5,
+            16,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            14.5,
+            5,
+            16,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            14.5,
+            5,
+            16,
+            11
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "collar_north",
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            5,
+            16,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            1.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            0,
+            11,
+            1.5
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "collar_south",
+      "from": [
+        5,
+        5,
+        14.5
+      ],
+      "to": [
+        11,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            1.5,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            5,
+            16,
+            11
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            1.5
+          ],
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "mixing_band",
+      "from": [
+        3,
+        6.5,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            9.5
+          ],
+          "texture": "#casing"
+        },
+        "east": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            9.5
+          ],
+          "texture": "#casing"
+        },
+        "south": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            9.5
+          ],
+          "texture": "#casing"
+        },
+        "west": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            9.5
+          ],
+          "texture": "#casing"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#casing"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#casing"
+        }
+      }
+    }
+  ]
+}

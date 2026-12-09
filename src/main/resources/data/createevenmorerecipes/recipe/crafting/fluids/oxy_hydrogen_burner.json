@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HNH",
+    "TLC",
+    "HNH"
+  ],
+  "key": {
+    "H": {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    "N": {
+      "item": "createevenmorerecipes:ceramic_nozzle"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "L": {
+      "item": "createevenmorerecipes:quartz_refractory_lining"
+    },
+    "C": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:oxy_hydrogen_burner"
+  }
+}

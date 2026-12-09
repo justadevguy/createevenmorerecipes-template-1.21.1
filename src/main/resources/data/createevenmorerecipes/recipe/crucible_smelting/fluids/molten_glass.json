@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    },
+    {
+      "item": "createevenmorerecipes:soda_ash"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_glass",
+      "amount": 250
+    }
+  ],
+  "processing_time": 100
+}

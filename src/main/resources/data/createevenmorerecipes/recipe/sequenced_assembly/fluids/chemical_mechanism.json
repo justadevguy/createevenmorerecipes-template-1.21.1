@@ -1,0 +1,94 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:thermal_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:chemical_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chemical_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:rubber_gasket"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chemical_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chemical_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/bolts/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chemical_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chemical_mechanism"
+        },
+        {
+          "item": "minecraft:glass_pane"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chemical_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chemical_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/flanges/cast_iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chemical_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_chemical_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_chemical_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_chemical_mechanism"
+  }
+}

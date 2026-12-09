@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:waxed_copper_trapdoor"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:pickling_acids",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_trapdoor"
+    }
+  ],
+  "processing_time": 40
+}

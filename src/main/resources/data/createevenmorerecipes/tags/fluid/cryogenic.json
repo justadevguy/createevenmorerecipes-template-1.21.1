@@ -1,0 +1,12 @@
+{
+  "values": [
+    "createevenmorerecipes:chilled_brine",
+    "createevenmorerecipes:flowing_chilled_brine",
+    "createevenmorerecipes:liquid_air",
+    "createevenmorerecipes:flowing_liquid_air",
+    "createevenmorerecipes:liquid_nitrogen",
+    "createevenmorerecipes:flowing_liquid_nitrogen",
+    "createevenmorerecipes:liquid_oxygen",
+    "createevenmorerecipes:flowing_liquid_oxygen"
+  ]
+}

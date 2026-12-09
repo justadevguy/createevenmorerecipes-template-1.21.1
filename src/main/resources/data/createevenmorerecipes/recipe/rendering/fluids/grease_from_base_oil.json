@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rendering",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soap"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grease",
+      "count": 3
+    }
+  ],
+  "processing_time": 150
+}

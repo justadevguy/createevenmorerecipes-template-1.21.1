@@ -1,0 +1,632 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "vessel": "createevenmorerecipes:block/fluid_expansion/reactor_vessel",
+    "band": "createevenmorerecipes:block/fluid_expansion/reactor_band",
+    "top": "createevenmorerecipes:block/fluid_expansion/reactor_top",
+    "particle": "createevenmorerecipes:block/fluid_expansion/reactor_band"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "vessel",
+      "from": [
+        2,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "texture": "#vessel"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "texture": "#vessel"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "texture": "#vessel"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "texture": "#vessel"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#vessel"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#vessel"
+        }
+      }
+    },
+    {
+      "name": "band_low",
+      "from": [
+        1.5,
+        4.5,
+        1.5
+      ],
+      "to": [
+        14.5,
+        6,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10,
+            14.5,
+            11.5
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10,
+            14.5,
+            11.5
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10,
+            14.5,
+            11.5
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10,
+            14.5,
+            11.5
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "band_high",
+      "from": [
+        1.5,
+        8.5,
+        1.5
+      ],
+      "to": [
+        14.5,
+        10,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6,
+            14.5,
+            7.5
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6,
+            14.5,
+            7.5
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6,
+            14.5,
+            7.5
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6,
+            14.5,
+            7.5
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "cap",
+      "from": [
+        1,
+        12,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            2,
+            15,
+            4
+          ],
+          "texture": "#top"
+        },
+        "east": {
+          "uv": [
+            1,
+            2,
+            15,
+            4
+          ],
+          "texture": "#top"
+        },
+        "south": {
+          "uv": [
+            1,
+            2,
+            15,
+            4
+          ],
+          "texture": "#top"
+        },
+        "west": {
+          "uv": [
+            1,
+            2,
+            15,
+            4
+          ],
+          "texture": "#top"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        15,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            1,
+            10,
+            2
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            6,
+            1,
+            10,
+            2
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            6,
+            1,
+            10,
+            2
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            6,
+            1,
+            10,
+            2
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "inlet_w",
+      "from": [
+        0,
+        5,
+        6
+      ],
+      "to": [
+        2,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            8,
+            16,
+            11
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            6,
+            8,
+            10,
+            11
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            6,
+            8,
+            10,
+            11
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            2,
+            10
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            2,
+            10
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "inlet_e",
+      "from": [
+        14,
+        5,
+        6
+      ],
+      "to": [
+        16,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            6,
+            8,
+            10,
+            11
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            14,
+            8,
+            16,
+            11
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            6,
+            8,
+            10,
+            11
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            14,
+            6,
+            16,
+            10
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            14,
+            6,
+            16,
+            10
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "inlet_n",
+      "from": [
+        6,
+        5,
+        0
+      ],
+      "to": [
+        10,
+        8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            8,
+            10,
+            11
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            14,
+            8,
+            16,
+            11
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            6,
+            8,
+            10,
+            11
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            6,
+            14,
+            10,
+            16
+          ],
+          "texture": "#band"
+        }
+      }
+    }
+  ]
+}

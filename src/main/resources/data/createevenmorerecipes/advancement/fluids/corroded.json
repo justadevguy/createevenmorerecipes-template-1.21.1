@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:corroded_pipe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.corroded.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.corroded.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/root",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:fluids_corroded",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

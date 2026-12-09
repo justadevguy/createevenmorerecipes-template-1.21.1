@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    {
+      "item": "create:fluid_valve"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:wellhead"
+  }
+}

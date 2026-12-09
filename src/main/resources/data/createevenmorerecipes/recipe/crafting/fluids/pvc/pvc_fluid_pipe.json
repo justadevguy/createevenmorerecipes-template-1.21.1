@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pvc_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:pvc_pipe"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:pvc_fluid_pipe"
+  }
+}

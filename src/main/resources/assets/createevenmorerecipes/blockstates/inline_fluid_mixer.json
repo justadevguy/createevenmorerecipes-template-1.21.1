@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/inline_fluid_mixer/block"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/inline_fluid_mixer/block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/inline_fluid_mixer/block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

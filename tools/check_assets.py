@@ -47,9 +47,23 @@ LANES = (
     "parallel_stabilizing_bath_lane",
     "routed_stabilizing_bath_lane",
     "parallel_crystal_growth_chamber_lane",
+    "parallel_dip_tank_lane",
+    "routed_dip_tank_lane",
+    "parallel_fermentation_vat_lane",
+    "routed_fermentation_vat_lane",
+    "parallel_chemical_reactor_lane",
+    "parallel_electrolyzer_lane",
+    "routed_chemical_reactor_lane",
+    "routed_electrolyzer_lane",
 )
-NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
-NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES}
+# Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
+FLUID_BLOCKS = (
+    "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
+)
+# Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
+PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
+NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS}
+NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
 
 
 def load(path):

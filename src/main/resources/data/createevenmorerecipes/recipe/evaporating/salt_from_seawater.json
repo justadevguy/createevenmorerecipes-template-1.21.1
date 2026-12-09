@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:evaporating",
+  "processing_time": 2400,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:seawater",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 2
+    }
+  ]
+}

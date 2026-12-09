@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:salt"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:salt_block"
+  }
+}

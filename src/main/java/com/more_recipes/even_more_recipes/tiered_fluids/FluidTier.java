@@ -9,6 +9,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -17,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * merge with each other, and its engines only run on its own tanks.
  *
  * A tier is a material plus whether it is compressed. Every stat is the material's grade (copper/iron 1,
- * galvanized 1.5, bronze 2, cast iron 3, steel 4, blazesteel 8) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
+ * PVC 0.5, galvanized 1.5, bronze 2, cast iron 3, steel 4, blazesteel 8) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
  * holds 4 x 10 = 40x Create's tank.
  */
 public enum FluidTier implements StringRepresentable {
@@ -35,7 +36,9 @@ public enum FluidTier implements StringRepresentable {
     COMPRESSED_CAST_IRON("compressed_cast_iron_", Material.CAST_IRON, true),
     // Frontier update: Galvanized Iron (grade 1.5) between Iron and Bronze, appended so ordinals don't move.
     GALVANIZED("galvanized_", Material.GALVANIZED, false),
-    COMPRESSED_GALVANIZED("compressed_galvanized_", Material.GALVANIZED, true);
+    COMPRESSED_GALVANIZED("compressed_galvanized_", Material.GALVANIZED, true),
+    // Fluid Expansion F5p: PVC (grade 0.5), the cheap low-pressure plastic tier; no steam engine, no Compressed version.
+    PVC("pvc_", Material.PVC, false);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -55,23 +58,36 @@ public enum FluidTier implements StringRepresentable {
      * of an ultraHeat material (like every compressed tier's) only take heat from Ultra-heated Extreme Blaze Burners.
      */
     public enum Material {
-        COPPER(1, Blocks.COPPER_BLOCK, false),
-        IRON(1, Blocks.IRON_BLOCK, false),
-        GALVANIZED(1.5, Blocks.IRON_BLOCK, false),
-        BRONZE(2, Blocks.COPPER_BLOCK, false),
-        CAST_IRON(3, Blocks.IRON_BLOCK, false),
-        STEEL(4, Blocks.IRON_BLOCK, false),
-        BLAZESTEEL(8, Blocks.IRON_BLOCK, true);
+        COPPER(1, Blocks.COPPER_BLOCK, false, false),
+        IRON(1, Blocks.IRON_BLOCK, false, false),
+        GALVANIZED(1.5, Blocks.IRON_BLOCK, false, true),
+        BRONZE(2, Blocks.COPPER_BLOCK, false, false),
+        CAST_IRON(3, Blocks.IRON_BLOCK, false, true),
+        STEEL(4, Blocks.IRON_BLOCK, false, true),
+        BLAZESTEEL(8, Blocks.IRON_BLOCK, true, true),
+        // Plastic: corrosion resistant, but melts in any fluid at 400 K or hotter (lava 1300, molten metals 1500).
+        PVC(0.5, Blocks.WHITE_CONCRETE, false, true, 400);
 
         /** Multiplies every stat; fractional (Galvanized 1.5), so int stats are rounded at their call sites. */
         public final double grade;
         public final Block baseBlock;
         public final boolean ultraHeat;
+        /** Fluid Expansion corrosion: corrosive fluids don't rust this material's pipes and tanks. */
+        public final boolean corrosionResistant;
+        /** Fluid Expansion: the hottest fluid (FluidType temperature, K) this material carries before it melts. */
+        public final int maxFluidTemperature;
 
-        Material(double grade, Block baseBlock, boolean ultraHeat) {
+        Material(double grade, Block baseBlock, boolean ultraHeat, boolean corrosionResistant) {
+            this(grade, baseBlock, ultraHeat, corrosionResistant, Integer.MAX_VALUE);
+        }
+
+        Material(double grade, Block baseBlock, boolean ultraHeat, boolean corrosionResistant,
+                 int maxFluidTemperature) {
             this.grade = grade;
             this.baseBlock = baseBlock;
             this.ultraHeat = ultraHeat;
+            this.corrosionResistant = corrosionResistant;
+            this.maxFluidTemperature = maxFluidTemperature;
         }
     }
 
@@ -94,6 +110,27 @@ public enum FluidTier implements StringRepresentable {
     /** Whether this tier's boilers only take heat from Ultra-heated Extreme Blaze Burners (see BoilerDataMixin). */
     public boolean needsUltraHeat() {
         return compressed || material.ultraHeat;
+    }
+
+    /** Fluid Expansion: corrosive fluids don't rust this tier's blocks (Galvanized, Cast Iron, Steel, Blazesteel). */
+    public boolean corrosionResistant() {
+        return material.corrosionResistant;
+    }
+
+    /** Fluid Expansion: tanks of this tier hold gases without leaking (grade 2 and up, and every Compressed tier). */
+    public boolean gasRated() {
+        return compressed || material.grade >= 2;
+    }
+
+    /** Fluid Expansion: PVC has no steam engine (so no boiler); every other tier does. */
+    public boolean hasSteamEngine() {
+        return material != Material.PVC;
+    }
+
+    /** Block properties of this tier's blocks: the material's base block, PVC softened to strength 1. */
+    public BlockBehaviour.Properties baseProperties() {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(material.baseBlock);
+        return material == Material.PVC ? properties.strength(1.0f) : properties;
     }
 
     public double tankCapacityMultiplier() {

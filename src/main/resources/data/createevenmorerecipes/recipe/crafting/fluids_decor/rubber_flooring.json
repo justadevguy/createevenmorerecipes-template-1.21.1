@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rubber"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:rubber_flooring"
+  }
+}

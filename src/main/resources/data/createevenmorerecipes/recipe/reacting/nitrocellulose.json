@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 100
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitrocellulose",
+      "count": 2
+    }
+  ]
+}

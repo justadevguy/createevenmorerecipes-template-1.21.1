@@ -19,25 +19,25 @@
 - Q6 Frost (built): `179-186`, 2.4 KB
 - Q13 Prismatic (built): `187-189`, 0.3 KB
 - Q7b Solar Tower (built): `196-198`, 0.4 KB
-- Q5 Smoky (built): `206-209`, 0.4 KB
-- Q8 Storm (built): `217-224`, 2.5 KB
-- Q7a Citrine (built): `225-228`, 0.7 KB
-- Q4 Rose (built): `233-236`, 0.5 KB
-- Q10 Verdant (built): `243-246`, 0.6 KB
-  - `greenhouse_controller`: `249-255`, 2.2 KB
-- Q3 Tuning Crystal effects (built): `256-259`, 0.4 KB
-- Q1 Crystal Growth Chamber (built): `269-272`, 0.6 KB
-- Q12 Onyx (built): `283-287`, 1.3 KB
-- Q15 Fused Quartz and extras (built): `294-296`, 0.4 KB
-- Q11 Ember (built): `304-305`, 0.6 KB
-- Q14 Dispatch Core (built): `315-323`, 1.6 KB
-- Q16b Advancements (built): `324-325`, 0.5 KB
-- Q9 Ender (built): `333-336`, 0.8 KB
-  - `ender_relay`: `342-347`, 2.7 KB
-- Q16a JEI (built): `352-354`, 0.5 KB
-- Q16d Ponder: devices (built): `362-366`, 2.5 KB
-  - Ender scenes (Q16e): `367-369`, 1.6 KB
-- Q16c Ponder: growth and heat (built): `370-377`, 2.2 KB
+- Q5 Smoky (built): `207-210`, 0.4 KB
+- Q8 Storm (built): `218-225`, 2.5 KB
+- Q7a Citrine (built): `226-229`, 0.7 KB
+- Q4 Rose (built): `234-237`, 0.5 KB
+- Q10 Verdant (built): `244-247`, 0.6 KB
+  - `greenhouse_controller`: `250-256`, 2.2 KB
+- Q3 Tuning Crystal effects (built): `257-260`, 0.4 KB
+- Q1 Crystal Growth Chamber (built): `270-273`, 0.6 KB
+- Q12 Onyx (built): `284-288`, 1.3 KB
+- Q15 Fused Quartz and extras (built): `295-297`, 0.4 KB
+- Q11 Ember (built): `305-306`, 0.6 KB
+- Q14 Dispatch Core (built): `316-324`, 1.6 KB
+- Q16b Advancements (built): `325-326`, 0.5 KB
+- Q9 Ender (built): `334-337`, 0.8 KB
+  - `ender_relay`: `343-348`, 2.7 KB
+- Q16a JEI (built): `353-355`, 0.5 KB
+- Q16d Ponder: devices (built): `363-367`, 2.5 KB
+  - Ender scenes (Q16e): `368-370`, 1.6 KB
+- Q16c Ponder: growth and heat (built): `371-378`, 2.2 KB
 <!-- /contents -->
 
 Ten quartz types, each with an early, a mid and an end-game stage, plus the Crystal Growth Chamber, budding blocks, Tuning Crystals, decor and the Dispatch Core. Package `quartz/` (holder `Quartz`, client `quartz/client/QuartzClient`). Advancement root `quartz/root`. Keep this file up to date when changing the system. Status: Q0 (foundation) built and merged on `quartz-update`: items, budding blocks, fluids, `crystal_growing` type, 89 generated recipes, assets, lang, tags, advancements, CRYSTAL upgrade slot (effects are Q3) and fan boosters. Datapack load checked on the game-test server (all recipes, loot tables and advancements load; a budding block grows to clusters) and the client loads with no asset errors; not checked by eye. The fan booster +1 is untested in game. Q5 (Smoky) built (see its section below); Q1-Q4 and Q6-Q16 not started here.
@@ -197,6 +197,7 @@ Package `quartz/prismatic/` (holder `Prismatic`, client `client/PrismaticClient`
 
 Package `quartz/citrine/tower/` (holder `SolarTower`, hooks: `SolarTower.init()` / `register(modEventBus)` after `Quartz.init()`, `SolarTower.tabItems()` after `Quartz.tabItems()`, `SolarTowerClient.init(modEventBus)` after `QuartzClient.init`). Blocks and BE types go into the shared registers (`CreateEvenMoreRecipes.BLOCKS` / `ITEMS` / `BLOCK_ENTITY_TYPES`) like the Lava Heater.
 - **`solar_receiver`** (`SolarReceiverBlock` + `SolarReceiverBlockEntity`, a `SmartBlockEntity`, lazy tick 20): Create's `BlazeBurnerBlock.HEAT_LEVEL` is NONE / KINDLED / SEETHING, never Ultra, set only on a change. `keeps a Long2LongOpenHashMap` heliostat position -> last report time; heliostats reported in the last 100 ticks count. Day (`isDay`, sky-light dimension) and not raining: 4+ Kindled, 8+ Seething. After a load it waits 60 ticks (`gracePassed`, set before `super.initialize()`, whose last act is a lazyTick) so heliostats can report before the heat drops. `BoilerHeater.REGISTRY` (registered in a `FMLCommonSetupEvent` listener added by `SolarTower.register`): Kindled 1, Seething 2, else `NO_HEAT`. Light 9 / 13. Goggles: heliostat count (with the 4 / 8 thresholds), heat, a hint when 4+ heliostats but no sun.
+- **Thermal Store charging (Fluid Expansion F4b):** a `molten_salt_thermal_store` column melts Salt from its input slot (250 mB Molten Salt per Salt every 40 ticks) while a `SolarReceiverBlock` touching any block of the column has a `HEAT_LEVEL` other than NONE (so 4+ heliostats and sun). It only reads the blockstate, never the receiver's block entity; see `guide/systems/fluid-expansion.md` ("As built (F4b)").
 - **Registry, no block scans:** a static `WeakHashMap<Level, Long2ObjectOpenHashMap<SolarReceiverBlockEntity>>` of loaded receivers (server side, filled in `initialize`, emptied in `onChunkUnloaded`, removed ones purged lazily). `SolarReceiverBlockEntity.at(level, pos)` is the cached-link check; `find(level, from)` is the search: nearest receiver with `y` above the heliostat and horizontal distance <= 16 (squared compare, ties no problem).
 - **`heliostat`** (`HeliostatBlock` + `HeliostatBlockEntity`, lazy tick 40, shape 12x13x12 px): `canSeeSky(pos.above())`; keeps `receiver` (persisted) and only searches again when `at()` no longer finds it; if the sky is open and a receiver exists it reports and is `working`. `receiver` and `working` are synced (`notifyUpdate` only on a change). Goggles: working / no receiver / sky blocked.
 - **Renderer** (`client/HeliostatRenderer`, a plain BER on `SafeBlockEntityRenderer`, no Flywheel visual; render box inflated by 0.5): the mirror partial (`models/block/heliostat/mirror.json`, `SolarTowerClient.MIRROR`, a `PartialModel` created in the static holder initialised from the client constructor) is turned about (0.5, 11.5/16, 0.5) with `Quaternionf.rotationTo(up, n)`, `n` = normalised sum of the sun direction `(-sin a, cos a, 0)`, `a = getTimeOfDay * 2 pi`, and the direction to the receiver's top. Flat when idle, with no receiver, or with the sun under the horizon (`sun.y < 0.05`).

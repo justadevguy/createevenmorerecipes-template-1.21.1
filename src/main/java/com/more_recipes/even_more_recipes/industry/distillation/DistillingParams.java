@@ -7,6 +7,7 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -21,17 +22,20 @@ import net.minecraft.network.codec.StreamCodec;
  * <li>{@code "item_levels"}: one value per ITEM result: 0 (always produced) or the number of levels the tower needs
  * before that item is produced. Absent: all 0.</li>
  * <li>{@code "ultra"}: the recipe needs an Ultra-heated Extreme Blaze Burner (shown as superheated).</li>
+ * <li>{@code "cold"}: {@code chilled}, {@code frozen} or {@code cryogenic}: the recipe needs a Cold Plate of that
+ * level beside the column (default none). A recipe needs heat or cold, never both.</li>
  * </ul>
  */
 public class DistillingParams extends ProcessingRecipeParams {
 
     /** The three extra fields as one map codec, so they pair up with Create's own. */
-    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra) {
+    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra, ColdLevel cold) {
 
         static final MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.INT.listOf().optionalFieldOf("levels", List.of()).forGetter(Extras::levels),
             Codec.INT.listOf().optionalFieldOf("item_levels", List.of()).forGetter(Extras::itemLevels),
-            Codec.BOOL.optionalFieldOf("ultra", false).forGetter(Extras::ultra)
+            Codec.BOOL.optionalFieldOf("ultra", false).forGetter(Extras::ultra),
+            ColdLevel.CODEC.optionalFieldOf("cold", ColdLevel.NONE).forGetter(Extras::cold)
         ).apply(i, Extras::new));
     }
 
@@ -43,8 +47,9 @@ public class DistillingParams extends ProcessingRecipeParams {
             params.levels = List.copyOf(pair.getSecond().levels());
             params.itemLevels = List.copyOf(pair.getSecond().itemLevels());
             params.ultra = pair.getSecond().ultra();
+            params.cold = pair.getSecond().cold();
             return params;
-        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra)));
+        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra, params.cold)));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DistillingParams> STREAM_CODEC =
         ProcessingRecipeParams.streamCodec(DistillingParams::new);
@@ -55,6 +60,8 @@ public class DistillingParams extends ProcessingRecipeParams {
     public List<Integer> itemLevels = List.of();
     /** True if the recipe needs an Ultra-heated Extreme Blaze Burner. */
     public boolean ultra;
+    /** The cold the recipe needs from a Cold Plate beside the column (none for every heat recipe; never both). */
+    public ColdLevel cold = ColdLevel.NONE;
 
     @Override
     protected void encode(RegistryFriendlyByteBuf buffer) {
@@ -62,6 +69,7 @@ public class DistillingParams extends ProcessingRecipeParams {
         writeInts(buffer, levels);
         writeInts(buffer, itemLevels);
         buffer.writeBoolean(ultra);
+        buffer.writeVarInt(cold.ordinal());
     }
 
     @Override
@@ -70,6 +78,7 @@ public class DistillingParams extends ProcessingRecipeParams {
         levels = readInts(buffer);
         itemLevels = readInts(buffer);
         ultra = buffer.readBoolean();
+        cold = ColdLevel.byOrdinal(buffer.readVarInt());
     }
 
     private static void writeInts(RegistryFriendlyByteBuf buffer, List<Integer> values) {

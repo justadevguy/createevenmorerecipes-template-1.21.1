@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.industry.distillation;
 import java.util.List;
 
 import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -90,6 +91,26 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
         return ultra() ? HeatCondition.SUPERHEATED : requiredHeat;
     }
 
+    /** The cold the recipe needs from a Cold Plate beside the column, or NONE. */
+    public ColdLevel cold() {
+        return params.cold;
+    }
+
+    /** True if the recipe runs on cold instead of heat. */
+    public boolean isCold() {
+        return params.cold != ColdLevel.NONE;
+    }
+
+    /** True if the heat under the column and the cold beside it are enough to run the recipe. */
+    public boolean conditionsSatisfied(AutoclaveHeat heat, ColdLevel cold) {
+        return isCold() ? cold.satisfies(params.cold) : heatSatisfied(heat);
+    }
+
+    /** How demanding the recipe is, for preferring the most demanding one that is satisfied: heat rank, or the cold level for a cold recipe. */
+    public int rank() {
+        return isCold() ? params.cold.ordinal() : heatRank();
+    }
+
     /** True if the burner heat under the column is enough to run the recipe. */
     public boolean heatSatisfied(AutoclaveHeat heat) {
         return ultra() ? heat.ultra() : heat.satisfies(requiredHeat);
@@ -118,6 +139,8 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
             errors.add("Distilling needs exactly one fluid ingredient, not " + fluidIngredients.size() + ".");
         if (fluidResults.isEmpty())
             errors.add("Distilling needs at least one fluid result.");
+        if (isCold() && (ultra() || requiredHeat != HeatCondition.NONE))
+            errors.add("Distilling needs heat or cold, never both.");
         List<Integer> levels = params.levels;
         if (!levels.isEmpty()) {
             if (levels.size() != fluidResults.size())

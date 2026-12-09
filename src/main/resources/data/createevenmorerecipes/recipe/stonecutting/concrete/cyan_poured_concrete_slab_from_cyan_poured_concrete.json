@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:cyan_poured_concrete"
+  },
+  "result": {
+    "id": "createevenmorerecipes:cyan_poured_concrete_slab",
+    "count": 2
+  }
+}

@@ -29,6 +29,24 @@
     "createevenmorerecipes:prismatic_quartz_wall",
     "createevenmorerecipes:prismatic_quartz_brick_wall",
     "createevenmorerecipes:rose_quartz_wall",
-    "createevenmorerecipes:rose_quartz_brick_wall"
+    "createevenmorerecipes:rose_quartz_brick_wall",
+    "createevenmorerecipes:salt_brick_wall",
+    "createevenmorerecipes:white_poured_concrete_wall",
+    "createevenmorerecipes:orange_poured_concrete_wall",
+    "createevenmorerecipes:magenta_poured_concrete_wall",
+    "createevenmorerecipes:light_blue_poured_concrete_wall",
+    "createevenmorerecipes:yellow_poured_concrete_wall",
+    "createevenmorerecipes:lime_poured_concrete_wall",
+    "createevenmorerecipes:pink_poured_concrete_wall",
+    "createevenmorerecipes:gray_poured_concrete_wall",
+    "createevenmorerecipes:light_gray_poured_concrete_wall",
+    "createevenmorerecipes:cyan_poured_concrete_wall",
+    "createevenmorerecipes:purple_poured_concrete_wall",
+    "createevenmorerecipes:blue_poured_concrete_wall",
+    "createevenmorerecipes:brown_poured_concrete_wall",
+    "createevenmorerecipes:green_poured_concrete_wall",
+    "createevenmorerecipes:red_poured_concrete_wall",
+    "createevenmorerecipes:black_poured_concrete_wall",
+    "createevenmorerecipes:reinforced_concrete_wall"
   ]
 }

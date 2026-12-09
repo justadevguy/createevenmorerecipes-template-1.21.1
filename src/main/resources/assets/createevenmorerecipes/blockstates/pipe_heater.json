@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=y,lit=false": {
+      "model": "createevenmorerecipes:block/pipe_heater/unlit"
+    },
+    "axis=y,lit=true": {
+      "model": "createevenmorerecipes:block/pipe_heater/lit"
+    },
+    "axis=x,lit=false": {
+      "model": "createevenmorerecipes:block/pipe_heater/unlit",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,lit=true": {
+      "model": "createevenmorerecipes:block/pipe_heater/lit",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,lit=false": {
+      "model": "createevenmorerecipes:block/pipe_heater/unlit",
+      "x": 90
+    },
+    "axis=z,lit=true": {
+      "model": "createevenmorerecipes:block/pipe_heater/lit",
+      "x": 90
+    }
+  }
+}

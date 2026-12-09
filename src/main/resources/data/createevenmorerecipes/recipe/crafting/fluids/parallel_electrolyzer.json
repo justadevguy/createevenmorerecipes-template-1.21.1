@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:electrolyzer"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parallel_electrolyzer"
+  }
+}

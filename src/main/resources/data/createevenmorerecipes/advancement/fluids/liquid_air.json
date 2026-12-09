@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:liquid_air_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.liquid_air.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.liquid_air.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/cold_plate",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:liquid_air_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

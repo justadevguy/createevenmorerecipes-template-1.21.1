@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:zeolite_catalyst"
+    }
+  ],
+  "processing_time": 200
+}

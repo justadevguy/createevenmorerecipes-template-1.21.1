@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/concrete/brown_poured_concrete",
+    "top": "createevenmorerecipes:block/concrete/brown_poured_concrete",
+    "side": "createevenmorerecipes:block/concrete/brown_poured_concrete"
+  }
+}

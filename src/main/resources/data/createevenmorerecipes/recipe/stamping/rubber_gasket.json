@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubber_gasket",
+      "count": 2
+    }
+  ]
+}

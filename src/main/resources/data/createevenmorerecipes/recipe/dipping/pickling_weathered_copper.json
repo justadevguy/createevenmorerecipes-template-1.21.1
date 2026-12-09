@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:weathered_copper"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "createevenmorerecipes:pickling_acids",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_block"
+    }
+  ],
+  "processing_time": 40
+}

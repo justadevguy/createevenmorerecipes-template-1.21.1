@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "salt=0": {
+      "model": "createevenmorerecipes:block/evaporation_pan/block"
+    },
+    "salt=1": {
+      "model": "createevenmorerecipes:block/evaporation_pan/salt_1"
+    },
+    "salt=2": {
+      "model": "createevenmorerecipes:block/evaporation_pan/salt_2"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_dioxide",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dry_ice",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/steel_b/polymerizer_side",
+    "top": "createevenmorerecipes:block/steel_b/polymerizer_top",
+    "bottom": "createevenmorerecipes:block/steel_b/polymerizer_bottom",
+    "particle": "createevenmorerecipes:block/steel_b/polymerizer_side"
+  }
+}

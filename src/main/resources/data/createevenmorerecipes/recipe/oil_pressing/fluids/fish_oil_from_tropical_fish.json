@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:oil_pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:tropical_fish"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fish_oil",
+      "amount": 50
+    }
+  ],
+  "processing_time": 100
+}

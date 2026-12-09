@@ -96,6 +96,7 @@ class Part:
     target: F = None                           # overrides the machine's target ratio (never above CAP)
     flask: dict = field(default_factory=dict)  # Sand Caster: {item id: count} used ONCE per run whatever the batch (Casting Sand); never priced
     batch: int = 0                             # a fixed batch k (0 = let the batch picker choose)
+    exempt: bool = False                       # a plastic / rubber part (no metal): exempt from the 2.5x ratio check
 
     def file_name(self):
         return self.name or self.out.split(":")[1]
@@ -161,6 +162,22 @@ DIE_CASTING.parts += [
     Part("minecraft:soul_lantern", {}, nonmetal={"minecraft:soul_torch": 1}, fluid=(_MI, 80)),
 ]
 MACHINES = [STAMPING, EXTRUDING, SAND_CASTING, HOBBING, DIE_CASTING, COILING]
+
+# Fluid Expansion F8a: plastics and rubber. No metal, so the 2.5x part cap does not apply (`exempt`, `target` is the
+# parts per unit input): Polyethylene -> Plastic Sheet, Rubber -> Rubber Gasket, Bakelite Resin -> Bakelite Sheet (Stamping
+# Press, Plate Die), PVC Resin -> 8 PVC Pipe and Rubber -> Hose (Extruder).
+STAMPING.parts += [
+    Part(_T + "plastic_sheet", {_T + "polyethylene_pellets": 1}, target=F(2), exempt=True, batch=1,
+         extra={"die": _T + "plate_die", "processing_time": 1}),
+    Part(_T + "rubber_gasket", {_T + "rubber": 1}, target=F(2), exempt=True, batch=1,
+         extra={"die": _T + "plate_die", "processing_time": 1}),
+    Part(_T + "bakelite_sheet", {_T + "bakelite_resin": 1}, target=F(2), exempt=True, batch=1,
+         extra={"die": _T + "plate_die", "processing_time": 1}),
+]
+EXTRUDING.parts += [
+    Part(_T + "pvc_pipe", {_T + "pvc_resin": 1}, target=F(8), exempt=True, batch=1, extra={"processing_time": 80}),
+    Part(_T + "hose", {_T + "rubber": 1}, target=F(2), exempt=True, batch=1, extra={"processing_time": 80}),
+]
 # stage hooks: each machine's stage appends its Parts to its list here, e.g.
 #   STAMPING.parts += [Part(out="create:metal_bracket", inputs={...}, extra={"die": "createevenmorerecipes:plate_die"}), ...]
 
@@ -533,7 +550,10 @@ def check_ratios(errors):
         for part in machine.parts:
             targets["%s/%s.json" % (machine.dir, part.file_name())] = part.target or machine.target
     rows = []
+    exempt = {p.out for m in MACHINES for p in m.parts if p.exempt}
     for item in pc.all_parts():
+        if item in exempt:
+            continue
         for r in pc.raw_json_routes(item, set(pc.FAB_DIRS)):
             plain = route_ratio(item, r)
             ratio = plain * BONUS.get(r.kind, 1)

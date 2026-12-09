@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:electrolyzing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:purified_brine",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chlorine",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:crude_hydrogen",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ]
+}

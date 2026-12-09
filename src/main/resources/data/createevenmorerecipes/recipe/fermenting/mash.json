@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mash",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 50
+    }
+  ]
+}

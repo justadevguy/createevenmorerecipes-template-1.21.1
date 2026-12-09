@@ -1,0 +1,18 @@
+{
+  "values": [
+    "createevenmorerecipes:benzene",
+    "createevenmorerecipes:flowing_benzene",
+    "createevenmorerecipes:chlorine",
+    "createevenmorerecipes:flowing_chlorine",
+    "createevenmorerecipes:ammonia",
+    "createevenmorerecipes:flowing_ammonia",
+    "createevenmorerecipes:hydrogen_sulfide",
+    "createevenmorerecipes:flowing_hydrogen_sulfide",
+    "createevenmorerecipes:sulfur_dioxide",
+    "createevenmorerecipes:flowing_sulfur_dioxide",
+    "createevenmorerecipes:methanol",
+    "createevenmorerecipes:flowing_methanol",
+    "createevenmorerecipes:formaldehyde",
+    "createevenmorerecipes:flowing_formaldehyde"
+  ]
+}

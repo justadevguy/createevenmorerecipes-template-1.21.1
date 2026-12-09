@@ -15,13 +15,13 @@
     - `blast_door`: `102-105`, 2.4 KB
   - I7 Storage (`infrastructure/storage/`, holder `InfraStorage`, client `storage/client/StorageClient`) — Built: `110-110`, 0.1 KB
     - `steel_silo`: `112-119`, 3.2 KB
-  - I8 Smokestacks (`infrastructure/smokestack/`, holder `Smokestacks`) - built: `120-120`, 0.1 KB
-  - I9 Classic Decor: Bronze, Cast Iron (`infrastructure/decor/classic/`, holder `ClassicDecor`) — Built: `132-140`, 3.1 KB
-  - I10 Modern Decor: Steel and paint (`infrastructure/decor/modern/`, holder `ModernDecor`) — Built: `141-144`, 1.6 KB
-  - I11 Fabrication routes (built): `150-151`, 0.4 KB
-  - I12 Advancements (built): `157-163`, 1.8 KB
-  - I13 Ponder (built): `164-190`, 4.0 KB
-  - I14 Mixin hooks (built): `191-196`, 1.4 KB
+  - I8 Smokestacks (`infrastructure/smokestack/`, holder `Smokestacks`) - built: `120-121`, 0.1 KB
+  - I9 Classic Decor: Bronze, Cast Iron (`infrastructure/decor/classic/`, holder `ClassicDecor`) — Built: `134-142`, 3.1 KB
+  - I10 Modern Decor: Steel and paint (`infrastructure/decor/modern/`, holder `ModernDecor`) — Built: `143-146`, 1.6 KB
+  - I11 Fabrication routes (built): `152-153`, 0.4 KB
+  - I12 Advancements (built): `159-165`, 1.8 KB
+  - I13 Ponder (built): `166-192`, 4.0 KB
+  - I14 Mixin hooks (built): `193-198`, 1.4 KB
 <!-- /contents -->
 
 Working infrastructure blocks for the three mid-game metals (about 80% of the update) plus a generated decor set (about 20%). Package `infrastructure/`, holder `Infrastructure`, client `infrastructure/client/InfrastructureClient`, JEI info `compat/jei/InfrastructureInfo` (lang `createevenmorerecipes.info.infrastructure.<id>`), advancement root `advancement/infrastructure/root`, item tag `createevenmorerecipes:infrastructure_items` (obtain any = root). Version 1.0.34. Not to be confused with the Industry update (`industry/`, Steel machines).
@@ -118,6 +118,8 @@ Textures, models, blockstates and loot tables: `tools/infrastructure/gen_heavy.p
 - Textures, models, blockstates, item models and loot tables: `python3 tools/infrastructure/gen_storage.py` (Pillow, deterministic). No mixins. JEI: `compat/jei/InfraStorageInfo` (one info page per block; numbers hand-copied: 8000 mB, 20 slots, 3x3, 24 tall, 16 items / 10 ticks). Not checked in game (server boot and visuals untested).
 
 ### I8 Smokestacks (`infrastructure/smokestack/`, holder `Smokestacks`) - built
+
+- **Flue Gas Scrubber (Fluid Expansion F4a, `fluids/scrubber/`)**: it sits on top of a column (or between host and column; `SmokestackDraft.of` skips a Scrubber at the start of a column) and reads the host under the column, so the draft is unchanged. See `fluid-expansion.md`.
 - **`smokestack`** (Cast Iron) and **`compressed_smokestack`** (Blazesteel): `SmokestackBlock` (a `compressed` flag; blockstate `shape` single / bottom / middle / top, joins only its own kind like `CastIronLampPostBlock`; 10 px round-ish column with a collar at the bottom and a flared cap at the top). No block entity, no mixin. `onPlace` / `onRemove` call `SmokestackDraft.notifyBoiler`, which walks down to the column's bottom and, if a Create `FluidTankBlockEntity` is below, sets its controller's `boiler.needsHeatLevelUpdate = true`. The top block (`animateTick`) emits campfire smoke while the host under the column's bottom burns: a block with `LIT` true or a Blaze Burner `HEAT_LEVEL` other than NONE, or (below a Blast Furnace / Coke Oven shell block) a lit controller within 4 blocks. Recipes: `recipe/crafting/infrastructure/{smokestack,compressed_smokestack}.json` as specified (4 each). Assets (textures, 8 block models, blockstates, item models, loot tables) come from `tools/infrastructure/gen_smokestacks.py`; tags and lang are hand-written (lang block at the end of `en_us.json`). No client hook: nothing to register on the client.
 - **Draft** (`SmokestackDraft`): `segments(Level, BlockPos firstAbove, Block type, int cap)` counts contiguous blocks upward; `heatMultiplier(n)` = 1 + 0.05 n, `fuelMultiplier(n)` = 1 - 0.05 n, `compressedHeatMultiplier(n)` = 1 + 0.05 n, `compressedFuelMultiplier(n)` = 1 - 0.03 n. `of(level, firstAbove, compressedHost)` returns a cached-able `Draft(segments, compressed)` (plain column: cap 8 on any host; compressed column: cap 16, only on a Compressed host; counted only for blocks of the same kind as the bottom block), `best(level, positions, compressedHost)` the best of several columns, `above(controller, front, size, layerUp)` the first-above positions of a multiblock layer. `Draft.pack()/unpack()` sync it in one int, `Draft.addGoggles(...)` writes "Draft: N segments (+X% heat, -Y% fuel)" (lang `createevenmorerecipes.infrastructure.draft{,.heat,.fuel}`). `stepTemperature(current, target, heat)` is `Temperature.step` with the 5% heating step multiplied (cooling unchanged).
 - **Per host** (each caches the Draft, recounts every 20 ticks, syncs it for goggles):

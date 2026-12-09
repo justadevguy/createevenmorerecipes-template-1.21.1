@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:electrolyzer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.chlor_alkali.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.chlor_alkali.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/salt_of_the_earth",
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:fluids_chlor_alkali",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

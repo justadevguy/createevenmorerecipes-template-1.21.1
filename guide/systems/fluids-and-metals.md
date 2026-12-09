@@ -19,7 +19,7 @@ Tiered fluid sets, Bronze/Steel/Blazesteel, Fluid Canisters and the Extreme Blaz
 ## Blazesteel
 
 **Blazesteel** (`blazesteel/`, all registered in `Blazesteel`): the metal above Steel, gated by Ultra heat. Create's mixing JSON can't ask for Ultra (`HeatCondition` is an enum), so the gate is a fan step instead.
-- A superheated mixer turns 4 Steel Ingots (`c:ingots/steel`) + 2 Netherite Scrap + 4 Blaze Powder + 1 Ignition Core into a Blazesteel Blend. Only Bulk Fluxing (Ultra) turns a Blend into 4 ingots. The Blend must never get a smelting/blasting/melting recipe, or Ultra heat stops being required. Ingot, sheet and sheet block mirror Steel's (`c:ingots/blazesteel`, `c:plates/blazesteel`); the items are fire resistant.
+- A superheated mixer turns 4 Steel Ingots (`c:ingots/steel`) + 2 Netherite Scrap + 4 Blaze Powder + 1 Ignition Core into a Blazesteel Blend. Only Bulk Fluxing (Ultra heat from an Extreme Blaze Burner or an Oxy-Hydrogen Burner) turns a Blend into 4 ingots. The Blend must never get a smelting/blasting/melting recipe, or Ultra heat stops being required. Ingot, sheet and sheet block mirror Steel's (`c:ingots/blazesteel`, `c:plates/blazesteel`); the items are fire resistant.
 - Ignition Core line (`recipe/<type>/blazesteel/`): Magma Block → Cinder Dust (`crushing`, Crushing Wheels only) → Molten Blaze (`mixing`, superheated: 2 dust + blaze powder + 250 mB lava → 250 mB) → Ember Quartz (`compacting`, heated: 2 quartz + 250 mB) → Tempered Ember Quartz (Bulk Melting) → Ignition Core (`sequenced_assembly/ignition_core.json` on a Steel Sheet, 3 loops of deploy quartz / fill 250 mB / press).
 - Molten Blaze is registered with `OreProcessing.slurry` (bucketless, blockless) and drawn by `BlazesteelClient` through `OreProcessingClient.registerTinted`.
 
@@ -36,6 +36,9 @@ Tiered fluid sets, Bronze/Steel/Blazesteel, Fluid Canisters and the Extreme Blaz
 
 **Ember Core (Quartz Q11).** `ExtremeBlazeBurnerBlockEntity` has a saved `emberCore` flag (an `ember_core` item fitted by right-click, dropped on break through `quartz/ember/EmberLootModifier`, shown as a goggles line). While Ultra-heated and cored, the burner burns its fuel at half speed (the burn-time decrement is skipped every other tick by a Blaze Burner mixin calling `EmberLining.skipBurn`). The Extreme burner is still the only Ultra source. See `guide/systems/quartz.md` "Q11 Ember".
 
+## PVC tier (Fluid Expansion F5p)
+
+`FluidTier.PVC` (`pvc_`, `Material.PVC`: grade 0.5, base `WHITE_CONCRETE` with strength 1, corrosion resistant, `maxFluidTemperature` 400 K), not compressed, no steam engine (`FluidTier.hasSteamEngine()` false: `FluidSet` registers no engine and the client skips its partials, renderer and visual). Not gas rated. Set `PvcTier.FLUIDS` in `fluids/pvc/`. Melting above 400 K is `FluidDecay`'s. Details and recipes in `fluid-expansion.md` "PVC fluid tier (F5b)". Assets: `tools/fluids/gen_pvc_textures.py`.
 ## Smart Mechanical Pump
 
 **Smart Mechanical Pump** (`smart_pump/`, v1.0.40): a Mechanical Pump with a built-in Smart Fluid Pipe filter and flow controls. 14 blocks: `smart_mechanical_pump` (Create's copper network, tier null) and `<prefix>smart_mechanical_pump` for every `FluidTier` (13, incl. Galvanized). `SmartPumpBlock extends TieredPumpBlock`, so the tier's pressure multiplier, stress and pipe-network separation come from the existing tier code; `SmartPumpBlockEntity extends PumpBlockEntity` with its own type per block. Holder `SmartPumps` (`ALL`, `of(tier)`), hooked by one line each in `CreateEvenMoreRecipes` (register, commonSetup, tab) and `CreateEvenMoreRecipesClient` (`SmartPumpsClient`).

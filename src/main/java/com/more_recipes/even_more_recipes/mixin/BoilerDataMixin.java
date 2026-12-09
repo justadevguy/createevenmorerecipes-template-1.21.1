@@ -104,7 +104,7 @@ public abstract class BoilerDataMixin implements TieredBoiler {
         remap = false)
     private double createevenmorerecipes$engineCapacity(Block engine, Operation<Double> original) {
         if (createevenmorerecipes$tier != null)
-            return original.call(FluidSet.of(createevenmorerecipes$tier).engine.get());
+            return original.call(FluidSet.of(createevenmorerecipes$tier).engineBlock());
         return original.call(engine);
     }
 }

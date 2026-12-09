@@ -1,0 +1,35 @@
+{
+  "type": "createevenmorerecipes:steam_cracking",
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:naphtha",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethylene",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:propylene",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:benzene",
+      "amount": 100
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 100
+    }
+  ]
+}

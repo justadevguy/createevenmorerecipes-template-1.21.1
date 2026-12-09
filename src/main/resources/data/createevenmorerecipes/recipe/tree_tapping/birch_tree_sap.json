@@ -1,0 +1,8 @@
+{
+  "type": "createevenmorerecipes:tree_tapping",
+  "log": "#minecraft:birch_logs",
+  "result": {
+    "id": "createevenmorerecipes:tree_sap",
+    "amount": 25
+  }
+}

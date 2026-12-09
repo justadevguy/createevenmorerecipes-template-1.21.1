@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:settling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:seawater",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 600
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 400
+    }
+  ],
+  "processing_time": 600
+}

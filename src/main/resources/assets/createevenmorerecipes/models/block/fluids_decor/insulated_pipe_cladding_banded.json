@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/fluids_decor/insulated_pipe_cladding_end",
+    "side": "createevenmorerecipes:block/fluids_decor/insulated_pipe_cladding_banded"
+  }
+}

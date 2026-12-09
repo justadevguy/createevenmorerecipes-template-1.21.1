@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phenol",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:formaldehyde",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bakelite_resin",
+      "count": 2
+    }
+  ]
+}

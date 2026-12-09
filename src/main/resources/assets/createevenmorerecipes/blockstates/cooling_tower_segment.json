@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shape=single": {
+      "model": "createevenmorerecipes:block/steel_b/cooling_tower_segment_single"
+    },
+    "shape=bottom": {
+      "model": "createevenmorerecipes:block/steel_b/cooling_tower_segment_bottom"
+    },
+    "shape=middle": {
+      "model": "createevenmorerecipes:block/steel_b/cooling_tower_segment_middle"
+    },
+    "shape=top": {
+      "model": "createevenmorerecipes:block/steel_b/cooling_tower_segment_top"
+    }
+  }
+}

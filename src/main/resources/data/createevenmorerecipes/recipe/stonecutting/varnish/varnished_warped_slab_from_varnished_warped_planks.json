@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:varnished_warped_planks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:varnished_warped_slab",
+    "count": 2
+  }
+}

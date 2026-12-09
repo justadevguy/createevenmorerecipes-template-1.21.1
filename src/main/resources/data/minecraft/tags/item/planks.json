@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:varnished_oak_planks",
+    "createevenmorerecipes:varnished_spruce_planks",
+    "createevenmorerecipes:varnished_birch_planks",
+    "createevenmorerecipes:varnished_jungle_planks",
+    "createevenmorerecipes:varnished_acacia_planks",
+    "createevenmorerecipes:varnished_dark_oak_planks",
+    "createevenmorerecipes:varnished_mangrove_planks",
+    "createevenmorerecipes:varnished_cherry_planks",
+    "createevenmorerecipes:varnished_crimson_planks",
+    "createevenmorerecipes:varnished_warped_planks",
+    "createevenmorerecipes:varnished_bamboo_planks"
+  ]
+}

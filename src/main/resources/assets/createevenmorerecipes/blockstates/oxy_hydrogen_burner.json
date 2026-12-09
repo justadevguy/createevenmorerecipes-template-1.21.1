@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "blaze=none,ultra=false": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=none,ultra=true": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=smouldering,ultra=false": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=smouldering,ultra=true": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=fading,ultra=false": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=fading,ultra=true": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=kindled,ultra=false": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=kindled,ultra=true": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=seething,ultra=false": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner"
+    },
+    "blaze=seething,ultra=true": {
+      "model": "createevenmorerecipes:block/oxy_hydrogen_burner_lit"
+    }
+  }
+}

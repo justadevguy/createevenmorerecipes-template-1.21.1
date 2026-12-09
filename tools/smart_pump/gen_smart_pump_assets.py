@@ -44,7 +44,7 @@ MOD = "createevenmorerecipes"
 CREATE_JARS = sorted(p for p in (Path.home() / ".gradle/caches/modules-2/files-2.1/com.simibubi.create").glob(
     "create-1.21.1/*/*/create-1.21.1-*.jar") if not p.name.endswith("-sources.jar"))
 
-PREFIXES = ["", "iron_", "galvanized_", "bronze_", "cast_iron_", "steel_", "blazesteel_", "compressed_",
+PREFIXES = ["", "iron_", "galvanized_", "pvc_", "bronze_", "cast_iron_", "steel_", "blazesteel_", "compressed_",
             "compressed_iron_", "compressed_galvanized_", "compressed_bronze_", "compressed_cast_iron_",
             "compressed_steel_", "compressed_blazesteel_"]
 

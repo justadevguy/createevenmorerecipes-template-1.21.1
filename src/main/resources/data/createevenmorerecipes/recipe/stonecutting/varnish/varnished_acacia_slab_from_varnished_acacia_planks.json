@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:varnished_acacia_planks"
+  },
+  "result": {
+    "id": "createevenmorerecipes:varnished_acacia_slab",
+    "count": 2
+  }
+}

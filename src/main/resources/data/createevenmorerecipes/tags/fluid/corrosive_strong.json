@@ -1,0 +1,16 @@
+{
+  "values": [
+    "createevenmorerecipes:lye",
+    "createevenmorerecipes:flowing_lye",
+    "createevenmorerecipes:chlorine",
+    "createevenmorerecipes:flowing_chlorine",
+    "createevenmorerecipes:sulfuric_acid",
+    "createevenmorerecipes:flowing_sulfuric_acid",
+    "createevenmorerecipes:nitric_acid",
+    "createevenmorerecipes:flowing_nitric_acid",
+    "createevenmorerecipes:hydrochloric_acid",
+    "createevenmorerecipes:flowing_hydrochloric_acid",
+    "createevenmorerecipes:hydrogen_sulfide",
+    "createevenmorerecipes:flowing_hydrogen_sulfide"
+  ]
+}

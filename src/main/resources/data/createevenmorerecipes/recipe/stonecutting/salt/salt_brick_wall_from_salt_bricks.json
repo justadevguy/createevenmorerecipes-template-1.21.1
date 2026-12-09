@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:salt_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:salt_brick_wall"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:plate_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polyethylene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_sheet",
+      "count": 2
+    }
+  ]
+}

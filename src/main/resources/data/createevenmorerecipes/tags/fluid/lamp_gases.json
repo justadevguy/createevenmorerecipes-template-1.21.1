@@ -2,6 +2,10 @@
   "values": [
     "createevenmorerecipes:coke_oven_gas",
     "createevenmorerecipes:fuel_gas",
-    "createevenmorerecipes:biogas"
+    "createevenmorerecipes:biogas",
+    "createevenmorerecipes:coal_gas",
+    "createevenmorerecipes:wood_gas",
+    "createevenmorerecipes:lpg",
+    "createevenmorerecipes:petroleum_gas"
   ]
 }

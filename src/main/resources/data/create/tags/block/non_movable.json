@@ -42,6 +42,15 @@
     "createevenmorerecipes:routed_stabilizing_bath",
     "createevenmorerecipes:routed_stabilizing_bath_lane",
     "createevenmorerecipes:parallel_crystal_growth_chamber",
-    "createevenmorerecipes:parallel_crystal_growth_chamber_lane"
+    "createevenmorerecipes:parallel_crystal_growth_chamber_lane",
+    "createevenmorerecipes:hose_reel",
+    "createevenmorerecipes:parallel_chemical_reactor",
+    "createevenmorerecipes:parallel_chemical_reactor_lane",
+    "createevenmorerecipes:parallel_electrolyzer",
+    "createevenmorerecipes:parallel_electrolyzer_lane",
+    "createevenmorerecipes:routed_chemical_reactor",
+    "createevenmorerecipes:routed_chemical_reactor_lane",
+    "createevenmorerecipes:routed_electrolyzer",
+    "createevenmorerecipes:routed_electrolyzer_lane"
   ]
 }

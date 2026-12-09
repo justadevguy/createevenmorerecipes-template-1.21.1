@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "blaze=none,part=single": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/single"
+    },
+    "blaze=smouldering,part=single": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/single"
+    },
+    "blaze=fading,part=single": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/single"
+    },
+    "blaze=kindled,part=single": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/single"
+    },
+    "blaze=seething,part=single": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/single_hot"
+    },
+    "blaze=none,part=bottom": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/bottom"
+    },
+    "blaze=smouldering,part=bottom": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/bottom"
+    },
+    "blaze=fading,part=bottom": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/bottom"
+    },
+    "blaze=kindled,part=bottom": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/bottom"
+    },
+    "blaze=seething,part=bottom": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/bottom"
+    },
+    "blaze=none,part=middle": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/middle"
+    },
+    "blaze=smouldering,part=middle": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/middle"
+    },
+    "blaze=fading,part=middle": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/middle"
+    },
+    "blaze=kindled,part=middle": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/middle"
+    },
+    "blaze=seething,part=middle": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/middle"
+    },
+    "blaze=none,part=top": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/top"
+    },
+    "blaze=smouldering,part=top": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/top"
+    },
+    "blaze=fading,part=top": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/top"
+    },
+    "blaze=kindled,part=top": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/top"
+    },
+    "blaze=seething,part=top": {
+      "model": "createevenmorerecipes:block/cast_iron_b/thermal_store/top_hot"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/concrete_barrier_striped"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/concrete_barrier_striped"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/concrete_barrier_striped",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/concrete_barrier_striped",
+      "y": 90
+    }
+  }
+}
