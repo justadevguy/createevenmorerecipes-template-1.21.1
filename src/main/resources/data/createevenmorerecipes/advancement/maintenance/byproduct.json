@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:prismatic_reagent"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.byproduct.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.byproduct.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:maintenance/root",
+  "criteria": {
+    "prismatic_reagent": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:prismatic_reagent"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "prismatic_reagent"
+    ]
+  ]
+}

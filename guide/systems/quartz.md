@@ -131,7 +131,7 @@ New `MachineUpgradeItem.Kind.CRYSTAL` with its **own slots**: 1, 2 on a Compress
 |---|---|---|
 | `rose_tuning_crystal` | Signal Tuning Crystal | a redstone signal pauses the machine; comparator reads progress 0-15 |
 | `smoky_tuning_crystal` | Heat-Hold Tuning Crystal | keeps the last heat level for 10 s after the heater drops |
-| `frost_tuning_crystal` | Coolant Tuning Crystal | lubricant on this machine lasts 2x |
+| `frost_tuning_crystal` | Coolant Tuning Crystal | every fluid buff on this machine lasts 2x: lubricant, Cooling and Cutting Fluid (Maintenance; `MachineBuffs.lasts`), stacking cap doubled too |
 | `ender_tuning_crystal` | Ender Tuning Crystal | outputs go to a paired Ender Receptacle within 64 blocks (Q9) |
 | `verdant_tuning_crystal` | Verdant Tuning Crystal | +25% chance on chanced outputs, only for recipes with no result in `createevenmorerecipes:no_chance_boost` (metal in every form, crushed ores, ores, gems, ore-line intermediates; shared with Maintenance's Byproduct Recovery) |
 | `onyx_tuning_crystal` | Silent Tuning Crystal | no sound, no particles |

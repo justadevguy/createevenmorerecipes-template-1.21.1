@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spring_mount"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.damped.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.damped.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:maintenance/root",
+  "criteria": {
+    "spring_mount": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spring_mount"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spring_mount"
+    ]
+  ]
+}
