@@ -12,6 +12,7 @@ changes nothing.
 B1 Cooling: items ice_pack, packed_ice_pack, blue_ice_pack (textures/item/maintenance/); blocks coolant_jacket
 (copper plate with a coolant coil and a brass inlet, facing like the Drip Oiler) and compressed_coolant_jacket
 (cube_bottom_top, bronze with a frosted coolant window).
+B2 Damping: items felt_pad, cork_mount, spring_mount.
 """
 
 import sys
@@ -163,5 +164,81 @@ def gen_cooling():
     cube_block("compressed_coolant_jacket", "compressed_coolant_jacket_side", "compressed_coolant_jacket_top")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B2 Damping
+# ---------------------------------------------------------------------------------------------------------------------
+
+FELT = ramp("#3a3a40", "#55555e", "#72727c", "#8e8e98", "#ababb4")
+CORK = ramp("#5c3d1e", "#86592c", "#b07a42", "#cf9c62", "#e8c08a")
+
+
+def felt_pad():
+    """A square felt pad, stitched round the edge, seen at a slight angle."""
+    img = new()
+    px = img.load()
+    for y in range(4, 13):
+        for x in range(2, 14):
+            t = 0.55 + 0.08 * (((x * 7 + y * 3) % 5) - 2) / 2 - 0.2 * (y - 4) / 8
+            px[x, y] = pick(FELT, t)
+    for x in range(2, 14):
+        px[x, 4] = pick(FELT, 0.85)
+        px[x, 12] = pick(FELT, 0.15)
+    for x in range(3, 13, 2):
+        px[x, 6] = pick(FELT, 0.95)
+        px[x, 10] = pick(FELT, 0.95)
+    for x, y in outline(img):
+        px[x, y] = pick(FELT, 0.0)
+    return img
+
+
+def cork_mount():
+    """A cork block with an iron base plate and two nail heads."""
+    img = new()
+    px = img.load()
+    for y in range(3, 11):
+        for x in range(3, 13):
+            t = 0.6 - 0.3 * (x - 3) / 9 + (0.15 if (x * 5 + y * 7) % 6 == 0 else 0) - (0.12 if (x + y * 3) % 7 == 0 else 0)
+            px[x, y] = pick(CORK, t)
+    for x in range(3, 13):
+        px[x, 3] = pick(CORK, 0.9)
+    rect(px, 2, 11, 13, 13, pick(STEEL, 0.45))
+    for x in range(2, 14):
+        px[x, 11] = pick(STEEL, 0.8)
+        px[x, 13] = pick(STEEL, 0.2)
+    for x in (5, 10):
+        px[x, 12] = pick(STEEL, 0.95)
+    for x, y in outline(img):
+        px[x, y] = pick(CORK, 0.0)
+    return img
+
+
+def spring_mount():
+    """A steel coil spring between a cast iron foot and a leather-faced top plate."""
+    img = new()
+    px = img.load()
+    rect(px, 3, 2, 12, 3, pick(LEATHER, 0.6))
+    for x in range(3, 13):
+        px[x, 2] = pick(LEATHER, 0.85)
+    rect(px, 3, 4, 12, 4, pick(STEEL, 0.6))
+    for i, y in enumerate(range(5, 12)):
+        for x in range(4, 12):
+            on = (x + y + (i % 2)) % 4 in (0, 1)
+            if on:
+                px[x, y] = pick(STEEL, 0.85 - 0.45 * (x - 4) / 7)
+    rect(px, 2, 12, 13, 13, pick(GUNMETAL, 0.55))
+    for x in range(2, 14):
+        px[x, 12] = pick(GUNMETAL, 0.9)
+    for x, y in outline(img):
+        px[x, y] = pick(GUNMETAL, 0.0)
+    return img
+
+
+def gen_damping():
+    for name, img in (("felt_pad", felt_pad()), ("cork_mount", cork_mount()), ("spring_mount", spring_mount())):
+        save(img, "item/maintenance/%s.png" % name)
+        item_model(name)
+
+
 if __name__ == "__main__":
     gen_cooling()
+    gen_damping()

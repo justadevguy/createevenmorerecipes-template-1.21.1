@@ -6631,5 +6631,11 @@
   "createevenmorerecipes.maintenance.attachment.display.spent": "Spent Oil: %s mB",
   "createevenmorerecipes.maintenance.attachment.display.no_machine": "No machine",
   "createevenmorerecipes.maintenance.attachment.display.time": "Time left: %s",
-  "createevenmorerecipes.display_source.buff_attachment": "Maintenance Attachment"
+  "createevenmorerecipes.display_source.buff_attachment": "Maintenance Attachment",
+  "item.createevenmorerecipes.felt_pad": "Felt Pad",
+  "item.createevenmorerecipes.felt_pad.tooltip.summary": "Right-click a machine (or let a _Deployer_ do it) to damp it: _x0.9_ stress for _20 minutes_. On a _generator_ it gives _x1.1_ capacity instead.",
+  "item.createevenmorerecipes.cork_mount": "Cork Mount",
+  "item.createevenmorerecipes.cork_mount.tooltip.summary": "Right-click a machine to damp it: _x0.8_ stress for _30 minutes_ (generators: _x1.2_ capacity).",
+  "item.createevenmorerecipes.spring_mount": "Spring Mount",
+  "item.createevenmorerecipes.spring_mount.tooltip.summary": "Right-click a machine to damp it: _x0.7_ stress for _40 minutes_ (generators: _x1.3_ capacity). With Bearing Kits a machine never goes below _half_ its stress."
 }

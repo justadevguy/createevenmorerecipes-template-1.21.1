@@ -19,6 +19,11 @@ public final class MaintenanceItems {
     public static final DeferredItem<BuffItem> PACKED_ICE_PACK = item(BuffGrades.PACKED_ICE_PACK, false);
     public static final DeferredItem<BuffItem> BLUE_ICE_PACK = item(BuffGrades.BLUE_ICE_PACK, false);
 
+    // ---- B2 Damping ------------------------------------------------------------------------------------------------
+    public static final DeferredItem<BuffItem> FELT_PAD = item(BuffGrades.FELT_PAD, false);
+    public static final DeferredItem<BuffItem> CORK_MOUNT = item(BuffGrades.CORK_MOUNT, false);
+    public static final DeferredItem<BuffItem> SPRING_MOUNT = item(BuffGrades.SPRING_MOUNT, false);
+
     private MaintenanceItems() {}
 
     private static DeferredItem<BuffItem> item(BuffGrade grade, boolean fireResistant) {

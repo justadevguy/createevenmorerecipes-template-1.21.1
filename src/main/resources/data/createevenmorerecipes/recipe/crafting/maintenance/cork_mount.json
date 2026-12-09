@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:bark"
+    },
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:cork_mount"
+  }
+}
