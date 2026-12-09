@@ -118,5 +118,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzPonderScenes.register(helper);
         // The Quartz update's device scenes (same plugin)
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzDevicePonderScenes.register(helper);
+        // The Fluid Expansion update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.fluids.ponder.FluidPonderScenes.register(helper);
     }
 }
