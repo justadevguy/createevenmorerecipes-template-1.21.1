@@ -228,19 +228,19 @@ _stamp("rail_die", 1, "minecraft:activator_rail", {IRON_I: 1}, nonmetal={"minecr
 # Steel Offcut), the ingot is the unit and the picker finds the batch at the press's 1.5x. Plate Die: plating, doors,
 # trapdoors; Frame Die: bars and the shutter.
 for _mat in ("bronze", "steel"):
-    _ing = "#c:ingots/" + _mat
+    _ing = "#createevenmorerecipes:gated/ingots/" + _mat
     for _out, _die in (("riveted_bronze_plating" if _mat == "bronze" else "steel_plating", "plate_die"),
                        (_mat + "_door", "plate_die"), (_mat + "_trapdoor", "plate_die"), (_mat + "_bars", "frame_die")):
         STAMPING.parts.append(Part(out=_T + _out, inputs={_ing: 1}, extra={"die": _T + _die, "processing_time": 1}))
-STAMPING.parts.append(Part(out=_T + "steel_shutter", inputs={"#c:ingots/steel": 1}, extra={"die": _T + "frame_die", "processing_time": 1}))
+STAMPING.parts.append(Part(out=_T + "steel_shutter", inputs={"#createevenmorerecipes:gated/ingots/steel": 1}, extra={"die": _T + "frame_die", "processing_time": 1}))
 
 
 # Millworks (M11): Shell Die for the Steel Chute and Pneumatic Tube, Frame Die for the Pallet Rack. One ingot a unit, no Offcut.
 STAMPING.parts += [
-    Part(out=_T + "steel_chute", inputs={"#c:ingots/steel": 1}, extra={"die": _T + "shell_die", "processing_time": 1}),
-    Part(out=_T + "pneumatic_tube", inputs={"#c:ingots/bronze": 1}, nonmetal={"minecraft:glass": F(1, 6)},
+    Part(out=_T + "steel_chute", inputs={"#createevenmorerecipes:gated/ingots/steel": 1}, extra={"die": _T + "shell_die", "processing_time": 1}),
+    Part(out=_T + "pneumatic_tube", inputs={"#createevenmorerecipes:gated/ingots/bronze": 1}, nonmetal={"minecraft:glass": F(1, 6)},
          extra={"die": _T + "shell_die", "processing_time": 1}),
-    Part(out=_T + "pallet_rack", inputs={"#c:ingots/steel": 1}, nonmetal={"#minecraft:wooden_slabs": F(1, 2)},
+    Part(out=_T + "pallet_rack", inputs={"#createevenmorerecipes:gated/ingots/steel": 1}, nonmetal={"#minecraft:wooden_slabs": F(1, 2)},
          extra={"die": _T + "frame_die", "processing_time": 1}),
 ]
 
@@ -266,8 +266,8 @@ HOBBING.parts += [
     _hob("create:encased_chain_drive", {_ACASE: 1, "minecraft:iron_nugget": 3}),
     _hob("create:adjustable_chain_gearshift", {"create:encased_chain_drive": 1, "create:electron_tube": 1}),
     _hob("createevenmorerecipes:iron_gear", {"#c:plates/iron": 2}, time=80),
-    _hob("createevenmorerecipes:bronze_gear", {"#c:plates/bronze": 2}, time=80),
-    _hob("createevenmorerecipes:steel_gear", {"#c:plates/steel": 2}, time=80),
+    _hob("createevenmorerecipes:bronze_gear", {"#createevenmorerecipes:gated/plates/bronze": 2}, time=80),
+    _hob("createevenmorerecipes:steel_gear", {"#createevenmorerecipes:gated/plates/steel": 2}, time=80),
     _hob("createevenmorerecipes:brass_gear", {"#c:plates/brass": 2}, time=80),
     _hob("createevenmorerecipes:steel_encased_shaft", {_SHAFT: 1, _SCASE: 1}),
     _hob("createevenmorerecipes:steel_encased_cogwheel", {_COG: 1, _SCASE: 1}),
@@ -287,17 +287,17 @@ EXTRUDING.parts += [
     Part("create:piston_extension_pole", {"create:andesite_alloy": 1}, nonmetal={"#minecraft:planks": F(1, 4)}, extra=_EX),
     Part("create:fluid_pipe", {"minecraft:copper_ingot": 1}, extra=_EX),
     Part(_T + "iron_fluid_pipe", {"create:fluid_pipe": 8, "minecraft:iron_ingot": 1}, extra=_EX),
-    Part(_T + "bronze_fluid_pipe", {_T + "iron_fluid_pipe": 8, "#c:ingots/bronze": 1}, extra=_EX),
-    Part(_T + "cast_iron_fluid_pipe", {_T + "bronze_fluid_pipe": 8, "#c:ingots/cast_iron": 1}, extra=_EX),
-    Part(_T + "steel_fluid_pipe", {_T + "cast_iron_fluid_pipe": 8, "#c:ingots/steel": 1}, extra=_EX),
-    Part(_T + "blazesteel_fluid_pipe", {_T + "steel_fluid_pipe": 8, "#c:ingots/blazesteel": 1}, extra=_EX),
+    Part(_T + "bronze_fluid_pipe", {_T + "iron_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
+    Part(_T + "cast_iron_fluid_pipe", {_T + "bronze_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/cast_iron": 1}, extra=_EX),
+    Part(_T + "steel_fluid_pipe", {_T + "cast_iron_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
+    Part(_T + "blazesteel_fluid_pipe", {_T + "steel_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/blazesteel": 1}, extra=_EX),
     Part(_T + "iron_rod", {"minecraft:iron_ingot": 1}, extra=_EX),
-    Part(_T + "bronze_rod", {"#c:ingots/bronze": 1}, extra=_EX),
-    Part(_T + "steel_rod", {"#c:ingots/steel": 1}, extra=_EX),
-    Part(_T + "steel_wire", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "bronze_rod", {"#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_rod", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
+    Part(_T + "steel_wire", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
     Part(_T + "iron_nails", {"minecraft:iron_ingot": 1}, extra=_EX),
-    Part(_T + "bronze_rivets", {"#c:ingots/bronze": 1}, extra=_EX),
-    Part(_T + "steel_bolts", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "bronze_rivets", {"#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_bolts", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
     Part("minecraft:chain", {"minecraft:iron_ingot": 1}, extra=_EX),
     Part("minecraft:lightning_rod", {"minecraft:copper_ingot": 1}, extra=_EX),
     Part("minecraft:tripwire_hook", {"minecraft:iron_ingot": 1}, nonmetal={"minecraft:stick": F(1, 2), "#minecraft:planks": F(1, 2)}, extra=_EX),
@@ -306,11 +306,11 @@ EXTRUDING.parts += [
 
 # Infrastructure decor (I11): chains of the three metals, the Steel I-Beam and the Pipe Rack, one ingot a unit.
 EXTRUDING.parts += [
-    Part(_T + "bronze_chain", {"#c:ingots/bronze": 1}, extra=_EX),
-    Part(_T + "steel_chain", {"#c:ingots/steel": 1}, extra=_EX),
-    Part(_T + "cast_iron_chain", {"#c:ingots/cast_iron": 1}, extra=_EX),
-    Part(_T + "steel_i_beam", {"#c:ingots/steel": 1}, extra=_EX),
-    Part(_T + "pipe_rack", {"#c:ingots/steel": 1}, extra=_EX),
+    Part(_T + "bronze_chain", {"#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
+    Part(_T + "steel_chain", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
+    Part(_T + "cast_iron_chain", {"#createevenmorerecipes:gated/ingots/cast_iron": 1}, extra=_EX),
+    Part(_T + "steel_i_beam", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
+    Part(_T + "pipe_rack", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
 ]
 
 
@@ -352,7 +352,7 @@ SAND_CASTING.parts += [
 COILING.parts += [
     Part(_T + "copper_wire", {"#c:ingots/copper": 1}, extra={"processing_time": 80}),
     Part(_T + "gold_wire", {"#c:ingots/gold": 1}, extra={"processing_time": 80}),
-    Part(_T + "red_alloy_wire", {"#c:ingots/red_alloy": 1}, extra={"processing_time": 80}),  # Redstone R8
+    Part(_T + "red_alloy_wire", {"#createevenmorerecipes:gated/ingots/red_alloy": 1}, extra={"processing_time": 80}),  # Redstone R8
     Part(_T + "iron_spring", {_T + "iron_rod": 2}, extra={"processing_time": 100}),
     Part(_T + "steel_spring", {_T + "steel_wire": 2}, extra={"processing_time": 100}),
 ]

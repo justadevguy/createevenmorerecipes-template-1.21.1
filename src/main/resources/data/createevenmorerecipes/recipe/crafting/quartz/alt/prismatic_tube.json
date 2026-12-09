@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:plates/blazesteel"
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
     },
     {
       "item": "createevenmorerecipes:polished_prismatic_quartz"

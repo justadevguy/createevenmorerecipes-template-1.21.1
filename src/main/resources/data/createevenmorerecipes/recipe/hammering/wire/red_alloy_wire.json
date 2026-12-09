@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:hammering",
   "ingredients": [
     {
-      "tag": "c:plates/red_alloy"
+      "tag": "createevenmorerecipes:gated/plates/red_alloy"
     }
   ],
   "results": [

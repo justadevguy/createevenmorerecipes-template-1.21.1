@@ -8,7 +8,7 @@
   ],
   "key": {
     "G": {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     },
     "M": {
       "item": "createevenmorerecipes:thermal_mechanism"

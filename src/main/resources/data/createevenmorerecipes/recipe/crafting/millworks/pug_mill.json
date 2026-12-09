@@ -8,7 +8,7 @@
   ],
   "key": {
     "C": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     },
     "S": {
       "item": "create:shaft"

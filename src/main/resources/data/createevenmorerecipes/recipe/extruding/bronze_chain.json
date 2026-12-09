@@ -3,7 +3,7 @@
   "processing_time": 80,
   "ingredients": [
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     }
   ],
   "results": [

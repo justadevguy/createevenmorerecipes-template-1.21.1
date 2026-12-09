@@ -6,10 +6,10 @@
       "item": "create:item_vault"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
       "item": "createevenmorerecipes:steel_bolts"

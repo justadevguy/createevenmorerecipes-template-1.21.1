@@ -6,16 +6,16 @@
       "item": "createevenmorerecipes:cast_iron_steam_engine"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     }
   ],
   "result": {

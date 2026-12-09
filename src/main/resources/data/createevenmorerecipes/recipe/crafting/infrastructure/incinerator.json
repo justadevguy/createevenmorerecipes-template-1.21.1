@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     },
     "B": {
       "item": "createevenmorerecipes:cast_iron_bars"

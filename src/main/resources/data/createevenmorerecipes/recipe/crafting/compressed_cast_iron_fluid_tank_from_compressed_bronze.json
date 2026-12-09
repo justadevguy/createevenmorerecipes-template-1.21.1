@@ -9,10 +9,10 @@
       "item": "createevenmorerecipes:cast_iron_sheet_block"
     },
     {
-      "tag": "c:flanges/cast_iron"
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
     },
     {
-      "tag": "c:flanges/cast_iron"
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
     }
   ],
   "result": {

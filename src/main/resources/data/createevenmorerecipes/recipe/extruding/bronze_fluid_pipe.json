@@ -27,7 +27,7 @@
       "item": "createevenmorerecipes:iron_fluid_pipe"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     }
   ],
   "results": [

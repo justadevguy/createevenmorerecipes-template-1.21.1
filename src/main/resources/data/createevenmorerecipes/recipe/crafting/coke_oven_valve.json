@@ -9,7 +9,7 @@
       "item": "create:fluid_pipe"
     },
     {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     {
       "item": "createevenmorerecipes:bronze_bushing"

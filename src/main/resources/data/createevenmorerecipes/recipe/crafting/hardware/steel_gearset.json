@@ -8,10 +8,10 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "G": {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     },
     "B": {
       "item": "createevenmorerecipes:steel_ball_bearing"

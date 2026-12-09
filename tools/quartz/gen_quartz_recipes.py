@@ -183,7 +183,7 @@ def generate():
     # --- Tubes -----------------------------------------------------------------------------------------------------
     for n in NINE:
         t = TYPES[n]
-        sheet = "c:plates/" + SHEETS[n]
+        sheet = ("createevenmorerecipes:gated/plates/" if SHEETS[n] in ("steel", "blazesteel") else "c:plates/") + SHEETS[n]
         recipe("crafting", short(t[TUBE]), shaped(["P", "S"], {"P": item(t[POLISHED]), "S": tag(sheet)}, t[TUBE]))
         recipe("crafting", "alt/" + short(t[TUBE]), {
             "type": "minecraft:crafting_shapeless", "category": "misc",

@@ -16,7 +16,7 @@
           "item": "create:incomplete_track"
         },
         {
-          "tag": "c:plates/steel"
+          "tag": "createevenmorerecipes:gated/plates/steel"
         }
       ],
       "results": [
@@ -32,7 +32,7 @@
           "item": "create:incomplete_track"
         },
         {
-          "tag": "c:plates/steel"
+          "tag": "createevenmorerecipes:gated/plates/steel"
         }
       ],
       "results": [

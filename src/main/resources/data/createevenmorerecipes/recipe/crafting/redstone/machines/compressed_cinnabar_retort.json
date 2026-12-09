@@ -17,7 +17,7 @@
       "item": "createevenmorerecipes:cinnabar_retort"
     },
     "G": {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     },
     "T": {
       "item": "createevenmorerecipes:thermal_mechanism"

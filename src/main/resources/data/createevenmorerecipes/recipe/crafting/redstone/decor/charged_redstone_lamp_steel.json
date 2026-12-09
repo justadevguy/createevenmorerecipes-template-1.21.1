@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "L": {
       "item": "createevenmorerecipes:charged_redstone_lattice"

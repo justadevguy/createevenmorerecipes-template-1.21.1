@@ -7,8 +7,8 @@
     " S "
   ],
   "key": {
-    "S": { "tag": "c:plates/steel" },
-    "P": { "tag": "c:springs/steel" },
+    "S": { "tag": "createevenmorerecipes:gated/plates/steel" },
+    "P": { "tag": "createevenmorerecipes:gated/springs/steel" },
     "B": { "item": "createevenmorerecipes:steel_ball_bearing" },
     "R": { "item": "createevenmorerecipes:rivet_gun" }
   },

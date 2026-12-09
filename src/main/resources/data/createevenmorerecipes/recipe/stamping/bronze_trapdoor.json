@@ -4,28 +4,28 @@
   "processing_time": 1,
   "ingredients": [
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     }
   ],
   "results": [

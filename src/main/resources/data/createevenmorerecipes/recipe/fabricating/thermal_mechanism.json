@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:forged_bronze_sheet"
     },
     {
-      "tag": "c:gears/bronze"
+      "tag": "createevenmorerecipes:gated/gears/bronze"
     },
     {
       "type": "neoforge:single",

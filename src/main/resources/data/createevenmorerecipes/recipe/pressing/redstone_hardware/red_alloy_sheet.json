@@ -2,7 +2,7 @@
   "type": "create:pressing",
   "ingredients": [
     {
-      "tag": "c:ingots/red_alloy"
+      "tag": "createevenmorerecipes:gated/ingots/red_alloy"
     }
   ],
   "results": [

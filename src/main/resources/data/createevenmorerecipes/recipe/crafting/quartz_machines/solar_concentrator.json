@@ -14,7 +14,7 @@
       "item": "createevenmorerecipes:citrine_tube"
     },
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "M": {
       "item": "createevenmorerecipes:thermal_mechanism"

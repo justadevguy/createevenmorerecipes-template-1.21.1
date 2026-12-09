@@ -363,8 +363,8 @@ def key(item=None, tag=None):
     return {"tag": tag} if tag else {"item": item}
 
 
-CI = key(tag="c:plates/cast_iron")
-BZ = key(tag="c:plates/bronze")
+CI = key(tag="createevenmorerecipes:gated/plates/cast_iron")
+BZ = key(tag="createevenmorerecipes:gated/plates/bronze")
 BB = key(item=MOD + ":bronze_bushing")
 ROD = key(item=MOD + ":bronze_rod")
 

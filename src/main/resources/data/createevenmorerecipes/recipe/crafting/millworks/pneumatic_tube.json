@@ -6,7 +6,7 @@
   ],
   "key": {
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "G": {
       "item": "minecraft:glass"

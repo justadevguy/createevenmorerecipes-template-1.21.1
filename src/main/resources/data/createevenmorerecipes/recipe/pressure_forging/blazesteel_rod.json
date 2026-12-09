@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:pressure_forging",
   "ingredients": [
     {
-      "tag": "c:ingots/blazesteel"
+      "tag": "createevenmorerecipes:gated/ingots/blazesteel"
     }
   ],
   "results": [
