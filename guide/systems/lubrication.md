@@ -1,6 +1,6 @@
 # Lubrication update
 
-Oils and greases make machines work faster, any machine, not only the Trip Hammer. Package `lubrication/` (holder `Lubrication`, client `lubrication/client/LubricationClient`, JEI `compat/jei/LubricationJEI` + `LubricantsCategory`, Ponder `lubrication/ponder/`). Version 1.0.35. Keep this file up to date when changing the system. Status: built and merged, game-tested (see Testing); **not checked by eye in game**.
+Oils and greases make machines work faster, any machine, not only the Trip Hammer. Package `lubrication/` (holder `Lubrication`, client `lubrication/client/LubricationClient`, JEI `compat/jei/LubricationJEI` + `MachineBuffsCategory` (was `LubricantsCategory`; since the Maintenance update it lists every buff grade), Ponder `lubrication/ponder/`). Version 1.0.35. Keep this file up to date when changing the system. Status: built and merged, game-tested (see Testing); **not checked by eye in game**.
 
 ## Rules
 
@@ -42,7 +42,7 @@ Oils and greases make machines work faster, any machine, not only the Trip Hamme
 
 ## Integration
 
-- JEI: category `createevenmorerecipes.recipe.lubricants` (one entry per grade, catalysts the oilers, cans and greases), info pages `createevenmorerecipes.info.lubrication.*` on both fluids, the greases, oilers, cans and the Central Lubricator.
+- JEI: category `createevenmorerecipes.recipe.machine_buffs` (Maintenance's `MachineBuffsCategory`; one entry per Lubrication grade and per Maintenance buff grade, catalysts the oilers, cans and every Maintenance block and tool), info pages `createevenmorerecipes.info.lubrication.*` on both fluids, the greases, oilers, cans and the Central Lubricator.
 - Advancements `advancement/lubrication/`: `root` (any of Grease, Oil Can, Drip Oiler), `drip_oiler`, `compressed_drip_oiler`, `oil_can`, `steel_oil_can`, `blazing_grease` (goal), `central_lubricator` (goal).
 - Ponder (`lubrication/ponder/`: `LubricationPonderScenes`, `LubricationPonderTags`, `scenes/LubricationScenes` + `LubricationSceneKit`, hooked with one line each in `KineticPonderScenes.register` / `KineticPonderTags.register`): tag `createevenmorerecipes:lubrication` (icon Drip Oiler) and 5 scenes, `drip_oiler`, `compressed_drip_oiler`, `oil_can_grease` (Oil Cans and all greases, a Deployer applying grease), `central_lubricator`, `mounted_oiler` (Drill on a bearing contraption). Ponder has no server logic, so `LubricationSceneKit` writes the lubrication, tanks and the Deployer's held grease by hand. Structures from `tools/ponder/lubrication.py` (via `tools/gen_ponder_structures.py`), lang from `tools/gen_ponder_lang.py`. Numbers in the scene text are hand-copied.
 - Assets: `tools/lubrication/gen_lubrication_assets.py` writes every texture, model and blockstate of the update (the Central Lubricator's are children of the Lubricator's models); a rerun leaves `git status` clean. Loot tables, the pickaxe tag and lang are hand-written.
