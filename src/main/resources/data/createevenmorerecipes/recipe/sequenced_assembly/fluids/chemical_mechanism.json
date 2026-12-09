@@ -33,7 +33,7 @@
           "item": "createevenmorerecipes:incomplete_chemical_mechanism"
         },
         {
-          "tag": "c:bolts/steel"
+          "tag": "createevenmorerecipes:gated/bolts/steel"
         }
       ],
       "results": [
@@ -65,7 +65,7 @@
           "item": "createevenmorerecipes:incomplete_chemical_mechanism"
         },
         {
-          "tag": "c:flanges/cast_iron"
+          "tag": "createevenmorerecipes:gated/flanges/cast_iron"
         }
       ],
       "results": [

@@ -101,7 +101,7 @@ def main():
         # Recipes
         write_json(DATA / f"recipe/crafting/fluids/parallel_{machine}.json", shaped(f"parallel_{machine}", [
             "HHH", "SMS", " C "], {
-            "H": item(f"{MOD}:{machine}"), "S": tag("c:plates/bronze"), "M": item(f"{MOD}:parallel_mechanism"),
+            "H": item(f"{MOD}:{machine}"), "S": tag("createevenmorerecipes:gated/plates/bronze"), "M": item(f"{MOD}:parallel_mechanism"),
             "C": item(f"{MOD}:bronze_casing")}))
         write_json(DATA / f"recipe/crafting/fluids/routed_{machine}.json", {
             "type": "minecraft:crafting_shapeless", "category": "misc",

@@ -8,7 +8,7 @@
   ],
   "key": {
     "H": {
-      "tag": "c:plates/hardened_steel"
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
     },
     "N": {
       "item": "createevenmorerecipes:ceramic_nozzle"

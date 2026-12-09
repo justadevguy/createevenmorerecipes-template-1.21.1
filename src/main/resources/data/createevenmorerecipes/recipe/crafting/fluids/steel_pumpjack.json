@@ -6,22 +6,22 @@
       "item": "createevenmorerecipes:pumpjack"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     }
   ],
   "result": {

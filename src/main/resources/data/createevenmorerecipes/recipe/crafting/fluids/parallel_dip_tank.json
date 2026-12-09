@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:dip_tank"
     },
     "S": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "M": {
       "item": "createevenmorerecipes:parallel_mechanism"

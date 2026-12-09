@@ -6,10 +6,10 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     {
       "item": "create:fluid_pipe"

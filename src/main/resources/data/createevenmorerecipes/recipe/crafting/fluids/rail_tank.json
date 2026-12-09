@@ -3,31 +3,31 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
       "item": "createevenmorerecipes:steel_fluid_tank"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     },
     {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     }
   ],
   "result": {

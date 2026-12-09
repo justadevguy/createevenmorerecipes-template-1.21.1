@@ -210,7 +210,7 @@ def recipes():
     m = lambda n: "%s:%s" % (MOD, n)  # noqa: E731
     # Crafting (every Bronze machine has a Thermal Mechanism)
     mech = item(m("thermal_mechanism"))
-    plates = tag("c:plates/bronze")
+    plates = tag("createevenmorerecipes:gated/plates/bronze")
     crafting("settling_tank", ["PMP", "T T"], {"P": plates, "M": mech, "T": item("create:fluid_tank")})
     crafting("inline_fluid_mixer", ["FPF", "WMF"],
              {"F": item("create:fluid_pipe"), "P": plates, "W": item("create:whisk"), "M": mech})

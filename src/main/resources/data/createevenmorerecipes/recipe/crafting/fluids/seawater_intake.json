@@ -8,7 +8,7 @@
   ],
   "key": {
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "T": {
       "item": "createevenmorerecipes:thermal_mechanism"

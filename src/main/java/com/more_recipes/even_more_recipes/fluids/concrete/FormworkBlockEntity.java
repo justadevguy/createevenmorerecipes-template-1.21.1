@@ -44,7 +44,7 @@ public class FormworkBlockEntity extends SmartBlockEntity implements IHaveGoggle
     /** F11b: one steel rod (rebar) makes the pour Reinforced Concrete. */
     public final ItemStackHandler rebarInv;
     public static final TagKey<net.minecraft.world.item.Item> REBAR =
-        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "rods/steel"));
+        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "gated/rods/steel"));
     private final IFluidHandler fillOnly = new FillOnly();
     private final IItemHandler dyeOnly = new DyeOnly();
     private int settingTicks;
