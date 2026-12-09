@@ -102,5 +102,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzPonderTags.register(helper);
         // The Quartz update's device scenes (same plugin)
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzDevicePonderTags.register(helper);
+        // The Fluid Expansion's chemistry scenes (same plugin)
+        com.more_recipes.even_more_recipes.fluids.ponder.ChemPonderTags.register(helper);
     }
 }
