@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:hobbing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:shaft"
+    },
+    {
+      "item": "create:shaft"
+    },
+    {
+      "item": "create:shaft"
+    },
+    {
+      "item": "create:shaft"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_encased_shaft",
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G G",
+    " S ",
+    "G G"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/titanium"
+    },
+    "S": {
+      "item": "createevenmorerecipes:hardened_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_gearset"
+  }
+}

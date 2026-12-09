@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:hobbing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_gear",
+      "count": 9
+    }
+  ]
+}

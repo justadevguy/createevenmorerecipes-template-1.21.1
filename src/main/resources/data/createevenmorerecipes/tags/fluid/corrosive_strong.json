@@ -11,6 +11,8 @@
     "createevenmorerecipes:hydrochloric_acid",
     "createevenmorerecipes:flowing_hydrochloric_acid",
     "createevenmorerecipes:hydrogen_sulfide",
-    "createevenmorerecipes:flowing_hydrogen_sulfide"
+    "createevenmorerecipes:flowing_hydrogen_sulfide",
+    "createevenmorerecipes:titanium_tetrachloride",
+    "createevenmorerecipes:flowing_titanium_tetrachloride"
   ]
 }

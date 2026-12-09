@@ -499,17 +499,20 @@ def main():
     keg("iron_nail_keg", "iron", ITEMS / "iron_nails.png", 1)
     keg("bronze_rivet_keg", "bronze", ITEMS / "bronze_rivets.png", 2)
     keg("steel_bolt_keg", "steel", ITEMS / "steel_bolts.png", 3)
+    METAL["titanium"] = [(58, 61, 77), (105, 111, 136), (158, 166, 194), (205, 212, 234)]
+    keg("titanium_bolt_keg", "titanium", ITEMS / "titanium_bolts.png", 7)
     spool("copper_wire_spool", "copper", 4)
     spool("gold_wire_spool", "gold", 5)
     spool("steel_wire_spool", "steel", 6)
-    for i, metal in enumerate(("iron", "bronze", "steel", "blazesteel")):
+    for i, metal in enumerate(("iron", "bronze", "steel", "titanium", "blazesteel")):
         if metal == "blazesteel":
             METAL["blazesteel"] = pick(colours_of(ITEMS / "blazesteel_rod.png"), 4)
         rod_bundle(f"{metal}_rod_bundle", metal, 10 + i)
     for i, (n, png) in enumerate((("iron_gear", "iron_gear"), ("bronze_gear", "bronze_gear"),
                                   ("steel_gear", "steel_gear"), ("hardened_steel_gear", "hardened_steel_gear"),
+                                  ("titanium_gear", "titanium_gear"),
                                   ("brass_gear", "brass_gear"), ("iron_spring", "iron_spring"),
-                                  ("steel_spring", "steel_spring"))):
+                                  ("steel_spring", "steel_spring"), ("titanium_spring", "titanium_spring"))):
         crate(f"{n}_crate", ITEMS / f"{png}.png", 20 + i)
 
 

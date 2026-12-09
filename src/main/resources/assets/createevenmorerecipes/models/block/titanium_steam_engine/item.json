@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/steam_engine/item",
+  "textures": {
+    "0": "createevenmorerecipes:block/titanium_steam_engine/cam_linkage",
+    "1": "createevenmorerecipes:block/titanium_steam_engine/engine",
+    "particle": "createevenmorerecipes:block/titanium_steam_engine/copper_underside"
+  }
+}

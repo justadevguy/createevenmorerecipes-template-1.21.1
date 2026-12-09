@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_tetrachloride_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.titanium_tetrachloride.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.titanium_tetrachloride.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/chlor_alkali",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_tetrachloride_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/nuggets/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_ingot"
+  }
+}

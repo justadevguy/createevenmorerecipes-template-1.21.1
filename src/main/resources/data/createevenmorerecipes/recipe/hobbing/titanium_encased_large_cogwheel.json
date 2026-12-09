@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:hobbing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_casing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_encased_large_cogwheel",
+      "count": 9
+    }
+  ]
+}

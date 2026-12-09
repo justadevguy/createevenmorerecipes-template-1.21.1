@@ -363,7 +363,7 @@ def write_all():
 
 # ---- checks ---------------------------------------------------------------------------------------------------------
 METAL_RESULT = re.compile(r"(ingot|nugget|crystal|^[a-z_:]*raw_|ore_dust|_scrap$|molten_(iron|copper|gold|zinc|tin|bronze|steel|"
-                          r"cast_iron|blazesteel|brass|lead|silver|nickel|aluminum|osmium|uranium|netherite))")
+                          r"cast_iron|titanium|blazesteel|brass|lead|silver|nickel|aluminum|osmium|uranium|netherite))")
 
 
 def results_of(data):

@@ -44,6 +44,7 @@
     "createevenmorerecipes:molten_salt_bucket",
     "createevenmorerecipes:molten_sulfur_bucket",
     "createevenmorerecipes:molten_slag_bucket",
-    "createevenmorerecipes:liquid_concrete_bucket"
+    "createevenmorerecipes:liquid_concrete_bucket",
+    "createevenmorerecipes:titanium_tetrachloride_bucket"
   ]
 }

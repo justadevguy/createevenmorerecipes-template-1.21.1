@@ -195,6 +195,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
         FluidExpansionJEI.register(registration);
+        TitaniumInfo.register(registration);
         FoundryInfo.register(registration);
         SmartPumpInfo.register(registration);
         InfrastructureInfo.register(registration);

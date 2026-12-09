@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS ",
+    "BBB",
+    "RS "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "B": {
+      "tag": "c:barrels/wooden"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_titanium_fluid_tank"
+  }
+}

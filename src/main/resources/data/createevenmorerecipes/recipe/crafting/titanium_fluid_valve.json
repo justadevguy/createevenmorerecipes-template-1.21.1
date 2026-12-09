@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_fluid_valve"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_fluid_valve"
+  }
+}

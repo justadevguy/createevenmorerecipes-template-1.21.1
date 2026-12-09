@@ -1,7 +1,7 @@
 {
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "tag": "createevenmorerecipes:gated/plates/steel"
+    "tag": "createevenmorerecipes:gated/plates/titanium"
   },
   "loops": 3,
   "results": [
@@ -15,7 +15,7 @@
     },
     {
       "chance": 4.0,
-      "id": "createevenmorerecipes:steel_sheet"
+      "id": "createevenmorerecipes:titanium_sheet"
     }
   ],
   "sequence": [

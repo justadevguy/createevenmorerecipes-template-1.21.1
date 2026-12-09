@@ -6,6 +6,8 @@
     "createevenmorerecipes:hardened_gearset",
     "createevenmorerecipes:spring_loader",
     "createevenmorerecipes:advanced_spring_loader",
-    "createevenmorerecipes:flywheel_upgrade"
+    "createevenmorerecipes:flywheel_upgrade",
+    "createevenmorerecipes:titanium_bearing_kit",
+    "createevenmorerecipes:titanium_gearset"
   ]
 }

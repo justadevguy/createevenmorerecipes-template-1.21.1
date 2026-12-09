@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:block_mold"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_titanium",
+      "amount": 810
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_sheet_block"
+    },
+    {
+      "id": "createevenmorerecipes:block_mold"
+    }
+  ]
+}

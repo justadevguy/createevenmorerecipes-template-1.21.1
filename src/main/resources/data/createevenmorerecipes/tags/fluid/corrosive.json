@@ -27,6 +27,8 @@
     "createevenmorerecipes:phenol",
     "createevenmorerecipes:flowing_phenol",
     "createevenmorerecipes:pyroligneous_acid",
-    "createevenmorerecipes:flowing_pyroligneous_acid"
+    "createevenmorerecipes:flowing_pyroligneous_acid",
+    "createevenmorerecipes:titanium_tetrachloride",
+    "createevenmorerecipes:flowing_titanium_tetrachloride"
   ]
 }

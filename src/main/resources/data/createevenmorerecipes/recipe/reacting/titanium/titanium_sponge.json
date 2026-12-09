@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:titanium_tetrachloride",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dry_hydrogen",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_sponge"
+    },
+    {
+      "id": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 150
+    }
+  ],
+  "processing_time": 200
+}

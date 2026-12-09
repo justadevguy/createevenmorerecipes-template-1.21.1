@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_titanium_smart_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_blazesteel_smart_fluid_pipe"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:coiling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_rod"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_rod"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_spring",
+      "count": 4
+    }
+  ]
+}

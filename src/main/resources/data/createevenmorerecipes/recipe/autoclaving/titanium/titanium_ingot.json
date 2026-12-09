@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_sponge"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_ingot"
+    }
+  ],
+  "processing_time": 200
+}

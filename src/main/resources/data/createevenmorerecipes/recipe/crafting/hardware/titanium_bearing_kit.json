@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    " K ",
+    "BPB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "K": {
+      "item": "createevenmorerecipes:steel_bearing_kit"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_bearing_kit"
+  }
+}

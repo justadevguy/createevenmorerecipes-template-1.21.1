@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/titanium"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:titanium_sheet"
+  }
+}

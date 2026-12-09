@@ -44,13 +44,13 @@ phenol:WATERY:F4D8D8 pyroligneous_acid:WATERY:8A4A22 wood_gas:GAS:A89878 coal_ta
 pine_resin:OILY:C88A28 turpentine:WATERY:F8F0D0 varnish:OILY:B86A20 latex:WATERY:F4F2E8 tree_sap:WATERY:E8DCA8
 maple_syrup:OILY:A0521C cider:WATERY:E0A040 mead:WATERY:E8B848 vinegar:WATERY:E8D8B0 cream:WATERY:FFF8E8
 fish_oil:OILY:C8B048 molten_glass:MOLTEN:F8A860:P molten_salt:MOLTEN:FFC890 molten_sulfur:MOLTEN:E89020
-molten_slag:MOLTEN:8A5030 liquid_concrete:WATERY:9A9A94:P
+molten_slag:MOLTEN:8A5030 liquid_concrete:WATERY:9A9A94:P titanium_tetrachloride:WATERY:E8E4C8
 """
 FLUIDS = []
 for tok in TABLE.split():
     p = tok.split(":")
     FLUIDS.append((p[0], p[1], tuple(int(p[2][i:i + 2], 16) for i in (0, 2, 4)), len(p) > 3))
-assert len(FLUIDS) == 61
+assert len(FLUIDS) == 62
 
 STILL_OF = {"WATERY": "slurry", "MOLTEN": "molten", "OILY": "oily", "CRYO": "cryo"}
 

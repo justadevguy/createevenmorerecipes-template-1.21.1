@@ -13,6 +13,8 @@
     "createevenmorerecipes:methanol",
     "createevenmorerecipes:flowing_methanol",
     "createevenmorerecipes:formaldehyde",
-    "createevenmorerecipes:flowing_formaldehyde"
+    "createevenmorerecipes:flowing_formaldehyde",
+    "createevenmorerecipes:titanium_tetrachloride",
+    "createevenmorerecipes:flowing_titanium_tetrachloride"
   ]
 }
