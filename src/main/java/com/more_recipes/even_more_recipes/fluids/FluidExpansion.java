@@ -62,6 +62,7 @@ public final class FluidExpansion {
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
     public static void register(IEventBus modEventBus) {
+        FluidExpansionAdvancements.register(modEventBus); // F12
         CastIronB.init(); // F4b
         CastIronB.register(modEventBus); // F4b
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.register(modEventBus);

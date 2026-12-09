@@ -155,6 +155,7 @@ public final class FluidDecay {
         level.destroyBlock(pos, false);
         drop(level, pos, tank ? CORRODED_TANK_PLATE : CORRODED_PIPE);
         level.playSound(null, pos, SoundEvents.ANVIL_BREAK, SoundSource.BLOCKS, 0.6f, 0.7f);
+        com.more_recipes.even_more_recipes.fluids.FluidExpansionAdvancements.CORRODED.get().triggerNear(level, pos);
         if (FluidHazards.isGas(fluid))
             vent(level, pos, fluid);
     }

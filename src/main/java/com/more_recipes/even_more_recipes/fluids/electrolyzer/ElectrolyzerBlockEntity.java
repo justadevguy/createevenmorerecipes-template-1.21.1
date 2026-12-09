@@ -69,6 +69,8 @@ public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<Electrol
             worn.setDamageValue(damage);
             inputInv.setStackInSlot(0, worn);
         }
+        if (level != null)
+            com.more_recipes.even_more_recipes.fluids.FluidExpansionAdvancements.CHLOR_ALKALI.get().triggerNear(level, worldPosition);
         return remainders;
     }
 

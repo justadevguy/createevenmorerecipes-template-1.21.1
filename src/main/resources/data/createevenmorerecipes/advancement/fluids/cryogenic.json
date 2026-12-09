@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:liquid_nitrogen_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.cryogenic.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.cryogenic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/liquid_air",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:liquid_nitrogen_bucket",
+              "createevenmorerecipes:liquid_oxygen_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

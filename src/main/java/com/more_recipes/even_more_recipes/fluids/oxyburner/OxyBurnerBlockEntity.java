@@ -2,7 +2,12 @@ package com.more_recipes.even_more_recipes.fluids.oxyburner;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.bulk_processing.BulkFanTypes;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
+import com.more_recipes.even_more_recipes.fluids.FluidExpansionAdvancements;
+import com.simibubi.create.content.kinetics.fan.AirCurrent;
+import com.simibubi.create.content.kinetics.fan.IAirCurrentSource;
+import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -14,6 +19,7 @@ import com.simibubi.create.foundation.item.ItemHelper;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -206,7 +212,12 @@ public class OxyBurnerBlockEntity extends SmartBlockEntity implements IHaveGoggl
                 wearNozzles();
             }
         }
+        boolean wasLit = getBlockState().getValue(ExtremeBlazeBurnerBlock.ULTRA);
         setLit(burnLeft > 0);
+        if (burnLeft > 0 && !wasLit)
+            FluidExpansionAdvancements.OXY_HYDROGEN.get().triggerNear(level, worldPosition);
+        if (burnLeft > 0 && level.getGameTime() % FAN_SCAN_TICKS == 0 && fluxingFanThrough())
+            FluidExpansionAdvancements.BLAZESTEEL_BY_TORCH.get().triggerNear(level, worldPosition);
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;
             sendData();
@@ -249,6 +260,34 @@ public class OxyBurnerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         FluidStack taken = from.drain(new FluidStack(fluid, want), IFluidHandler.FluidAction.EXECUTE);
         if (!taken.isEmpty())
             tank.fill(taken, IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    /** How often a lit burner looks for a fan blowing a Bulk Fluxing current through it (advancement only). */
+    private static final int FAN_SCAN_TICKS = 40;
+    private static final int FAN_SCAN_RANGE = 24;
+
+    /**
+     * Whether an air current source within {@value #FAN_SCAN_RANGE} blocks on any axis blows (or pulls) through this
+     * burner while the burner is a Bulk Fluxing catalyst. Only asked every {@value #FAN_SCAN_TICKS} ticks while lit.
+     */
+    private boolean fluxingFanThrough() {
+        if (FanProcessingType.getAt(level, worldPosition) != BulkFanTypes.FLUXING.get()
+            || level.getNearestPlayer(worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5, 16, false) == null)
+            return false;
+        for (Direction d : Direction.values()) {
+            for (int k = 1; k <= FAN_SCAN_RANGE; k++) {
+                BlockPos at = worldPosition.relative(d, k);
+                if (!level.isLoaded(at))
+                    break;
+                if (level.getBlockEntity(at) instanceof IAirCurrentSource source) {
+                    AirCurrent current = source.getAirCurrent();
+                    if (current != null && source.getAirflowOriginSide() == d.getOpposite() && current.maxDistance >= k - 0.5f)
+                        return true;
+                    break;
+                }
+            }
+        }
+        return false;
     }
 
     private void setLit(boolean lit) {
