@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
+import com.more_recipes.even_more_recipes.maintenance.overdrive.OverdriveCoils;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +30,7 @@ public final class Maintenance {
         MaintenanceFluids.init();
         MaintenanceItems.init();
         BuffAttachments.init();
+        OverdriveCoils.init();
     }
 
     /** Called from the mod constructor: our own registers and game-bus listeners. */
@@ -57,12 +59,14 @@ public final class Maintenance {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         BuffAttachments.registerCapabilities(event);
+        OverdriveCoils.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(BuffAttachments.tabItems());
+        items.addAll(OverdriveCoils.tabItems());
         items.addAll(MaintenanceItems.tabItems());
         return items;
     }

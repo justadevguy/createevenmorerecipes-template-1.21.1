@@ -6653,5 +6653,16 @@
   "item.createevenmorerecipes.combustion_catalyst": "Combustion Catalyst",
   "item.createevenmorerecipes.combustion_catalyst.tooltip.summary": "Right-click a heater: fuel burns _x1.5_ longer for _20 minutes_.",
   "item.createevenmorerecipes.blazing_additive": "Blazing Additive",
-  "item.createevenmorerecipes.blazing_additive.tooltip.summary": "Right-click a heater: fuel burns _x2_ longer for _40 minutes_. With an _Ember Lining_ a Blaze Burner's fuel lasts up to _x4_."
+  "item.createevenmorerecipes.blazing_additive.tooltip.summary": "Right-click a heater: fuel burns _x2_ longer for _40 minutes_. With an _Ember Lining_ a Blaze Burner's fuel lasts up to _x4_.",
+  "item.createevenmorerecipes.overdrive_charge": "Overdrive Charge",
+  "item.createevenmorerecipes.supercharged_overdrive_charge": "Supercharged Overdrive Charge",
+  "block.createevenmorerecipes.overdrive_coil": "Overdrive Coil",
+  "createevenmorerecipes.maintenance.overdrive_coil.charges": "Charges loaded: %s",
+  "block.createevenmorerecipes.overdrive_coil.tooltip.summary": "Holds up to nine stacks of _Overdrive Charges_ and fires them into the machines it touches on a _redstone pulse_.",
+  "block.createevenmorerecipes.overdrive_coil.tooltip.condition1": "On a rising redstone edge",
+  "block.createevenmorerecipes.overdrive_coil.tooltip.behaviour1": "Gives _one charge_ to every machine on its six faces that can take a burst (the longest charge first). Machines still bursting or cooling down are skipped and keep nothing.",
+  "block.createevenmorerecipes.overdrive_coil.tooltip.condition2": "Loading",
+  "block.createevenmorerecipes.overdrive_coil.tooltip.behaviour2": "Right-click with charges, or feed it with funnels and hoppers. An empty hand takes them back. Comparators read how full it is.",
+  "item.createevenmorerecipes.overdrive_charge.tooltip.summary": "Right-click a machine (or load an _Overdrive Coil_) for a _x2_ speed burst for _30 seconds_, then a _2 minute_ cooldown (halved while Cooling is active). The burst counts under the speed cap.",
+  "item.createevenmorerecipes.supercharged_overdrive_charge.tooltip.summary": "Right-click a machine (or load an _Overdrive Coil_) for a _x2_ speed burst for _60 seconds_, then the same cooldown as an Overdrive Charge."
 }

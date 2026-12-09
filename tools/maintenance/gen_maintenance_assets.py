@@ -16,6 +16,8 @@ B2 Damping: items felt_pad, cork_mount, spring_mount.
 B3 Cutting Fluid: blocks cutting_fluid_nozzle (steel plate, sight-slot body, brass spout) and
 compressed_cutting_fluid_nozzle (cube_bottom_top, bronze with an amber window and a spout).
 B4 Fuel Economy: items fuel_stabilizer (briquette), combustion_catalyst and blazing_additive (vials).
+B5 Overdrive: items overdrive_charge, supercharged_overdrive_charge (cells); block overdrive_coil (cube_bottom_top,
+brass frame round a copper winding, redstone core; powered=true swaps to the _on textures with a violet core).
 """
 
 import sys
@@ -371,8 +373,81 @@ def gen_fuel():
         item_model(name)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B5 Overdrive
+# ---------------------------------------------------------------------------------------------------------------------
+
+SPARK = ramp("#5a1a7a", "#8a2ec4", "#b860f0", "#dca0ff", "#f6e6ff")
+REDSTONE = ramp("#4a0a0a", "#8a1010", "#c41c1c", "#f04040", "#ff9a9a")
+
+
+def charge(core, cap):
+    """Overdrive Charge: a squat cell with metal caps and a glowing core band."""
+    img = new()
+    px = img.load()
+    for y in range(3, 14):
+        for x in range(4, 12):
+            t = 0.8 - 0.5 * (x - 4) / 7
+            if y <= 4 or y >= 12:
+                px[x, y] = pick(cap, t)
+            else:
+                px[x, y] = pick(core, t + (0.2 if (x + y) % 5 == 0 else 0))
+    rect(px, 7, 1, 8, 2, pick(cap, 0.9))
+    for x in range(5, 11):
+        px[x, 8] = pick(SPARK, 0.95 if x % 2 else 0.75)
+    for x, y in outline(img):
+        px[x, y] = pick(cap, 0.0)
+    return img
+
+
+def coil_side(lit):
+    """Brass frame around a copper winding, a redstone core showing through the middle."""
+    img = plate(BRASS, False)
+    px = img.load()
+    for y in range(3, 13):
+        for x in range(3, 13):
+            band = (y - 3) % 2
+            px[x, y] = pick(COPPER, 0.75 - 0.35 * (x - 3) / 9 - 0.2 * band)
+    core = SPARK if lit else REDSTONE
+    for y in range(6, 10):
+        for x in range(6, 10):
+            px[x, y] = pick(core, 0.95 - 0.12 * (abs(x - 7.5) + abs(y - 7.5)) + (0.1 if lit else 0))
+    return img
+
+
+def coil_top(lit):
+    img = plate(BRASS, True)
+    px = img.load()
+    for y in range(4, 12):
+        for x in range(4, 12):
+            d = max(abs(x - 7.5), abs(y - 7.5))
+            px[x, y] = pick(COPPER, 0.8 - 0.1 * d) if d > 1.5 else pick(SPARK if lit else REDSTONE, 0.85)
+    return img
+
+
+def gen_overdrive():
+    save(charge(REDSTONE, COPPER), "item/maintenance/overdrive_charge.png")
+    save(charge(SPARK, BRASS), "item/maintenance/supercharged_overdrive_charge.png")
+    item_model("overdrive_charge")
+    item_model("supercharged_overdrive_charge")
+    tex = "%s:block/maintenance/" % MOD
+    for lit in (False, True):
+        suffix = "_on" if lit else ""
+        save(coil_side(lit), "block/maintenance/overdrive_coil_side%s.png" % suffix)
+        save(coil_top(lit), "block/maintenance/overdrive_coil_top%s.png" % suffix)
+        write_json("models/block/overdrive_coil%s.json" % suffix, {
+            "parent": "minecraft:block/cube_bottom_top", "textures": {
+                "side": tex + "overdrive_coil_side" + suffix, "top": tex + "overdrive_coil_top" + suffix,
+                "bottom": tex + "overdrive_coil_top" + suffix}})
+    write_json("models/item/overdrive_coil.json", {"parent": "%s:block/overdrive_coil" % MOD})
+    write_json("blockstates/overdrive_coil.json", {"variants": {
+        "powered=false": {"model": "%s:block/overdrive_coil" % MOD},
+        "powered=true": {"model": "%s:block/overdrive_coil_on" % MOD}}})
+
+
 if __name__ == "__main__":
     gen_cooling()
     gen_damping()
     gen_cutting()
     gen_fuel()
+    gen_overdrive()

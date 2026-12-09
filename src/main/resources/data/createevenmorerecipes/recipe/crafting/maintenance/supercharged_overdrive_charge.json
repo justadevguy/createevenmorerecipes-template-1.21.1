@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:supercharged_redstone_lattice"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "item": "createevenmorerecipes:overdrive_charge"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:supercharged_overdrive_charge"
+  }
+}

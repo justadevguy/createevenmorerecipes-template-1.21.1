@@ -816,6 +816,7 @@
     "createevenmorerecipes:coolant_jacket",
     "createevenmorerecipes:compressed_coolant_jacket",
     "createevenmorerecipes:cutting_fluid_nozzle",
-    "createevenmorerecipes:compressed_cutting_fluid_nozzle"
+    "createevenmorerecipes:compressed_cutting_fluid_nozzle",
+    "createevenmorerecipes:overdrive_coil"
   ]
 }

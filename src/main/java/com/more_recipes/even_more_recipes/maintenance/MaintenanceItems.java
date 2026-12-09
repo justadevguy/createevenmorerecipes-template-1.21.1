@@ -29,6 +29,10 @@ public final class MaintenanceItems {
     public static final DeferredItem<BuffItem> COMBUSTION_CATALYST = item(BuffGrades.COMBUSTION_CATALYST, false);
     public static final DeferredItem<BuffItem> BLAZING_ADDITIVE = item(BuffGrades.BLAZING_ADDITIVE, true);
 
+    // ---- B5 Overdrive ----------------------------------------------------------------------------------------------
+    public static final DeferredItem<BuffItem> OVERDRIVE_CHARGE = item(BuffGrades.OVERDRIVE_CHARGE, false);
+    public static final DeferredItem<BuffItem> SUPERCHARGED_OVERDRIVE_CHARGE = item(BuffGrades.SUPERCHARGED_OVERDRIVE_CHARGE, false);
+
     private MaintenanceItems() {}
 
     private static DeferredItem<BuffItem> item(BuffGrade grade, boolean fireResistant) {

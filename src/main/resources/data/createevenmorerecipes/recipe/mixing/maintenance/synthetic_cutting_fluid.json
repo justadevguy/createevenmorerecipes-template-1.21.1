@@ -4,16 +4,11 @@
     {
       "type": "neoforge:single",
       "fluid": "createevenmorerecipes:synthetic_lubricant",
-      "amount": 500
+      "amount": 750
     },
     {
       "type": "neoforge:single",
       "fluid": "createevenmorerecipes:glycerin",
-      "amount": 250
-    },
-    {
-      "type": "neoforge:single",
-      "fluid": "minecraft:water",
       "amount": 250
     }
   ],
