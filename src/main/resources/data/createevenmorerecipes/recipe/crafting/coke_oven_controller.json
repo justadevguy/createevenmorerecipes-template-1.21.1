@@ -8,7 +8,7 @@
   ],
   "key": {
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "U": {
       "item": "createevenmorerecipes:bronze_bushing"

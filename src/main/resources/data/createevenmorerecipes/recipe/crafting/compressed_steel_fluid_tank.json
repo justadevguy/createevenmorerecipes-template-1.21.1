@@ -17,7 +17,7 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     "R": {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     }
   },
   "result": {

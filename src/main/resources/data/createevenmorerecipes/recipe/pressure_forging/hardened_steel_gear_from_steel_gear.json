@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:pressure_forging",
   "ingredients": [
     {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     },
     {
       "item": "createevenmorerecipes:hardened_steel_sheet"

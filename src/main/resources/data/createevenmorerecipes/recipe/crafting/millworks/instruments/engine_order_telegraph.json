@@ -11,7 +11,7 @@
       "item": "minecraft:lever"
     },
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "R": {
       "item": "create:redstone_link"

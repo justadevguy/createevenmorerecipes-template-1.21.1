@@ -6,7 +6,7 @@
       "item": "createevenmorerecipes:steel_fluid_valve"
     },
     {
-      "tag": "c:springs/steel"
+      "tag": "createevenmorerecipes:gated/springs/steel"
     },
     {
       "item": "createevenmorerecipes:pressure_gauge"

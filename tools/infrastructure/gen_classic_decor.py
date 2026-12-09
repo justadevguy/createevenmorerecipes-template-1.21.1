@@ -740,7 +740,7 @@ CUTTING = DATA / "recipe/stonecutting/infrastructure/decor/classic"
 
 
 def ing(spec):
-    """'#c:plates/bronze' is a tag, anything else an item id (no namespace means this mod)."""
+    """'#createevenmorerecipes:gated/plates/bronze' is a tag, anything else an item id (no namespace means this mod)."""
     if spec.startswith("#"):
         return {"tag": spec[1:]}
     return {"item": spec if ":" in spec else "%s:%s" % (MOD, spec)}
@@ -764,8 +764,8 @@ def cutting(base, result, count):
 
 
 def recipes():
-    for tier, plate, ingot in (("bronze", "#c:plates/bronze", "#c:ingots/bronze"),
-                               ("cast_iron", "#c:plates/cast_iron", "#c:ingots/cast_iron")):
+    for tier, plate, ingot in (("bronze", "#createevenmorerecipes:gated/plates/bronze", "#createevenmorerecipes:gated/ingots/bronze"),
+                               ("cast_iron", "#createevenmorerecipes:gated/plates/cast_iron", "#createevenmorerecipes:gated/ingots/cast_iron")):
         base = PLATING[tier]
         if tier == "bronze":
             shaped(base, ["PR", "RP"], {"P": plate, "R": "bronze_rivets"}, base, 4)
@@ -779,17 +779,17 @@ def recipes():
         cutting(base, base + "_wall", 1)
         shaped(tier + "_door", ["##", "##", "##"], {"#": plate}, tier + "_door", 3, "redstone")
         shaped(tier + "_pillar", ["P", "I", "P"], {"P": plate, "I": ingot}, tier + "_pillar", 3)
-    shaped("bronze_bars", ["###", "###"], {"#": "#c:ingots/bronze"}, "bronze_bars", 16)
+    shaped("bronze_bars", ["###", "###"], {"#": "#createevenmorerecipes:gated/ingots/bronze"}, "bronze_bars", 16)
     shaped("bronze_porthole_pane", ["###", "###"], {"#": "bronze_porthole"}, "bronze_porthole_pane", 16)
-    shaped("bronze_chain", ["R", "R"], {"R": "#c:rods/bronze"}, "bronze_chain", 2)
-    shaped("cast_iron_chain", ["N", "I", "N"], {"N": "#c:nuggets/cast_iron", "I": "#c:ingots/cast_iron"}, "cast_iron_chain", 1)
-    shaped("bronze_trapdoor", ["##", "##"], {"#": "#c:plates/bronze"}, "bronze_trapdoor", 1, "redstone")
-    shapeless("bronze_cage_lamp", ["minecraft:lantern", "bronze_bars", "#c:plates/bronze"], "bronze_cage_lamp", 2, "misc")
-    shapeless("cast_iron_wall_lamp", ["minecraft:lantern", "cast_iron_bars", "#c:plates/cast_iron"], "cast_iron_wall_lamp", 2, "misc")
-    shaped("cast_iron_bracket", ["PP", " P"], {"P": "#c:plates/cast_iron"}, "cast_iron_bracket", 4)
-    shaped("cast_iron_bollard", ["F", "I", "I"], {"F": "#c:flanges/cast_iron", "I": "#c:ingots/cast_iron"}, "cast_iron_bollard", 2)
-    shaped("cast_iron_bench", ["TTT", "F F"], {"T": "treated_planks", "F": "#c:flanges/cast_iron"}, "cast_iron_bench", 1)
-    shaped("bronze_porthole", ["RPR", "PGP", "RPR"], {"R": "bronze_rivets", "P": "#c:plates/bronze", "G": "minecraft:glass"},
+    shaped("bronze_chain", ["R", "R"], {"R": "#createevenmorerecipes:gated/rods/bronze"}, "bronze_chain", 2)
+    shaped("cast_iron_chain", ["N", "I", "N"], {"N": "#createevenmorerecipes:gated/nuggets/cast_iron", "I": "#createevenmorerecipes:gated/ingots/cast_iron"}, "cast_iron_chain", 1)
+    shaped("bronze_trapdoor", ["##", "##"], {"#": "#createevenmorerecipes:gated/plates/bronze"}, "bronze_trapdoor", 1, "redstone")
+    shapeless("bronze_cage_lamp", ["minecraft:lantern", "bronze_bars", "#createevenmorerecipes:gated/plates/bronze"], "bronze_cage_lamp", 2, "misc")
+    shapeless("cast_iron_wall_lamp", ["minecraft:lantern", "cast_iron_bars", "#createevenmorerecipes:gated/plates/cast_iron"], "cast_iron_wall_lamp", 2, "misc")
+    shaped("cast_iron_bracket", ["PP", " P"], {"P": "#createevenmorerecipes:gated/plates/cast_iron"}, "cast_iron_bracket", 4)
+    shaped("cast_iron_bollard", ["F", "I", "I"], {"F": "#createevenmorerecipes:gated/flanges/cast_iron", "I": "#createevenmorerecipes:gated/ingots/cast_iron"}, "cast_iron_bollard", 2)
+    shaped("cast_iron_bench", ["TTT", "F F"], {"T": "treated_planks", "F": "#createevenmorerecipes:gated/flanges/cast_iron"}, "cast_iron_bench", 1)
+    shaped("bronze_porthole", ["RPR", "PGP", "RPR"], {"R": "bronze_rivets", "P": "#createevenmorerecipes:gated/plates/bronze", "G": "minecraft:glass"},
            "bronze_porthole", 4)
 
 

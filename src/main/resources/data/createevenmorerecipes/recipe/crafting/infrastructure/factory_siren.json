@@ -6,13 +6,13 @@
       "item": "minecraft:note_block"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:springs/steel"
+      "tag": "createevenmorerecipes:gated/springs/steel"
     },
     {
       "item": "create:electron_tube"

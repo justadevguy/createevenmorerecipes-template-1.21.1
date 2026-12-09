@@ -9,10 +9,10 @@
       "item": "createevenmorerecipes:kinetic_mechanism"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   ],
   "result": {

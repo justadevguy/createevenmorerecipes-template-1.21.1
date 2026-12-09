@@ -20,7 +20,7 @@
       "item": "createevenmorerecipes:steel_gear"
     },
     "B": {
-      "tag": "c:bolts/steel"
+      "tag": "createevenmorerecipes:gated/bolts/steel"
     }
   },
   "result": {

@@ -8,7 +8,7 @@
   ],
   "key": {
     "S": {
-      "tag": "c:plates/galvanized_iron"
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
     },
     "P": {
       "item": "create:precision_mechanism"

@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:bronze_rivets"
     },
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "G": {
       "item": "minecraft:glass"

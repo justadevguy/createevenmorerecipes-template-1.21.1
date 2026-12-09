@@ -11,7 +11,7 @@
       "tag": "c:glass_panes"
     },
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "C": {
       "item": "minecraft:compass"

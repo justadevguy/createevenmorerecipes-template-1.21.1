@@ -8,13 +8,13 @@
   ],
   "key": {
     "B": {
-      "tag": "c:plates/blazesteel"
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
     },
     "K": {
       "item": "createevenmorerecipes:kinetic_mechanism"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "P": {
       "item": "create:mechanical_press"

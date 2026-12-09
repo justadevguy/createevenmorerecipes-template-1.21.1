@@ -8,10 +8,10 @@
   ],
   "key": {
     "S": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     },
     "I": {
-      "tag": "c:ingots/cast_iron"
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
     },
     "F": {
       "item": "minecraft:smoker"

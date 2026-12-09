@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:steel_sheet_block"
     },
     "P": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "C": {
       "item": "createevenmorerecipes:steel_casing"

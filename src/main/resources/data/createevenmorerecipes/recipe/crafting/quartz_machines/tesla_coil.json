@@ -14,7 +14,7 @@
       "item": "createevenmorerecipes:copper_wire"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "K": {
       "item": "createevenmorerecipes:kinetic_mechanism"

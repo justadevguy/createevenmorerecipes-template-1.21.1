@@ -8,13 +8,13 @@
   ],
   "key": {
     "R": {
-      "tag": "c:rods/bronze"
+      "tag": "createevenmorerecipes:gated/rods/bronze"
     },
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "G": {
-      "tag": "c:gears/bronze"
+      "tag": "createevenmorerecipes:gated/gears/bronze"
     }
   },
   "result": {

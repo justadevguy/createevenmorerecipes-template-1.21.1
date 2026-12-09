@@ -11,7 +11,7 @@
       "item": "minecraft:redstone_lamp"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "B": {
       "item": "minecraft:bell"

@@ -183,7 +183,7 @@ def metal_keys(m):
 
 def metal_targets(m):
     """{key: value in ingots}: ingot ids and the ingot tag 1, nugget 1/9, sheet 1, block 9."""
-    t = {"#c:ingots/" + m.id: 1.0}
+    t = {"#c:ingots/" + m.id: 1.0, "#createevenmorerecipes:gated/ingots/" + m.id: 1.0}
     for _, _, ingot in m.ingot_variants():
         t[ingot] = 1.0
     for shape, product in (m.casts or {}).items():
@@ -311,7 +311,7 @@ def alloy_ladder(a, ingots):
     keys = {"slurry": fx(MOD + ":" + a + "_slurry"), "crystal": MOD + ":" + a + "_crystal"}
     if a in ("bronze", "steel"):
         keys["molten"] = fx(MOD + ":molten_" + a)
-    targets = {"#c:ingots/" + a: 1.0}
+    targets = {"#c:ingots/" + a: 1.0, "#createevenmorerecipes:gated/ingots/" + a: 1.0}
     for ingot in ingots:
         targets[ingot] = 1.0
     if a in ("bronze", "steel"):

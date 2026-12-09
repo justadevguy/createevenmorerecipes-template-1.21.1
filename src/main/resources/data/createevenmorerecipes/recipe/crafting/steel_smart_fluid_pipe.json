@@ -6,7 +6,7 @@
       "item": "createevenmorerecipes:cast_iron_smart_fluid_pipe"
     },
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     {
       "item": "createevenmorerecipes:thermal_mechanism"

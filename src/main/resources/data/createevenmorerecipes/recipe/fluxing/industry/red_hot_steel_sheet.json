@@ -2,7 +2,7 @@
   "type": "createevenmorerecipes:fluxing",
   "ingredients": [
     {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   ],
   "results": [

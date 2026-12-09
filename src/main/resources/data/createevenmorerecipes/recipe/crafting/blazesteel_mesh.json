@@ -8,7 +8,7 @@
   ],
   "key": {
     "F": {
-      "tag": "c:rods/blazesteel"
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
     },
     "W": {
       "item": "createevenmorerecipes:steel_wire"

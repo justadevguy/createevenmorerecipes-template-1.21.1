@@ -14,7 +14,7 @@
       "item": "createevenmorerecipes:andesite_mechanism"
     },
     "C": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     },
     "R": {
       "item": "create:crushing_wheel"

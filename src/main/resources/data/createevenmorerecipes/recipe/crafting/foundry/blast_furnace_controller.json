@@ -14,7 +14,7 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     "B": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "U": {
       "item": "minecraft:blast_furnace"

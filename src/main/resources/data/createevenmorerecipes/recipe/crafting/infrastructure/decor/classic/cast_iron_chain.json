@@ -8,10 +8,10 @@
   ],
   "key": {
     "N": {
-      "tag": "c:nuggets/cast_iron"
+      "tag": "createevenmorerecipes:gated/nuggets/cast_iron"
     },
     "I": {
-      "tag": "c:ingots/cast_iron"
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
     }
   },
   "result": {

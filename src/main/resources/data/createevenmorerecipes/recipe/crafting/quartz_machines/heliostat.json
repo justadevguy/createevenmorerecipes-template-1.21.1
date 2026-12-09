@@ -17,7 +17,7 @@
       "item": "createevenmorerecipes:citrine_tube"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     }
   },
   "result": {

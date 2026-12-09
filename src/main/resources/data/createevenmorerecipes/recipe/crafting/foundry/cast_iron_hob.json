@@ -11,10 +11,10 @@
       "tag": "c:rods/iron"
     },
     "P": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     },
     "G": {
-      "tag": "c:gears/cast_iron"
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
     }
   },
   "result": {

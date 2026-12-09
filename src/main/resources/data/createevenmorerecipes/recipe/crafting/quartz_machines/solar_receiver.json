@@ -14,13 +14,13 @@
       "item": "createevenmorerecipes:flawless_citrine"
     },
     "T": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "M": {
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "K": {
       "item": "createevenmorerecipes:steel_casing"

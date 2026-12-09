@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:bronze_fluid_pipe"
     },
     "S": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     }
   },
   "result": {

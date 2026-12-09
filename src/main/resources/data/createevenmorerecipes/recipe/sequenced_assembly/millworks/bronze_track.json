@@ -16,7 +16,7 @@
           "item": "create:incomplete_track"
         },
         {
-          "tag": "c:plates/bronze"
+          "tag": "createevenmorerecipes:gated/plates/bronze"
         }
       ],
       "results": [
@@ -32,7 +32,7 @@
           "item": "create:incomplete_track"
         },
         {
-          "tag": "c:plates/bronze"
+          "tag": "createevenmorerecipes:gated/plates/bronze"
         }
       ],
       "results": [

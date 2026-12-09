@@ -20,7 +20,7 @@
       "item": "createevenmorerecipes:cast_iron_gear"
     },
     "B": {
-      "tag": "c:plates/cast_iron"
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
     }
   },
   "result": {

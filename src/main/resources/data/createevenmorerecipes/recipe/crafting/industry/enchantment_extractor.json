@@ -11,7 +11,7 @@
       "item": "minecraft:enchanting_table"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "C": {
       "item": "createevenmorerecipes:steel_casing"

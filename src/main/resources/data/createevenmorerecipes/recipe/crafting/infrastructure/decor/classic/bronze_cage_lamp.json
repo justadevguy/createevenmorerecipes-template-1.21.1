@@ -9,7 +9,7 @@
       "item": "createevenmorerecipes:bronze_bars"
     },
     {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     }
   ],
   "result": {

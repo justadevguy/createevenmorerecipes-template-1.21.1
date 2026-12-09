@@ -8,10 +8,10 @@
   ],
   "key": {
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "I": {
-      "tag": "c:ingots/bronze"
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
     }
   },
   "result": {

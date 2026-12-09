@@ -7,7 +7,7 @@
     " S "
   ],
   "key": {
-    "S": { "tag": "c:plates/bronze" },
+    "S": { "tag": "createevenmorerecipes:gated/plates/bronze" },
     "B": { "item": "createevenmorerecipes:bronze_bushing" },
     "N": { "item": "createevenmorerecipes:nail_gun" }
   },

@@ -333,7 +333,7 @@ def shaped(pattern, key, result, count):
 
 def make_recipes():
     d = DATA / "recipe/crafting/millworks"
-    plate_steel = tag("c:plates/steel")
+    plate_steel = tag("createevenmorerecipes:gated/plates/steel")
     write_json(d / "steel_chute.json", shaped(["S", "S"], {"S": plate_steel}, MOD + ":steel_chute", 4))
     write_json(d / "bucket_elevator.json", shaped(
         ["SBS", "SLS", "SBS"], {"S": plate_steel, "B": item("minecraft:bucket"), "L": item("create:belt_connector")},
@@ -344,7 +344,7 @@ def make_recipes():
                 "T": item(MOD + ":thermal_mechanism")},
         "pattern": ["BEB", "BTB", "BEB"], "result": {"count": 4, "id": MOD + ":compressed_bucket_elevator"},
         "show_notification": False})
-    write_json(d / "roller_conveyor.json", shaped(["RRR", "C C"], {"R": item("create:shaft"), "C": tag("c:plates/cast_iron")},
+    write_json(d / "roller_conveyor.json", shaped(["RRR", "C C"], {"R": item("create:shaft"), "C": tag("createevenmorerecipes:gated/plates/cast_iron")},
                                                   MOD + ":roller_conveyor", 6))
     write_json(d / "powered_roller_conveyor.json", {
         "type": "minecraft:crafting_shapeless", "category": "misc",

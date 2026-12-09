@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:bronze_bushing"
     },
     "P": {
-      "tag": "c:plates/bronze"
+      "tag": "createevenmorerecipes:gated/plates/bronze"
     },
     "C": {
       "item": "create:andesite_casing"

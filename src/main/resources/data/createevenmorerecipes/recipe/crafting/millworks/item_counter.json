@@ -10,7 +10,7 @@
       "item": "create:stockpile_switch"
     },
     "S": {
-      "tag": "c:plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "C": {
       "item": "create:electron_tube"

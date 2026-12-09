@@ -11,7 +11,7 @@
       "item": "createevenmorerecipes:steel_sheet_block"
     },
     "G": {
-      "tag": "c:gears/steel"
+      "tag": "createevenmorerecipes:gated/gears/steel"
     },
     "M": {
       "item": "createevenmorerecipes:kinetic_mechanism"
