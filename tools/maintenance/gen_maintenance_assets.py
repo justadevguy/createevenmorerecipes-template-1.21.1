@@ -18,6 +18,7 @@ compressed_cutting_fluid_nozzle (cube_bottom_top, bronze with an amber window an
 B4 Fuel Economy: items fuel_stabilizer (briquette), combustion_catalyst and blazing_additive (vials).
 B5 Overdrive: items overdrive_charge, supercharged_overdrive_charge (cells); block overdrive_coil (cube_bottom_top,
 brass frame round a copper winding, redstone core; powered=true swaps to the _on textures with a violet core).
+B6 Byproduct Recovery: items sorting_reagent (grit pouch), refining_reagent and prismatic_reagent (vials).
 """
 
 import sys
@@ -445,9 +446,45 @@ def gen_overdrive():
         "powered=true": {"model": "%s:block/overdrive_coil_on" % MOD}}})
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B6 Byproduct Recovery
+# ---------------------------------------------------------------------------------------------------------------------
+
+CLAY = ramp("#5a6070", "#7a8296", "#9aa2b4", "#b8c0d0", "#dce2ec")
+KELP = ramp("#1e3a14", "#2e5a1e", "#447a2a", "#5e9a3a", "#86be5a")
+AMBER = ramp("#5a3008", "#8a5010", "#c07a1c", "#e8a632", "#fcd88a")
+PRISM = ramp("#3a2a6e", "#5a5ac0", "#6ab0e8", "#a6ecd8", "#f4f0ff")
+
+
+def pouch(fill, speck):
+    """Sorting Reagent: a cloth pouch of grey grit with green flecks, tied at the neck."""
+    img = new()
+    px = img.load()
+    for y in range(5, 15):
+        for x in range(3, 13):
+            dx, dy = x - 7.5, y - 10
+            if dx * dx / 25 + dy * dy / 22 > 1.0:
+                continue
+            t = 0.8 - 0.5 * (x - 3) / 9 - 0.1 * (y - 5) / 9
+            px[x, y] = pick(speck, 0.7) if (x * 5 + y * 3) % 7 == 0 else pick(fill, t)
+    rect(px, 6, 3, 9, 4, pick(LEATHER, 0.7))
+    rect(px, 7, 1, 8, 2, pick(fill, 0.85))
+    for x, y in outline(img):
+        px[x, y] = pick(fill, 0.0)
+    return img
+
+
+def gen_byproduct():
+    for name, img in (("sorting_reagent", pouch(CLAY, KELP)), ("refining_reagent", vial(AMBER)),
+                      ("prismatic_reagent", vial(PRISM, cork=BRASS, glow=True))):
+        save(img, "item/maintenance/%s.png" % name)
+        item_model(name)
+
+
 if __name__ == "__main__":
     gen_cooling()
     gen_damping()
     gen_cutting()
     gen_fuel()
     gen_overdrive()
+    gen_byproduct()

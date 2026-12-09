@@ -33,6 +33,11 @@ public final class MaintenanceItems {
     public static final DeferredItem<BuffItem> OVERDRIVE_CHARGE = item(BuffGrades.OVERDRIVE_CHARGE, false);
     public static final DeferredItem<BuffItem> SUPERCHARGED_OVERDRIVE_CHARGE = item(BuffGrades.SUPERCHARGED_OVERDRIVE_CHARGE, false);
 
+    // ---- B6 Byproduct Recovery --------------------------------------------------------------------------------------
+    public static final DeferredItem<BuffItem> SORTING_REAGENT = item(BuffGrades.SORTING_REAGENT, false);
+    public static final DeferredItem<BuffItem> REFINING_REAGENT = item(BuffGrades.REFINING_REAGENT, false);
+    public static final DeferredItem<BuffItem> PRISMATIC_REAGENT = item(BuffGrades.PRISMATIC_REAGENT, false);
+
     private MaintenanceItems() {}
 
     private static DeferredItem<BuffItem> item(BuffGrade grade, boolean fireResistant) {

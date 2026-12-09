@@ -10,20 +10,20 @@
   - Cutting Fluid (tool wear; cutting machines also faster): `73-80`, 0.7 KB
   - Fuel Economy (heaters burn longer): `85-92`, 0.4 KB
   - Overdrive (burst speed): `98-105`, 0.6 KB
-  - Byproduct Recovery (chanced outputs, non-metal recipes only): `108-119`, 0.9 KB
+  - Byproduct Recovery (chanced outputs, non-metal recipes only): `108-119`, 1.2 KB
   - Fully Serviced: `120-123`, 0.3 KB
 - Coverage (what counts as a buffable block): `124-125`, 0.0 KB
 - Cap raisers: `131-143`, 1.1 KB
 - Delivery blocks and tools: `144-145`, 0.0 KB
 - Framework (B0, built): `156-157`, 0.0 KB
 - As built (per stage): `173-174`, 0.0 KB
-- Integration: `181-182`, 0.0 KB
-- Stages and agents: `189-211`, 2.7 KB
+- Integration: `182-183`, 0.0 KB
+- Stages and agents: `190-212`, 2.7 KB
 <!-- /contents -->
 
 Stackable consumable buffs for machines, on top of Lubrication: six new **buff channels** (Cooling, Damping, Cutting Fluid, Fuel Economy, Overdrive, Byproduct Recovery), a **speed cap** of x4 that cap raisers lift to a hard x6, and the blocks and tools to apply buffs by hand, by attachment, network-wide, on contraptions and through logistics. Package `maintenance/` (holder `Maintenance`, client `maintenance/client/MaintenanceClient`, JEI `compat/jei/MaintenanceJEI` + `MachineBuffsCategory`, Ponder `maintenance/ponder/`). Branch `maintenance` (worktree `../cemr-maintenance`, from main 62def1d9). Built **in parallel with Fluid Expansion using pre-FE materials only**; FE grades are stage B12, after FE merges. Version: 1.0.41 or 1.0.42, whichever of this and FE merges second takes the higher one. Keep this file up to date while building; it becomes the system guide.
 
-Status: B0-B5 built; B6-B11 in progress, one stage at a time in this worktree (main agent). B12 waits for Fluid Expansion.
+Status: B0-B6 built; B7-B11 in progress, one stage at a time in this worktree (main agent). B12 waits for Fluid Expansion.
 
 ## Rules
 
@@ -113,7 +113,7 @@ Items only (hand, Deployer, Maintenance Kit, Service Bay item slots). **Generato
 | Refining Reagent | x1.25 | 24,000 | mixing: 250 Glycerin + Sulfur + Sorting Reagent -> 4 |
 | Prismatic Reagent | x1.5 | 36,000 | crafting: Polished Prismatic Quartz + 4 Refining Reagent -> 4 |
 
-- Multiplies the **chance** of each chanced output (results already at 100% are untouched; a roll never goes over 100%). Skipped entirely for any recipe that has a metal output (the Verdant crystal's rule, shared helper).
+- Multiplies the **chance** of each chanced output (results already at 100% are untouched; a roll never goes over 100%). Skipped entirely for any recipe with a result in the item tag `createevenmorerecipes:no_chance_boost` (shared with the Verdant crystal: `c:` ingots, nuggets, raw materials, dusts, plates, ores, gems, storage blocks, `create:crushed_raw_materials`, and our ore dusts, concentrates, crystals and rough gems; `WorkshopMachineBlockEntity.isMetal`).
 - With the Verdant Tuning Crystal the combined chance multiplier is capped at **x1.5**.
 - Hooks: the Workshop base's output roll (one line next to the Verdant check) and, for Create, Millstone, Crushing Wheels, Saw and Mixer / Press basin recipes (Opus mixins at their `rollResults` call sites).
 
@@ -177,6 +177,7 @@ The machine's cap is cached and recomputed on its lazy tick and on neighbour cha
 - **B3 Cutting Fluid.** Fluids `soluble_oil`, `sulfurized_cutting_oil`, `synthetic_cutting_fluid`; recipes `mixing/maintenance/soluble_oil` (250 Plant Oil + 750 Water + Soap -> 1,000), `sulfurized_cutting_oil` (heated, 1,000 Gear Oil + Sulfur -> 1,000), `synthetic_cutting_fluid` (heated, 750 Synthetic Lubricant + 250 Glycerin -> 1,000). Blocks `cutting_fluid_nozzle` / `compressed_cutting_fluid_nozzle` on the shared attachment (Spent Oil tank 2,000 / 16,000 mB, half of what they use comes back as Spent Oil). Recipes `crafting/maintenance/cutting_fluid_nozzle` (2 `#c:plates/iron` + Fluid Pipe + Iron Nails -> 2, pre-Bronze) and `compressed_cutting_fluid_nozzle` (Thermal-gated). Wear hooks (`MachineBuffs.wearDamage`): Sifter mesh (`SifterBlockEntity.wearMesh`), Gear Hobber hob (`wearHob`), Stamping Press die (`StampingPressBlockEntity.wearDie`, so the Parallel / Routed presses too), Assembly Station tools (`useSupply`). The Trip Hammer's heads never wore, so nothing there. Cutting speed (`MachineBuffs.isCuttingMachine`): `BlockBreakingKineticBlockEntity` (Saws, Drills, Steel tiers) and `CuttingMachine` (Gear Hobber, Stamping Press and tiers, Extruder, Debarker, Brass Lathe). Game-tested: the nozzle on a Millstone (12 mB used, 6 mB Spent Oil, no speed bonus on a non-cutting machine), Synthetic wear about 1 in 4, a Saw gets x1.15.
 - **B4 Fuel Economy.** Items `fuel_stabilizer`, `combustion_catalyst`, `blazing_additive` (fire resistant). Recipes `crafting/maintenance/fuel_stabilizer` (Tallow + 2 Charcoal -> 2), `mixing/maintenance/combustion_catalyst` (heated, Sulfur + Paraffin Wax + Coke -> 2), `mixing/maintenance/blazing_additive` (superheated, Blaze Powder + Ember Quartz + Combustion Catalyst -> 2). Heaters (`BuffHeater`, one line at the fuel decrement): Coke Firebox (`burnScale` on its fuel units), Hot Blast Stove (`burnStep` on gas and Coke ticks), Vertical Boiler, Cooking Range, Pottery Kiln (`burnStep`), Combustion Engine (`burnScale` of the burn rate, so the Compressed one too), Copper Kettle (float burn time / `burnFactor`); Create's Blaze Burner and the Extreme one through the B0 burner mixin. Not the Brazier (a plain `BlockEntity`, no buff state). Automation: `mixin/BlazeBurnerAdditiveMixin` (HEAD of `BlazeBurnerBlockEntity.tryUpdateFuel`: an additive is applied instead of burnt, so a Mechanical Arm can feed it; the caller uses one item) and the Coke Firebox's funnel `FuelHandler.insertItem` (applies one additive per insert, never stores it). Game-tested: a funnel-style insert of 3 Combustion Catalysts into a Coke Firebox takes 1 and buffs it, `burnScale` uses 4 of 6.
 - **B5 Overdrive.** Items `overdrive_charge` (Copper cell, 30 s) and `supercharged_overdrive_charge` (Brass cell, 60 s), both x2 speed then the shared 2,400-tick cooldown, set when the burst is applied and so covering the burst too (`MachineBuffs.apply`, halved while Cooling is active). Recipes `crafting/maintenance/overdrive_charge` (Charged Redstone Lattice + 2 `#c:plates/copper` + Redstone -> 4), `supercharged_overdrive_charge` (Supercharged Redstone Lattice + 2 `#c:plates/brass` + Overdrive Charge -> 4), `overdrive_coil` (4 `#c:plates/brass`, Charged Redstone Lattice, 2 Copper Wire, Brass Casing, Redstone Block). Block `overdrive_coil` (`maintenance/overdrive/`, holder `OverdriveCoils`): `OverdriveCoilBlock` with `powered` (edge tracking, light 7 and the `_on` model while powered), right-click loads charges / empty hand takes them back, comparator from `OverdriveCoilBlockEntity.comparatorSignal`, contents drop on removal. `OverdriveCoilBlockEntity.fire()` walks the 6 faces through `MachineBuffs.targetAt(..., OVERDRIVE)` and gives each machine the longest charge it accepts (`canApply`), one item each, with spark particles; a machine bursting or cooling down takes nothing. Item capability = the 9-slot handler (charges only). Game-tested: two Millstones beside a coil holding 2 normal + 1 supercharged get one burst each (the supercharged first, x2 speed, 1 charge left), and a second pulse during the cooldown uses nothing.
+- **B6 Byproduct Recovery.** Items `sorting_reagent` (grit pouch), `refining_reagent`, `prismatic_reagent` (vials). Recipes `crafting/maintenance/sorting_reagent` (Bone Meal + Clay Ball + Kelp -> 4, Frontier), `mixing/maintenance/refining_reagent` (250 Glycerin + Sulfur + Sorting Reagent -> 4), `crafting/maintenance/prismatic_reagent` (Polished Prismatic Quartz + 4 Refining Reagent -> 4). The B0 hooks do the rest. The metal check was widened in this stage: B0's `isMetal` only knew the five `c:` forms, so Crushing Wheels with a reagent would have raised iron ore's 75% bonus Crushed Raw Iron; it is now the data tag `createevenmorerecipes:no_chance_boost` (see above), which the Verdant crystal uses too. Game-tested: a Millstone with a Prismatic Reagent rolls about x1.5 the wheat seeds over 4,000 rolls; `create:crushing/iron_ore` and an Ore Dust are blocked.
 
 ## Integration
 

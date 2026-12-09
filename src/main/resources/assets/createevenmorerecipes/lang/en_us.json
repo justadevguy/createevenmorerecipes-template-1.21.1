@@ -6664,5 +6664,11 @@
   "block.createevenmorerecipes.overdrive_coil.tooltip.condition2": "Loading",
   "block.createevenmorerecipes.overdrive_coil.tooltip.behaviour2": "Right-click with charges, or feed it with funnels and hoppers. An empty hand takes them back. Comparators read how full it is.",
   "item.createevenmorerecipes.overdrive_charge.tooltip.summary": "Right-click a machine (or load an _Overdrive Coil_) for a _x2_ speed burst for _30 seconds_, then a _2 minute_ cooldown (halved while Cooling is active). The burst counts under the speed cap.",
-  "item.createevenmorerecipes.supercharged_overdrive_charge.tooltip.summary": "Right-click a machine (or load an _Overdrive Coil_) for a _x2_ speed burst for _60 seconds_, then the same cooldown as an Overdrive Charge."
+  "item.createevenmorerecipes.supercharged_overdrive_charge.tooltip.summary": "Right-click a machine (or load an _Overdrive Coil_) for a _x2_ speed burst for _60 seconds_, then the same cooldown as an Overdrive Charge.",
+  "item.createevenmorerecipes.sorting_reagent": "Sorting Reagent",
+  "item.createevenmorerecipes.sorting_reagent.tooltip.summary": "Right-click a processing machine (Millstone, Saw, Crushing Wheels, Workshop machines): its _chanced byproducts_ roll _x1.1_ as often for _10 minutes_. Never on a recipe that makes metal.",
+  "item.createevenmorerecipes.refining_reagent": "Refining Reagent",
+  "item.createevenmorerecipes.refining_reagent.tooltip.summary": "Right-click a processing machine: chanced byproducts roll _x1.25_ as often for _20 minutes_. Never on a recipe that makes metal.",
+  "item.createevenmorerecipes.prismatic_reagent": "Prismatic Reagent",
+  "item.createevenmorerecipes.prismatic_reagent.tooltip.summary": "Right-click a processing machine: chanced byproducts roll _x1.5_ as often for _30 minutes_. With a _Verdant Tuning Crystal_ the total still stops at _x1.5_. Never on a recipe that makes metal."
 }

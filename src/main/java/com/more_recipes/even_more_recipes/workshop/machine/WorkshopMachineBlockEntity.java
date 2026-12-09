@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -91,12 +93,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public static final int HEAT_HOLD_TICKS = 200;
     /** Verdant Tuning Crystal: chanced outputs are multiplied by this (capped at 1). */
     public static final float VERDANT_FACTOR = 1.25f;
-    private static final List<TagKey<Item>> METAL_TAGS = List.of(metalTag("ingots"), metalTag("nuggets"),
-        metalTag("raw_materials"), metalTag("dusts"), metalTag("plates"));
-
-    private static TagKey<Item> metalTag(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
-    }
+    /**
+     * Results no chance boost (Verdant crystal, Byproduct Recovery) may touch: metal in every form, crushed ores, ores,
+     * gems and the ore line's intermediates. Data-driven so packs can extend it.
+     */
+    public static final TagKey<Item> NO_CHANCE_BOOST = TagKey.create(Registries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "no_chance_boost"));
 
     // Assigned after super(): see the class comment.
     protected final boolean compressed;
@@ -235,20 +237,14 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** True if {@code stack} is an ingot, nugget, raw material, dust or plate (Verdant / Byproduct Recovery rule). */
     public static boolean isMetal(ItemStack stack) {
-        for (TagKey<Item> tag : METAL_TAGS)
-            if (stack.is(tag))
-                return true;
-        return false;
+        return stack.is(NO_CHANCE_BOOST);
     }
 
-    /** True if any result of the recipe is an ingot, nugget, raw material, dust or plate (Verdant never boosts those recipes). */
+    /** True if any result of the recipe is in {@link #NO_CHANCE_BOOST} (Verdant never boosts those recipes). */
     private static boolean hasMetalOutput(ProcessingRecipe<?, ?> recipe) {
-        for (ProcessingOutput output : recipe.getRollableResults()) {
-            ItemStack stack = output.getStack();
-            for (TagKey<Item> tag : METAL_TAGS)
-                if (stack.is(tag))
-                    return true;
-        }
+        for (ProcessingOutput output : recipe.getRollableResults())
+            if (isMetal(output.getStack()))
+                return true;
         return false;
     }
 
