@@ -7,6 +7,8 @@ import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
 import com.more_recipes.even_more_recipes.maintenance.cap.CapRaisers;
 import com.more_recipes.even_more_recipes.maintenance.overdrive.OverdriveCoils;
+import com.more_recipes.even_more_recipes.maintenance.tools.MachineTool;
+import com.more_recipes.even_more_recipes.maintenance.tools.MaintenanceTools;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -33,12 +35,14 @@ public final class Maintenance {
         BuffAttachments.init();
         OverdriveCoils.init();
         CapRaisers.init();
+        MaintenanceTools.init();
     }
 
     /** Called from the mod constructor: our own registers and game-bus listeners. */
     public static void register(IEventBus modEventBus) {
         MaintenanceAdvancements.register(modEventBus);
         BuffAttachments.register(modEventBus);
+        MaintenanceTools.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Maintenance::onRightClickBlock);
     }
 
@@ -71,13 +75,24 @@ public final class Maintenance {
         items.addAll(BuffAttachments.tabItems());
         items.addAll(OverdriveCoils.tabItems());
         items.addAll(CapRaisers.tabItems());
+        items.addAll(MaintenanceTools.tabItems());
         items.addAll(MaintenanceItems.tabItems());
         return items;
     }
 
-    /** Buff items beat machines' own {@code useItemOn} (as Machine Upgrades and greases do). */
+    /** Buff items and the Kit / Tablet beat machines' own {@code useItemOn} (as Machine Upgrades and greases do). */
     private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getEntity().isSpectator() || !(event.getItemStack().getItem() instanceof BuffItem item))
+        if (event.getEntity().isSpectator())
+            return;
+        if (event.getItemStack().getItem() instanceof MachineTool tool) {
+            InteractionResult result = tool.useOnMachine(event.getLevel(), event.getPos(), event.getItemStack(), event.getEntity());
+            if (result != InteractionResult.PASS) {
+                event.setCanceled(true);
+                event.setCancellationResult(result);
+            }
+            return;
+        }
+        if (!(event.getItemStack().getItem() instanceof BuffItem item))
             return;
         if (MachineBuffs.targetAt(event.getLevel(), event.getPos(), item.grade().channel()) == null)
             return;

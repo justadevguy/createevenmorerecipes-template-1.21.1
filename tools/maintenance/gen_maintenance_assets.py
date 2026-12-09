@@ -21,13 +21,14 @@ brass frame round a copper winding, redstone core; powered=true swaps to the _on
 B6 Byproduct Recovery: items sorting_reagent (grit pouch), refining_reagent and prismatic_reagent (vials).
 B7 Cap raisers: blocks bronze/cast_iron/steel_heat_sink (8 fin plates on a copper core, cutout) and overclock_governor
 (the Create encased shaft model with a dial on a steel casing side, per axis like the Kinetic Monitor).
+B8a Tools: items maintenance_kit (toolbox) and maintenance_tablet (brass slate).
 """
 
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lubrication"))
-from gen_lubrication_assets import (BRASS, BRONZE, COPPER, GUNMETAL, MOD, STEEL, cube_element, hexc, new,  # noqa: E402
+from gen_lubrication_assets import (BRASS, BRONZE, COPPER, GUNMETAL, MOD, OIL, STEEL, cube_element, hexc, new,  # noqa: E402
                                     oiler_item_display, outline, pick, plate, ramp, rect, save, write_json)
 
 ICE = ramp("#3d6fa3", "#6b9fd4", "#9cc8f0", "#c8e6ff", "#f2fbff")
@@ -569,6 +570,58 @@ def gen_cap_raisers():
     write_json("blockstates/overclock_governor.json", {"variants": {
         "axis=%s" % a: dict({"model": "%s:block/overclock_governor" % MOD, "uvlock": True}, **r) for a, r in rot.items()}})
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B8a Kit and Tablet
+# ---------------------------------------------------------------------------------------------------------------------
+
+ANDESITE = ramp("#4a4c48", "#6a6d67", "#8c8f88", "#a9aca4", "#c8cac2")
+SCREEN = ramp("#0c1a1e", "#123a40", "#1f6a70", "#3fb0a8", "#9ff0d8")
+
+
+def toolbox():
+    """Maintenance Kit: an andesite-cased toolbox with a leather handle and a brass latch."""
+    img = new()
+    px = img.load()
+    for y in range(6, 14):
+        for x in range(1, 15):
+            px[x, y] = pick(ANDESITE, 0.8 - 0.45 * (x - 1) / 13 - (0.15 if y >= 12 else 0))
+    for x in range(1, 15):
+        px[x, 8] = pick(ANDESITE, 0.25)
+    rect(px, 5, 3, 10, 3, pick(LEATHER, 0.7))
+    px[5, 4] = px[5, 5] = pick(LEATHER, 0.5)
+    px[10, 4] = px[10, 5] = pick(LEATHER, 0.4)
+    rect(px, 7, 8, 8, 9, pick(BRASS, 0.85))
+    for x, y in ((2, 10), (13, 10)):
+        px[x, y] = pick(COPPER, 0.7)
+    for x, y in outline(img):
+        px[x, y] = pick(ANDESITE, 0.0)
+    return img
+
+
+def tablet():
+    """Maintenance Tablet: a brass-framed slate with a teal screen showing three channel bars."""
+    img = new()
+    px = img.load()
+    for y in range(1, 15):
+        for x in range(3, 13):
+            px[x, y] = pick(BRASS, 0.75 - 0.4 * (x - 3) / 9)
+    for y in range(3, 12):
+        for x in range(5, 11):
+            px[x, y] = pick(SCREEN, 0.25 + 0.15 * (y % 2))
+    for y, length, r in ((4, 5, OIL), (6, 3, COOLANT), (8, 2, ramp("#7a1010", "#c41c1c", "#f04040", "#ff8080"))):
+        for x in range(5, 5 + length):
+            px[x, y] = pick(r, 0.8)
+    px[7, 13] = px[8, 13] = pick(GUNMETAL, 0.3)
+    for x, y in outline(img):
+        px[x, y] = pick(BRASS, 0.0)
+    return img
+
+
+def gen_tools():
+    for name, img in (("maintenance_kit", toolbox()), ("maintenance_tablet", tablet())):
+        save(img, "item/maintenance/%s.png" % name)
+        item_model(name)
+
 
 if __name__ == "__main__":
     gen_cooling()
@@ -578,3 +631,4 @@ if __name__ == "__main__":
     gen_overdrive()
     gen_byproduct()
     gen_cap_raisers()
+    gen_tools()
