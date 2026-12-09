@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generates the Maintenance update's visual assets (textures, models, blockstates, item models).
+
+Usage (from the repo root, needs Pillow):
+
+    python3 tools/maintenance/gen_maintenance_assets.py
+
+One section per build stage (see guide/systems/maintenance.md). Loot tables, tags, recipes and lang are hand-written.
+Drawing helpers come from tools/lubrication/gen_lubrication_assets.py. Everything is deterministic, so a rerun
+changes nothing.
+
+B1 Cooling: items ice_pack, packed_ice_pack, blue_ice_pack (textures/item/maintenance/); blocks coolant_jacket
+(copper plate with a coolant coil and a brass inlet, facing like the Drip Oiler) and compressed_coolant_jacket
+(cube_bottom_top, bronze with a frosted coolant window).
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lubrication"))
+from gen_lubrication_assets import (BRASS, BRONZE, COPPER, GUNMETAL, MOD, STEEL, cube_element, hexc, new,  # noqa: E402
+                                    oiler_item_display, outline, pick, plate, ramp, rect, save, write_json)
+
+ICE = ramp("#3d6fa3", "#6b9fd4", "#9cc8f0", "#c8e6ff", "#f2fbff")
+PACKED = ramp("#2c4f86", "#4a72b8", "#7aa0e0", "#a9c6f2", "#dcecff")
+BLUE_ICE = ramp("#13306e", "#2350a8", "#3f7ae0", "#74a8f6", "#b8d8ff")
+COOLANT = ramp("#1c6e7a", "#2fa3b4", "#5ce0f0", "#9ef0fa", "#e0fcff")
+LEATHER = ramp("#3b2210", "#5a3518", "#7a4a24", "#9a6436", "#b8804c")
+FACING_ROT = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180},
+              "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
+
+
+def item_model(name, folder="maintenance"):
+    write_json("models/item/%s.json" % name, {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": "%s:item/%s/%s" % (MOD, folder, name)},
+    })
+
+
+def facing_blockstate(name):
+    write_json("blockstates/%s.json" % name, {"variants": {
+        "facing=%s" % f: dict({"model": "%s:block/%s" % (MOD, name)}, **r) for f, r in FACING_ROT.items()}})
+
+
+def cube_block(name, side, top, bottom=None):
+    write_json("models/block/%s.json" % name, {"parent": "minecraft:block/cube_bottom_top", "textures": {
+        "side": "%s:block/maintenance/%s" % (MOD, side), "top": "%s:block/maintenance/%s" % (MOD, top),
+        "bottom": "%s:block/maintenance/%s" % (MOD, bottom or top)}})
+    write_json("models/item/%s.json" % name, {"parent": "%s:block/%s" % (MOD, name)})
+    write_json("blockstates/%s.json" % name, {"variants": {"": {"model": "%s:block/%s" % (MOD, name)}}})
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# B1 Cooling
+# ---------------------------------------------------------------------------------------------------------------------
+
+def ice_pack(r):
+    """A padded pouch of ice: rounded body, a leather strap across the top, crystal glints."""
+    img = new()
+    px = img.load()
+    for y in range(5, 14):
+        for x in range(2, 14):
+            if (x in (2, 13) and y in (5, 13)):
+                continue
+            t = 0.72 - 0.45 * (x - 2) / 11 - 0.12 * (y - 5) / 8
+            if (x + y) % 5 == 0:
+                t += 0.12
+            px[x, y] = pick(r, t)
+    # quilting seams
+    for x in range(3, 13):
+        px[x, 9] = pick(r, 0.28)
+    for y in range(6, 13):
+        px[7, y] = pick(r, 0.3)
+    # strap and buckle
+    rect(px, 4, 3, 11, 4, pick(LEATHER, 0.55))
+    for x in range(4, 12):
+        px[x, 3] = pick(LEATHER, 0.8)
+    px[3, 4] = pick(LEATHER, 0.3)
+    px[12, 4] = pick(LEATHER, 0.3)
+    rect(px, 7, 2, 8, 4, pick(BRASS, 0.7))
+    px[7, 2] = pick(BRASS, 0.95)
+    # frost glints
+    for x, y in ((4, 6), (10, 7), (5, 11), (11, 11)):
+        px[x, y] = pick(r, 1.0)
+    for x, y in outline(img):
+        px[x, y] = pick(r, 0.0)
+    return img
+
+
+def jacket_top():
+    """Copper plate with a cyan coolant coil running round it."""
+    img = plate(COPPER, True)
+    px = img.load()
+    coil = [(x, 3) for x in range(3, 13)] + [(12, y) for y in range(4, 13)] + [(x, 12) for x in range(3, 12)] \
+        + [(3, y) for y in range(6, 12)] + [(x, 6) for x in range(4, 10)] + [(9, y) for y in range(7, 10)] \
+        + [(x, 9) for x in range(6, 9)]
+    for i, (x, y) in enumerate(coil):
+        px[x, y] = pick(COOLANT, 0.55 + 0.25 * ((i // 2) % 2))
+    return img
+
+
+def jacket_side():
+    img = plate(COPPER, False)
+    px = img.load()
+    for x in range(1, 15):
+        px[x, 13] = pick(COOLANT, 0.5 if x % 3 else 0.8)
+    return img
+
+
+def compressed_jacket_side():
+    img = plate(BRONZE, False)
+    px = img.load()
+    for y in range(3, 11):
+        for x in range(4, 12):
+            if x in (4, 11) or y in (3, 10):
+                px[x, y] = pick(BRONZE, 0.05)
+            else:
+                px[x, y] = pick(COOLANT, 0.9 - 0.45 * (y - 4) / 5)
+    for x, y in ((5, 4), (6, 4), (5, 5), (9, 8)):
+        px[x, y] = pick(ICE, 1.0)
+    for x in range(2, 14):
+        px[x, 13] = pick(COOLANT, 0.45 if x % 2 else 0.75)
+    for x, y in ((2, 2), (13, 2), (2, 11), (13, 11)):
+        px[x, y] = pick(BRONZE, 0.95)
+    return img
+
+
+def compressed_jacket_top():
+    img = plate(BRONZE, True)
+    px = img.load()
+    for y in range(5, 11):
+        for x in range(5, 11):
+            d = abs(x - 7.5) + abs(y - 7.5)
+            px[x, y] = pick(BRASS, 0.9 - d * 0.12) if d < 3.5 else pick(BRONZE, 0.2)
+    rect(px, 7, 7, 8, 8, pick(COOLANT, 0.7))
+    return img
+
+
+def gen_cooling():
+    for name, r in (("ice_pack", ICE), ("packed_ice_pack", PACKED), ("blue_ice_pack", BLUE_ICE)):
+        save(ice_pack(r), "item/maintenance/%s.png" % name)
+        item_model(name)
+    save(jacket_top(), "block/maintenance/coolant_jacket_top.png")
+    save(jacket_side(), "block/maintenance/coolant_jacket_side.png")
+    save(plate(BRASS, False), "block/maintenance/attachment_brass.png")
+    tex = "%s:block/maintenance/" % MOD
+    write_json("models/block/coolant_jacket.json", {
+        "textures": {"top": tex + "coolant_jacket_top", "side": tex + "coolant_jacket_side",
+                     "brass": tex + "attachment_brass", "particle": tex + "coolant_jacket_side"},
+        "elements": [
+            {"from": [1, 0, 1], "to": [15, 3, 15], "faces": {
+                "up": {"texture": "#top"}, "down": {"texture": "#side"},
+                "north": {"texture": "#side", "uv": [1, 13, 15, 16]}, "south": {"texture": "#side", "uv": [1, 13, 15, 16]},
+                "east": {"texture": "#side", "uv": [1, 13, 15, 16]}, "west": {"texture": "#side", "uv": [1, 13, 15, 16]}}},
+            cube_element([6, 3, 6], [10, 6, 10], "brass"),
+        ],
+    })
+    write_json("models/item/coolant_jacket.json", {"parent": "%s:block/coolant_jacket" % MOD,
+                                                   "display": oiler_item_display()})
+    facing_blockstate("coolant_jacket")
+    save(compressed_jacket_side(), "block/maintenance/compressed_coolant_jacket_side.png")
+    save(compressed_jacket_top(), "block/maintenance/compressed_coolant_jacket_top.png")
+    cube_block("compressed_coolant_jacket", "compressed_coolant_jacket_side", "compressed_coolant_jacket_top")
+
+
+if __name__ == "__main__":
+    gen_cooling()

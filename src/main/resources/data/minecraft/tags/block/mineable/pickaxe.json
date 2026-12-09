@@ -812,6 +812,8 @@
     "createevenmorerecipes:compressed_bronze_smart_mechanical_pump",
     "createevenmorerecipes:compressed_cast_iron_smart_mechanical_pump",
     "createevenmorerecipes:compressed_steel_smart_mechanical_pump",
-    "createevenmorerecipes:compressed_blazesteel_smart_mechanical_pump"
+    "createevenmorerecipes:compressed_blazesteel_smart_mechanical_pump",
+    "createevenmorerecipes:coolant_jacket",
+    "createevenmorerecipes:compressed_coolant_jacket"
   ]
 }

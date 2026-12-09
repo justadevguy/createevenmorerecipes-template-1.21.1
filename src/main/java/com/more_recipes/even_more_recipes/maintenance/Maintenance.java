@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
+import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -26,11 +27,14 @@ public final class Maintenance {
     /** Called from the mod constructor: loading the holders adds their fluids, blocks, items and block entities. */
     public static void init() {
         MaintenanceFluids.init();
+        MaintenanceItems.init();
+        BuffAttachments.init();
     }
 
     /** Called from the mod constructor: our own registers and game-bus listeners. */
     public static void register(IEventBus modEventBus) {
         MaintenanceAdvancements.register(modEventBus);
+        BuffAttachments.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Maintenance::onRightClickBlock);
     }
 
@@ -43,6 +47,7 @@ public final class Maintenance {
         fluid(MaintenanceFluids.SOLUBLE_OIL, BuffGrades.SOLUBLE_OIL);
         fluid(MaintenanceFluids.SULFURIZED_CUTTING_OIL, BuffGrades.SULFURIZED_CUTTING_OIL);
         fluid(MaintenanceFluids.SYNTHETIC_CUTTING_FLUID, BuffGrades.SYNTHETIC_CUTTING_FLUID);
+        BuffAttachments.commonSetup();
     }
 
     private static void fluid(com.more_recipes.even_more_recipes.ore_processing.OreProcessing.Slurry slurry, BuffGrade grade) {
@@ -51,11 +56,14 @@ public final class Maintenance {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        BuffAttachments.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(BuffAttachments.tabItems());
+        items.addAll(MaintenanceItems.tabItems());
         return items;
     }
 
