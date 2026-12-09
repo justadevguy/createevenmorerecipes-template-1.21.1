@@ -1,25 +1,23 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## QUICK REMINDER
 The user likes content and features. Always suggest extras that you think would make the features better. Only do this when planning an update, not for bug fixes or one-line edits. (example: if making a new heater feature, ask if there should be tiers, or a compressed version, or something that you think would make it better)
 
 When planning with the user, remember that the user loves extra content, and performance should be optimized (the user favors adding 15 > 5 new features, even if it means more work).
 
 ### Models, subagents and worktrees
-- **Planning model:** Sonnet by default. Use Opus only for large cross-system updates (several systems or tiers at once, new progression rules), mixin design against Create internals, and the final review of large merges.
-- **Work in the main agent by default.** Bug fixes, single machines, tier variants, recipe or lang passes, Ponder scenes and other small or medium work are done directly, with no subagents. Each subagent pays its own overhead (CLAUDE.md, guide sections, re-reading sibling files, the brief and the review), so only delegate when it clearly saves tokens.
-- **Large updates only:** use 2-4 subagents (Agent tool with `model`), never one per block:
-  - one Haiku agent (`model: "haiku"`) for the update's bulk mechanical work: asset JSON (blockstates, models, loot tables, tags, lang) copied from named siblings with exact ids, and recipe JSON whose every value the brief lists. It runs `python3 tools/check_assets.py` (and `./gradlew compileJava` if it touched Java) and reports the result. Never generated files, recipe balance decisions or mixins.
-  - one or two Sonnet agents (`model: "sonnet"`) for independent chunks of new Java logic (block entities, renderers, Flywheel visuals, JEI categories, Ponder) or generator scripts. Brief them with the guide file and the sections (line ranges) they need and the cross-system rules that apply.
-  - The main agent keeps mixins, cross-system work and recipe balance, and reviews what comes back (build, `check_assets.py`, client-log grep).
-- **Worktrees:** larger multi-file work gets one worktree for its feature branch (tell the user), so parallel Claude sessions don't collide; small tasks are done on the current branch. A subagent gets its own worktree only when it runs in parallel with another agent that edits files; then each agent registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Delete a worktree once its work is committed and merged.
-- While subagents run, a one-line status when one finishes (which are still running) is enough.
+- **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.
+- **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays CLAUDE.md, guide sections, sibling files, the brief and the review.
+- **Large updates only: 2-4 subagents** (Agent tool with `model`), never one per block:
+  - one `haiku` agent for bulk asset JSON (blockstates, models, loot, tags, lang) copied from named siblings with exact ids, and recipe JSON whose every value the brief lists; it runs `check_assets.py` (+ `./gradlew compileJava` if it touched Java). Never generated files, balance or mixins.
+  - one or two `sonnet` agents for independent Java chunks (BEs, renderers, Flywheel visuals, JEI, Ponder) or generator scripts, briefed with the guide file, line ranges and the cross-system rules that apply.
+  - The main agent keeps mixins, cross-system work and balance, and reviews results (build, `check_assets.py`, client-log grep).
+- **Worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. A subagent gets its own worktree only when running in parallel with another editing agent; then each registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Delete worktrees once merged.
+- While subagents run, one status line when one finishes is enough.
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Millworks, Quartz, Redstone Synthesis, Smart Pump, TaCZ). The systems table below maps each one to its package and guide. Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Millworks, Quartz, Redstone Synthesis, Smart Pump, TaCZ). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
 
 ## Commands
 
@@ -32,9 +30,7 @@ When planning with the user, remember that the user loves extra content, and per
 ./gradlew runClient -Pwith_sable=true   # any run, with Sable installed (or set with_sable in gradle.properties)
 ```
 
-`--offline` works once dependencies are cached. There are no unit tests, no game tests, and no linter. The `data` (datagen) run is configured but unused: all JSON assets/data are hand-written. Verify changes by building, then launching the client and grepping the log for `/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`. The `minecraft:placeable` tag error comes from TaCZ and is expected.
-
-For logic that needs a real server world, a temporary game test works (delete it before committing): a class annotated `@GameTestHolder(MODID)` + `@PrefixGameTestTemplate(false)` (NeoForge registers it automatically), an empty structure `.nbt` under `data/createevenmorerecipes/structure/` as its template, then `./gradlew runGameTestServer` (no EULA needed). The game-test server ticks much faster than real time, so anything on a wall clock (TaCZ's draw and fire cooldowns) needs a long `timeoutTicks`.
+`--offline` works once dependencies are cached. No unit tests or linter; the `data` (datagen) run is unused (all JSON is hand-written or generated by `tools/`). How to verify a change (log grep, `check_assets.py`, Sable run) and temporary game tests: `guide/testing.md`.
 
 Version lives in `gradle.properties` (`mod_version`), as do dependency versions and the ranges expanded into `neoforge.mods.toml` (`create_version_range` is capped at `[6.0.10,6.1)` because the mixins target Create internals).
 
@@ -56,30 +52,17 @@ Version lives in `gradle.properties` (`mod_version`), as do dependency versions 
 
 Each system's full notes (classes, mixins, numbers, recipes, assets, testing) live in `guide/systems/`. **Before changing a system, read the Contents block at the top of its guide and then only the line ranges you need** (Read with offset/limit); the big guides are 50-105 KB, so never read one whole. Keep the guide up to date in the same change, then run `python3 tools/gen_guide_toc.py` to refresh the Contents line numbers. When briefing a subagent, name the guide file and the sections (line ranges) it needs instead of pasting their contents.
 
-| System | Packages | Guide |
-|---|---|---|
-| Fan Extension, Nozzles, Bulk Sweetening / Growing / Sanding / Melting / Fluxing | `fan_extension/`, `nozzle/`, `sweetening/`, `growing/`, `sanding/`, `bulk_processing/` | `fan.md` |
-| Fluid tiers, Bronze/Steel, Blazesteel, Canisters, Extreme Blaze Burner, Smart Pump (+ `mixin/SmartPumpFilterMixin`, `mixin/FluidNetworkSmartPumpMixin`) | `tiered_fluids/`, `blazesteel/`, `canister/`, `extreme_burner/`, `smart_pump/` | `fluids-and-metals.md` |
-| Compressed Spout/Drain/kinetics, Ultra Glue | `compressed_spout/`, `compressed_drain/`, `compressed_kinetics/` | `compressed.md` |
-| Ore Refining (Centrifuge, Flotation, Autoclave, yields) | `ore_processing/`, `centrifuge/`, `flotation/`, `autoclave/` | `ore-refining.md` |
-| Parallel / Routed / Compressed Parallel | `parallel/` | `parallel.md` |
-| Logistics | `compressed_packager/`, `compressed_frogport/`, `logistics_node/`, `advanced_gauge/`, `advanced_logistics/` | `logistics.md` |
-| Network | `network/` | `network.md` |
-| Kinetic (incl. Ponder) | `kinetic/` | `kinetic.md` |
-| TaCZ | `tacz/` | `tacz.md` |
-| Thermal | `thermal/` | `thermal.md` |
-| Workshop (+ Bulk Drying) | `workshop/`, `drying/` | `workshop.md` |
-| Industry (+ Distillation, Bulk Freezing) | `industry/`, `freezing/` | `industry.md` |
-| Fabrication | `fabrication/`, `compat/jei/` | `fabrication.md` |
-| Hardware | `hardware/`, `compat/jei/` | `hardware.md` |
-| Foundry (Cast Iron) | `foundry/` (also `fabrication/sand_caster/`, `tiered_fluids/`, `hardware/upgrade/`) | `foundry.md` |
-| Frontier (pre-Bronze) | `frontier/`, `compat/jei/`, `workshop/vacuum/`, `tiered_fluids/` | `frontier.md` |
-| Infrastructure | `infrastructure/` (+ `mixin/GeneratingKineticEStopMixin`, `mixin/BoilerSmokestackMixin`) | `infrastructure.md` |
-| Lubrication | `lubrication/` (+ `mixin/*LubricationMixin`, `mixin/ContraptionLubricationMixin`) | `lubrication.md` |
-| Millworks | `millworks/` (+ `mixin/BoilerDataAccessor`, `mixin/KineticNetworkStressReducerMixin`) | `millworks.md` |
-| Quartz | `quartz/` (+ `hardware/upgrade/` crystal slot, `mixin/AirCurrentBoosterMixin`) | `quartz.md` |
-| Redstone Synthesis | `redstone/` (+ `SableCompat.tiltDegrees`) | `redstone.md` |
-| Sable compatibility | `compat/sable/` | `sable.md` |
+Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_more_recipes/`; each guide lists its mixins):
+
+- `fan.md`: Fan Extension, Nozzles, Bulk Sweetening/Growing/Sanding/Melting/Fluxing (`fan_extension/`, `nozzle/`, `sweetening/`, `growing/`, `sanding/`, `bulk_processing/`)
+- `fluids-and-metals.md`: fluid tiers, Bronze/Steel, Blazesteel, Canisters, Extreme Blaze Burner, Smart Pump (`tiered_fluids/`, `blazesteel/`, `canister/`, `extreme_burner/`, `smart_pump/`)
+- `compressed.md`: Compressed Spout/Drain/kinetics, Ultra Glue (`compressed_spout/`, `compressed_drain/`, `compressed_kinetics/`)
+- `ore-refining.md`: Centrifuge, Flotation, Autoclave, yields (`ore_processing/`, `centrifuge/`, `flotation/`, `autoclave/`)
+- `parallel.md`: Parallel / Routed / Compressed Parallel (`parallel/`)
+- `logistics.md` (`compressed_packager/`, `compressed_frogport/`, `logistics_node/`, `advanced_gauge/`, `advanced_logistics/`); `network.md` (`network/`); `kinetic.md` incl. Ponder (`kinetic/`); `tacz.md` (`tacz/`); `thermal.md` (`thermal/`)
+- `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
+- `fabrication.md` (`fabrication/`); `hardware.md` (`hardware/`); `foundry.md`, Cast Iron (`foundry/`); `frontier.md`, pre-Bronze (`frontier/`)
+- `infrastructure.md` (`infrastructure/`); `lubrication.md` (`lubrication/`); `millworks.md` (`millworks/`); `quartz.md` (`quartz/`); `redstone.md`, Redstone Synthesis (`redstone/`); `sable.md` (`compat/sable/`)
 
 - **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories. Per-system categories and info pages are listed in each guide.
 
@@ -96,19 +79,10 @@ These hold everywhere, whether or not you read a guide:
 - **Hand-copied numbers.** JEI info pages and lang text quote numbers from the code (yields, speeds, odds, capacities). When you change a number, update the lang text and the guide too.
 - **Sable.** A check that mixes a block position with a global one (players, entities, distances) goes through `SableCompat`. When adding or changing a mixin, also run with `-Pwith_sable=true` and make the target class load. See `guide/systems/sable.md`.
 - **Assets.** After adding blocks, items or recipes run `python3 tools/check_assets.py` and `python3 tools/check_gated_tags.py`. The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem.
-- **Game tests.** Give each `@GameTest` its own `batch` when it builds outside its template; never build over or power the structure block at relative (0,0,0); use `FakePlayerFactory` (TaCZ breaks `makeMockServerPlayerInLevel`); power kinetics with `create:creative_motor` and poll for results instead of asserting after a fixed tick count. Per-system tips are in the guides.
-
-### Rendering gotchas
-
-- Textures with transparent pixels need `"render_type": "minecraft:cutout"` (or `cutout_mipped`) in the block model JSON, or the gaps render black.
-- A baked-model wrapper that merges several models must only return each sub-model's quads for render layers that model declares. Plain models return their quads for any layer, so see-through parts get drawn again in the solid layer as black. `TieredPipeAttachmentModel.getQuads` shows the fix.
-- `display` transforms (`rotation`, `translation`, `scale`) in model JSON must be 3-element arrays; a 2-element one only fails in the client log (`check_assets.py` and the build miss it).
-- Blockstate variant keys use the property's real name, not the field name: a `HORIZONTAL_AXIS` is `axis`, a `FACING` is `facing`. A wrong key silently matches nothing (the block renders as the missing model) and again only the client log says so.
-- Most compressed models are child JSONs that `parent` Create's model and override its texture keys (`#0`, `#1`, ...). Textures are recoloured placeholders of Create's.
+- **Game tests.** Temporary only; rules in `guide/testing.md`.
 
 ## Data / assets
 
-- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (`crafting/`, `compacting/`, `mixing/`, `milling/`, `pressing/`, `splashing/`, `mechanical_crafting/`, and our own `sweetening/`, `growing/`, `sanding/`, `melting/`, `fluxing/`, `oil_pressing/`, ...; Workshop recipes of Create's types go in `<type>/workshop/`). `guide/create_recipe_guide.md` documents Create 6 recipe JSON (singular `recipe/` folder; results use `"id"`). `guide/adding_blocks.md` walks through adding a block (models, blockstates, loot, tool tags, render types, connected textures).
-- Every block needs a blockstate, models, a loot table, a lang entry, and an entry in `data/minecraft/tags/block/mineable/*.json`.
-- The `colorful_block` and `transparent_floor` blocks, `Config`, and the example log lines are leftovers from the MDK/tutorial template.
-- `guide/` is also where in-game screenshots get dropped for debugging. They aren't meant to be committed. `guide/refrences.md` is notes from a different mod.
+- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (Create's types plus our own, e.g. `sweetening/`, `melting/`, `oil_pressing/`; Workshop recipes of Create's types go in `<type>/workshop/`). Create 6 recipe JSON: `guide/create_recipe_guide.md` (singular `recipe/` folder; results use `"id"`).
+- New block (files, checklist, rendering gotchas that only show in the client log): `guide/adding_blocks.md`.
+- In-game screenshots dropped in `guide/` are for debugging, never commit them. `guide/refrences.md` is notes from a different mod; `colorful_block`, `transparent_floor` and `Config` are MDK template leftovers.
