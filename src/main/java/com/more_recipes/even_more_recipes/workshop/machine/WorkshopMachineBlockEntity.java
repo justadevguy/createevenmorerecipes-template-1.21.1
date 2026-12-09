@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
@@ -223,9 +224,21 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The item results of one run (chances rolled). */
     protected List<ItemStack> rollItemResults(R recipe) {
-        if (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) && !hasMetalOutput(recipe))
-            return recipe.rollResults(verdantChances(recipe.getRollableResults()), level.random);
+        // Verdant Tuning Crystal (organic machines) and Byproduct Recovery multiply, capped together at x1.5;
+        // neither ever touches a recipe with a metal output.
+        float factor = (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
+            * MachineBuffs.chanceFactor(this);
+        if (factor > 1 && !hasMetalOutput(recipe))
+            return recipe.rollResults(MachineBuffs.boostChances(recipe.getRollableResults(), factor), level.random);
         return recipe.rollResults(level.random);
+    }
+
+    /** True if {@code stack} is an ingot, nugget, raw material, dust or plate (Verdant / Byproduct Recovery rule). */
+    public static boolean isMetal(ItemStack stack) {
+        for (TagKey<Item> tag : METAL_TAGS)
+            if (stack.is(tag))
+                return true;
+        return false;
     }
 
     /** True if any result of the recipe is an ingot, nugget, raw material, dust or plate (Verdant never boosts those recipes). */
@@ -237,16 +250,6 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                     return true;
         }
         return false;
-    }
-
-    /** The outputs with every chance below 1 multiplied by {@value #VERDANT_FACTOR} (at most 1). */
-    private static List<ProcessingOutput> verdantChances(List<ProcessingOutput> outputs) {
-        List<ProcessingOutput> boosted = new ArrayList<>(outputs.size());
-        for (ProcessingOutput output : outputs) {
-            float chance = output.getChance();
-            boosted.add(chance >= 1 ? output : new ProcessingOutput(output.getStack(), Math.min(1, chance * VERDANT_FACTOR)));
-        }
-        return boosted;
     }
 
     /** The fluid results of one run. */

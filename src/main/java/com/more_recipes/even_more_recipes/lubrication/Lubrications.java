@@ -6,6 +6,11 @@ import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
+import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
+import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
+
 import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity;
@@ -75,16 +80,22 @@ public final class Lubrications {
         return lubricant;
     }
 
-    /** Working-speed multiplier of {@code be}: its lubricant's speed, or 1. Cheap enough for every tick. */
+    /**
+     * Working-speed multiplier of {@code be}: its lubricant's speed times every Maintenance speed buff, clamped to the
+     * machine's speed cap ({@link MachineBuffs#speedFactor}). Cheap enough for every tick.
+     */
     public static float speedFactor(@Nullable BlockEntity be) {
-        Lubricant lubricant = active(be);
-        return lubricant == null ? 1 : lubricant.speed();
+        return MachineBuffs.speedFactor(be);
     }
 
-    /** The Trip Hammer's multiplier: its lubricant's {@link Lubricant#hammerSpeed()}, or 1. */
+    /** The Trip Hammer's multiplier: its lubricant's {@link Lubricant#hammerSpeed()} times the Maintenance buffs. */
     public static float hammerFactor(@Nullable BlockEntity be) {
-        Lubricant lubricant = active(be);
-        return lubricant == null ? 1 : lubricant.hammerSpeed();
+        return MachineBuffs.hammerFactor(be);
+    }
+
+    /** Game time the lubrication of {@code be} lasts until (meaningless when not lubricated). */
+    public static long lubricatedUntil(BlockEntity be) {
+        return be instanceof Lubricated lubricated ? lubricated.createevenmorerecipes$getLubricatedUntil() : 0;
     }
 
     /** Ticks of lubrication left (0 when not lubricated). */
@@ -101,6 +112,12 @@ public final class Lubrications {
      * mod's {@link LubricatedMachine}s. Shafts, cogs and generators are not machines.
      */
     public static boolean isMachine(@Nullable BlockEntity be) {
+        return isProcessingMachine(be) || be instanceof Lubricated && (be instanceof EncasedFanBlockEntity
+            || be instanceof ArmBlockEntity || be instanceof PumpBlockEntity);
+    }
+
+    /** {@link #isMachine} without the Maintenance update's fans, arms and pumps (Cutting Fluid, Byproduct Recovery). */
+    public static boolean isProcessingMachine(@Nullable BlockEntity be) {
         return be instanceof Lubricated && (be instanceof LubricatedMachine
             || be instanceof MillstoneBlockEntity || be instanceof MechanicalPressBlockEntity
             || be instanceof MechanicalMixerBlockEntity || be instanceof BlockBreakingKineticBlockEntity
@@ -181,6 +198,7 @@ public final class Lubrications {
         be.setChanged();
         if (be instanceof SmartBlockEntity smart)
             smart.sendData();
+        MachineBuffs.lubricationChanged(be);
         return true;
     }
 

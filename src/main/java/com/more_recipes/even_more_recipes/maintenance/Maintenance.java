@@ -1,0 +1,72 @@
+package com.more_recipes.even_more_recipes.maintenance;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.industry.IndustryFluids;
+
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+/**
+ * The Maintenance update: stackable consumable buffs in channels on top of Lubrication (rules in
+ * {@link MachineBuffs}, grades in {@link BuffGrades}). Every stage has its own sub-holder hooked in with ONE line in
+ * each method below (and one in {@code client/MaintenanceClient}). Guide: {@code guide/systems/maintenance.md}.
+ */
+public final class Maintenance {
+
+    private Maintenance() {}
+
+    /** Called from the mod constructor: loading the holders adds their fluids, blocks, items and block entities. */
+    public static void init() {
+        MaintenanceFluids.init();
+    }
+
+    /** Called from the mod constructor: our own registers and game-bus listeners. */
+    public static void register(IEventBus modEventBus) {
+        MaintenanceAdvancements.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Maintenance::onRightClickBlock);
+    }
+
+    /** Common setup, inside {@code enqueueWork}: fluid grades, stress values, Display Sources, ... */
+    public static void commonSetup() {
+        BuffGrades.registerFluid(Fluids.WATER, BuffGrades.WATER_COOLING);
+        BuffGrades.registerFluid(Fluids.FLOWING_WATER, BuffGrades.WATER_COOLING);
+        fluid(IndustryFluids.COOLANT, BuffGrades.COOLANT);
+        fluid(MaintenanceFluids.CRYO_COOLANT, BuffGrades.CRYO_COOLANT);
+        fluid(MaintenanceFluids.SOLUBLE_OIL, BuffGrades.SOLUBLE_OIL);
+        fluid(MaintenanceFluids.SULFURIZED_CUTTING_OIL, BuffGrades.SULFURIZED_CUTTING_OIL);
+        fluid(MaintenanceFluids.SYNTHETIC_CUTTING_FLUID, BuffGrades.SYNTHETIC_CUTTING_FLUID);
+    }
+
+    private static void fluid(com.more_recipes.even_more_recipes.ore_processing.OreProcessing.Slurry slurry, BuffGrade grade) {
+        BuffGrades.registerFluid(slurry.source().get(), grade);
+        BuffGrades.registerFluid(slurry.flowing().get(), grade);
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+    }
+
+    /** Creative tab entries (Create's base tab), in order. */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        return items;
+    }
+
+    /** Buff items beat machines' own {@code useItemOn} (as Machine Upgrades and greases do). */
+    private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity().isSpectator() || !(event.getItemStack().getItem() instanceof BuffItem item))
+            return;
+        if (MachineBuffs.targetAt(event.getLevel(), event.getPos(), item.grade().channel()) == null)
+            return;
+        InteractionResult result = item.applyTo(event.getLevel(), event.getPos(), event.getItemStack(), event.getEntity());
+        event.setCanceled(true);
+        event.setCancellationResult(result);
+    }
+}

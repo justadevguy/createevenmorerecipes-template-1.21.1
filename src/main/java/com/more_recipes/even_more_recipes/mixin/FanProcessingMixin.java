@@ -62,9 +62,8 @@ public abstract class FanProcessingMixin {
     private static int steps(FanProcessingType type, RandomSource random) {
         // A Quartz fan booster (Frost / Verdant Quartz Block) next to the segment's catalyst adds +1 to the total.
         int total = FanBoost.current() + FanBoosters.bonusFor(type);
-        if (type != Growing.FAN_TYPE.get())
-            return total;
-        float boost = Growing.boost(total);
+        // Maintenance speed buffs of the fan multiply the steps (a fraction is a chance of one more step).
+        float boost = (type == Growing.FAN_TYPE.get() ? Growing.boost(total) : total) * FanBoost.buff();
         int whole = (int) boost;
         return random.nextFloat() < boost - whole ? whole + 1 : whole;
     }

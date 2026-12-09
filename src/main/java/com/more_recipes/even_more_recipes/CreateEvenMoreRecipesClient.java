@@ -131,6 +131,7 @@ public class CreateEvenMoreRecipesClient {
         HardwareClient.init(modEventBus);
         // Lubrication update: fluid tints, oilers, cans, Central Lubricator
         LubricationClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.maintenance.client.MaintenanceClient.init(modEventBus);
         // Quartz update: Quartz Solution tint
         com.more_recipes.even_more_recipes.quartz.client.QuartzClient.init(modEventBus);
         com.more_recipes.even_more_recipes.quartz.frost.client.FrostClient.init(modEventBus); // Q6 Frost

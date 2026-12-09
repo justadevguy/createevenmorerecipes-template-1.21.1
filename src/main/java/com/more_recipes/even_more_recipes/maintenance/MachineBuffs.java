@@ -1,0 +1,575 @@
+package com.more_recipes.even_more_recipes.maintenance;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
+import com.more_recipes.even_more_recipes.lubrication.Lubricant;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+/**
+ * The Maintenance update's rules (guide: {@code guide/systems/maintenance.md}). Every buff is a bonus with a
+ * duration, stored per channel on the block entity ({@link BuffState}, added to every {@code SmartBlockEntity}).
+ *
+ * <ul>
+ * <li><b>Stacking</b> (as Lubrication): a better grade replaces a worse one; the same rank adds time up to the
+ * channel's {@link BuffChannel#maxTicks()} (or the application's own length if longer); a worse one is refused.</li>
+ * <li><b>Speed</b>: Lubrication x Cooling x Cutting Fluid's cutting bonus x Overdrive x Fully Serviced, clamped to the
+ * machine's cap ({@link #BASE_CAP} plus raisers, at most {@link #MAX_CAP}).</li>
+ * <li><b>Stress</b>: Damping on machines (floored with Bearing Kits at {@link #STRESS_FLOOR}), capacity
+ * {@code 2 - value} on generators; both applied in the network ({@code KineticNetworkBuffMixin}), pushed on apply
+ * and on expiry ({@link #serverTick}).</li>
+ * </ul>
+ */
+public final class MachineBuffs {
+
+    public static final float BASE_CAP = 4.0f;
+    public static final float MAX_CAP = 6.0f;
+    public static final float PRISMATIC_CAP = 0.5f;
+    public static final float CUTTING_SPEED = 1.15f;
+    public static final float SERVICED_SPEED = 1.1f;
+    public static final int SERVICED_CHANNELS = 4;
+    public static final float STRESS_FLOOR = 0.5f;
+    /** Byproduct Recovery x Verdant crystal never passes this. */
+    public static final float CHANCE_CAP = 1.5f;
+    /** Ember Lining x Fuel Economy never passes this. */
+    public static final float BURN_CAP = 4.0f;
+    public static final int CAP_CACHE_TICKS = 20;
+    /** Attachments (Coolant Jacket, Cutting Fluid Nozzle, Service Bay): as Drip Oilers. */
+    public static final int GRANT_TICKS = Lubrications.GRANT_TICKS;
+    public static final int TOP_UP_BELOW = Lubrications.TOP_UP_BELOW;
+
+    private MachineBuffs() {}
+
+    // ---- What takes which channel ---------------------------------------------------------------------------------
+
+    /** Create's Blaze Burners (and the Extreme one) or a {@link BuffHeater}. */
+    public static boolean isHeater(@Nullable BlockEntity be) {
+        return be instanceof BlazeBurnerBlockEntity || be instanceof BuffHeater;
+    }
+
+    /** Any generator except the Creative Motor. */
+    public static boolean isGenerator(@Nullable BlockEntity be) {
+        return be instanceof GeneratingKineticBlockEntity && !(be instanceof CreativeMotorBlockEntity);
+    }
+
+    public static boolean accepts(@Nullable BlockEntity be, BuffChannel channel) {
+        if (!(be instanceof Buffed))
+            return false;
+        return switch (channel) {
+            case COOLING, OVERDRIVE, COOLDOWN, GOVERNOR -> Lubrications.isMachine(be);
+            case CUTTING, BYPRODUCT -> Lubrications.isProcessingMachine(be);
+            case DAMPING -> Lubrications.isMachine(be) || isGenerator(be);
+            case FUEL -> isHeater(be);
+        };
+    }
+
+    /** The block entity at {@code pos} that takes {@code channel} (Lubrication proxies followed), or null. */
+    public static @Nullable BlockEntity targetAt(Level level, BlockPos pos, BuffChannel channel) {
+        BlockEntity be = Lubrications.resolve(level.getBlockEntity(pos));
+        return accepts(be, channel) ? be : null;
+    }
+
+    // ---- Reading --------------------------------------------------------------------------------------------------
+
+    public static @Nullable BuffState state(@Nullable BlockEntity be) {
+        return be instanceof Buffed buffed ? buffed.createevenmorerecipes$getBuffs() : null;
+    }
+
+    private static long now(BlockEntity be) {
+        Level level = be.getLevel();
+        return level == null ? 0 : level.getGameTime();
+    }
+
+    public static @Nullable BuffGrade active(@Nullable BlockEntity be, BuffChannel channel) {
+        BuffState state = state(be);
+        return state == null ? null : state.active(channel, now(be));
+    }
+
+    public static int remainingTicks(@Nullable BlockEntity be, BuffChannel channel) {
+        BuffState state = state(be);
+        if (state == null || state.active(channel, now(be)) == null)
+            return 0;
+        return (int) Math.max(0, Math.min(Integer.MAX_VALUE, state.until(channel) - now(be)));
+    }
+
+    /** Channels counting for Fully Serviced that are active, Lubrication included. */
+    public static int servicedCount(@Nullable BlockEntity be) {
+        int count = Lubrications.active(be) != null ? 1 : 0;
+        BuffState state = state(be);
+        if (state == null)
+            return count;
+        long now = now(be);
+        for (BuffChannel channel : BuffChannel.VALUES)
+            if (channel.countsForService() && state.active(channel, now) != null)
+                count++;
+        return count;
+    }
+
+    /** Working-speed multiplier of {@code be} from every consumable buff (Lubrication included), cap applied. */
+    public static float speedFactor(@Nullable BlockEntity be) {
+        Lubricant lubricant = Lubrications.active(be);
+        return combined(be, lubricant == null ? 1 : lubricant.speed());
+    }
+
+    /** As {@link #speedFactor}, with the lubricant's Trip Hammer speed. */
+    public static float hammerFactor(@Nullable BlockEntity be) {
+        Lubricant lubricant = Lubrications.active(be);
+        return combined(be, lubricant == null ? 1 : lubricant.hammerSpeed());
+    }
+
+    /** The product before the cap (for goggles and the Overclocked advancement). */
+    public static float uncappedSpeed(@Nullable BlockEntity be) {
+        Lubricant lubricant = Lubrications.active(be);
+        float lube = lubricant == null ? 1 : lubricant.speed();
+        BuffState state = state(be);
+        return state == null ? lube : product(be, state, lube);
+    }
+
+    private static float combined(@Nullable BlockEntity be, float lube) {
+        BuffState state = state(be);
+        if (state == null)
+            return lube;
+        float factor = product(be, state, lube);
+        return factor <= BASE_CAP ? factor : Math.min(factor, cap(be));
+    }
+
+    private static float product(BlockEntity be, BuffState state, float lube) {
+        long now = now(be);
+        float factor = lube;
+        int serviced = lube > 1 ? 1 : 0;
+        BuffGrade cooling = state.active(BuffChannel.COOLING, now);
+        if (cooling != null) {
+            factor *= cooling.value();
+            serviced++;
+        }
+        if (state.active(BuffChannel.CUTTING, now) != null) {
+            if (be instanceof CuttingMachine)
+                factor *= CUTTING_SPEED;
+            serviced++;
+        }
+        BuffGrade overdrive = state.active(BuffChannel.OVERDRIVE, now);
+        if (overdrive != null) {
+            factor *= overdrive.value();
+            serviced++;
+        }
+        if (state.active(BuffChannel.DAMPING, now) != null)
+            serviced++;
+        if (state.active(BuffChannel.BYPRODUCT, now) != null)
+            serviced++;
+        if (serviced >= SERVICED_CHANNELS)
+            factor *= SERVICED_SPEED;
+        return factor;
+    }
+
+    /**
+     * The speed cap: {@link #BASE_CAP} + the best adjacent {@link CapRaiser} + active grades' cap bonus (Cryo Coolant,
+     * Overclock Governor) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}. Cached for {@link #CAP_CACHE_TICKS}.
+     */
+    public static float cap(@Nullable BlockEntity be) {
+        BuffState state = state(be);
+        if (state == null || be.getLevel() == null)
+            return BASE_CAP;
+        long now = now(be);
+        if (state.capCheckedAt != Long.MIN_VALUE && now >= state.capCheckedAt && now - state.capCheckedAt < CAP_CACHE_TICKS)
+            return state.capCache;
+        float cap = BASE_CAP;
+        Level level = be.getLevel();
+        BlockPos pos = be.getBlockPos();
+        float sink = 0;
+        for (Direction direction : Direction.values()) {
+            BlockPos neighbour = pos.relative(direction);
+            if (!level.isLoaded(neighbour))
+                continue;
+            Block block = level.getBlockState(neighbour).getBlock();
+            if (block instanceof CapRaiser raiser)
+                sink = Math.max(sink, raiser.capBonus());
+        }
+        cap += sink;
+        for (BuffChannel channel : BuffChannel.VALUES) {
+            BuffGrade grade = state.active(channel, now);
+            if (grade != null)
+                cap += grade.capBonus();
+        }
+        if (be instanceof WorkshopMachineBlockEntity<?> machine && machine.upgrades.hasEffect(CrystalEffect.PRISMATIC))
+            cap += PRISMATIC_CAP;
+        state.capCache = Math.min(MAX_CAP, cap);
+        state.capCheckedAt = now;
+        return state.capCache;
+    }
+
+    /** Damping on a machine: the stress multiplier (with Bearing Kits never below {@link #STRESS_FLOOR}), else 1. */
+    public static float stressFactor(@Nullable BlockEntity be) {
+        BuffGrade damping = active(be, BuffChannel.DAMPING);
+        if (damping == null || isGenerator(be))
+            return 1;
+        float factor = damping.value();
+        if (be instanceof WorkshopMachineBlockEntity<?> machine) {
+            float bearing = machine.upgrades.stressFactor();
+            if (bearing > 0 && factor * bearing < STRESS_FLOOR)
+                factor = STRESS_FLOOR / bearing;
+        }
+        return factor;
+    }
+
+    /** Damping on a generator: the capacity multiplier ({@code 2 - value}), else 1. */
+    public static float capacityFactor(@Nullable BlockEntity be) {
+        BuffGrade damping = active(be, BuffChannel.DAMPING);
+        return damping == null || !isGenerator(be) ? 1 : 2 - damping.value();
+    }
+
+    /** Cutting Fluid: how many of {@code amount} points of tool damage to apply (each skipped with 1 - wear). */
+    public static int wearDamage(@Nullable BlockEntity be, int amount, RandomSource random) {
+        BuffGrade cutting = active(be, BuffChannel.CUTTING);
+        if (cutting == null || amount <= 0)
+            return amount;
+        int damage = 0;
+        for (int i = 0; i < amount; i++)
+            if (random.nextFloat() < cutting.value())
+                damage++;
+        return damage;
+    }
+
+    /** The Fuel Economy factor of a heater (1 when none). */
+    public static float burnFactor(@Nullable BlockEntity be) {
+        BuffGrade fuel = active(be, BuffChannel.FUEL);
+        return fuel == null ? 1 : fuel.value();
+    }
+
+    /**
+     * Fuel Economy, for a heater counting its fuel down one tick at a time: true when this tick's decrement should
+     * happen (the fraction is carried). Always true without the buff.
+     */
+    public static boolean burnStep(@Nullable BlockEntity be) {
+        BuffState state = state(be);
+        if (state == null)
+            return true;
+        BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
+        if (fuel == null)
+            return true;
+        state.fuelCarry += 1 / fuel.value();
+        if (state.fuelCarry >= 1) {
+            state.fuelCarry -= 1;
+            return true;
+        }
+        return false;
+    }
+
+    /** Fuel Economy for a heater using {@code amount} at once (fuel ticks, mB): the amount to really use. */
+    public static int burnScale(@Nullable BlockEntity be, int amount) {
+        BuffState state = state(be);
+        if (state == null || amount <= 0)
+            return amount;
+        BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
+        if (fuel == null)
+            return amount;
+        float exact = amount / fuel.value() + state.fuelCarry;
+        int whole = Mth.floor(exact);
+        state.fuelCarry = exact - whole;
+        return whole;
+    }
+
+    /** Byproduct Recovery: the chance multiplier (1 when none). Combine with Verdant through {@link #boostChances}. */
+    public static float chanceFactor(@Nullable BlockEntity be) {
+        BuffGrade byproduct = active(be, BuffChannel.BYPRODUCT);
+        return byproduct == null ? 1 : byproduct.value();
+    }
+
+    /** {@code outputs} with every chance below 1 multiplied by {@code factor} (capped at {@link #CHANCE_CAP}, at most 1). */
+    public static List<ProcessingOutput> boostChances(List<ProcessingOutput> outputs, float factor) {
+        factor = Math.min(CHANCE_CAP, factor);
+        List<ProcessingOutput> boosted = new ArrayList<>(outputs.size());
+        for (ProcessingOutput output : outputs) {
+            float chance = output.getChance();
+            boosted.add(chance >= 1 ? output : new ProcessingOutput(output.getStack(), Math.min(1, chance * factor)));
+        }
+        return boosted;
+    }
+
+    /** True if any output is metal (ingot, nugget, raw material, dust, plate): Byproduct Recovery never touches those. */
+    public static boolean hasMetalOutput(List<ProcessingOutput> outputs) {
+        for (ProcessingOutput output : outputs) {
+            ItemStack stack = output.getStack();
+            if (WorkshopMachineBlockEntity.isMetal(stack))
+                return true;
+        }
+        return false;
+    }
+
+    // ---- Writing --------------------------------------------------------------------------------------------------
+
+    /** Why {@link #apply} would refuse, or null when it would accept. */
+    public enum Refusal { NOT_ACCEPTED, BETTER_ACTIVE, FULL, COOLDOWN }
+
+    public static @Nullable Refusal check(@Nullable BlockEntity be, BuffGrade grade) {
+        be = Lubrications.resolve(be);
+        if (!accepts(be, grade.channel()) || be.getLevel() == null)
+            return Refusal.NOT_ACCEPTED;
+        BuffState state = state(be);
+        if (state == null)
+            return null;
+        long now = now(be);
+        if (grade.channel() == BuffChannel.OVERDRIVE)
+            return state.active(BuffChannel.COOLDOWN, now) != null ? Refusal.COOLDOWN : null;
+        BuffGrade current = state.active(grade.channel(), now);
+        if (current == null)
+            return null;
+        if (current.rank() > grade.rank() + 1e-4f)
+            return Refusal.BETTER_ACTIVE;
+        if (Math.abs(current.rank() - grade.rank()) <= 1e-4f && state.until(grade.channel()) - now >= limit(be, grade))
+            return Refusal.FULL;
+        return null;
+    }
+
+    public static boolean canApply(@Nullable BlockEntity be, BuffGrade grade) {
+        return check(be, grade) == null;
+    }
+
+    /** The Coolant Tuning Crystal doubles fluid buffs (Lubrication's own rule lives in {@code Lubrications.apply}). */
+    private static int lasts(BlockEntity be, BuffGrade grade) {
+        return grade.isFluid() && be instanceof WorkshopMachineBlockEntity<?> machine
+            && machine.upgrades.hasEffect(CrystalEffect.COOLANT) ? 2 : 1;
+    }
+
+    private static long limit(BlockEntity be, BuffGrade grade) {
+        return (long) grade.channel().maxTicks() * lasts(be, grade);
+    }
+
+    /**
+     * Buffs {@code be} (proxies followed) with {@code grade} for {@code ticks} by the stacking rules. Server side;
+     * syncs the client and pushes stress / capacity / pressure changes. False (nothing changed) when refused.
+     */
+    public static boolean apply(@Nullable BlockEntity be, BuffGrade grade, int ticks) {
+        be = Lubrications.resolve(be);
+        if (ticks <= 0 || check(be, grade) != null)
+            return false;
+        Level level = be.getLevel();
+        if (level.isClientSide)
+            return false;
+        BuffState state = ((Buffed) be).createevenmorerecipes$buffs();
+        BuffChannel channel = grade.channel();
+        long now = level.getGameTime();
+        ticks *= lasts(be, grade);
+        if (channel == BuffChannel.OVERDRIVE) {
+            int cooldown = state.active(BuffChannel.COOLING, now) != null
+                ? BuffGrades.OVERDRIVE_COOLDOWN / 2 : BuffGrades.OVERDRIVE_COOLDOWN;
+            state.set(BuffChannel.OVERDRIVE, grade, now + ticks);
+            state.set(BuffChannel.COOLDOWN, BuffGrades.COOLDOWN, now + ticks + cooldown);
+        } else {
+            BuffGrade current = state.active(channel, now);
+            long until;
+            if (current == null || grade.rank() > current.rank() + 1e-4f) {
+                until = now + ticks;
+            } else {
+                long old = state.until(channel);
+                until = Math.min(now + Math.max(limit(be, grade), ticks), Math.max(old, now) + ticks);
+                if (until <= old)
+                    return false;
+            }
+            state.set(channel, grade, until);
+        }
+        changed(be);
+        return true;
+    }
+
+    /** Removes {@code channel} from {@code be} (Ponder kits, tests). */
+    public static void clear(@Nullable BlockEntity be, BuffChannel channel) {
+        BuffState state = state(be);
+        if (state == null)
+            return;
+        state.set(channel, null, 0);
+        changed(be);
+    }
+
+    /**
+     * For attachments and the Service Bay: mB of {@code grade}'s fluid it takes to top {@code be} up by
+     * {@link #GRANT_TICKS} now, or 0 when it needs nothing (refused, standing still, or enough time left).
+     */
+    public static int topUpCost(@Nullable BlockEntity be, BuffGrade grade) {
+        be = Lubrications.resolve(be);
+        if (!grade.isFluid() || check(be, grade) != null || !running(be))
+            return 0;
+        BuffGrade current = active(be, grade.channel());
+        if (current != null && Math.abs(current.rank() - grade.rank()) <= 1e-4f
+            && remainingTicks(be, grade.channel()) >= TOP_UP_BELOW)
+            return 0;
+        return Mth.ceil((float) GRANT_TICKS / grade.ticksPerMb()) * Lubrications.costMultiplier(be);
+    }
+
+    /** Item grades for automation (Service Bay item slots): whether one item would be worth using now. */
+    public static boolean wantsItem(@Nullable BlockEntity be, BuffGrade grade) {
+        be = Lubrications.resolve(be);
+        if (check(be, grade) != null || !running(be))
+            return false;
+        return remainingTicks(be, grade.channel()) < TOP_UP_BELOW;
+    }
+
+    /** A kinetic block entity that turns, or any other buffable block entity. */
+    public static boolean running(@Nullable BlockEntity be) {
+        return !(be instanceof KineticBlockEntity kinetic) || kinetic.getSpeed() != 0;
+    }
+
+    /** After any change: save, sync the client, push network / pump changes, schedule the expiry push. */
+    public static void changed(BlockEntity be) {
+        be.setChanged();
+        if (be instanceof SmartBlockEntity smart && be.getLevel() != null && !be.getLevel().isClientSide)
+            smart.sendData();
+        BuffState state = state(be);
+        if (state != null)
+            state.capCheckedAt = Long.MIN_VALUE;
+        push(be);
+        schedule(be);
+    }
+
+    /** Pushes the current stress / capacity to the network and the pressure of a pump. Server side. */
+    private static void push(BlockEntity be) {
+        Level level = be.getLevel();
+        if (level == null || level.isClientSide || !(be instanceof KineticBlockEntity kinetic))
+            return;
+        if (kinetic.hasNetwork()) {
+            var network = kinetic.getOrCreateNetwork();
+            network.updateStress();
+            network.updateCapacity();
+        }
+        if (be instanceof PumpBlockEntity pump)
+            pump.updatePressureChange();
+    }
+
+    /** The next game time a push is due (an expiry that changes stress, capacity or pump pressure), or 0. */
+    private static void schedule(BlockEntity be) {
+        BuffState state = state(be);
+        if (be instanceof PumpBlockEntity && state == null && Lubrications.active(be) != null)
+            state = ((Buffed) be).createevenmorerecipes$buffs();
+        if (state == null || !(be instanceof KineticBlockEntity))
+            return;
+        long now = now(be);
+        long next = Long.MAX_VALUE;
+        boolean pump = be instanceof PumpBlockEntity;
+        for (BuffChannel channel : BuffChannel.VALUES) {
+            if (!pump && channel != BuffChannel.DAMPING)
+                continue;
+            if (state.active(channel, now) != null)
+                next = Math.min(next, state.until(channel) + 1);
+        }
+        if (pump && Lubrications.active(be) != null)
+            next = Math.min(next, Lubrications.lubricatedUntil(be) + 1);
+        state.refreshAt = next == Long.MAX_VALUE ? 0 : next;
+    }
+
+    /** Called by Lubrication when oil is applied: pumps need their pressure pushed (and the expiry scheduled). */
+    public static void lubricationChanged(BlockEntity be) {
+        if (be instanceof PumpBlockEntity) {
+            push(be);
+            schedule(be);
+        }
+    }
+
+    /** Every server tick of a block entity with a state (from the mixin): runs the scheduled push. */
+    public static void serverTick(BlockEntity be, BuffState state) {
+        if (state.refreshAt == 0 || be.getLevel() == null || be.getLevel().getGameTime() < state.refreshAt)
+            return;
+        state.capCheckedAt = Long.MIN_VALUE;
+        push(be);
+        schedule(be);
+    }
+
+    // ---- Client and goggles ---------------------------------------------------------------------------------------
+
+    /** Goggles: one line per active channel, then the cap line when the speed is clamped. */
+    public static boolean addGoggleLines(BlockEntity be, List<Component> tooltip) {
+        BuffState state = state(be);
+        if (state == null)
+            return false;
+        long now = now(be);
+        boolean added = false;
+        for (BuffChannel channel : BuffChannel.VALUES) {
+            BuffGrade grade = state.active(channel, now);
+            if (grade == null)
+                continue;
+            Component effect = effect(be, grade);
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.maintenance.goggles",
+                Component.translatable(channel.langKey()), grade.displayName(), effect,
+                time((int) (state.until(channel) - now))).withStyle(channel.color())));
+            added = true;
+        }
+        if (!added)
+            return false;
+        if (servicedCount(be) >= SERVICED_CHANNELS)
+            tooltip.add(Component.literal("    ").append(Component.translatable(
+                "createevenmorerecipes.maintenance.goggles.serviced").withStyle(ChatFormatting.GOLD)));
+        float uncapped = uncappedSpeed(be);
+        float cap = cap(be);
+        if (uncapped > cap + 1e-3f)
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.maintenance.goggles.capped",
+                Lubrications.formatFactor(cap)).withStyle(ChatFormatting.GRAY)));
+        return true;
+    }
+
+    /** "x1.3 speed", "x0.8 stress", "x1.2 capacity", ... */
+    public static Component effect(@Nullable BlockEntity be, BuffGrade grade) {
+        String key = "createevenmorerecipes.maintenance.effect." + grade.channel().name().toLowerCase(java.util.Locale.ROOT);
+        float value = grade.value();
+        if (grade.channel() == BuffChannel.DAMPING && isGenerator(be)) {
+            key += ".generator";
+            value = 2 - value;
+        }
+        if (grade.channel() == BuffChannel.GOVERNOR || grade.capBonus() > 0 && grade.channel() != BuffChannel.COOLING)
+            return Component.translatable(key, Lubrications.formatFactor(grade.capBonus()));
+        return Component.translatable(key, Lubrications.formatFactor(value));
+    }
+
+    /** "1:05" or "42s". */
+    public static String time(int ticks) {
+        int seconds = Math.max(0, ticks) / 20;
+        return seconds >= 60 ? (seconds / 60) + ":" + String.format("%02d", seconds % 60) : seconds + "s";
+    }
+
+    /** Client tick of a block entity with a state: now and then a particle for its strongest visible buff. */
+    public static void clientTick(BlockEntity be, BuffState state) {
+        Level level = be.getLevel();
+        if (level == null)
+            return;
+        RandomSource random = level.random;
+        if (random.nextInt(30) != 0)
+            return;
+        if (be instanceof WorkshopMachineBlockEntity<?> silent && silent.isSilent())
+            return;
+        long now = level.getGameTime();
+        if (be instanceof KineticBlockEntity kinetic && kinetic.getSpeed() == 0 && !isGenerator(be))
+            return;
+        BlockPos pos = be.getBlockPos();
+        double x = pos.getX() + 0.1 + random.nextDouble() * 0.8;
+        double y = pos.getY() + 0.2 + random.nextDouble() * 0.7;
+        double z = pos.getZ() + 0.1 + random.nextDouble() * 0.8;
+        if (state.active(BuffChannel.OVERDRIVE, now) != null)
+            level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.02, 0);
+        else if (servicedCount(be) >= SERVICED_CHANNELS)
+            level.addParticle(ParticleTypes.END_ROD, x, pos.getY() + 1.05, z, 0, 0.01, 0);
+        else if (state.active(BuffChannel.COOLING, now) != null)
+            level.addParticle(ParticleTypes.SNOWFLAKE, x, y, z, 0, -0.01, 0);
+        else if (state.active(BuffChannel.FUEL, now) != null)
+            level.addParticle(ParticleTypes.SMOKE, x, pos.getY() + 1.0, z, 0, 0.03, 0);
+    }
+}
