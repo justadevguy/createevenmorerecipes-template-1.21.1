@@ -25,7 +25,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
  * automation), an 8000 mB input tank (any gas, or a fluid a recipe takes), one 4000 mB drain-only output tank and one
  * item output slot. {@code gas_compressing} recipes compress a gas into a liquid or an item. Built-in: while turning,
  * a cylinder in the slot is filled from the input tank with any gas, {@value #FILL_PER_TICK} mB per tick at 16 RPM.
- * Compressed tier: register with {@code COMPRESSED_LAYOUT} and the compressed flag.
+ * Compressed tier ({@code compressed_gas_compressor}): {@code COMPRESSED_LAYOUT}, 2x speed (also the cylinder fill), 8x stress.
  */
 public class GasCompressorBlockEntity extends WorkshopMachineBlockEntity<GasCompressingRecipe> {
 
@@ -39,7 +39,7 @@ public class GasCompressorBlockEntity extends WorkshopMachineBlockEntity<GasComp
         this(type, pos, state, false);
     }
 
-    protected GasCompressorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public GasCompressorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state, compressed, compressed ? COMPRESSED_LAYOUT : LAYOUT);
     }
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "RSR"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:gas_compressor"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    },
+    "R": {
+      "item": "createevenmorerecipes:steel_bolts"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_gas_compressor"
+  }
+}

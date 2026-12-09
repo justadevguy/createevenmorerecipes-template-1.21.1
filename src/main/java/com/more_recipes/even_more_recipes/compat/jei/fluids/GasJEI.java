@@ -53,6 +53,7 @@ public final class GasJEI {
             return new CreateRecipeCategory.Builder<GasCompressingRecipe>(GasCompressingRecipe.class)
                 .addTypedRecipes(GasCompressors.COMPRESSING)
                 .catalyst(GasCompressors.COMPRESSOR.block()::get)
+                .catalyst(GasCompressors.COMPRESSED_COMPRESSOR.block()::get)
                 .itemIcon(GasCompressors.COMPRESSOR.block().get())
                 .emptyBackground(178, 60)
                 .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gas_compressing"),

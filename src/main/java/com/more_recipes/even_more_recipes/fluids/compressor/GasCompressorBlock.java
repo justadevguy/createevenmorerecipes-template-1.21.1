@@ -4,11 +4,11 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/** The Gas Compressor: a Workshop machine (shaft from below). */
+/** The Gas Compressor and the Compressed Gas Compressor: a Workshop machine (shaft from below). */
 public class GasCompressorBlock extends WorkshopMachineBlock<GasCompressorBlockEntity> {
 
-    public GasCompressorBlock(Properties properties) {
-        super(properties, false);
+    public GasCompressorBlock(Properties properties, boolean compressed) {
+        super(properties, compressed);
     }
 
     @Override
@@ -18,6 +18,6 @@ public class GasCompressorBlock extends WorkshopMachineBlock<GasCompressorBlockE
 
     @Override
     public BlockEntityType<? extends GasCompressorBlockEntity> getBlockEntityType() {
-        return GasCompressors.COMPRESSOR.type().get();
+        return isCompressed() ? GasCompressors.COMPRESSED_COMPRESSOR.type().get() : GasCompressors.COMPRESSOR.type().get();
     }
 }

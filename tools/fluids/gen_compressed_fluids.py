@@ -31,6 +31,7 @@ MACHINES = (
     ("compressed_chemical_reactor", "chemical_reactor", "fluid_expansion/chemical_reactor"),
     ("compressed_electrolyzer", "electrolyzer", "fluid_expansion/electrolyzer"),
     ("compressed_polymerizer", "polymerizer", "steel_b/polymerizer"),
+    ("compressed_gas_compressor", "gas_compressor", "fluid_expansion/gas_compressor"),
 )
 # Textures shared with other blocks that should stay as they are (the cast iron underside is plain).
 KEEP = {"createevenmorerecipes:block/fluid_expansion/cast_iron_bottom"}

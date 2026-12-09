@@ -20,11 +20,18 @@ public final class GasCompressors {
     public static final WorkshopRecipeType COMPRESSING = WorkshopRecipeType.create("gas_compressing", GasCompressingRecipe::new);
 
     public static final Machine<GasCompressorBlock, GasCompressorBlockEntity> COMPRESSOR = WorkshopMachines.register(
-        "gas_compressor", GasCompressorBlock::new, (type, pos, state) -> new GasCompressorBlockEntity(type, pos, state),
+        "gas_compressor", props -> new GasCompressorBlock(props, false), (type, pos, state) -> new GasCompressorBlockEntity(type, pos, state),
+        WorkshopMachines.properties(MapColor.COLOR_GRAY));
+
+    /** Compressed tier: 8x tanks, 2 output slots, up to 16 runs a cycle, 2x speed, 64 SU per RPM. */
+    public static final Machine<GasCompressorBlock, GasCompressorBlockEntity> COMPRESSED_COMPRESSOR = WorkshopMachines.register(
+        "compressed_gas_compressor", props -> new GasCompressorBlock(props, true),
+        (type, pos, state) -> new GasCompressorBlockEntity(type, pos, state, true),
         WorkshopMachines.properties(MapColor.COLOR_GRAY));
 
     static {
         WorkshopMachines.armPoint("gas_compressor", COMPRESSOR.block());
+        WorkshopMachines.armPoint("compressed_gas_compressor", COMPRESSED_COMPRESSOR.block());
     }
 
     private GasCompressors() {}
@@ -35,13 +42,16 @@ public final class GasCompressors {
     public static void commonSetup() {
         WorkshopMachines.stress(COMPRESSOR.block(), GasCompressorBlockEntity.STRESS_IMPACT, false);
         DisplaySource.BY_BLOCK.add(COMPRESSOR.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        WorkshopMachines.stress(COMPRESSED_COMPRESSOR.block(), GasCompressorBlockEntity.STRESS_IMPACT, true);
+        DisplaySource.BY_BLOCK.add(COMPRESSED_COMPRESSOR.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         WorkshopMachineBlockEntity.registerCapabilities(event, COMPRESSOR.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, COMPRESSED_COMPRESSOR.type().get());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(COMPRESSOR.stack());
+        return List.of(COMPRESSOR.stack(), COMPRESSED_COMPRESSOR.stack());
     }
 }

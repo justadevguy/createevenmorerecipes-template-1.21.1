@@ -44,6 +44,7 @@
     "createevenmorerecipes:compressed_pyrolysis_retort",
     "createevenmorerecipes:compressed_chemical_reactor",
     "createevenmorerecipes:compressed_electrolyzer",
+    "createevenmorerecipes:compressed_gas_compressor",
     "createevenmorerecipes:compressed_polymerizer"
   ]
 }
