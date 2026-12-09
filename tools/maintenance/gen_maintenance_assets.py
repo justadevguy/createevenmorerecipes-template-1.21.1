@@ -13,6 +13,8 @@ B1 Cooling: items ice_pack, packed_ice_pack, blue_ice_pack (textures/item/mainte
 (copper plate with a coolant coil and a brass inlet, facing like the Drip Oiler) and compressed_coolant_jacket
 (cube_bottom_top, bronze with a frosted coolant window).
 B2 Damping: items felt_pad, cork_mount, spring_mount.
+B3 Cutting Fluid: blocks cutting_fluid_nozzle (steel plate, sight-slot body, brass spout) and
+compressed_cutting_fluid_nozzle (cube_bottom_top, bronze with an amber window and a spout).
 """
 
 import sys
@@ -239,6 +241,76 @@ def gen_damping():
         item_model(name)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# B3 Cutting Fluid
+# ---------------------------------------------------------------------------------------------------------------------
+
+CUTTING = ramp("#6e5410", "#9c7a22", "#c8a040", "#e6c870", "#f8eab0")
+
+
+def nozzle_body():
+    """Iron body of the nozzle: plate with a band of cutting-fluid amber through a sight slot."""
+    img = plate(STEEL, True)
+    px = img.load()
+    for x in range(4, 12):
+        px[x, 7] = pick(STEEL, 0.1)
+        px[x, 8] = pick(CUTTING, 0.75 if x % 2 else 0.55)
+        px[x, 9] = pick(STEEL, 0.1)
+    return img
+
+
+def compressed_nozzle_side():
+    img = plate(BRONZE, False)
+    px = img.load()
+    for y in range(3, 10):
+        for x in range(4, 12):
+            if x in (4, 11) or y in (3, 9):
+                px[x, y] = pick(BRONZE, 0.05)
+            else:
+                px[x, y] = pick(CUTTING, 0.85 - 0.45 * (y - 4) / 4)
+    for x, y in ((5, 4), (6, 4), (5, 5)):
+        px[x, y] = pick(CUTTING, 1.0)
+    rect(px, 7, 11, 8, 13, pick(STEEL, 0.6))
+    px[7, 14] = pick(CUTTING, 0.8)
+    for x, y in ((2, 2), (13, 2), (2, 12), (13, 12)):
+        px[x, y] = pick(BRONZE, 0.95)
+    return img
+
+
+def compressed_nozzle_top():
+    img = plate(BRONZE, True)
+    px = img.load()
+    for y in range(5, 11):
+        for x in range(5, 11):
+            d = abs(x - 7.5) + abs(y - 7.5)
+            px[x, y] = pick(STEEL, 0.9 - d * 0.12) if d < 3.5 else pick(BRONZE, 0.2)
+    rect(px, 7, 7, 8, 8, pick(CUTTING, 0.7))
+    return img
+
+
+def gen_cutting():
+    save(nozzle_body(), "block/maintenance/cutting_fluid_nozzle_body.png")
+    save(plate(STEEL, False), "block/maintenance/cutting_fluid_nozzle_steel.png")
+    tex = "%s:block/maintenance/" % MOD
+    write_json("models/block/cutting_fluid_nozzle.json", {
+        "textures": {"body": tex + "cutting_fluid_nozzle_body", "steel": tex + "cutting_fluid_nozzle_steel",
+                     "brass": tex + "attachment_brass", "particle": tex + "cutting_fluid_nozzle_body"},
+        "elements": [
+            cube_element([3, 0, 3], [13, 2, 13], "steel"),
+            cube_element([5, 2, 5], [11, 7, 11], "body"),
+            cube_element([7, 7, 7], [9, 11, 9], "brass"),
+        ],
+    })
+    write_json("models/item/cutting_fluid_nozzle.json", {"parent": "%s:block/cutting_fluid_nozzle" % MOD,
+                                                         "display": oiler_item_display()})
+    facing_blockstate("cutting_fluid_nozzle")
+    save(compressed_nozzle_side(), "block/maintenance/compressed_cutting_fluid_nozzle_side.png")
+    save(compressed_nozzle_top(), "block/maintenance/compressed_cutting_fluid_nozzle_top.png")
+    cube_block("compressed_cutting_fluid_nozzle", "compressed_cutting_fluid_nozzle_side",
+               "compressed_cutting_fluid_nozzle_top")
+
+
 if __name__ == "__main__":
     gen_cooling()
     gen_damping()
+    gen_cutting()

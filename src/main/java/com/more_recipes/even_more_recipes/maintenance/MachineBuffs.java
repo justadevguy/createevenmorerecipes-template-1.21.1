@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.maintenance;
 
+import com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,6 +69,11 @@ public final class MachineBuffs {
     /** Create's Blaze Burners (and the Extreme one) or a {@link BuffHeater}. */
     public static boolean isHeater(@Nullable BlockEntity be) {
         return be instanceof BlazeBurnerBlockEntity || be instanceof BuffHeater;
+    }
+
+    /** Machines Cutting Fluid also speeds up: Create's Saws and Drills (and their tiers) and every {@link CuttingMachine}. */
+    public static boolean isCuttingMachine(@Nullable BlockEntity be) {
+        return be instanceof CuttingMachine || be instanceof BlockBreakingKineticBlockEntity;
     }
 
     /** Any generator except the Creative Motor. */
@@ -166,7 +172,7 @@ public final class MachineBuffs {
             serviced++;
         }
         if (state.active(BuffChannel.CUTTING, now) != null) {
-            if (be instanceof CuttingMachine)
+            if (isCuttingMachine(be))
                 factor *= CUTTING_SPEED;
             serviced++;
         }

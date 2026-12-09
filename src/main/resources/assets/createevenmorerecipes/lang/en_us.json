@@ -6637,5 +6637,15 @@
   "item.createevenmorerecipes.cork_mount": "Cork Mount",
   "item.createevenmorerecipes.cork_mount.tooltip.summary": "Right-click a machine to damp it: _x0.8_ stress for _30 minutes_ (generators: _x1.2_ capacity).",
   "item.createevenmorerecipes.spring_mount": "Spring Mount",
-  "item.createevenmorerecipes.spring_mount.tooltip.summary": "Right-click a machine to damp it: _x0.7_ stress for _40 minutes_ (generators: _x1.3_ capacity). With Bearing Kits a machine never goes below _half_ its stress."
+  "item.createevenmorerecipes.spring_mount.tooltip.summary": "Right-click a machine to damp it: _x0.7_ stress for _40 minutes_ (generators: _x1.3_ capacity). With Bearing Kits a machine never goes below _half_ its stress.",
+  "block.createevenmorerecipes.cutting_fluid_nozzle": "Cutting Fluid Nozzle",
+  "block.createevenmorerecipes.cutting_fluid_nozzle.tooltip.summary": "Sprays _cutting fluid_ on the machine it is attached to: its _tools wear slower_, and cutting machines (Saws, Drills, Lathe, Hobber, Presses, Extruder, Debarker) work _x1.15_ faster.",
+  "block.createevenmorerecipes.cutting_fluid_nozzle.tooltip.condition1": "When piped cutting fluid",
+  "block.createevenmorerecipes.cutting_fluid_nozzle.tooltip.behaviour1": "Holds _1,000 mB_ of Soluble Oil (_x0.75_ wear), Sulfurized Cutting Oil (_x0.5_) or Synthetic Cutting Fluid (_x0.25_). Uses 12, 6 or 4 mB per 12 s.",
+  "block.createevenmorerecipes.cutting_fluid_nozzle.tooltip.condition2": "Spent Oil",
+  "block.createevenmorerecipes.cutting_fluid_nozzle.tooltip.behaviour2": "Half comes back as _Spent Oil_ (2,000 mB tank). Pipe it away, or the nozzle stops.",
+  "block.createevenmorerecipes.compressed_cutting_fluid_nozzle": "Compressed Cutting Fluid Nozzle",
+  "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.summary": "A big nozzle block that sprays cutting fluid on _every machine touching it_.",
+  "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.condition1": "When piped cutting fluid",
+  "block.createevenmorerecipes.compressed_cutting_fluid_nozzle.tooltip.behaviour1": "Holds _8,000 mB_ and serves up to _6 machines_. Spent Oil tank: _16,000 mB_."
 }
