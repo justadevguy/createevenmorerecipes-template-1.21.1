@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/overdrive_coil"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/overdrive_coil_on"
+    }
+  }
+}

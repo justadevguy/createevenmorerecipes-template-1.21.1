@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:maintenance_kit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "ice_pack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ice_pack"
+          }
+        ]
+      }
+    },
+    "felt_pad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:felt_pad"
+          }
+        ]
+      }
+    },
+    "fuel_stabilizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fuel_stabilizer"
+          }
+        ]
+      }
+    },
+    "sorting_reagent": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sorting_reagent"
+          }
+        ]
+      }
+    },
+    "maintenance_kit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:maintenance_kit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ice_pack",
+      "felt_pad",
+      "fuel_stabilizer",
+      "sorting_reagent",
+      "maintenance_kit"
+    ]
+  ]
+}

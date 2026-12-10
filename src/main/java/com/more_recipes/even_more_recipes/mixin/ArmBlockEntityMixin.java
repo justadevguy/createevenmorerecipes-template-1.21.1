@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.mixin;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -23,7 +24,9 @@ public abstract class ArmBlockEntityMixin {
     @ModifyExpressionValue(method = "tickMovementProgress", at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(FF)F"),
         remap = false)
     private float createevenmorerecipes$advancedSpeed(float speed) {
-        return speed * AdvancedArm.speedMultiplier((ArmBlockEntity) (Object) this);
+        ArmBlockEntity self = (ArmBlockEntity) (Object) this;
+        // Maintenance: Lubrication, Cooling and Overdrive speed arms too (cap applied).
+        return speed * AdvancedArm.speedMultiplier(self) * MachineBuffs.speedFactor(self);
     }
 
     /**

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/maintenance/compressed_cutting_fluid_nozzle_side",
+    "top": "createevenmorerecipes:block/maintenance/compressed_cutting_fluid_nozzle_top",
+    "bottom": "createevenmorerecipes:block/maintenance/compressed_cutting_fluid_nozzle_top"
+  }
+}

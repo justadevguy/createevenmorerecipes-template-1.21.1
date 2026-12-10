@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.sifter;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -141,6 +142,8 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         ItemStack worn = inputInv.getStackInSlot(MESH_SLOT).copy();
         if (worn.isEmpty() || !(level instanceof ServerLevel server))
             return;
+        if (MachineBuffs.wearDamage(this, 1, level.random) <= 0)
+            return; // Maintenance Cutting Fluid
         boolean[] broke = {false};
         worn.hurtAndBreak(1, server, null, item -> broke[0] = true);
         inputInv.setStackInSlot(MESH_SLOT, worn);

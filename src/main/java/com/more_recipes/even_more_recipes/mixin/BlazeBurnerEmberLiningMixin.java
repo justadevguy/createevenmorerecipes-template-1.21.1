@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.mixin;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,7 +25,8 @@ public abstract class BlazeBurnerEmberLiningMixin {
         target = "Lcom/simibubi/create/content/processing/burner/BlazeBurnerBlockEntity;remainingBurnTime:I",
         opcode = Opcodes.PUTFIELD, ordinal = 0), remap = false)
     private void createevenmorerecipes$emberLining(BlazeBurnerBlockEntity self, int value, Operation<Void> original) {
-        if (EmberLining.skipBurn(self))
+        // Maintenance Fuel Economy skips a further share of the decrements (x4 at most with the lining).
+        if (EmberLining.skipBurn(self) || !MachineBuffs.burnStep(self))
             return;
         original.call(self, value);
     }

@@ -229,7 +229,10 @@ public class OxyBurnerBlockEntity extends SmartBlockEntity implements IHaveGoggl
             ItemStack nozzle = nozzles.getStackInSlot(i);
             if (nozzle.isEmpty())
                 continue;
-            nozzle.setDamageValue(nozzle.getDamageValue() + 1);
+            int wear = level == null ? 1 : com.more_recipes.even_more_recipes.maintenance.MachineBuffs.wearDamage(this, 1, level.random); // Maintenance Cutting Fluid
+            if (wear <= 0)
+                continue;
+            nozzle.setDamageValue(nozzle.getDamageValue() + wear);
             if (nozzle.getDamageValue() >= nozzle.getMaxDamage())
                 nozzles.setStackInSlot(i, ItemStack.EMPTY);
         }
@@ -353,6 +356,7 @@ public class OxyBurnerBlockEntity extends SmartBlockEntity implements IHaveGoggl
                     nozzle.getMaxDamage() - nozzle.getDamageValue(), nozzle.getMaxDamage());
             tooltip.add(Component.literal("    ").append(text).withStyle(ChatFormatting.GRAY));
         }
+        com.more_recipes.even_more_recipes.maintenance.MachineBuffs.addGoggleLines(this, tooltip); // Maintenance buffs
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         return true;
     }

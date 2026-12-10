@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fabrication.stamping;
 
+import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -63,7 +65,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * stroke, die and supply are shared. Overridable: {@link #laneCount()}, {@link #laneOffset(int)},
  * {@link #laneOf(TransportedItemStackHandlerBehaviour)}, {@link #findWork(int, ItemStack)}.
  */
-public class StampingPressBlockEntity extends KineticBlockEntity implements LubricatedMachine {
+public class StampingPressBlockEntity extends KineticBlockEntity implements LubricatedMachine, CuttingMachine {
 
     /** Ticks of one stroke at 1 tick per tick (the Mechanical Press's). */
     public static final int CYCLE = 240;
@@ -166,6 +168,10 @@ public class StampingPressBlockEntity extends KineticBlockEntity implements Lubr
     /** Wears the die by {@code amount}; a die that reaches its last use breaks. Server only. */
     protected void wearDie(int amount) {
         if (die.isEmpty())
+            return;
+        if (level != null)
+            amount = MachineBuffs.wearDamage(this, amount, level.random); // Maintenance Cutting Fluid
+        if (amount <= 0)
             return;
         int damage = die.getDamageValue() + amount;
         if (damage < die.getMaxDamage()) {

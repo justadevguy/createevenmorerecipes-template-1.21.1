@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:zeolite_catalyst"
+    },
+    {
+      "item": "createevenmorerecipes:refining_reagent"
+    },
+    {
+      "item": "createevenmorerecipes:refining_reagent"
+    },
+    {
+      "item": "createevenmorerecipes:refining_reagent"
+    },
+    {
+      "item": "createevenmorerecipes:refining_reagent"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:zeolite_reagent"
+  }
+}

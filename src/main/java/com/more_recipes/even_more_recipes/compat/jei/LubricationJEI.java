@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * JEI pages of the Lubrication update: the Lubricants category and info pages (lang
+ * JEI pages of the Lubrication update: the Machine Buffs category (all grades, Maintenance's too) and info pages (lang
  * {@code createevenmorerecipes.info.lubrication.<name>}). The numbers on the pages are copied by hand from
  * {@code Lubricant}, {@code Lubrications} and the oiler / can / lubricator classes: change both together.
  * {@link CreateEvenMoreRecipesJEI} calls each method once. The machines and cans are registered by other stages,
@@ -27,8 +27,16 @@ public final class LubricationJEI {
 
     private LubricationJEI() {}
 
+    /** The Lubricants page became the Maintenance update's Machine Buffs page ({@link MachineBuffsCategory}). */
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
-        categories.add(LubricantsCategory.create());
+        categories.add(MachineBuffsCategory.create());
+    }
+
+    /** Item ids of the lubrication machines and cans, which get info pages. */
+    static final List<String> MACHINE_IDS = List.of("drip_oiler", "compressed_drip_oiler", "central_lubricator", "oil_can", "steel_oil_can");
+
+    static java.util.Optional<net.minecraft.world.item.Item> optional(String path) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id(path));
     }
 
     /** Info pages. */
@@ -44,8 +52,8 @@ public final class LubricationJEI {
         item(registration, "synthetic_grease", new ItemStack(Lubrication.SYNTHETIC_GREASE.get()));
         item(registration, "blazing_grease", new ItemStack(Lubrication.BLAZING_GREASE.get()));
 
-        for (String id : LubricantsCategory.MACHINE_IDS)
-            LubricantsCategory.optional(id).ifPresent(item -> item(registration, id, new ItemStack(item)));
+        for (String id : MACHINE_IDS)
+            optional(id).ifPresent(item -> item(registration, id, new ItemStack(item)));
     }
 
     private static void item(IRecipeRegistration registration, String name, ItemStack stack) {

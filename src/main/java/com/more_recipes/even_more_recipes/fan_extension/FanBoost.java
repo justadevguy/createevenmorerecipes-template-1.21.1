@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fan_extension;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.IAirCurrentSource;
@@ -22,11 +23,18 @@ public final class FanBoost {
     private static int current = 1;
     private static BlockPos origin = null;
     private static boolean fromNozzle = false;
+    /** Maintenance speed buffs of the ticking fan (Lubrication, Cooling, Overdrive; cap applied). */
+    private static float buff = 1;
 
     private FanBoost() {}
 
     public static int current() {
         return current;
+    }
+
+    /** The ticking fan's Maintenance speed factor (1 outside AirCurrent.tick or for nozzle outlets). */
+    public static float buff() {
+        return buff;
     }
 
     /** Position of the fan whose air current is ticking right now, or null outside AirCurrent.tick. */
@@ -45,6 +53,7 @@ public final class FanBoost {
             return;
         origin = source.getAirCurrentPos();
         current = multiplierFor(level, source);
+        buff = source instanceof EncasedFanBlockEntity fan ? MachineBuffs.speedFactor(fan) : 1;
         fromNozzle = source instanceof NozzleOutlet;
     }
 
@@ -53,6 +62,7 @@ public final class FanBoost {
         if (level == null || level.isClientSide)
             return;
         current = 1;
+        buff = 1;
         origin = null;
         fromNozzle = false;
     }

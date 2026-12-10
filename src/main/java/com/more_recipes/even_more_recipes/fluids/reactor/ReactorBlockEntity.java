@@ -541,9 +541,12 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
         if (recipe.catalyst() == null)
             return;
         ItemStack catalyst = catalystInv.getStackInSlot(0);
-        if (catalyst.isEmpty() || !catalyst.isDamageableItem())
+        if (catalyst.isEmpty() || !catalyst.isDamageableItem() || level == null)
             return;
-        int damage = catalyst.getDamageValue() + 1;
+        int wear = com.more_recipes.even_more_recipes.maintenance.MachineBuffs.wearDamage(this, 1, level.random); // Maintenance Cutting Fluid
+        if (wear <= 0)
+            return;
+        int damage = catalyst.getDamageValue() + wear;
         if (damage >= catalyst.getMaxDamage())
             catalystInv.setStackInSlot(0, ItemStack.EMPTY);
         else {

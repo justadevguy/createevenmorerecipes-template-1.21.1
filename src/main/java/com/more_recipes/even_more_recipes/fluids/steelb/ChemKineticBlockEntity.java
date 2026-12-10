@@ -40,7 +40,7 @@ public abstract class ChemKineticBlockEntity extends KineticBlockEntity implemen
                                      ChemCore.Layout layout, float speedFactor) {
         super(type, pos, state);
         this.speedFactor = speedFactor;
-        this.core = new ChemCore(kind, layout, this::markDirty);
+        this.core = new ChemCore(kind, layout, this::markDirty).owner(this);
         setLazyTickRate(10);
     }
 

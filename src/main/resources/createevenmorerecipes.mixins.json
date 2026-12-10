@@ -72,6 +72,7 @@
     "RedstoneLinkBlockEntityMixin",
     "RedstoneLinkNetworkHandlerMixin",
     "RedstoneRequesterBlockMixin",
+    "KineticNetworkBuffMixin",
     "KineticNetworkLubricationMixin",
     "KineticNetworkStressReducerMixin",
     "SailBlockSteelMixin",
@@ -104,12 +105,18 @@
     "DeployerLubricationMixin",
     "KineticBlockEntityLubricationMixin",
     "MechanicalCrafterLubricationMixin",
+    "MillstoneByproductMixin",
     "MillstoneLubricationMixin",
+    "SawByproductMixin",
+    "BlazeBurnerAdditiveMixin",
+    "SmartBlockEntityBuffMixin",
+    "CrushingControllerByproductMixin",
     "MixerLubricationMixin",
     "PressingBehaviourLubricationMixin",
     "SawLubricationMixin",
     "BlockBreakingMovementLubricationMixin",
-    "ContraptionLubricationMixin"
+    "ContraptionLubricationMixin",
+    "ContraptionBuffMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

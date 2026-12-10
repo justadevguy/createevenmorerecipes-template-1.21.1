@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BLB",
+    "WCW",
+    "BRB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "L": {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    },
+    "W": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:overdrive_coil"
+  }
+}

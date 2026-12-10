@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:maintenance_tablet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.fully_serviced.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.fully_serviced.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:maintenance/root",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:maintenance_fully_serviced",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

@@ -125,6 +125,14 @@ public final class ChemCore {
         this.level = level;
     }
 
+    /** The machine this core belongs to: its Cutting Fluid buff (Maintenance) slows catalyst wear. */
+    private @Nullable net.minecraft.world.level.block.entity.BlockEntity owner;
+
+    public ChemCore owner(net.minecraft.world.level.block.entity.BlockEntity owner) {
+        this.owner = owner;
+        return this;
+    }
+
     private boolean takesFluid(FluidStack stack) {
         if (level == null || stack.isEmpty())
             return false;
@@ -308,8 +316,9 @@ public final class ChemCore {
             ItemHandlerHelper.insertItemStacked(outputInv, stack, false);
         if (recipe.catalyst() != null) {
             ItemStack catalyst = catalystInv.getStackInSlot(0);
-            if (catalyst.isDamageableItem()) {
-                catalyst.setDamageValue(catalyst.getDamageValue() + 1);
+            int wear = level == null ? 1 : com.more_recipes.even_more_recipes.maintenance.MachineBuffs.wearDamage(owner, 1, level.random); // Maintenance Cutting Fluid
+            if (catalyst.isDamageableItem() && wear > 0) {
+                catalyst.setDamageValue(catalyst.getDamageValue() + wear);
                 if (catalyst.getDamageValue() >= catalyst.getMaxDamage())
                     catalystInv.setStackInSlot(0, ItemStack.EMPTY);
                 else

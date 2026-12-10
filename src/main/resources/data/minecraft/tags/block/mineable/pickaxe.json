@@ -1033,6 +1033,20 @@
     "createevenmorerecipes:compressed_titanium_mechanical_pump",
     "createevenmorerecipes:compressed_titanium_smart_fluid_pipe",
     "createevenmorerecipes:compressed_titanium_fluid_valve",
-    "createevenmorerecipes:compressed_titanium_smart_mechanical_pump"
+    "createevenmorerecipes:compressed_titanium_smart_mechanical_pump",
+    "createevenmorerecipes:coolant_jacket",
+    "createevenmorerecipes:compressed_coolant_jacket",
+    "createevenmorerecipes:cutting_fluid_nozzle",
+    "createevenmorerecipes:compressed_cutting_fluid_nozzle",
+    "createevenmorerecipes:overdrive_coil",
+    "createevenmorerecipes:bronze_heat_sink",
+    "createevenmorerecipes:cast_iron_heat_sink",
+    "createevenmorerecipes:steel_heat_sink",
+    "createevenmorerecipes:overclock_governor",
+    "createevenmorerecipes:service_bay",
+    "createevenmorerecipes:compressed_service_bay",
+    "createevenmorerecipes:service_gauge",
+    "createevenmorerecipes:oxygen_lance",
+    "createevenmorerecipes:compressed_oxygen_lance"
   ]
 }

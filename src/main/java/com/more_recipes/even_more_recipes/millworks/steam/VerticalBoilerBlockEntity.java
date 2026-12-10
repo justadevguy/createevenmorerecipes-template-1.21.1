@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.millworks.steam;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.millworks.api.SteamConsumers;
@@ -38,7 +40,7 @@ import net.minecraft.resources.ResourceLocation;
  * lit and boils {@value #WATER_PER_TICK} mB per tick, and is a steam source of power {@value #POWER} for the Millworks
  * consumers on its sides, shared equally. It never drives Create Steam Engines.
  */
-public class VerticalBoilerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class VerticalBoilerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, BuffHeater {
 
     public static final int TANK_CAPACITY = 4000;
     public static final int WATER_PER_TICK = 10;
@@ -179,7 +181,8 @@ public class VerticalBoilerBlockEntity extends SmartBlockEntity implements IHave
 
         boolean lit = burnTime > 0 && water.getFluidAmount() >= WATER_PER_TICK;
         if (lit) {
-            burnTime--;
+            if (MachineBuffs.burnStep(this)) // Maintenance Fuel Economy
+                burnTime--;
             water.drain(WATER_PER_TICK, IFluidHandler.FluidAction.EXECUTE);
         }
         setLit(lit);

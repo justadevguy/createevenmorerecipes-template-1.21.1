@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cutting_fluid_nozzle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.cutting_fluid.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.cutting_fluid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:maintenance/root",
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:cutting_fluid_nozzle"
+              },
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:compressed_cutting_fluid_nozzle"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ]
+}

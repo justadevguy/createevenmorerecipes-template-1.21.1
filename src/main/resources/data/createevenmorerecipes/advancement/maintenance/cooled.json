@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:coolant_jacket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.cooled.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.cooled.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:maintenance/root",
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:coolant_jacket"
+              },
+              {
+                "condition": "minecraft:block_state_property",
+                "block": "createevenmorerecipes:compressed_coolant_jacket"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ]
+}
