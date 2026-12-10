@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_mechanical_pump"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:compressed_titanium_mechanical_pump"
+  }
+}

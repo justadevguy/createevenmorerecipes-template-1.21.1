@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.parallel.assembly;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -390,6 +391,8 @@ public class AssemblyStationBlockEntity extends KineticBlockEntity implements Co
             return;
         ItemStack supply = supplyInv.getStackInSlot(slot);
         if (supply.isDamageableItem()) {
+            if (MachineBuffs.wearDamage(this, 1, level.random) <= 0)
+                return; // Maintenance Cutting Fluid
             ItemStack used = supply.copy();
             used.hurtAndBreak(1, (ServerLevel) level, null, item -> {});
             supplyInv.setStackInSlot(slot, used);

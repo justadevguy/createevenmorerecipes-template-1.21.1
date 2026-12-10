@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_spring"
+    },
+    {
+      "item": "createevenmorerecipes:steel_spring"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:spring_mount"
+  }
+}

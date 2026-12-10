@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/titanium_plating",
+    "top": "createevenmorerecipes:block/infrastructure/titanium_plating",
+    "side": "createevenmorerecipes:block/infrastructure/titanium_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/titanium_plating"
+  }
+}

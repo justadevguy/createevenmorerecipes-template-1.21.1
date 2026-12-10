@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_gearset"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.titanium_gearset.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.titanium_gearset.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/titanium_ingot",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:titanium_gearset",
+              "createevenmorerecipes:titanium_bearing_kit"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

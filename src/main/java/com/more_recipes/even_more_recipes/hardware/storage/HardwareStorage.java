@@ -43,6 +43,7 @@ public final class HardwareStorage {
     public static final DeferredBlock<Block> IRON_NAIL_KEG = plain("iron_nail_keg", WOOD);
     public static final DeferredBlock<Block> BRONZE_RIVET_KEG = plain("bronze_rivet_keg", WOOD);
     public static final DeferredBlock<Block> STEEL_BOLT_KEG = plain("steel_bolt_keg", WOOD);
+    public static final DeferredBlock<Block> TITANIUM_BOLT_KEG = plain("titanium_bolt_keg", WOOD);
 
     // Wire spools (pillars, axe).
     public static final DeferredBlock<RotatedPillarBlock> COPPER_WIRE_SPOOL = pillar("copper_wire_spool", WOOD, false);
@@ -53,6 +54,7 @@ public final class HardwareStorage {
     public static final DeferredBlock<RotatedPillarBlock> IRON_ROD_BUNDLE = pillar("iron_rod_bundle", ROD_BUNDLE, false);
     public static final DeferredBlock<RotatedPillarBlock> BRONZE_ROD_BUNDLE = pillar("bronze_rod_bundle", ROD_BUNDLE, false);
     public static final DeferredBlock<RotatedPillarBlock> STEEL_ROD_BUNDLE = pillar("steel_rod_bundle", ROD_BUNDLE, false);
+    public static final DeferredBlock<RotatedPillarBlock> TITANIUM_ROD_BUNDLE = pillar("titanium_rod_bundle", ROD_BUNDLE, false);
     public static final DeferredBlock<RotatedPillarBlock> BLAZESTEEL_ROD_BUNDLE = pillar("blazesteel_rod_bundle", ROD_BUNDLE, true);
 
     // Gear and spring crates (plain blocks, axe).
@@ -60,9 +62,11 @@ public final class HardwareStorage {
     public static final DeferredBlock<Block> BRONZE_GEAR_CRATE = plain("bronze_gear_crate", WOOD);
     public static final DeferredBlock<Block> STEEL_GEAR_CRATE = plain("steel_gear_crate", WOOD);
     public static final DeferredBlock<Block> HARDENED_STEEL_GEAR_CRATE = plain("hardened_steel_gear_crate", WOOD);
+    public static final DeferredBlock<Block> TITANIUM_GEAR_CRATE = plain("titanium_gear_crate", WOOD);
     public static final DeferredBlock<Block> BRASS_GEAR_CRATE = plain("brass_gear_crate", WOOD);
     public static final DeferredBlock<Block> IRON_SPRING_CRATE = plain("iron_spring_crate", WOOD);
     public static final DeferredBlock<Block> STEEL_SPRING_CRATE = plain("steel_spring_crate", WOOD);
+    public static final DeferredBlock<Block> TITANIUM_SPRING_CRATE = plain("titanium_spring_crate", WOOD);
 
     private HardwareStorage() {}
 

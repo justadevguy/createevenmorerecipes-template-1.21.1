@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_bolt_keg"
+  }
+}

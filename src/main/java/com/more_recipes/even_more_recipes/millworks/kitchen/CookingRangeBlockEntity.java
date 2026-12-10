@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.millworks.kitchen;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -58,7 +60,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <p>Items go in from the top and the sides (cooking slots and fuel), and out of the bottom (outputs only). Experience is
  * stored like a furnace and given when a player takes outputs by hand (menu or an empty-hand click).
  */
-public class CookingRangeBlockEntity extends SmartBlockEntity implements MenuProvider, IHaveGoggleInformation {
+public class CookingRangeBlockEntity extends SmartBlockEntity implements MenuProvider, IHaveGoggleInformation, BuffHeater {
 
     public static final int COOKING_SLOTS = 6;
     public static final int OUTPUT_SLOTS = 6;
@@ -248,7 +250,8 @@ public class CookingRangeBlockEntity extends SmartBlockEntity implements MenuPro
 
         // Fuel burns only when it is the heat source and something is cooking.
         if (burnTime > 0) {
-            burnTime--;
+            if (MachineBuffs.burnStep(this)) // Maintenance Fuel Economy
+                burnTime--;
             if (burnTime == 0)
                 markDirty();
         }

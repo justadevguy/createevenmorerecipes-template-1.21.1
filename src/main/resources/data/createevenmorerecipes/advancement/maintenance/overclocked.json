@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:overclock_governor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.maintenance.overclocked.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.maintenance.overclocked.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:maintenance/heat_sink",
+  "criteria": {
+    "got_it": {
+      "trigger": "createevenmorerecipes:maintenance_overclocked",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

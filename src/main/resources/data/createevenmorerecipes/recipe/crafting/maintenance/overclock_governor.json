@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:charged_redstone_lattice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:overclock_governor"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_ingot"
+    }
+  ]
+}

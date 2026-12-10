@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:iron_nails",
     "createevenmorerecipes:bronze_rivets",
-    "createevenmorerecipes:steel_bolts"
+    "createevenmorerecipes:steel_bolts",
+    "createevenmorerecipes:titanium_bolts"
   ]
 }

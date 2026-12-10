@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:central_lubricator"
+    },
+    {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    {
+      "item": "create:fluid_tank"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:service_bay"
+  }
+}

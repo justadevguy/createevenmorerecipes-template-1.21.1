@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "createevenmorerecipes:block/maintenance/compressed_oxygen_lance_side",
+    "top": "createevenmorerecipes:block/maintenance/compressed_oxygen_lance_top",
+    "bottom": "createevenmorerecipes:block/maintenance/compressed_oxygen_lance_top"
+  }
+}

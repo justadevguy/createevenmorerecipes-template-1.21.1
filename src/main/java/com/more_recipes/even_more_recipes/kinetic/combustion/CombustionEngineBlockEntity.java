@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.kinetic.combustion;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
@@ -44,7 +46,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed one is the same class with the {@code compressed} flag (assigned after {@code super()}): 8x the
  * stress capacity per RPM (set in {@link KineticTier}), 6x as fast a burn, a 32000 mB tank and a 64-item slot.
  */
-public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine {
+public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine, BuffHeater {
 
     public static final int NORMAL_RPM = 32;
     public static final int BLAZE_RPM = 64;
@@ -264,7 +266,7 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
         if (!powered) {
             if (burnTime > 0) {
-                burnTime -= compressed ? COMPRESSED_BURN_RATE : 1;
+                burnTime -= MachineBuffs.burnScale(this, compressed ? COMPRESSED_BURN_RATE : 1); // Maintenance Fuel Economy
                 if (burnTime <= 0) {
                     burnTime = 0;
                     unitRpm = 0;

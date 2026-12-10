@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.tanning;
 
+import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * The Debarker: a spinning cutter head strips the bark off a log. One input slot, a 9 slot output buffer (the stripped
  * log and its Bark). Everything else is the Workshop machine base.
  */
-public class DebarkerBlockEntity extends WorkshopMachineBlockEntity<DebarkingRecipe> {
+public class DebarkerBlockEntity extends WorkshopMachineBlockEntity<DebarkingRecipe> implements CuttingMachine {
 
     /** Stress per RPM. */
     public static final double STRESS_IMPACT = 4;

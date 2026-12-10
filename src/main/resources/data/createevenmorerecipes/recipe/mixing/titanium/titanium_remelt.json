@@ -1,0 +1,15 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_titanium",
+      "amount": 90
+    }
+  ]
+}

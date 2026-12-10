@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/springs/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_spring_crate"
+  }
+}

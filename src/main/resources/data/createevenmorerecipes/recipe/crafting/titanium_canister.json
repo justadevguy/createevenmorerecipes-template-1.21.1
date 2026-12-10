@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS ",
+    "STS",
+    " B "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "B": {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_canister"
+  }
+}

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.lathe;
 
+import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -42,7 +43,7 @@ import net.minecraft.world.phys.Vec3;
  * recipe's first result). With no filter the Lathe makes the most basic product: bowls first, then sticks, then
  * anything else by recipe id, so logs give sticks and planks give bowls.
  */
-public class LatheBlockEntity extends WorkshopMachineBlockEntity<TurningRecipe> {
+public class LatheBlockEntity extends WorkshopMachineBlockEntity<TurningRecipe> implements CuttingMachine {
 
     /** Stress per RPM. */
     public static final double STRESS_IMPACT = 4;

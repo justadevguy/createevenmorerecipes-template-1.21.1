@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RPR",
+    "PGP",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:titanium_lamp"
+  }
+}

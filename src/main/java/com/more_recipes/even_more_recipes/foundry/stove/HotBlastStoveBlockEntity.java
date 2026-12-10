@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.foundry.stove;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 import java.util.Locale;
 
@@ -48,7 +50,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * front) or while it heats up towards {@link Temperature#HOT} with air present. It blows once it is HOT.
  */
 public class HotBlastStoveBlockEntity extends SmartBlockEntity
-    implements BellowsTarget, OxygenBoostTarget, TemperatureSource, IHaveGoggleInformation {
+    implements BellowsTarget, OxygenBoostTarget, TemperatureSource, IHaveGoggleInformation, BuffHeater {
 
     /** What the burning stove heads for, in degrees C. */
     public static final int BURN_TEMPERATURE = Temperature.HOT + 400;
@@ -196,13 +198,16 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
                 }
             }
         }
+        boolean step = MachineBuffs.burnStep(this); // Maintenance Fuel Economy
         if (gasLeft > 0) {
-            gasLeft--;
+            if (step)
+                gasLeft--;
             return true;
         }
         if (cokeLeft <= 0 && !startCoke())
             return false;
-        cokeLeft--;
+        if (step)
+            cokeLeft--;
         grade = BlastGrade.WARM;
         return true;
     }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:service_gauge"
+  }
+}

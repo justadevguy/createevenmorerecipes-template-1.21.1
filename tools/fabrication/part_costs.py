@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 MODID = "createevenmorerecipes"
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 
-METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "blazesteel", "netherite")
+METALS = ("iron", "gold", "copper", "zinc", "brass", "bronze", "steel", "titanium", "blazesteel", "netherite")
 FAB_DIRS = ("stamping", "extruding", "sand_casting", "hobbing", "die_casting", "coiling")
 #: Recipe types (dirs) a part can be made by besides crafting, read from JSON.
 ROUTE_DIRS = ("hammering",) + FAB_DIRS
@@ -115,7 +115,7 @@ def m(**kw):
 ZERO = V()
 IRON_N, GOLD_N, COPPER_N, ZINC_N = m(iron=1), m(gold=1), m(copper=1), m(zinc=1)
 BRASS_N = m(copper=F(1, 2), zinc=F(1, 2))
-BRONZE_N, STEEL_N, BLAZE_N = m(bronze=1), m(steel=1), m(blazesteel=1)
+BRONZE_N, STEEL_N, TITANIUM_N, BLAZE_N = m(bronze=1), m(steel=1), m(titanium=1), m(blazesteel=1)
 NETHERITE_N = m(netherite=1)
 
 #: item id -> vector, for items that ARE metal (not parts): nuggets, ingots, sheets, blocks, scrap, offcuts, the
@@ -160,6 +160,9 @@ _metal("steel", STEEL_N, {"createevenmorerecipes:steel_ingot": 9, "createevenmor
                           "createevenmorerecipes:steel_sheet_block": 81,
                           "createevenmorerecipes:hardened_steel_sheet": 9,
                           "createevenmorerecipes:red_hot_steel_sheet": 9})
+_metal("titanium", TITANIUM_N, {"createevenmorerecipes:titanium_nugget": 1, "createevenmorerecipes:titanium_ingot": 9,
+                                "createevenmorerecipes:titanium_sheet": 9, "createevenmorerecipes:titanium_sheet_block": 81,
+                                "createevenmorerecipes:titanium_offcuts": 1})
 _metal("blazesteel", BLAZE_N, {"createevenmorerecipes:blazesteel_ingot": 9, "createevenmorerecipes:blazesteel_sheet": 9,
                                "createevenmorerecipes:blazesteel_sheet_block": 81})
 BASE["minecraft:netherite_ingot"] = NETHERITE_N * 9 + GOLD_N * 36
@@ -167,12 +170,12 @@ BASE["minecraft:netherite_scrap"] = NETHERITE_N * F(9, 4)
 
 #: metal -> (nugget vector, ids of this metal's gear/rod tags) for tag resolution
 METAL_NUGGET = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "red_alloy": COPPER_N, "zinc": ZINC_N,
-                "brass": BRASS_N, "bronze": BRONZE_N, "steel": STEEL_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
+                "brass": BRASS_N, "bronze": BRONZE_N, "steel": STEEL_N, "titanium": TITANIUM_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
 TAG_UNITS = {"ingots": 9, "plates": 9, "nuggets": 1, "storage_blocks": 81}
 
 #: Molten fluids: id suffix -> nugget vector. 10 mB = 1 nugget.
 MOLTEN = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "zinc": ZINC_N, "bronze": BRONZE_N, "steel": STEEL_N,
-          "netherite": NETHERITE_N}
+          "titanium": TITANIUM_N, "netherite": NETHERITE_N}
 
 #: Items that are not metal and not a part: ingredients that carry no metal cost. Every ingredient id written in
 #: CRAFT must be a part, a BASE item or listed here (a typo raises at import time).
@@ -246,6 +249,17 @@ craft(_T_ + "cast_iron_bollard", 2, {CFLANGE: 1, CINGOT: 2})
 craft(_T_ + "cast_iron_door", 3, {CIS: 6})
 craft(_T_ + "steel_i_beam", 6, {STSH: 6, STING: 1})
 craft(_T_ + "pipe_rack", 4, {STROD: 4, STSH: 3})
+TSHT, TING, TBOLT = _T_ + "titanium_sheet", _T_ + "titanium_ingot", _T_ + "titanium_bolts"
+TCASE = _T_ + "titanium_casing"
+craft(TCASE, 1, {ACASE: 1, TSHT: 1}, kind="item_application", note="Titanium Casing: Andesite Casing + Titanium Sheet")
+for enc, base in (("shaft", SHAFT), ("cogwheel", COG), ("large_cogwheel", LCOG)):
+    craft(_T_ + "titanium_encased_" + enc, 1, {base: 1, TCASE: 1}, kind="encasing",
+          note="applying a Titanium Casing to the block (no recipe file)")
+craft(_T_ + "titanium_plating", 4, {TSHT: 2, TBOLT: 2})
+craft(_T_ + "titanium_door", 3, {TSHT: 6})
+craft(_T_ + "titanium_bars", 16, {TING: 6})
+craft(_T_ + "titanium_catwalk", 6, {TSHT: 3})
+craft(_T_ + "titanium_grating", 4, {TSHT: 2, "minecraft:iron_bars": 2})
 
 # ---- Millworks (M11): the crafting recipes of the sheet-built blocks that get a Fabrication route. Only these are listed;
 # the machines, tracks and Shipping Containers have no route (see guide/systems/millworks.md).
@@ -305,7 +319,8 @@ for part in ("fluid_tank", "fluid_valve", "mechanical_pump", "smart_fluid_pipe")
 for tier, lower, sheet in (("iron", PIPE, ISH), ("bronze", "createevenmorerecipes:iron_fluid_pipe", "createevenmorerecipes:bronze_sheet"),
                            ("cast_iron", "createevenmorerecipes:bronze_fluid_pipe", "createevenmorerecipes:cast_iron_sheet"),
                            ("steel", "createevenmorerecipes:cast_iron_fluid_pipe", "createevenmorerecipes:steel_sheet"),
-                           ("blazesteel", "createevenmorerecipes:steel_fluid_pipe", "createevenmorerecipes:blazesteel_sheet")):
+                           ("titanium", "createevenmorerecipes:steel_fluid_pipe", "createevenmorerecipes:titanium_sheet"),
+                           ("blazesteel", "createevenmorerecipes:titanium_fluid_pipe", "createevenmorerecipes:blazesteel_sheet")):
     craft("createevenmorerecipes:%s_fluid_pipe" % tier, 8, {lower: 8, sheet: 1})
 # ---- Create: logistics hardware (the two Mechanical Crafting recipes that drop the electron tubes) -------------------
 craft("create:andesite_funnel", 2, {AA: 1, KELP: 1})

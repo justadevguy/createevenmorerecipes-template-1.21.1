@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -8,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
@@ -90,12 +93,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public static final int HEAT_HOLD_TICKS = 200;
     /** Verdant Tuning Crystal: chanced outputs are multiplied by this (capped at 1). */
     public static final float VERDANT_FACTOR = 1.25f;
-    private static final List<TagKey<Item>> METAL_TAGS = List.of(metalTag("ingots"), metalTag("nuggets"),
-        metalTag("raw_materials"), metalTag("dusts"), metalTag("plates"));
-
-    private static TagKey<Item> metalTag(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
-    }
+    /**
+     * Results no chance boost (Verdant crystal, Byproduct Recovery) may touch: metal in every form, crushed ores, ores,
+     * gems and the ore line's intermediates. Data-driven so packs can extend it.
+     */
+    public static final TagKey<Item> NO_CHANCE_BOOST = TagKey.create(Registries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "no_chance_boost"));
 
     // Assigned after super(): see the class comment.
     protected final boolean compressed;
@@ -223,30 +226,26 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The item results of one run (chances rolled). */
     protected List<ItemStack> rollItemResults(R recipe) {
-        if (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) && !hasMetalOutput(recipe))
-            return recipe.rollResults(verdantChances(recipe.getRollableResults()), level.random);
+        // Verdant Tuning Crystal (organic machines) and Byproduct Recovery multiply, capped together at x1.5;
+        // neither ever touches a recipe with a metal output.
+        float factor = (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
+            * MachineBuffs.chanceFactor(this);
+        if (factor > 1 && !hasMetalOutput(recipe))
+            return recipe.rollResults(MachineBuffs.boostChances(recipe.getRollableResults(), factor), level.random);
         return recipe.rollResults(level.random);
     }
 
-    /** True if any result of the recipe is an ingot, nugget, raw material, dust or plate (Verdant never boosts those recipes). */
-    private static boolean hasMetalOutput(ProcessingRecipe<?, ?> recipe) {
-        for (ProcessingOutput output : recipe.getRollableResults()) {
-            ItemStack stack = output.getStack();
-            for (TagKey<Item> tag : METAL_TAGS)
-                if (stack.is(tag))
-                    return true;
-        }
-        return false;
+    /** True if {@code stack} is an ingot, nugget, raw material, dust or plate (Verdant / Byproduct Recovery rule). */
+    public static boolean isMetal(ItemStack stack) {
+        return stack.is(NO_CHANCE_BOOST);
     }
 
-    /** The outputs with every chance below 1 multiplied by {@value #VERDANT_FACTOR} (at most 1). */
-    private static List<ProcessingOutput> verdantChances(List<ProcessingOutput> outputs) {
-        List<ProcessingOutput> boosted = new ArrayList<>(outputs.size());
-        for (ProcessingOutput output : outputs) {
-            float chance = output.getChance();
-            boosted.add(chance >= 1 ? output : new ProcessingOutput(output.getStack(), Math.min(1, chance * VERDANT_FACTOR)));
-        }
-        return boosted;
+    /** True if any result of the recipe is in {@link #NO_CHANCE_BOOST} (Verdant never boosts those recipes). */
+    private static boolean hasMetalOutput(ProcessingRecipe<?, ?> recipe) {
+        for (ProcessingOutput output : recipe.getRollableResults())
+            if (isMetal(output.getStack()))
+                return true;
+        return false;
     }
 
     /** The fluid results of one run. */

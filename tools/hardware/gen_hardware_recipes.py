@@ -487,6 +487,7 @@ OFFCUTS = [  # (file, offcut item, offcut count, part, part count, strikes)
     ("iron_nails", MOD + ":iron_offcuts", 3, NAILS, 4, 2),
     ("copper_wire", MOD + ":copper_offcuts", 9, CWIRE, 4, 3),
     ("gold_wire", MOD + ":gold_offcuts", 9, GWIRE, 4, 3),
+    ("titanium_bolts", MOD + ":titanium_offcuts", 4, MOD + ":titanium_bolts", 2, 2),
 ]
 
 

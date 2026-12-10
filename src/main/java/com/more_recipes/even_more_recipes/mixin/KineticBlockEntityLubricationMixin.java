@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.mixin;
 
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -67,7 +68,9 @@ public abstract class KineticBlockEntityLubricationMixin implements Lubricated {
 
     @ModifyReturnValue(method = "addToGoggleTooltip", at = @At("RETURN"), remap = false)
     private boolean createevenmorerecipes$lubricationGoggles(boolean added, List<Component> tooltip, boolean sneaking) {
-        return Lubrications.addGoggleLines((KineticBlockEntity) (Object) this, tooltip) || added;
+        KineticBlockEntity self = (KineticBlockEntity) (Object) this;
+        boolean lubricated = Lubrications.addGoggleLines(self, tooltip);
+        return MachineBuffs.addGoggleLines(self, tooltip) || lubricated || added;
     }
 
     @Inject(method = "tick", at = @At("TAIL"), remap = false)

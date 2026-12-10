@@ -27,6 +27,11 @@
     "createevenmorerecipes:brass_offcuts",
     "createevenmorerecipes:cast_iron_gear",
     "createevenmorerecipes:cast_iron_flange",
-    "createevenmorerecipes:cast_iron_offcuts"
+    "createevenmorerecipes:cast_iron_offcuts",
+    "createevenmorerecipes:titanium_rod",
+    "createevenmorerecipes:titanium_gear",
+    "createevenmorerecipes:titanium_bolts",
+    "createevenmorerecipes:titanium_spring",
+    "createevenmorerecipes:titanium_offcuts"
   ]
 }

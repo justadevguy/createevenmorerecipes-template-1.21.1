@@ -38,7 +38,10 @@ public enum FluidTier implements StringRepresentable {
     GALVANIZED("galvanized_", Material.GALVANIZED, false),
     COMPRESSED_GALVANIZED("compressed_galvanized_", Material.GALVANIZED, true),
     // Fluid Expansion F5p: PVC (grade 0.5), the cheap low-pressure plastic tier; no steam engine, no Compressed version.
-    PVC("pvc_", Material.PVC, false);
+    PVC("pvc_", Material.PVC, false),
+    // Titanium update: Grade 6 between Steel (4) and Blazesteel (8), appended so ordinals don't move.
+    TITANIUM("titanium_", Material.TITANIUM, false),
+    COMPRESSED_TITANIUM("compressed_titanium_", Material.TITANIUM, true);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -64,6 +67,7 @@ public enum FluidTier implements StringRepresentable {
         BRONZE(2, Blocks.COPPER_BLOCK, false, false),
         CAST_IRON(3, Blocks.IRON_BLOCK, false, true),
         STEEL(4, Blocks.IRON_BLOCK, false, true),
+        TITANIUM(6, Blocks.IRON_BLOCK, false, true),
         BLAZESTEEL(8, Blocks.IRON_BLOCK, true, true),
         // Plastic: corrosion resistant, but melts in any fluid at 400 K or hotter (lava 1300, molten metals 1500).
         PVC(0.5, Blocks.WHITE_CONCRETE, false, true, 400);

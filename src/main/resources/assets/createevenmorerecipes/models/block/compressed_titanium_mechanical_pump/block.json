@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_pump/block",
+  "textures": {
+    "4": "createevenmorerecipes:block/compressed_titanium_fluid_pipe/pump",
+    "particle": "createevenmorerecipes:block/compressed_titanium_fluid_pipe/pump"
+  }
+}

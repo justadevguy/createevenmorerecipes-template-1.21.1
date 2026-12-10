@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "createevenmorerecipes:ember_quartz"
+    },
+    {
+      "item": "createevenmorerecipes:combustion_catalyst"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blazing_additive",
+      "count": 2
+    }
+  ],
+  "heat_requirement": "superheated"
+}

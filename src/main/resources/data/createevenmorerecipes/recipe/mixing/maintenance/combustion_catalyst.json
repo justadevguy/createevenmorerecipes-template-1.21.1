@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "item": "createevenmorerecipes:paraffin_wax"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:combustion_catalyst",
+      "count": 2
+    }
+  ],
+  "heat_requirement": "heated"
+}

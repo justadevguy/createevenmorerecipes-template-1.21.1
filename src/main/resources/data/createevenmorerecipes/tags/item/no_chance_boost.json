@@ -1,0 +1,50 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials",
+      "required": false
+    },
+    {
+      "id": "#c:dusts",
+      "required": false
+    },
+    {
+      "id": "#c:plates",
+      "required": false
+    },
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    {
+      "id": "#c:gems",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks",
+      "required": false
+    },
+    {
+      "id": "#create:crushed_raw_materials",
+      "required": false
+    },
+    "#createevenmorerecipes:ore_dusts",
+    "#createevenmorerecipes:ore_concentrates",
+    "#createevenmorerecipes:gem_concentrates",
+    "#createevenmorerecipes:crystals",
+    "#createevenmorerecipes:alloy_crystals",
+    "#createevenmorerecipes:flawless_crystals",
+    "#createevenmorerecipes:pure_crystals",
+    "#createevenmorerecipes:rough_gems",
+    "#createevenmorerecipes:flawless_rough_gems"
+  ]
+}

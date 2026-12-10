@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#c:nuggets/cast_iron"
+    "#c:nuggets/cast_iron",
+    "#c:nuggets/titanium"
   ]
 }

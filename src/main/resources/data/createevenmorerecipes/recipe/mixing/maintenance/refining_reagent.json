@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glycerin",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "item": "createevenmorerecipes:sorting_reagent"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:refining_reagent",
+      "count": 4
+    }
+  ]
+}

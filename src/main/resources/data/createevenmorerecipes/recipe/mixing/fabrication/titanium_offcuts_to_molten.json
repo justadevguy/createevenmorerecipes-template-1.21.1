@@ -1,0 +1,15 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_titanium",
+      "amount": 5
+    }
+  ]
+}

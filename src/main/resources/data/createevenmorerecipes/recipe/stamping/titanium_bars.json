@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:stamping",
+  "die": "createevenmorerecipes:frame_die",
+  "processing_time": 1,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_bars",
+      "count": 11
+    },
+    {
+      "id": "createevenmorerecipes:titanium_offcuts",
+      "chance": 0.1
+    }
+  ]
+}

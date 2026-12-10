@@ -99,6 +99,7 @@ public final class ExpansionFluids {
     public static final ExpansionFluid MOLTEN_SULFUR = def("molten_sulfur:MOLTEN:E89020:H");
     public static final ExpansionFluid MOLTEN_SLAG = def("molten_slag:MOLTEN:8A5030:H,V4");
     public static final ExpansionFluid LIQUID_CONCRETE = def("liquid_concrete:WATERY:9A9A94:P,V2");
+    public static final ExpansionFluid TITANIUM_TETRACHLORIDE = def("titanium_tetrachloride:WATERY:E8E4C8:C2,T");
 
     private ExpansionFluids() {}
 

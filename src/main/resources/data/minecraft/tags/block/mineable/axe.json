@@ -71,6 +71,9 @@
     "createevenmorerecipes:varnished_cherry_slab",
     "createevenmorerecipes:varnished_crimson_slab",
     "createevenmorerecipes:varnished_warped_slab",
-    "createevenmorerecipes:varnished_bamboo_slab"
+    "createevenmorerecipes:varnished_bamboo_slab",
+    "createevenmorerecipes:titanium_bolt_keg",
+    "createevenmorerecipes:titanium_gear_crate",
+    "createevenmorerecipes:titanium_spring_crate"
   ]
 }

@@ -1076,6 +1076,110 @@
       "ratio": 1.5
     },
     {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/titanium_bars",
+      "output": {
+        "id": "createevenmorerecipes:titanium_bars",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 3
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 16,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:titanium_ingot",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.38
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/titanium_catwalk",
+      "output": {
+        "id": "createevenmorerecipes:titanium_catwalk",
+        "count": 11
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 6,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:titanium_sheet",
+            "count": 3
+          }
+        ]
+      },
+      "ratio": 1.379
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/titanium_door",
+      "output": {
+        "id": "createevenmorerecipes:titanium_door",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 7
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 3,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:titanium_sheet",
+            "count": 6
+          }
+        ]
+      },
+      "ratio": 1.431
+    },
+    {
+      "machine": "stamping_press",
+      "recipe": "createevenmorerecipes:stamping/titanium_plating",
+      "output": {
+        "id": "createevenmorerecipes:titanium_plating",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 4,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:titanium_sheet",
+            "count": 2
+          },
+          {
+            "item": "createevenmorerecipes:titanium_bolts",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 1.466
+    },
+    {
       "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/belt_connector",
       "output": {
@@ -1110,7 +1214,7 @@
       },
       "inputs": [
         {
-          "item": "createevenmorerecipes:steel_fluid_pipe",
+          "item": "createevenmorerecipes:titanium_fluid_pipe",
           "count": 8
         },
         {
@@ -1123,7 +1227,7 @@
         "output_count": 8,
         "inputs": [
           {
-            "item": "createevenmorerecipes:steel_fluid_pipe",
+            "item": "createevenmorerecipes:titanium_fluid_pipe",
             "count": 8
           },
           {
@@ -1743,6 +1847,92 @@
     },
     {
       "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/titanium_bolts",
+      "output": {
+        "id": "createevenmorerecipes:titanium_bolts",
+        "count": 12
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 6,
+        "inputs": [
+          {
+            "tag": "createevenmorerecipes:gated/ingots/titanium",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/titanium_fluid_pipe",
+      "output": {
+        "id": "createevenmorerecipes:titanium_fluid_pipe",
+        "count": 16
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:steel_fluid_pipe",
+          "count": 8
+        },
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "crafting",
+        "output_count": 8,
+        "inputs": [
+          {
+            "item": "createevenmorerecipes:steel_fluid_pipe",
+            "count": 8
+          },
+          {
+            "item": "createevenmorerecipes:titanium_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
+      "recipe": "createevenmorerecipes:extruding/titanium_rod",
+      "output": {
+        "id": "createevenmorerecipes:titanium_rod",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/ingots/titanium",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "createevenmorerecipes:gated/ingots/titanium",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "ratio_lubricated": 2.25
+    },
+    {
+      "machine": "extruder",
       "recipe": "createevenmorerecipes:extruding/tripwire_hook",
       "output": {
         "id": "minecraft:tripwire_hook",
@@ -2209,6 +2399,72 @@
       "ratio": 2.1,
       "fluid": {
         "id": "createevenmorerecipes:molten_steel",
+        "amount": 1800
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/titanium_casing",
+      "output": {
+        "id": "createevenmorerecipes:titanium_casing",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 1
+        },
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:titanium_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_titanium",
+        "amount": 90
+      }
+    },
+    {
+      "machine": "sand_caster",
+      "recipe": "createevenmorerecipes:sand_casting/titanium_gear",
+      "output": {
+        "id": "createevenmorerecipes:titanium_gear",
+        "count": 21
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:casting_sand",
+          "count": 1
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "createevenmorerecipes:gated/plates/titanium",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.1,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_titanium",
         "amount": 1800
       }
     },
@@ -2718,6 +2974,130 @@
         "inputs": [
           {
             "tag": "createevenmorerecipes:gated/plates/steel",
+            "count": 2
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/titanium_encased_cogwheel",
+      "output": {
+        "id": "createevenmorerecipes:titanium_encased_cogwheel",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:cogwheel",
+          "count": 4
+        },
+        {
+          "item": "createevenmorerecipes:titanium_casing",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "encasing",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:cogwheel",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:titanium_casing",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/titanium_encased_large_cogwheel",
+      "output": {
+        "id": "createevenmorerecipes:titanium_encased_large_cogwheel",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:large_cogwheel",
+          "count": 4
+        },
+        {
+          "item": "createevenmorerecipes:titanium_casing",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "encasing",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:large_cogwheel",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:titanium_casing",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/titanium_encased_shaft",
+      "output": {
+        "id": "createevenmorerecipes:titanium_encased_shaft",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "item": "create:shaft",
+          "count": 4
+        },
+        {
+          "item": "createevenmorerecipes:titanium_casing",
+          "count": 4
+        }
+      ],
+      "baseline": {
+        "kind": "encasing",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:shaft",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:titanium_casing",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.25
+    },
+    {
+      "machine": "gear_hobber",
+      "recipe": "createevenmorerecipes:hobbing/titanium_gear",
+      "output": {
+        "id": "createevenmorerecipes:titanium_gear",
+        "count": 9
+      },
+      "inputs": [
+        {
+          "tag": "createevenmorerecipes:gated/plates/titanium",
+          "count": 8
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 1,
+        "inputs": [
+          {
+            "tag": "createevenmorerecipes:gated/plates/titanium",
             "count": 2
           }
         ]
@@ -3475,6 +3855,39 @@
       }
     },
     {
+      "machine": "die_caster",
+      "recipe": "createevenmorerecipes:die_casting/titanium_casing",
+      "output": {
+        "id": "createevenmorerecipes:titanium_casing",
+        "count": 5
+      },
+      "inputs": [
+        {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "item_application",
+        "output_count": 1,
+        "inputs": [
+          {
+            "item": "create:andesite_casing",
+            "count": 1
+          },
+          {
+            "item": "createevenmorerecipes:titanium_sheet",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.5,
+      "fluid": {
+        "id": "createevenmorerecipes:molten_titanium",
+        "amount": 180
+      }
+    },
+    {
       "machine": "coil_winder",
       "recipe": "createevenmorerecipes:coiling/copper_wire",
       "output": {
@@ -3593,6 +4006,31 @@
         "inputs": [
           {
             "tag": "createevenmorerecipes:gated/ingots/steel",
+            "count": 1
+          }
+        ]
+      },
+      "ratio": 2.0
+    },
+    {
+      "machine": "coil_winder",
+      "recipe": "createevenmorerecipes:coiling/titanium_spring",
+      "output": {
+        "id": "createevenmorerecipes:titanium_spring",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "createevenmorerecipes:titanium_rod",
+          "count": 2
+        }
+      ],
+      "baseline": {
+        "kind": "hammering",
+        "output_count": 2,
+        "inputs": [
+          {
+            "tag": "createevenmorerecipes:gated/ingots/titanium",
             "count": 1
           }
         ]

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:titanium_bars"
+  }
+}

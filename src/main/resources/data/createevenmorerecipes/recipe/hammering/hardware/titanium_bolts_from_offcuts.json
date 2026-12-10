@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_bolts",
+      "count": 2
+    }
+  ],
+  "processing_time": 2
+}

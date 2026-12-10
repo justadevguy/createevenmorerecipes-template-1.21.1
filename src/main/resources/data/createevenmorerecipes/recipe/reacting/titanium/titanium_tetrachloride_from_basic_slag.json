@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:basic_slag"
+    },
+    {
+      "item": "createevenmorerecipes:basic_slag"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_tetrachloride",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 250
+    }
+  ],
+  "processing_time": 200
+}

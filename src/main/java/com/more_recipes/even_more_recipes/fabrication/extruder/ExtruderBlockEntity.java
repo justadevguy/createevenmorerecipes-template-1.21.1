@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fabrication.extruder;
 
+import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -62,7 +63,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * <p>
  * It is a {@link HeatDemander}, so a Lava Heater under it burns lava only while the Extruder has work.
  */
-public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRecipe> implements HeatDemander {
+public class ExtruderBlockEntity extends WorkshopMachineBlockEntity<ExtrudingRecipe> implements HeatDemander, CuttingMachine {
 
     /** Stress per RPM. */
     public static final double STRESS_IMPACT = 8;

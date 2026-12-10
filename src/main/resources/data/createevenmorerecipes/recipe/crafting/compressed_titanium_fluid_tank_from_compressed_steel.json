@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:compressed_steel_fluid_tank"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:compressed_titanium_fluid_tank"
+  }
+}

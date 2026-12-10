@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.kettle;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
@@ -40,7 +42,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <p>
  * Fields are assigned after {@code super()}: Create's constructor runs before this class's fields exist.
  */
-public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implements BellowsTarget {
+public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implements BellowsTarget, BuffHeater {
 
     public static final int RPM = 16;
     /** Stress capacity per RPM (4096 SU at 16 RPM). */
@@ -226,7 +228,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
                 nowDistilled = isDistilledWater(water.getFluid());
                 water.drain(com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.kettleWaterUse(level, worldPosition, WATER_USE),
                     IFluidHandler.FluidAction.EXECUTE);
-                burnTime = Math.max(0, burnTime - boost);
+                burnTime = Math.max(0, burnTime - boost / MachineBuffs.burnFactor(this)); // Maintenance Fuel Economy
             }
         }
         if (nowDistilled != distilled) {

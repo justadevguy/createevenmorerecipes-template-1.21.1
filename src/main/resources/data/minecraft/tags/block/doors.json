@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:steel_door",
     "createevenmorerecipes:bronze_door",
-    "createevenmorerecipes:cast_iron_door"
+    "createevenmorerecipes:cast_iron_door",
+    "createevenmorerecipes:titanium_door"
   ]
 }

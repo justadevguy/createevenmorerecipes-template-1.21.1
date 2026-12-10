@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:steel_steam_engine"
+    },
+    {
+      "item": "createevenmorerecipes:steel_steam_engine"
+    },
+    {
+      "item": "createevenmorerecipes:steel_steam_engine"
+    },
+    {
+      "item": "createevenmorerecipes:steel_steam_engine"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:titanium_steam_engine"
+  }
+}

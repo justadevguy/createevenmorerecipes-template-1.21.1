@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createevenmorerecipes:block/coolant_jacket"
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/coolant_jacket",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/coolant_jacket",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/coolant_jacket",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/coolant_jacket",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/coolant_jacket",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

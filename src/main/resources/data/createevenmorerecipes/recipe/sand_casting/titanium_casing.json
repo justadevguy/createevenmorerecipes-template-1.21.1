@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:sand_casting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_titanium",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_casing",
+      "count": 2
+    }
+  ]
+}

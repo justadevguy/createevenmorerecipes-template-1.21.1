@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_steam_engine"
+    },
+    {
+      "item": "createevenmorerecipes:titanium_sheet_block"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:compressed_titanium_steam_engine"
+  }
+}

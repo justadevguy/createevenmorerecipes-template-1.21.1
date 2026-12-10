@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/ru_y",
+  "textures": {
+    "0": "createevenmorerecipes:block/titanium_fluid_pipe/pipes_connected",
+    "particle": "createevenmorerecipes:block/titanium_fluid_pipe/pipes"
+  }
+}

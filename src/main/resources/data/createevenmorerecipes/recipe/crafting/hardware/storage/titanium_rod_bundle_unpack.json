@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_rod_bundle"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:titanium_rod"
+  }
+}

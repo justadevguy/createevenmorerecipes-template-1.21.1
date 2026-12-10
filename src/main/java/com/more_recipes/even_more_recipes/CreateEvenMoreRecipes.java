@@ -256,6 +256,9 @@ public class CreateEvenMoreRecipes {
     // Frontier FR12: Galvanized (1.5x, between Iron and Bronze) and Compressed Galvanized (15x).
     public static final FluidSet GALVANIZED_FLUIDS = new FluidSet(FluidTier.GALVANIZED, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_GALVANIZED_FLUIDS = new FluidSet(FluidTier.COMPRESSED_GALVANIZED, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    // Titanium update: Titanium (6x, between Steel and Blazesteel) and Compressed Titanium (60x).
+    public static final FluidSet TITANIUM_FLUIDS = new FluidSet(FluidTier.TITANIUM, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_TITANIUM_FLUIDS = new FluidSet(FluidTier.COMPRESSED_TITANIUM, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -574,7 +577,8 @@ public class CreateEvenMoreRecipes {
         AdvancedLogistics.register(modEventBus);
         // Ore refining line: slurry fluids (and, by loading the class, the dust/crystal items)
         OreProcessing.register(modEventBus);
-        // Blazesteel and its Ignition Core line: loading the class adds its items and its Molten Blaze fluid
+        // Titanium (Grade 6, between Steel and Blazesteel) and Blazesteel (and Ignition Core)
+        com.more_recipes.even_more_recipes.titanium.Titanium.init();
         Blazesteel.init();
         // Forged Bronze Sheet and the Thermal Mechanism: loading the class adds their items and block
         Thermal.init();
@@ -631,7 +635,9 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.init();
         com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
+        com.more_recipes.even_more_recipes.maintenance.Maintenance.init();
         Lubrication.register(modEventBus);
+        com.more_recipes.even_more_recipes.maintenance.Maintenance.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
@@ -740,6 +746,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
             com.more_recipes.even_more_recipes.fluids.FluidExpansion.commonSetup();
+            com.more_recipes.even_more_recipes.titanium.Titanium.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
@@ -747,6 +754,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             Hardware.commonSetup();
             Lubrication.commonSetup();
+            com.more_recipes.even_more_recipes.maintenance.Maintenance.commonSetup();
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.commonSetup(); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.commonSetup();
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.commonSetup();
@@ -819,6 +827,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.registerCapabilities(event);
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.maintenance.Maintenance.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
@@ -851,14 +860,15 @@ public class CreateEvenMoreRecipes {
             event.accept(STEEL_SHEET);
             event.accept(STEEL_SHEET_BLOCK_ITEM);
             event.accept(BRASS_SHEET_BLOCK_ITEM);
+            com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(event::accept);
             Blazesteel.tabItems().forEach(event::accept);
             Canisters.all().forEach(event::accept);
             OreProcessing.tabItems().forEach(event::accept);
             Refinery.tabItems().forEach(event::accept);
             event.accept(ULTRA_GLUE);
-            for (FluidSet set : List.of(IRON_FLUIDS, GALVANIZED_FLUIDS, BRONZE_FLUIDS, CAST_IRON_FLUIDS, STEEL_FLUIDS, BLAZESTEEL_FLUIDS, COMPRESSED_FLUIDS,
-                    COMPRESSED_IRON_FLUIDS, COMPRESSED_GALVANIZED_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_CAST_IRON_FLUIDS, COMPRESSED_STEEL_FLUIDS,
-                    COMPRESSED_BLAZESTEEL_FLUIDS))
+            for (FluidSet set : List.of(IRON_FLUIDS, GALVANIZED_FLUIDS, BRONZE_FLUIDS, CAST_IRON_FLUIDS, STEEL_FLUIDS, TITANIUM_FLUIDS, BLAZESTEEL_FLUIDS,
+                    COMPRESSED_FLUIDS, COMPRESSED_IRON_FLUIDS, COMPRESSED_GALVANIZED_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_CAST_IRON_FLUIDS,
+                    COMPRESSED_STEEL_FLUIDS, COMPRESSED_TITANIUM_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))
                 set.items().forEach(event::accept);
             event.accept(COMPRESSED_SPOUT_ITEM);
             event.accept(COMPRESSED_ITEM_DRAIN_ITEM);
@@ -903,6 +913,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.ember.Ember.tabItems().forEach(event::accept); // Q11 Ember
             com.more_recipes.even_more_recipes.quartz.ender.Ender.tabItems().forEach(event::accept); // Q9 Ender

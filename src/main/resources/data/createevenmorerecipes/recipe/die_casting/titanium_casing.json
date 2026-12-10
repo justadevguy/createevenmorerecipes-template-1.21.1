@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:die_casting",
+  "ingredients": [
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_titanium",
+      "amount": 180
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_casing",
+      "count": 5
+    }
+  ]
+}

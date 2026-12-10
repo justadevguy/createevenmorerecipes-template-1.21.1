@@ -3,6 +3,7 @@
     "#c:rods/iron",
     "#c:rods/bronze",
     "#c:rods/steel",
-    "#c:rods/blazesteel"
+    "#c:rods/blazesteel",
+    "#c:rods/titanium"
   ]
 }

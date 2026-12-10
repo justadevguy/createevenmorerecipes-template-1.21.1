@@ -77,6 +77,7 @@ OFFCUTS = {
     "brass": ("create:brass_ingot", None),
     # Brittle Cast Iron (Foundry F9a): the Trip Hammer cracks Cast Iron into these (never a part), so they compact back at a loss.
     "cast_iron": ("createevenmorerecipes:cast_iron_ingot", "createevenmorerecipes:molten_cast_iron"),
+    "titanium": ("createevenmorerecipes:titanium_ingot", "createevenmorerecipes:molten_titanium"),
 }
 OFFCUTS_PER_INGOT = 12
 OFFCUT_MOLTEN_MB = 5
@@ -129,7 +130,7 @@ COILING = Machine("coiling", F(2))             # Hardware: Coil Winder (wire and
 # blocks (Thermal gate), never Brass Funnels/Tunnels (a bulk Mechanical Crafting route with a mechanism exists), nothing
 # with a mechanism in it; the Iron Smart Fluid Pipe is left out (see fabrication.md).
 _MI, _MC, _MS = "createevenmorerecipes:molten_iron", "createevenmorerecipes:molten_copper", "createevenmorerecipes:molten_steel"
-_MB = "createevenmorerecipes:molten_bronze"
+_MB, _MTI = "createevenmorerecipes:molten_bronze", "createevenmorerecipes:molten_titanium"
 _T = "createevenmorerecipes:"
 _ANDESITE, _KELP = "minecraft:andesite", "minecraft:dried_kelp"
 DIE_CASTING.parts += [
@@ -143,6 +144,7 @@ DIE_CASTING.parts += [
     Part("create:railway_casing", {"create:zinc_ingot": 1}, nonmetal={"#c:plates/obsidian": 1}, fluid=(_MC, 90)),
     # Steel Casing: an Andesite Alloy (the casing's Andesite Casing without its wood) + molten Steel for the sheet.
     Part("createevenmorerecipes:steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90)),
+    Part("createevenmorerecipes:titanium_casing", {"create:andesite_alloy": 1}, fluid=(_MTI, 90)),
     Part("create:fluid_tank", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MC, 180)),
     Part("create:item_vault", {}, nonmetal={"minecraft:barrel": 1}, fluid=(_MI, 180)),
     Part("create:fluid_valve", {"create:iron_sheet": 1}, fluid=(_MC, 67.5)),
@@ -233,6 +235,11 @@ for _mat in ("bronze", "steel"):
                        (_mat + "_door", "plate_die"), (_mat + "_trapdoor", "plate_die"), (_mat + "_bars", "frame_die")):
         STAMPING.parts.append(Part(out=_T + _out, inputs={_ing: 1}, extra={"die": _T + _die, "processing_time": 1}))
 STAMPING.parts.append(Part(out=_T + "steel_shutter", inputs={"#createevenmorerecipes:gated/ingots/steel": 1}, extra={"die": _T + "frame_die", "processing_time": 1}))
+for _out, _die in (("titanium_plating", "plate_die"), ("titanium_door", "plate_die"),
+                   ("titanium_catwalk", "plate_die"), ("titanium_bars", "frame_die")):
+    STAMPING.parts.append(Part(out=_T + _out, inputs={"#createevenmorerecipes:gated/ingots/titanium": 1},
+                               offcut=(_T + "titanium_offcuts", OFFCUT),
+                               extra={"die": _T + _die, "processing_time": 1}))
 
 
 # Millworks (M11): Shell Die for the Steel Chute and Pneumatic Tube, Frame Die for the Pallet Rack. One ingot a unit, no Offcut.
@@ -268,10 +275,14 @@ HOBBING.parts += [
     _hob("createevenmorerecipes:iron_gear", {"#c:plates/iron": 2}, time=80),
     _hob("createevenmorerecipes:bronze_gear", {"#createevenmorerecipes:gated/plates/bronze": 2}, time=80),
     _hob("createevenmorerecipes:steel_gear", {"#createevenmorerecipes:gated/plates/steel": 2}, time=80),
+    _hob("createevenmorerecipes:titanium_gear", {"#createevenmorerecipes:gated/plates/titanium": 2}, time=80),
     _hob("createevenmorerecipes:brass_gear", {"#c:plates/brass": 2}, time=80),
     _hob("createevenmorerecipes:steel_encased_shaft", {_SHAFT: 1, _SCASE: 1}),
     _hob("createevenmorerecipes:steel_encased_cogwheel", {_COG: 1, _SCASE: 1}),
     _hob("createevenmorerecipes:steel_encased_large_cogwheel", {"create:large_cogwheel": 1, _SCASE: 1}),
+    _hob("createevenmorerecipes:titanium_encased_shaft", {_SHAFT: 1, _T + "titanium_casing": 1}),
+    _hob("createevenmorerecipes:titanium_encased_cogwheel", {_COG: 1, _T + "titanium_casing": 1}),
+    _hob("createevenmorerecipes:titanium_encased_large_cogwheel", {"create:large_cogwheel": 1, _T + "titanium_casing": 1}),
     _hob("minecraft:clock", {"minecraft:gold_ingot": 4}, {_REDSTONE: 1}),
     _hob("minecraft:compass", {"minecraft:iron_ingot": 4}, {_REDSTONE: 1}),
 ]
@@ -290,14 +301,17 @@ EXTRUDING.parts += [
     Part(_T + "bronze_fluid_pipe", {_T + "iron_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
     Part(_T + "cast_iron_fluid_pipe", {_T + "bronze_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/cast_iron": 1}, extra=_EX),
     Part(_T + "steel_fluid_pipe", {_T + "cast_iron_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
-    Part(_T + "blazesteel_fluid_pipe", {_T + "steel_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/blazesteel": 1}, extra=_EX),
+    Part(_T + "titanium_fluid_pipe", {_T + "steel_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/titanium": 1}, extra=_EX),
+    Part(_T + "blazesteel_fluid_pipe", {_T + "titanium_fluid_pipe": 8, "#createevenmorerecipes:gated/ingots/blazesteel": 1}, extra=_EX),
     Part(_T + "iron_rod", {"minecraft:iron_ingot": 1}, extra=_EX),
     Part(_T + "bronze_rod", {"#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
     Part(_T + "steel_rod", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
+    Part(_T + "titanium_rod", {"#createevenmorerecipes:gated/ingots/titanium": 1}, extra=_EX),
     Part(_T + "steel_wire", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
     Part(_T + "iron_nails", {"minecraft:iron_ingot": 1}, extra=_EX),
     Part(_T + "bronze_rivets", {"#createevenmorerecipes:gated/ingots/bronze": 1}, extra=_EX),
     Part(_T + "steel_bolts", {"#createevenmorerecipes:gated/ingots/steel": 1}, extra=_EX),
+    Part(_T + "titanium_bolts", {"#createevenmorerecipes:gated/ingots/titanium": 1}, extra=_EX),
     Part("minecraft:chain", {"minecraft:iron_ingot": 1}, extra=_EX),
     Part("minecraft:lightning_rod", {"minecraft:copper_ingot": 1}, extra=_EX),
     Part("minecraft:tripwire_hook", {"minecraft:iron_ingot": 1}, nonmetal={"minecraft:stick": F(1, 2), "#minecraft:planks": F(1, 2)}, extra=_EX),
@@ -331,8 +345,10 @@ SAND_CASTING.parts += [
     Part("create:large_cogwheel", {}, nonmetal={"#minecraft:planks": 2}, fluid=(_MCI, 10), flask=_SAND, extra=_SC),
     Part("minecraft:cauldron", {}, fluid=(_MCI, 10), flask=_SAND, extra=_SC),
     Part(_T + "steel_gear", {}, fluid=(_MS, 90), flask=_SAND, batch=20, extra=_SC),
+    Part(_T + "titanium_gear", {}, fluid=(_MTI, 90), flask=_SAND, batch=20, extra=_SC),
     # Steel Casing: an Andesite Alloy (the casing's Andesite Casing without its wood, as in the Die Caster) + molten Steel.
     Part(_T + "steel_casing", {"create:andesite_alloy": 1}, fluid=(_MS, 90), flask=_SAND, extra=_SC),
+    Part(_T + "titanium_casing", {"create:andesite_alloy": 1}, fluid=(_MTI, 90), flask=_SAND, extra=_SC),
 ]
 
 # Infrastructure decor (I11): Cast Iron checker plate, pillar, bollard and door, cast from molten Cast Iron (an ingot's 90 mB a unit).
@@ -355,6 +371,7 @@ COILING.parts += [
     Part(_T + "red_alloy_wire", {"#createevenmorerecipes:gated/ingots/red_alloy": 1}, extra={"processing_time": 80}),  # Redstone R8
     Part(_T + "iron_spring", {_T + "iron_rod": 2}, extra={"processing_time": 100}),
     Part(_T + "steel_spring", {_T + "steel_wire": 2}, extra={"processing_time": 100}),
+    Part(_T + "titanium_spring", {_T + "titanium_rod": 2}, extra={"processing_time": 100}),
 ]
 
 

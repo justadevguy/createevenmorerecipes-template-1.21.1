@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fabrication.hobber;
 
+import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -52,7 +54,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * <b>Filter</b> (top face, as the Trip Hammer's): picks the product by the first result; with no filter the recipe that
  * matches first by id runs.
  */
-public class GearHobberBlockEntity extends WorkshopMachineBlockEntity<HobbingRecipe> {
+public class GearHobberBlockEntity extends WorkshopMachineBlockEntity<HobbingRecipe> implements CuttingMachine {
 
     /** Stress per RPM. */
     public static final double STRESS_IMPACT = 8;
@@ -153,6 +155,8 @@ public class GearHobberBlockEntity extends WorkshopMachineBlockEntity<HobbingRec
         ItemStack worn = inputInv.getStackInSlot(HOB_SLOT).copy();
         if (worn.isEmpty() || !(level instanceof ServerLevel server))
             return;
+        if (MachineBuffs.wearDamage(this, 1, level.random) <= 0)
+            return; // Maintenance Cutting Fluid
         boolean[] broke = {false};
         worn.hurtAndBreak(1, server, null, item -> broke[0] = true);
         inputInv.setStackInSlot(HOB_SLOT, worn);

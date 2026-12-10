@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.lubrication.can;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
+import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
+import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -66,7 +70,21 @@ public class OilCanItem extends Item {
             stack.set(Canisters.FLUID_CONTENT.get(), SimpleFluidContent.copyOf(fluid));
     }
 
-    /** The item fluid handler: lubricants only, one fluid at a time. */
+    /** Lubricants, and since the Maintenance update the Cooling and Cutting Fluid fluids (Water, Coolant, ...). */
+    public static boolean canCarry(FluidStack stack) {
+        return Lubricant.isLubricant(stack) || buffGrade(stack) != null;
+    }
+
+    /** The Maintenance fluid grade of {@code stack} (Cooling or Cutting Fluid), or null. */
+    public static @Nullable BuffGrade buffGrade(FluidStack stack) {
+        if (stack.isEmpty())
+            return null;
+        BuffGrade grade = BuffGrades.forFluid(stack.getFluid());
+        return grade != null && (grade.channel() == BuffChannel.COOLING || grade.channel() == BuffChannel.CUTTING)
+            ? grade : null;
+    }
+
+    /** The item fluid handler: lubricants and Maintenance fluids, one fluid at a time. */
     public static class CanHandler extends FluidHandlerItemStack {
         public CanHandler(ItemStack container, int capacity) {
             super(Canisters.FLUID_CONTENT, container, capacity);
@@ -74,12 +92,12 @@ public class OilCanItem extends Item {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return Lubricant.isLubricant(stack);
+            return canCarry(stack);
         }
 
         @Override
         public boolean canFillFluidType(FluidStack fluid) {
-            return Lubricant.isLubricant(fluid);
+            return canCarry(fluid);
         }
     }
 
@@ -96,6 +114,9 @@ public class OilCanItem extends Item {
 
         if (Lubricant.isLubricant(held) && Lubrications.machineAt(level, pos) != null)
             return oil(level, pos, player, stack, held, creative);
+        BuffGrade grade = buffGrade(held);
+        if (grade != null && MachineBuffs.targetAt(level, pos, grade.channel()) != null)
+            return buff(level, pos, player, stack, held, grade, creative);
 
         return refill(level, pos, context.getClickedFace(), stack, held);
     }
@@ -152,6 +173,74 @@ public class OilCanItem extends Item {
         return InteractionResult.CONSUME;
     }
 
+    /** Maintenance fluids: as {@link #oil}, with the grade's channel and fluid cost. */
+    private InteractionResult buff(Level level, BlockPos pos, @Nullable Player player, ItemStack stack, FluidStack held,
+                                   BuffGrade grade, boolean creative) {
+        List<BlockEntity> machines = targets(level, pos, grade.channel());
+        if (level.isClientSide) {
+            for (BlockEntity machine : machines)
+                if (MachineBuffs.canApply(machine, grade))
+                    return InteractionResult.SUCCESS;
+            return InteractionResult.FAIL;
+        }
+        int amount = held.getAmount();
+        int done = 0;
+        for (BlockEntity machine : machines) {
+            if (amount <= 0)
+                break;
+            if (!MachineBuffs.canApply(machine, grade))
+                continue;
+            int cost = ceilDiv(APPLY_TICKS, grade.ticksPerMb()) * Lubrications.costMultiplier(machine);
+            int ticks = APPLY_TICKS;
+            int paid = cost;
+            if (!creative && amount < cost) {
+                ticks = (int) ((long) amount * grade.ticksPerMb() / Lubrications.costMultiplier(machine));
+                paid = amount;
+            }
+            if (ticks <= 0 || !MachineBuffs.apply(machine, grade, ticks))
+                continue;
+            if (!creative)
+                amount -= paid;
+            done++;
+            if (level instanceof ServerLevel server) {
+                BlockPos at = machine.getBlockPos();
+                server.sendParticles(grade.channel() == BuffChannel.COOLING ? ParticleTypes.SNOWFLAKE
+                    : ParticleTypes.DRIPPING_WATER, at.getX() + 0.5, at.getY() + 0.9, at.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
+            }
+        }
+        if (done == 0) {
+            if (player != null)
+                player.displayClientMessage(Component.translatable("createevenmorerecipes.oil_can.refused"), true);
+            return InteractionResult.FAIL;
+        }
+        if (!creative) {
+            held.setAmount(amount);
+            setContents(stack, held);
+        }
+        level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 1.0f);
+        if (player != null)
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.oil_can.oiled", done,
+                grade.displayName()), true);
+        return InteractionResult.CONSUME;
+    }
+
+    /** As {@link #machines}, for a Maintenance channel. */
+    private List<BlockEntity> targets(Level level, BlockPos pos, BuffChannel channel) {
+        Set<BlockEntity> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        List<BlockEntity> result = new java.util.ArrayList<>();
+        BlockEntity first = MachineBuffs.targetAt(level, pos, channel);
+        if (first != null && seen.add(first))
+            result.add(first);
+        if (!area)
+            return result;
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
+            BlockEntity machine = MachineBuffs.targetAt(level, p, channel);
+            if (machine != null && seen.add(machine))
+                result.add(machine);
+        }
+        return result;
+    }
+
     private static int ceilDiv(int ticks, int ticksPerMb) {
         return (ticks + ticksPerMb - 1) / ticksPerMb;
     }
@@ -184,7 +273,10 @@ public class OilCanItem extends Item {
         if (!held.isEmpty()) {
             drained = handler.drain(held.copyWithAmount(space), IFluidHandler.FluidAction.SIMULATE);
         } else {
-            for (Lubricant lubricant : Lubricant.FLUIDS) {
+            drained = handler.drain(space, IFluidHandler.FluidAction.SIMULATE);
+            if (!canCarry(drained))
+                drained = FluidStack.EMPTY;
+            for (Lubricant lubricant : drained.isEmpty() ? Lubricant.FLUIDS : List.<Lubricant>of()) {
                 FluidStack probe = new FluidStack(lubricant.fluid().get(), space);
                 drained = handler.drain(probe, IFluidHandler.FluidAction.SIMULATE);
                 if (!drained.isEmpty() && drained.getFluid().isSame(probe.getFluid()))
@@ -192,7 +284,7 @@ public class OilCanItem extends Item {
                 drained = FluidStack.EMPTY;
             }
         }
-        if (drained.isEmpty() || !Lubricant.isLubricant(drained)
+        if (drained.isEmpty() || !canCarry(drained)
             || (!held.isEmpty() && !FluidStack.isSameFluidSameComponents(held, drained)))
             return InteractionResult.PASS;
         if (level.isClientSide)
@@ -238,6 +330,10 @@ public class OilCanItem extends Item {
             if (lub != null)
                 tooltip.add(Component.translatable("createevenmorerecipes.oil_can.speed",
                     Lubrications.formatFactor(lub.speed())).withStyle(ChatFormatting.GOLD));
+            BuffGrade grade = buffGrade(held);
+            if (grade != null)
+                tooltip.add(Component.translatable(grade.channel().langKey()).append(": ")
+                    .append(MachineBuffs.effect(null, grade)).withStyle(grade.channel().color()));
         }
         tooltip.add(Component.translatable(area ? "createevenmorerecipes.oil_can.usage_area"
             : "createevenmorerecipes.oil_can.usage").withStyle(ChatFormatting.DARK_GRAY));

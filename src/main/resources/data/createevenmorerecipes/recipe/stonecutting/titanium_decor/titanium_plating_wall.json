@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:titanium_plating"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:titanium_plating_wall"
+  }
+}
