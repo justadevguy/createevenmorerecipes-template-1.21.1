@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:desalting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_oil",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:desalted_crude",
+      "amount": 950
+    },
+    {
+      "id": "createevenmorerecipes:brine",
+      "amount": 200
+    }
+  ],
+  "processing_time": 200
+}

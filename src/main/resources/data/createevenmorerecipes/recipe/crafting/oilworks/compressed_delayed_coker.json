@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    "SBS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:delayed_coker"
+    }
+  },
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:compressed_delayed_coker",
+    "count": 1
+  }
+}

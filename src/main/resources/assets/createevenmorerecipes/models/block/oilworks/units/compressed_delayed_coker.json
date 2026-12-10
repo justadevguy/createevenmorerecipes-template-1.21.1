@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/oilworks/units/compressed_top",
+    "bottom": "createevenmorerecipes:block/oilworks/units/compressed_top",
+    "side": "createevenmorerecipes:block/oilworks/units/compressed_delayed_coker_side",
+    "particle": "createevenmorerecipes:block/oilworks/units/compressed_delayed_coker_side"
+  }
+}

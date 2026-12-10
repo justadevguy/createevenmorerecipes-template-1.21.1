@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/oilworks/units/fluid_catalytic_cracker"
+    }
+  }
+}

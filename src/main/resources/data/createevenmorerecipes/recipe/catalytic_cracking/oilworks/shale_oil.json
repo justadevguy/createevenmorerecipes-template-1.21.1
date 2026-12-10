@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:catalytic_cracking",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:shale_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gasoline",
+      "amount": 350
+    },
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_coke",
+      "count": 1
+    }
+  ],
+  "processing_time": 240
+}

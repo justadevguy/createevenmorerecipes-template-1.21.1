@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CMC",
+    "PTK",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:cast_iron_fluid_tank"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:desalter",
+    "count": 1
+  }
+}

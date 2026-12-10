@@ -12,11 +12,14 @@ public final class OilWorksJEI {
     private OilWorksJEI() {}
 
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
+        OilUnitsJEI.addCategories(categories); // S1
     }
 
     public static void register(IRecipeRegistration registration) {
+        OilUnitsJEI.register(registration); // S1
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        OilUnitsJEI.registerCatalysts(registration); // S1
     }
 }

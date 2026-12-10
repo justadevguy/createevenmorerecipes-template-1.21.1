@@ -82,6 +82,24 @@
     "createevenmorerecipes:compressed_titanium_mechanical_pump",
     "createevenmorerecipes:compressed_titanium_smart_fluid_pipe",
     "createevenmorerecipes:compressed_titanium_fluid_valve",
-    "createevenmorerecipes:compressed_titanium_smart_mechanical_pump"
+    "createevenmorerecipes:compressed_titanium_smart_mechanical_pump",
+    "createevenmorerecipes:fluid_catalytic_cracker",
+    "createevenmorerecipes:compressed_fluid_catalytic_cracker",
+    "createevenmorerecipes:parallel_fluid_catalytic_cracker",
+    "createevenmorerecipes:routed_fluid_catalytic_cracker",
+    "createevenmorerecipes:delayed_coker",
+    "createevenmorerecipes:compressed_delayed_coker",
+    "createevenmorerecipes:desalter",
+    "createevenmorerecipes:compressed_desalter",
+    "createevenmorerecipes:amine_treater",
+    "createevenmorerecipes:compressed_amine_treater",
+    "createevenmorerecipes:fuel_blending_tank",
+    "createevenmorerecipes:compressed_fuel_blending_tank",
+    "createevenmorerecipes:parallel_fuel_blending_tank",
+    "createevenmorerecipes:routed_fuel_blending_tank",
+    "createevenmorerecipes:parallel_fluid_catalytic_cracker_lane",
+    "createevenmorerecipes:routed_fluid_catalytic_cracker_lane",
+    "createevenmorerecipes:parallel_fuel_blending_tank_lane",
+    "createevenmorerecipes:routed_fuel_blending_tank_lane"
   ]
 }

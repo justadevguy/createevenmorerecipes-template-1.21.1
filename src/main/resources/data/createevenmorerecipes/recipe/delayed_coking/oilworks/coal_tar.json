@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:delayed_coking",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coal_tar",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:petroleum_coke",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:benzene",
+      "amount": 100
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 100
+    }
+  ],
+  "processing_time": 600
+}

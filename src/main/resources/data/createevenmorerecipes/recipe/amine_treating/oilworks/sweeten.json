@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:amine_treating",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sour_gas",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lean_amine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:natural_gas",
+      "amount": 900
+    },
+    {
+      "id": "createevenmorerecipes:rich_amine",
+      "amount": 500
+    }
+  ],
+  "processing_time": 160
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,positive=true": {
+      "model": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank"
+    },
+    "axis=x,positive=false": {
+      "model": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank"
+    },
+    "axis=z,positive=true": {
+      "model": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank",
+      "y": 90
+    },
+    "axis=z,positive=false": {
+      "model": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank",
+      "y": 90
+    }
+  }
+}

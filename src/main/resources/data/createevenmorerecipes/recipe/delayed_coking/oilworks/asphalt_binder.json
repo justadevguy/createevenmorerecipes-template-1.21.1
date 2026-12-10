@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:delayed_coking",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:asphalt_binder",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:petroleum_coke",
+      "count": 8
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 150
+    }
+  ],
+  "processing_time": 600
+}

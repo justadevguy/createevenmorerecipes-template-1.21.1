@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parallel_fluid_catalytic_cracker"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_node"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:routed_fluid_catalytic_cracker",
+    "count": 1
+  }
+}
