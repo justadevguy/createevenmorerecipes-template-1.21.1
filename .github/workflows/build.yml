@@ -28,3 +28,8 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      # Static safety checks (standard library only; the Create jar is in the Gradle cache after the build,
+      # so the mixin target checks run too). check_generated.py (reruns every generator) is local only.
+      - name: Safety checks
+        run: python3 tools/check_all.py --fast --no-warn

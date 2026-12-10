@@ -297,7 +297,9 @@ def coal_bunker():
 
 def tags():
     write_data("tags/fluid/lamp_gases.json", {"values": [
-        MOD + ":coke_oven_gas", MOD + ":fuel_gas", MOD + ":biogas"]})
+        MOD + ":coke_oven_gas", MOD + ":fuel_gas", MOD + ":biogas",
+        # Fluid Expansion F8b: the gases it adds also feed Gas Lamps
+        MOD + ":coal_gas", MOD + ":wood_gas", MOD + ":lpg", MOD + ":petroleum_gas"]})
     write_data("tags/block/detector_smoke_sources.json", {"values": [MOD + ":gas_lamp", MOD + ":brazier"]})
 
 

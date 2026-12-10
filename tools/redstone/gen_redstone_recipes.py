@@ -385,6 +385,12 @@ def scan_datapack(own):
             if red > EPS or out_line or any(is_metal(i) for i in ids_out):
                 fail("%s (quartz tie-in) outputs redstone, a line item or a metal" % label)
             continue
+        if parts[:2] == ("crafting", "maintenance"):
+            # Maintenance (Overclock Governor, Overdrive Charge, ...): uses up a Charged Lattice; no redstone or line item comes back
+            _, red, out_line, ids_out = output_ge(data)
+            if red > EPS or out_line or any(is_metal(i) for i in ids_out):
+                fail("%s (maintenance) outputs redstone, a line item or a metal" % label)
+            continue
         if parts[:3] == ("crafting", "redstone", "gadget"):
             # R9 gadgets: consume line items into a non-line, non-redstone block
             _, red, out_line, ids_out = output_ge(data)

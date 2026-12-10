@@ -1,11 +1,42 @@
 # Testing
 
 There are no unit tests, no permanent game tests and no linter. Verify a change by
-building (`./gradlew build`), running `python3 tools/check_assets.py` and
-`python3 tools/check_gated_tags.py`, then launching the client and grepping the log for
-`/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`. The `minecraft:placeable`
-tag error comes from TaCZ and is expected. Mixin changes also need a run with
-`-Pwith_sable=true` (see `guide/systems/sable.md`).
+building (`./gradlew build`), running the safety scripts (below), then launching the client
+and checking the log with `python3 tools/check_log.py` (or by hand: grep for `/ERROR]`,
+`InvalidInjection`, `Missing textures`, `Unable to`; the `minecraft:placeable` tag error
+comes from TaCZ and is expected). Mixin changes also need a run with
+`-Pwith_sable=true` (see `guide/systems/sable.md`; `check_log.py --sable` warns when Sable
+was not loaded).
+
+## Safety scripts (`tools/`)
+
+Standard library only, run from the repo root. `python3 tools/check_all.py` runs them all
+and prints one summary (exit 1 on any error); `--fast` skips the slow generator rerun (CI
+runs `--fast` after the Gradle build), `--with-log` adds the log check, `--checks a,b`
+picks some, `--only <substr>` and `--changed` narrow the report to a name or to files in
+`git status`, `--no-warn` hides warnings, `--list` lists them. Every check also runs alone
+(`python3 tools/check_<name>.py`, same options). Each module docstring lists its rules.
+
+| Script | Catches |
+| --- | --- |
+| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles |
+| `check_gated_tags.py` | a recipe or Java check using `c:<form>/<metal>` where `gated/` is required |
+| `check_json.py` | invalid JSON, duplicate keys (the parser silently keeps the last), BOM / non-UTF-8 |
+| `check_recipes.py` | dangling own items / fluids / tags, `amount` vs `count` mixups, fluid ingredient shape, shaped pattern vs key, `chance` / `count` range, unregistered recipe types, duplicate files |
+| `check_registry.py` | mixin config vs files, helper classes in the mixin package, mixin targets missing from the Create jar, `method = "..."` / `@Invoker` / `@Accessor` names missing from the target (`javap`), duplicate registrations, registered ids with no model / blockstate, stale assets |
+| `check_tags.py` | tag entries that do not exist, tag cycles, the hand-listed advancement tags missing a metal / gem |
+| `check_lang.py` | advancement and Java-named lang keys that are missing, Create tooltip `conditionN` / `behaviourN` gaps, `%d`, orphan name keys |
+| `check_gates.py` | Blazesteel only consumed by Bulk Fluxing, no Bronze / Steel / Cast Iron / Thermal input in a base-tier Frontier recipe, Thermal gate (warning), sifting nugget-only and gravel-only-sifting, no intermediates in `c:dusts/*`, metal-free non-block loot. Ids and patterns in `tools/gates.json` |
+| `check_guide.py` | stale Contents blocks, `tools/` / `guide/` / `src/` paths that no longer exist, renamed mixin and holder classes |
+| `check_textures.py` | corrupt PNGs, animation frame sizes, `.mcmeta` errors, orphan textures (warning) |
+| `check_generated.py` | reruns every `tools/**/gen_*.py` in a throwaway copy and fails when one rewrites a file (hand-edited or stale generator) or exits non-zero. ~70 s; order in `tools/generators.json` |
+| `check_log.py` | a dev-run log: `/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`, parse errors, grouped and counted; no mixins applied; stale log |
+
+Deliberate exceptions go in `tools/check_allow.json` (`{"<finding id>": ["glob"]}`, matched
+against the finding's file or key); `check_all.py` warns about entries that match nothing.
+Prefer fixing the file. Shared code (cached JSON / lang / Java loading, tag helpers) is
+`tools/_check_common.py`: a new check is a module with `NAME`, `PREFIXES` and `run(ctx)`,
+plus a line in `CHECKS` in `check_all.py`.
 
 ## Temporary game tests
 

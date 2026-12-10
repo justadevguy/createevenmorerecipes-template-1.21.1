@@ -1,0 +1,3 @@
+{
+  "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing."
+}

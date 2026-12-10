@@ -1,6 +1,6 @@
 # Generated files
 
-Every file listed here is written by a script: never hand-edit it. Edit the script and rerun it; a run must leave `git status` clean. To check one file, `grep -n` its directory or name here (or `grep -rl <name> tools/`).
+Every file listed here is written by a script: never hand-edit it. Edit the script and rerun it; a run must leave `git status` clean (`python3 tools/check_generated.py` checks it for every generator at once, in a throwaway copy; order in `tools/generators.json`). To check one file, `grep -n` its directory or name here (or `grep -rl <name> tools/`).
 
 - `recipe/<type>/{ore,refinery,alloy,gem}/` and the ladder numbers in `en_us.json`: `python3 tools/gen_ore_recipes.py` (it also runs the yield checks in `tools/ore_yields.py`, which exit 1 on a violation).
 - `recipe/sanding/copper/`: `tools/gen_fan_recipes.py`.

@@ -11,7 +11,7 @@ When planning with the user, remember that the user loves extra content, and per
 - **Large updates only: 2-4 subagents** (Agent tool with `model`), never one per block:
   - one `haiku` agent for bulk asset JSON (blockstates, models, loot, tags, lang) copied from named siblings with exact ids, and recipe JSON whose every value the brief lists; it runs `check_assets.py` (+ `./gradlew compileJava` if it touched Java). Never generated files, balance or mixins.
   - one or two `sonnet` agents for independent Java chunks (BEs, renderers, Flywheel visuals, JEI, Ponder) or generator scripts, briefed with the guide file, line ranges and the cross-system rules that apply.
-  - The main agent keeps mixins, cross-system work and balance, and reviews results (build, `check_assets.py`, client-log grep).
+  - The main agent keeps mixins, cross-system work and balance, and reviews results (build, `check_all.py --fast`, client-log grep).
 - **Worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. A subagent gets its own worktree only when running in parallel with another editing agent; then each registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Delete worktrees once merged.
 - While subagents run, one status line when one finishes is enough.
 
@@ -79,7 +79,7 @@ These hold everywhere, whether or not you read a guide:
 - **Pre-Bronze (Frontier).** No base-tier Frontier recipe contains Bronze, Cast Iron, Steel, Blazesteel or a Thermal Mechanism; only their Compressed versions do (Bronze-graded, Thermal-gated). Andesite machines need the Andesite Mechanism, Brass ones Create's Precision Mechanism. Galvanized Iron comes only from the Galvanizing Vat, whose Molten Zinc bath is fill-only. See `guide/systems/frontier.md`.
 - **Hand-copied numbers.** JEI info pages and lang text quote numbers from the code (yields, speeds, odds, capacities). When you change a number, update the lang text and the guide too.
 - **Sable.** A check that mixes a block position with a global one (players, entities, distances) goes through `SableCompat`. When adding or changing a mixin, also run with `-Pwith_sable=true` and make the target class load. See `guide/systems/sable.md`.
-- **Assets.** After adding blocks, items or recipes run `python3 tools/check_assets.py` and `python3 tools/check_gated_tags.py`. The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem.
+- **Assets.** After adding blocks, items, recipes, lang or mixins run `python3 tools/check_all.py --fast` (every safety script, ~10 s: assets, JSON, recipes, registry and mixin targets, tags, lang, gates, guide, textures); before merging also plain `python3 tools/check_all.py` (adds the generator rerun) and `check_log.py` after a client run. Details and the single-script list: `guide/testing.md`. The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem.
 - **Game tests.** Temporary only; rules in `guide/testing.md`.
 
 ## Data / assets
