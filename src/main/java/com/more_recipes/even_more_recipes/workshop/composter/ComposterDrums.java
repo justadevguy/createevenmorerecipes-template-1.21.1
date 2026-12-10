@@ -11,6 +11,9 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Mach
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.world.item.BlockItem;
@@ -99,8 +102,12 @@ public final class ComposterDrums {
             PEAT_ITEM.toStack(), DRIED_PEAT_ITEM.toStack());
     }
 
-    /** True if the block under {@code pos} is Composted Soil: what Bulk Growing counts as one Fan Extension tier more. */
+    /** Tag of the growth soils (Composted Soil, and Nature's Loam). */
+    public static final TagKey<Block> GROWTH_SOILS = TagKey.create(Registries.BLOCK,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "growth_soils"));
+
+    /** True if the block under {@code pos} is a growth soil (Composted Soil, Loam): what Bulk Growing counts as one Fan Extension tier more. */
     public static boolean isOverCompostedSoil(BlockGetter level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(COMPOSTED_SOIL.get());
+        return level.getBlockState(pos.below()).is(GROWTH_SOILS);
     }
 }

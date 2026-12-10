@@ -1,0 +1,101 @@
+# Nature update (spec, v1.0.44)
+
+Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stage 1 built (see "As built"), later stages planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
+
+## Already built elsewhere (do NOT duplicate; found when stage 1 started, 2026-12-09)
+
+The first plan listed machines the mod already has. Reuse them; Nature only adds what is missing.
+
+| Planned | Already exists | Where |
+| :--- | :--- | :--- |
+| Compost Press, Humus, Peat | Composter Drum (+ Compressed), Rich Compost, Composted Soil, Peat, Dried Peat | `workshop.md` 99-104 |
+| Crop Sprinkler | Irrigation Sprinkler (water / Liquid Fertilizer), Sprinkler + Steel Sprinkler | `frontier.md` FR9, `infrastructure.md` |
+| Nutrient Slurry fluid | Liquid Fertilizer (Mixer: Bone Meal or Rich Compost + water) | `frontier.md` FR9 |
+| Resin Tap (Sap, Rubber) | Tree Tap (Pine Resin, Latex, Tree Sap), Rubber, Vulcanizer | `fluid-expansion.md` B1 |
+| Tannery / Bark | Debarker, Bark Mulch, Tanning Vat | `frontier.md` FR3 |
+| Charcoal Kiln | Pyrolysis Retort, Coke Oven | `fluid-expansion.md`, `workshop.md` |
+| Greenhouse Glass + Greenhouse fan segment | Greenhouse Controller (Quartz), Verdant Quartz fan booster, Bulk Growing of any Bone Meal block | `quartz.md` 250-256, `fan.md` |
+| Honey Extractor, Apiary Frames, Honey | Honey Extractor, Apiary Frame, Hive Sweetening | `workshop.md` 74-79 |
+| Fertilizer source | Ammonium Nitrate prills (Prilling Tower), Wood Ash, Sulfuric Acid, Ammonia | `fluid-expansion.md` |
+| Tree felling | Create Saw / Steel Saw (tree felling) | `kinetic.md` |
+
+Dropped from scope: Compost Press, Crop Sprinkler, Nutrient Slurry, Resin Tap, Tannery, Charcoal Kiln, Greenhouse Glass, Greenhouse fan segment. Changed: Apiary becomes the multiblock that uses Apiary Frames; Tree Feller becomes a Tree Planter (replanting) only; the "Fertile" buff channel is built in stage 2 with the farming machines (a channel with no machine that uses it would be inert).
+
+## Rules
+
+- Tiered like other updates: base tier Andesite/Brass (Create's Andesite / Precision Mechanism), Compressed versions Bronze-graded and Thermal-gated (`guide/systems/thermal.md`). Use the `createevenmorerecipes:gated/<form>/<metal>` tags, never `c:` tags.
+- **No infinite yield**: a Compressed Harvester or Planter multiplies speed and area, never yield per crop. Crop Genetics raises yield only up to a fixed cap (to decide, stage 5), and mutations never create items out of nothing.
+- Nothing here gives metal (Resin, Bark, Honey and the rest stay metal-free). Fertilizers must not become inputs to the ore line. Sifting rules in `ore-refining.md` are unchanged.
+- New fluids go through Fluid Expansion's registration and corrosion/viscosity tables (`fluid-expansion.md`). Ethanol and Biodiesel are added last, after Oil Works has merged (`oilworks.md`).
+- Hand-copied numbers (yields, speeds, odds, capacities) go in both lang/JEI text and here.
+- Generated files: before adding any recipe/asset dir check `guide/generated-files.md`; prefer a `tools/nature/` generator for bulk recipes and assets.
+
+## Farming
+
+- **Crop Harvester / Crop Planter** (base, Compressed): area set with a wrench, output to belt/inventory/Packager.
+- **Greenhouse Glass** multiblock: sky light, water and an optional Grow Lamp speed up crops.
+- **Crop Sprinkler**: water plus fertilizer slurry hydrates and speeds nearby crops.
+- **Tree Feller / Tree Planter**: replants, drops logs to belts or a Packager.
+- **Mushroom Cellar**, **Kelp Tank**, **Cane / Bamboo Cutter**.
+- **Irrigation Pump**: windmill-powered, supplies water to field channels.
+
+## Soil and fertilizer
+
+- **Compost Press**: Compost, Humus, Bone Meal blends.
+- Fertilizer tiers: Basic, Nitrate, Phosphate, Guano (different boosts).
+- **Fertilizer Spreader** (deployer-style); the Sprinkler also accepts fertilizer.
+- **Nutrient Slurry** fluid; Maintenance buff channel "Fertile" (`maintenance.md`).
+- Soil blocks: Loam, Peat, Humus, each with a crop modifier.
+
+## Timber and plant materials
+
+- **Sawmill**: planks, Sawdust, Bark. Sawdust feeds the Charcoal Kiln and Compost Press.
+- **Resin Tap**: Sap, then Rubber or a PVC precursor (Fluid Expansion PVC tier).
+- **Charcoal Kiln**.
+- Plant Fibre to Rope, Paper, Bioplastic.
+- **Ethanol / Biodiesel** (fermentation, pressing), cheaper and lower-grade fuels for Oil Works fuel blending.
+
+## Animals and bees
+
+- **Apiary** with Bee Frames (Honey, Wax, Royal Jelly, tiers).
+- **Animal Pen** controller with modules: Feeder, Milker, Shearer, Egg Collector, Breeder.
+- **Tannery** (leather).
+- Honey and Milk as pipeable fluids.
+
+## Crop Genetics (extra)
+
+- **Seed Sorter** and **Cross-breeder**: combine seeds, small mutation chance, small chance of a bad mutation. Yield bonus is capped (number TBD).
+
+## Fan
+
+- **Greenhouse fan segment**: Bulk Growing extended to crops, boosted by a Verdant Quartz booster (`fan.md`, "Bulk Growing"). Needs an `AirCurrent` hook; main agent writes it. Sable: positions mixed with entities go through `SableCompat`.
+
+## Decor, Ponder, advancements, Display Sources
+
+- Scarecrow, Bird Bath, Beehive decor.
+- Ponder scenes for Harvester/Planter, Greenhouse, Apiary, Cross-breeder.
+- Advancement tree `nature/root`.
+- Display Sources for crop and bee stats (registered by hand in `commonSetup`).
+
+## Integration
+
+- Fan: Greenhouse segment (above). Fluid Expansion / Oil Works: Nutrient Slurry, Plant Oil, Ethanol, Biodiesel, Honey, Milk. Maintenance: "Fertile" channel. JEI: own categories via `CreateRecipeCategory.Builder`, info pages per machine. Update CLAUDE.md's guide list and Rules when built.
+
+## Stages and agents
+
+1. **Foundation**: holder, Compost Press, fertilizers, soil blocks, fluids, Fertile channel, gated tags.
+2. **Farming**: Harvester/Planter, Greenhouse Glass, Sprinkler, Irrigation Pump, Tree Feller/Planter, Cellar/Tank/Cutter.
+3. **Timber**: Sawmill, Resin Tap, Kiln, Fibre, Bioplastic (Ethanol/Biodiesel last).
+4. **Animals and bees**: Apiary, Animal Pen modules, Tannery.
+5. **Genetics and fan**: Sorter, Cross-breeder, Greenhouse fan segment (main agent, mixin).
+6. **Polish**: JEI, Ponder, advancements, Display Sources, decor, lang, guide, client-log check.
+
+Agents (CLAUDE.md rules): main agent keeps mixins, balance and cross-system work; one `haiku` agent for bulk asset JSON per stage; `sonnet` agents for independent Java chunks (BEs, renderers, Flywheel visuals, JEI, Ponder). Each stage: `./gradlew compileJava`, `python3 tools/check_assets.py`, `python3 tools/check_gated_tags.py`, client-log grep (`guide/testing.md`).
+
+## As built (per stage)
+
+**Stage 1 Foundation** (package `nature/`, holder `Nature`, generator `tools/nature/gen_nature_foundation.py`):
+- Fertilizers (`FertilizerItem`, `useOn` + Dispenser behaviour registered in `Nature.commonSetup`, so Deployers work): apply Bone Meal N times in a row, stopping when the plant is finished. Rich Compost is 2. **Basic Fertilizer 3** (crafting: Rich Compost + Wood Ash -> 2), **Nitrate Fertilizer 4** (crafting: Ammonium Nitrate + Rich Compost -> 2), **Phosphate Fertilizer 5** (Mechanical Mixer: 4 Bone Meal + 250 mB Sulfuric Acid -> 4), **Guano 6** (Composter Drum: 2 Bone Meal + Phantom Membrane + Rotten Flesh -> 2, 120 ticks). Recipes in `recipe/crafting/nature/`, `recipe/mixing/nature/`, `recipe/drum_composting/guano.json`.
+- **Loam**: a plain block (copy of Dirt), in `#minecraft:dirt`, `#minecraft:bamboo_plantable_on`, `mineable/shovel`, and in the new block tag `createevenmorerecipes:growth_soils` (with Composted Soil). Crafting: 2 Composted Soil + Sand + Clay Ball -> 3. A hoe turns it into farmland (`BlockEvent.BlockToolModificationEvent` in `Nature`).
+- Only hook outside the package: `ComposterDrums.isOverCompostedSoil` now tests `#createevenmorerecipes:growth_soils` (Composted Soil and Loam give the same Bulk Growing bonus, `workshop.md` 103).
+- Not done yet (deliberately): JEI info pages and advancements (stage 6), Fertile buff channel (stage 2), Fertilizer Spreader (stage 2). Verified: `compileJava`, `check_assets.py`, `check_gated_tags.py`; no client run yet.

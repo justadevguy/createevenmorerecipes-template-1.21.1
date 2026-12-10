@@ -1,0 +1,100 @@
+package com.more_recipes.even_more_recipes.nature;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * The Nature update: farming, soil, timber and plant materials, animals and bees (guide: {@code guide/systems/nature.md}).
+ * This holder owns the Foundation stage (fertilizers and Loam); each later sub-system gets its own sub-holder hooked in
+ * with ONE line in each method below.
+ */
+public final class Nature {
+
+    /** Bone Meal applications per item: Rich Compost (Workshop) is 2. */
+    public static final int BASIC_STEPS = 3, NITRATE_STEPS = 4, PHOSPHATE_STEPS = 5, GUANO_STEPS = 6;
+
+    public static final DeferredItem<FertilizerItem> BASIC_FERTILIZER = fertilizer("basic_fertilizer", BASIC_STEPS);
+    public static final DeferredItem<FertilizerItem> NITRATE_FERTILIZER = fertilizer("nitrate_fertilizer", NITRATE_STEPS);
+    public static final DeferredItem<FertilizerItem> PHOSPHATE_FERTILIZER = fertilizer("phosphate_fertilizer", PHOSPHATE_STEPS);
+    public static final DeferredItem<FertilizerItem> GUANO = fertilizer("guano", GUANO_STEPS);
+
+    /**
+     * Composted Soil's richer cousin: a growth soil like it (tag {@code createevenmorerecipes:growth_soils}), that a hoe
+     * turns into ordinary farmland.
+     */
+    public static final DeferredBlock<Block> LOAM = CreateEvenMoreRecipes.BLOCKS.registerSimpleBlock(
+        "loam", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredItem<BlockItem> LOAM_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(LOAM);
+
+    private Nature() {}
+
+    private static DeferredItem<FertilizerItem> fertilizer(String id, int steps) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id, props -> new FertilizerItem(props, steps), new Item.Properties());
+    }
+
+    /** Called from the mod constructor: loading the holders adds their blocks, items and block entities. */
+    public static void init() {}
+
+    /** Called from the mod constructor: our own registers and event listeners. */
+    public static void register(IEventBus modEventBus) {
+        NeoForge.EVENT_BUS.addListener(Nature::onToolModification);
+    }
+
+    /** Common setup, inside {@code enqueueWork}: dispenser behaviours, stress values, Display Sources, ... */
+    public static void commonSetup() {
+        for (DeferredItem<FertilizerItem> item : fertilizers()) {
+            int steps = item.get().steps();
+            DispenserBlock.registerBehavior(item.get(), new OptionalDispenseItemBehavior() {
+                @Override
+                protected ItemStack execute(BlockSource source, ItemStack stack) {
+                    Level level = source.level();
+                    BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+                    setSuccess(FertilizerItem.applyAt(level, target, stack, steps, null));
+                    return stack;
+                }
+            });
+        }
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {}
+
+    public static List<DeferredItem<FertilizerItem>> fertilizers() {
+        return List.of(BASIC_FERTILIZER, NITRATE_FERTILIZER, PHOSPHATE_FERTILIZER, GUANO);
+    }
+
+    /** Creative tab entries (Create's base tab), in order. */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        items.add(LOAM_ITEM.toStack());
+        fertilizers().forEach(item -> items.add(item.toStack()));
+        return items;
+    }
+
+    /** A hoe turns Loam into farmland. */
+    private static void onToolModification(BlockEvent.BlockToolModificationEvent event) {
+        if (event.getItemAbility() == ItemAbilities.HOE_TILL && event.getState().is(LOAM.get()))
+            event.setFinalState(Blocks.FARMLAND.defaultBlockState());
+    }
+}
