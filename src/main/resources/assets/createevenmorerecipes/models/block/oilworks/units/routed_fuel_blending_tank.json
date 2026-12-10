@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank_top",
+    "bottom": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank_top",
+    "side": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank_side",
+    "particle": "createevenmorerecipes:block/oilworks/units/routed_fuel_blending_tank_side"
+  }
+}

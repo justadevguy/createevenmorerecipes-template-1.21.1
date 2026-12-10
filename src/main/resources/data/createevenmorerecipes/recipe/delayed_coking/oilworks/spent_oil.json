@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:delayed_coking",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:spent_oil",
+      "amount": 4000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:petroleum_coke",
+      "count": 2
+    }
+  ],
+  "processing_time": 600
+}

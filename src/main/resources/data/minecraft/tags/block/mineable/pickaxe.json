@@ -1079,6 +1079,24 @@
     "createevenmorerecipes:asphalt_shingles_stairs",
     "createevenmorerecipes:road_marking_white",
     "createevenmorerecipes:road_marking_yellow",
-    "createevenmorerecipes:tyre_stack"
+    "createevenmorerecipes:tyre_stack",
+    "createevenmorerecipes:fluid_catalytic_cracker",
+    "createevenmorerecipes:compressed_fluid_catalytic_cracker",
+    "createevenmorerecipes:parallel_fluid_catalytic_cracker",
+    "createevenmorerecipes:routed_fluid_catalytic_cracker",
+    "createevenmorerecipes:delayed_coker",
+    "createevenmorerecipes:compressed_delayed_coker",
+    "createevenmorerecipes:desalter",
+    "createevenmorerecipes:compressed_desalter",
+    "createevenmorerecipes:amine_treater",
+    "createevenmorerecipes:compressed_amine_treater",
+    "createevenmorerecipes:fuel_blending_tank",
+    "createevenmorerecipes:compressed_fuel_blending_tank",
+    "createevenmorerecipes:parallel_fuel_blending_tank",
+    "createevenmorerecipes:routed_fuel_blending_tank",
+    "createevenmorerecipes:parallel_fluid_catalytic_cracker_lane",
+    "createevenmorerecipes:routed_fluid_catalytic_cracker_lane",
+    "createevenmorerecipes:parallel_fuel_blending_tank_lane",
+    "createevenmorerecipes:routed_fuel_blending_tank_lane"
   ]
 }

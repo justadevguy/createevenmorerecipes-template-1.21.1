@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:fuel_blending_tank"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:parallel_fuel_blending_tank",
+    "count": 1
+  }
+}

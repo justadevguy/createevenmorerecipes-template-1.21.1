@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:amine_treating",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:rich_amine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lean_amine",
+      "amount": 480
+    },
+    {
+      "id": "createevenmorerecipes:hydrogen_sulfide",
+      "amount": 80
+    }
+  ],
+  "processing_time": 200
+}

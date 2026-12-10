@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/oilworks/units/compressed_fuel_blending_tank"
+    }
+  }
+}

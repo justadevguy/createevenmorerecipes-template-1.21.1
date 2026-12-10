@@ -51,6 +51,11 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
         return core;
     }
 
+    /** Progress per tick (1 = the recipe time in ticks); a Compressed machine runs faster. */
+    protected float rate() {
+        return 1f;
+    }
+
     /** Multiplier of the item results of one run (the Prilling Tower's height). */
     protected int itemScale() {
         return 1;
@@ -121,7 +126,7 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
                 }
             }
         }
-        core.tick(level, 1f, heat, itemScale(), forcedState());
+        core.tick(level, rate(), heat, itemScale(), forcedState());
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;
             sendData();

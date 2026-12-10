@@ -8,5 +8,6 @@ public final class OilWorksClient {
 
     public static void init(IEventBus modEventBus) {
         // one line per stage: XxxClient.init(modEventBus);
+        OilUnitsClient.init(modEventBus); // S1
     }
 }

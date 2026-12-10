@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parallel_fuel_blending_tank"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_node"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:routed_fuel_blending_tank",
+    "count": 1
+  }
+}

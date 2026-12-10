@@ -59,6 +59,11 @@ LANES = (
     "routed_acid_etcher_lane",
     "parallel_solvent_extractor_lane",
     "routed_solvent_extractor_lane",
+    # Oil Works S1
+    "parallel_fluid_catalytic_cracker_lane",
+    "routed_fluid_catalytic_cracker_lane",
+    "parallel_fuel_blending_tank_lane",
+    "routed_fuel_blending_tank_lane",
 )
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (
