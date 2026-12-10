@@ -25,7 +25,8 @@ from _check_common import ROOT, TOOLS, Ctx
 
 # (name, kind): "module" = tools/check_<name>.py with run(ctx); "script" = a standalone older script.
 CHECKS = [
-    ("assets", "script"), ("gated_tags", "script"), ("json", "module"), ("recipes", "module"), ("registry", "module"),
+    ("assets", "script"), ("gated_tags", "script"), ("json", "module"), ("recipes", "module"), ("limits", "module"),
+    ("registry", "module"),
     ("tags", "module"), ("lang", "module"), ("gates", "module"), ("guide", "module"), ("textures", "module"),
     ("generated", "module"), ("log", "module"),
 ]
