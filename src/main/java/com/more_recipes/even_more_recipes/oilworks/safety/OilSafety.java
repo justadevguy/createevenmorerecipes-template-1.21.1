@@ -69,7 +69,8 @@ public final class OilSafety {
             deposit(level, BlockPos.containing(area.getCenter()), fluid, 400);
         };
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
-            if (fluid.isGas() && fluid.has(ExpansionFluid.Flag.FLAMMABLE))
+            // toxic gases already have a handler (FluidMechanics), which also calls deposit
+            if (fluid.isGas() && fluid.has(ExpansionFluid.Flag.FLAMMABLE) && !fluid.has(ExpansionFluid.Flag.TOXIC))
                 OpenPipeEffectHandler.REGISTRY.register(fluid.source().get(), flammable);
         }
     }
