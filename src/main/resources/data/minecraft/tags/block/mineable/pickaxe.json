@@ -1165,6 +1165,10 @@
     "createevenmorerecipes:compressed_milker",
     "createevenmorerecipes:compressed_shearer",
     "createevenmorerecipes:compressed_egg_collector",
-    "createevenmorerecipes:compressed_apiary"
+    "createevenmorerecipes:compressed_apiary",
+    "createevenmorerecipes:seed_sorter",
+    "createevenmorerecipes:compressed_seed_sorter",
+    "createevenmorerecipes:cross_breeder",
+    "createevenmorerecipes:compressed_cross_breeder"
   ]
 }

@@ -60,11 +60,13 @@ public final class Nature {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.init();
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.init();
         com.more_recipes.even_more_recipes.nature.timber.Sawmills.init();
+        com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.init();
         NatureMaterials.init();
     }
 
     /** Called from the mod constructor: our own registers and event listeners. */
     public static void register(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.nature.genetics.Genetics.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(Nature::onToolModification);
     }
 
@@ -79,6 +81,7 @@ public final class Nature {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.commonSetup();
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.commonSetup();
         com.more_recipes.even_more_recipes.nature.timber.Sawmills.commonSetup();
+        com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.commonSetup();
         for (DeferredItem<FertilizerItem> item : fertilizers()) {
             int steps = item.get().steps();
             DispenserBlock.registerBehavior(item.get(), new OptionalDispenseItemBehavior() {
@@ -97,6 +100,7 @@ public final class Nature {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.registerCapabilities(event);
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.registerCapabilities(event);
         com.more_recipes.even_more_recipes.nature.timber.Sawmills.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.registerCapabilities(event);
     }
 
     public static List<DeferredItem<FertilizerItem>> fertilizers() {
@@ -109,6 +113,7 @@ public final class Nature {
         items.addAll(com.more_recipes.even_more_recipes.nature.farm.CropMachines.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.nature.timber.Sawmills.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.tabItems());
         items.addAll(NatureMaterials.tabItems());
         items.add(LOAM_ITEM.toStack());
         fertilizers().forEach(item -> items.add(item.toStack()));

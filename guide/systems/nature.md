@@ -1,6 +1,6 @@
 # Nature update (spec, v1.0.44)
 
-Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stages 1-4 built (see "As built"), stages 5-6 planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
+Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stages 1-5 built (see "As built"), stage 6 planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
 
 ## Already built elsewhere (do NOT duplicate; found when stage 1 started, 2026-12-09)
 
@@ -61,11 +61,11 @@ Revised after the overlap audit: the Honey Extractor, Apiary Frames and Hive Swe
 
 ## Crop Genetics (extra)
 
-- **Seed Sorter** and **Cross-breeder**: combine seeds, small mutation chance, small chance of a bad mutation. Yield bonus is capped (number TBD).
+Seeds carry a **vigor** (1 to 5). The **Seed Sorter** finds vigor 1 seeds in a pile; the **Cross-breeder** raises it. A Crop Planter records the vigor of what it plants; a Crop Harvester gives +25% of each non-seed drop per vigor point. Details and numbers in "As built" (stage 5).
 
 ## Fan
 
-- **Greenhouse fan segment**: Bulk Growing extended to crops, boosted by a Verdant Quartz booster (`fan.md`, "Bulk Growing"). Needs an `AirCurrent` hook; main agent writes it. Sable: positions mixed with entities go through `SableCompat`.
+Dropped: the Greenhouse fan segment (Bulk Growing already grows any Bone Meal block, the Greenhouse Controller and the Verdant booster exist). No mixin was needed for the whole update.
 
 ## Decor, Ponder, advancements, Display Sources
 
@@ -140,4 +140,11 @@ Agents (CLAUDE.md rules): main agent keeps mixins, balance and cross-system work
 - **Items** (`NatureMaterials`): `royal_jelly` (food: 6 hunger, Regeneration II for 10 s), `cheese` (food: 5 hunger). Cheese: `recipe/fermenting/cheese.json` (Fermenting Vat, 2400 ticks: 1000 mB milk + Salt -> 2 Cheese; written by `gen_nature_foundation.py`). The Fertile channel (stage 2) applies to these machines too.
 - Recipes: `NHN/SMS/ C ` with Wheat (Breeder), Bucket (Milker), Shears (Shearer), Egg (Egg Collector), Beehive (Apiary); Compressed `GMG/SXS/RSR` (Thermal-gated). `gen_nature_farm.py` writes all assets and recipes.
 - Verified with a temporary game test (deleted): two cows put in love with 2 of 4 wheat, two cows milked 500 mB and the cooldown held, drain works, a sheep sheared into the buffer, a chicken's egg collected, a hive with a bee fed (empty hive untouched, 1 Sugar used), the cheese recipe loads. Not looked at in a client. Found: NeoForge's milk fluid is `minecraft:milk`, not `neoforge:milk`.
+
+**Stage 5 Crop Genetics** (`nature/genetics/`, holder `GeneticsMachines`, rules in `Genetics`, `GeneticsBlock` / `GeneticsBlockEntity`; assets from `gen_nature_farm.py`):
+- **Vigor**: int data component `createevenmorerecipes:vigor` (1-5, absent = 0, synced), shown in the tooltip (`NatureClient.onTooltip`). A planted crop's vigor is chunk data (attachment `crop_vigor`: block position as a long -> vigor, `Genetics.vigorAt` / `setVigorAt`). **Crop Planter** records the vigor of the seed it plants (0 clears the entry); **Crop Harvester** reads it, adds `count x vigor x 25%` to every non-seed drop stack (the fraction rounded up by chance, `Genetics.boost`; at most x2.25), keeps the entry when it replants and clears it when the crop is removed. Hand-harvested crops give no bonus; a crop replanted by hand over a stale entry would keep it (not fixed).
+- **Seed Sorter** (+ Compressed; 4 input and 4 output slots): needs 8 RPM, progress `|rpm| / 16` per tick (Compressed x2), a cycle is 20 ticks; per cycle sorts 4 seeds (Compressed 16): a seed without vigor has a 10% chance to come out with vigor 1, every seed comes out, count never changes. Stalls when the output is full.
+- **Cross-breeder** (+ Compressed): slots 0 and 1 hold two seeds of the same item, slot 2 an optional Royal Jelly (only that fits); a cycle is 160 ticks at 16 RPM; consumes one of each parent (and the jelly) and makes **2** children, so seeds are never duplicated. Child vigor = the better parent's, 25% chance +1 and 10% chance -1 (cap 3); with Royal Jelly 60% chance +1, no loss, cap 5.
+- Item handler: slots 0-3 insert-only (seeds, jelly), 4-7 extract-only; never from below. Stress 4 SU/RPM (Compressed 32). Recipes: `NHN/SMS/ C ` with Wheat Seeds (Sorter) or Golden Carrot (Cross-breeder); Compressed `GMG/SXS/RSR`. Seeds are any `BlockItem` the Crop Planter plants (`CropPlanterBlockEntity.isSeed`: crops, stems, Nether Wart, Sweet Berries, so also Carrots and Potatoes).
+- Verified with a temporary game test (deleted): 64 seeds sorted keeping the count with a plausible number of vigor 1 seeds, 20 vigor-3 pairs gave 40 children with vigor <= 3, slot 2 takes only jelly, a Planter recorded vigor 4, the Harvester returned 2 wheat (1 + 4 x 25%) and kept vigor 4 after replanting. Not looked at in a client.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Nature update, stage 2: the six shaft-driven area machines (Crop Harvester, Crop Planter, Tree Planter, Cane Cutter,
-Fertilizer Spreader, Irrigation Pump) and their Compressed versions.
+"""Nature update, stage 2: the shaft-driven machines (Crop Harvester, Crop Planter, Tree Planter, Cane Cutter,
+Fertilizer Spreader, Irrigation Pump, Animal Breeder, Milker, Shearer, Egg Collector, Apiary, Seed Sorter, Cross-breeder) and their Compressed versions.
 
 Writes models/block/<id>/{block,spin,item}.json (spin = the spinning partial: blades / dibbler), blockstates, item models,
 loot tables, the Compressed casing/vessel textures and the four crafting recipes (recipe/crafting/nature/).
@@ -34,6 +34,8 @@ TEX = {
     "shearer": tex("stripped_oak_log", blade="minecraft:block/iron_block"),
     "egg_collector": tex("stripped_acacia_log", hopper="minecraft:block/hopper_outside", dibble="minecraft:block/yellow_wool"),
     "apiary": tex("stripped_mangrove_log", hopper="minecraft:block/hopper_outside", fin="minecraft:block/honeycomb_block"),
+    "seed_sorter": tex("stripped_jungle_log", hopper="minecraft:block/hopper_outside", paddle="minecraft:block/composter_compost"),
+    "cross_breeder": tex("stripped_cherry_log", hopper="minecraft:block/hopper_outside", fin="minecraft:block/pink_wool"),
     "irrigation_pump": tex("stripped_warped_stem", spout="minecraft:block/copper_block", fin="minecraft:block/blue_ice"),
 }
 
@@ -116,6 +118,8 @@ def main():
         "cane_cutter": ([], blades(), ("casing", "vessel"), ("axis", "axis_top", "blade")),
         "fertilizer_spreader": (hopper, flinger(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "paddle")),
         "irrigation_pump": (spout(), impeller(), ("casing", "vessel", "spout"), ("axis", "axis_top", "fin")),
+        "seed_sorter": (hopper, flinger(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "paddle")),
+        "cross_breeder": (hopper, impeller(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "fin")),
         "animal_breeder": (hopper, flinger(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "paddle")),
         "milker": (spout(), impeller(), ("casing", "vessel", "spout"), ("axis", "axis_top", "fin")),
         "shearer": ([], blades(), ("casing", "vessel"), ("axis", "axis_top", "blade")),
@@ -155,7 +159,8 @@ def main():
     centres = {"crop_harvester": "minecraft:iron_hoe", "crop_planter": "minecraft:hopper", "tree_planter": "#minecraft:saplings",
                "cane_cutter": "minecraft:shears", "fertilizer_spreader": "minecraft:bone_meal", "irrigation_pump": "create:mechanical_pump",
                "animal_breeder": "minecraft:wheat", "milker": "minecraft:bucket", "shearer": "minecraft:shears",
-               "egg_collector": "minecraft:egg", "apiary": "minecraft:beehive"}
+               "egg_collector": "minecraft:egg", "apiary": "minecraft:beehive",
+               "seed_sorter": "minecraft:wheat_seeds", "cross_breeder": "minecraft:golden_carrot"}
     recipes = {}
     for base, centre in centres.items():
         recipes[base] = shaped(["NHN", "SMS", " C "], {

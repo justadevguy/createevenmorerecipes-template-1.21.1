@@ -97,6 +97,10 @@ public class CropHarvesterBlockEntity extends CropAreaBlockEntity {
                     replant = true;
                 }
         }
+        int vigor = com.more_recipes.even_more_recipes.nature.genetics.Genetics.vigorAt(server, pos);
+        if (vigor > 0)
+            com.more_recipes.even_more_recipes.nature.genetics.Genetics.boost(drops, vigor, block.getCloneItemStack(server, pos, state).getItem(),
+                server.random);
         if (!canStore(drops))
             return false;
         for (ItemStack drop : drops)
@@ -109,8 +113,10 @@ public class CropHarvesterBlockEntity extends CropAreaBlockEntity {
                 fresh = fresh.setValue(CocoaBlock.FACING, state.getValue(CocoaBlock.FACING));
             server.setBlock(pos, fresh, 3);
         }
-        else
+        else {
+            com.more_recipes.even_more_recipes.nature.genetics.Genetics.setVigorAt(server, pos, 0);
             server.removeBlock(pos, false);
+        }
         return true;
     }
 

@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/cross_breeder/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_cross_breeder/vessel"
+  }
+}

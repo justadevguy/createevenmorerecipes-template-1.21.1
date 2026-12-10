@@ -112,6 +112,8 @@ public class CropPlanterBlockEntity extends CropAreaBlockEntity {
                 continue;
             }
             server.setBlock(pos, state, 3);
+            com.more_recipes.even_more_recipes.nature.genetics.Genetics.setVigorAt(server, pos,
+                com.more_recipes.even_more_recipes.nature.genetics.Genetics.vigorOf(inventory.getStackInSlot(slot)));
             inventory.extractItem(slot, 1, false);
             return true;
         }

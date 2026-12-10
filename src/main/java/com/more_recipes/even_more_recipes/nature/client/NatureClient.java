@@ -18,6 +18,8 @@ public final class NatureClient {
     static {
         for (String id : CropMachines.ids())
             SPINS.put(id, SpinningPartRenderer.partial(id + "/spin"));
+        for (var machine : com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.all())
+            SPINS.put(machine.block().getId().getPath(), SpinningPartRenderer.partial(machine.block().getId().getPath() + "/spin"));
         SPINS.put("sawmill", SpinningPartRenderer.partial("sawmill/spin"));
         SPINS.put("compressed_sawmill", SpinningPartRenderer.partial("compressed_sawmill/spin"));
         for (var bed : GrowingBeds.all())
@@ -29,6 +31,7 @@ public final class NatureClient {
     /** From the client mod constructor: partial models must exist before models load (the static fields above). */
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(NatureClient::registerRenderers);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NatureClient::onTooltip);
         modEventBus.addListener(NatureClient::registerVisuals);
     }
 
@@ -39,6 +42,8 @@ public final class NatureClient {
             SpinningPartRenderer.register(event, (net.minecraft.world.level.block.entity.BlockEntityType<com.simibubi.create.content.kinetics.base.KineticBlockEntity>) pair.compressed().type().get(),
                 SPINS.get(pair.compressed().block().getId().getPath()));
         }
+        for (var machine : com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.all())
+            SpinningPartRenderer.register(event, machine.type().get(), SPINS.get(machine.block().getId().getPath()));
         SpinningPartRenderer.register(event, com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL.type().get(), SPINS.get("sawmill"));
         SpinningPartRenderer.register(event, com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.type().get(), SPINS.get("compressed_sawmill"));
         for (var bed : GrowingBeds.all())
@@ -53,11 +58,21 @@ public final class NatureClient {
                 SpinningPartRenderer.visual((net.minecraft.world.level.block.entity.BlockEntityType<com.simibubi.create.content.kinetics.base.KineticBlockEntity>) pair.compressed().type().get(),
                     SPINS.get(pair.compressed().block().getId().getPath()));
             }
+            for (var machine : com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.all())
+                SpinningPartRenderer.visual(machine.type().get(), SPINS.get(machine.block().getId().getPath()));
             SpinningPartRenderer.visual(com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL.type().get(), SPINS.get("sawmill"));
             SpinningPartRenderer.visual(com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.type().get(), SPINS.get("compressed_sawmill"));
             for (var bed : GrowingBeds.all())
                 SpinningPartRenderer.visual(bed.type().get(), SPINS.get(bed.block().getId().getPath()));
         });
+    }
+
+    /** Seeds with vigor show it. */
+    private static void onTooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) {
+        int vigor = com.more_recipes.even_more_recipes.nature.genetics.Genetics.vigorOf(event.getItemStack());
+        if (vigor > 0)
+            event.getToolTip().add(net.minecraft.network.chat.Component.translatable("createevenmorerecipes.nature.genetics.vigor", vigor)
+                .withStyle(net.minecraft.ChatFormatting.GREEN));
     }
 
     private static java.util.List<CropMachines.Pair<?>> pairs() {
