@@ -1169,6 +1169,7 @@
     "createevenmorerecipes:seed_sorter",
     "createevenmorerecipes:compressed_seed_sorter",
     "createevenmorerecipes:cross_breeder",
-    "createevenmorerecipes:compressed_cross_breeder"
+    "createevenmorerecipes:compressed_cross_breeder",
+    "createevenmorerecipes:bird_bath"
   ]
 }

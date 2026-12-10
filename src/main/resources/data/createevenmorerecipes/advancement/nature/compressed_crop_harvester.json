@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_crop_harvester"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.compressed_crop_harvester.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.compressed_crop_harvester.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressed_crop_harvester": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_crop_harvester"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_crop_harvester"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/crop_planter"
+}

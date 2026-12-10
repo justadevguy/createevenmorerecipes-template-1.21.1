@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bioplastic_sheet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.bioplastic_sheet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.bioplastic_sheet.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bioplastic_sheet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bioplastic_sheet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bioplastic_sheet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/sawmill"
+}

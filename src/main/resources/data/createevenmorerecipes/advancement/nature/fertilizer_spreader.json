@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fertilizer_spreader"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.fertilizer_spreader.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.fertilizer_spreader.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fertilizer_spreader": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fertilizer_spreader"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fertilizer_spreader"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/crop_planter"
+}

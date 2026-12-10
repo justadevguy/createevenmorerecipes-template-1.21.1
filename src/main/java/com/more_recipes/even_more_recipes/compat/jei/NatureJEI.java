@@ -30,7 +30,9 @@ public final class NatureJEI {
     }
 
     /** Info pages (stage 6). */
-    static void registerRecipes(IRecipeRegistration registration) {}
+    static void registerRecipes(IRecipeRegistration registration) {
+        NatureInfo.register(registration);
+    }
 
     /** Nature machines as catalysts on Create's own pages (none). */
     static void registerCatalysts(IRecipeCatalystRegistration registration) {}

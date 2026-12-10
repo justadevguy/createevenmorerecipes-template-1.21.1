@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:egg_collector"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.egg_collector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.egg_collector.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "egg_collector": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:egg_collector"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "egg_collector"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/animal_breeder"
+}

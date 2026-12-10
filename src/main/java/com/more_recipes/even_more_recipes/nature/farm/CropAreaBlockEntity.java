@@ -76,6 +76,14 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
         return Mth.clamp(Mth.floor(2 + rpm / 32), 2, compressed ? compressedCap() : baseCap());
     }
 
+    /** Items stored in the nine slots (the Display Source reads this). */
+    public int storedItems() {
+        int count = 0;
+        for (int i = 0; i < inventory.getSlots(); i++)
+            count += inventory.getStackInSlot(i).getCount();
+        return count;
+    }
+
     /** Radius caps (base / Compressed); the Irrigation Pump reaches further. */
     protected int baseCap() {
         return BASE_CAP;

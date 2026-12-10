@@ -1,0 +1,108 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat_seeds"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.prize_crop.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.prize_crop.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wheat_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wheat_seeds",
+            "components": {
+              "createevenmorerecipes:vigor": 5
+            }
+          }
+        ]
+      }
+    },
+    "beetroot_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:beetroot_seeds",
+            "components": {
+              "createevenmorerecipes:vigor": 5
+            }
+          }
+        ]
+      }
+    },
+    "melon_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:melon_seeds",
+            "components": {
+              "createevenmorerecipes:vigor": 5
+            }
+          }
+        ]
+      }
+    },
+    "pumpkin_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:pumpkin_seeds",
+            "components": {
+              "createevenmorerecipes:vigor": 5
+            }
+          }
+        ]
+      }
+    },
+    "carrot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:carrot",
+            "components": {
+              "createevenmorerecipes:vigor": 5
+            }
+          }
+        ]
+      }
+    },
+    "potato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:potato",
+            "components": {
+              "createevenmorerecipes:vigor": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wheat_seeds",
+      "beetroot_seeds",
+      "melon_seeds",
+      "pumpkin_seeds",
+      "carrot",
+      "potato"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/cross_breeder"
+}

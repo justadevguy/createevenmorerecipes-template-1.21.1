@@ -48,6 +48,12 @@ public final class Nature {
         "loam", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.COLOR_BROWN));
     public static final DeferredItem<BlockItem> LOAM_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(LOAM);
 
+    public static final net.neoforged.neoforge.registries.DeferredRegister<com.simibubi.create.api.behaviour.display.DisplaySource> DISPLAY_SOURCES =
+        net.neoforged.neoforge.registries.DeferredRegister.create(com.simibubi.create.api.registry.CreateRegistries.DISPLAY_SOURCE,
+            CreateEvenMoreRecipes.MODID);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<com.simibubi.create.api.behaviour.display.DisplaySource, NatureDisplaySource> NATURE_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("nature_machine", NatureDisplaySource::new);
+
     private Nature() {}
 
     private static DeferredItem<FertilizerItem> fertilizer(String id, int steps) {
@@ -62,11 +68,13 @@ public final class Nature {
         com.more_recipes.even_more_recipes.nature.timber.Sawmills.init();
         com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.init();
         NatureMaterials.init();
+        NatureDecor.init();
     }
 
     /** Called from the mod constructor: our own registers and event listeners. */
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.nature.genetics.Genetics.register(modEventBus);
+        DISPLAY_SOURCES.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(Nature::onToolModification);
     }
 
@@ -82,6 +90,19 @@ public final class Nature {
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.commonSetup();
         com.more_recipes.even_more_recipes.nature.timber.Sawmills.commonSetup();
         com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.commonSetup();
+        // Display Links: the Sawmill and the beds are Workshop machines, the rest use the Nature source
+        var workshop = com.more_recipes.even_more_recipes.workshop.Workshop.MACHINE_DISPLAY_SOURCE.get();
+        for (var machine : java.util.List.of(com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL,
+            com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL))
+            com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(machine.block().get(), workshop);
+        for (var machine : com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.all())
+            com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(machine.block().get(), workshop);
+        for (String id : com.more_recipes.even_more_recipes.nature.farm.CropMachines.ids())
+            com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    CreateEvenMoreRecipes.MODID, id)), NATURE_DISPLAY_SOURCE.get());
+        for (var machine : com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.all())
+            com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(machine.block().get(), NATURE_DISPLAY_SOURCE.get());
         for (DeferredItem<FertilizerItem> item : fertilizers()) {
             int steps = item.get().steps();
             DispenserBlock.registerBehavior(item.get(), new OptionalDispenseItemBehavior() {
@@ -115,6 +136,7 @@ public final class Nature {
         items.addAll(com.more_recipes.even_more_recipes.nature.timber.Sawmills.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.nature.genetics.GeneticsMachines.tabItems());
         items.addAll(NatureMaterials.tabItems());
+        items.addAll(NatureDecor.tabItems());
         items.add(LOAM_ITEM.toStack());
         fertilizers().forEach(item -> items.add(item.toStack()));
         return items;

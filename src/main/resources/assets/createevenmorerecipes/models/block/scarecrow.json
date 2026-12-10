@@ -1,0 +1,428 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/stripped_oak_log",
+    "hay_side": "minecraft:block/hay_block_side",
+    "hay_top": "minecraft:block/hay_block_top",
+    "pumpkin": "minecraft:block/carved_pumpkin",
+    "pumpkin_side": "minecraft:block/pumpkin_side",
+    "pumpkin_top": "minecraft:block/pumpkin_top",
+    "particle": "minecraft:block/hay_block_side"
+  },
+  "elements": [
+    {
+      "name": "post",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            7,
+            4,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            7,
+            4,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            7,
+            4,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "arms",
+      "from": [
+        1,
+        9,
+        7.5
+      ],
+      "to": [
+        15,
+        10.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5.5,
+            15,
+            7
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            7
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            5.5,
+            15,
+            7
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            7
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            7.5,
+            15,
+            8.5
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            7.5,
+            15,
+            8.5
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "from": [
+        5,
+        3,
+        5
+      ],
+      "to": [
+        11,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            13
+          ],
+          "texture": "#hay_side"
+        },
+        "east": {
+          "uv": [
+            5,
+            6,
+            11,
+            13
+          ],
+          "texture": "#hay_side"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            13
+          ],
+          "texture": "#hay_side"
+        },
+        "west": {
+          "uv": [
+            5,
+            6,
+            11,
+            13
+          ],
+          "texture": "#hay_side"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#hay_top"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#hay_top"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "from": [
+        4.5,
+        11,
+        4.5
+      ],
+      "to": [
+        11.5,
+        18,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            -2,
+            11.5,
+            5
+          ],
+          "texture": "#pumpkin"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            -2,
+            11.5,
+            5
+          ],
+          "texture": "#pumpkin_side"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            -2,
+            11.5,
+            5
+          ],
+          "texture": "#pumpkin_side"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            -2,
+            11.5,
+            5
+          ],
+          "texture": "#pumpkin_side"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#pumpkin_top"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#pumpkin_top"
+        }
+      }
+    },
+    {
+      "name": "hand_w",
+      "from": [
+        0,
+        8,
+        7
+      ],
+      "to": [
+        2,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            5,
+            16,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            2,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "up": {
+          "uv": [
+            0,
+            7,
+            2,
+            9
+          ],
+          "texture": "#hay_top"
+        },
+        "down": {
+          "uv": [
+            0,
+            7,
+            2,
+            9
+          ],
+          "texture": "#hay_top"
+        }
+      }
+    },
+    {
+      "name": "hand_e",
+      "from": [
+        14,
+        8,
+        7
+      ],
+      "to": [
+        16,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5,
+            2,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "south": {
+          "uv": [
+            14,
+            5,
+            16,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#hay_side"
+        },
+        "up": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#hay_top"
+        },
+        "down": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#hay_top"
+        }
+      }
+    }
+  ]
+}

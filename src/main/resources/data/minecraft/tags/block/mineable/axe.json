@@ -77,6 +77,8 @@
     "createevenmorerecipes:titanium_spring_crate",
     "createevenmorerecipes:wooden_shaft",
     "createevenmorerecipes:wooden_cogwheel",
-    "createevenmorerecipes:particle_board"
+    "createevenmorerecipes:particle_board",
+    "createevenmorerecipes:bee_box",
+    "createevenmorerecipes:scarecrow"
   ]
 }

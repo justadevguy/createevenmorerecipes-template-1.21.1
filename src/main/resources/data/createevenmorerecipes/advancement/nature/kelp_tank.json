@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:kelp_tank"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.kelp_tank.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.kelp_tank.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kelp_tank": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:kelp_tank"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kelp_tank"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/root"
+}

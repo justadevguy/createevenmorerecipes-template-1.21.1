@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cane_cutter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.cane_cutter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.cane_cutter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cane_cutter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cane_cutter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cane_cutter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/crop_planter"
+}

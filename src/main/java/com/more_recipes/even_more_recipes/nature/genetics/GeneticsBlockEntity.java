@@ -77,6 +77,19 @@ public class GeneticsBlockEntity extends KineticBlockEntity {
         return outside;
     }
 
+    public int progressPercent() {
+        return (int) Math.min(100, progress * 100 / cycleTicks());
+    }
+
+    public int storedItems() {
+        int count = 0;
+        for (int i = 0; i < IN; i++)
+            count += input.getStackInSlot(i).getCount();
+        for (int i = 0; i < OUT; i++)
+            count += output.getStackInSlot(i).getCount();
+        return count;
+    }
+
     private int cycleTicks() {
         return breeder ? BREEDER_TICKS : SORTER_TICKS;
     }

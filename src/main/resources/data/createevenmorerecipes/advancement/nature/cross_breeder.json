@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cross_breeder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.cross_breeder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.cross_breeder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cross_breeder": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cross_breeder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cross_breeder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/seed_sorter"
+}

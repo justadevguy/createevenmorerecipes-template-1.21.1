@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:irrigation_pump"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.irrigation_pump.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.irrigation_pump.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "irrigation_pump": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:irrigation_pump"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "irrigation_pump"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/crop_planter"
+}
