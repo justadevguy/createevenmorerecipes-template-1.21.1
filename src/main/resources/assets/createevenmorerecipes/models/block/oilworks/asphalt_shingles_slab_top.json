@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/oilworks/asphalt_shingles",
+    "top": "createevenmorerecipes:block/oilworks/asphalt_shingles",
+    "side": "createevenmorerecipes:block/oilworks/asphalt_shingles"
+  }
+}

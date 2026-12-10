@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/asphalt",
+    "down": "createevenmorerecipes:block/asphalt",
+    "up": "createevenmorerecipes:block/oilworks/road_marking_white_top",
+    "north": "createevenmorerecipes:block/asphalt",
+    "south": "createevenmorerecipes:block/asphalt",
+    "east": "createevenmorerecipes:block/asphalt",
+    "west": "createevenmorerecipes:block/asphalt"
+  }
+}

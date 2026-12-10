@@ -42,7 +42,8 @@ public class ElectrolyzingCategory extends CreateRecipeCategory<ElectrolyzingRec
         addFluidSlot(builder, 8, 30, recipe.getFluidIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.CATALYST, 33, 30)
             .setBackground(getRenderedSlot(), -1, -1)
-            .addItemStack(ExpansionItems.COPPER_ELECTRODE.toStack())
+            .addItemStacks(java.util.List.of(ExpansionItems.COPPER_ELECTRODE.toStack(),
+                com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.GRAPHITE_ELECTRODE.toStack()))
             .addRichTooltipCallback((view, tooltip) -> {
                 tooltip.add(Component.translatable("createevenmorerecipes.jei.electrolyzing.electrode")
                     .withStyle(ChatFormatting.GOLD));

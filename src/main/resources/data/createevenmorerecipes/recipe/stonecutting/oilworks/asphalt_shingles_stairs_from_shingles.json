@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:asphalt_shingles"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:asphalt_shingles_stairs"
+  }
+}

@@ -281,11 +281,11 @@ public class VulcanizerBlockEntity extends SmartBlockEntity implements Compresse
             VulcanizingRecipe candidate = holder.value();
             if (!candidate.matches(inputInv, fluid))
                 continue;
-            if (candidate.heatSatisfied(heat)) {
-                found = candidate;
-                break;
-            }
-            if (found == null)
+            // The most specific recipe whose heat is met wins (Oil Works: Latex + Sulfur + Carbon Black beats Latex + Sulfur).
+            boolean heated = candidate.heatSatisfied(heat);
+            boolean foundHeated = found != null && found.heatSatisfied(heat);
+            if (found == null || (heated && !foundHeated)
+                || (heated == foundHeated && candidate.getIngredients().size() > found.getIngredients().size()))
                 found = candidate;
         }
         setRecipe(found);

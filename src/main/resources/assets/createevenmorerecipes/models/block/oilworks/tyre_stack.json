@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/oilworks/tyre_stack_top",
+    "side": "createevenmorerecipes:block/oilworks/tyre_stack_side"
+  }
+}

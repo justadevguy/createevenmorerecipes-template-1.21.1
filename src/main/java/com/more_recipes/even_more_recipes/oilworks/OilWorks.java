@@ -20,6 +20,7 @@ public final class OilWorks {
         // one line per stage sub-holder: Xxx.init();
         com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.init(); // O1
         com.more_recipes.even_more_recipes.oilworks.pig.PipelinePigs.init(); // O1
+        com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.init(); // ow-s4
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
@@ -40,6 +41,7 @@ public final class OilWorks {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.tabItems()); // O1
         items.addAll(com.more_recipes.even_more_recipes.oilworks.pig.PipelinePigs.tabItems()); // O1
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.tabItems()); // ow-s4
         return items;
     }
 }

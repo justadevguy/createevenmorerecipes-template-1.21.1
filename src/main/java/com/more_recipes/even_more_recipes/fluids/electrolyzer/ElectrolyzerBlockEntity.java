@@ -2,7 +2,6 @@ package com.more_recipes.even_more_recipes.fluids.electrolyzer;
 
 import java.util.List;
 
-import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
@@ -50,7 +49,7 @@ public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<Electrol
         return Electrolyzers.ELECTROLYZING;
     }
 
-    /** A recipe whose fluid is in the tank, and a Copper Electrode in the electrode slot. */
+    /** A recipe whose fluid is in the tank, and an electrode in the electrode slot. */
     @Override
     protected boolean matches(ElectrolyzingRecipe recipe) {
         return hasElectrode() && super.matches(recipe);
@@ -76,14 +75,23 @@ public class ElectrolyzerBlockEntity extends WorkshopMachineBlockEntity<Electrol
         return remainders;
     }
 
+    /** Items an electrode slot accepts: the Copper Electrode and (Oil Works) the Graphite Electrode. */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> ELECTRODES = net.minecraft.tags.TagKey.create(
+        net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+            com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.MODID, "electrolyzer_electrodes"));
+
+    public static boolean isElectrode(ItemStack stack) {
+        return stack.is(ELECTRODES);
+    }
+
     public boolean hasElectrode() {
-        return inputInv.getStackInSlot(0).is(ExpansionItems.COPPER_ELECTRODE.get());
+        return isElectrode(inputInv.getStackInSlot(0));
     }
 
     /** Only the electrode goes into the one input slot. */
     @Override
     protected boolean canInsert(int slot, ItemStack stack) {
-        return stack.is(ExpansionItems.COPPER_ELECTRODE.get());
+        return isElectrode(stack);
     }
 
     @Override

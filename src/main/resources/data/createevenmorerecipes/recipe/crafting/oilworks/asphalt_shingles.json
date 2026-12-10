@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TG",
+    "GT"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:tar_paper"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:asphalt_shingles"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/oilworks/road_marking_white"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/oilworks/road_marking_white",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/oilworks/road_marking_white",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/oilworks/road_marking_white",
+      "y": 270
+    }
+  }
+}

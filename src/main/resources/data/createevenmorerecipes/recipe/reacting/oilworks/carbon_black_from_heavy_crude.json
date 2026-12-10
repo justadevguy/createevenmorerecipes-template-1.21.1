@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "superheated",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:heavy_crude",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_black",
+      "count": 5
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 150
+    }
+  ]
+}
