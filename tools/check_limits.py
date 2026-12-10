@@ -13,13 +13,19 @@ its `extends` chain is followed; Create's own types (`create:mixing`, `create:pr
 (copied from Create 6.0.11's classes). Every entry of the `ingredients` / `results` lists counts once, whatever its `count`:
 fluid entries (a `fluid` / `fluid_tag`, or a `tag` with an `amount`) count as fluids, results with an `amount` as fluid results.
 
+Two more things are checked: the simple rules a class adds in its own `validate()` (`if (ingredients.size() != 1) errors.add(...)`:
+conditions built only from item / fluid ingredient and result counts, `.isEmpty()`, `.size() <op> N`, `!`, `&&`, `||` are
+evaluated, anything that reads other fields (`params`, `kind`, ...) is skipped), and every step of a `create:sequenced_assembly`
+recipe, against the limits of the step's own type.
+
 Errors:
+  limit-rule      a recipe that trips a simple `validate()` rule of its class (message shows the rule and the class's own text)
   limit-count     more item inputs / item outputs / fluid inputs / fluid outputs than the class allows
   limit-duration  a `processing_time` on a class that cannot specify a duration (Create rejects it)
   limit-heat      a `heat_requirement` other than "none" on a class that cannot require heat (Create rejects it)
 Warnings:
   limit-unmapped  an own recipe type whose class this check could not find or read (its recipes are not checked)
-ChemRecipe's limits come from its `Kind` enum rows. Not checked: extra rules a class adds in its own `validate()` (e.g. "exactly one fluid result"), and sequenced assembly.
+ChemRecipe's limits come from its `Kind` enum rows. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
 """
 
 import re
@@ -61,6 +67,50 @@ METHOD_RE = re.compile(r"(?:protected|public)\s+(?:int|boolean)\s+(%s)\s*\(\s*\)
 CLASS_RE = re.compile(r"\b(?:class|record)\s+(\w+)(?:<[^{]*?>)?(?:\s+extends\s+(\w+))?")
 
 
+def _balanced(text, start):
+    """Index just past the `)` that closes the `(` at text[start]."""
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "(":
+            depth += 1
+        elif text[i] == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return -1
+
+
+COUNT_NAMES = {"ingredients": "item_in", "getRollableResults()": "item_out", "results": "item_out",
+               "fluidIngredients": "fluid_in", "fluidResults": "fluid_out", "getFluidResults()": "fluid_out"}
+TERM_RE = re.compile(r"(ingredients|fluidIngredients|results|fluidResults|getRollableResults\(\)|getFluidResults\(\))"
+                     r"\s*\.\s*(isEmpty\(\)|size\(\))")
+
+
+def rules_of(text):
+    """[(java condition, python expression over item_in / item_out / fluid_in / fluid_out, error text)] for every
+    `if (cond) errors.add(...)` of the file's `validate()` whose condition only uses the four counts."""
+    start = text.find("List<String> validate()")
+    if start < 0:
+        return []
+    end = text.find("\n    }", start)
+    body = text[start:end if end > 0 else len(text)]
+    rules = []
+    for m in re.finditer(r"\bif\s*\(", body):
+        close = _balanced(body, m.end() - 1)
+        if close < 0 or not re.match(r"\s*(?:\{\s*)?errors\.add\(", body[close:]):
+            continue
+        cond = body[m.end():close - 1].strip()
+        expr = TERM_RE.sub(lambda t: "%s%s" % (COUNT_NAMES[t.group(1)], " == 0" if t.group(2) == "isEmpty()" else ""), cond)
+        expr = re.sub(r"!(?!=)", " not ", expr).replace("&&", " and ").replace("||", " or ")
+        # after the substitutions only the four names, numbers, comparison operators, and / or / not and parentheses may remain
+        leftover = re.sub(r"\b(item_in|item_out|fluid_in|fluid_out|and|or|not)\b|[0-9]+|[()<>=! +\-]", "", expr)
+        if leftover or "size()" in cond and ".size" in expr:
+            continue
+        msg = re.match(r"\s*(?:\{\s*)?errors\.add\(\s*\"([^\"]*)\"", body[close:])
+        rules.append((cond, expr, msg.group(1) if msg else ""))
+    return rules
+
+
 def _value(text, raw):
     raw = raw.strip()
     if raw in ("true", "false"):
@@ -72,14 +122,16 @@ def _value(text, raw):
 
 
 def parse_classes(java_files):
-    """{class name: (parent name or None, {method: value or None})} of the first class of every Java file."""
+    """{class name: (parent name or None, {method: value or None}, validate() rules)} of the first class of every Java file."""
     classes = {}
     for text in java_files.values():
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)       # comments say "class" too
+        text = re.sub(r"(?m)^\s*//.*$", "", text)
         m = CLASS_RE.search(text)
         if not m:
             continue
         overrides = {name: _value(text, raw) for name, raw in METHOD_RE.findall(text)}
-        classes[m.group(1)] = (m.group(2), overrides)
+        classes[m.group(1)] = (m.group(2), overrides, rules_of(text))
     return classes
 
 
@@ -89,7 +141,7 @@ def limits_of(classes, name, seen=()):
         return list(CREATE_BASES[name])
     if name not in classes or name in seen:
         return None
-    parent, overrides = classes[name]
+    parent, overrides, _rules = classes[name]
     if parent is None:
         return None
     inherited = limits_of(classes, parent, seen + (name,))
@@ -120,6 +172,14 @@ def index_java(java_text):
         literals.setdefault(m.group(1), []).append(m.end())
     enums = [(m.group(1), m.group(2)) for m in re.finditer(r"\b([A-Z][A-Z_0-9]+)\(\s*(\w+)(?:\.Serializer)?::new\s*\)", java_text)]
     return literals, enums
+
+
+def rules_for(classes, name, seen=()):
+    """The validate() rules of a class and its parents."""
+    if name not in classes or name in seen:
+        return []
+    parent, _overrides, rules = classes[name]
+    return list(rules) + (rules_for(classes, parent, seen + (name,)) if parent else [])
 
 
 def registered_class(java_text, index, classes, type_name):
@@ -157,30 +217,33 @@ def run(ctx):
     index = index_java(java)
     unmapped = {}
     resolved = {}
-    for path, data in ctx.recipes():
-        rtype = data.get("type") if isinstance(data, dict) else None
-        if not isinstance(rtype, str):
-            continue
-        if rtype in CREATE_LIMITS:
-            limits, who = list(CREATE_LIMITS[rtype]), rtype
-        elif own(rtype) is not None:
-            if rtype not in resolved:
-                if own(rtype) in kinds:
-                    resolved[rtype] = (list(kinds[own(rtype)]), "ChemRecipe.Kind")
-                else:
-                    cls, found = registered_class(java, index, classes, own(rtype))
-                    resolved[rtype] = (found, cls)
-            limits, cls = resolved[rtype]
-            if cls is None:
-                unmapped.setdefault(rtype, path)  # no class found for this type name
-                continue
-            if limits is None:
-                continue  # a class that is no processing recipe (special crafting recipes, ...)
-            who = "%s (%s)" % (cls, rtype)
-        else:
-            continue
-        max_in, max_out, max_fin, max_fout, can_time, can_heat = limits
 
+    def resolve(rtype, path):
+        """(limits, who, rules) of a recipe type, or None when it has no limits to check."""
+        if rtype in CREATE_LIMITS:
+            return list(CREATE_LIMITS[rtype]), rtype, []
+        if own(rtype) is None:
+            return None
+        if rtype not in resolved:
+            if own(rtype) in kinds:
+                resolved[rtype] = (list(kinds[own(rtype)]), "ChemRecipe.Kind", rules_for(classes, "ChemRecipe"))
+            else:
+                cls, found = registered_class(java, index, classes, own(rtype))
+                resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])
+        limits, cls, rules = resolved[rtype]
+        if cls is None:
+            unmapped.setdefault(rtype, path)  # no class found for this type name
+            return None
+        if limits is None:
+            return None  # a class that is no processing recipe (special crafting recipes, ...)
+        return limits, "%s (%s)" % (cls, rtype), rules
+
+    def check(path, data, rtype, where=""):
+        info = resolve(rtype, path)
+        if info is None:
+            return
+        limits, who, rules = info
+        max_in, max_out, max_fin, max_fout, can_time, can_heat = limits
         ingredients = data.get("ingredients") if isinstance(data.get("ingredients"), list) else []
         results = data.get("results") if isinstance(data.get("results"), list) else []
         fluid_in = sum(1 for i in ingredients if is_fluid_entry(i))
@@ -190,13 +253,32 @@ def run(ctx):
         for label, have, cap in (("item inputs", item_in, max_in), ("item outputs", item_out, max_out),
                                  ("fluid inputs", fluid_in, max_fin), ("fluid outputs", fluid_out, max_fout)):
             if cap is not None and have > cap:
-                ctx.error("limit-count", "%d %s, but %s allows %d (the game rejects the recipe at load)" % (have, label, who, cap),
-                          file=path)
+                ctx.error("limit-count", "%s%d %s, but %s allows %d (the game rejects the recipe at load)"
+                          % (where, have, label, who, cap), file=path)
         if isinstance(data.get("processing_time"), int) and data["processing_time"] > 0 and can_time is False:
-            ctx.error("limit-duration", "has processing_time, but %s cannot specify a duration" % who, file=path)
+            ctx.error("limit-duration", "%shas processing_time, but %s cannot specify a duration" % (where, who), file=path)
         heat = data.get("heat_requirement")
         if isinstance(heat, str) and heat != "none" and can_heat is False:
-            ctx.error("limit-heat", "has heat_requirement %r, but %s cannot require heat" % (heat, who), file=path)
+            ctx.error("limit-heat", "%shas heat_requirement %r, but %s cannot require heat" % (where, heat, who), file=path)
+        counts = {"item_in": item_in, "item_out": item_out, "fluid_in": fluid_in, "fluid_out": fluid_out}
+        for cond, expr, message in rules:
+            try:
+                tripped = bool(eval(expr, {"__builtins__": {}}, counts))  # expr only holds the four names, numbers and operators
+            except Exception:
+                continue
+            if tripped:
+                ctx.error("limit-rule", "%s%s rejects this recipe: `%s`%s" % (where, who, cond, " (\"%s\")" % message if message else ""),
+                          file=path)
+
+    for path, data in ctx.recipes():
+        rtype = data.get("type") if isinstance(data, dict) else None
+        if not isinstance(rtype, str):
+            continue
+        check(path, data, rtype)
+        if rtype == "create:sequenced_assembly" and isinstance(data.get("sequence"), list):
+            for i, step in enumerate(data["sequence"]):
+                if isinstance(step, dict) and isinstance(step.get("type"), str):
+                    check(path, step, step["type"], "sequence[%d] (%s): " % (i, step["type"]))
 
     for rtype, path in sorted(unmapped.items()):
         ctx.warn("limit-unmapped", "no recipe class found for %s (limits not checked)" % rtype, file=path, key=rtype)
