@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OOO",
+    "OOO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "createevenmorerecipes:titanium_offcuts"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_ballast",
+    "count": 1
+  }
+}

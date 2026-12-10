@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createevenmorerecipes:block/half_shaft",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/half_shaft",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "createevenmorerecipes:block/half_shaft",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/half_shaft"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/half_shaft",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/half_shaft",
+      "y": 270
+    }
+  }
+}

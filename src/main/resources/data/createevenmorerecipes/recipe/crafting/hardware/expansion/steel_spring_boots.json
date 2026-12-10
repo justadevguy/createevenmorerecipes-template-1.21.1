@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "S S",
+    "B B"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/springs/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_spring_boots",
+    "count": 1
+  }
+}

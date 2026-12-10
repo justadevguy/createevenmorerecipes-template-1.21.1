@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "P P"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    "F": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_grate_walkway",
+    "count": 4
+  }
+}

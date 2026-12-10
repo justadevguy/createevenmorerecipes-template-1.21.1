@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    " R ",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:red_alloy_wire"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:red_alloy_wire_post",
+    "count": 4
+  }
+}

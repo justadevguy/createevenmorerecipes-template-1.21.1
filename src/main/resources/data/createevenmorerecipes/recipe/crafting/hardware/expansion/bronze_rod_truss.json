@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "F F",
+    "RFR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "F": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_rod_truss",
+    "count": 4
+  }
+}

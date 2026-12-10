@@ -1,9 +1,11 @@
 package com.more_recipes.even_more_recipes.hardware.client;
 
 import com.more_recipes.even_more_recipes.hardware.coil.client.CoilWinderClient;
+import com.more_recipes.even_more_recipes.hardware.kinetic.client.HardwareKineticClient;
 import com.more_recipes.even_more_recipes.hardware.nailgun.client.NailGunClient;
 import com.more_recipes.even_more_recipes.hardware.upgrade.client.UpgradeClient;
 import com.more_recipes.even_more_recipes.hardware.storage.client.StorageClient;
+import com.more_recipes.even_more_recipes.hardware.wiring.client.HardwareWiringClient;
 
 import net.neoforged.bus.api.IEventBus;
 
@@ -18,6 +20,8 @@ public final class HardwareClient {
         UpgradeClient.init(modEventBus);
         NailGunClient.init(modEventBus);
         StorageClient.init(modEventBus);
+        HardwareKineticClient.init(modEventBus);
+        HardwareWiringClient.init(modEventBus);
         PartUsageTooltips.init(modEventBus);
     }
 }

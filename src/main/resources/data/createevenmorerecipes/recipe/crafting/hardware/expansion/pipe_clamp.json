@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "RPR",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pipe_clamp",
+    "count": 4
+  }
+}

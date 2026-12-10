@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:copper_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:gold_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:brass_offcuts"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rod"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:brazing_rod",
+    "count": 2
+  }
+}

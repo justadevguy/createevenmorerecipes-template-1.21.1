@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/cogwheel",
+  "textures": {
+    "0": "createevenmorerecipes:block/wooden_cogwheel_axis",
+    "3": "createevenmorerecipes:block/wooden_shaft_top",
+    "1_2": "createevenmorerecipes:block/wooden_cogwheel",
+    "particle": "createevenmorerecipes:block/wooden_cogwheel"
+  }
+}

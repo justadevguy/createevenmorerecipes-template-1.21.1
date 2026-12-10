@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "GBG",
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    "S": {
+      "tag": "c:springs/iron"
+    },
+    "G": {
+      "tag": "c:gears/brass"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_torsion_accumulator",
+    "count": 1
+  }
+}

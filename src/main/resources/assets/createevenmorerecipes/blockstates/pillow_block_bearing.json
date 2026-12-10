@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/pillow_block_bearing"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/pillow_block_bearing",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/pillow_block_bearing",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

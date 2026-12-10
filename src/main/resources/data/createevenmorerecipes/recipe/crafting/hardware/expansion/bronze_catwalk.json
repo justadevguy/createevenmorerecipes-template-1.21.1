@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "R R"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "F": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_catwalk",
+    "count": 4
+  }
+}

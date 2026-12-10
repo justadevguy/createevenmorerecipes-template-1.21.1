@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "S S",
+    "B B"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "tag": "c:springs/iron"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_spring_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/titanium_torsion_accumulator"
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/titanium_torsion_accumulator",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/titanium_torsion_accumulator",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/titanium_torsion_accumulator",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/titanium_torsion_accumulator",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/titanium_torsion_accumulator",
+        "x": 90
+      }
+    }
+  ]
+}

@@ -49,6 +49,15 @@ public final class HardwareJEI {
             })));
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->
             registration.addItemStackInfo(crystal, Component.translatable("createevenmorerecipes.info.hardware.upgrade.crystal")));
+        registration.addItemStackInfo(
+            com.more_recipes.even_more_recipes.hardware.tools.HardwareTools.tabItems(),
+            Component.translatable("createevenmorerecipes.info.hardware.tools"));
+        registration.addItemStackInfo(
+            com.more_recipes.even_more_recipes.hardware.wiring.HardwareWiring.tabItems(),
+            Component.translatable("createevenmorerecipes.info.hardware.wiring"));
+        registration.addItemStackInfo(
+            com.more_recipes.even_more_recipes.hardware.kinetic.HardwareKinetic.tabItems(),
+            Component.translatable("createevenmorerecipes.info.hardware.kinetic"));
     }
 
     /** Hardware machines as catalysts on Create's own pages. */

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "P P"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "F": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_grate_walkway",
+    "count": 4
+  }
+}

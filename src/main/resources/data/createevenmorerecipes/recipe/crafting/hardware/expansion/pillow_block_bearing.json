@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "FSF",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pillow_block_bearing",
+    "count": 2
+  }
+}

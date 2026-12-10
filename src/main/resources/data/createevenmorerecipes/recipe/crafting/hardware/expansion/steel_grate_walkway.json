@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "P P"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_grate_walkway",
+    "count": 4
+  }
+}

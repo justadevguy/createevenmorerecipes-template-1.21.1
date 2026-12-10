@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  R",
+    " PR",
+    "B  "
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:thermal_lance",
+    "count": 1
+  }
+}

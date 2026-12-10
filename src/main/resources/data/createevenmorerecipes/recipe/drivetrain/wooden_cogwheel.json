@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PSP",
+    " P "
+  ],
+  "key": {
+    "P": { "tag": "minecraft:planks" },
+    "S": { "item": "createevenmorerecipes:wooden_shaft" }
+  },
+  "result": {
+    "id": "createevenmorerecipes:wooden_cogwheel",
+    "count": 2
+  }
+}

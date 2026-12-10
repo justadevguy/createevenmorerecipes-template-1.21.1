@@ -5,9 +5,13 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.hardware.coil.CoilWinders;
+import com.more_recipes.even_more_recipes.hardware.kinetic.HardwareKinetic;
 import com.more_recipes.even_more_recipes.hardware.nailgun.NailGuns;
 import com.more_recipes.even_more_recipes.hardware.storage.HardwareStorage;
+import com.more_recipes.even_more_recipes.hardware.structural.HardwareStructural;
+import com.more_recipes.even_more_recipes.hardware.tools.HardwareTools;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgrades;
+import com.more_recipes.even_more_recipes.hardware.wiring.HardwareWiring;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -55,6 +59,10 @@ public final class Hardware {
         MachineUpgrades.init();
         NailGuns.init();
         HardwareStorage.init();
+        HardwareStructural.init();
+        HardwareKinetic.init();
+        HardwareWiring.init();
+        HardwareTools.init();
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.init();
     }
 
@@ -64,6 +72,10 @@ public final class Hardware {
         MachineUpgrades.register(modEventBus);
         NailGuns.register(modEventBus);
         HardwareStorage.register(modEventBus);
+        HardwareStructural.register(modEventBus);
+        HardwareKinetic.register(modEventBus);
+        HardwareWiring.register(modEventBus);
+        HardwareTools.register(modEventBus);
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.register(modEventBus);
     }
 
@@ -73,6 +85,10 @@ public final class Hardware {
         MachineUpgrades.commonSetup();
         NailGuns.commonSetup();
         HardwareStorage.commonSetup();
+        HardwareStructural.commonSetup();
+        HardwareKinetic.commonSetup();
+        HardwareWiring.commonSetup();
+        HardwareTools.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -80,6 +96,10 @@ public final class Hardware {
         MachineUpgrades.registerCapabilities(event);
         NailGuns.registerCapabilities(event);
         HardwareStorage.registerCapabilities(event);
+        HardwareStructural.registerCapabilities(event);
+        HardwareKinetic.registerCapabilities(event);
+        HardwareWiring.registerCapabilities(event);
+        HardwareTools.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -98,6 +118,10 @@ public final class Hardware {
         items.addAll(com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems());
         items.addAll(NailGuns.tabItems());
         items.addAll(HardwareStorage.tabItems());
+        items.addAll(HardwareStructural.tabItems());
+        items.addAll(HardwareKinetic.tabItems());
+        items.addAll(HardwareWiring.tabItems());
+        items.addAll(HardwareTools.tabItems());
         return items;
     }
 }

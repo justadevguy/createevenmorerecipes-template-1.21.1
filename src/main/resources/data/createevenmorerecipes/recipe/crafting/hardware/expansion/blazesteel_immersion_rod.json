@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    " R ",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_immersion_rod",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:fastener_maintenance_pack",
+    "count": 2
+  }
+}

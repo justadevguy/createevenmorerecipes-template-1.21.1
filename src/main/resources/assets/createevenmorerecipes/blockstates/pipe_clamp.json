@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/pipe_clamp"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/pipe_clamp",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/pipe_clamp",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

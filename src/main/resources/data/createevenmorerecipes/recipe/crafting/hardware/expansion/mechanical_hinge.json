@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NRN",
+    "P P",
+    "NRN"
+  ],
+  "key": {
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "R": {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:mechanical_hinge",
+    "count": 2
+  }
+}

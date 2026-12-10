@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "R R"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "F": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "R": {
+      "item": "createevenmorerecipes:iron_rod"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_catwalk",
+    "count": 4
+  }
+}

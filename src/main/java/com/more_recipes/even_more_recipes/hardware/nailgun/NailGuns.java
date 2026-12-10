@@ -255,7 +255,7 @@ public final class NailGuns {
                 n += s.getCount();
             }
         }
-        return n;
+        return n + com.more_recipes.even_more_recipes.hardware.tools.HardwareSatchelItem.countInSatchels(player, item);
     }
 
     private static void remove(Player player, Item item, int amount) {
@@ -268,6 +268,9 @@ public final class NailGuns {
                 s.shrink(t);
                 amount -= t;
             }
+        }
+        if (amount > 0) {
+            com.more_recipes.even_more_recipes.hardware.tools.HardwareSatchelItem.removeFromSatchels(player, item, amount);
         }
     }
 }

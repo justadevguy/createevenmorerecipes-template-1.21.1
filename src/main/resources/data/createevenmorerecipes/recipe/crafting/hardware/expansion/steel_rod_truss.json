@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "F F",
+    "RFR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_rod_truss",
+    "count": 4
+  }
+}

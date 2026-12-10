@@ -51,7 +51,12 @@ public final class HardwareRepairs {
     public static boolean isRepairMaterial(ItemStack tool, ItemStack material) {
         if (tool.isEmpty() || material.isEmpty())
             return false;
-        ResourceLocation repair = REPAIRS.get(BuiltInRegistries.ITEM.getKey(tool.getItem()));
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(tool.getItem());
+        if (material.is(com.more_recipes.even_more_recipes.hardware.tools.HardwareTools.BRAZING_ROD.get())
+                && REPAIRS.containsKey(key)) {
+            return true;
+        }
+        ResourceLocation repair = REPAIRS.get(key);
         return repair != null && repair.equals(BuiltInRegistries.ITEM.getKey(material.getItem()));
     }
 

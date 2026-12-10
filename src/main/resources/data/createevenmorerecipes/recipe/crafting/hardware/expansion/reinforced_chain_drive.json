@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "RCR",
+    " S "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "R": {
+      "item": "createevenmorerecipes:reinforced_chain"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:reinforced_chain_drive",
+    "count": 2
+  }
+}

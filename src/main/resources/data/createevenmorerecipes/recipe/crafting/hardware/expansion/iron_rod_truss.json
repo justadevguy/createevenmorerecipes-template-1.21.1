@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "F F",
+    "RFR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    "F": {
+      "item": "createevenmorerecipes:iron_nails"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_rod_truss",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "RFR",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    "R": {
+      "item": "createevenmorerecipes:iron_rod"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:shaft_collar",
+    "count": 4
+  }
+}

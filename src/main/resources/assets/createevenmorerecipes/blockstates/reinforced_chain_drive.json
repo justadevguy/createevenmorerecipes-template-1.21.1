@@ -1,0 +1,30 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/reinforced_chain_drive"
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/reinforced_chain_drive",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/reinforced_chain_drive",
+        "x": 90
+      }
+    }
+  ]
+}

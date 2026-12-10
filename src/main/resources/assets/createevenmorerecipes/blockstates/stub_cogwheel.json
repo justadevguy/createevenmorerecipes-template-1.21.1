@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/stub_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/stub_cogwheel"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/stub_cogwheel",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

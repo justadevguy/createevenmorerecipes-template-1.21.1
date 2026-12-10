@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "RPR"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:springs/iron"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:spring_bumper",
+    "count": 2
+  }
+}

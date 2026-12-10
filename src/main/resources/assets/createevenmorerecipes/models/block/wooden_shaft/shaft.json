@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/shaft",
+  "textures": {
+    "0": "createevenmorerecipes:block/wooden_shaft",
+    "1": "createevenmorerecipes:block/wooden_shaft_top",
+    "particle": "createevenmorerecipes:block/wooden_shaft"
+  }
+}

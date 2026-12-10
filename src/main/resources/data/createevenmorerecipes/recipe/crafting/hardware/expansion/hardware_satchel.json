@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LNL",
+    "RCR",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:hardware_satchel",
+    "count": 1
+  }
+}

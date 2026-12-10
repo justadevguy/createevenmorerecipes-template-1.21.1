@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "RCR",
+    " B "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:springs/iron"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "C": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:spring_chain_tensioner",
+    "count": 2
+  }
+}

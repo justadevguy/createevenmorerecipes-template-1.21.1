@@ -74,6 +74,8 @@
     "createevenmorerecipes:varnished_bamboo_slab",
     "createevenmorerecipes:titanium_bolt_keg",
     "createevenmorerecipes:titanium_gear_crate",
-    "createevenmorerecipes:titanium_spring_crate"
+    "createevenmorerecipes:titanium_spring_crate",
+    "createevenmorerecipes:wooden_shaft",
+    "createevenmorerecipes:wooden_cogwheel"
   ]
 }

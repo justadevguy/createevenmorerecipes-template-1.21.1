@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create:shaft"
+  },
+  "result": {
+    "id": "createevenmorerecipes:half_shaft",
+    "count": 2
+  }
+}

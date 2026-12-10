@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFR",
+    "F F",
+    "RFR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_rod_truss",
+    "count": 4
+  }
+}

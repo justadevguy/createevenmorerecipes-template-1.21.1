@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "R R"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_catwalk",
+    "count": 4
+  }
+}

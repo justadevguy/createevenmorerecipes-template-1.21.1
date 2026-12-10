@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "GBG",
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/springs/titanium"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/titanium"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "C": {
+      "item": "create:railway_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_torsion_accumulator",
+    "count": 1
+  }
+}

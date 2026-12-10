@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "GBG",
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/springs/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_torsion_accumulator",
+    "count": 1
+  }
+}

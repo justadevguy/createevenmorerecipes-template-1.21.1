@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    " R ",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:wire_post",
+    "count": 4
+  }
+}

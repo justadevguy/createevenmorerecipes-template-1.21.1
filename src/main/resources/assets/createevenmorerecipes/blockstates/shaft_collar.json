@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/shaft_collar"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/shaft_collar",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/shaft_collar",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

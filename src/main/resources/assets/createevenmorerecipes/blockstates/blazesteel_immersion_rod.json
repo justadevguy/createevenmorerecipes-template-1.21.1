@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/blazesteel_immersion_rod"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/blazesteel_immersion_rod",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/blazesteel_immersion_rod",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

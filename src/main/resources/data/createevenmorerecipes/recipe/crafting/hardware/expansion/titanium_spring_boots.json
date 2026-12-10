@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "S S",
+    "B B"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/springs/titanium"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ball_bearing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_spring_boots",
+    "count": 1
+  }
+}

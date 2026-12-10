@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BRB",
+    " W "
+  ],
+  "key": {
+    "G": {
+      "tag": "c:gears/brass"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:ratchet_dial",
+    "count": 2
+  }
+}

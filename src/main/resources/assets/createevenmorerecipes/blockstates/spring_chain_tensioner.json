@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/spring_chain_tensioner"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/spring_chain_tensioner",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/spring_chain_tensioner",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
