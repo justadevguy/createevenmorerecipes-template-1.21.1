@@ -1,0 +1,39 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "vacuum": true,
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fuel_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:asphalt_binder",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:lube_cut",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:paraffin_wax",
+      "chance": 0.25
+    }
+  ],
+  "levels": [
+    1,
+    2,
+    4
+  ],
+  "item_levels": [
+    3
+  ]
+}

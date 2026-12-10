@@ -62,7 +62,7 @@ public class DistillationDisplaySource extends DisplaySource {
         return switch (column.state()) {
             case RUNNING -> Component.translatable(KEY + "running", column.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
-            case NEEDS_HEAT -> Component.translatable(KEY + (column.needsCold() ? "needs_cold" : "needs_heat"));
+            case NEEDS_HEAT -> Component.translatable(KEY + (column.needsCold() ? "needs_cold" : column.needsVacuum() ? "needs_vacuum" : "needs_heat"));
             case IDLE -> Component.translatable(KEY + "idle");
         };
     }

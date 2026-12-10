@@ -42,6 +42,8 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
     private static final int ULTRA_COLOR = 0xB07CFF;
     /** The blue of the cold requirement text. */
     private static final int COLD_COLOR = 0x3A8FD6;
+    /** The teal of the vacuum requirement text. */
+    private static final int VACUUM_COLOR = 0x2A8C8C;
     private static final int WIDTH = 250;
     /** Top of the bottom row of outputs; each row up is {@link #ROW_STEP} higher. */
     private static final int BOTTOM_Y = 92;
@@ -52,6 +54,8 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
     private static final int ITEM_X = 214;
     private static final int ITEM_STEP = 30;
     private static final int HEAT_Y = 112;
+    /** The Vacuum Segment slot (vacuum recipes), right of the heat slots. */
+    private static final int VACUUM_X = 176;
 
     public DistillingCategory(Info<DistillingRecipe> info) {
         super(info);
@@ -66,6 +70,7 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
             .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.COLUMN::get)
             .catalyst(com.more_recipes.even_more_recipes.industry.distillation.compressed.CompressedDistillation.SEGMENT::get)
             .catalyst(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE::get)
+            .catalyst(com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.SEGMENT::get)
             .itemIcon(Distillation.COLUMN.get())
             .emptyBackground(WIDTH, HEAT_Y + 23)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "distilling"), DistillingCategory::new);
@@ -99,6 +104,9 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
         if (recipe.isCold())
             builder.addSlot(RecipeIngredientRole.CATALYST, 134, HEAT_Y + 1)
                 .addItemStack(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE_ITEM.toStack());
+        if (recipe.vacuum())
+            builder.addSlot(RecipeIngredientRole.CATALYST, VACUUM_X, HEAT_Y + 1)
+                .addItemStack(com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.SEGMENT_ITEM.toStack());
         HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, HEAT_Y + 1)
@@ -138,6 +146,9 @@ public class DistillingCategory extends CreateRecipeCategory<DistillingRecipe> {
                     ITEM_X - 7, BOTTOM_Y - j * ITEM_STEP + 20, 0x404040, false);
         }
 
+        if (recipe.vacuum())
+            graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.distilling.vacuum"),
+                VACUUM_X + 20, HEAT_Y + 6, VACUUM_COLOR, false);
         HeatCondition heat = recipe.heat();
         (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, HEAT_Y);
         if (recipe.isCold()) {

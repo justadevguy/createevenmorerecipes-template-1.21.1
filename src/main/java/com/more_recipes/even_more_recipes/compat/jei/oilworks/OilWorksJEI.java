@@ -18,6 +18,7 @@ public final class OilWorksJEI {
     public static void register(IRecipeRegistration registration) {
         OilUnitsJEI.register(registration); // S1
         OilSourcesJEI.register(registration);
+        OilFuelJEI.register(registration); // S3
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {

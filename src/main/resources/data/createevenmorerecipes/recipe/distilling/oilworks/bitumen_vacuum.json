@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "vacuum": true,
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bitumen",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:asphalt_binder",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:lube_cut",
+      "amount": 150
+    }
+  ],
+  "levels": [
+    1,
+    2
+  ]
+}

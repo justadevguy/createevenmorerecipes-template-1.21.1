@@ -39,7 +39,7 @@ INFO_LANG = {
     "createevenmorerecipes.info.fluids_uses.catalytic_reformer":
         "Kinetic (16 SU/RPM, 64 RPM base) with top shaft and Blaze Burner below. Upgrades Naphtha, Methanol, Fuel Oil, and Coal Tar over a Zeolite Catalyst (wears 1 per run). Compressed runs 2x faster with 8x tanks and 16 runs per cycle.",
     "createevenmorerecipes.info.fluids_uses.gas_turbine":
-        "Burns Fuel Gas, Petroleum Gas, Hydrogen, Coal Gas, or Wood Gas to generate 8192 SU at 64 RPM (8x when Compressed). Piping Oxygen into the secondary tank grants x1.5 stress capacity.",
+        "Burns Fuel Gas, Petroleum Gas, Hydrogen, Coal Gas, Wood Gas, Natural Gas, LPG, Kerosene or Jet Fuel to generate 8192 SU at 64 RPM (8x when Compressed). Per mB it burns Jet Fuel 14 ticks, Kerosene 11, LPG 10, Natural Gas 8. Piping Oxygen into the secondary tank grants x1.5 stress capacity.",
     "createevenmorerecipes.info.fluids_uses.oxygen_injector":
         "Point at a Blast Furnace Tuyere, Bessemer Converter, Hot Blast Stove, or Steel Crucible. Uses Oxygen (2 mB / 10 ticks: +150°C, +50%% speed) or Liquid Oxygen (1 mB / 20 ticks: +200°C, +65%% speed) only while the target is working.",
     "createevenmorerecipes.info.fluids_uses.liquid_sprayer":

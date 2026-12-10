@@ -10,5 +10,6 @@ public final class OilWorksClient {
         // one line per stage: XxxClient.init(modEventBus);
         OilUnitsClient.init(modEventBus); // S1
         OilSourcesClient.init(modEventBus);
+        OilFuelClient.init(modEventBus); // S3
     }
 }

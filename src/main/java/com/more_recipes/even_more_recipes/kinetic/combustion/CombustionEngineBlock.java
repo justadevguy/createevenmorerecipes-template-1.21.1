@@ -89,7 +89,7 @@ public class CombustionEngineBlock extends HorizontalKineticBlock implements IBE
         // Lava and Molten Blaze containers (buckets, Fluid Canisters, ...) fill the tank.
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection()))
             return ItemInteractionResult.SUCCESS;
-        if (!CombustionEngineBlockEntity.isFuel(stack))
+        if (!CombustionEngineBlockEntity.isSlotItem(stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;

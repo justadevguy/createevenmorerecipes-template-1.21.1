@@ -23,12 +23,15 @@ public final class OilWorks {
         com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.init(); // ow-s4
         com.more_recipes.even_more_recipes.oilworks.units.OilUnits.init(); // S1
         com.more_recipes.even_more_recipes.oilworks.sources.OilSources.init();
+        com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.init(); // S3
+        com.more_recipes.even_more_recipes.oilworks.fuel.OilFuel.init(); // S3
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.register(); // O1
         com.more_recipes.even_more_recipes.oilworks.sources.OilSources.register(modEventBus);
+        com.more_recipes.even_more_recipes.oilworks.fuel.OilFuel.register(modEventBus); // S3
     }
 
     /** Common setup, inside {@code enqueueWork}. */
@@ -36,11 +39,15 @@ public final class OilWorks {
         com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.commonSetup(); // O1
         com.more_recipes.even_more_recipes.oilworks.units.OilUnits.commonSetup(); // S1
         com.more_recipes.even_more_recipes.oilworks.sources.OilSources.commonSetup(); // S2
+        com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.commonSetup(); // S3
+        com.more_recipes.even_more_recipes.oilworks.fuel.OilFuel.commonSetup(); // S3
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.oilworks.units.OilUnits.registerCapabilities(event); // S1
         com.more_recipes.even_more_recipes.oilworks.sources.OilSources.registerCapabilities(event); // S2
+        com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.registerCapabilities(event); // S3
+        com.more_recipes.even_more_recipes.oilworks.fuel.OilFuel.registerCapabilities(event); // S3
     }
 
     /** Creative tab entries (fluid buckets are added by FluidExpansion). */
@@ -51,6 +58,8 @@ public final class OilWorks {
         items.addAll(com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.tabItems()); // ow-s4
         items.addAll(com.more_recipes.even_more_recipes.oilworks.units.OilUnits.tabItems()); // S1
         items.addAll(com.more_recipes.even_more_recipes.oilworks.sources.OilSources.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums.tabItems()); // S3
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.fuel.OilFuel.tabItems()); // S3
         return items;
     }
 }

@@ -1102,6 +1102,9 @@
     "createevenmorerecipes:offshore_wellhead",
     "createevenmorerecipes:platform_riser",
     "createevenmorerecipes:platform_deck",
-    "createevenmorerecipes:oil_skimmer"
+    "createevenmorerecipes:oil_skimmer",
+    "createevenmorerecipes:vacuum_segment",
+    "createevenmorerecipes:vacuum_pump",
+    "createevenmorerecipes:fuel_pump"
   ]
 }

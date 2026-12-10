@@ -108,6 +108,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     /** The best Cold Plate on the 4 horizontal sides and below, cached with the heat scan. */
     private ColdLevel cold = ColdLevel.NONE;
+    /** True while a level of the tower provides vacuum (Oil Works Vacuum Segment), from the last tower scan. */
+    private boolean vacuum;
     /** The active recipe's id (synced, so goggles can name it on the client). */
     private @Nullable ResourceLocation recipeId;
     private @Nullable DistillingRecipe recipe;
@@ -188,6 +190,17 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     /** The cold of the Cold Plates beside and below the column, as last scanned. */
     public ColdLevel cold() {
         return cold;
+    }
+
+    /** True if the tower holds an active Vacuum Segment, as last scanned. */
+    public boolean hasVacuum() {
+        return vacuum;
+    }
+
+    /** True if the active recipe waits for a Vacuum Segment (and its heat is met). */
+    public boolean needsVacuum() {
+        DistillingRecipe active = activeRecipe();
+        return active != null && active.vacuum() && !vacuum && active.heatSatisfied(heat);
     }
 
     /** True if the active recipe waits for a Cold Plate rather than for heat. */
@@ -277,16 +290,22 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         tower.clear();
         boolean compressed = isCompressed();
         float bonus = 0;
+        boolean foundVacuum = false;
         for (int k = 1; k <= DistillingRecipe.MAX_LEVELS; k++) {
             if (!(level.getBlockEntity(worldPosition.above(k)) instanceof DistillationLevel next) || !next.fitsTower(compressed))
                 break;
             tower.add(next);
             bonus += next.speedBonus();
+            foundVacuum |= next.providesVacuum();
         }
         bonus = Math.min(bonus, MAX_LEVEL_BONUS);
-        if (tower.size() != levels || bonus != levelBonus) {
+        if (tower.size() != levels || bonus != levelBonus || foundVacuum != vacuum) {
             levels = tower.size();
             levelBonus = bonus;
+            if (foundVacuum != vacuum) {
+                vacuum = foundVacuum;
+                recheck = true;
+            }
             markDirty();
         }
     }
@@ -338,7 +357,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             setFlags(false, false, false);
             return;
         }
-        if (!current.conditionsSatisfied(heat, cold)) {
+        if (!current.conditionsSatisfied(heat, cold, vacuum)) {
             setFlags(false, false, true);
             return;
         }
@@ -419,7 +438,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             DistillingRecipe candidate = holder.value();
             if (!candidate.matches(fluid))
                 continue;
-            boolean satisfied = candidate.conditionsSatisfied(heat, cold);
+            boolean satisfied = candidate.conditionsSatisfied(heat, cold, vacuum);
             if (found == null || (satisfied && (!foundSatisfied || candidate.rank() > found.value().rank()))) {
                 found = holder;
                 foundSatisfied = satisfied;
@@ -552,6 +571,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         compound.putInt("HeatLevel", heat.level().ordinal());
         compound.putBoolean("HeatUltra", heat.ultra());
         compound.putInt("ColdLevel", cold.ordinal());
+        compound.putBoolean("Vacuum", vacuum);
         if (recipeId != null)
             compound.putString("Recipe", recipeId.toString());
         compound.put("Input", input.writeToNBT(registries, new CompoundTag()));
@@ -572,6 +592,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         heat = new AutoclaveHeat(heatLevels[Math.max(0, Math.min(heatLevels.length - 1, compound.getInt("HeatLevel")))],
             compound.getBoolean("HeatUltra"));
         cold = ColdLevel.byOrdinal(compound.getInt("ColdLevel"));
+        vacuum = compound.getBoolean("Vacuum");
         ResourceLocation id = compound.contains("Recipe") ? ResourceLocation.tryParse(compound.getString("Recipe")) : null;
         if (clientPacket) {
             recipeId = id;
@@ -622,6 +643,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             case NEEDS_HEAT -> active != null && active.isCold()
                 ? Component.translatable("createevenmorerecipes.distillation.needs_cold",
                     Component.translatable("createevenmorerecipes.cold." + active.cold().key())).withStyle(ChatFormatting.RED)
+                : needsVacuum() ? Component.translatable("createevenmorerecipes.distillation.needs_vacuum").withStyle(ChatFormatting.RED)
                 : Component.translatable("createevenmorerecipes.distillation.needs_heat",
                 active == null ? "" : active.ultra()
                     ? Component.translatable("createevenmorerecipes.autoclave.heat.ultra")
@@ -653,6 +675,9 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         else
             tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.heat",
                 Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())).withStyle(ChatFormatting.GRAY)));
+        if (vacuum || (active != null && active.vacuum()))
+            tooltip.add(line(Component.translatable(vacuum ? "createevenmorerecipes.distillation.vacuum_on"
+                : "createevenmorerecipes.distillation.vacuum_off").withStyle(vacuum ? ChatFormatting.AQUA : ChatFormatting.GOLD)));
         tooltip.add(line(Component.translatable("createevenmorerecipes.distillation.levels", levels,
             DistillingRecipe.MAX_LEVELS).withStyle(ChatFormatting.GRAY)));
 
