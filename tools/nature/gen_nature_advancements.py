@@ -76,8 +76,7 @@ def criteria(kind, items):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     lang = json.loads(LANG.read_text())
-    for key in [k for k in lang if k.startswith("advancements.%s.nature." % MOD)]:
-        del lang[key]
+    wanted = {}
     for adv_id, parent, kind, items, frame, title, desc in TREE:
         crit = criteria(kind, items)
         icon = (items if isinstance(items, list) else [items])[0]
@@ -97,8 +96,12 @@ def main():
         else:
             data["display"]["background"] = "minecraft:textures/block/dirt.png"
         (OUT / ("%s.json" % adv_id)).write_text(json.dumps(data, indent=2) + "\n")
-        lang["advancements.%s.nature.%s.title" % (MOD, adv_id)] = title
-        lang["advancements.%s.nature.%s.description" % (MOD, adv_id)] = desc
+        wanted["advancements.%s.nature.%s.title" % (MOD, adv_id)] = title
+        wanted["advancements.%s.nature.%s.description" % (MOD, adv_id)] = desc
+    # Update the keys where they already are (so other generators' block order is untouched), drop stale ones, append new ones.
+    prefix = "advancements.%s.nature." % MOD
+    lang = {k: wanted.get(k, v) for k, v in lang.items() if not k.startswith(prefix) or k in wanted}
+    lang.update({k: v for k, v in wanted.items() if k not in lang})
     LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
 
 
