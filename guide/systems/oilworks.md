@@ -5,7 +5,7 @@
 - Already built elsewhere (extend, never rebuild): `27-33`, 1.2 KB
 - Rules (on top of CLAUDE.md "Rules that cross systems"): `34-42`, 0.9 KB
 - New fluids (21): `43-72`, 2.7 KB
-- Process units (ChemCore pattern; `fluids/steelb/` and `fluids/reformer/` are the siblings): `73-92`, 3.6 KB
+- Process units (ChemCore pattern; `fluids/steelb/` and `fluids/reformer/` are the siblings): `73-92`, 3.7 KB
 - Sources and logistics: `93-94`, 0.0 KB
 - Fuel grades (`oilworks/fuel/FuelGrades`, registered next to `ExpansionFuels`): `102-105`, 0.4 KB
 - Safety mechanics (`oilworks/safety/`): `106-107`, 0.0 KB
@@ -85,7 +85,7 @@ New `ChemRecipe.Kind`s and recipe types: `catalytic_cracking`, `delayed_coking`,
 
 Existing machines get new recipes (generator `tools/oilworks/gen_oilworks_recipes.py`, which owns `recipe/<type>/oilworks/` dirs):
 - Reformer: `naphtha_to_reformate` (Naphtha 1000 -> Reformate 800 + Crude Hydrogen 150, Superheated, catalyst).
-- Column: Reformate (BTX cut: Toluene 300 L3, Benzene 150 L2, Gasoline 300 L5, Petroleum Gas 50 L8); LNG (`cold: cryogenic`: Helium 5 L6, Nitrogen 50 L3, Natural Gas 900 L1); Desalted Crude (+15%: every Crude Oil cut x1.15, Paraffin 35%); Heavy Crude (Bitumen 300, Fuel Oil 250, Diesel 200, Base Oil 80, Gasoline 50, Petroleum Gas 40).
+- Column: Reformate (BTX cut: Toluene 300 L3, Benzene 150 L2, Gasoline 300 L5, Petroleum Gas 50 L8); LNG (`cold: cryogenic`: LPG 300 L1, Fuel Gas 500 L2, Nitrogen 50 L3, Helium 5 L6; it must not return Natural Gas, `gen_fluid_recipes.py` rejects fluid loops); Desalted Crude (+15%: every Crude Oil cut x1.15, Paraffin 35%); Heavy Crude (Bitumen 300, Fuel Oil 250, Diesel 200, Base Oil 80, Gasoline 50, Petroleum Gas 40).
 - Cryo Chiller: Natural Gas -> LNG 1000 (`cold: frozen`). Gas Compressor: Natural Gas 4000 -> LPG 1000 + 1 Dry Ice.
 - Reactor: Alkylate, Biodiesel (+ Glycerin 100), Lean Amine, Octane Booster, Cetane Improver. Mixer: Fire Foam, Road Paint. Centrifuge: Tar Sand + Water 500 -> Heavy Crude 250 + Sand. Pyrolysis Retort: Fuel Oil / Heavy Crude -> 3 Carbon Black + Fuel Gas. Polymerizer: Ethylene 500 + Phenol 250 -> 3 Synthetic Fibre. Vulcanizer: Latex + Sulfur + Carbon Black -> 3 Rubber.
 - Solvent Extractor / Dip Tank: 3-4 Toluene recipes each (degreasing, resin extraction), as the Uses recipes.

@@ -62,7 +62,7 @@ INFO = {
     "desalted_crude": "Desalted Crude comes from a Desalter (Crude Oil + Water, Brine out). The Column gets 15%% more from it.",
     "natural_gas": "Natural Gas is a flammable gas from Gas Wellheads (sweet pockets) or an Amine Treater. It fuels the Gas Turbine and Heat Exchangers, compresses to LPG and chills to LNG.",
     "sour_gas": "Sour Gas is a corrosive, toxic, flammable gas from sour gas pockets. Sweeten it in an Amine Treater; it burns in a Flare Stack.",
-    "lng": "Liquefied Natural Gas: Natural Gas chilled in a Cryo Chiller. A cryogenic Column splits it into Helium, Nitrogen and Natural Gas; the Gas Turbine burns it.",
+    "lng": "Liquefied Natural Gas: Natural Gas chilled in a Cryo Chiller. A cryogenic Column splits it into LPG, Fuel Gas, Nitrogen and Helium; the Gas Turbine burns it.",
     "helium": "Helium is a noble gas from LNG in a cryogenic Column. It glows in Discharge Lamps and works as an alternative Cryogenic Cold Plate coolant.",
     "reformate": "Reformate is a high-octane liquid from the Catalytic Reformer. A Column splits it into Toluene, Benzene and Gasoline; the Blending Tank mixes it into premium fuel.",
     "toluene": "Toluene is a flammable, toxic solvent from Reformate. It makes Octane Booster, degreases in Dip Tanks and extracts in Solvent Extractors.",

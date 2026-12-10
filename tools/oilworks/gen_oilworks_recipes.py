@@ -63,9 +63,10 @@ def main():
         "results": [fr("benzene", 150), fr("toluene", 300), fr("gasoline", 300), fr("petroleum_gas", 50)],
         "processing_time": 200})
     put("distilling", "lng", {
-        "type": f"{MOD}:distilling", "cold": "cryogenic", "levels": [1, 3, 6],
+        "type": f"{MOD}:distilling", "cold": "cryogenic", "levels": [1, 2, 3, 6],
         "ingredients": [f("lng", 1000)],
-        "results": [fr("natural_gas", 900), fr("nitrogen", 50), fr("helium", 5)], "processing_time": 200})
+        "results": [fr("lpg", 300), fr("fuel_gas", 500), fr("nitrogen", 50), fr("helium", 5)],
+        "processing_time": 200})
     crude = [("bitumen", 150), ("fuel_oil", 150), ("base_oil", 100), ("diesel", 200), ("kerosene", 120),
              ("naphtha", 120), ("gasoline", 100), ("petroleum_gas", 60)]
     put("distilling", "desalted_crude", {

@@ -113,7 +113,7 @@ public final class OilWorksScenes {
         scene.idle(15);
 
         scene.overlay().showText(70)
-            .text("The Desalter washes Crude Oil with a little Water into Desalted Crude and Brine. It needs 32 RPM, and the Column gets 15% more from Desalted Crude.")
+            .text("The Desalter washes Crude Oil with a little Water into Desalted Crude and Brine. It needs 32 RPM, and the Column gets 15%% more from Desalted Crude.")
             .pointAt(util.vector().centerOf(desalter))
             .placeNearTarget();
         scene.idle(80);
@@ -149,7 +149,7 @@ public final class OilWorksScenes {
         scene.world().showSection(util.select().fromTo(5, 1, 2, 7, 2, 4), Direction.DOWN);
         scene.idle(15);
         scene.overlay().showText(75)
-            .text("Tar Sand forms patches in deserts and badlands. Heat it in a Mixer with Water for Heavy Crude. Heavy deposits give Heavy Crude from a Pumpjack at 70% rate.")
+            .text("Tar Sand forms patches in deserts and badlands. Heat it in a Mixer with Water for Heavy Crude. Heavy deposits give Heavy Crude from a Pumpjack at 70%% rate.")
             .pointAt(util.vector().centerOf(sand))
             .placeNearTarget();
         scene.idle(85);

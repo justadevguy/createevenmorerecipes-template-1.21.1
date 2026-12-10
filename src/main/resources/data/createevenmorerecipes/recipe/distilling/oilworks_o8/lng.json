@@ -3,6 +3,7 @@
   "cold": "cryogenic",
   "levels": [
     1,
+    2,
     3,
     6
   ],
@@ -15,8 +16,12 @@
   ],
   "results": [
     {
-      "id": "createevenmorerecipes:natural_gas",
-      "amount": 900
+      "id": "createevenmorerecipes:lpg",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 500
     },
     {
       "id": "createevenmorerecipes:nitrogen",

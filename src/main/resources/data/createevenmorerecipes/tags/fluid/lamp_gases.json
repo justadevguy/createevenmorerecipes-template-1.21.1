@@ -7,7 +7,6 @@
     "createevenmorerecipes:wood_gas",
     "createevenmorerecipes:lpg",
     "createevenmorerecipes:petroleum_gas",
-    "createevenmorerecipes:natural_gas",
-    "createevenmorerecipes:flowing_natural_gas"
+    "createevenmorerecipes:natural_gas"
   ]
 }
