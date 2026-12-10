@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "STS",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "F": {
+      "item": "createevenmorerecipes:zeolite_catalyst"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:catalytic_reformer",
+    "count": 1
+  }
+}

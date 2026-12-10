@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:lng_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oilworks.lng.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oilworks.lng.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oilworks/gas_wellhead",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:lng_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

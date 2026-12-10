@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "item": "createevenmorerecipes:bark_mulch"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:turpentine",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rosin",
+      "count": 2
+    },
+    {
+      "id": "minecraft:paper",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

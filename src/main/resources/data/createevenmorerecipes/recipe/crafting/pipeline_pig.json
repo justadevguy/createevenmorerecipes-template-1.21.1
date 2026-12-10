@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "S",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:pipeline_pig"
+  }
+}

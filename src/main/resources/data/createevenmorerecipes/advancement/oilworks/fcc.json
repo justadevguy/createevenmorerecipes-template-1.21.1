@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fluid_catalytic_cracker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oilworks.fcc.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oilworks.fcc.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oilworks/desalter",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:fluid_catalytic_cracker"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

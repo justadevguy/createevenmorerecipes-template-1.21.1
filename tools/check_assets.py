@@ -55,10 +55,20 @@ LANES = (
     "parallel_electrolyzer_lane",
     "routed_chemical_reactor_lane",
     "routed_electrolyzer_lane",
+    "parallel_acid_etcher_lane",
+    "routed_acid_etcher_lane",
+    "parallel_solvent_extractor_lane",
+    "routed_solvent_extractor_lane",
+    # Oil Works S1
+    "parallel_fluid_catalytic_cracker_lane",
+    "routed_fluid_catalytic_cracker_lane",
+    "parallel_fuel_blending_tank_lane",
+    "routed_fuel_blending_tank_lane",
 )
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (
     "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
+    "heavy_crude", "oil_slick",  # Oil Works
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")

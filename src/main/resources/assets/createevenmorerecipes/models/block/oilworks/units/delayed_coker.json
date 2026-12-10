@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/oilworks/units/cast_iron_top",
+    "bottom": "createevenmorerecipes:block/oilworks/units/cast_iron_top",
+    "side": "createevenmorerecipes:block/oilworks/units/delayed_coker_side",
+    "particle": "createevenmorerecipes:block/oilworks/units/delayed_coker_side"
+  }
+}

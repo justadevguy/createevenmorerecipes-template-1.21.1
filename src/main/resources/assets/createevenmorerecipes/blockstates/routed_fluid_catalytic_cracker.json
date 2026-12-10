@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/oilworks/units/routed_fluid_catalytic_cracker"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/oilworks/units/routed_fluid_catalytic_cracker",
+      "y": 90
+    }
+  }
+}

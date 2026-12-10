@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:propylene",
+      "amount": 400
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:petroleum_gas",
+      "amount": 400
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:alkylate",
+      "amount": 900
+    }
+  ]
+}

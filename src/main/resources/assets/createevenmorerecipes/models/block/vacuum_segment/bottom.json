@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/distillation_segment/bottom",
+  "textures": {
+    "particle": "createevenmorerecipes:block/oilworks/vacuum_segment_side",
+    "side": "createevenmorerecipes:block/oilworks/vacuum_segment_side",
+    "cap": "createevenmorerecipes:block/oilworks/vacuum_segment_cap",
+    "top": "createevenmorerecipes:block/oilworks/vacuum_segment_top"
+  }
+}

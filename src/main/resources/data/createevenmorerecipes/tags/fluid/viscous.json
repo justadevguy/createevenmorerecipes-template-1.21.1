@@ -27,6 +27,16 @@
     "createevenmorerecipes:molten_slag",
     "createevenmorerecipes:flowing_molten_slag",
     "createevenmorerecipes:liquid_concrete",
-    "createevenmorerecipes:flowing_liquid_concrete"
+    "createevenmorerecipes:flowing_liquid_concrete",
+    "createevenmorerecipes:heavy_crude",
+    "createevenmorerecipes:flowing_heavy_crude",
+    "createevenmorerecipes:desalted_crude",
+    "createevenmorerecipes:flowing_desalted_crude",
+    "createevenmorerecipes:lube_cut",
+    "createevenmorerecipes:flowing_lube_cut",
+    "createevenmorerecipes:asphalt_binder",
+    "createevenmorerecipes:flowing_asphalt_binder",
+    "createevenmorerecipes:oil_slick",
+    "createevenmorerecipes:flowing_oil_slick"
   ]
 }

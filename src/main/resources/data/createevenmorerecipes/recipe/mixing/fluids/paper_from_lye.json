@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:paper",
+      "count": 4
+    }
+  ]
+}

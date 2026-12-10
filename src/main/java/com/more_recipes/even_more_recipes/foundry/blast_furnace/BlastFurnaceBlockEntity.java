@@ -104,6 +104,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
     private float air;
     private float blast;
     private float hotBlast;
+    private int oxygenTemp;
+    private float oxygenSpeed;
 
     private @Nullable RecipeHolder<BlastSmeltingRecipe> current;
     private boolean reselect = true;
@@ -347,6 +349,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
     /** Sums the air the formed Tuyeres got lately, then moves the temperature toward its target. */
     private void updateTemperature(long time) {
         float airSum = 0, blastSum = 0, hotSum = 0;
+        int oxTemp = 0;
+        float oxSpeed = 0;
         if (formed)
             for (BlockPos pos : tuyeres) {
                 if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof TuyereBlockEntity tuyere))
@@ -356,14 +360,18 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
                 blastSum += strength;
                 if (tuyere.blastGrade().atLeast(BlastGrade.HOT))
                     hotSum += strength;
+                oxTemp = Math.max(oxTemp, tuyere.oxygenTempBoost(time));
+                oxSpeed = Math.max(oxSpeed, tuyere.oxygenSpeedBonus(time));
             }
         air = airSum;
         blast = Math.min(1, blastSum);
         hotBlast = Math.min(1, hotSum);
+        oxygenTemp = oxTemp;
+        oxygenSpeed = oxSpeed;
         int goal = Temperature.AMBIENT;
         if (isBurning()) {
             goal = BASE_TARGET + Math.round(BELLOWS_BONUS * Math.min(air, 2f) / 2f)
-                + Math.round(BLAST_BONUS * blast) + Math.round(HOT_BONUS * hotBlast);
+                + Math.round(BLAST_BONUS * blast) + Math.round(HOT_BONUS * hotBlast) + oxygenTemp;
             goal = Math.min(goal, Temperature.MAX);
         }
         boolean changed = goal != target;
@@ -416,7 +424,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
             return;
         int total = recipe.time();
         if (progress < total) {
-            progress = Math.min(total, progress + speed());
+            progress = Math.min(total, progress + speed() * (1f + oxygenSpeed));
             if (time % 10 == 0)
                 dirty = true;
         }

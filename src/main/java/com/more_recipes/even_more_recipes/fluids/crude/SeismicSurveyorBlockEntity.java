@@ -46,6 +46,11 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
     private boolean report;
     private int[] sizes = new int[25];
     private long sourMask;
+    /** Oil Works: bit per grid cell, set when the chunk has a gas pocket / a heavy deposit. */
+    private long gasMask;
+    private long heavyMask;
+    private long ownGas;
+    private boolean ownHeavy;
     private int ownCapacity;
     private long ownRemaining;
     private float ownRichness;
@@ -123,6 +128,8 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         ChunkPos centre = new ChunkPos(worldPosition);
         sizes = new int[25];
         sourMask = 0;
+        gasMask = 0;
+        heavyMask = 0;
         for (int dz = -RADIUS; dz <= RADIUS; dz++) {
             for (int dx = -RADIUS; dx <= RADIUS; dx++) {
                 OilDeposit deposit = OilDeposits.peek(server, new ChunkPos(centre.x + dx, centre.z + dz));
@@ -130,7 +137,13 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
                 sizes[index] = deposit.sizeClass();
                 if (deposit.exists() && deposit.sour())
                     sourMask |= 1L << index;
+                if (deposit.hasGas())
+                    gasMask |= 1L << index;
+                if (deposit.exists() && deposit.heavy())
+                    heavyMask |= 1L << index;
                 if (dx == 0 && dz == 0) {
+                    ownGas = deposit.gasMb();
+                    ownHeavy = deposit.heavy();
                     ownCapacity = deposit.capacityBuckets();
                     ownRemaining = deposit.remainingMb();
                     ownRichness = deposit.richness();
@@ -150,15 +163,22 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
 
     // ---- Report text ------------------------------------------------------------------------------------------------
 
-    /** The grid cell of one chunk: a size symbol, with a star for sour oil. */
+    /**
+     * The grid cell of one chunk: a size symbol, a star for sour oil, then {@code h} for a heavy deposit and {@code g} for a
+     * gas pocket (a gas-only chunk shows {@code ·} and {@code g}).
+     */
     private MutableComponent cell(int index) {
-        boolean sour = (sourMask & (1L << index)) != 0;
+        long bit = 1L << index;
+        boolean sour = (sourMask & bit) != 0;
         int size = sizes[index];
         MutableComponent text = Component.literal(SYMBOLS[size] + (size > 0 && sour ? "*" : " "));
         ChatFormatting colour = size == 0 ? ChatFormatting.DARK_GRAY : sour ? ChatFormatting.GOLD : ChatFormatting.GREEN;
         if (index == 12)
             colour = size == 0 ? ChatFormatting.AQUA : colour;
-        return text.withStyle(colour);
+        text.withStyle(colour);
+        text.append(Component.literal((heavyMask & bit) != 0 ? "h" : " ").withStyle(ChatFormatting.DARK_PURPLE));
+        text.append(Component.literal((gasMask & bit) != 0 ? "g" : " ").withStyle(ChatFormatting.YELLOW));
+        return text;
     }
 
     /** The five rows of the grid, north first. */
@@ -178,12 +198,17 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         List<MutableComponent> lines = new ArrayList<>();
         if (ownCapacity <= 0) {
             lines.add(Component.translatable(KEY + "own_none").withStyle(ChatFormatting.GRAY));
-            return lines;
+        } else {
+            lines.add(Component.translatable(KEY + "own", ownCapacity, ownRemaining)
+                .withStyle(ChatFormatting.WHITE));
+            lines.add(Component.translatable(KEY + (ownSour ? "own_sour" : "own_sweet"),
+                String.format(java.util.Locale.ROOT, "%.2f", ownRichness)).withStyle(ownSour ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+            if (ownHeavy)
+                lines.add(Component.translatable(KEY + "own_heavy").withStyle(ChatFormatting.DARK_PURPLE));
         }
-        lines.add(Component.translatable(KEY + "own", ownCapacity, ownRemaining)
-            .withStyle(ChatFormatting.WHITE));
-        lines.add(Component.translatable(KEY + (ownSour ? "own_sour" : "own_sweet"),
-            String.format(java.util.Locale.ROOT, "%.2f", ownRichness)).withStyle(ownSour ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+        if (ownGas > 0)
+            lines.add(Component.translatable(KEY + (ownSour ? "own_gas_sour" : "own_gas"),
+                ownGas / 1000).withStyle(ChatFormatting.YELLOW));
         return lines;
     }
 
@@ -228,6 +253,10 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         tag.putBoolean("Report", report);
         tag.putIntArray("Sizes", sizes);
         tag.putLong("Sour", sourMask);
+        tag.putLong("GasMask", gasMask);
+        tag.putLong("HeavyMask", heavyMask);
+        tag.putLong("OwnGas", ownGas);
+        tag.putBoolean("OwnHeavy", ownHeavy);
         tag.putInt("OwnCapacity", ownCapacity);
         tag.putLong("OwnRemaining", ownRemaining);
         tag.putFloat("OwnRichness", ownRichness);
@@ -243,6 +272,10 @@ public class SeismicSurveyorBlockEntity extends SmartBlockEntity implements IHav
         int[] read = tag.getIntArray("Sizes");
         sizes = read.length == 25 ? read : new int[25];
         sourMask = tag.getLong("Sour");
+        gasMask = tag.getLong("GasMask");
+        heavyMask = tag.getLong("HeavyMask");
+        ownGas = tag.getLong("OwnGas");
+        ownHeavy = tag.getBoolean("OwnHeavy");
         ownCapacity = tag.getInt("OwnCapacity");
         ownRemaining = tag.getLong("OwnRemaining");
         ownRichness = tag.getFloat("OwnRichness");

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:graphite_electrode"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oilworks.graphite_electrode.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oilworks.graphite_electrode.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oilworks/petroleum_coke",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:graphite_electrode"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

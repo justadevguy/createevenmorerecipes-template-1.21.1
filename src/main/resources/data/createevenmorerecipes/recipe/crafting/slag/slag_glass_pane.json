@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:slag_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createevenmorerecipes:slag_glass_pane"
+  }
+}

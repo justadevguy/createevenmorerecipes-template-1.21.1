@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/red_alloy"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:etching_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "create:electron_tube",
+      "count": 2
+    }
+  ],
+  "processing_time": 60
+}

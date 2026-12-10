@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_quenching",
+  "ingredients": [
+    {
+      "item": "minecraft:magma_block"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:obsidian"
+    }
+  ],
+  "processing_time": 40
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "createevenmorerecipes:butter"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:maple_syrup",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:maple_pancakes"
+    }
+  ]
+}

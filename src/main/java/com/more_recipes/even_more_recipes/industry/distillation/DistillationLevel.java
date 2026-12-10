@@ -37,6 +37,14 @@ public interface DistillationLevel {
     default void onRunCompleted(DistillationColumnBlockEntity column, int runs) {}
 
     /**
+     * True while this level holds the tower under vacuum (an Oil Works Vacuum Segment whose pump runs fast enough). It is
+     * read when the tower is scanned; a recipe with {@code "vacuum": true} only runs while some level says yes.
+     */
+    default boolean providesVacuum() {
+        return false;
+    }
+
+    /**
      * Whether this level can sit in a tower whose base is compressed or not. A plain segment fits only a plain base
      * ({@code !compressedBase}); a Compressed Segment would only fit a compressed one.
      */

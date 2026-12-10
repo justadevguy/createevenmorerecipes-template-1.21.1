@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SBS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:cryo_quench_chamber"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_cryo_quench_chamber",
+    "count": 1
+  }
+}

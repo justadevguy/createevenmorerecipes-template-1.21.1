@@ -32,6 +32,7 @@ public final class FluidViscosity {
         long scannedAt = Long.MIN_VALUE;
         int heaters;
         boolean leaking;
+        boolean scrubbed;
     }
 
     public static int scale(int speed, Level level, FluidStack fluid, Set<BlockPos> visited, BlockFace start,
@@ -49,6 +50,8 @@ public final class FluidViscosity {
         if (size != cache.scannedSize || now - cache.scannedAt >= RESCAN_TICKS)
             scan(server, visited, start, corrosion, anyCorrosion, divisor > 1, cache, size, now);
 
+        if (cache.scrubbed)
+            return speed; // a Pipeline Pig ran through this network recently (Oil Works)
         double effective = 1;
         if (divisor > 1) {
             double coverage = Math.min(1, cache.heaters * (double) HeatedPipe.HEATED_LENGTH / size);
@@ -75,6 +78,7 @@ public final class FluidViscosity {
             if (checkLeaks && !leaking && corrosion.isLeaking(pos))
                 leaking = true;
         }
+        cache.scrubbed = com.more_recipes.even_more_recipes.oilworks.pig.PigScrub.anyScrubbed(level, start, visited);
         cache.heaters = heaters;
         cache.leaking = leaking;
         cache.scannedSize = size;

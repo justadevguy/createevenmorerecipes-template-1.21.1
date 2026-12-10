@@ -64,6 +64,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `fabrication.md` (`fabrication/`); `hardware.md` (`hardware/`); `foundry.md`, Cast Iron (`foundry/`); `frontier.md`, pre-Bronze (`frontier/`)
 - `infrastructure.md` (`infrastructure/`); `lubrication.md` (`lubrication/`); `maintenance.md`, Maintenance machine buffs (`maintenance/`); `millworks.md` (`millworks/`); `quartz.md` (`quartz/`); `redstone.md`, Redstone Synthesis (`redstone/`); `sable.md` (`compat/sable/`)
 - `fluid-expansion.md`: Fluid Expansion: crude oil, ~60 fluids, corrosion / viscosity / gases, Oxy-Hydrogen Ultra heat, Bronze / Cast Iron / Steel fluid machines, PVC tier, decor (`fluids/`, `compat/jei/fluids/`)
+- `oilworks.md`: Oil Works: FCC, Coker, Desalter, Amine Treater, Blending Tank, Vacuum Segment, gas wells, Tar Sands, Offshore, Pig, Jerrycan / Fuel Pump, Flash Fire, materials (`oilworks/`, `compat/jei/oilworks/`)
 
 - **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories. Per-system categories and info pages are listed in each guide.
 

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SBS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:gas_turbine"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_gas_turbine",
+    "count": 1
+  }
+}

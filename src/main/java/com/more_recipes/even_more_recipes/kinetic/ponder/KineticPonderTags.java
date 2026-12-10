@@ -107,5 +107,6 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.fluids.ponder.FluidPonderTags.register(helper);
         // The Fluid Expansion's chemistry scenes (same plugin)
         com.more_recipes.even_more_recipes.fluids.ponder.ChemPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fluids.ponder.OilWorksPonderTags.register(helper);
     }
 }

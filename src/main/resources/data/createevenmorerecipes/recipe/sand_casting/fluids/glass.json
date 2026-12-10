@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sand_casting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:casting_sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass"
+    }
+  ],
+  "processing_time": 60
+}

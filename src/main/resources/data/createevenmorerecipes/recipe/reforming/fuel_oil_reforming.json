@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:reforming",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fuel_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 250
+    }
+  ],
+  "processing_time": 200
+}

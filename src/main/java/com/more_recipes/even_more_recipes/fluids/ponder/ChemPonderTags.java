@@ -27,6 +27,13 @@ public final class ChemPonderTags {
         "air_intake", "gas_compressor", "compressed_gas_compressor", "gas_cylinder", "compressed_gas_cylinder", "horton_sphere",
         "fluid_loading_arm", "rail_tank", "compressed_rail_tank",
         "oxy_hydrogen_burner", "ceramic_nozzle",
+        "catalytic_reformer", "compressed_catalytic_reformer",
+        "gas_turbine", "compressed_gas_turbine",
+        "oxygen_injector", "liquid_sprayer",
+        "acid_etcher", "compressed_acid_etcher", "parallel_acid_etcher", "routed_acid_etcher",
+        "cryo_quench_chamber", "compressed_cryo_quench_chamber",
+        "solvent_extractor", "compressed_solvent_extractor", "parallel_solvent_extractor", "routed_solvent_extractor",
+        "discharge_lamp", "greenhouse_diffuser", "cryo_diffuser",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {

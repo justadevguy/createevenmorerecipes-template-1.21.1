@@ -36,7 +36,19 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Polymerizer: up to 2 fluids in, items out, optional heat. */
         POLYMERIZING("polymerizing", 2, 0, 9, true, false, false),
         /** Prilling Tower: 2 fluids in, 1 item out. */
-        PRILLING("prilling", 2, 0, 1, false, false, false);
+        PRILLING("prilling", 2, 0, 1, false, false, false),
+        /** Catalytic Reformer: up to 2 fluids in, up to 2 fluids out, heat and optional catalyst. */
+        REFORMING("reforming", 2, 2, 0, true, false, true),
+        /** Oil Works Fluid Catalytic Cracker: 2 fluids in, up to 4 fluids and 3 items out, heat, optional catalyst. */
+        CATALYTIC_CRACKING("catalytic_cracking", 2, 4, 3, true, false, true),
+        /** Oil Works Delayed Coker: 2 fluids in, up to 2 fluids and 9 items out, heat or Ultra. */
+        DELAYED_COKING("delayed_coking", 2, 2, 9, true, true, false),
+        /** Oil Works Desalter: 2 fluids in, 2 fluids out, no heat. */
+        DESALTING("desalting", 2, 2, 0, false, false, false),
+        /** Oil Works Amine Treater: 2 fluids in, 2 fluids out, heat for regeneration. */
+        AMINE_TREATING("amine_treating", 2, 2, 0, true, false, false),
+        /** Oil Works Fuel Blending Tank: 2 fluids in, 1 fluid out, no heat. */
+        FUEL_BLENDING("fuel_blending", 2, 1, 0, false, false, false);
 
         public final String id;
         public final int maxFluidIn;

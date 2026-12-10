@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "PTK",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "P": {
+      "item": "create:mechanical_mixer"
+    },
+    "T": {
+      "item": "createevenmorerecipes:bronze_fluid_tank"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:solvent_extractor",
+    "count": 1
+  }
+}

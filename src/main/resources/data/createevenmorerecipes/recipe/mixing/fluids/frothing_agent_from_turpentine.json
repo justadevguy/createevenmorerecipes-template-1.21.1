@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:turpentine",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frothing_agent",
+      "amount": 1000
+    }
+  ]
+}

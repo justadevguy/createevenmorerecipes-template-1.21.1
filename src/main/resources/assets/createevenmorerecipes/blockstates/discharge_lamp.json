@@ -1,0 +1,640 @@
+{
+  "variants": {
+    "face=floor,facing=north,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none"
+    },
+    "face=floor,facing=east,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=none,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit"
+    },
+    "face=floor,facing=east,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=none,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_none_lit",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon"
+    },
+    "face=floor,facing=east,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=argon,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit"
+    },
+    "face=floor,facing=east,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=argon,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_argon_lit",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen"
+    },
+    "face=floor,facing=east,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=nitrogen,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit"
+    },
+    "face=floor,facing=east,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=nitrogen,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_nitrogen_lit",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine"
+    },
+    "face=floor,facing=east,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=chlorine,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit"
+    },
+    "face=floor,facing=east,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=chlorine,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_chlorine_lit",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia"
+    },
+    "face=floor,facing=east,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=ammonia,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit"
+    },
+    "face=floor,facing=east,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=ammonia,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_ammonia_lit",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg"
+    },
+    "face=floor,facing=east,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=lpg,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=north,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit"
+    },
+    "face=floor,facing=east,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "y": 90
+    },
+    "face=floor,facing=south,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "y": 180
+    },
+    "face=floor,facing=west,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "y": 270
+    },
+    "face=wall,facing=north,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 90
+    },
+    "face=wall,facing=east,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 180
+    },
+    "face=ceiling,facing=east,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=south,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=west,gas=lpg,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/discharge_lamp_lpg_lit",
+      "x": 180,
+      "y": 270
+    }
+  }
+}

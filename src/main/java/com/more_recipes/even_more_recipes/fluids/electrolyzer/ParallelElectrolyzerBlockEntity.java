@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
 import com.more_recipes.even_more_recipes.parallel.routing.LaneRoute;
@@ -100,7 +99,7 @@ public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity imp
         if (contents.isEmpty())
             return false;
         for (ItemStack content : contents)
-            if (!content.is(ExpansionItems.COPPER_ELECTRODE.get()))
+            if (!isElectrode(content))
                 return false;
         return true;
     }
@@ -127,7 +126,7 @@ public class ParallelElectrolyzerBlockEntity extends ElectrolyzerBlockEntity imp
         List<ItemStack> slots = PackageProcessing.slots(box);
         boolean moved = false;
         for (ItemStack stack : slots) {
-            if (!stack.is(ExpansionItems.COPPER_ELECTRODE.get()))
+            if (!isElectrode(stack))
                 continue;
             if (!moved) {
                 inputInv.setStackInSlot(0, stack.copyWithCount(1));

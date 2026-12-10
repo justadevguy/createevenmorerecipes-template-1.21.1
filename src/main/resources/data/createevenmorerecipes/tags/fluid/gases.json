@@ -31,6 +31,12 @@
     "createevenmorerecipes:wood_gas",
     "createevenmorerecipes:flowing_wood_gas",
     "createevenmorerecipes:coal_gas",
-    "createevenmorerecipes:flowing_coal_gas"
+    "createevenmorerecipes:flowing_coal_gas",
+    "createevenmorerecipes:natural_gas",
+    "createevenmorerecipes:flowing_natural_gas",
+    "createevenmorerecipes:sour_gas",
+    "createevenmorerecipes:flowing_sour_gas",
+    "createevenmorerecipes:helium",
+    "createevenmorerecipes:flowing_helium"
   ]
 }

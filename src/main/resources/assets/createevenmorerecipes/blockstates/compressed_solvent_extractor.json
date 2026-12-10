@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_solvent_extractor"
+    }
+  }
+}

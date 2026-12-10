@@ -24,18 +24,21 @@ import net.minecraft.network.codec.StreamCodec;
  * <li>{@code "ultra"}: the recipe needs an Ultra-heated Extreme Blaze Burner (shown as superheated).</li>
  * <li>{@code "cold"}: {@code chilled}, {@code frozen} or {@code cryogenic}: the recipe needs a Cold Plate of that
  * level beside the column (default none). A recipe needs heat or cold, never both.</li>
+ * <li>{@code "vacuum"}: the recipe only runs while the tower contains an active Vacuum Segment (Oil Works; default
+ * false). It combines with heat.</li>
  * </ul>
  */
 public class DistillingParams extends ProcessingRecipeParams {
 
     /** The three extra fields as one map codec, so they pair up with Create's own. */
-    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra, ColdLevel cold) {
+    private record Extras(List<Integer> levels, List<Integer> itemLevels, boolean ultra, ColdLevel cold, boolean vacuum) {
 
         static final MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.INT.listOf().optionalFieldOf("levels", List.of()).forGetter(Extras::levels),
             Codec.INT.listOf().optionalFieldOf("item_levels", List.of()).forGetter(Extras::itemLevels),
             Codec.BOOL.optionalFieldOf("ultra", false).forGetter(Extras::ultra),
-            ColdLevel.CODEC.optionalFieldOf("cold", ColdLevel.NONE).forGetter(Extras::cold)
+            ColdLevel.CODEC.optionalFieldOf("cold", ColdLevel.NONE).forGetter(Extras::cold),
+            Codec.BOOL.optionalFieldOf("vacuum", false).forGetter(Extras::vacuum)
         ).apply(i, Extras::new));
     }
 
@@ -48,8 +51,9 @@ public class DistillingParams extends ProcessingRecipeParams {
             params.itemLevels = List.copyOf(pair.getSecond().itemLevels());
             params.ultra = pair.getSecond().ultra();
             params.cold = pair.getSecond().cold();
+            params.vacuum = pair.getSecond().vacuum();
             return params;
-        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra, params.cold)));
+        }, params -> Pair.of(params, new Extras(params.levels, params.itemLevels, params.ultra, params.cold, params.vacuum)));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DistillingParams> STREAM_CODEC =
         ProcessingRecipeParams.streamCodec(DistillingParams::new);
@@ -62,6 +66,8 @@ public class DistillingParams extends ProcessingRecipeParams {
     public boolean ultra;
     /** The cold the recipe needs from a Cold Plate beside the column (none for every heat recipe; never both). */
     public ColdLevel cold = ColdLevel.NONE;
+    /** True if the recipe only runs while the tower holds an active Vacuum Segment (Oil Works). */
+    public boolean vacuum;
 
     @Override
     protected void encode(RegistryFriendlyByteBuf buffer) {
@@ -70,6 +76,7 @@ public class DistillingParams extends ProcessingRecipeParams {
         writeInts(buffer, itemLevels);
         buffer.writeBoolean(ultra);
         buffer.writeVarInt(cold.ordinal());
+        buffer.writeBoolean(vacuum);
     }
 
     @Override
@@ -79,6 +86,7 @@ public class DistillingParams extends ProcessingRecipeParams {
         itemLevels = readInts(buffer);
         ultra = buffer.readBoolean();
         cold = ColdLevel.byOrdinal(buffer.readVarInt());
+        vacuum = buffer.readBoolean();
     }
 
     private static void writeInts(RegistryFriendlyByteBuf buffer, List<Integer> values) {

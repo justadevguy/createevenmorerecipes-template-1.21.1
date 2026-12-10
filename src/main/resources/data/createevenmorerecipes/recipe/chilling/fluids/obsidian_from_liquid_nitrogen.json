@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "ingredients": [
+    {
+      "item": "minecraft:magma_block"
+    },
+    {
+      "item": "minecraft:magma_block"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:obsidian",
+      "count": 2
+    }
+  ],
+  "processing_time": 120
+}

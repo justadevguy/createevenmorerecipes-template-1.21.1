@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:acid_etcher"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:parallel_acid_etcher",
+    "count": 1
+  }
+}

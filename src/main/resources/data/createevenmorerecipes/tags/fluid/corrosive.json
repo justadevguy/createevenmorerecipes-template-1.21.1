@@ -29,6 +29,12 @@
     "createevenmorerecipes:pyroligneous_acid",
     "createevenmorerecipes:flowing_pyroligneous_acid",
     "createevenmorerecipes:titanium_tetrachloride",
-    "createevenmorerecipes:flowing_titanium_tetrachloride"
+    "createevenmorerecipes:flowing_titanium_tetrachloride",
+    "createevenmorerecipes:sour_gas",
+    "createevenmorerecipes:flowing_sour_gas",
+    "createevenmorerecipes:rich_amine",
+    "createevenmorerecipes:flowing_rich_amine",
+    "createevenmorerecipes:lean_amine",
+    "createevenmorerecipes:flowing_lean_amine"
   ]
 }

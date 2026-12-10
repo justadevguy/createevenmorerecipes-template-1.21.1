@@ -8,6 +8,7 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.industry.distillation.Distillation;
 import com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
+import com.more_recipes.even_more_recipes.oilworks.fuel.JerrycanItem;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -31,7 +32,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * The Combustion Engine and the Compressed Combustion Engine: a generator that burns fuel and needs no boiler.
  * <p>
- * Fuel is one item slot (anything with a furnace burn time) and one tank (any {@link CombustionFluidFuel}: lava,
+ * Fuel is one item slot (anything with a furnace burn time, or a Jerrycan holding a fluid fuel, which drains one unit
+ * at a time like the tank) and one tank (any {@link CombustionFluidFuel}: lava,
  * Molten Blaze, Ethanol, Naphtha). Items go first. Every fuel unit burns for a quarter of its furnace time: a unit is
  * one item, or {@value #FLUID_UNIT} mB of fluid (burn ticks per mB from the fuel table: lava 20, Molten Blaze 24,
  * Ethanol 16, Naphtha 30). Normal fuel spins the shaft at {@value #NORMAL_RPM} RPM, blaze fuel (items in
@@ -105,7 +107,7 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
-                return isFuel(stack);
+                return isSlotItem(stack);
             }
 
             @Override
@@ -147,6 +149,16 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
     public static boolean isFuel(ItemStack stack) {
         return itemBurn(stack) / DIVISOR > 0;
+    }
+
+    /** What the item slot takes: a burnable item, or (Oil Works) a Jerrycan holding a fluid fuel (it drains as fuel). */
+    public static boolean isSlotItem(ItemStack stack) {
+        return isFuel(stack) || isJerrycanFuel(stack);
+    }
+
+    /** True for a Jerrycan holding a fluid the engine burns. */
+    public static boolean isJerrycanFuel(ItemStack stack) {
+        return stack.getItem() instanceof JerrycanItem && isFluidFuel(JerrycanItem.contents(stack));
     }
 
     public static boolean isBlaze(ItemStack stack) {
@@ -230,6 +242,10 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
         ItemStack stack = fuelSlot.getStackInSlot(0);
         if (!stack.isEmpty())
             ticks += (long) stack.getCount() * (itemBurn(stack) / DIVISOR);
+        if (isJerrycanFuel(stack)) {
+            FluidStack held = JerrycanItem.contents(stack);
+            ticks += (long) held.getAmount() * fluidBurnPerMb(held) / DIVISOR;
+        }
         if (!tank.isEmpty())
             ticks += (long) tank.getFluidAmount() * fluidBurnPerMb(tank.getFluid()) / DIVISOR;
         return ticks / (float) (compressed ? COMPRESSED_BURN_RATE : 1) / 20f;
@@ -308,6 +324,23 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
     private boolean startUnit() {
         ItemStack stack = fuelSlot.getStackInSlot(0);
         if (!stack.isEmpty()) {
+            if (isJerrycanFuel(stack)) {
+                // A Jerrycan in the slot drains like the tank; the empty can is dropped.
+                FluidStack held = JerrycanItem.contents(stack);
+                int mb = Math.min(FLUID_UNIT, held.getAmount());
+                int ticks = Math.max(1, mb * fluidBurnPerMb(held) / DIVISOR);
+                int rpm = isBlazeFluid(held) ? BLAZE_RPM : NORMAL_RPM;
+                ItemStack can = stack.copy();
+                JerrycanItem.drain(can, mb);
+                if (JerrycanItem.contents(can).isEmpty()) {
+                    Block.popResource(level, worldPosition, can);
+                    fuelSlot.setStackInSlot(0, ItemStack.EMPTY);
+                } else {
+                    fuelSlot.setStackInSlot(0, can);
+                }
+                begin(ticks, rpm);
+                return true;
+            }
             if (isFuel(stack)) {
                 int rpm = isBlaze(stack) ? BLAZE_RPM : NORMAL_RPM;
                 int ticks = itemBurn(stack) / DIVISOR;

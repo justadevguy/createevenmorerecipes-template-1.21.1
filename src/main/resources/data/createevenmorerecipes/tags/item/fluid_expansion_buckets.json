@@ -45,6 +45,24 @@
     "createevenmorerecipes:molten_sulfur_bucket",
     "createevenmorerecipes:molten_slag_bucket",
     "createevenmorerecipes:liquid_concrete_bucket",
-    "createevenmorerecipes:titanium_tetrachloride_bucket"
+    "createevenmorerecipes:titanium_tetrachloride_bucket",
+    "createevenmorerecipes:heavy_crude_bucket",
+    "createevenmorerecipes:desalted_crude_bucket",
+    "createevenmorerecipes:lng_bucket",
+    "createevenmorerecipes:reformate_bucket",
+    "createevenmorerecipes:toluene_bucket",
+    "createevenmorerecipes:alkylate_bucket",
+    "createevenmorerecipes:premium_gasoline_bucket",
+    "createevenmorerecipes:jet_fuel_bucket",
+    "createevenmorerecipes:biodiesel_bucket",
+    "createevenmorerecipes:lube_cut_bucket",
+    "createevenmorerecipes:asphalt_binder_bucket",
+    "createevenmorerecipes:rich_amine_bucket",
+    "createevenmorerecipes:lean_amine_bucket",
+    "createevenmorerecipes:fire_foam_bucket",
+    "createevenmorerecipes:octane_booster_bucket",
+    "createevenmorerecipes:cetane_improver_bucket",
+    "createevenmorerecipes:road_paint_bucket",
+    "createevenmorerecipes:oil_slick_bucket"
   ]
 }

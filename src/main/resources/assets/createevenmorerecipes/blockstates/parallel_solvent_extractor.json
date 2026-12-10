@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/parallel_solvent_extractor"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/parallel_solvent_extractor",
+      "y": 90
+    }
+  }
+}

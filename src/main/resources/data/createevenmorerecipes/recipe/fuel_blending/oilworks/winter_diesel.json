@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:fuel_blending",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diesel",
+      "amount": 900
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:kerosene",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 120
+}

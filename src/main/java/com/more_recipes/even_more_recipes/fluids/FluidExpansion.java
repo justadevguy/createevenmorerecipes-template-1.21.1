@@ -21,6 +21,8 @@ public final class FluidExpansion {
     public static void init() {
         ExpansionFluids.init();
         ExpansionItems.init();
+        ExpansionFood.init();
+        com.more_recipes.even_more_recipes.fluids.decor.SlagDecor.init();
         com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.init();
         com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.init();
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.init();
@@ -58,11 +60,23 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.init();
         com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.init();
         com.more_recipes.even_more_recipes.fluids.tier.RowTiers.init();
+        com.more_recipes.even_more_recipes.fluids.reformer.Reformers.init();
+        com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.init();
+        com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors.init();
+        com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.init();
+        com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers.init();
+        com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.init();
+        com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractors.init();
+        com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherTiers.init();
+        com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractorTiers.init();
+        com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities.init();
+        com.more_recipes.even_more_recipes.oilworks.OilWorks.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
     public static void register(IEventBus modEventBus) {
         FluidExpansionAdvancements.register(modEventBus); // F12
+        FluidUsesDisplaySources.register(modEventBus);
         CastIronB.init(); // F4b
         CastIronB.register(modEventBus); // F4b
         com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.register(modEventBus);
@@ -71,6 +85,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.reactor.Reactors.register(modEventBus);
         com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.register(modEventBus);
+        com.more_recipes.even_more_recipes.oilworks.OilWorks.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
@@ -97,6 +112,14 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.commonSetup();
         com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.commonSetup();
         com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.reformer.Reformers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractors.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractorTiers.commonSetup();
+        FluidUsesDisplaySources.commonSetup();
+        com.more_recipes.even_more_recipes.oilworks.OilWorks.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -140,6 +163,17 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.tier.RowTiers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.reformer.Reformers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractors.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherTiers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractorTiers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.oilworks.OilWorks.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -147,6 +181,8 @@ public final class FluidExpansion {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(CastIronB.tabItems()); // F4b
         items.addAll(ExpansionItems.tabItems());
+        items.addAll(ExpansionFood.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.decor.SlagDecor.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.FluidMechanics.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.tabItems());
@@ -187,6 +223,17 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.compressor.GasCompressors.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.tier.RowTiers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.reformer.Reformers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractors.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherTiers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractorTiers.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.OilWorks.tabItems());
         return items;
     }
 }

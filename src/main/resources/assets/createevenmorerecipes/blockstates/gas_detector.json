@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "createevenmorerecipes:block/gas_detector"
+    },
+    "power=1": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=2": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=3": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=4": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=5": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=6": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=7": {
+      "model": "createevenmorerecipes:block/gas_detector_low"
+    },
+    "power=8": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=9": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=10": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=11": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=12": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=13": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=14": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    },
+    "power=15": {
+      "model": "createevenmorerecipes:block/gas_detector_high"
+    }
+  }
+}

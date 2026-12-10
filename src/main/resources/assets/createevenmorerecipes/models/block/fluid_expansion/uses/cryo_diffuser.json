@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/fluid_expansion/uses/steel_top",
+    "bottom": "createevenmorerecipes:block/fluid_expansion/uses/steel_top",
+    "side": "createevenmorerecipes:block/fluid_expansion/uses/cryo_diff_side",
+    "particle": "createevenmorerecipes:block/fluid_expansion/uses/cryo_diff_side"
+  }
+}

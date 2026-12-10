@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:reforming",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methanol",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gasoline",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_gas",
+      "amount": 200
+    }
+  ],
+  "processing_time": 200
+}

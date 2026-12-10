@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:reforming",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:coal_tar",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:benzene",
+      "amount": 350
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 200
+    }
+  ],
+  "processing_time": 200
+}

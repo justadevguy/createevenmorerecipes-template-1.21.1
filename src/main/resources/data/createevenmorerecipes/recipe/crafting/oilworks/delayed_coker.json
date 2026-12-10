@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CMC",
+    "CTC",
+    "CPC"
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "T": {
+      "item": "createevenmorerecipes:cast_iron_fluid_tank"
+    },
+    "P": {
+      "item": "createevenmorerecipes:cast_iron_fluid_pipe"
+    }
+  },
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:delayed_coker",
+    "count": 1
+  }
+}

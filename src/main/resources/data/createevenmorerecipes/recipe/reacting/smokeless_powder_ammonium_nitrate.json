@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nitrocellulose"
+    },
+    {
+      "item": "createevenmorerecipes:ammonium_nitrate"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methanol",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smokeless_powder",
+      "count": 3
+    }
+  ]
+}

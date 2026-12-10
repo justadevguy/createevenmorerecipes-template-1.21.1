@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 20,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass_pane",
+      "count": 6
+    }
+  ]
+}

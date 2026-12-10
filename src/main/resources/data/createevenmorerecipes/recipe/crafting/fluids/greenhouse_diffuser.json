@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "BTB",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "G": {
+      "item": "minecraft:bone_meal"
+    },
+    "T": {
+      "item": "createevenmorerecipes:bronze_fluid_tank"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:greenhouse_diffuser",
+    "count": 1
+  }
+}

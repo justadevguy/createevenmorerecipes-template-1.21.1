@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:washed_vermilion"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:purified_cinnabar"
+    }
+  ],
+  "processing_time": 80
+}

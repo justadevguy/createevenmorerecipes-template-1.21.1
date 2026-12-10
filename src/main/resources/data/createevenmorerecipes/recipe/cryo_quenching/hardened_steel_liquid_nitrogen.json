@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_quenching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:red_hot_steel_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardened_steel_sheet"
+    }
+  ],
+  "processing_time": 25
+}

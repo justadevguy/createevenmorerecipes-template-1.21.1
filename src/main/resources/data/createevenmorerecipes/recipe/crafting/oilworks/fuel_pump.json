@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PTP",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:cast_iron_fluid_tank"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:fuel_pump"
+  }
+}

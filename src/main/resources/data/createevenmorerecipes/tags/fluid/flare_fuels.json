@@ -29,6 +29,16 @@
     "createevenmorerecipes:wood_gas",
     "createevenmorerecipes:coal_gas",
     "createevenmorerecipes:benzene",
-    "createevenmorerecipes:methanol"
+    "createevenmorerecipes:methanol",
+    "createevenmorerecipes:natural_gas",
+    "createevenmorerecipes:flowing_natural_gas",
+    "createevenmorerecipes:sour_gas",
+    "createevenmorerecipes:flowing_sour_gas",
+    "createevenmorerecipes:toluene",
+    "createevenmorerecipes:flowing_toluene",
+    "createevenmorerecipes:reformate",
+    "createevenmorerecipes:flowing_reformate",
+    "createevenmorerecipes:oil_slick",
+    "createevenmorerecipes:flowing_oil_slick"
   ]
 }

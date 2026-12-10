@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 300
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:petroleum_gas",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cetane_improver",
+      "amount": 500
+    }
+  ]
+}

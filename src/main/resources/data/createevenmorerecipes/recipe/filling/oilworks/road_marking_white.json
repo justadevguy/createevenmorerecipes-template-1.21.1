@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:asphalt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:road_paint",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:road_marking_white"
+    }
+  ]
+}

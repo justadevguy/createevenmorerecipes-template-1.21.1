@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "STS",
+    " M "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "I": {
+      "item": "createevenmorerecipes:dry_ice"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryo_diffuser",
+    "count": 1
+  }
+}

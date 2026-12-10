@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -48,10 +49,11 @@ public final class ConcreteWorks {
 
     public static void init() {}
 
-    /** In {@code enqueueWork}: 6 SU per RPM and the Workshop machine Display Source. */
+    /** In {@code enqueueWork}: 6 SU per RPM, contraption mixing and the Workshop machine Display Source. */
     public static void commonSetup() {
         WorkshopMachines.stress(MIXER.block(), ConcreteMixerBlockEntity.STRESS_IMPACT, false);
         DisplaySource.BY_BLOCK.add(MIXER.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        MovementBehaviour.REGISTRY.register(MIXER.block().get(), new ConcreteMixerMovementBehaviour());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

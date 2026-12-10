@@ -39,6 +39,11 @@ public final class FluidExpansionClient {
         com.more_recipes.even_more_recipes.fluids.vulcanizer.client.VulcanizerClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.airintake.client.AirIntakeClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.dip.client.DipRowClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.reformer.client.ReformerClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.turbine.client.GasTurbineClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.cryo_quench.client.CryoQuenchClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.extractor.client.SolventExtractorClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.oilworks.client.OilWorksClient.init(modEventBus);
     }
 
     private static ResourceLocation tex(String name) {
@@ -78,6 +83,10 @@ public final class FluidExpansionClient {
 
     private static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            ItemBlockRenderTypes.setRenderLayer(
+                com.more_recipes.even_more_recipes.fluids.decor.SlagDecor.SLAG_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(
+                com.more_recipes.even_more_recipes.fluids.decor.SlagDecor.SLAG_GLASS_PANE.get(), RenderType.translucent());
             for (ExpansionFluid fluid : ExpansionFluids.all()) {
                 if (!fluid.placeable()) continue;
                 ItemBlockRenderTypes.setRenderLayer(fluid.source().get(), RenderType.translucent());

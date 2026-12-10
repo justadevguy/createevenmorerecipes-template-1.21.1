@@ -133,7 +133,9 @@ public final class FluidDecay {
             return;
         BlockState spill = fluid.getFluid().defaultFluidState().createLegacyBlock();
         if (spill.isAir() || fluid.getAmount() < 1000) {
-            controller.getTankInventory().drain(Math.min(fluid.getAmount(), 250), FluidAction.EXECUTE);
+            int lost = Math.min(fluid.getAmount(), 250);
+            controller.getTankInventory().drain(lost, FluidAction.EXECUTE);
+            com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.deposit(level, pos, fluid, lost);
             return;
         }
         for (Direction side : Direction.Plane.HORIZONTAL.shuffledCopy(level.random)) {
@@ -172,6 +174,8 @@ public final class FluidDecay {
 
     /** Escaping gas: a puff of cloud particles, and toxic gases poison living entities nearby. */
     public static void vent(ServerLevel level, BlockPos pos, FluidStack fluid) {
+        com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.deposit(level, pos, fluid,
+            Math.max(100, fluid.getAmount() / 10));
         level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.3, 0.2,
             0.3, 0.01);
         if (FluidHazards.isToxic(fluid))

@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.fluids.ponder;
 
 import com.more_recipes.even_more_recipes.fluids.ponder.scenes.ChemGasScenes;
 import com.more_recipes.even_more_recipes.fluids.ponder.scenes.ChemScenes;
+import com.more_recipes.even_more_recipes.fluids.ponder.scenes.FluidUsesScenes;
+import com.more_recipes.even_more_recipes.fluids.ponder.scenes.OilWorksScenes;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -20,5 +22,7 @@ public final class ChemPonderScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         ChemScenes.register(helper);
         ChemGasScenes.register(helper);
+        FluidUsesScenes.register(helper);
+        OilWorksScenes.register(helper);
     }
 }

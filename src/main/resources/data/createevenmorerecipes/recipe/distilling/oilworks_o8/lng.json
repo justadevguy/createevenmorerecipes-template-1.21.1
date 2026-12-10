@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "cold": "cryogenic",
+  "levels": [
+    1,
+    2,
+    3,
+    6
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lng",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lpg",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:nitrogen",
+      "amount": 50
+    },
+    {
+      "id": "createevenmorerecipes:helium",
+      "amount": 5
+    }
+  ],
+  "processing_time": 200
+}

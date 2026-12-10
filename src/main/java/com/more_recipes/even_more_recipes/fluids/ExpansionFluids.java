@@ -100,6 +100,28 @@ public final class ExpansionFluids {
     public static final ExpansionFluid MOLTEN_SLAG = def("molten_slag:MOLTEN:8A5030:H,V4");
     public static final ExpansionFluid LIQUID_CONCRETE = def("liquid_concrete:WATERY:9A9A94:P,V2");
     public static final ExpansionFluid TITANIUM_TETRACHLORIDE = def("titanium_tetrachloride:WATERY:E8E4C8:C2,T");
+    // Oil Works (guide/systems/oilworks.md)
+    public static final ExpansionFluid HEAVY_CRUDE = def("heavy_crude:OILY:15100C:P,F,V4");
+    public static final ExpansionFluid DESALTED_CRUDE = def("desalted_crude:OILY:241A12:F,V2");
+    public static final ExpansionFluid NATURAL_GAS = def("natural_gas:GAS:E8ECD0:F");
+    public static final ExpansionFluid SOUR_GAS = def("sour_gas:GAS:D8D4A0:F,C1,T");
+    public static final ExpansionFluid LNG = def("lng:CRYO:C8E0F0:F");
+    public static final ExpansionFluid HELIUM = def("helium:GAS:F8E0F0");
+    public static final ExpansionFluid REFORMATE = def("reformate:OILY:F4E0A0:F");
+    public static final ExpansionFluid TOLUENE = def("toluene:WATERY:F2ECC0:F,T");
+    public static final ExpansionFluid ALKYLATE = def("alkylate:OILY:F8F0D0:F");
+    public static final ExpansionFluid PREMIUM_GASOLINE = def("premium_gasoline:OILY:FFE488:F");
+    public static final ExpansionFluid JET_FUEL = def("jet_fuel:OILY:E8D8A8:F");
+    public static final ExpansionFluid BIODIESEL = def("biodiesel:OILY:C8D860:F");
+    public static final ExpansionFluid LUBE_CUT = def("lube_cut:OILY:B8902C:V2");
+    public static final ExpansionFluid ASPHALT_BINDER = def("asphalt_binder:OILY:14100C:V6");
+    public static final ExpansionFluid RICH_AMINE = def("rich_amine:WATERY:7AA8C0:C1");
+    public static final ExpansionFluid LEAN_AMINE = def("lean_amine:WATERY:A8D0E0:C1");
+    public static final ExpansionFluid FIRE_FOAM = def("fire_foam:WATERY:F4F4F4");
+    public static final ExpansionFluid OCTANE_BOOSTER = def("octane_booster:WATERY:D8C8F0:T");
+    public static final ExpansionFluid CETANE_IMPROVER = def("cetane_improver:WATERY:E8F0D0");
+    public static final ExpansionFluid ROAD_PAINT = def("road_paint:WATERY:F8F8F0");
+    public static final ExpansionFluid OIL_SLICK = def("oil_slick:OILY:0C0A08:P,F,V4");
 
     private ExpansionFluids() {}
 
@@ -171,9 +193,11 @@ public final class ExpansionFluids {
                 .sound(SoundActions.BUCKET_EMPTY, molten ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY)));
         BaseFlowingFluid.Properties[] props = new BaseFlowingFluid.Properties[1];
         DeferredHolder<Fluid, BaseFlowingFluid.Source> source =
-            OreProcessing.FLUIDS.register(id, () -> new BaseFlowingFluid.Source(props[0]));
+            OreProcessing.FLUIDS.register(id, () -> id.equals("oil_slick")
+                ? new com.more_recipes.even_more_recipes.oilworks.offshore.OilSlickFluid.Source(props[0]) : new BaseFlowingFluid.Source(props[0]));
         DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing =
-            OreProcessing.FLUIDS.register("flowing_" + id, () -> new BaseFlowingFluid.Flowing(props[0]));
+            OreProcessing.FLUIDS.register("flowing_" + id, () -> id.equals("oil_slick")
+                ? new com.more_recipes.even_more_recipes.oilworks.offshore.OilSlickFluid.Flowing(props[0]) : new BaseFlowingFluid.Flowing(props[0]));
         props[0] = new BaseFlowingFluid.Properties(type, source, flowing);
 
         boolean placeable = flags.contains(Flag.PLACEABLE);

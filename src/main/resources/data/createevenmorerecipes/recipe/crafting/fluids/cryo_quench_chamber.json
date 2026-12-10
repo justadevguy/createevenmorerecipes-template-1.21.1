@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "ITI",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cryo_quench_chamber",
+    "count": 1
+  }
+}

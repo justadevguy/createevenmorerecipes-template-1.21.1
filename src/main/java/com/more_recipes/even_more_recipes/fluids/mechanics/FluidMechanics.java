@@ -56,6 +56,9 @@ public final class FluidMechanics {
                 return;
             for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area))
                 entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
+            // Oil Works: the spill also feeds the vapour field (flammable and toxic clouds)
+            com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.deposit(level, BlockPos.containing(area.getCenter()),
+                fluid, 400);
         };
         for (ExpansionFluid fluid : ExpansionFluids.all()) {
             if (fluid.flags().contains(ExpansionFluid.Flag.TOXIC))

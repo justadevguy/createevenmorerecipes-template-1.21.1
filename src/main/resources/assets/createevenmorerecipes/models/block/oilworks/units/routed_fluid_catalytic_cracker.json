@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/oilworks/units/routed_fluid_catalytic_cracker_top",
+    "bottom": "createevenmorerecipes:block/oilworks/units/routed_fluid_catalytic_cracker_top",
+    "side": "createevenmorerecipes:block/oilworks/units/routed_fluid_catalytic_cracker_side",
+    "particle": "createevenmorerecipes:block/oilworks/units/routed_fluid_catalytic_cracker_side"
+  }
+}

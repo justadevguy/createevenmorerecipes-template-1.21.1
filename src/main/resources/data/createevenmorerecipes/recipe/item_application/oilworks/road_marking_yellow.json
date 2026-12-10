@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:road_marking_white"
+    },
+    {
+      "item": "minecraft:yellow_dye"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:road_marking_yellow"
+    }
+  ]
+}

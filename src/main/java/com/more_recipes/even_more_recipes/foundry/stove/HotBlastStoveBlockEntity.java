@@ -8,6 +8,7 @@ import java.util.Locale;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenBoostTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
@@ -49,7 +50,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * front) or while it heats up towards {@link Temperature#HOT} with air present. It blows once it is HOT.
  */
 public class HotBlastStoveBlockEntity extends SmartBlockEntity
-    implements BellowsTarget, TemperatureSource, IHaveGoggleInformation, BuffHeater {
+    implements BellowsTarget, OxygenBoostTarget, TemperatureSource, IHaveGoggleInformation, BuffHeater {
 
     /** What the burning stove heads for, in degrees C. */
     public static final int BURN_TEMPERATURE = Temperature.HOT + 400;
@@ -105,6 +106,8 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
     private float airShown;
     private long lastBurn = Long.MIN_VALUE / 2;
     private int updateTimer;
+    private long oxygenTick = Long.MIN_VALUE / 2;
+    private int oxygenTempBoost;
     /** I8 Smokestacks: the column above (recounted every {@link #TARGET_REFRESH} ticks, synced for goggles). */
     private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
     private long nextDraftCheck;
@@ -285,8 +288,10 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
             burned = burn();
         if (burned)
             lastBurn = now;
-        if (burned && target != null && temperature >= Temperature.HOT)
-            target.onHotBlast(Math.min(air, 1f), grade);
+        if (burned && target != null && temperature >= Temperature.HOT) {
+            BlastGrade outGrade = now - oxygenTick <= Temperature.AIR_TIMEOUT ? BlastGrade.HOT : grade;
+            target.onHotBlast(Math.min(air, 1f), outGrade);
+        }
 
         if (--updateTimer <= 0) {
             updateTimer = Temperature.UPDATE_INTERVAL;
@@ -330,7 +335,24 @@ public class HotBlastStoveBlockEntity extends SmartBlockEntity
 
     @Override
     public int targetTemperature() {
-        return burning ? BURN_TEMPERATURE : Temperature.AMBIENT;
+        if (!burning)
+            return Temperature.AMBIENT;
+        int ox = level != null && level.getGameTime() - oxygenTick <= Temperature.AIR_TIMEOUT ? oxygenTempBoost : 0;
+        return Math.min(Temperature.MAX, BURN_TEMPERATURE + ox);
+    }
+
+    @Override
+    public void onOxygenBoost(int tempBoost, float speedBonus) {
+        if (level == null)
+            return;
+        long time = level.getGameTime();
+        oxygenTempBoost = time == oxygenTick ? Math.max(oxygenTempBoost, tempBoost) : tempBoost;
+        oxygenTick = time;
+    }
+
+    @Override
+    public boolean needsOxygen() {
+        return burning;
     }
 
     // ---- Saving --------------------------------------------------------------------------------------------------

@@ -5,6 +5,8 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenBoostTarget;
+import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
@@ -61,7 +63,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Crucible is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedMachine, IHaveGoggleInformation, HeatDemander {
+public class CrucibleBlockEntity extends SmartBlockEntity
+    implements CompressedMachine, IHaveGoggleInformation, HeatDemander, OxygenBoostTarget {
 
     public static final int TANK_CAPACITY = 4000;
     public static final int COMPRESSED_TANK_CAPACITY = 32000;
@@ -98,6 +101,8 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
     private int draftCooldown;
     private boolean recheck = true;
     private @Nullable CrucibleSmeltingRecipe lastRecipe;
+    private long oxygenTick = Long.MIN_VALUE / 2;
+    private float oxygenSpeedBonus;
 
     public CrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -199,6 +204,20 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
         return lastRecipe == null || stalled ? HeatCondition.NONE : lastRecipe.heat();
     }
 
+    @Override
+    public void onOxygenBoost(int tempBoost, float speedBonus) {
+        if (level == null)
+            return;
+        long time = level.getGameTime();
+        oxygenSpeedBonus = time == oxygenTick ? Math.max(oxygenSpeedBonus, speedBonus) : speedBonus;
+        oxygenTick = time;
+    }
+
+    @Override
+    public boolean needsOxygen() {
+        return active && !stalled;
+    }
+
     // ---- Heat -------------------------------------------------------------------------------------------------
 
     @Override
@@ -262,8 +281,9 @@ public class CrucibleBlockEntity extends SmartBlockEntity implements CompressedM
         }
 
         int time = recipe.time();
+        float ox = level.getGameTime() - oxygenTick <= Temperature.AIR_TIMEOUT ? 1f + oxygenSpeedBonus : 1f;
         if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1) * draft.heat()); // I8 Smokestacks: draft speed
+            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1) * draft.heat() * ox); // I8 Smokestacks + Oxygen Injector
         if (progress < time) {
             setRunning(true);
             return;

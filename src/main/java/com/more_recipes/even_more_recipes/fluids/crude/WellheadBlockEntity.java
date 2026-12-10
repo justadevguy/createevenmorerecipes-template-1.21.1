@@ -15,6 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -37,7 +38,7 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
     public static final double MUD_BOOST = 1.5;
 
     /** What the last pump cycle did. */
-    public enum Status { IDLE, PUMPING, SLOW, FULL, OTHER_WELL, DRY }
+    public enum Status { IDLE, PUMPING, SLOW, FULL, OTHER_WELL, DRY, UNFORMED }
 
     private final FluidTank output = new FluidTank(OUTPUT_CAPACITY) {
         @Override
@@ -59,6 +60,7 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
     private long repRemaining;
     private boolean repSour;
     private float repRichness = 1f;
+    private boolean repHeavy;
     private float repRate;
     private boolean repMud;
     private Status status = Status.IDLE;
@@ -96,7 +98,22 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
     }
 
     public OilDeposit reportedDeposit() {
-        return new OilDeposit(repCapacity, repRemaining, repSour, repRichness);
+        return new OilDeposit(repCapacity, repRemaining, repSour, repRichness, 0, repHeavy);
+    }
+
+    /** The chunk whose deposit a Pumpjack on this Wellhead pumps (its own; the Offshore Wellhead's is under its riser). */
+    public ChunkPos depositChunk() {
+        return new ChunkPos(worldPosition);
+    }
+
+    /** Multiplies the pump rate (the Offshore Wellhead pumps twice as fast). */
+    public double rateMultiplier() {
+        return 1.0;
+    }
+
+    /** False while this Wellhead cannot pump at all (an Offshore Wellhead whose platform is not formed). */
+    public boolean canPump() {
+        return true;
     }
 
     // ---- Pumping (server, called by the Pumpjack) -------------------------------------------------------------------
@@ -147,6 +164,7 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         repRemaining = deposit.remainingMb();
         repSour = deposit.sour();
         repRichness = deposit.richness();
+        repHeavy = deposit.heavy();
         repRate = rate;
         repMud = mudBoost;
         if (level == null)
@@ -177,6 +195,10 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "other_well").withStyle(ChatFormatting.RED)));
             return;
         }
+        if (status == Status.UNFORMED) {
+            tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "unformed").withStyle(ChatFormatting.RED)));
+            return;
+        }
         if (status == Status.IDLE && !deposit.exists())
             return;
         if (!deposit.exists()) {
@@ -186,6 +208,8 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + (deposit.sour() ? "deposit_sour" : "deposit_sweet"),
             deposit.capacityBuckets(), String.format(java.util.Locale.ROOT, "%.2f", deposit.richness()))
             .withStyle(deposit.sour() ? ChatFormatting.GOLD : ChatFormatting.GREEN)));
+        if (deposit.heavy())
+            tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "heavy").withStyle(ChatFormatting.DARK_PURPLE)));
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "remaining", deposit.remainingMb())
             .withStyle(ChatFormatting.GRAY)));
         if (deposit.depleted())
@@ -214,6 +238,7 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tag.putLong("RepRemaining", repRemaining);
         tag.putBoolean("RepSour", repSour);
         tag.putFloat("RepRichness", repRichness);
+        tag.putBoolean("RepHeavy", repHeavy);
         tag.putFloat("RepRate", repRate);
         tag.putBoolean("RepMud", repMud);
         tag.putInt("Status", status.ordinal());
@@ -229,6 +254,7 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         repRemaining = tag.getLong("RepRemaining");
         repSour = tag.getBoolean("RepSour");
         repRichness = tag.contains("RepRichness") ? tag.getFloat("RepRichness") : 1f;
+        repHeavy = tag.getBoolean("RepHeavy");
         repRate = tag.getFloat("RepRate");
         repMud = tag.getBoolean("RepMud");
         status = Status.values()[Math.min(tag.getInt("Status"), Status.values().length - 1)];

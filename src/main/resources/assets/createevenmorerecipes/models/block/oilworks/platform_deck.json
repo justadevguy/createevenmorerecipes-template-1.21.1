@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/oilworks/deck_top",
+    "side": "createevenmorerecipes:block/oilworks/deck_side",
+    "bottom": "createevenmorerecipes:block/oilworks/deck_bottom",
+    "particle": "createevenmorerecipes:block/oilworks/deck_side"
+  }
+}

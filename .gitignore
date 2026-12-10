@@ -38,6 +38,7 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+.worktrees/
 
 ### Python tools ###
 __pycache__/

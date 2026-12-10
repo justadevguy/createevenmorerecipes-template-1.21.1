@@ -37,10 +37,12 @@ MOD = "createevenmorerecipes"
 
 # Existing types: only `fluids/` is ours. New types: only the top-level files.
 SUBDIR_TYPES = ["distilling", "crucible_smelting", "autoclaving", "chilling", "centrifuging", "pot_distilling",
-                "rendering", "oil_pressing", "mixing", "filling", "milling", "campfire_cooking"]
+                "rendering", "oil_pressing", "mixing", "filling", "milling", "campfire_cooking",
+                "compacting", "freezing", "growing", "sand_casting"]
 TOP_TYPES = ["tree_tapping", "fermenting", "evaporating", "settling", "blending", "dipping", "vulcanizing", "leaching",
              "pyrolysis", "glass_melting", "concrete_mixing", "reacting", "electrolyzing", "hydrotreating",
-             "steam_cracking", "polymerizing", "prilling"]
+             "steam_cracking", "polymerizing", "prilling",
+             "reforming", "acid_etching", "cryo_quenching", "solvent_extracting"]
 
 
 def m(n):
@@ -145,6 +147,7 @@ LEGACY = {  # hand-written by the build stages (F3-F5), reproduced exactly: {typ
         "nitrocellulose": {"type": "createevenmorerecipes:reacting", "processing_time": 200, "ingredients": [{"item": "minecraft:paper"}, {"item": "minecraft:paper"}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:nitric_acid", "amount": 100}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:sulfuric_acid", "amount": 50}], "results": [{"id": "createevenmorerecipes:nitrocellulose", "count": 2}]},
         "phenol": {"type": "createevenmorerecipes:reacting", "heat_requirement": "superheated", "processing_time": 200, "catalyst": {"item": "createevenmorerecipes:zeolite_catalyst"}, "ingredients": [{"type": "neoforge:single", "fluid": "createevenmorerecipes:benzene", "amount": 500}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:oxygen", "amount": 250}], "results": [{"id": "createevenmorerecipes:phenol", "amount": 400}]},
         "smokeless_powder": {"type": "createevenmorerecipes:reacting", "heat_requirement": "heated", "processing_time": 200, "ingredients": [{"item": "createevenmorerecipes:nitrocellulose"}, {"item": "createevenmorerecipes:nitrocellulose"}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:methanol", "amount": 100}], "results": [{"id": "createevenmorerecipes:smokeless_powder", "count": 3}]},
+        "smokeless_powder_ammonium_nitrate": {"type": "createevenmorerecipes:reacting", "heat_requirement": "heated", "processing_time": 200, "ingredients": [{"item": "createevenmorerecipes:nitrocellulose"}, {"item": "createevenmorerecipes:ammonium_nitrate"}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:methanol", "amount": 100}], "results": [{"id": "createevenmorerecipes:smokeless_powder", "count": 3}]},
         "solvay": {"type": "createevenmorerecipes:reacting", "heat_requirement": "heated", "processing_time": 200, "ingredients": [{"type": "neoforge:single", "fluid": "createevenmorerecipes:brine", "amount": 1000}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:ammonia", "amount": 250}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:carbon_dioxide", "amount": 500}], "results": [{"id": "createevenmorerecipes:soda_ash", "count": 2}, {"id": "createevenmorerecipes:ammonia", "amount": 200}]},
         "sulfuric_acid": {"type": "createevenmorerecipes:reacting", "heat_requirement": "heated", "processing_time": 200, "catalyst": {"item": "createevenmorerecipes:zeolite_catalyst"}, "ingredients": [{"type": "neoforge:single", "fluid": "createevenmorerecipes:sulfur_dioxide", "amount": 1000}, {"type": "neoforge:single", "fluid": "minecraft:water", "amount": 250}], "results": [{"id": "createevenmorerecipes:sulfuric_acid", "amount": 500}]},
         "synthetic_lubricant": {"type": "createevenmorerecipes:reacting", "heat_requirement": "superheated", "processing_time": 200, "catalyst": {"item": "createevenmorerecipes:zeolite_catalyst"}, "ingredients": [{"type": "neoforge:single", "fluid": "createevenmorerecipes:base_oil", "amount": 500}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:ethylene", "amount": 250}], "results": [{"id": "createevenmorerecipes:synthetic_lubricant", "amount": 500}]},
@@ -239,6 +242,7 @@ def distilling():
     col("liquid_air", m("liquid_air"), [("liquid_nitrogen", 700, 1), ("argon", 10, 4), ("liquid_oxygen", 200, 6)],
         heat=None, cold="frozen")
     col("coal_gas", m("coal_gas"), [("fuel_gas", 500, 2), ("crude_hydrogen", 300, 6)], heat=None, cold="cryogenic")
+    col("vinegar", m("vinegar"), [("distilled_water", 400, 1), ("acetic_acid", 600, 3)])
     col("diesel_cracking", m("diesel"), [("gasoline", 400, 7), ("petroleum_gas", 200, 8)], heat="superheated")
     col("bitumen_cracking", m("bitumen"), [("fuel_oil", 300, 2), ("diesel", 300, 4), ("gasoline", 150, 7)],
         heat="superheated", ultra=True)
@@ -318,6 +322,168 @@ def other_machines():
     # Haber process (a Reactor recipe: two gases in)
     processing("reacting", "haber", [fl(m("nitrogen"), 500), fl(m("crude_hydrogen"), 1500)], [fr(m("ammonia"), 1000)], 200,
                "superheated", None, catalyst={"item": m("zeolite_catalyst")})
+
+    # ---- Fluid Expansion Uses: Part A cross-system gap closure ------------------------------------------------------
+    # Bio & Culinary (Cream -> Butter, Bottling, Vinegar -> Acetic Acid, Pickled & Maple foods, Fish Oil & Lye)
+    processing("centrifuging", "butter_from_cream", [fl(m("cream"), 250)], [ir(m("butter"), 2)], 100, None, "fluids")
+    processing("create:mixing", "butter_from_cream", [fl(m("cream"), 250)], [ir(m("butter"), 2)], None, None, "fluids")
+    for drink, bottle in (("maple_syrup", "maple_syrup_bottle"), ("cider", "cider_bottle"), ("mead", "mead_bottle")):
+        processing("create:filling", bottle, it("minecraft:glass_bottle") + [fl(m(drink), 250)],
+                   [ir(m(bottle))], None, None, "fluids")
+    processing("pot_distilling", "acetic_acid_from_vinegar", [fl(m("vinegar"), 1000)],
+               [fr(m("acetic_acid"), 500), fr(m("distilled_water"), 400)], 200, "heated", "fluids")
+    processing("create:mixing", "buttered_bread", it("minecraft:bread") + it(m("butter")),
+               [ir(m("buttered_bread"))], None, None, "fluids")
+    processing("create:mixing", "buttered_potato", it("minecraft:baked_potato") + it(m("butter")) + it(m("salt")),
+               [ir(m("buttered_potato"))], None, None, "fluids")
+    processing("create:filling", "maple_glazed_apple", it("minecraft:apple") + [fl(m("maple_syrup"), 100)],
+               [ir(m("maple_glazed_apple"))], None, None, "fluids")
+    processing("create:mixing", "maple_pancakes",
+               it("minecraft:wheat") + it("minecraft:egg") + it(m("butter")) + [fl(m("maple_syrup"), 100)],
+               [ir(m("maple_pancakes"))], None, "heated", "fluids")
+    processing("create:mixing", "sugar_from_maple_syrup", [fl(m("maple_syrup"), 250)],
+               [ir("minecraft:sugar", 4)], None, "heated", "fluids")
+    for item_in, item_out, name in (
+        ("minecraft:dried_kelp", "pickled_kelp", "pickled_kelp"),
+        ("minecraft:beetroot", "pickled_beetroot", "pickled_beetroot"),
+        ("minecraft:egg", "pickled_egg", "pickled_egg"),
+    ):
+        processing("create:mixing", name, it(item_in, 2) + it(m("salt")) + [fl(m("vinegar"), 200)],
+                   [ir(m(name), 2)], None, None, "fluids")
+    processing("create:mixing", "soap_from_fish_oil", [fl(m("fish_oil"), 250), fl(m("lye"), 250)],
+               [ir(m("soap"), 3)], None, "heated", "fluids")
+    processing("create:compacting", "candle_from_fish_oil", it("minecraft:string") + [fl(m("fish_oil"), 100)],
+               [ir("minecraft:candle")], None, None, "fluids")
+    processing("create:mixing", "paper_from_lye", [tg("minecraft:logs_that_burn"), fl(m("lye"), 250)],
+               [ir("minecraft:paper", 4)], None, "heated", "fluids")
+
+    # Turpentine Frothing Agent alt, Chlorine Bleaching, Ammonium Nitrate Fertilizer/Explosives/Growing
+    processing("create:mixing", "frothing_agent_from_turpentine",
+               it(m("rosin")) + [fl(m("turpentine"), 500), fl("minecraft:water", 500)],
+               [fr(m("frothing_agent"), 1000)], None, "heated", "fluids")
+    processing("create:mixing", "bleach_wool", [tg("minecraft:wool"), fl(m("chlorine"), 100), fl("minecraft:water", 250)],
+               [ir("minecraft:white_wool")], None, None, "fluids")
+    processing("create:mixing", "liquid_fertilizer_ammonium_nitrate",
+               it(m("ammonium_nitrate")) + [fl("minecraft:water", 1000)],
+               [fr(m("liquid_fertilizer"), 2000)], None, None, "fluids")
+    processing("create:mixing", "seismic_charge_ammonium_nitrate",
+               it(m("ammonium_nitrate")) + it("minecraft:charcoal") + it("minecraft:clay_ball") + [fl(m("diesel"), 100)],
+               [ir(m("seismic_charge"), 6)], None, None, "fluids")
+    processing("create:mixing", "moss_ammonium_nitrate",
+               it("minecraft:cobblestone") + it(m("ammonium_nitrate")) + [fl("minecraft:water", 250)],
+               [ir("minecraft:mossy_cobblestone", 2)], None, None, "fluids")
+    processing("create:mixing", "grass_ammonium_nitrate",
+               it("minecraft:dirt") + it(m("ammonium_nitrate")) + [fl("minecraft:water", 250)],
+               [ir("minecraft:grass_block", 2)], None, None, "fluids")
+
+    # Cryo fluids in Cryo Chiller & Compacting
+    processing("chilling", "packed_ice_from_chilled_brine",
+               it("minecraft:ice", 2) + [fl(m("chilled_brine"), 250)], [ir("minecraft:packed_ice", 2)], 120, None, "fluids")
+    processing("chilling", "blue_ice_from_liquid_nitrogen",
+               it("minecraft:packed_ice", 2) + [fl(m("liquid_nitrogen"), 250)], [ir("minecraft:blue_ice", 2)], 120, None, "fluids")
+    processing("chilling", "obsidian_from_liquid_nitrogen",
+               it("minecraft:magma_block", 2) + [fl(m("liquid_nitrogen"), 250)], [ir("minecraft:obsidian", 2)], 120, None, "fluids")
+    processing("create:compacting", "dry_ice_packed_ice", it("minecraft:snow_block", 2) + it(m("dry_ice")),
+               [ir("minecraft:packed_ice", 2)], None, None, "fluids")
+
+    # Sand Caster (Molten Glass & Molten Slag) + Slag Decor recipes
+    processing("sand_casting", "glass", it(m("casting_sand")) + [fl(m("molten_glass"), 250)],
+               [ir("minecraft:glass")], 60, None, "fluids")
+    processing("sand_casting", "slag_glass", it(m("casting_sand")) + [fl(m("molten_slag"), 250)],
+               [ir(m("slag_glass"), 2)], 80, None, "fluids")
+    processing("create:mixing", "slag_glass", [tg("c:sands"), fl(m("molten_slag"), 250)],
+               [ir(m("slag_glass"), 2)], None, "heated", "fluids")
+    processing("create:compacting", "slag_bricks", [fl(m("molten_slag"), 250)],
+               [ir(m("slag_bricks"), 2)], None, None, "fluids")
+
+    # ---- Fluid Expansion Uses: Part B new machines (reforming, acid_etching, cryo_quenching, solvent_extracting) -----
+    # Catalytic Reformer (`reforming`, ChemRecipe: fluids only, catalyst optional)
+    processing("reforming", "naphtha_to_gasoline", [fl(m("naphtha"), 1000), fl(m("dry_hydrogen"), 50)],
+               [fr(m("gasoline"), 700), fr(m("crude_hydrogen"), 200)], 200, "superheated",
+               catalyst={"item": m("zeolite_catalyst")})
+    processing("reforming", "methanol_to_gasoline", [fl(m("methanol"), 1000)],
+               [fr(m("gasoline"), 400), fr(m("petroleum_gas"), 200)], 200, "superheated",
+               catalyst={"item": m("zeolite_catalyst")})
+    processing("reforming", "fuel_oil_reforming", [fl(m("fuel_oil"), 1000)],
+               [fr(m("diesel"), 500), fr(m("naphtha"), 250)], 200, "superheated",
+               catalyst={"item": m("zeolite_catalyst")})
+    processing("reforming", "coal_tar_aromatics", [fl(m("coal_tar"), 1000)],
+               [fr(m("benzene"), 350), fr(m("fuel_gas"), 200)], 200, "heated",
+               catalyst={"item": m("zeolite_catalyst")})
+
+    # Acid Etching Bath (`acid_etching`: Quartz polishing, stone/glass decor, hardware/circuit etching, copper pickling)
+    for infused, polished in (
+        ("smoky_quartz", "polished_smoky_quartz"),
+        ("frost_quartz", "polished_frost_quartz"),
+        ("citrine", "polished_citrine"),
+        ("storm_quartz", "polished_storm_quartz"),
+        ("ender_quartz", "polished_ender_quartz"),
+        ("verdant_quartz", "polished_verdant_quartz"),
+        ("ember_quartz", "polished_ember_quartz"),
+        ("black_onyx", "polished_black_onyx"),
+        ("prismatic_quartz", "polished_prismatic_quartz"),
+    ):
+        processing("acid_etching", "polish_" + infused,
+                   it(m(infused)) + [fl(m("etching_acid"), 50)], [ir(m(polished))], 40)
+    processing("acid_etching", "polish_rose_quartz",
+               it("create:rose_quartz") + [fl(m("etching_acid"), 50)], [ir("create:polished_rose_quartz")], 40)
+    processing("acid_etching", "etched_electron_tube",
+               it("create:polished_rose_quartz") + [tg("%s:gated/plates/red_alloy" % MOD), fl(m("etching_acid"), 100)],
+               [ir("create:electron_tube", 2)], 60)
+    processing("acid_etching", "chiseled_stone_bricks",
+               it("minecraft:stone_bricks") + [fl(m("nitric_acid"), 25)], [ir("minecraft:chiseled_stone_bricks")], 40)
+    processing("acid_etching", "cracked_stone_bricks",
+               it("minecraft:stone_bricks") + [fl(m("acetic_acid"), 25)], [ir("minecraft:cracked_stone_bricks")], 40)
+    processing("acid_etching", "frosted_slag_glass",
+               it("minecraft:glass") + [fl(m("hydrochloric_acid"), 50)], [ir(m("slag_glass"))], 40)
+    processing("acid_etching", "etched_copper_cleaning",
+               it("minecraft:oxidized_copper") + [fltag("%s:pickling_acids" % MOD, 25)],
+               [ir("minecraft:copper_block")], 30)
+
+    # Cryo-Quench Chamber (`cryo_quenching`: Red-hot Steel tempering, Frost Quartz, ice/obsidian)
+    processing("cryo_quenching", "hardened_steel_chilled_brine",
+               it(m("red_hot_steel_sheet")) + [fl(m("chilled_brine"), 100)], [ir(m("hardened_steel_sheet"))], 50)
+    processing("cryo_quenching", "hardened_steel_liquid_nitrogen",
+               it(m("red_hot_steel_sheet")) + [fl(m("liquid_nitrogen"), 50)], [ir(m("hardened_steel_sheet"))], 25)
+    processing("cryo_quenching", "frost_quartz_liquid_nitrogen",
+               [tg("c:gems/quartz"), fl(m("liquid_nitrogen"), 100)], [ir(m("frost_quartz"), 2)], 60)
+    processing("cryo_quenching", "frost_quartz_chilled_brine",
+               [tg("c:gems/quartz"), fl(m("chilled_brine"), 200)], [ir(m("frost_quartz"))], 80)
+    processing("cryo_quenching", "blue_ice_quench",
+               it("minecraft:packed_ice", 2) + [fl(m("liquid_nitrogen"), 100)], [ir("minecraft:blue_ice", 2)], 40)
+    processing("cryo_quenching", "packed_ice_quench",
+               it("minecraft:ice", 2) + [fl(m("chilled_brine"), 100)], [ir("minecraft:packed_ice", 2)], 40)
+    processing("cryo_quenching", "obsidian_quench",
+               it("minecraft:magma_block") + [fl(m("liquid_nitrogen"), 100)], [ir("minecraft:obsidian")], 40)
+
+    # Solvent Extractor (`solvent_extracting`: Oil Sludge/Shale Ash recovery, Rosin/Latex/Wax/Dyes)
+    processing("solvent_extracting", "oil_sludge_recovery",
+               it(m("oil_sludge"), 2) + [fl(m("benzene"), 250)],
+               [fr(m("base_oil"), 400), ir(m("brimstone"))], 100)
+    processing("solvent_extracting", "oil_sludge_gasoline",
+               it(m("oil_sludge"), 2) + [fl(m("gasoline"), 250)],
+               [fr(m("base_oil"), 350), ir(m("paraffin_wax"))], 100)
+    processing("solvent_extracting", "shale_ash_leach",
+               it(m("shale_ash"), 2) + [fl(m("acetic_acid"), 250)],
+               [ir(m("gypsum"), 2), ir(m("soda_ash"))], 100)
+    processing("solvent_extracting", "rosin_from_spruce",
+               [tg("minecraft:spruce_logs"), fl(m("methanol"), 200)],
+               [ir(m("rosin"), 3), fr(m("pine_resin"), 200)], 80)
+    processing("solvent_extracting", "rosin_from_bark_mulch",
+               it(m("bark_mulch"), 4) + [fl(m("turpentine"), 200)],
+               [ir(m("rosin"), 2), ir("minecraft:paper", 2)], 80)
+    processing("solvent_extracting", "latex_from_jungle",
+               [tg("minecraft:jungle_logs"), fl(m("methanol"), 200)],
+               [fr(m("latex"), 400)], 80)
+    processing("solvent_extracting", "paraffin_from_coal",
+               it("minecraft:coal", 2) + [fl(m("benzene"), 250)],
+               [ir(m("paraffin_wax"), 3), fr(m("fuel_gas"), 150)], 100)
+    processing("solvent_extracting", "red_dye_extraction",
+               it("minecraft:poppy", 2) + [fl(m("methanol"), 100)], [ir("minecraft:red_dye", 4)], 60)
+    processing("solvent_extracting", "blue_dye_extraction",
+               it("minecraft:cornflower", 2) + [fl(m("methanol"), 100)], [ir("minecraft:blue_dye", 4)], 60)
+    processing("solvent_extracting", "yellow_dye_extraction",
+               it("minecraft:dandelion", 2) + [fl(m("methanol"), 100)], [ir("minecraft:yellow_dye", 4)], 60)
 
 
 def build():
@@ -470,6 +636,9 @@ def main():
             if isf:
                 produced.setdefault(rid, set()).add(rel)
         # The Cryo Chiller / Spout style fluid inputs of a tag are not tracked.
+    # LOOPS_OK: closed solvent cycles that lose fluid on every pass and need an outside feed (Oil Works: the Amine
+    # Treater sweetens Sour Gas with Lean Amine -> Rich Amine, and regenerating gives back 96%).
+    LOOPS_OK = [{"lean_amine", "rich_amine"}]
     # 4. Loops between different fluids (Tarjan-free DFS on the small graph).
     exp = {m(f) for f in expansion_fluids()}
     seen_cycles = set()
@@ -484,6 +653,8 @@ def main():
     for f in sorted(exp):
         dfs(f, f, [f], {f})
     for cyc in sorted(seen_cycles):
+        if {c.split(":")[1] for c in cyc} in LOOPS_OK:
+            continue
         errors.append("fluid loop: " + " <-> ".join(c.split(":")[1] for c in cyc))
 
     print("Fluid recipes: %d files (%d written or removed)." % (len(WANTED), changed))

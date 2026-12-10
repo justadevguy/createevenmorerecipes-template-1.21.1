@@ -535,7 +535,8 @@ def write_all():
 
 
 def _extra_owned(path):
-    return False  # the Offcut recipe writer (stage 1) registers its files here
+    parts = path.relative_to(RECIPES).parts
+    return len(parts) >= 2 and parts[:2] == ("sand_casting", "fluids")
 
 
 # --- checks ----------------------------------------------------------------------------------------------------------

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:vulcanizing",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:latex",
+      "amount": 250
+    },
+    {
+      "tag": "createevenmorerecipes:sulfur"
+    },
+    {
+      "item": "createevenmorerecipes:carbon_black"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubber",
+      "count": 3
+    }
+  ]
+}

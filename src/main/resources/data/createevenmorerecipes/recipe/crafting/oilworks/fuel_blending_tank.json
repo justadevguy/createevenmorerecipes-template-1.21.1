@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS",
+    "PTK",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    },
+    "K": {
+      "item": "create:shaft"
+    }
+  },
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:fuel_blending_tank",
+    "count": 1
+  }
+}

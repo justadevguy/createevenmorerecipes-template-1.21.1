@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS",
+    "STS",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    },
+    "F": {
+      "item": "createevenmorerecipes:zeolite_catalyst"
+    }
+  },
+  "category": "misc",
+  "result": {
+    "id": "createevenmorerecipes:fluid_catalytic_cracker",
+    "count": 1
+  }
+}

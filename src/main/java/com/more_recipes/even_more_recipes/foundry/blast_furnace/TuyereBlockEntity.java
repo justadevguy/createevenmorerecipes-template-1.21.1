@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.foundry.blast_furnace;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenBoostTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
@@ -19,13 +20,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@link HotBlastTarget}) only leaves its strength and the game time here; the furnace controller sums what its
  * formed Tuyeres received in the last {@link Temperature#AIR_TIMEOUT} ticks when it updates its temperature.
  */
-public class TuyereBlockEntity extends BlastFurnacePartBlockEntity implements BellowsTarget, HotBlastTarget, IHaveGoggleInformation {
+public class TuyereBlockEntity extends BlastFurnacePartBlockEntity
+    implements BellowsTarget, HotBlastTarget, OxygenBoostTarget, IHaveGoggleInformation {
 
     private long bellowsTime = Long.MIN_VALUE / 2;
     private float bellowsStrength;
     private long blastTime = Long.MIN_VALUE / 2;
     private float blastStrength;
     private BlastGrade blastGrade = BlastGrade.WARM;
+    private long oxygenTime = Long.MIN_VALUE / 2;
+    private int oxygenTempBoost;
+    private float oxygenSpeedBonus;
 
     public TuyereBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -57,6 +62,35 @@ public class TuyereBlockEntity extends BlastFurnacePartBlockEntity implements Be
             blastGrade = grade;
         }
         blastTime = time;
+    }
+
+    @Override
+    public void onOxygenBoost(int tempBoost, float speedBonus) {
+        if (level == null)
+            return;
+        long time = level.getGameTime();
+        if (time == oxygenTime) {
+            oxygenTempBoost = Math.max(oxygenTempBoost, tempBoost);
+            oxygenSpeedBonus = Math.max(oxygenSpeedBonus, speedBonus);
+        } else {
+            oxygenTempBoost = tempBoost;
+            oxygenSpeedBonus = speedBonus;
+        }
+        oxygenTime = time;
+    }
+
+    public int oxygenTempBoost(long now) {
+        return now - oxygenTime <= Temperature.AIR_TIMEOUT ? oxygenTempBoost : 0;
+    }
+
+    public float oxygenSpeedBonus(long now) {
+        return now - oxygenTime <= Temperature.AIR_TIMEOUT ? oxygenSpeedBonus : 0f;
+    }
+
+    @Override
+    public boolean needsOxygen() {
+        BlastFurnaceBlockEntity furnace = controller();
+        return furnace != null && furnace.isBurning();
     }
 
     /** The Bellows strength it got, 0 if none arrived within {@link Temperature#AIR_TIMEOUT} ticks of {@code now}. */

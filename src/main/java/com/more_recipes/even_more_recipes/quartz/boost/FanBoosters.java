@@ -4,6 +4,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+import com.more_recipes.even_more_recipes.fluids.utility.CryoDiffuserBlock;
+import com.more_recipes.even_more_recipes.fluids.utility.FluidUtilities;
+import com.more_recipes.even_more_recipes.fluids.utility.GreenhouseDiffuserBlock;
 import com.more_recipes.even_more_recipes.freezing.Freezing;
 import com.more_recipes.even_more_recipes.growing.Growing;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
@@ -122,7 +125,16 @@ public final class FanBoosters {
      * Bulk Freezing like a Frost Quartz Block (Fluid Expansion F8b). Not stacked: +1 at most per segment.
      */
     public static boolean isBooster(BlockState state, TagKey<Block> booster) {
-        return state.is(booster) || (booster == FREEZING && ColdLevel.of(state) == ColdLevel.CRYOGENIC);
+        if (state.is(booster))
+            return true;
+        if (booster == FREEZING) {
+            if (ColdLevel.of(state) == ColdLevel.CRYOGENIC)
+                return true;
+            return state.is(FluidUtilities.CRYO_DIFFUSER.get()) && state.getValue(CryoDiffuserBlock.LIT);
+        }
+        if (booster == GROWING)
+            return state.is(FluidUtilities.GREENHOUSE_DIFFUSER.get()) && state.getValue(GreenhouseDiffuserBlock.LIT);
+        return false;
     }
 
     /** Before an entity at {@code offset} blocks from the source is processed. */

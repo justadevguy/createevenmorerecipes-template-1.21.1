@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "tag": "minecraft:jungle_logs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methanol",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:latex",
+      "amount": 400
+    }
+  ],
+  "processing_time": 80
+}

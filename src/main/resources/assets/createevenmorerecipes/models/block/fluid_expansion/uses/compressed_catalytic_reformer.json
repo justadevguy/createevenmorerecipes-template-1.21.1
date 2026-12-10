@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/fluid_expansion/uses/comp_top",
+    "bottom": "createevenmorerecipes:block/fluid_expansion/uses/comp_top",
+    "side": "createevenmorerecipes:block/fluid_expansion/uses/comp_reformer_side",
+    "particle": "createevenmorerecipes:block/fluid_expansion/uses/comp_reformer_side"
+  }
+}
