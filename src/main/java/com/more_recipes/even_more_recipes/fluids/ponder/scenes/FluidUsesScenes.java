@@ -86,7 +86,7 @@ public final class FluidUsesScenes {
         scene.idle(15);
 
         scene.overlay().showText(70)
-            .text("Gas Turbines burn Fuel Gas, Petroleum Gas, Hydrogen, Coal Gas, or Wood Gas to produce 8192 SU at 64 RPM.")
+            .text("Gas Turbines burn Fuel Gas, Petroleum Gas, Hydrogen, Coal Gas, Wood Gas, Natural Gas, LPG, Kerosene or Jet Fuel to produce 8192 SU at 64 RPM.")
             .pointAt(util.vector().centerOf(turb))
             .placeNearTarget();
         scene.idle(80);

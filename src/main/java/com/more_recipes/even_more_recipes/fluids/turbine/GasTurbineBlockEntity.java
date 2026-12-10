@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
- * Gas Turbine (and Compressed Gas Turbine): burns fuel gases to generate {@value #RPM} RPM at {@value #CAPACITY} SU/RPM
+ * Gas Turbine (and Compressed Gas Turbine): burns fuel gases (and, since Oil Works, Natural Gas, LPG, Kerosene and Jet Fuel) to generate {@value #RPM} RPM at {@value #CAPACITY} SU/RPM
  * (8192 SU base, 8x when compressed). Supplying Oxygen to the secondary tank grants x{@value #OXYGEN_BOOST} capacity.
  */
 public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine {
@@ -38,6 +39,12 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
     public static final int OXYGEN_USE = 1;
     public static final int OXYGEN_INTERVAL = 10;
     public static final float OXYGEN_BOOST = 1.5f;
+
+    /** Oil Works S3: burn ticks per mB of the fuels added there (liquids work too since then). */
+    public static final int NATURAL_GAS_TICKS = 8;
+    public static final int JET_FUEL_TICKS = 14;
+    public static final int KEROSENE_TICKS = 11;
+    public static final int LPG_TICKS = 10;
 
     private static final ResourceLocation FUEL_GAS = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "fuel_gas");
 
@@ -87,6 +94,15 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
             return 6;
         if (f == ExpansionFluids.WOOD_GAS.source().get() || f == ExpansionFluids.WOOD_GAS.flowing().get())
             return 5;
+        // Oil Works S3: Natural Gas and the liquid fuels.
+        if (f == ExpansionFluids.JET_FUEL.source().get() || f == ExpansionFluids.JET_FUEL.flowing().get())
+            return JET_FUEL_TICKS;
+        if (f == IndustryFluids.KEROSENE.source().get() || f == IndustryFluids.KEROSENE.flowing().get())
+            return KEROSENE_TICKS;
+        if (f == ExpansionFluids.LPG.source().get() || f == ExpansionFluids.LPG.flowing().get())
+            return LPG_TICKS;
+        if (f == ExpansionFluids.NATURAL_GAS.source().get() || f == ExpansionFluids.NATURAL_GAS.flowing().get())
+            return NATURAL_GAS_TICKS;
         return 0;
     }
 

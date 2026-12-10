@@ -25,7 +25,8 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
  * optional top-level {@code "levels"} list (one per fluid result, strictly increasing; default result i -> level
  * i + 1). A result whose level has no segment is not produced. The optional {@code "item_levels"} list gives each
  * item result the tower height it needs (0 or absent = always produced). The optional {@code "ultra": true} asks for
- * an Ultra-heated Extreme Blaze Burner (see {@link DistillingParams}).
+ * an Ultra-heated Extreme Blaze Burner (see {@link DistillingParams}), and the optional {@code "vacuum": true} asks
+ * for an active Vacuum Segment in the tower (Oil Works).
  * <p>
  * The Distillation Column matches it by its input tank ({@link #matches(FluidStack)}), not through the item-based
  * {@code matches}.
@@ -101,6 +102,16 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
         return params.cold != ColdLevel.NONE;
     }
 
+    /** True if the recipe needs an active Vacuum Segment in the tower (Oil Works). */
+    public boolean vacuum() {
+        return params.vacuum;
+    }
+
+    /** True if the heat, cold and vacuum are enough to run the recipe. */
+    public boolean conditionsSatisfied(AutoclaveHeat heat, ColdLevel cold, boolean vacuumActive) {
+        return (!params.vacuum || vacuumActive) && conditionsSatisfied(heat, cold);
+    }
+
     /** True if the heat under the column and the cold beside it are enough to run the recipe. */
     public boolean conditionsSatisfied(AutoclaveHeat heat, ColdLevel cold) {
         return isCold() ? cold.satisfies(params.cold) : heatSatisfied(heat);
@@ -108,7 +119,7 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
 
     /** How demanding the recipe is, for preferring the most demanding one that is satisfied: heat rank, or the cold level for a cold recipe. */
     public int rank() {
-        return isCold() ? params.cold.ordinal() : heatRank();
+        return (isCold() ? params.cold.ordinal() : heatRank()) * 2 + (params.vacuum ? 1 : 0);
     }
 
     /** True if the burner heat under the column is enough to run the recipe. */
@@ -139,6 +150,8 @@ public class DistillingRecipe extends ProcessingRecipe<SingleRecipeInput, Distil
             errors.add("Distilling needs exactly one fluid ingredient, not " + fluidIngredients.size() + ".");
         if (fluidResults.isEmpty())
             errors.add("Distilling needs at least one fluid result.");
+        if (params.vacuum && isCold())
+            errors.add("Distilling vacuum recipes run on heat, not cold.");
         if (isCold() && (ultra() || requiredHeat != HeatCondition.NONE))
             errors.add("Distilling needs heat or cold, never both.");
         List<Integer> levels = params.levels;
