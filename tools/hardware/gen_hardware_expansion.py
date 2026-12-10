@@ -173,26 +173,27 @@ def gen_structural() -> None:
         item_block_model(tid)
         loot_self(tid)
 
-        # Catwalk
-        cid = f"{metal}_catwalk"
-        make_metal_tex(cid, "catwalk", metal)
-        write_json(ASSETS / "blockstates" / f"{cid}.json", {"variants": {"": {"model": f"{MODID}:block/{cid}"}}})
-        write_json(
-            ASSETS / "models" / "block" / f"{cid}.json",
-            {
-                "parent": "minecraft:block/block",
-                "textures": {"all": f"{MODID}:block/hardware_expansion/{cid}", "particle": f"{MODID}:block/hardware_expansion/{cid}"},
-                "elements": [
-                    {
-                        "from": [0, 0, 0],
-                        "to": [16, 2, 16],
-                        "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#all"} for f in ("north", "south", "east", "west", "up", "down")},
-                    }
-                ],
-            },
-        )
-        item_block_model(cid)
-        loot_self(cid)
+        # Catwalk (iron and bronze only: steel and titanium catwalks are Industry / Titanium decor blocks)
+        if metal in ("iron", "bronze"):
+            cid = f"{metal}_catwalk"
+            make_metal_tex(cid, "catwalk", metal)
+            write_json(ASSETS / "blockstates" / f"{cid}.json", {"variants": {"": {"model": f"{MODID}:block/{cid}"}}})
+            write_json(
+                ASSETS / "models" / "block" / f"{cid}.json",
+                {
+                    "parent": "minecraft:block/block",
+                    "textures": {"all": f"{MODID}:block/hardware_expansion/{cid}", "particle": f"{MODID}:block/hardware_expansion/{cid}"},
+                    "elements": [
+                        {
+                            "from": [0, 0, 0],
+                            "to": [16, 2, 16],
+                            "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#all"} for f in ("north", "south", "east", "west", "up", "down")},
+                        }
+                    ],
+                },
+            )
+            item_block_model(cid)
+            loot_self(cid)
 
         # Grate walkway
         gid = f"{metal}_grate_walkway"
@@ -568,7 +569,8 @@ def gen_recipes() -> None:
 
     for metal in ("iron", "bronze", "steel", "titanium"):
         shaped(f"{metal}_rod_truss", ["RFR", "F F", "RFR"], {"R": rods[metal], "F": fasteners[metal]}, f"{metal}_rod_truss", 4)
-        shaped(f"{metal}_catwalk", ["PFP", "R R"], {"P": plates[metal], "F": fasteners[metal], "R": rods[metal]}, f"{metal}_catwalk", 4)
+        if metal in ("iron", "bronze"):
+            shaped(f"{metal}_catwalk", ["PFP", "R R"], {"P": plates[metal], "F": fasteners[metal], "R": rods[metal]}, f"{metal}_catwalk", 4)
         shaped(f"{metal}_grate_walkway", ["RFR", "P P"], {"R": rods[metal], "F": fasteners[metal], "P": plates[metal]}, f"{metal}_grate_walkway", 4)
 
     shaped("pipe_clamp", [" B ", "RPR", " B "], {"B": it("bronze_rivets"), "R": rods["bronze"], "P": tg("gated/plates/bronze")}, "pipe_clamp", 4)

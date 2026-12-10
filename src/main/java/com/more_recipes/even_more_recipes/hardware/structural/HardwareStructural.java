@@ -50,8 +50,6 @@ public final class HardwareStructural {
 
     public static final DeferredBlock<CatwalkBlock> IRON_CATWALK = reg("iron_catwalk", CatwalkBlock::new, metal(3.5f));
     public static final DeferredBlock<CatwalkBlock> BRONZE_CATWALK = reg("bronze_catwalk", CatwalkBlock::new, metal(4.0f));
-    public static final DeferredBlock<CatwalkBlock> STEEL_CATWALK = reg("steel_catwalk", CatwalkBlock::new, metal(5.0f));
-    public static final DeferredBlock<CatwalkBlock> TITANIUM_CATWALK = reg("titanium_catwalk", CatwalkBlock::new, metal(6.0f));
 
     public static final DeferredBlock<GrateWalkwayBlock> IRON_GRATE_WALKWAY = reg("iron_grate_walkway", GrateWalkwayBlock::new, metal(3.5f));
     public static final DeferredBlock<GrateWalkwayBlock> BRONZE_GRATE_WALKWAY = reg("bronze_grate_walkway", GrateWalkwayBlock::new, metal(4.0f));

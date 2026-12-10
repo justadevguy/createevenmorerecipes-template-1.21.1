@@ -1,8 +1,10 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "all": "createevenmorerecipes:block/hardware_expansion/steel_catwalk",
-    "particle": "createevenmorerecipes:block/hardware_expansion/steel_catwalk"
+    "grate": "createevenmorerecipes:block/steel_decor/steel_catwalk",
+    "plate": "createevenmorerecipes:block/steel_decor/steel_catwalk_plate",
+    "particle": "createevenmorerecipes:block/steel_decor/steel_catwalk_plate"
   },
   "elements": [
     {
@@ -13,45 +15,45 @@
       ],
       "to": [
         16,
-        2,
+        3,
         16
       ],
       "faces": {
         "north": {
           "uv": [
             0,
-            0,
+            13,
             16,
             16
           ],
-          "texture": "#all"
+          "texture": "#plate"
         },
         "south": {
           "uv": [
             0,
-            0,
+            13,
             16,
             16
           ],
-          "texture": "#all"
+          "texture": "#plate"
         },
         "east": {
           "uv": [
             0,
-            0,
+            13,
             16,
             16
           ],
-          "texture": "#all"
+          "texture": "#plate"
         },
         "west": {
           "uv": [
             0,
-            0,
+            13,
             16,
             16
           ],
-          "texture": "#all"
+          "texture": "#plate"
         },
         "up": {
           "uv": [
@@ -60,7 +62,7 @@
             16,
             16
           ],
-          "texture": "#all"
+          "texture": "#grate"
         },
         "down": {
           "uv": [
@@ -69,7 +71,7 @@
             16,
             16
           ],
-          "texture": "#all"
+          "texture": "#grate"
         }
       }
     }
