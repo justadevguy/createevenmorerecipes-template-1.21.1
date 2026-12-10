@@ -233,8 +233,8 @@ def mirror_block(src_id, dst_id, extra_replacements=(), has_item=True, model_sub
     if model_subdir:
         src_dir = ASSETS / "models/block" / model_subdir
         dst_dir = ASSETS / "models/block" / model_subdir.replace(src_id, dst_id)
-        for p in sorted(src_dir.glob("*.json")):
-            copy_json(p, dst_dir / p.name, rep)
+        for p in sorted(src_dir.rglob("*.json")):
+            copy_json(p, dst_dir / p.relative_to(src_dir), rep)
     else:
         src_m = ASSETS / "models/block" / f"{src_id}.json"
         if src_m.exists():

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/rim/down",
+  "textures": {
+    "0": "createevenmorerecipes:block/compressed_titanium_fluid_pipe/pipes",
+    "particle": "createevenmorerecipes:block/compressed_titanium_fluid_pipe/pipes"
+  }
+}
