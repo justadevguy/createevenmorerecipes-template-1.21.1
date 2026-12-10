@@ -57,6 +57,7 @@ public final class Nature {
     /** Called from the mod constructor: loading the holders adds their blocks, items and block entities. */
     public static void init() {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.init();
+        com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.init();
     }
 
     /** Called from the mod constructor: our own registers and event listeners. */
@@ -67,6 +68,7 @@ public final class Nature {
     /** Common setup, inside {@code enqueueWork}: dispenser behaviours, stress values, Display Sources, ... */
     public static void commonSetup() {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.commonSetup();
+        com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.commonSetup();
         for (DeferredItem<FertilizerItem> item : fertilizers()) {
             int steps = item.get().steps();
             DispenserBlock.registerBehavior(item.get(), new OptionalDispenseItemBehavior() {
@@ -83,6 +85,7 @@ public final class Nature {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.registerCapabilities(event);
     }
 
     public static List<DeferredItem<FertilizerItem>> fertilizers() {
@@ -93,6 +96,7 @@ public final class Nature {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.nature.farm.CropMachines.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.tabItems());
         items.add(LOAM_ITEM.toStack());
         fertilizers().forEach(item -> items.add(item.toStack()));
         return items;

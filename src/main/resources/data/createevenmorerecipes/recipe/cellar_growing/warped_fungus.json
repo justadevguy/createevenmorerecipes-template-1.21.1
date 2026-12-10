@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:cellar_growing",
+  "ingredients": [
+    {
+      "item": "minecraft:warped_fungus"
+    },
+    {
+      "item": "createevenmorerecipes:rich_compost"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:warped_fungus",
+      "count": 3
+    }
+  ],
+  "processing_time": 240
+}

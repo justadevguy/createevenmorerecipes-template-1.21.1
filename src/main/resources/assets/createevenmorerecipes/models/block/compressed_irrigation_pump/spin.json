@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/irrigation_pump/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_irrigation_pump/vessel"
+  }
+}

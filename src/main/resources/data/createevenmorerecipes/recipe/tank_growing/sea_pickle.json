@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:tank_growing",
+  "ingredients": [
+    {
+      "item": "minecraft:sea_pickle"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sea_pickle",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

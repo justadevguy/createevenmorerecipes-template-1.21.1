@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:tank_growing",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:kelp",
+      "count": 3
+    }
+  ],
+  "processing_time": 160
+}

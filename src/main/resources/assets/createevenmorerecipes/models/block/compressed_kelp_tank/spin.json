@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/kelp_tank/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_kelp_tank/casing"
+  }
+}

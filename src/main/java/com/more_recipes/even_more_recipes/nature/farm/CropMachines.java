@@ -1,48 +1,64 @@
 package com.more_recipes.even_more_recipes.nature.farm;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
- * Nature stage 2 (Farming), part 1: the Crop Harvester and Crop Planter and their Compressed versions. Four blocks, four
- * block entity types (the type tells the tiers apart for renderers and mixins). Guide: {@code guide/systems/nature.md}.
+ * Nature stage 2 (Farming): the shaft-driven area machines, each in a base and a Compressed version (separate blocks and
+ * block entity types): Crop Harvester, Crop Planter, Tree Planter, Cane Cutter, Fertilizer Spreader, Irrigation Pump. They
+ * share {@link CropAreaBlock} and {@link CropAreaBlockEntity}. Guide: {@code guide/systems/nature.md}.
  */
 public final class CropMachines {
 
-    public static final Machine<CropAreaBlock<CropHarvesterBlockEntity>, CropHarvesterBlockEntity> HARVESTER =
-        harvester("crop_harvester", false, MapColor.COLOR_YELLOW);
-    public static final Machine<CropAreaBlock<CropHarvesterBlockEntity>, CropHarvesterBlockEntity> COMPRESSED_HARVESTER =
-        harvester("compressed_crop_harvester", true, MapColor.COLOR_ORANGE);
-    public static final Machine<CropAreaBlock<CropPlanterBlockEntity>, CropPlanterBlockEntity> PLANTER =
-        planter("crop_planter", false, MapColor.COLOR_GREEN);
-    public static final Machine<CropAreaBlock<CropPlanterBlockEntity>, CropPlanterBlockEntity> COMPRESSED_PLANTER =
-        planter("compressed_crop_planter", true, MapColor.COLOR_LIGHT_GREEN);
+    /** Builds a block entity of one of the area machines. */
+    @FunctionalInterface
+    private interface Factory<BE extends CropAreaBlockEntity> {
+        BE create(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed);
+    }
+
+    /** Both tiers of one machine. */
+    public record Pair<BE extends CropAreaBlockEntity>(Machine<CropAreaBlock<BE>, BE> base, Machine<CropAreaBlock<BE>, BE> compressed) {}
+
+    private static final List<Pair<?>> ALL = new ArrayList<>();
+
+    public static final Pair<CropHarvesterBlockEntity> HARVESTER = pair("crop_harvester", CropHarvesterBlockEntity.class,
+        CropHarvesterBlockEntity::new, MapColor.COLOR_YELLOW);
+    public static final Pair<CropPlanterBlockEntity> PLANTER = pair("crop_planter", CropPlanterBlockEntity.class,
+        CropPlanterBlockEntity::new, MapColor.COLOR_GREEN);
+    public static final Pair<TreePlanterBlockEntity> TREE_PLANTER = pair("tree_planter", TreePlanterBlockEntity.class,
+        TreePlanterBlockEntity::new, MapColor.PLANT);
+    public static final Pair<CaneCutterBlockEntity> CANE_CUTTER = pair("cane_cutter", CaneCutterBlockEntity.class,
+        CaneCutterBlockEntity::new, MapColor.COLOR_LIGHT_GREEN);
+    public static final Pair<FertilizerSpreaderBlockEntity> SPREADER = pair("fertilizer_spreader",
+        FertilizerSpreaderBlockEntity.class, FertilizerSpreaderBlockEntity::new, MapColor.COLOR_BROWN);
+    public static final Pair<IrrigationPumpBlockEntity> PUMP = pair("irrigation_pump", IrrigationPumpBlockEntity.class,
+        IrrigationPumpBlockEntity::new, MapColor.COLOR_LIGHT_BLUE);
 
     private CropMachines() {}
 
-    private static Machine<CropAreaBlock<CropHarvesterBlockEntity>, CropHarvesterBlockEntity> harvester(String id,
-            boolean compressed, MapColor colour) {
-        return WorkshopMachines.register(id,
-            props -> new CropAreaBlock<>(props, CropHarvesterBlockEntity.class,
-                () -> (compressed ? CropMachines.COMPRESSED_HARVESTER : CropMachines.HARVESTER).type().get()),
-            (type, pos, state) -> new CropHarvesterBlockEntity(type, pos, state, compressed),
-            WorkshopMachines.properties(colour));
-    }
-
-    private static Machine<CropAreaBlock<CropPlanterBlockEntity>, CropPlanterBlockEntity> planter(String id,
-            boolean compressed, MapColor colour) {
-        return WorkshopMachines.register(id,
-            props -> new CropAreaBlock<>(props, CropPlanterBlockEntity.class,
-                () -> (compressed ? CropMachines.COMPRESSED_PLANTER : CropMachines.PLANTER).type().get()),
-            (type, pos, state) -> new CropPlanterBlockEntity(type, pos, state, compressed),
-            WorkshopMachines.properties(colour));
+    private static <BE extends CropAreaBlockEntity> Pair<BE> pair(String id, Class<BE> beClass, Factory<BE> factory, MapColor colour) {
+        Pair<BE>[] self = new Pair[1];
+        Machine<CropAreaBlock<BE>, BE> base = WorkshopMachines.register(id,
+            props -> new CropAreaBlock<>(props, beClass, () -> self[0].base().type().get()),
+            (type, pos, state) -> factory.create(type, pos, state, false), WorkshopMachines.properties(colour));
+        Machine<CropAreaBlock<BE>, BE> compressed = WorkshopMachines.register("compressed_" + id,
+            props -> new CropAreaBlock<>(props, beClass, () -> self[0].compressed().type().get()),
+            (type, pos, state) -> factory.create(type, pos, state, true), WorkshopMachines.properties(colour));
+        self[0] = new Pair<>(base, compressed);
+        ALL.add(self[0]);
+        return self[0];
     }
 
     /** Called from {@code Nature.init()}: loading the class registers everything above. */
@@ -50,23 +66,37 @@ public final class CropMachines {
 
     /** In {@code commonSetup}'s {@code enqueueWork}: 4 SU per RPM, 32 when Compressed. */
     public static void commonSetup() {
-        WorkshopMachines.stress(HARVESTER.block(), CropAreaBlockEntity.STRESS_IMPACT, false);
-        WorkshopMachines.stress(PLANTER.block(), CropAreaBlockEntity.STRESS_IMPACT, false);
-        WorkshopMachines.stress(COMPRESSED_HARVESTER.block(), CropAreaBlockEntity.STRESS_IMPACT, true);
-        WorkshopMachines.stress(COMPRESSED_PLANTER.block(), CropAreaBlockEntity.STRESS_IMPACT, true);
+        for (Pair<?> pair : ALL) {
+            WorkshopMachines.stress(pair.base().block(), CropAreaBlockEntity.STRESS_IMPACT, false);
+            WorkshopMachines.stress(pair.compressed().block(), CropAreaBlockEntity.STRESS_IMPACT, true);
+        }
     }
 
-    /** Harvesters: take items out; Planters: put seeds in; never from below (the shaft). */
+    /** Item handlers: Harvester and Cutter let items out, the Planters and Spreader take items in; never from below. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        for (var type : List.of(HARVESTER.type(), COMPRESSED_HARVESTER.type()))
-            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(),
-                (be, side) -> side == net.minecraft.core.Direction.DOWN ? null : be.handler());
-        for (var type : List.of(PLANTER.type(), COMPRESSED_PLANTER.type()))
-            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(),
-                (be, side) -> side == net.minecraft.core.Direction.DOWN ? null : be.handler());
+        for (Pair<?> pair : ALL)
+            for (Machine machine : List.of(pair.base(), pair.compressed()))
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, (BlockEntityType<CropAreaBlockEntity>) machine.type().get(),
+                    (be, side) -> side == Direction.DOWN ? null : be.handler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(HARVESTER.stack(), COMPRESSED_HARVESTER.stack(), PLANTER.stack(), COMPRESSED_PLANTER.stack());
+        List<ItemStack> items = new ArrayList<>();
+        for (Pair<?> pair : ALL) {
+            items.add(pair.base().stack());
+            items.add(pair.compressed().stack());
+        }
+        return items;
+    }
+
+    /** Every machine id, base then Compressed, in tab order (for generators and checks). */
+    public static List<String> ids() {
+        List<String> ids = new ArrayList<>();
+        for (Pair<?> pair : ALL) {
+            ids.add(pair.base().block().getId().getPath());
+            ids.add(pair.compressed().block().getId().getPath());
+        }
+        return ids;
     }
 }

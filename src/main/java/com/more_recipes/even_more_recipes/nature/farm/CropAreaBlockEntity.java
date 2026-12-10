@@ -71,7 +71,16 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
         float rpm = Math.abs(getSpeed());
         if (rpm < MIN_RPM)
             return 0;
-        return Mth.clamp(Mth.floor(2 + rpm / 32), 2, compressed ? COMPRESSED_CAP : BASE_CAP);
+        return Mth.clamp(Mth.floor(2 + rpm / 32), 2, compressed ? compressedCap() : baseCap());
+    }
+
+    /** Radius caps (base / Compressed); the Irrigation Pump reaches further. */
+    protected int baseCap() {
+        return BASE_CAP;
+    }
+
+    protected int compressedCap() {
+        return COMPRESSED_CAP;
     }
 
     /** Whether the item may be inserted into {@link #inventory} (by hand, funnels, arms). */

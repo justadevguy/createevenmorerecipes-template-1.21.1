@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:cellar_growing",
+  "ingredients": [
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:red_mushroom",
+      "count": 3
+    }
+  ],
+  "processing_time": 160
+}

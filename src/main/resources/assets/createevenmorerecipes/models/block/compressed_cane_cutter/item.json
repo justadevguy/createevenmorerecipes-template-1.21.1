@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/cane_cutter/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_cane_cutter/casing",
+    "vessel": "createevenmorerecipes:block/compressed_cane_cutter/vessel",
+    "particle": "createevenmorerecipes:block/compressed_cane_cutter/vessel"
+  }
+}

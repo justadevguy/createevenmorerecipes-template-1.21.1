@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/mushroom_cellar/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_mushroom_cellar/casing",
+    "wall": "createevenmorerecipes:block/compressed_mushroom_cellar/wall",
+    "particle": "createevenmorerecipes:block/compressed_mushroom_cellar/casing"
+  }
+}

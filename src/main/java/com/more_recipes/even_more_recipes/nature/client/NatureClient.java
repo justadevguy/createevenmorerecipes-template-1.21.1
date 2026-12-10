@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.nature.client;
 
+import com.more_recipes.even_more_recipes.nature.bed.GrowingBeds;
 import com.more_recipes.even_more_recipes.nature.farm.CropMachines;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 
@@ -11,11 +12,15 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 /** Client side of the Nature update: each stage adds its lines here (partial models, renderers, Flywheel visuals). */
 public final class NatureClient {
 
-    // Stage 2: the spinning parts of the Crop Harvester (cutter blades) and Crop Planter (dibbler)
-    public static final PartialModel HARVESTER_BLADES = SpinningPartRenderer.partial("crop_harvester/blades");
-    public static final PartialModel COMPRESSED_HARVESTER_BLADES = SpinningPartRenderer.partial("compressed_crop_harvester/blades");
-    public static final PartialModel PLANTER_DIBBLER = SpinningPartRenderer.partial("crop_planter/dibbler");
-    public static final PartialModel COMPRESSED_PLANTER_DIBBLER = SpinningPartRenderer.partial("compressed_crop_planter/dibbler");
+    // Stage 2: each area machine spins one partial (blades, dibbler, flinger, impeller) named <id>/spin
+    private static final java.util.Map<String, PartialModel> SPINS = new java.util.LinkedHashMap<>();
+
+    static {
+        for (String id : CropMachines.ids())
+            SPINS.put(id, SpinningPartRenderer.partial(id + "/spin"));
+        for (var bed : GrowingBeds.all())
+            SPINS.put(bed.block().getId().getPath(), SpinningPartRenderer.partial(bed.block().getId().getPath() + "/spin"));
+    }
 
     private NatureClient() {}
 
@@ -26,18 +31,31 @@ public final class NatureClient {
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        SpinningPartRenderer.register(event, CropMachines.HARVESTER.type().get(), HARVESTER_BLADES);
-        SpinningPartRenderer.register(event, CropMachines.COMPRESSED_HARVESTER.type().get(), COMPRESSED_HARVESTER_BLADES);
-        SpinningPartRenderer.register(event, CropMachines.PLANTER.type().get(), PLANTER_DIBBLER);
-        SpinningPartRenderer.register(event, CropMachines.COMPRESSED_PLANTER.type().get(), COMPRESSED_PLANTER_DIBBLER);
+        for (CropMachines.Pair<?> pair : pairs()) {
+            SpinningPartRenderer.register(event, (net.minecraft.world.level.block.entity.BlockEntityType<com.simibubi.create.content.kinetics.base.KineticBlockEntity>) pair.base().type().get(),
+                SPINS.get(pair.base().block().getId().getPath()));
+            SpinningPartRenderer.register(event, (net.minecraft.world.level.block.entity.BlockEntityType<com.simibubi.create.content.kinetics.base.KineticBlockEntity>) pair.compressed().type().get(),
+                SPINS.get(pair.compressed().block().getId().getPath()));
+        }
+        for (var bed : GrowingBeds.all())
+            SpinningPartRenderer.register(event, bed.type().get(), SPINS.get(bed.block().getId().getPath()));
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            SpinningPartRenderer.visual(CropMachines.HARVESTER.type().get(), HARVESTER_BLADES);
-            SpinningPartRenderer.visual(CropMachines.COMPRESSED_HARVESTER.type().get(), COMPRESSED_HARVESTER_BLADES);
-            SpinningPartRenderer.visual(CropMachines.PLANTER.type().get(), PLANTER_DIBBLER);
-            SpinningPartRenderer.visual(CropMachines.COMPRESSED_PLANTER.type().get(), COMPRESSED_PLANTER_DIBBLER);
+            for (CropMachines.Pair<?> pair : pairs()) {
+                SpinningPartRenderer.visual((net.minecraft.world.level.block.entity.BlockEntityType<com.simibubi.create.content.kinetics.base.KineticBlockEntity>) pair.base().type().get(),
+                    SPINS.get(pair.base().block().getId().getPath()));
+                SpinningPartRenderer.visual((net.minecraft.world.level.block.entity.BlockEntityType<com.simibubi.create.content.kinetics.base.KineticBlockEntity>) pair.compressed().type().get(),
+                    SPINS.get(pair.compressed().block().getId().getPath()));
+            }
+            for (var bed : GrowingBeds.all())
+                SpinningPartRenderer.visual(bed.type().get(), SPINS.get(bed.block().getId().getPath()));
         });
+    }
+
+    private static java.util.List<CropMachines.Pair<?>> pairs() {
+        return java.util.List.of(CropMachines.HARVESTER, CropMachines.PLANTER, CropMachines.TREE_PLANTER, CropMachines.CANE_CUTTER,
+            CropMachines.SPREADER, CropMachines.PUMP);
     }
 }

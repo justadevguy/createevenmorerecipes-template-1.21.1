@@ -151,6 +151,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
 
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
+        NatureJEI.addCategories(categories);
         // Industry: Steel Crucible
         categories.add(CrucibleSmeltingCategory.create());
         // Industry stage 3: Cryo Chiller, Bulk Freezing
@@ -204,6 +205,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         LubricationJEI.registerRecipes(registration);
         MaintenanceJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
+        NatureJEI.registerRecipes(registration);
         FrontierJEI.registerRecipes(registration);
         MillworksJEI.registerRecipes(registration);
         QuartzJEI.registerRecipes(registration);
@@ -217,6 +219,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         categories.forEach(c -> c.registerCatalysts(registration));
         WorkshopJEI.registerCatalysts(registration);
+        NatureJEI.registerCatalysts(registration);
         FrontierJEI.registerCatalysts(registration);
         MillworksJEI.registerCatalysts(registration);
         NozzleInfo.registerCatalysts(registration);
