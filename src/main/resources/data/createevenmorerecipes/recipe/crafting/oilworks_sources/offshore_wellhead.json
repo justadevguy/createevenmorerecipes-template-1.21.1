@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wellhead"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "item": "createevenmorerecipes:platform_riser"
+    },
+    {
+      "item": "createevenmorerecipes:platform_riser"
+    },
+    {
+      "item": "create:fluid_valve"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:offshore_wellhead",
+    "count": 1
+  }
+}

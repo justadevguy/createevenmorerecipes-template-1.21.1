@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -30,6 +31,8 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
     public static final float REFERENCE_RPM = 64f;
     public static final double CAST_IRON_RATE = 125;
     public static final double STEEL_RATE = 250;
+    /** Oil Works: Heavy Crude comes out at this share of the normal rate. */
+    public static final double HEAVY_FACTOR = 0.7;
     public static final double CAST_IRON_STRESS = 8;
     public static final double STEEL_STRESS = 16;
 
@@ -65,7 +68,13 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
         WellheadBlockEntity well = wellhead();
         if (well == null)
             return;
-        LevelChunk chunk = server.getChunkAt(worldPosition);
+        if (!well.canPump()) {
+            well.report(OilDeposit.NONE, 0, false, Status.UNFORMED);
+            return;
+        }
+        // The Wellhead says which chunk it drains (its own; an Offshore Wellhead's is under its riser).
+        ChunkPos depositChunk = well.depositChunk();
+        LevelChunk chunk = server.getChunk(depositChunk.x, depositChunk.z);
         OilDeposit deposit = OilDeposits.get(server, chunk);
         float rpm = Math.abs(getSpeed());
         if (!deposit.exists()) {
@@ -76,11 +85,13 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
             well.report(deposit, 0, false, rpm == 0 ? Status.IDLE : Status.SLOW);
             return;
         }
-        if (!WellClaims.claim(server, well.getBlockPos())) {
+        if (!WellClaims.claim(server, well.getBlockPos(), depositChunk)) {
             well.report(deposit, 0, false, Status.OTHER_WELL);
             return;
         }
-        FluidStack oil = new FluidStack(deposit.sour() ? ExpansionFluids.SOUR_CRUDE.source().get() : ExpansionFluids.CRUDE_OIL.source().get(), 1);
+        // Oil Works: a heavy deposit gives Heavy Crude at 0.7x.
+        FluidStack oil = new FluidStack((deposit.sour() ? ExpansionFluids.SOUR_CRUDE : deposit.heavy() ? ExpansionFluids.HEAVY_CRUDE
+            : ExpansionFluids.CRUDE_OIL).source().get(), 1);
         var output = well.output();
         boolean compatible = output.isEmpty() || output.getFluid().getFluid() == oil.getFluid();
         if (!compatible || output.getSpace() <= 0) {
@@ -88,7 +99,8 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
             return;
         }
         boolean mud = well.hasMud();
-        double perSecond = baseRate() * deposit.richness() * (rpm / REFERENCE_RPM) * (mud ? WellheadBlockEntity.MUD_BOOST : 1.0);
+        double perSecond = baseRate() * deposit.richness() * (rpm / REFERENCE_RPM) * (mud ? WellheadBlockEntity.MUD_BOOST : 1.0)
+            * (deposit.heavy() ? HEAVY_FACTOR : 1.0) * well.rateMultiplier();
         pending += perSecond * INTERVAL / 20.0;
         int whole = (int) pending;
         pending -= whole;

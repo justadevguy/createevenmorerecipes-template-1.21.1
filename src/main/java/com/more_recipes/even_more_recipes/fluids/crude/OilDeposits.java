@@ -34,6 +34,15 @@ public final class OilDeposits {
     public static final int MIN_BUCKETS = 50;
     public static final int MAX_BUCKETS = 500;
     public static final float SOUR_CHANCE = 0.35f;
+    /** Oil Works: share of the deposits with a gas pocket, of 100 to 1000 B; share of all chunks that are gas only. */
+    public static final float GAS_CHANCE = 0.20f;
+    public static final int MIN_GAS_BUCKETS = 100;
+    public static final int MAX_GAS_BUCKETS = 1000;
+    public static final float GAS_ONLY_CHANCE = 0.05f;
+    /** Share of the sweet deposits that are heavy. */
+    public static final float HEAVY_CHANCE = 0.25f;
+    /** Share of the normal rate a drained gas pocket still gives. */
+    public static final double GAS_TRICKLE = 0.05;
     /** Y of the biome sample at the chunk centre. */
     public static final int BIOME_Y = 63;
 
@@ -47,16 +56,30 @@ public final class OilDeposits {
 
     private OilDeposits() {}
 
-    /** The deposit a chunk has, rolled from the seed alone (no chunk, no write). */
+    /**
+     * The deposit a chunk has, rolled from the seed alone (no chunk, no write). The draws of the oil fields come first and
+     * never change; the Oil Works draws (gas pocket, heavy, gas-only chunks) come after them, so a seed's oil is the same as
+     * before Oil Works.
+     */
     public static OilDeposit roll(long seed, ChunkPos pos, Holder<Biome> centreBiome) {
         RandomSource random = RandomSource.create(seed ^ (pos.toLong() * MIX));
         int odds = centreBiome.is(OIL_RICH) ? 3 : 6;
-        if (random.nextInt(odds) != 0)
-            return OilDeposit.NONE;
+        if (random.nextInt(odds) != 0) {
+            // No oil here: GAS_ONLY_CHANCE of all chunks still hold a gas pocket (so this share of the chunks without oil).
+            if (random.nextFloat() >= GAS_ONLY_CHANCE / (1f - 1f / odds))
+                return OilDeposit.NONE;
+            long gas = (MIN_GAS_BUCKETS + random.nextInt(MAX_GAS_BUCKETS - MIN_GAS_BUCKETS + 1)) * 1000L;
+            boolean gasSour = random.nextFloat() < SOUR_CHANCE;
+            float gasRichness = 0.5f + random.nextFloat();
+            return new OilDeposit(0, 0, gasSour, gasRichness, gas, false);
+        }
         int buckets = MIN_BUCKETS + random.nextInt(MAX_BUCKETS - MIN_BUCKETS + 1);
         float richness = 0.5f + random.nextFloat();
         boolean sour = random.nextFloat() < SOUR_CHANCE;
-        return new OilDeposit(buckets, buckets * 1000L, sour, richness);
+        boolean hasGas = random.nextFloat() < GAS_CHANCE;
+        long gas = (MIN_GAS_BUCKETS + random.nextInt(MAX_GAS_BUCKETS - MIN_GAS_BUCKETS + 1)) * 1000L;
+        boolean heavy = !sour && random.nextFloat() < HEAVY_CHANCE;
+        return new OilDeposit(buckets, buckets * 1000L, sour, richness, hasGas ? gas : 0, heavy);
     }
 
     /** True if the chunk has a deposit: for world gen, where the chunk is not loaded as a level chunk. */
@@ -112,7 +135,24 @@ public final class OilDeposits {
             return wantMb * TRICKLE;
         double taken = Math.min(wantMb, (double) deposit.remainingMb());
         long left = Math.max(0, deposit.remainingMb() - (long) taken);
-        set(level, chunk, new OilDeposit(deposit.capacityBuckets(), left, deposit.sour(), deposit.richness()));
+        set(level, chunk, deposit.withRemaining(left));
+        return taken;
+    }
+
+    /**
+     * Takes up to {@code wantMb} out of the chunk's gas pocket (Gas Wellhead) and returns how much came out: the full amount
+     * while gas is left, {@link #GAS_TRICKLE} of it once the pocket is empty. A chunk with no gas pocket at all gives 0.
+     * An emptied pocket is stored as {@link OilDeposit#GAS_DEPLETED} so that it keeps trickling.
+     */
+    public static double drainGas(ServerLevel level, LevelChunk chunk, double wantMb) {
+        OilDeposit deposit = get(level, chunk);
+        if (wantMb <= 0 || !deposit.hasGasPocket())
+            return 0;
+        if (deposit.gasMb() < 0)
+            return wantMb * GAS_TRICKLE;
+        double taken = Math.min(wantMb, (double) deposit.gasMb());
+        long left = deposit.gasMb() - (long) taken;
+        set(level, chunk, deposit.withGas(left <= 0 ? OilDeposit.GAS_DEPLETED : left));
         return taken;
     }
 

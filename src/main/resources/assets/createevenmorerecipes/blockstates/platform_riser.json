@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "createevenmorerecipes:block/oilworks/platform_riser"
+    },
+    "waterlogged=true": {
+      "model": "createevenmorerecipes:block/oilworks/platform_riser"
+    }
+  }
+}

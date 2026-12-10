@@ -193,9 +193,11 @@ public final class ExpansionFluids {
                 .sound(SoundActions.BUCKET_EMPTY, molten ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY)));
         BaseFlowingFluid.Properties[] props = new BaseFlowingFluid.Properties[1];
         DeferredHolder<Fluid, BaseFlowingFluid.Source> source =
-            OreProcessing.FLUIDS.register(id, () -> new BaseFlowingFluid.Source(props[0]));
+            OreProcessing.FLUIDS.register(id, () -> id.equals("oil_slick")
+                ? new com.more_recipes.even_more_recipes.oilworks.offshore.OilSlickFluid.Source(props[0]) : new BaseFlowingFluid.Source(props[0]));
         DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing =
-            OreProcessing.FLUIDS.register("flowing_" + id, () -> new BaseFlowingFluid.Flowing(props[0]));
+            OreProcessing.FLUIDS.register("flowing_" + id, () -> id.equals("oil_slick")
+                ? new com.more_recipes.even_more_recipes.oilworks.offshore.OilSlickFluid.Flowing(props[0]) : new BaseFlowingFluid.Flowing(props[0]));
         props[0] = new BaseFlowingFluid.Properties(type, source, flowing);
 
         boolean placeable = flags.contains(Flag.PLACEABLE);

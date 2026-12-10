@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#createevenmorerecipes:tar_sand_biomes",
+  "features": "createevenmorerecipes:tar_sand_patch",
+  "step": "underground_ores"
+}

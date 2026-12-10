@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/oilworks/oil_skimmer"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/oilworks/oil_skimmer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/oilworks/oil_skimmer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/oilworks/oil_skimmer",
+      "y": 270
+    }
+  }
+}

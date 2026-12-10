@@ -46,7 +46,7 @@ public class PumpjackBlock extends HorizontalKineticBlock implements IBE<Pumpjac
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        if (!level.getBlockState(pos.below()).is(CrudeWorks.WELLHEAD.get()))
+        if (!(level.getBlockState(pos.below()).getBlock() instanceof WellheadBlock))
             return null;
         if (pos.getY() + 2 > level.getMaxBuildHeight() || !level.getBlockState(pos.above()).canBeReplaced(context))
             return null;
@@ -69,7 +69,7 @@ public class PumpjackBlock extends HorizontalKineticBlock implements IBE<Pumpjac
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(CrudeWorks.WELLHEAD.get());
+        return level.getBlockState(pos.below()).getBlock() instanceof WellheadBlock;
     }
 
     @Override
