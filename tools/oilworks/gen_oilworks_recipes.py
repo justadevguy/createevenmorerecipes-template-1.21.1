@@ -80,6 +80,13 @@ def main():
         "results": [fr("bitumen", 300), fr("fuel_oil", 250), fr("base_oil", 80), fr("diesel", 200),
                     fr("gasoline", 50), fr("petroleum_gas", 40)], "processing_time": 240})
 
+    # Hydrotreater: Lube Cut -> Base Oil.
+    put("hydrotreating", "lube_cut_to_base_oil", {
+        "type": f"{MOD}:hydrotreating", "heat_requirement": "superheated", "processing_time": 200,
+        "catalyst": it("zeolite_catalyst"),
+        "ingredients": [f("lube_cut", 1000), f("dry_hydrogen", 50)],
+        "results": [fr("base_oil", 900)]})
+
     # Cryo Chiller / Gas Compressor.
     put("chilling", "natural_gas_to_lng", {
         "type": f"{MOD}:chilling", "cold": "frozen", "ingredients": [f("natural_gas", 1000)],

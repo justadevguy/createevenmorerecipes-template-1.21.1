@@ -143,7 +143,7 @@ def main():
     append_tag(TAGS / "fluid/gases.json", both(ids(lambda f: f[1] == "GAS")))
     append_tag(TAGS / "fluid/cryogenic.json", both(ids(lambda f: f[1] == "CRYO")))
     append_tag(TAGS / "fluid/flare_fuels.json", both(FLARE))
-    append_tag(TAGS / "fluid/lamp_gases.json", both(LAMP))
+    append_tag(TAGS / "fluid/lamp_gases.json", [f"{MOD}:{i}" for i in LAMP])  # sources only, like its other entries
     jerry = TAGS / "fluid/jerrycan_fuels.json"
     if not jerry.exists():
         write_json(jerry, {"values": []})

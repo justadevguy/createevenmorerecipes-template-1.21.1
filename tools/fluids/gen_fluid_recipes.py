@@ -636,6 +636,9 @@ def main():
             if isf:
                 produced.setdefault(rid, set()).add(rel)
         # The Cryo Chiller / Spout style fluid inputs of a tag are not tracked.
+    # LOOPS_OK: closed solvent cycles that lose fluid on every pass and need an outside feed (Oil Works: the Amine
+    # Treater sweetens Sour Gas with Lean Amine -> Rich Amine, and regenerating gives back 96%).
+    LOOPS_OK = [{"lean_amine", "rich_amine"}]
     # 4. Loops between different fluids (Tarjan-free DFS on the small graph).
     exp = {m(f) for f in expansion_fluids()}
     seen_cycles = set()
@@ -650,6 +653,8 @@ def main():
     for f in sorted(exp):
         dfs(f, f, [f], {f})
     for cyc in sorted(seen_cycles):
+        if {c.split(":")[1] for c in cyc} in LOOPS_OK:
+            continue
         errors.append("fluid loop: " + " <-> ".join(c.split(":")[1] for c in cyc))
 
     print("Fluid recipes: %d files (%d written or removed)." % (len(WANTED), changed))
