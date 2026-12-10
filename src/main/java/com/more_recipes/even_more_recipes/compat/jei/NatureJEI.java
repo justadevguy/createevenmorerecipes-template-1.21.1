@@ -23,6 +23,10 @@ public final class NatureJEI {
             GrowingBeds.CELLAR.block().get(), GrowingBeds.COMPRESSED_CELLAR.block().get()));
         categories.add(NatureBedCategory.create("tank_growing", GrowingBeds.TANK_GROWING,
             GrowingBeds.TANK.block().get(), GrowingBeds.COMPRESSED_TANK.block().get()));
+
+        categories.add(NatureBedCategory.create("sawmilling", com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILLING,
+            com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL.block().get(),
+            com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.block().get()));
     }
 
     /** Info pages (stage 6). */

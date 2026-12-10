@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sawmilling",
+  "ingredients": [
+    {
+      "item": "minecraft:warped_stem"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:warped_planks",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:sawdust",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

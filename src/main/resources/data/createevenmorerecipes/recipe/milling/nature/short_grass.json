@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:short_grass"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "id": "createevenmorerecipes:plant_fibre",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 100
+}

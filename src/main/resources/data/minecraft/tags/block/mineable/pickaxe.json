@@ -1152,6 +1152,9 @@
     "createevenmorerecipes:mushroom_cellar",
     "createevenmorerecipes:compressed_mushroom_cellar",
     "createevenmorerecipes:kelp_tank",
-    "createevenmorerecipes:compressed_kelp_tank"
+    "createevenmorerecipes:compressed_kelp_tank",
+    "createevenmorerecipes:sawmill",
+    "createevenmorerecipes:compressed_sawmill",
+    "createevenmorerecipes:bioplastic_block"
   ]
 }

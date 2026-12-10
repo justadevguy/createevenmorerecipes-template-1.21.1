@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:weaving",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

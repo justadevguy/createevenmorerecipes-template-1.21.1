@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sawmilling",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_bamboo_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bamboo_planks",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:sawdust"
+    }
+  ],
+  "processing_time": 60
+}

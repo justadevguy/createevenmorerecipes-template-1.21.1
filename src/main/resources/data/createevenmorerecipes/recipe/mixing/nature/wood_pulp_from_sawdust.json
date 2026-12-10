@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_pulp",
+      "count": 2
+    }
+  ]
+}

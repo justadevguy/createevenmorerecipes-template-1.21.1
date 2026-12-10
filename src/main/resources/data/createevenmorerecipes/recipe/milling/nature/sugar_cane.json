@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar_cane"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_fibre",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

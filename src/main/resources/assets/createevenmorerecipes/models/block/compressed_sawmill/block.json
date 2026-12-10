@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/sawmill/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_sawmill/casing",
+    "bed": "createevenmorerecipes:block/compressed_sawmill/bed",
+    "particle": "createevenmorerecipes:block/compressed_sawmill/bed"
+  }
+}

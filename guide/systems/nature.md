@@ -1,6 +1,6 @@
 # Nature update (spec, v1.0.44)
 
-Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stages 1 and 2 built (see "As built"), stages 3-6 planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
+Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stages 1-3 built (see "As built"), stages 4-6 planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
 
 ## Already built elsewhere (do NOT duplicate; found when stage 1 started, 2026-12-09)
 
@@ -49,11 +49,10 @@ Dropped from scope: Compost Press, Crop Sprinkler, Nutrient Slurry, Resin Tap, T
 
 ## Timber and plant materials
 
-- **Sawmill**: planks, Sawdust, Bark. Sawdust feeds the Charcoal Kiln and Compost Press.
-- **Resin Tap**: Sap, then Rubber or a PVC precursor (Fluid Expansion PVC tier).
-- **Charcoal Kiln**.
-- Plant Fibre to Rope, Paper, Bioplastic.
-- **Ethanol / Biodiesel** (fermentation, pressing), cheaper and lower-grade fuels for Oil Works fuel blending.
+Revised after the overlap audit: Tree Tap (Pine Resin, Latex, Tree Sap), Rubber, Debarker (Bark), Bark Mulch, Pyrolysis Retort and Ethanol already exist, and Oil Works (`oilworks.md`) already plans Biodiesel (Reactor: Plant Oil + Methanol + Lye), so Resin Tap, Charcoal Kiln, Ethanol and Biodiesel are not built here.
+- **Sawmill** (+ Compressed): logs, wood, stems, hyphae and bamboo blocks (stripped or not) to planks and Sawdust.
+- **Plant Fibre** (milled reeds and vines) to String, **Wood Pulp** (mixed from Sawdust or Fibre) to Paper, Bioplastic Sheet, or wood Mash for fermentation.
+- **Particle Board** (Sawdust + Plant Oil), **Block of Bioplastic**.
 
 ## Animals and bees
 
@@ -124,4 +123,12 @@ Agents (CLAUDE.md rules): main agent keeps mixins, balance and cross-system work
 **Stage 2 part 4: Fertile buff channel** (Maintenance framework, the only edits outside `nature/`): `BuffChannel.FERTILE` (appended last, 72,000 ticks max, gold; does not count towards Fully Serviced), `MachineBuffs.accepts` (any `CropAreaBlockEntity`), `MachineBuffs.workFactor`, a happy-villager particle, `MaintenanceItems` (four `BuffItem` packs), `Maintenance`'s tab. `CropAreaBlockEntity.tick` multiplies `actionsPerPass()` by the factor and carries the fraction to the next pass. Grades (`BuffGrades`): **Nutrient Pack x1.25 / 12,000 ticks**, **Nitrate Pack x1.5 / 24,000**, **Phosphate Pack x1.75 / 36,000**, **Guano Pack x2.0 / 48,000** (crafting: 2 Basic / Nitrate / Phosphate Fertilizer or Guano + Paper -> 2 packs, `recipe/crafting/nature/<pack>.json`, written by `gen_nature_foundation.py`), and the fluid grade **Liquid Fertilizer x1.5** (1 mB per 20 ticks, registered in `Nature.commonSetup`), usable by every delivery block (Service Bay, attachments, cans) that accepts the channel. Bays and attachments reach the area machines like any machine. Not capped by the speed cap (it is not a speed channel). Hand-copied numbers: lang `maintenance.grade.*`, item tooltips here.
 - Verified with temporary game tests (deleted): Tree Planter planted two trees on four grass tiles (spacing rule), Cane Cutter kept the base and took two canes, Spreader spent the Bone Meal before the Guano, Pump hydrated farmland beside water, all 14 bed recipes load, a Guano Pack gives the Harvester x2 and is refused by the Cellar, Liquid Fertilizer is a grade. Not looked at in a client: the six area-machine models, the four bed models (the Kelp Tank uses a translucent render type), goggles, particles and JEI pages.
 - Not done (stage 6): JEI info pages for these machines, Ponder, advancements, Display Sources, the Maintenance guide / JEI info page entry for the Fertile channel (`maintenance.md`), CLAUDE.md's guide list.
+
+**Stage 3 Timber** (`nature/timber/`, holder `Sawmills`, materials `nature/NatureMaterials`, generator `tools/nature/gen_nature_timber.py`):
+- **Sawmill / Compressed Sawmill** (`SawmillBlock`, `SawmillBlockEntity`, Workshop base, layout `items(1, 9)`, Compressed `.compressed()`; 4 SU/RPM, Compressed 32; arm points `sawmill`, `compressed_sawmill`). Recipe type `createevenmorerecipes:sawmilling` (`BedRecipe`, shared with the growing beds; 1 ingredient, up to 3 results; `processing_time` at 16 RPM). 42 generated recipes in `recipe/sawmilling/`: for the eight overworld woods plus crimson / warped, `<w>_log` and `<w>_wood` (80 ticks) -> 6 planks + 2 Sawdust, `stripped_<w>_log` / `stripped_<w>_wood` (60 ticks) -> 6 planks + 1 Sawdust; bamboo block 4 planks + 2 Sawdust (stripped 1). Nothing makes logs, so no loops. Debarker + Sawmill is the rich route (Bark and stripped log first). Crafting: `NHN/SMS/ C ` with Create's Mechanical Saw; Compressed `GMG/SXS/RSR` (Thermal-gated).
+- **Items** (`NatureMaterials`): `sawdust`, `plant_fibre`, `wood_pulp`, `bioplastic_sheet`; blocks `particle_board`, `bioplastic_block`.
+- **Recipes**: Millstone (`recipe/milling/nature/`): Sugar Cane 2 Fibre, Bamboo / Kelp / Vine 1, Short Grass and Fern 1 + 50% another; Loom (`weaving/plant_fibre_string`): 3 Fibre -> 2 String; Mixer (`mixing/nature/`): 4 Sawdust + 250 mB water -> 2 Pulp, 4 Fibre + 250 mB water -> 3 Pulp, heated 3 Pulp + 100 mB Glycerin -> 2 Bioplastic Sheet; Press (`pressing/nature/paper_from_pulp`): 1 Pulp -> 1 Paper; Basin (`compacting/nature/particle_board`): 8 Sawdust + 100 mB Plant Oil -> 4 Particle Board; Fermenting Vat (`fermenting/wood_mash`): 4 Pulp + 1000 mB water -> 1000 mB Mash + 50 mB CO2 (a renewable route to Ethanol through the existing Column / Pot Still); crafting 9 Bioplastic Sheet <-> Block.
+- **Data maps**: furnace fuel Sawdust 100, Plant Fibre 100, Particle Board 300 ticks; compost chances Sawdust 0.2, Plant Fibre 0.3, Wood Pulp 0.3 (`data/neoforge/data_maps/item/compostables.json`, new file).
+- JEI: `NatureBedCategory` page `sawmilling`. Verified with a temporary game test (deleted): all 42 sawmilling recipes and the other 14 recipes checked by id load. Models and textures not seen in a client.
+- Found while testing (not Nature): two `reacting/titanium/titanium_tetrachloride_from_*_slag` recipes fail validation at load (from the Titanium commit on main).
 

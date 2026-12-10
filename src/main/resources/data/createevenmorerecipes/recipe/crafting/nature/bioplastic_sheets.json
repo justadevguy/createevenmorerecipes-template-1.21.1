@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bioplastic_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:bioplastic_sheet"
+  }
+}

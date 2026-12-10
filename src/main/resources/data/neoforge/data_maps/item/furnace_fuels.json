@@ -11,6 +11,15 @@
     },
     "createevenmorerecipes:tallow": {
       "burn_time": 800
+    },
+    "createevenmorerecipes:sawdust": {
+      "burn_time": 100
+    },
+    "createevenmorerecipes:plant_fibre": {
+      "burn_time": 100
+    },
+    "createevenmorerecipes:particle_board": {
+      "burn_time": 300
     }
   }
 }

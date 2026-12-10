@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:vine"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plant_fibre"
+    }
+  ],
+  "processing_time": 100
+}

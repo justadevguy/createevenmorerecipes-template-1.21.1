@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sawmilling",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_cherry_log"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cherry_planks",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:sawdust"
+    }
+  ],
+  "processing_time": 60
+}

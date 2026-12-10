@@ -58,6 +58,8 @@ public final class Nature {
     public static void init() {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.init();
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.init();
+        com.more_recipes.even_more_recipes.nature.timber.Sawmills.init();
+        NatureMaterials.init();
     }
 
     /** Called from the mod constructor: our own registers and event listeners. */
@@ -75,6 +77,7 @@ public final class Nature {
             com.more_recipes.even_more_recipes.maintenance.BuffGrades.LIQUID_FERTILIZER);
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.commonSetup();
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.commonSetup();
+        com.more_recipes.even_more_recipes.nature.timber.Sawmills.commonSetup();
         for (DeferredItem<FertilizerItem> item : fertilizers()) {
             int steps = item.get().steps();
             DispenserBlock.registerBehavior(item.get(), new OptionalDispenseItemBehavior() {
@@ -92,6 +95,7 @@ public final class Nature {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.registerCapabilities(event);
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.nature.timber.Sawmills.registerCapabilities(event);
     }
 
     public static List<DeferredItem<FertilizerItem>> fertilizers() {
@@ -103,6 +107,8 @@ public final class Nature {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.nature.farm.CropMachines.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.nature.timber.Sawmills.tabItems());
+        items.addAll(NatureMaterials.tabItems());
         items.add(LOAM_ITEM.toStack());
         fertilizers().forEach(item -> items.add(item.toStack()));
         return items;
