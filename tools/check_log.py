@@ -31,7 +31,7 @@ NAME = "check_log"
 PREFIXES = ("log-",)  # finding ids this check emits (stale-allowlist detection)
 BAD = re.compile(r"/ERROR\]|InvalidInjection|MixinApplyError|Mixin apply failed|Missing textures in model|Unable to|"
                  r"Failed to (?:load|parse)|Parsing error loading recipe|Couldn't parse|Unbound values in registry")
-EXPECTED = re.compile(r"minecraft:placeable")  # TaCZ's tag error, harmless
+EXPECTED = re.compile(r"minecraft:placeable|smoketest/\]|LogTestReporter")  # TaCZ's tag error, harmless; game test failures (check_boot reports them)
 
 
 def normalise(line):

@@ -1,7 +1,8 @@
 # Testing
 
-There are no unit tests, no permanent game tests and no linter. Verify a change by
-building (`./gradlew build`), running the safety scripts (below), then launching the client
+There are no unit tests and no linter, but a small permanent game test suite (below). Verify a change by
+building (`./gradlew build`), running the safety scripts (below) and `python3 tools/check_boot.py`
+(boots a headless server and runs the smoke tests, ~30 s), then launching the client
 and checking the log with `python3 tools/check_log.py` (or by hand: grep for `/ERROR]`,
 `InvalidInjection`, `Missing textures`, `Unable to`; the `minecraft:placeable` tag error
 comes from TaCZ and is expected). Mixin changes also need a run with
@@ -37,6 +38,29 @@ against the finding's file or key); `check_all.py` warns about entries that matc
 Prefer fixing the file. Shared code (cached JSON / lang / Java loading, tag helpers) is
 `tools/_check_common.py`: a new check is a module with `NAME`, `PREFIXES` and `run(ctx)`,
 plus a line in `CHECKS` in `check_all.py`.
+
+## Permanent smoke tests (`check_boot.py`)
+
+`python3 tools/check_boot.py` (also `check_all.py --with-boot`) runs `./gradlew runGameTestServer`: it loads every mod
+and mixin, registers everything, runs `gametest/SmokeGameTests.java` and exits, then greps the log with `check_log`.
+No EULA needed. `--boot-only` boots `runServer` instead (needs `run/eula.txt` with `eula=true`, which the script never
+writes), `--sable` adds `-Pwith_sable=true`, `--offline` passes `--offline` to Gradle. Static scripts cannot see
+what the code does at runtime; these tests can. Each test collects every problem, logs them all and fails once:
+
+| Test | Catches |
+| --- | --- |
+| `everyBlockStateAnswersQueries` | any state (up to 4096 per block) of any block throwing from shape / collision / render shape / light / destroy speed / clone item |
+| `everyBlockPlacesTicksAndBreaks` | a block entity missing or invalid for its block after placing, an NBT key lost by save/load, a ticker that throws in its first 20 ticks, drops that throw, breaking that throws. A block that only has a block entity in some states (`TrackBlock`, `HAS_BE`) is judged by `newBlockEntity` on the default state |
+| `everyBlockHasLootTable` | a block (not `BuiltInLootTables.EMPTY`) whose loot table file is missing |
+| `everyBlockEntityTypeHasBlocks` | a registered block entity type that no block uses |
+| `everyItemBuildsStackAndTooltip` | an item whose stack, name, tooltip or NBT round trip throws |
+| `everyRecipeIsUsable` | a recipe of ours with an ingredient that matches no item (an empty tag), or a crafting recipe with an empty result (special `CustomRecipe`s are skipped) |
+
+Not covered: machine behaviour (inputs to outputs), client code, visuals, and states other than the default one for
+block entities. The template is the empty `data/createevenmorerecipes/structure/smoke.nbt`
+(`tools/gen_gametest_structure.py`). To add a test: a `@GameTest(template = "smoke", batch = "<own>")` in
+`SmokeGameTests`, collecting problems with `Problems`; the rules below apply. The game tests ship in the jar but only
+run under a game test server.
 
 ## Temporary game tests
 

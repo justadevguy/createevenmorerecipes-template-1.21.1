@@ -2,11 +2,12 @@
 """Runs every check_*.py safety script and prints one summary. Standard library only.
 
 Usage (repo root):
-    python3 tools/check_all.py [--fast] [--with-log] [--only <substr>] [--changed] [--no-warn] [--checks a,b] [--list]
+    python3 tools/check_all.py [--fast] [--with-log] [--with-boot] [--only <substr>] [--changed] [--no-warn] [--checks a,b] [--list]
 
 Default: every static check plus check_generated (reruns all generators in a throwaway copy, ~70 s).
     --fast       skip check_generated (a few seconds; what CI runs)
     --with-log   also run check_log on run/logs/latest.log (after a runClient / runServer)
+    --with-boot  also run check_boot: boots a headless server and runs the game tests (~30 s, needs no EULA)
     --checks     only these checks, comma separated (names without the check_ prefix, e.g. recipes,gates)
     --only s     show only findings containing the substring       --changed  only findings in files `git status` lists
     --no-warn    hide warnings                                       --allow-report  also list findings hidden by tools/check_allow.json
@@ -27,17 +28,17 @@ from _check_common import ROOT, TOOLS, Ctx
 CHECKS = [
     ("assets", "script"), ("gated_tags", "script"), ("json", "module"), ("recipes", "module"), ("registry", "module"),
     ("tags", "module"), ("lang", "module"), ("gates", "module"), ("guide", "module"), ("textures", "module"),
-    ("generated", "module"), ("log", "module"),
+    ("generated", "module"), ("log", "module"), ("boot", "module"),
 ]
 SCRIPT_FILES = {"assets": "check_assets.py", "gated_tags": "check_gated_tags.py"}
-SLOW = {"generated"}
-OPT_IN = {"log"}
+SLOW = {"generated", "boot"}
+OPT_IN = {"log", "boot"}
 
 
 def main(argv):
     if "--list" in argv:
         for name, kind in CHECKS:
-            tag = " (slow)" if name in SLOW else " (opt-in: --with-log)" if name in OPT_IN else ""
+            tag = " (slow)" if name in SLOW else " (opt-in: --with-%s)" % name if name in OPT_IN else ""
             print("%-12s %s%s" % (name, kind, tag))
         return 0
     only = argv[argv.index("--only") + 1] if "--only" in argv else None
@@ -49,9 +50,9 @@ def main(argv):
         if selected is not None:
             if name not in selected:
                 continue
-        elif name in OPT_IN and "--with-log" not in argv:
+        elif name in OPT_IN and "--with-%s" % name not in argv:
             continue
-        elif name in SLOW and "--fast" in argv:
+        elif name in SLOW and "--fast" in argv and "--with-%s" % name not in argv:
             continue
         started = time.time()
         before = len(ctx.findings)
