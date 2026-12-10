@@ -67,6 +67,12 @@ public final class Nature {
 
     /** Common setup, inside {@code enqueueWork}: dispenser behaviours, stress values, Display Sources, ... */
     public static void commonSetup() {
+        // Liquid Fertilizer is a Fertile grade (x1.5 jobs) for Service Bays, attachments and cans
+        var fertilizer = com.more_recipes.even_more_recipes.frontier.FrontierFluids.LIQUID_FERTILIZER;
+        com.more_recipes.even_more_recipes.maintenance.BuffGrades.registerFluid(fertilizer.source().get(),
+            com.more_recipes.even_more_recipes.maintenance.BuffGrades.LIQUID_FERTILIZER);
+        com.more_recipes.even_more_recipes.maintenance.BuffGrades.registerFluid(fertilizer.flowing().get(),
+            com.more_recipes.even_more_recipes.maintenance.BuffGrades.LIQUID_FERTILIZER);
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.commonSetup();
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.commonSetup();
         for (DeferredItem<FertilizerItem> item : fertilizers()) {

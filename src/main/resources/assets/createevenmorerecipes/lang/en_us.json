@@ -8879,5 +8879,20 @@
   "block.createevenmorerecipes.compressed_kelp_tank.tooltip.condition1": "When turned at 16 RPM",
   "block.createevenmorerecipes.compressed_kelp_tank.tooltip.behaviour1": "Uses eight times the stress of the base machine.",
   "createevenmorerecipes.recipe.cellar_growing": "Cellar Growing",
-  "createevenmorerecipes.recipe.tank_growing": "Tank Growing"
+  "createevenmorerecipes.recipe.tank_growing": "Tank Growing",
+  "createevenmorerecipes.maintenance.channel.fertile": "Fertile",
+  "createevenmorerecipes.maintenance.effect.fertile": "x%s farm work",
+  "createevenmorerecipes.maintenance.grade.nutrient_pack": "Nutrient Pack",
+  "item.createevenmorerecipes.nutrient_pack": "Nutrient Pack",
+  "item.createevenmorerecipes.nutrient_pack.tooltip.summary": "Right-click a farming machine (Crop Harvester or Planter, Tree Planter, Cane Cutter, Fertilizer Spreader): it does _x1.25_ as many jobs per pass for _10 minutes_.",
+  "createevenmorerecipes.maintenance.grade.nitrate_pack": "Nitrate Pack",
+  "item.createevenmorerecipes.nitrate_pack": "Nitrate Pack",
+  "item.createevenmorerecipes.nitrate_pack.tooltip.summary": "Right-click a farming machine (Crop Harvester or Planter, Tree Planter, Cane Cutter, Fertilizer Spreader): it does _x1.5_ as many jobs per pass for _20 minutes_.",
+  "createevenmorerecipes.maintenance.grade.phosphate_pack": "Phosphate Pack",
+  "item.createevenmorerecipes.phosphate_pack": "Phosphate Pack",
+  "item.createevenmorerecipes.phosphate_pack.tooltip.summary": "Right-click a farming machine (Crop Harvester or Planter, Tree Planter, Cane Cutter, Fertilizer Spreader): it does _x1.75_ as many jobs per pass for _30 minutes_.",
+  "createevenmorerecipes.maintenance.grade.guano_pack": "Guano Pack",
+  "item.createevenmorerecipes.guano_pack": "Guano Pack",
+  "item.createevenmorerecipes.guano_pack.tooltip.summary": "Right-click a farming machine (Crop Harvester or Planter, Tree Planter, Cane Cutter, Fertilizer Spreader): it does _x2_ as many jobs per pass for _40 minutes_.",
+  "createevenmorerecipes.maintenance.grade.liquid_fertilizer": "Liquid Fertilizer"
 }

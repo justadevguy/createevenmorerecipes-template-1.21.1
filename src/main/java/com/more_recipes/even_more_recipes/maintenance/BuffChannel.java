@@ -16,7 +16,9 @@ public enum BuffChannel {
     OVERDRIVE(1_200, false, ChatFormatting.LIGHT_PURPLE),
     COOLDOWN(4_800, false, ChatFormatting.DARK_GRAY),
     BYPRODUCT(72_000, false, ChatFormatting.GREEN),
-    GOVERNOR(400, false, ChatFormatting.BLUE);
+    GOVERNOR(400, false, ChatFormatting.BLUE),
+    /** Nature update: work rate of the farming area machines (jobs per pass). */
+    FERTILE(72_000, false, ChatFormatting.GOLD);
 
     public static final BuffChannel[] VALUES = values();
 

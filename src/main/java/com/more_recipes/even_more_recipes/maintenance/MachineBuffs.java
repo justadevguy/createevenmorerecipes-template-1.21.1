@@ -90,6 +90,7 @@ public final class MachineBuffs {
             case BYPRODUCT -> Lubrications.isProcessingMachine(be);
             case DAMPING -> Lubrications.isMachine(be) || isGenerator(be);
             case FUEL -> isHeater(be);
+            case FERTILE -> be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity;
         };
     }
 
@@ -315,6 +316,12 @@ public final class MachineBuffs {
         int whole = Mth.floor(exact);
         state.fuelCarry = exact - whole;
         return whole;
+    }
+
+    /** Fertile (Nature): the jobs-per-pass multiplier of a farming area machine (1 when none). */
+    public static float workFactor(@Nullable BlockEntity be) {
+        BuffGrade fertile = active(be, BuffChannel.FERTILE);
+        return fertile == null ? 1 : fertile.value();
     }
 
     /** Byproduct Recovery: the chance multiplier (1 when none). Combine with Verdant through {@link #boostChances}. */
@@ -615,5 +622,7 @@ public final class MachineBuffs {
             level.addParticle(ParticleTypes.SNOWFLAKE, x, y, z, 0, -0.01, 0);
         else if (state.active(BuffChannel.FUEL, now) != null)
             level.addParticle(ParticleTypes.SMOKE, x, pos.getY() + 1.0, z, 0, 0.03, 0);
+        else if (state.active(BuffChannel.FERTILE, now) != null)
+            level.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0, 0.01, 0);
     }
 }

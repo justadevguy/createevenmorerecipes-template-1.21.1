@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Nature update, stage 1 (Foundation): textures, models, blockstate and loot table of Loam, and the four fertilizer
-item textures and item models (basic_fertilizer, nitrate_fertilizer, phosphate_fertilizer, guano).
+"""Nature update, stage 1 (Foundation): textures, models, blockstate and loot table of Loam, the four fertilizer
+item textures and item models (basic_fertilizer, nitrate_fertilizer, phosphate_fertilizer, guano), and the four Fertile
+pack items (nutrient_pack, nitrate_pack, phosphate_pack, guano_pack: textures, item models, shapeless recipes).
 
 Writes textures/block/loam.png, textures/item/<fertilizer>.png, models/block/loam.json, models/item/{loam,<fert>}.json,
 blockstates/loam.json and data loot_table/blocks/loam.json. Rerun after editing; a run leaves git status clean.
@@ -68,6 +69,28 @@ def fertilizer_texture(seed, palette):
     return img
 
 
+PACKS = {"nutrient_pack": "basic_fertilizer", "nitrate_pack": "nitrate_fertilizer", "phosphate_pack": "phosphate_fertilizer",
+         "guano_pack": "guano"}
+
+
+def pack_texture(seed, palette):
+    """A flat paper packet tied with a band in the fertilizer's colours."""
+    dark, mid, light, fleck = palette
+    paper, edge = (226, 214, 180), (150, 132, 96)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(2, 15):
+        for x in range(3, 13):
+            px[x, y] = (edge if x in (3, 12) or y in (2, 14) else paper) + (255,)
+    for y in range(6, 11):                                  # the band
+        for x in range(4, 12):
+            px[x, y] = (mid if y in (7, 9) else light if y == 8 else dark) + (255,)
+    rnd = random.Random(seed)
+    for _ in range(4):
+        px[rnd.randrange(5, 11), rnd.choice((4, 12))] = fleck + (255,)
+    return img
+
+
 def main():
     save_texture("block/loam", loam_texture())
     write_json(ASSETS / "models/block/loam.json", {"parent": "minecraft:block/cube_all",
@@ -84,6 +107,15 @@ def main():
         save_texture("item/" + name, fertilizer_texture(100 + i, palette))
         write_json(ASSETS / ("models/item/%s.json" % name), {"parent": "minecraft:item/generated",
                                                               "textures": {"layer0": "%s:item/%s" % (MOD, name)}})
+    for i, (pack, fertilizer) in enumerate(PACKS.items()):
+        save_texture("item/" + pack, pack_texture(200 + i, FERTILIZERS[fertilizer]))
+        write_json(ASSETS / ("models/item/%s.json" % pack), {"parent": "minecraft:item/generated",
+                                                              "textures": {"layer0": "%s:item/%s" % (MOD, pack)}})
+        write_json(DATA / ("recipe/crafting/nature/%s.json" % pack), {
+            "type": "minecraft:crafting_shapeless", "category": "misc",
+            "ingredients": [{"item": "%s:%s" % (MOD, fertilizer)}, {"item": "%s:%s" % (MOD, fertilizer)},
+                            {"item": "minecraft:paper"}],
+            "result": {"count": 2, "id": "%s:%s" % (MOD, pack)}})
 
 
 if __name__ == "__main__":

@@ -40,6 +40,12 @@ public final class MaintenanceItems {
     public static final DeferredItem<BuffItem> ZEOLITE_REAGENT = item(BuffGrades.ZEOLITE_REAGENT, false); // B12
     public static final DeferredItem<BuffItem> PRISMATIC_REAGENT = item(BuffGrades.PRISMATIC_REAGENT, false);
 
+    // ---- Nature: Fertile packs (farming area machines) -------------------------------------------------------------
+    public static final DeferredItem<BuffItem> NUTRIENT_PACK = item(BuffGrades.NUTRIENT_PACK, false);
+    public static final DeferredItem<BuffItem> NITRATE_PACK = item(BuffGrades.NITRATE_PACK, false);
+    public static final DeferredItem<BuffItem> PHOSPHATE_PACK = item(BuffGrades.PHOSPHATE_PACK, false);
+    public static final DeferredItem<BuffItem> GUANO_PACK = item(BuffGrades.GUANO_PACK, false);
+
     private MaintenanceItems() {}
 
     private static DeferredItem<BuffItem> item(BuffGrade grade, boolean fireResistant) {

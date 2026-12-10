@@ -51,6 +51,8 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
         }
     };
     private int cooldown;
+    /** Fraction of a job left over by the Fertile multiplier. */
+    private float workCarry;
 
     protected CropAreaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
@@ -99,8 +101,13 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
             return;
         cooldown = interval();
         int radius = radius();
-        if (radius > 0 && level instanceof ServerLevel server)
-            pass(server, radius, actionsPerPass());
+        if (radius > 0 && level instanceof ServerLevel server) {
+            // Fertile channel (Maintenance): more jobs per pass; the fraction carries over to the next pass.
+            float exact = actionsPerPass() * com.more_recipes.even_more_recipes.maintenance.MachineBuffs.workFactor(this) + workCarry;
+            int actions = Mth.floor(exact);
+            workCarry = exact - actions;
+            pass(server, radius, actions);
+        }
     }
 
     @Override
