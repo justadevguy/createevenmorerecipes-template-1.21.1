@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:petroleum_coke"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.oilworks.petroleum_coke.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.oilworks.petroleum_coke.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:oilworks/coker",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:petroleum_coke"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

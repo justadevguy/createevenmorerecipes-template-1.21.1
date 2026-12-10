@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:purple_wool"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:toluene",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:white_wool"
+    }
+  ],
+  "processing_time": 40
+}

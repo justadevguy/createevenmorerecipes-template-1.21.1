@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "levels": [
+    2,
+    3,
+    5,
+    8
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:reformate",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:benzene",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:toluene",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:gasoline",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_gas",
+      "amount": 50
+    }
+  ],
+  "processing_time": 200
+}

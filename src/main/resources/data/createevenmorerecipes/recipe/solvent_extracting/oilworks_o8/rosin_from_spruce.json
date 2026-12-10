@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "tag": "minecraft:spruce_logs"
+    },
+    {
+      "tag": "minecraft:spruce_logs"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:toluene",
+      "amount": 150
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rosin",
+      "count": 3
+    }
+  ],
+  "processing_time": 80
+}

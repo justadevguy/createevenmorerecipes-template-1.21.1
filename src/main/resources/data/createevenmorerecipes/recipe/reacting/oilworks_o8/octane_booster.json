@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:toluene",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methanol",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:octane_booster",
+      "amount": 800
+    }
+  ]
+}

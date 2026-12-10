@@ -1,0 +1,63 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "heat_requirement": "heated",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "item_levels": [
+    4
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:desalted_crude",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bitumen",
+      "amount": 172
+    },
+    {
+      "id": "createevenmorerecipes:fuel_oil",
+      "amount": 172
+    },
+    {
+      "id": "createevenmorerecipes:base_oil",
+      "amount": 114
+    },
+    {
+      "id": "createevenmorerecipes:diesel",
+      "amount": 229
+    },
+    {
+      "id": "createevenmorerecipes:kerosene",
+      "amount": 138
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 138
+    },
+    {
+      "id": "createevenmorerecipes:gasoline",
+      "amount": 114
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_gas",
+      "amount": 69
+    },
+    {
+      "id": "createevenmorerecipes:paraffin_wax",
+      "chance": 0.35
+    }
+  ],
+  "processing_time": 200
+}

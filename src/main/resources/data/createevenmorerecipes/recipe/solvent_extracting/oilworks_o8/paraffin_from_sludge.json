@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:oil_sludge"
+    },
+    {
+      "item": "createevenmorerecipes:oil_sludge"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:toluene",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:paraffin_wax",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

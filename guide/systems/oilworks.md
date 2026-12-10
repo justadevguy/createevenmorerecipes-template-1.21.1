@@ -9,7 +9,7 @@
 - Sources and logistics: `92-93`, 0.0 KB
 - Fuel grades (`oilworks/fuel/FuelGrades`, registered next to `ExpansionFuels`): `101-104`, 0.4 KB
 - Safety mechanics (`oilworks/safety/`): `105-106`, 0.0 KB
-- Materials and decor (`oilworks/decor/`, generator `tools/oilworks/gen_oilworks_assets.py`): `111-114`, 0.7 KB
+- Materials and decor (`oilworks/decor/`, generator `tools/oilworks/gen_ow_materials.py`): `111-114`, 0.7 KB
 - JEI, Ponder, advancements: `115-118`, 0.6 KB
 - Stages, agents and worktrees: `119-130`, 1.1 KB
 - Agent brief (common to every stage): `131-134`, 0.8 KB
@@ -108,7 +108,7 @@ Combustion burn per mB: Gasoline 36 (existing), Premium Gasoline 44, Jet Fuel 40
 - **Gas Detector** (Bronze, `oilworks/safety/`): redstone 0-15 from the vapour level within 6 blocks; also reads a toxic gas leak.
 - **Fire Foam**: a Sprinkler / Steel Sprinkler / Fire Hydrant (Infrastructure) holding Fire Foam extinguishes fire in a radius of 8 (instead of 5) and clears vapour in it; foam on a burning `oil_slick` removes it.
 
-## Materials and decor (`oilworks/decor/`, generator `tools/oilworks/gen_oilworks_assets.py`)
+## Materials and decor (`oilworks/decor/`, generator `tools/oilworks/gen_ow_materials.py`)
 
 Items: `petroleum_coke` (burn 4800 ticks), `carbon_black`, `graphite_electrode` (4x a Copper Electrode's durability, accepted by the Electrolyzer's electrode slot), `synthetic_fibre`, `synthetic_fabric`, `parachute` (slow falling while held), `tar_paper` (Paper + Bitumen by Spout), `paraffin_candle`. Blocks: `petroleum_coke_block`, `tar_sand`, `asphalt_shingles` (+ slab, stairs), `road_marking_white` / `_yellow` (Asphalt-speed blocks, Spout with Road Paint), `tyre_stack` (bouncy: fall damage x0.4), `platform_deck`, `platform_riser`. Graphite Electrode = 4 Coke + Coal Tar 250 baked in the Pottery Kiln (not metal; not an input to the ore line).
 
