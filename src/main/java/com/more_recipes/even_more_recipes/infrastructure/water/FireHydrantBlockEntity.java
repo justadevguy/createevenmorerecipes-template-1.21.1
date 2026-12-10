@@ -53,7 +53,8 @@ public class FireHydrantBlockEntity extends SmartBlockEntity implements IHaveGog
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         tank = SmartFluidTankBehaviour.single(this, CAPACITY).forbidExtraction();
-        tank.getPrimaryHandler().setValidator(WaterArea::isWater);
+        tank.getPrimaryHandler().setValidator(s -> WaterArea.isWater(s)
+            || com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.isFoam(s));
         behaviours.add(tank);
     }
 
@@ -77,19 +78,21 @@ public class FireHydrantBlockEntity extends SmartBlockEntity implements IHaveGog
             level.setBlock(worldPosition, state.setValue(FireHydrantBlock.ACTIVE, working), Block.UPDATE_CLIENTS);
         if (!working)
             return;
+        boolean foam = com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.isFoam(tank().getFluid());
         tank().drain(PER_TICK * INTERVAL, IFluidHandler.FluidAction.EXECUTE);
-        spray((ServerLevel) level, state.getValue(FireHydrantBlock.FACING));
+        spray((ServerLevel) level, state.getValue(FireHydrantBlock.FACING),
+            foam ? LENGTH * com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.HYDRANT_FACTOR : LENGTH);
     }
 
-    private void spray(ServerLevel level, Direction facing) {
+    private void spray(ServerLevel level, Direction facing, double length) {
         Vec3 dir = new Vec3(facing.getStepX(), 0, facing.getStepZ());
         Vec3 origin = Vec3.atCenterOf(worldPosition).add(dir.scale(.5));
-        double lateral = LENGTH * TAN;
+        double lateral = length * TAN;
         // The cone's bounding box in the block's own frame.
-        double x0 = origin.x - (facing.getStepX() == 0 ? lateral : 0) + Math.min(0, facing.getStepX() * LENGTH);
-        double x1 = origin.x + (facing.getStepX() == 0 ? lateral : 0) + Math.max(0, facing.getStepX() * LENGTH);
-        double z0 = origin.z - (facing.getStepZ() == 0 ? lateral : 0) + Math.min(0, facing.getStepZ() * LENGTH);
-        double z1 = origin.z + (facing.getStepZ() == 0 ? lateral : 0) + Math.max(0, facing.getStepZ() * LENGTH);
+        double x0 = origin.x - (facing.getStepX() == 0 ? lateral : 0) + Math.min(0, facing.getStepX() * length);
+        double x1 = origin.x + (facing.getStepX() == 0 ? lateral : 0) + Math.max(0, facing.getStepX() * length);
+        double z0 = origin.z - (facing.getStepZ() == 0 ? lateral : 0) + Math.min(0, facing.getStepZ() * length);
+        double z1 = origin.z + (facing.getStepZ() == 0 ? lateral : 0) + Math.max(0, facing.getStepZ() * length);
         AABB box = new AABB(x0, origin.y - lateral, z0, x1, origin.y + lateral, z1);
 
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -97,7 +100,7 @@ public class FireHydrantBlockEntity extends SmartBlockEntity implements IHaveGog
         for (int x = (int) Math.floor(box.minX); x < box.maxX; x++)
             for (int y = (int) Math.floor(box.minY); y < box.maxY; y++)
                 for (int z = (int) Math.floor(box.minZ); z < box.maxZ; z++) {
-                    if (!inCone(origin, dir, x + .5, y + .5, z + .5))
+                    if (!inCone(origin, dir, x + .5, y + .5, z + .5, length))
                         continue;
                     BlockState s = level.getBlockState(p.set(x, y, z));
                     if (s.isAir())
@@ -113,7 +116,7 @@ public class FireHydrantBlockEntity extends SmartBlockEntity implements IHaveGog
         Vec3 push = WaterArea.dirToGlobal(level, worldPosition, dir).scale(PUSH);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, WaterArea.entityBox(level, worldPosition, box))) {
             Vec3 at = WaterArea.toLocal(level, worldPosition, entity.position().add(0, entity.getBbHeight() / 2, 0));
-            if (!inCone(origin, dir, at.x, at.y, at.z))
+            if (!inCone(origin, dir, at.x, at.y, at.z, length))
                 continue;
             if (entity.isOnFire()) {
                 entity.clearFire();
@@ -124,14 +127,19 @@ public class FireHydrantBlockEntity extends SmartBlockEntity implements IHaveGog
             entity.push(push.x, push.y, push.z);
             entity.hurtMarked = true;
         }
+        if (length > LENGTH) {
+            // Fire Foam: smother vapour and oil slicks along the cone (centre of the reach, radius to cover it)
+            BlockPos mid = BlockPos.containing(origin.add(dir.scale(length / 2)));
+            com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.smother(level, mid, (int) Math.ceil(length / 2));
+        }
         if (fizz)
             level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, .6f, 1.2f);
     }
 
-    private static boolean inCone(Vec3 origin, Vec3 dir, double x, double y, double z) {
+    private static boolean inCone(Vec3 origin, Vec3 dir, double x, double y, double z, double length) {
         double vx = x - origin.x, vy = y - origin.y, vz = z - origin.z;
         double along = vx * dir.x + vz * dir.z;
-        if (along <= 0 || along > LENGTH)
+        if (along <= 0 || along > length)
             return false;
         return along >= COS * Math.sqrt(vx * vx + vy * vy + vz * vz);
     }

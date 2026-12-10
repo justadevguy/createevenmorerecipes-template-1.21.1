@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/pig_launcher_top",
+    "side": "createevenmorerecipes:block/pig_launcher_side",
+    "front": "createevenmorerecipes:block/pig_launcher_front_loaded"
+  }
+}

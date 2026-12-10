@@ -8427,5 +8427,15 @@
   "createevenmorerecipes.info.fluids.octane_booster": "Octane Booster is a toxic additive made from Toluene and Methanol. It goes into Premium Gasoline.",
   "createevenmorerecipes.info.fluids.cetane_improver": "Cetane Improver is an additive made from Nitric Acid and Petroleum Gas. It goes into Jet Fuel.",
   "createevenmorerecipes.info.fluids.road_paint": "Road Paint (Mixer: Titanium Dioxide + Varnish). Spout it onto Asphalt to paint road markings.",
-  "createevenmorerecipes.info.fluids.oil_slick": "Oil Slick is a floating, flammable spill from offshore blowouts and broken barrels in water. An Oil Boom stops it spreading and an Oil Skimmer collects it."
+  "createevenmorerecipes.info.fluids.oil_slick": "Oil Slick is a floating, flammable spill from offshore blowouts and broken barrels in water. An Oil Boom stops it spreading and an Oil Skimmer collects it.",
+  "block.createevenmorerecipes.gas_detector": "Gas Detector",
+  "block.createevenmorerecipes.gas_detector.tooltip.summary": "Outputs a redstone signal (0-15) from the flammable or toxic vapour within 6 blocks.",
+  "block.createevenmorerecipes.gas_detector.tooltip.condition1": "Vapour",
+  "block.createevenmorerecipes.gas_detector.tooltip.behaviour1": "Leaking pipes, open pipe ends and broken tanks of flammable or toxic gases release vapour. Above the threshold a nearby flame sets off a Flash Fire.",
+  "block.createevenmorerecipes.pig_launcher": "Pig Launcher",
+  "block.createevenmorerecipes.pig_launcher.tooltip.summary": "Holds up to 8 Pipeline Pigs and sends one down the pipe it faces on every redstone pulse.",
+  "block.createevenmorerecipes.pig_launcher.tooltip.condition1": "Right-click",
+  "block.createevenmorerecipes.pig_launcher.tooltip.behaviour1": "With Pipeline Pigs in hand loads them; with an empty hand takes one back.",
+  "item.createevenmorerecipes.pipeline_pig": "Pipeline Pig",
+  "item.createevenmorerecipes.pipeline_pig.tooltip.summary": "Scrubs a pipe line when launched: lowers every pipe's corrosion stage by one and removes viscosity and leak slowdown for 60 seconds. Reaches up to 64 pipes."
 }

@@ -63,6 +63,20 @@ public final class CorrosionData extends SavedData {
         return next;
     }
 
+    /** Lowers the stage by one (a Pipeline Pig scrubbing the pipe); returns whether anything changed. */
+    public boolean reduce(BlockPos pos) {
+        long key = pos.asLong();
+        int stage = stages.get(key);
+        if (stage <= 0)
+            return false;
+        if (stage == 1)
+            stages.remove(key);
+        else
+            stages.put(key, (byte) (stage - 1));
+        setDirty();
+        return true;
+    }
+
     public boolean isLeaking(BlockPos pos) {
         return stages.get(pos.asLong()) >= LEAKING;
     }

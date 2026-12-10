@@ -18,14 +18,18 @@ public final class OilWorks {
     /** Mod constructor: loading the sub-holders registers blocks, items, block entity types and recipe types. */
     public static void init() {
         // one line per stage sub-holder: Xxx.init();
+        com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.init(); // O1
+        com.more_recipes.even_more_recipes.oilworks.pig.PipelinePigs.init(); // O1
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
     public static void register(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.register(); // O1
     }
 
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
+        com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.commonSetup(); // O1
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -34,6 +38,8 @@ public final class OilWorks {
     /** Creative tab entries (fluid buckets are added by FluidExpansion). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.tabItems()); // O1
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.pig.PipelinePigs.tabItems()); // O1
         return items;
     }
 }

@@ -93,7 +93,8 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         SprinklerTier t = tierOf(getBlockState());
         tank = SmartFluidTankBehaviour.single(this, t.capacity).forbidExtraction();
-        tank.getPrimaryHandler().setValidator(WaterArea::isSprinklerFluid);
+        tank.getPrimaryHandler().setValidator(s -> WaterArea.isSprinklerFluid(s)
+            || com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.isFoam(s));
         behaviours.add(tank);
         if (t.hasMode) {
             mode = new ScrollOptionBehaviour<>(Mode.class, Component.translatable("createevenmorerecipes.steel_sprinkler.mode"),
@@ -126,7 +127,8 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         BlockState state = getBlockState();
         boolean powered = state.getValue(SprinklerBlock.POWERED);
         boolean hasFluid = tank().getFluidAmount() > 0;
-        AABB box = area(state);
+        boolean foam = hasFluid && com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.isFoam(tank().getFluid());
+        AABB box = area(state, foam ? com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.SPRINKLER_BONUS : 0);
         boolean enabled;
         switch (currentMode()) {
             case REDSTONE -> enabled = powered;
@@ -149,13 +151,17 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         tank().drain((potion ? tier.potionPerTick : tier.waterPerTick) * tier.interval, IFluidHandler.FluidAction.EXECUTE);
         if (potion)
             applyPotion(level, box, fluid);
-        else
+        else {
             water(level, box);
+            if (foam)
+                com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.smother(level, worldPosition,
+                    tier.radius + com.more_recipes.even_more_recipes.oilworks.safety.FireFoam.SPRINKLER_BONUS);
+        }
     }
 
     /** The reach in the block's own frame: floor sprinklers reach 1 below and radius up, ceiling ones the mirror. */
-    private AABB area(BlockState state) {
-        int r = tier.radius;
+    private AABB area(BlockState state, int bonus) {
+        int r = tier.radius + bonus;
         boolean up = state.getValue(SprinklerBlock.FACING) == Direction.UP;
         int y0 = worldPosition.getY() - (up ? 1 : r + 1);
         int y1 = worldPosition.getY() + (up ? r : 1);
