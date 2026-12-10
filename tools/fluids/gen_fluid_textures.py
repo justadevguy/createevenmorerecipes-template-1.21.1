@@ -44,13 +44,18 @@ phenol:WATERY:F4D8D8 pyroligneous_acid:WATERY:8A4A22 wood_gas:GAS:A89878 coal_ta
 pine_resin:OILY:C88A28 turpentine:WATERY:F8F0D0 varnish:OILY:B86A20 latex:WATERY:F4F2E8 tree_sap:WATERY:E8DCA8
 maple_syrup:OILY:A0521C cider:WATERY:E0A040 mead:WATERY:E8B848 vinegar:WATERY:E8D8B0 cream:WATERY:FFF8E8
 fish_oil:OILY:C8B048 molten_glass:MOLTEN:F8A860:P molten_salt:MOLTEN:FFC890 molten_sulfur:MOLTEN:E89020
-molten_slag:MOLTEN:8A5030 liquid_concrete:WATERY:9A9A94:P titanium_tetrachloride:WATERY:E8E4C8
+molten_slag:MOLTEN:8A5030 liquid_concrete:WATERY:9A9A94:P titanium_tetrachloride:WATERY:E8E4C8 
+heavy_crude:OILY:15100C:P desalted_crude:OILY:241A12 natural_gas:GAS:E8ECD0 sour_gas:GAS:D8D4A0
+lng:CRYO:C8E0F0 helium:GAS:F8E0F0 reformate:OILY:F4E0A0 toluene:WATERY:F2ECC0 alkylate:OILY:F8F0D0
+premium_gasoline:OILY:FFE488 jet_fuel:OILY:E8D8A8 biodiesel:OILY:C8D860 lube_cut:OILY:B8902C
+asphalt_binder:OILY:14100C rich_amine:WATERY:7AA8C0 lean_amine:WATERY:A8D0E0 fire_foam:WATERY:F4F4F4
+octane_booster:WATERY:D8C8F0 cetane_improver:WATERY:E8F0D0 road_paint:WATERY:F8F8F0 oil_slick:OILY:0C0A08:P
 """
 FLUIDS = []
 for tok in TABLE.split():
     p = tok.split(":")
     FLUIDS.append((p[0], p[1], tuple(int(p[2][i:i + 2], 16) for i in (0, 2, 4)), len(p) > 3))
-assert len(FLUIDS) == 62
+assert len(FLUIDS) == 83
 
 STILL_OF = {"WATERY": "slurry", "MOLTEN": "molten", "OILY": "oily", "CRYO": "cryo"}
 
@@ -187,7 +192,7 @@ def main():
     jar = Path(sys.argv[1]) if len(sys.argv) > 1 else CLIENT_JAR
     gen_fluid_textures()
     gen_buckets(jar)
-    print("fluid textures, 45 buckets, 8 fluid blocks written")
+    print(f"fluid textures, {sum(1 for f in FLUIDS if f[1] != 'GAS')} buckets, {sum(1 for f in FLUIDS if f[3])} fluid blocks written")
 
 
 if __name__ == "__main__":

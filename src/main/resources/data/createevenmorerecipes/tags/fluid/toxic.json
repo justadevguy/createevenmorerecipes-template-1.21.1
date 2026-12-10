@@ -15,6 +15,12 @@
     "createevenmorerecipes:formaldehyde",
     "createevenmorerecipes:flowing_formaldehyde",
     "createevenmorerecipes:titanium_tetrachloride",
-    "createevenmorerecipes:flowing_titanium_tetrachloride"
+    "createevenmorerecipes:flowing_titanium_tetrachloride",
+    "createevenmorerecipes:sour_gas",
+    "createevenmorerecipes:flowing_sour_gas",
+    "createevenmorerecipes:toluene",
+    "createevenmorerecipes:flowing_toluene",
+    "createevenmorerecipes:octane_booster",
+    "createevenmorerecipes:flowing_octane_booster"
   ]
 }

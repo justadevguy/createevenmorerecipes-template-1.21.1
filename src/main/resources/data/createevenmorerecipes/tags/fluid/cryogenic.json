@@ -7,6 +7,8 @@
     "createevenmorerecipes:liquid_nitrogen",
     "createevenmorerecipes:flowing_liquid_nitrogen",
     "createevenmorerecipes:liquid_oxygen",
-    "createevenmorerecipes:flowing_liquid_oxygen"
+    "createevenmorerecipes:flowing_liquid_oxygen",
+    "createevenmorerecipes:lng",
+    "createevenmorerecipes:flowing_lng"
   ]
 }

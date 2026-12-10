@@ -63,6 +63,7 @@ LANES = (
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (
     "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
+    "heavy_crude", "oil_slick",  # Oil Works
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")

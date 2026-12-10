@@ -1,0 +1,24 @@
+{
+  "values": [
+    "createevenmorerecipes:kerosene",
+    "createevenmorerecipes:flowing_kerosene",
+    "createevenmorerecipes:fuel_oil",
+    "createevenmorerecipes:flowing_fuel_oil",
+    "createevenmorerecipes:diesel",
+    "createevenmorerecipes:flowing_diesel",
+    "createevenmorerecipes:gasoline",
+    "createevenmorerecipes:flowing_gasoline",
+    "createevenmorerecipes:premium_gasoline",
+    "createevenmorerecipes:flowing_premium_gasoline",
+    "createevenmorerecipes:jet_fuel",
+    "createevenmorerecipes:flowing_jet_fuel",
+    "createevenmorerecipes:biodiesel",
+    "createevenmorerecipes:flowing_biodiesel",
+    "createevenmorerecipes:lpg",
+    "createevenmorerecipes:flowing_lpg",
+    "createevenmorerecipes:methanol",
+    "createevenmorerecipes:flowing_methanol",
+    "createevenmorerecipes:ethanol",
+    "createevenmorerecipes:flowing_ethanol"
+  ]
+}
