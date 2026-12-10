@@ -129,8 +129,9 @@ def write_kroll_and_metal_recipes():
             REC / f"reacting/titanium/titanium_tetrachloride_from_{slag_name}.json",
             processing(
                 m("reacting"),
-                [item(slag_id), item(slag_id), item(m("coke")), fl(m("chlorine"), 1000)],
-                [{"id": m("titanium_tetrachloride"), "amount": 500}, {"id": m("carbon_dioxide"), "amount": 250}],
+                # The Reactor takes at most 2 item ingredients: 1 slag + 1 coke (same TiCl4 per slag as before).
+                [item(slag_id), item(m("coke")), fl(m("chlorine"), 500)],
+                [{"id": m("titanium_tetrachloride"), "amount": 250}, {"id": m("carbon_dioxide"), "amount": 125}],
                 time=200,
                 heat="superheated",
             ),

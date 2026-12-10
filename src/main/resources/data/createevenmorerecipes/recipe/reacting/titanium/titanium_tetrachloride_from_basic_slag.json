@@ -6,25 +6,22 @@
       "item": "createevenmorerecipes:basic_slag"
     },
     {
-      "item": "createevenmorerecipes:basic_slag"
-    },
-    {
       "item": "createevenmorerecipes:coke"
     },
     {
       "type": "neoforge:single",
       "fluid": "createevenmorerecipes:chlorine",
-      "amount": 1000
+      "amount": 500
     }
   ],
   "results": [
     {
       "id": "createevenmorerecipes:titanium_tetrachloride",
-      "amount": 500
+      "amount": 250
     },
     {
       "id": "createevenmorerecipes:carbon_dioxide",
-      "amount": 250
+      "amount": 125
     }
   ],
   "processing_time": 200
