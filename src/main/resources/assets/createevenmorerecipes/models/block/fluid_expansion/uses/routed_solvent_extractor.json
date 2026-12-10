@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/fluid_expansion/uses/magenta_top",
+    "bottom": "createevenmorerecipes:block/fluid_expansion/uses/magenta_top",
+    "side": "createevenmorerecipes:block/fluid_expansion/uses/routed_extractor_side",
+    "particle": "createevenmorerecipes:block/fluid_expansion/uses/routed_extractor_side"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:acid_etcher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.acid_etcher.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.acid_etcher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/sulfuric",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:acid_etcher"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

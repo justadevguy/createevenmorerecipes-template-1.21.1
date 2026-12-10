@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:shale_ash"
+    },
+    {
+      "item": "createevenmorerecipes:shale_ash"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acetic_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gypsum",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:soda_ash"
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "item": "minecraft:cornflower"
+    },
+    {
+      "item": "minecraft:cornflower"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methanol",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:blue_dye",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:maple_syrup",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:maple_glazed_apple"
+    }
+  ]
+}

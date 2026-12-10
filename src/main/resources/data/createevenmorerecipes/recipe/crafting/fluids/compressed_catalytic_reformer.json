@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SBS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:catalytic_reformer"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_catalytic_reformer",
+    "count": 1
+  }
+}

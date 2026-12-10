@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parallel_solvent_extractor"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_node"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:routed_solvent_extractor",
+    "count": 1
+  }
+}

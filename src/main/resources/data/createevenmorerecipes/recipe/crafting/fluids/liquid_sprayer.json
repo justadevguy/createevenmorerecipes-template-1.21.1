@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "NTC",
+    " M "
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "N": {
+      "item": "create:spout"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:liquid_sprayer",
+    "count": 1
+  }
+}

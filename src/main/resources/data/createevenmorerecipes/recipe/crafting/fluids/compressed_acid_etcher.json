@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SBS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "B": {
+      "item": "createevenmorerecipes:acid_etcher"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_acid_etcher",
+    "count": 1
+  }
+}

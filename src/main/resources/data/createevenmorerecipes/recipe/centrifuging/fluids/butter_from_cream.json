@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cream",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:butter",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

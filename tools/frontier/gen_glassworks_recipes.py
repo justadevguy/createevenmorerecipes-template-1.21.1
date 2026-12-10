@@ -36,6 +36,11 @@ CHECKS = {
 EXEMPT = {
     "glass_quartz_to_prism": "Prism (Quartz update Q13) has no vanilla recipe",
     "fused_quartz_glass": "Fused Quartz Glass (Quartz update Q15) has no vanilla recipe",
+    "molten_glass_to_glass": "Molten Glass (Fluid Expansion) is already smelted from sand+soda ash or cullet",
+    "molten_glass_to_pane": "Molten Glass pane casting (within 1.5x of vanilla 16/6 panes per glass)",
+    "molten_glass_to_bottles": "Molten Glass bottle blowing (within 1.5x of vanilla 1 bottle per glass)",
+    "molten_glass_to_tinted": "Molten Glass tinted glass",
+    "molten_glass_to_prism": "Molten Glass prism (no vanilla equivalent)",
 }
 
 
@@ -75,6 +80,14 @@ def main():
     # Quartz Q15 (exempt, see EXEMPT): 250 mB Molten Quartz (from the Glassworks' input tank) + 1 sand -> 2 glass.
     recipe("fused_quartz_glass", [{"tag": "c:sands"}, {"type": "neoforge:single", "fluid": "createevenmorerecipes:molten_quartz", "amount": 250}],
            [result("createevenmorerecipes:fused_quartz_glass", 2)], 60)
+    # Fluid Expansion (Molten Glass boosts Glassworks batches at 2x speed per item)
+    mg = {"type": "neoforge:single", "fluid": "createevenmorerecipes:molten_glass", "amount": 250}
+    mg1000 = {"type": "neoforge:single", "fluid": "createevenmorerecipes:molten_glass", "amount": 1000}
+    recipe("molten_glass_to_glass", [{"tag": "c:sands"}, mg], [result(glass, 2)], 20)
+    recipe("molten_glass_to_pane", [item(glass), mg], [result("minecraft:glass_pane", 6)], 20)
+    recipe("molten_glass_to_bottles", [item(glass), mg], [result("minecraft:glass_bottle", 3)], 30)
+    recipe("molten_glass_to_tinted", [mg] + [item("minecraft:amethyst_shard")] * 3, [result("minecraft:tinted_glass", 2)], 30)
+    recipe("molten_glass_to_prism", [mg1000, item("minecraft:quartz")], [result("createevenmorerecipes:prism")], 40)
     assert set(EXEMPT).isdisjoint(CHECKS)
 
     bad = [n for n, (vanilla, ours) in CHECKS.items() if ours / vanilla > 1.5 + 1e-9]

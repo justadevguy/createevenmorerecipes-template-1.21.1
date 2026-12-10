@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:solvent_extractor"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:parallel_solvent_extractor",
+    "count": 1
+  }
+}

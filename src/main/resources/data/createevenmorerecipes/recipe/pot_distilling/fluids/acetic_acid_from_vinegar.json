@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:pot_distilling",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:vinegar",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acetic_acid",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 400
+    }
+  ],
+  "processing_time": 200
+}

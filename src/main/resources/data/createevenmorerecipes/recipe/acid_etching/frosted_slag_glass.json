@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hydrochloric_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:slag_glass"
+    }
+  ],
+  "processing_time": 40
+}

@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 100
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:white_wool"
+    }
+  ]
+}

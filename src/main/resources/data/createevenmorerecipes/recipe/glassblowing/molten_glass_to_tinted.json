@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 30,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 250
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:tinted_glass",
+      "count": 2
+    }
+  ]
+}

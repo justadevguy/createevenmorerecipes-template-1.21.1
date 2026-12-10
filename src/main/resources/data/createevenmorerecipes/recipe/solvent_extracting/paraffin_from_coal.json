@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:benzene",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:paraffin_wax",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 150
+    }
+  ],
+  "processing_time": 100
+}

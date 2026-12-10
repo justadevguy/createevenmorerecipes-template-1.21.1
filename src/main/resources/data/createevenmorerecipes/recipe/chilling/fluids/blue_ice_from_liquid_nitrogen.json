@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "ingredients": [
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:blue_ice",
+      "count": 2
+    }
+  ],
+  "processing_time": 120
+}

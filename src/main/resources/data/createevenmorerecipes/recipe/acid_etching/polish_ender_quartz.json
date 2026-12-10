@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ender_quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:etching_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polished_ender_quartz"
+    }
+  ],
+  "processing_time": 40
+}

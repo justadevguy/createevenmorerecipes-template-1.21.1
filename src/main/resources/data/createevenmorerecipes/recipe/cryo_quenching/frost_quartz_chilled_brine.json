@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:cryo_quenching",
+  "ingredients": [
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chilled_brine",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:frost_quartz"
+    }
+  ],
+  "processing_time": 80
+}

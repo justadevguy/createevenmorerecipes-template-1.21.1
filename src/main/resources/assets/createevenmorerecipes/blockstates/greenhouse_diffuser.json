@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/greenhouse_diffuser"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/greenhouse_diffuser_lit"
+    }
+  }
+}

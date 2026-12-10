@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/parallel_acid_etcher"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/parallel_acid_etcher",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/parallel_acid_etcher",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/parallel_acid_etcher",
+      "y": 270
+    }
+  }
+}

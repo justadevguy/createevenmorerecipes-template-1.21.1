@@ -173,6 +173,11 @@ add("splashing", "red_silt_clay", typed("create:splashing", ingredients=I("red_s
 add("filling", "electron_tube", typed("create:filling",
     ingredients=[{"tag": "c:plates/iron"}] + F("refined_quicksilver", 100), results=[R("create:electron_tube")]))
 
+# Fluid Expansion Acid Etching tie-in: advance washed vermilion straight to purified cinnabar with HCl.
+add("acid_etching", "cinnabar_acid_etch", typed(MOD + ":acid_etching",
+    ingredients=I("washed_vermilion") + [{"type": "neoforge:single", "fluid": MOD + ":hydrochloric_acid", "amount": 100}],
+    results=[R("purified_cinnabar")], processing_time=80))
+
 
 # ---- Item / ge tables -------------------------------------------------------------------------------------------
 

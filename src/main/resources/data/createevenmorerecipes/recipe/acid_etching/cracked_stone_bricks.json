@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_bricks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acetic_acid",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:cracked_stone_bricks"
+    }
+  ],
+  "processing_time": 40
+}

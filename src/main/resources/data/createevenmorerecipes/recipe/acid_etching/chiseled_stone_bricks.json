@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "minecraft:stone_bricks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 25
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:chiseled_stone_bricks"
+    }
+  ],
+  "processing_time": 40
+}

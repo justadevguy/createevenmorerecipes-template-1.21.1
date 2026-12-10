@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
+import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenBoostTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
@@ -57,7 +58,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * to 0. At full progress the run completes if its outputs fit (otherwise it waits at full progress).
  */
 public class BessemerConverterBlockEntity extends SmartBlockEntity
-    implements BellowsTarget, HotBlastTarget, TemperatureSource, IHaveGoggleInformation {
+    implements BellowsTarget, HotBlastTarget, OxygenBoostTarget, TemperatureSource, IHaveGoggleInformation {
 
     public static final int INPUT_CAPACITY = 1800;
     public static final int OUTPUT_CAPACITY = 2160;
@@ -87,6 +88,10 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
     private float airSum;
     private float prevAir;
     private long blastTick = Long.MIN_VALUE / 2;
+    private long oxygenTick = Long.MIN_VALUE / 2;
+    private int oxygenTempBoost;
+    private float oxygenSpeedBonus;
+    private float oxygenCarry;
 
     private int lining;
     /** Blows the current lining was fitted for ({@link #MAX_LINING} for a Refractory Lining, more for a Quartz one). */
@@ -245,6 +250,30 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
         blastTick = level.getGameTime();
     }
 
+    @Override
+    public void onOxygenBoost(int tempBoost, float speedBonus) {
+        if (level == null)
+            return;
+        long time = level.getGameTime();
+        if (time == oxygenTick) {
+            oxygenTempBoost = Math.max(oxygenTempBoost, tempBoost);
+            oxygenSpeedBonus = Math.max(oxygenSpeedBonus, speedBonus);
+        } else {
+            oxygenTempBoost = tempBoost;
+            oxygenSpeedBonus = speedBonus;
+        }
+        oxygenTick = time;
+    }
+
+    private boolean oxygenNow(long time) {
+        return time - oxygenTick <= Temperature.AIR_TIMEOUT;
+    }
+
+    @Override
+    public boolean needsOxygen() {
+        return lining > 0 && !input.isEmpty();
+    }
+
     /** The summed air of the last complete tick (see the class comment). */
     private float airNow(long time) {
         if (airTick == time)
@@ -282,7 +311,10 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
     private void updateTemperature(long time) {
         float air = airNow(time);
         boolean blast = blastNow(time);
-        int goal = air >= FULL_AIR - 0.001f && blast ? BLOW_TARGET : air > 0 ? AIR_ONLY_TARGET : Temperature.AMBIENT;
+        int oxTemp = oxygenNow(time) ? oxygenTempBoost : 0;
+        int goal = air >= FULL_AIR - 0.001f && blast
+            ? Math.min(Temperature.MAX, BLOW_TARGET + oxTemp)
+            : air > 0 ? Math.min(Temperature.MAX, AIR_ONLY_TARGET + oxTemp) : Temperature.AMBIENT;
         int next = Temperature.step(temperature, goal);
         float shownAir = Math.round(air * 10) / 10f;
         if (next != temperature || goal != target || shownAir != airShown || blast != blastShown) {
@@ -317,7 +349,15 @@ public class BessemerConverterBlockEntity extends SmartBlockEntity
         setStalled(false);
         boolean good = airNow(time) >= recipe.minAir() - 0.001f && blastNow(time) && temperature >= recipe.minTemperature();
         setBlowing(good);
-        setProgress(good ? progress + 1 : Math.max(0, progress - DECAY));
+        if (good) {
+            float step = 1f + (oxygenNow(time) ? oxygenSpeedBonus : 0f) + oxygenCarry;
+            int add = (int) step;
+            oxygenCarry = step - add;
+            setProgress(Math.min(total, progress + add));
+        } else {
+            oxygenCarry = 0f;
+            setProgress(Math.max(0, progress - DECAY));
+        }
     }
 
     private void setProgress(int value) {

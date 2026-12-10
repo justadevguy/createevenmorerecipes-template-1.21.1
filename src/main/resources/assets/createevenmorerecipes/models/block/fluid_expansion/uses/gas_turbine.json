@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/fluid_expansion/uses/steel_top",
+    "front": "createevenmorerecipes:block/fluid_expansion/uses/turbine_side",
+    "side": "createevenmorerecipes:block/fluid_expansion/uses/turbine_side"
+  }
+}

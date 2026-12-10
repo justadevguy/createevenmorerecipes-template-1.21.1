@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:cryo_quenching",
+  "ingredients": [
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chilled_brine",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:packed_ice",
+      "count": 2
+    }
+  ],
+  "processing_time": 40
+}

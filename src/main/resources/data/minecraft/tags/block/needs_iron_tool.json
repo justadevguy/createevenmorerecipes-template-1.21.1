@@ -33,6 +33,21 @@
     "createevenmorerecipes:green_shipping_container",
     "createevenmorerecipes:red_shipping_container",
     "createevenmorerecipes:black_shipping_container",
-    "createevenmorerecipes:molten_salt_thermal_store"
+    "createevenmorerecipes:molten_salt_thermal_store",
+    "createevenmorerecipes:catalytic_reformer",
+    "createevenmorerecipes:compressed_catalytic_reformer",
+    "createevenmorerecipes:gas_turbine",
+    "createevenmorerecipes:compressed_gas_turbine",
+    "createevenmorerecipes:acid_etcher",
+    "createevenmorerecipes:compressed_acid_etcher",
+    "createevenmorerecipes:parallel_acid_etcher",
+    "createevenmorerecipes:routed_acid_etcher",
+    "createevenmorerecipes:cryo_quench_chamber",
+    "createevenmorerecipes:compressed_cryo_quench_chamber",
+    "createevenmorerecipes:solvent_extractor",
+    "createevenmorerecipes:compressed_solvent_extractor",
+    "createevenmorerecipes:parallel_solvent_extractor",
+    "createevenmorerecipes:routed_solvent_extractor",
+    "createevenmorerecipes:cryo_diffuser"
   ]
 }

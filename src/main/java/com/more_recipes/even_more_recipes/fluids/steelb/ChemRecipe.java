@@ -36,7 +36,9 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Polymerizer: up to 2 fluids in, items out, optional heat. */
         POLYMERIZING("polymerizing", 2, 0, 9, true, false, false),
         /** Prilling Tower: 2 fluids in, 1 item out. */
-        PRILLING("prilling", 2, 0, 1, false, false, false);
+        PRILLING("prilling", 2, 0, 1, false, false, false),
+        /** Catalytic Reformer: up to 2 fluids in, up to 2 fluids out, heat and optional catalyst. */
+        REFORMING("reforming", 2, 2, 0, true, false, true);
 
         public final String id;
         public final int maxFluidIn;

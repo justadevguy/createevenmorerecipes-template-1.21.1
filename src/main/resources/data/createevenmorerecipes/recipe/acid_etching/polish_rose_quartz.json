@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:acid_etching",
+  "ingredients": [
+    {
+      "item": "create:rose_quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:etching_acid",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "create:polished_rose_quartz"
+    }
+  ],
+  "processing_time": 40
+}

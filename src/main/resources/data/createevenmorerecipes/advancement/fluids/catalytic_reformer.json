@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:catalytic_reformer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids.catalytic_reformer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids.catalytic_reformer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:fluids/black_gold",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:catalytic_reformer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

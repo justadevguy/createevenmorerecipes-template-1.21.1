@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "PTP",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "P": {
+      "item": "createevenmorerecipes:pvc_fluid_pipe"
+    },
+    "T": {
+      "item": "createevenmorerecipes:pvc_fluid_tank"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:acid_etcher",
+    "count": 1
+  }
+}

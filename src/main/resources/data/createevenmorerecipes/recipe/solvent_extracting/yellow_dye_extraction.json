@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:solvent_extracting",
+  "ingredients": [
+    {
+      "item": "minecraft:dandelion"
+    },
+    {
+      "item": "minecraft:dandelion"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:methanol",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:yellow_dye",
+      "count": 4
+    }
+  ],
+  "processing_time": 60
+}

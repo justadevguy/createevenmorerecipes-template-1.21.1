@@ -1,0 +1,20 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "minecraft:snow_block"
+    },
+    {
+      "item": "minecraft:snow_block"
+    },
+    {
+      "item": "createevenmorerecipes:dry_ice"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:packed_ice",
+      "count": 2
+    }
+  ]
+}
