@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RWR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rubber"
+    },
+    "W": {
+      "item": "minecraft:orange_wool"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:oil_boom",
+    "count": 2
+  }
+}

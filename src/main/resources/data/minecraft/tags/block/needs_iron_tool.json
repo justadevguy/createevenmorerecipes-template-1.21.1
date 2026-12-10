@@ -100,6 +100,10 @@
     "createevenmorerecipes:parallel_fluid_catalytic_cracker_lane",
     "createevenmorerecipes:routed_fluid_catalytic_cracker_lane",
     "createevenmorerecipes:parallel_fuel_blending_tank_lane",
-    "createevenmorerecipes:routed_fuel_blending_tank_lane"
+    "createevenmorerecipes:routed_fuel_blending_tank_lane",
+    "createevenmorerecipes:gas_wellhead",
+    "createevenmorerecipes:offshore_wellhead",
+    "createevenmorerecipes:platform_riser",
+    "createevenmorerecipes:platform_deck"
   ]
 }

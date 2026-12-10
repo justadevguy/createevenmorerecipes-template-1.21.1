@@ -29,7 +29,12 @@ public final class WellClaims {
 
     /** True if {@code pos} holds (or now takes) the claim on its chunk. */
     public static boolean claim(ServerLevel level, BlockPos pos) {
-        Key key = new Key(level.dimension(), ChunkPos.asLong(pos));
+        return claim(level, pos, new ChunkPos(pos));
+    }
+
+    /** As {@link #claim(ServerLevel, BlockPos)} for a well that drains another chunk than its own (the Offshore Wellhead). */
+    public static boolean claim(ServerLevel level, BlockPos pos, ChunkPos chunkPos) {
+        Key key = new Key(level.dimension(), chunkPos.toLong());
         long now = level.getGameTime();
         Claim current = CLAIMS.get(key);
         if (current != null && !current.pos().equals(pos) && stillValid(level, current, now))

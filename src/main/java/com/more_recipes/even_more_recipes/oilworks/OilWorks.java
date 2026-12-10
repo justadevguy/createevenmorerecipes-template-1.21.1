@@ -22,21 +22,25 @@ public final class OilWorks {
         com.more_recipes.even_more_recipes.oilworks.pig.PipelinePigs.init(); // O1
         com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.init(); // ow-s4
         com.more_recipes.even_more_recipes.oilworks.units.OilUnits.init(); // S1
+        com.more_recipes.even_more_recipes.oilworks.sources.OilSources.init();
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.register(); // O1
+        com.more_recipes.even_more_recipes.oilworks.sources.OilSources.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         com.more_recipes.even_more_recipes.oilworks.safety.OilSafety.commonSetup(); // O1
         com.more_recipes.even_more_recipes.oilworks.units.OilUnits.commonSetup(); // S1
+        com.more_recipes.even_more_recipes.oilworks.sources.OilSources.commonSetup(); // S2
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.oilworks.units.OilUnits.registerCapabilities(event); // S1
+        com.more_recipes.even_more_recipes.oilworks.sources.OilSources.registerCapabilities(event); // S2
     }
 
     /** Creative tab entries (fluid buckets are added by FluidExpansion). */
@@ -46,6 +50,7 @@ public final class OilWorks {
         items.addAll(com.more_recipes.even_more_recipes.oilworks.pig.PipelinePigs.tabItems()); // O1
         items.addAll(com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.tabItems()); // ow-s4
         items.addAll(com.more_recipes.even_more_recipes.oilworks.units.OilUnits.tabItems()); // S1
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.sources.OilSources.tabItems());
         return items;
     }
 }
