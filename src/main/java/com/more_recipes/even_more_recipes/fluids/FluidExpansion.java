@@ -62,7 +62,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.tier.RowTiers.init();
         com.more_recipes.even_more_recipes.fluids.reformer.Reformers.init();
         com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.init();
-        com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLances.init();
+        com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors.init();
         com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.init();
         com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers.init();
         com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.init();
@@ -162,7 +162,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.tier.RowTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.reformer.Reformers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.registerCapabilities(event);
-        com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLances.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.registerCapabilities(event);
@@ -221,7 +221,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.tier.RowTiers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.reformer.Reformers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.turbine.GasTurbines.tabItems());
-        items.addAll(com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLances.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.cryo_quench.CryoQuenches.tabItems());

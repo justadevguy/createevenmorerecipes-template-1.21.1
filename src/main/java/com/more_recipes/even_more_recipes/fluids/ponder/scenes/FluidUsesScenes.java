@@ -14,7 +14,7 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
-/** Ponder scenes for the Fluid Expansion Uses update: Reformer, Gas Turbine, Oxygen Lance, Sprayer, Etcher, Cryo-Quench, Solvent Extractor, and Utility Diffusers. */
+/** Ponder scenes for the Fluid Expansion Uses update: Reformer, Gas Turbine, Oxygen Injector, Sprayer, Etcher, Cryo-Quench, Solvent Extractor, and Utility Diffusers. */
 public final class FluidUsesScenes {
 
     private FluidUsesScenes() {}
@@ -24,8 +24,8 @@ public final class FluidUsesScenes {
             .addStoryBoard("fluids_uses_reformer", FluidUsesScenes::reformer);
         helper.forComponents(id("gas_turbine"), id("compressed_gas_turbine"))
             .addStoryBoard("fluids_uses_turbine", FluidUsesScenes::turbine);
-        helper.forComponents(id("oxygen_lance"))
-            .addStoryBoard("fluids_uses_oxygen_lance", FluidUsesScenes::oxygenLance);
+        helper.forComponents(id("oxygen_injector"))
+            .addStoryBoard("fluids_uses_oxygen_injector", FluidUsesScenes::oxygenInjector);
         helper.forComponents(id("liquid_sprayer"))
             .addStoryBoard("fluids_uses_sprayer", FluidUsesScenes::sprayer);
         helper.forComponents(id("acid_etcher"), id("compressed_acid_etcher"),
@@ -98,9 +98,9 @@ public final class FluidUsesScenes {
         scene.idle(75);
     }
 
-    private static void oxygenLance(SceneBuilder builder, SceneBuildingUtil util) {
+    private static void oxygenInjector(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("fluids/oxygen_lance", "Oxygen Lance");
+        scene.title("fluids/oxygen_injector", "Oxygen Injector");
         scene.configureBasePlate(0, 0, 7);
         scene.showBasePlate();
         scene.idle(5);
@@ -113,7 +113,7 @@ public final class FluidUsesScenes {
         scene.idle(15);
 
         scene.overlay().showText(70)
-            .text("Point an Oxygen Lance at a Blast Furnace Tuyere, Bessemer Converter, Hot Blast Stove, or Steel Crucible.")
+            .text("Point an Oxygen Injector at a Blast Furnace Tuyere, Bessemer Converter, Hot Blast Stove, or Steel Crucible.")
             .pointAt(util.vector().centerOf(lance))
             .placeNearTarget();
         scene.idle(80);

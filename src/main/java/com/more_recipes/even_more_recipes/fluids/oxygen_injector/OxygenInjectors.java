@@ -1,4 +1,4 @@
-package com.more_recipes.even_more_recipes.fluids.oxygen_lance;
+package com.more_recipes.even_more_recipes.fluids.oxygen_injector;
 
 import java.util.List;
 
@@ -16,24 +16,24 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-/** Holder of the Oxygen Lance (Cast Iron/Steel attachment for Blast Furnace, Bessemer, Crucible, Hot Blast Stove). */
-public final class OxygenLances {
+/** Holder of the Oxygen Injector (Cast Iron/Steel attachment for Blast Furnace, Bessemer, Crucible, Hot Blast Stove). */
+public final class OxygenInjectors {
 
-    public static final DeferredBlock<OxygenLanceBlock> OXYGEN_LANCE =
-        CreateEvenMoreRecipes.BLOCKS.registerBlock("oxygen_lance", OxygenLanceBlock::new,
+    public static final DeferredBlock<OxygenInjectorBlock> OXYGEN_INJECTOR =
+        CreateEvenMoreRecipes.BLOCKS.registerBlock("oxygen_injector", OxygenInjectorBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.5f, 7f)
                 .sound(SoundType.NETHERITE_BLOCK).noOcclusion());
-    public static final DeferredItem<BlockItem> ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(OXYGEN_LANCE);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenLanceBlockEntity>> BE =
-        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("oxygen_lance", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new OxygenLanceBlockEntity(OxygenLances.BE.get(), pos, state), OXYGEN_LANCE.get()).build(null));
+    public static final DeferredItem<BlockItem> ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(OXYGEN_INJECTOR);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenInjectorBlockEntity>> BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("oxygen_injector", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new OxygenInjectorBlockEntity(OxygenInjectors.BE.get(), pos, state), OXYGEN_INJECTOR.get()).build(null));
 
-    private OxygenLances() {}
+    private OxygenInjectors() {}
 
     public static void init() {}
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BE.get(), OxygenLanceBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BE.get(), OxygenInjectorBlockEntity::fluidHandler);
     }
 
     public static List<ItemStack> tabItems() {

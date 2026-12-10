@@ -1,4 +1,4 @@
-package com.more_recipes.even_more_recipes.fluids.oxygen_lance;
+package com.more_recipes.even_more_recipes.fluids.oxygen_injector;
 
 import java.util.List;
 
@@ -28,7 +28,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * or Liquid Oxygen ({@value #LOX_TEMP_BOOST}°C, +65% speed, {@value #LOX_MB} mB per {@value #LOX_TICKS} ticks) into the
  * {@link OxygenBoostTarget} in front of it whenever that target actively needs boost.
  */
-public class OxygenLanceBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class OxygenInjectorBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 
     public static final int CAPACITY = 4000;
     public static final int OXYGEN_TEMP_BOOST = 150;
@@ -50,10 +50,10 @@ public class OxygenLanceBlockEntity extends SmartBlockEntity implements IHaveGog
     private boolean powered;
     private boolean dirty;
 
-    public OxygenLanceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public OxygenInjectorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         setLazyTickRate(20);
-        tank = new FluidTank(CAPACITY, OxygenLanceBlockEntity::isOxygen) {
+        tank = new FluidTank(CAPACITY, OxygenInjectorBlockEntity::isOxygen) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -80,7 +80,7 @@ public class OxygenLanceBlockEntity extends SmartBlockEntity implements IHaveGog
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
     public IFluidHandler fluidHandler(@Nullable Direction side) {
-        return side == getBlockState().getValue(OxygenLanceBlock.FACING) ? null : fillOnly;
+        return side == getBlockState().getValue(OxygenInjectorBlock.FACING) ? null : fillOnly;
     }
 
     public void onNeighbourChanged() {
@@ -104,7 +104,7 @@ public class OxygenLanceBlockEntity extends SmartBlockEntity implements IHaveGog
             return;
         if (targetDirty || (cachedTarget != null && cachedTarget.isRemoved())) {
             targetDirty = false;
-            Direction facing = getBlockState().getValue(OxygenLanceBlock.FACING);
+            Direction facing = getBlockState().getValue(OxygenInjectorBlock.FACING);
             BlockEntity be = level.getBlockEntity(worldPosition.relative(facing));
             cachedTarget = be instanceof OxygenBoostTarget ? be : null;
         }
@@ -129,8 +129,8 @@ public class OxygenLanceBlockEntity extends SmartBlockEntity implements IHaveGog
         }
 
         BlockState state = getBlockState();
-        if (state.getValue(OxygenLanceBlock.LIT) != active)
-            level.setBlock(worldPosition, state.setValue(OxygenLanceBlock.LIT, active), Block.UPDATE_ALL);
+        if (state.getValue(OxygenInjectorBlock.LIT) != active)
+            level.setBlock(worldPosition, state.setValue(OxygenInjectorBlock.LIT, active), Block.UPDATE_ALL);
 
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;
@@ -164,11 +164,11 @@ public class OxygenLanceBlockEntity extends SmartBlockEntity implements IHaveGog
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        String key = "createevenmorerecipes.fluids.oxygen_lance.";
+        String key = "createevenmorerecipes.fluids.oxygen_injector.";
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         if (powered)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "powered").withStyle(ChatFormatting.RED)));
-        else if (getBlockState().getValue(OxygenLanceBlock.LIT))
+        else if (getBlockState().getValue(OxygenInjectorBlock.LIT))
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "injecting").withStyle(ChatFormatting.AQUA)));
         else if (cachedTarget == null)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "no_target").withStyle(ChatFormatting.GRAY)));

@@ -6,9 +6,9 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherTiers;
 import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers;
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLanceBlock;
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLanceBlockEntity;
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLances;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectorBlock;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectorBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors;
 import com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayerBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers;
 import com.more_recipes.even_more_recipes.fluids.turbine.GasTurbineBlockEntity;
@@ -28,7 +28,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Display Sources for Gas Turbine, Oxygen Lance, Liquid Sprayer, and Acid Etching Bath. */
+/** Display Sources for Gas Turbine, Oxygen Injector, Liquid Sprayer, and Acid Etching Bath. */
 public final class FluidUsesDisplaySources {
 
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
@@ -36,8 +36,8 @@ public final class FluidUsesDisplaySources {
 
     public static final DeferredHolder<DisplaySource, TurbineSource> GAS_TURBINE =
         DISPLAY_SOURCES.register("gas_turbine", TurbineSource::new);
-    public static final DeferredHolder<DisplaySource, LanceSource> OXYGEN_LANCE =
-        DISPLAY_SOURCES.register("oxygen_lance", LanceSource::new);
+    public static final DeferredHolder<DisplaySource, InjectorSource> OXYGEN_INJECTOR =
+        DISPLAY_SOURCES.register("oxygen_injector", InjectorSource::new);
     public static final DeferredHolder<DisplaySource, SprayerSource> LIQUID_SPRAYER =
         DISPLAY_SOURCES.register("liquid_sprayer", SprayerSource::new);
     public static final DeferredHolder<DisplaySource, EtcherSource> ACID_ETCHER =
@@ -52,7 +52,7 @@ public final class FluidUsesDisplaySources {
     static void commonSetup() {
         DisplaySource.BY_BLOCK.add(GasTurbines.GAS_TURBINE.get(), GAS_TURBINE.get());
         DisplaySource.BY_BLOCK.add(GasTurbines.COMPRESSED_GAS_TURBINE.get(), GAS_TURBINE.get());
-        DisplaySource.BY_BLOCK.add(OxygenLances.OXYGEN_LANCE.get(), OXYGEN_LANCE.get());
+        DisplaySource.BY_BLOCK.add(OxygenInjectors.OXYGEN_INJECTOR.get(), OXYGEN_INJECTOR.get());
         DisplaySource.BY_BLOCK.add(LiquidSprayers.LIQUID_SPRAYER.get(), LIQUID_SPRAYER.get());
         DisplaySource.BY_BLOCK.add(AcidEtchers.ACID_ETCHER.get(), ACID_ETCHER.get());
         DisplaySource.BY_BLOCK.add(AcidEtchers.COMPRESSED_ACID_ETCHER.get(), ACID_ETCHER.get());
@@ -89,15 +89,15 @@ public final class FluidUsesDisplaySources {
         public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {}
     }
 
-    public static final class LanceSource extends DisplaySource {
+    public static final class InjectorSource extends DisplaySource {
         @Override
         public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
-            if (!(context.getSourceBlockEntity() instanceof OxygenLanceBlockEntity be))
+            if (!(context.getSourceBlockEntity() instanceof OxygenInjectorBlockEntity be))
                 return EMPTY;
-            boolean active = be.getBlockState().getValue(OxygenLanceBlock.LIT);
+            boolean active = be.getBlockState().getValue(OxygenInjectorBlock.LIT);
             FluidStack ox = be.fluidHandler(null) != null ? be.fluidHandler(null).getFluidInTank(0) : FluidStack.EMPTY;
             return List.of(
-                Component.translatable("createevenmorerecipes.fluids.oxygen_lance." + (active ? "injecting" : "idle")),
+                Component.translatable("createevenmorerecipes.fluids.oxygen_injector." + (active ? "injecting" : "idle")),
                 Component.literal(ox.isEmpty() ? "Empty" : ox.getHoverName().getString() + " " + ox.getAmount() + " mB"));
         }
 

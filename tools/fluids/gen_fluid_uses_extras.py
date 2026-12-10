@@ -19,8 +19,8 @@ ADVANCEMENTS = [
      "Craft a Catalytic Reformer to upgrade Naphtha and Methanol into Gasoline."),
     ("gas_turbine", "fluids/black_gold", "gas_turbine", "task", "Turbine Power",
      "Craft a Gas Turbine to generate kinetic force from fuel gases and Oxygen."),
-    ("oxygen_lance", "fluids/liquid_air", "oxygen_lance", "task", "Oxygen Enriched",
-     "Craft an Oxygen Lance to boost metallurgical furnaces, converters, and crucibles."),
+    ("oxygen_injector", "fluids/liquid_air", "oxygen_injector", "task", "Oxygen Enriched",
+     "Craft an Oxygen Injector to boost metallurgical furnaces, converters, and crucibles."),
     ("liquid_sprayer", "fluids/root", "liquid_sprayer", "task", "Automated Paving",
      "Craft a Liquid Sprayer to apply Concrete, Asphalt, Varnish, or Fertilizer in-world."),
     ("acid_etcher", "fluids/sulfuric", "acid_etcher", "task", "Precision Etching",
@@ -40,7 +40,7 @@ INFO_LANG = {
         "Kinetic (16 SU/RPM, 64 RPM base) with top shaft and Blaze Burner below. Upgrades Naphtha, Methanol, Fuel Oil, and Coal Tar over a Zeolite Catalyst (wears 1 per run). Compressed runs 2x faster with 8x tanks and 16 runs per cycle.",
     "createevenmorerecipes.info.fluids_uses.gas_turbine":
         "Burns Fuel Gas, Petroleum Gas, Hydrogen, Coal Gas, or Wood Gas to generate 8192 SU at 64 RPM (8x when Compressed). Piping Oxygen into the secondary tank grants x1.5 stress capacity.",
-    "createevenmorerecipes.info.fluids_uses.oxygen_lance":
+    "createevenmorerecipes.info.fluids_uses.oxygen_injector":
         "Point at a Blast Furnace Tuyere, Bessemer Converter, Hot Blast Stove, or Steel Crucible. Uses Oxygen (2 mB / 10 ticks: +150°C, +50%% speed) or Liquid Oxygen (1 mB / 20 ticks: +200°C, +65%% speed) only while the target is working.",
     "createevenmorerecipes.info.fluids_uses.liquid_sprayer":
         "Applies Liquid Concrete (250 mB -> Poured Concrete, optional dye slot), Bitumen (250 mB -> Asphalt), Varnish (50 mB -> Varnished Wood), or Liquid Fertilizer (50 mB -> 3x3 crop boost) in-world or on moving contraptions.",

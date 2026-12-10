@@ -207,13 +207,13 @@ def build_assets():
         state(bid, {"variants": variants})
         item_model(bid, mref(bid))
 
-    # 3. Oxygen Lance
+    # 3. Oxygen Injector
     save_t("lance_side", banded_img(cast_base, (110, 205, 255)))
     save_t("lance_front", banded_img(cast_base, (170, 230, 255), 4, 12))
     save_t("lance_front_lit", banded_img(cast_base, (220, 250, 255), 2, 14))
     for lit, ftex in (("false", "lance_front"), ("true", "lance_front_lit")):
         suf = "_lit" if lit == "true" else ""
-        write_json(ASSETS / f"models/block/fluid_expansion/uses/oxygen_lance{suf}.json", {
+        write_json(ASSETS / f"models/block/fluid_expansion/uses/oxygen_injector{suf}.json", {
             "parent": "minecraft:block/block",
             "textures": {"side": tref("lance_side"), "front": tref(ftex), "back": tref("cast_top"), "particle": tref("lance_side")},
             "elements": [
@@ -223,11 +223,11 @@ def build_assets():
             ],
         })
     rot6 = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
-    state("oxygen_lance", {"variants": {
-        f"facing={f},lit={lit}": {"model": mref("oxygen_lance" + ("_lit" if lit == "true" else "")), **ex}
+    state("oxygen_injector", {"variants": {
+        f"facing={f},lit={lit}": {"model": mref("oxygen_injector" + ("_lit" if lit == "true" else "")), **ex}
         for f, ex in rot6.items() for lit in ("false", "true")
     }})
-    item_model("oxygen_lance", mref("oxygen_lance"))
+    item_model("oxygen_injector", mref("oxygen_injector"))
 
     # 4. Liquid Sprayer
     save_t("sprayer_side", banded_img(cast_base, (210, 145, 55)))
@@ -397,7 +397,7 @@ def build_assets():
     own_blocks = [
         "catalytic_reformer", "compressed_catalytic_reformer",
         "gas_turbine", "compressed_gas_turbine",
-        "oxygen_lance", "liquid_sprayer",
+        "oxygen_injector", "liquid_sprayer",
         "acid_etcher", "compressed_acid_etcher", "parallel_acid_etcher", "routed_acid_etcher",
         "cryo_quench_chamber", "compressed_cryo_quench_chamber",
         "solvent_extractor", "compressed_solvent_extractor", "parallel_solvent_extractor", "routed_solvent_extractor",
@@ -411,7 +411,7 @@ def build_assets():
         loot(b)
 
     tag_append(MC_TAGS / "mineable/pickaxe.json", [f"{MOD}:{b}" for b in own_blocks + lanes])
-    steel_blocks = [b for b in own_blocks if b not in ("oxygen_lance", "liquid_sprayer", "discharge_lamp", "greenhouse_diffuser")]
+    steel_blocks = [b for b in own_blocks if b not in ("oxygen_injector", "liquid_sprayer", "discharge_lamp", "greenhouse_diffuser")]
     tag_append(MC_TAGS / "needs_iron_tool.json", [f"{MOD}:{b}" for b in steel_blocks])
     tag_append(DATA / "tags/item/fluid_expansion_items.json", [f"{MOD}:{b}" for b in own_blocks])
 
@@ -436,8 +436,8 @@ def build_assets():
            {"G": tg("gated/gears/steel"), "M": tm, "S": it("blazesteel_sheet_block"), "B": it("gas_turbine")},
            "compressed_gas_turbine")
 
-    shaped("oxygen_lance", ["CPC", "CTC", " M "],
-           {"C": ci, "P": it("create:fluid_pipe"), "T": it("cast_iron_fluid_tank"), "M": tm}, "oxygen_lance")
+    shaped("oxygen_injector", ["CPC", "CTC", " M "],
+           {"C": ci, "P": it("create:fluid_pipe"), "T": it("cast_iron_fluid_tank"), "M": tm}, "oxygen_injector")
     shaped("liquid_sprayer", ["CPC", "NTC", " M "],
            {"C": ci, "P": it("create:fluid_pipe"), "N": it("create:spout"), "T": it("create:fluid_tank"), "M": tm},
            "liquid_sprayer")
@@ -485,8 +485,8 @@ def build_assets():
         "block.createevenmorerecipes.gas_turbine.tooltip.summary": "Burns fuel gases (Fuel Gas, Petroleum Gas, Hydrogen, Coal/Wood Gas) for _8192 SU at 64 RPM_. Supply _Oxygen_ for _1.5x_ capacity.",
         "block.createevenmorerecipes.compressed_gas_turbine": "Compressed Gas Turbine",
         "block.createevenmorerecipes.compressed_gas_turbine.tooltip.summary": "High-output Gas Turbine delivering _8x stress capacity_ with 8x tanks and Oxygen overdrive.",
-        "block.createevenmorerecipes.oxygen_lance": "Oxygen Lance",
-        "block.createevenmorerecipes.oxygen_lance.tooltip.summary": "Injects _Oxygen_ or _Liquid Oxygen_ into Blast Furnace Tuyeres, Bessemer Converters, Hot Blast Stoves, and Steel Crucibles for _+150°C_ and _+50%% speed_.",
+        "block.createevenmorerecipes.oxygen_injector": "Oxygen Injector",
+        "block.createevenmorerecipes.oxygen_injector.tooltip.summary": "Injects _Oxygen_ or _Liquid Oxygen_ into Blast Furnace Tuyeres, Bessemer Converters, Hot Blast Stoves, and Steel Crucibles for _+150°C_ and _+50%% speed_.",
         "block.createevenmorerecipes.liquid_sprayer": "Liquid Sprayer",
         "block.createevenmorerecipes.liquid_sprayer.tooltip.summary": "Applies _Liquid Concrete_, _Bitumen_ (Asphalt), _Varnish_, or _Liquid Fertilizer_ in-world or mounted on a _contraption_.",
         "block.createevenmorerecipes.acid_etcher": "Acid Etching Bath",
@@ -527,10 +527,10 @@ def build_assets():
         "createevenmorerecipes.fluids.gas_turbine.idle": "Idle (needs fuel gas)",
         "createevenmorerecipes.fluids.gas_turbine.powered": "Shut off by redstone",
         "createevenmorerecipes.fluids.gas_turbine.oxygen_boost": "Oxygen Overdrive: x1.5 SU",
-        "createevenmorerecipes.fluids.oxygen_lance.injecting": "Injecting Oxygen (+150°C, +50%% speed)",
-        "createevenmorerecipes.fluids.oxygen_lance.no_target": "No metallurgical target in front",
-        "createevenmorerecipes.fluids.oxygen_lance.idle": "Standby (target idle)",
-        "createevenmorerecipes.fluids.oxygen_lance.powered": "Shut off by redstone",
+        "createevenmorerecipes.fluids.oxygen_injector.injecting": "Injecting Oxygen (+150°C, +50%% speed)",
+        "createevenmorerecipes.fluids.oxygen_injector.no_target": "No metallurgical target in front",
+        "createevenmorerecipes.fluids.oxygen_injector.idle": "Standby (target idle)",
+        "createevenmorerecipes.fluids.oxygen_injector.powered": "Shut off by redstone",
         "createevenmorerecipes.fluids.sprayer.powered": "Shut off by redstone",
         "createevenmorerecipes.fluids.sprayer.dye": "Concrete Dye: %s",
         "createevenmorerecipes.fluids.etcher.status.etching": "Etching (%s%%)",

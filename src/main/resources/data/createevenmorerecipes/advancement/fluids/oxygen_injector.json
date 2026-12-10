@@ -1,13 +1,13 @@
 {
   "display": {
     "icon": {
-      "id": "createevenmorerecipes:oxygen_lance"
+      "id": "createevenmorerecipes:oxygen_injector"
     },
     "title": {
-      "translate": "advancements.createevenmorerecipes.fluids.oxygen_lance.title"
+      "translate": "advancements.createevenmorerecipes.fluids.oxygen_injector.title"
     },
     "description": {
-      "translate": "advancements.createevenmorerecipes.fluids.oxygen_lance.description"
+      "translate": "advancements.createevenmorerecipes.fluids.oxygen_injector.description"
     },
     "frame": "task",
     "show_toast": true,
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "items": "createevenmorerecipes:oxygen_lance"
+            "items": "createevenmorerecipes:oxygen_injector"
           }
         ]
       }

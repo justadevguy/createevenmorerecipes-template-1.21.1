@@ -18,7 +18,7 @@ import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchingRecipe;
 import com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractorTiers;
 import com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractors;
 import com.more_recipes.even_more_recipes.fluids.extractor.SolventExtractingRecipe;
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenLances;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenInjectors;
 import com.more_recipes.even_more_recipes.fluids.reformer.Reformers;
 import com.more_recipes.even_more_recipes.fluids.sprayer.LiquidSprayers;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemRecipe;
@@ -71,7 +71,7 @@ public final class FluidUsesJEI {
         info(registration, Reformers.COMPRESSED_ITEM.toStack(), "catalytic_reformer");
         info(registration, GasTurbines.ITEM.toStack(), "gas_turbine");
         info(registration, GasTurbines.COMPRESSED_ITEM.toStack(), "gas_turbine");
-        info(registration, OxygenLances.ITEM.toStack(), "oxygen_lance");
+        info(registration, OxygenInjectors.ITEM.toStack(), "oxygen_injector");
         info(registration, LiquidSprayers.ITEM.toStack(), "liquid_sprayer");
         info(registration, ConcreteWorks.MIXER.stack(), "concrete_mixer_contraption");
         info(registration, AcidEtchers.ITEM.toStack(), "acid_etcher");

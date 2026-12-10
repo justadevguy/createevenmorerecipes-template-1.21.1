@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenBoostTarget;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenBoostTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
@@ -283,7 +283,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity
         int time = recipe.time();
         float ox = level.getGameTime() - oxygenTick <= Temperature.AIR_TIMEOUT ? 1f + oxygenSpeedBonus : 1f;
         if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1) * draft.heat() * ox); // I8 Smokestacks + Oxygen Lance
+            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1) * draft.heat() * ox); // I8 Smokestacks + Oxygen Injector
         if (progress < time) {
             setRunning(true);
             return;

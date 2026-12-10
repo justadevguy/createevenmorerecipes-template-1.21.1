@@ -29,7 +29,7 @@ public final class ChemPonderTags {
         "oxy_hydrogen_burner", "ceramic_nozzle",
         "catalytic_reformer", "compressed_catalytic_reformer",
         "gas_turbine", "compressed_gas_turbine",
-        "oxygen_lance", "liquid_sprayer",
+        "oxygen_injector", "liquid_sprayer",
         "acid_etcher", "compressed_acid_etcher", "parallel_acid_etcher", "routed_acid_etcher",
         "cryo_quench_chamber", "compressed_cryo_quench_chamber",
         "solvent_extractor", "compressed_solvent_extractor", "parallel_solvent_extractor", "routed_solvent_extractor",

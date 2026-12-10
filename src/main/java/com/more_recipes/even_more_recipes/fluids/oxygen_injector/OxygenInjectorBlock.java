@@ -1,4 +1,4 @@
-package com.more_recipes.even_more_recipes.fluids.oxygen_lance;
+package com.more_recipes.even_more_recipes.fluids.oxygen_injector;
 
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
@@ -25,15 +25,15 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /**
- * The Oxygen Lance: a directional nozzle that injects Oxygen or Liquid Oxygen into an adjacent {@link OxygenBoostTarget}
+ * The Oxygen Injector: a directional nozzle that injects Oxygen or Liquid Oxygen into an adjacent {@link OxygenBoostTarget}
  * (Blast Furnace Tuyere, Bessemer Converter, Steel Crucible, Hot Blast Stove) to raise temperature and processing speed.
  */
-public class OxygenLanceBlock extends Block implements IBE<OxygenLanceBlockEntity>, IWrenchable {
+public class OxygenInjectorBlock extends Block implements IBE<OxygenInjectorBlockEntity>, IWrenchable {
 
     public static final DirectionProperty FACING = DirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public OxygenLanceBlock(Properties properties) {
+    public OxygenInjectorBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
@@ -54,7 +54,7 @@ public class OxygenLanceBlock extends Block implements IBE<OxygenLanceBlockEntit
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof OxygenLanceBlockEntity lance)
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof OxygenInjectorBlockEntity lance)
             lance.onNeighbourChanged();
     }
 
@@ -78,12 +78,12 @@ public class OxygenLanceBlock extends Block implements IBE<OxygenLanceBlockEntit
     }
 
     @Override
-    public Class<OxygenLanceBlockEntity> getBlockEntityClass() {
-        return OxygenLanceBlockEntity.class;
+    public Class<OxygenInjectorBlockEntity> getBlockEntityClass() {
+        return OxygenInjectorBlockEntity.class;
     }
 
     @Override
-    public BlockEntityType<? extends OxygenLanceBlockEntity> getBlockEntityType() {
-        return OxygenLances.BE.get();
+    public BlockEntityType<? extends OxygenInjectorBlockEntity> getBlockEntityType() {
+        return OxygenInjectors.BE.get();
     }
 }

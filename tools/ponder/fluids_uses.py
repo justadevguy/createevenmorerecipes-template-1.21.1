@@ -20,11 +20,11 @@ def turbine():
     return s
 
 
-def oxygen_lance():
-    s = Structure("fluids_uses_oxygen_lance", 7, 5, 7)
+def oxygen_injector():
+    s = Structure("fluids_uses_oxygen_injector", 7, 5, 7)
     burner(s, 3, 1, 3, "north")
     s.put(3, 2, 3, ours("steel_crucible"))
-    s.put(3, 2, 2, ours("oxygen_lance"), facing="south", lit=True)
+    s.put(3, 2, 2, ours("oxygen_injector"), facing="south", lit=True)
     return s
 
 
@@ -65,4 +65,4 @@ def utilities():
     return s
 
 
-STRUCTURES = [reformer, turbine, oxygen_lance, sprayer, etcher, cryo_quench, extractor, utilities]
+STRUCTURES = [reformer, turbine, oxygen_injector, sprayer, etcher, cryo_quench, extractor, utilities]

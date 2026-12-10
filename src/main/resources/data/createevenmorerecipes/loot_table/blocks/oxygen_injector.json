@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createevenmorerecipes:oxygen_lance"
+          "name": "createevenmorerecipes:oxygen_injector"
         }
       ],
       "conditions": [
@@ -17,5 +17,5 @@
       ]
     }
   ],
-  "random_sequence": "createevenmorerecipes:blocks/oxygen_lance"
+  "random_sequence": "createevenmorerecipes:blocks/oxygen_injector"
 }

@@ -2,7 +2,7 @@ package com.more_recipes.even_more_recipes.foundry.blast_furnace;
 
 import java.util.List;
 
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenBoostTarget;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenBoostTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;

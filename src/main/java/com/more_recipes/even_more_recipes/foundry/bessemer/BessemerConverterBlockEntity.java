@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
-import com.more_recipes.even_more_recipes.fluids.oxygen_lance.OxygenBoostTarget;
+import com.more_recipes.even_more_recipes.fluids.oxygen_injector.OxygenBoostTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.HotBlastTarget;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
