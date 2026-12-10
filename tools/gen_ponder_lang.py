@@ -42,6 +42,7 @@ PONDERS = [
     (JAVA / "quartz/ponder", "QuartzDevicePonderTags.java"),
     (JAVA / "fluids/ponder", "FluidPonderTags.java"),
     (JAVA / "fluids/ponder", "ChemPonderTags.java"),
+    (JAVA / "fluids/ponder", "OilWorksPonderTags.java"),
     (JAVA / "smart_pump/ponder", "SmartPumpPonderTags.java"),  # no tags class: the pumps are in the Infrastructure tag
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
