@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Nature update, stage 2 part 1: the Crop Harvester, Crop Planter and their Compressed versions.
+
+Writes models/block/<id>/{block,spin,item}.json (spin = the spinning partial: blades / dibbler), blockstates, item models,
+loot tables, the Compressed casing/vessel textures and the four crafting recipes (recipe/crafting/nature/).
+Needs Pillow and the cached jars (see tools/workshop/workshop_common.py). Rerun after editing; a run leaves git clean.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
+from workshop_common import (BRONZE, DARK_COPPER, MOD, ROOT, ASSETS, box, child_model, create_texture, minecraft_texture,
+                             recolour, save_texture, write_model)  # noqa: E402
+
+DATA = ROOT / "src/main/resources/data/createevenmorerecipes"
+
+TEX = {
+    "harvester": {
+        "casing": "create:block/andesite_casing", "vessel": "minecraft:block/stripped_acacia_log",
+        "blade": "minecraft:block/iron_block", "axis": "create:block/axis", "axis_top": "create:block/axis_top",
+        "particle": "minecraft:block/stripped_acacia_log",
+    },
+    "planter": {
+        "casing": "create:block/andesite_casing", "vessel": "minecraft:block/stripped_birch_log",
+        "hopper": "minecraft:block/hopper_outside", "dibble": "minecraft:block/stripped_dark_oak_log",
+        "axis": "create:block/axis", "axis_top": "create:block/axis_top", "particle": "minecraft:block/stripped_birch_log",
+    },
+}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def cage(top):
+    """A plinth, four corner posts and open side rails (see through to the spinning part); `top` adds the lid."""
+    e = [box([0, 0, 0], [16, 4, 16], "#casing", name="plinth")]
+    for i, (x, z) in enumerate([(0, 0), (14, 0), (0, 14), (14, 14)]):
+        e.append(box([x, 4, z], [x + 2, 14, z + 2], "#casing", name="post%d" % i))
+    e += [
+        box([2, 4, 1], [14, 6, 3], "#vessel", name="rail_n"), box([2, 4, 13], [14, 6, 15], "#vessel", name="rail_s"),
+        box([1, 4, 2], [3, 6, 14], "#vessel", name="rail_w"), box([13, 4, 2], [15, 6, 14], "#vessel", name="rail_e"),
+        box([0, 13, 0], [16, 16, 2], "#casing", name="lid_n"), box([0, 13, 14], [16, 16, 16], "#casing", name="lid_s"),
+        box([0, 13, 2], [2, 16, 14], "#casing", name="lid_w"), box([14, 13, 2], [16, 16, 14], "#casing", name="lid_e"),
+    ]
+    e += top
+    return e
+
+
+def shaft(top=15):
+    side, end = [7, 0, 9, 16], [7, 7, 9, 9]
+    faces = {f: "#axis" for f in ("north", "east", "south", "west")} | {"up": "#axis_top", "down": "#axis_top"}
+    return [box([7, 4, 7], [9, top, 9], faces,
+                uv={"north": side, "east": side, "south": side, "west": side, "up": end, "down": end}, name="shaft")]
+
+
+def blades():
+    """Two crossed rows of upright cutter blades on the shaft."""
+    return shaft(12) + [
+        box([2, 6, 7.5], [14, 8, 8.5], "#blade", name="cut_x"), box([7.5, 9, 2], [8.5, 11, 14], "#blade", name="cut_z"),
+        box([2, 5, 6.5], [3, 9, 9.5], "#blade", name="tip_w"), box([13, 5, 6.5], [14, 9, 9.5], "#blade", name="tip_e"),
+        box([6.5, 8, 2], [9.5, 12, 3], "#blade", name="tip_n"), box([6.5, 8, 13], [9.5, 12, 14], "#blade", name="tip_s"),
+    ]
+
+
+def dibbler():
+    """A shaft with four downward spikes on a hub: the dibber that pokes the seeds in."""
+    e = shaft(12) + [box([5, 6, 5], [11, 8, 11], "#dibble", name="hub")]
+    for i, (x, z) in enumerate([(3, 7), (12, 7), (7, 3), (7, 12)]):
+        e.append(box([x, 3, z], [x + 1, 8, z + 1], "#dibble", name="spike%d" % i))
+    return e
+
+
+def model(elements, keys, textures):
+    return {"parent": "minecraft:block/block", "textures": {k: textures[k] for k in keys} | {"particle": textures["particle"]},
+            "elements": elements}
+
+
+def main():
+    specs = {
+        "crop_harvester": ("harvester", cage([]), blades(), ("casing", "vessel"), ("axis", "axis_top", "blade")),
+        "crop_planter": ("planter", cage([box([4, 13, 4], [12, 16, 12], "#hopper", name="hopper")]), dibbler(),
+                         ("casing", "vessel", "hopper"), ("axis", "axis_top", "dibble")),
+    }
+    for base, (kind, frame, part, frame_keys, part_keys) in specs.items():
+        tex = TEX[kind]
+        comp = "compressed_" + base
+        write_model("block/%s/block" % base, model(frame, frame_keys, tex))
+        write_model("block/%s/spin" % base, model(part, part_keys, tex))
+        write_model("block/%s/item" % base, model(frame + part, frame_keys + part_keys, tex))
+        ctex = {"casing": "%s:block/%s/casing" % (MOD, comp), "vessel": "%s:block/%s/vessel" % (MOD, comp),
+                "particle": "%s:block/%s/vessel" % (MOD, comp)}
+        for piece, keys in (("block", frame_keys), ("spin", part_keys), ("item", frame_keys + part_keys)):
+            swap = {k: ctex[k] for k in keys if k in ctex} | {"particle": ctex["particle"]}
+            write_model("block/%s/%s" % (comp, piece), child_model("%s:block/%s/%s" % (MOD, base, piece), swap))
+        save_texture("block/%s/casing" % comp, recolour(create_texture("block/andesite_casing"), DARK_COPPER))
+        save_texture("block/%s/vessel" % comp, recolour(minecraft_texture(
+            "block/stripped_acacia_log" if kind == "harvester" else "block/stripped_birch_log"), BRONZE))
+        for block in (base, comp):
+            write_json(ASSETS / ("blockstates/%s.json" % block), {"variants": {"": {"model": "%s:block/%s/block" % (MOD, block)}}})
+            write_json(ASSETS / ("models/item/%s.json" % block), {"parent": "%s:block/%s/item" % (MOD, block)})
+            write_json(DATA / ("loot_table/blocks/%s.json" % block), {
+                "type": "minecraft:block",
+                "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": "%s:%s" % (MOD, block)}],
+                           "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+                "random_sequence": "%s:blocks/%s" % (MOD, block)})
+
+    def item(i):
+        return {"item": i}
+
+    def shaped(pattern, key, result):
+        return {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
+                "key": {k: item(v) for k, v in key.items()}, "result": {"count": 1, "id": "%s:%s" % (MOD, result)}}
+
+    recipes = {
+        "crop_harvester": shaped(["NHN", "SMS", " C "], {
+            "N": MOD + ":iron_nails", "H": "minecraft:iron_hoe", "S": "create:iron_sheet", "M": MOD + ":andesite_mechanism",
+            "C": "create:andesite_casing"}, "crop_harvester"),
+        "crop_planter": shaped(["NHN", "SMS", " C "], {
+            "N": MOD + ":iron_nails", "H": "minecraft:hopper", "S": "create:iron_sheet", "M": MOD + ":andesite_mechanism",
+            "C": "create:andesite_casing"}, "crop_planter"),
+    }
+    for base in ("crop_harvester", "crop_planter"):
+        recipes["compressed_" + base] = shaped(["GMG", "SXS", "RSR"], {
+            "G": MOD + ":bronze_gear", "M": MOD + ":thermal_mechanism", "S": MOD + ":bronze_sheet_block",
+            "X": MOD + ":" + base, "R": MOD + ":bronze_rivets"}, "compressed_" + base)
+    for name, recipe in recipes.items():
+        write_json(DATA / ("recipe/crafting/nature/%s.json" % name), recipe)
+
+
+if __name__ == "__main__":
+    main()

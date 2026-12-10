@@ -1136,6 +1136,10 @@
     "createevenmorerecipes:oil_skimmer",
     "createevenmorerecipes:vacuum_segment",
     "createevenmorerecipes:vacuum_pump",
-    "createevenmorerecipes:fuel_pump"
+    "createevenmorerecipes:fuel_pump",
+    "createevenmorerecipes:crop_harvester",
+    "createevenmorerecipes:compressed_crop_harvester",
+    "createevenmorerecipes:crop_planter",
+    "createevenmorerecipes:compressed_crop_planter"
   ]
 }

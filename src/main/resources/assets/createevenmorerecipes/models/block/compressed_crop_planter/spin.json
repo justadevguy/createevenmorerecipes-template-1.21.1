@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/crop_planter/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_crop_planter/vessel"
+  }
+}
