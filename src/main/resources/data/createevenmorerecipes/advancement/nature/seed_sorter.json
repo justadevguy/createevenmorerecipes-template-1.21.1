@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:seed_sorter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.seed_sorter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.seed_sorter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "seed_sorter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:seed_sorter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "seed_sorter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/crop_planter"
+}

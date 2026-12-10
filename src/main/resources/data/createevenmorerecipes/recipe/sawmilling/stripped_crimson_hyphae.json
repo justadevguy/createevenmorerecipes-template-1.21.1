@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sawmilling",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_crimson_hyphae"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:crimson_planks",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:sawdust"
+    }
+  ],
+  "processing_time": 60
+}

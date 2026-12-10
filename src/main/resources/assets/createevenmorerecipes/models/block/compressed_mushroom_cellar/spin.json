@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/mushroom_cellar/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_mushroom_cellar/casing"
+  }
+}

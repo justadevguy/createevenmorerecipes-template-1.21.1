@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:animal_breeder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.animal_breeder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.animal_breeder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "animal_breeder": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:animal_breeder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "animal_breeder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/root"
+}

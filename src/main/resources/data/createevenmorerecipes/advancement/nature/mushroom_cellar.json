@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mushroom_cellar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.mushroom_cellar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.mushroom_cellar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mushroom_cellar": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mushroom_cellar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mushroom_cellar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/root"
+}

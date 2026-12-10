@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:basic_fertilizer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/dirt.png"
+  },
+  "criteria": {
+    "basic_fertilizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:basic_fertilizer"
+          }
+        ]
+      }
+    },
+    "loam": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:loam"
+          }
+        ]
+      }
+    },
+    "crop_harvester": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:crop_harvester"
+          }
+        ]
+      }
+    },
+    "sawmill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sawmill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "basic_fertilizer",
+      "loam",
+      "crop_harvester",
+      "sawmill"
+    ]
+  ]
+}

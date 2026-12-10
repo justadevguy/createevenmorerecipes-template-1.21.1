@@ -1,0 +1,33 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mash",
+      "amount": 1000
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 50
+    }
+  ]
+}

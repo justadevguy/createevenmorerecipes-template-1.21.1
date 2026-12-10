@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sawmill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.sawmill.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.sawmill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sawmill": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sawmill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sawmill"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/root"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/crop_harvester/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_crop_harvester/vessel"
+  }
+}

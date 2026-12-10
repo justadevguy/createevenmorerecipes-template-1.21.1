@@ -1,0 +1,40 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "item": "createevenmorerecipes:sawdust"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "createevenmorerecipes:plant_oil"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:particle_board",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cheese"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.cheese.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.cheese.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cheese": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cheese"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cheese"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/milker"
+}

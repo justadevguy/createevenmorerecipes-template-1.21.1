@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sawmilling",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_wood"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:mangrove_planks",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:sawdust",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

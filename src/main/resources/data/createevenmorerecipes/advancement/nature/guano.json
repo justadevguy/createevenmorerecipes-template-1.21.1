@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:guano"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.guano.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.guano.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "guano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:guano"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "guano"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/phosphate_fertilizer"
+}

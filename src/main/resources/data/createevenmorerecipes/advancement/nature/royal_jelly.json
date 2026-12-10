@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:royal_jelly"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.royal_jelly.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.royal_jelly.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "royal_jelly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:royal_jelly"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "royal_jelly"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/apiary"
+}

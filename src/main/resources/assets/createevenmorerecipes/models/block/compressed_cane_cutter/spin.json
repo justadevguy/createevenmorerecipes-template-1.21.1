@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/cane_cutter/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_cane_cutter/vessel"
+  }
+}

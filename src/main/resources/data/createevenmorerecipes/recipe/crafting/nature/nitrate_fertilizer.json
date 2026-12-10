@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ammonium_nitrate"
+    },
+    {
+      "item": "createevenmorerecipes:rich_compost"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:nitrate_fertilizer"
+  }
+}

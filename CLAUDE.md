@@ -17,7 +17,7 @@ When planning with the user, remember that the user loves extra content, and per
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Maintenance, Millworks, Quartz, Redstone Synthesis, Smart Pump, TaCZ). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Maintenance, Millworks, Nature, Quartz, Redstone Synthesis, Smart Pump, TaCZ). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
 
 ## Commands
 
@@ -63,6 +63,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
 - `fabrication.md` (`fabrication/`); `hardware.md` (`hardware/`); `foundry.md`, Cast Iron (`foundry/`); `frontier.md`, pre-Bronze (`frontier/`)
 - `infrastructure.md` (`infrastructure/`); `lubrication.md` (`lubrication/`); `maintenance.md`, Maintenance machine buffs (`maintenance/`); `millworks.md` (`millworks/`); `quartz.md` (`quartz/`); `redstone.md`, Redstone Synthesis (`redstone/`); `sable.md` (`compat/sable/`)
+- `nature.md`: Nature: farming area machines (Crop Harvester / Planter, Tree Planter, Cane Cutter, Fertilizer Spreader, Irrigation Pump), animal machines and Apiary, Mushroom Cellar, Kelp Tank, Sawmill and plant materials, fertilizers, Loam, Crop Genetics, the Fertile buff channel (`nature/`)
 - `fluid-expansion.md`: Fluid Expansion: crude oil, ~60 fluids, corrosion / viscosity / gases, Oxy-Hydrogen Ultra heat, Bronze / Cast Iron / Steel fluid machines, PVC tier, decor (`fluids/`, `compat/jei/fluids/`)
 - `oilworks.md`: Oil Works: FCC, Coker, Desalter, Amine Treater, Blending Tank, Vacuum Segment, gas wells, Tar Sands, Offshore, Pig, Jerrycan / Fuel Pump, Flash Fire, materials (`oilworks/`, `compat/jei/oilworks/`)
 

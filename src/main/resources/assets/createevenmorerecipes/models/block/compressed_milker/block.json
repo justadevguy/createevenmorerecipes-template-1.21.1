@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/milker/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_milker/casing",
+    "vessel": "createevenmorerecipes:block/compressed_milker/vessel",
+    "particle": "createevenmorerecipes:block/compressed_milker/vessel"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/cross_breeder/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_cross_breeder/casing",
+    "vessel": "createevenmorerecipes:block/compressed_cross_breeder/vessel",
+    "particle": "createevenmorerecipes:block/compressed_cross_breeder/vessel"
+  }
+}

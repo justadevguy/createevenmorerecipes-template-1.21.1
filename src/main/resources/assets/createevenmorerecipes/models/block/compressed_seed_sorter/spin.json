@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/seed_sorter/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_seed_sorter/vessel"
+  }
+}

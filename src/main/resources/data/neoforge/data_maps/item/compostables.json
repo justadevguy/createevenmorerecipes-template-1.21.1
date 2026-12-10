@@ -1,0 +1,13 @@
+{
+  "values": {
+    "createevenmorerecipes:sawdust": {
+      "chance": 0.2
+    },
+    "createevenmorerecipes:plant_fibre": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:wood_pulp": {
+      "chance": 0.3
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NHN",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "N": {
+      "item": "createevenmorerecipes:iron_nails"
+    },
+    "H": {
+      "item": "minecraft:mycelium"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:mushroom_cellar"
+  }
+}

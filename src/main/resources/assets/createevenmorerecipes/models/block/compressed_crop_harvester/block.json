@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/crop_harvester/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_crop_harvester/casing",
+    "vessel": "createevenmorerecipes:block/compressed_crop_harvester/vessel",
+    "particle": "createevenmorerecipes:block/compressed_crop_harvester/vessel"
+  }
+}

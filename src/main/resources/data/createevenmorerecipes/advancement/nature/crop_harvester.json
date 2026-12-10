@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:crop_harvester"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.crop_harvester.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.crop_harvester.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crop_harvester": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:crop_harvester"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crop_harvester"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/root"
+}

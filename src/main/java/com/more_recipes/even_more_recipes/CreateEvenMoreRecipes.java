@@ -639,8 +639,10 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
         com.more_recipes.even_more_recipes.maintenance.Maintenance.init();
+        com.more_recipes.even_more_recipes.nature.Nature.init();
         Lubrication.register(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.register(modEventBus);
+        com.more_recipes.even_more_recipes.nature.Nature.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
@@ -759,6 +761,7 @@ public class CreateEvenMoreRecipes {
             Hardware.commonSetup();
             Lubrication.commonSetup();
             com.more_recipes.even_more_recipes.maintenance.Maintenance.commonSetup();
+            com.more_recipes.even_more_recipes.nature.Nature.commonSetup();
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.commonSetup(); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.commonSetup();
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.commonSetup();
@@ -833,6 +836,7 @@ public class CreateEvenMoreRecipes {
         Hardware.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.nature.Nature.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
@@ -920,6 +924,7 @@ public class CreateEvenMoreRecipes {
             Hardware.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.nature.Nature.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.ember.Ember.tabItems().forEach(event::accept); // Q11 Ember
             com.more_recipes.even_more_recipes.quartz.ender.Ender.tabItems().forEach(event::accept); // Q9 Ender

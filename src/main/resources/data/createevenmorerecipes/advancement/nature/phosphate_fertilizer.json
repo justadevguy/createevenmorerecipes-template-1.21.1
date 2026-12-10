@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:phosphate_fertilizer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.phosphate_fertilizer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.phosphate_fertilizer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "phosphate_fertilizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:phosphate_fertilizer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "phosphate_fertilizer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/root"
+}

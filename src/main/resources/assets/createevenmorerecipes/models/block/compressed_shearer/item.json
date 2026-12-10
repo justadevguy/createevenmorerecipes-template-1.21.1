@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/shearer/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_shearer/casing",
+    "vessel": "createevenmorerecipes:block/compressed_shearer/vessel",
+    "particle": "createevenmorerecipes:block/compressed_shearer/vessel"
+  }
+}

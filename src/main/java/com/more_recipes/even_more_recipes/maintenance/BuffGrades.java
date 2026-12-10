@@ -53,6 +53,12 @@ public final class BuffGrades {
     public static final BuffGrade REFINING_REAGENT = add("refining_reagent", BuffChannel.BYPRODUCT, 1.25f, 24_000, 0, 0);
     public static final BuffGrade ZEOLITE_REAGENT = add("zeolite_reagent", BuffChannel.BYPRODUCT, 1.35f, 30_000, 0, 0);
     public static final BuffGrade PRISMATIC_REAGENT = add("prismatic_reagent", BuffChannel.BYPRODUCT, 1.5f, 36_000, 0, 0);
+    // Fertile (Nature update: jobs per pass of the Crop Harvester / Planter, Tree Planter, Cane Cutter, Fertilizer Spreader)
+    public static final BuffGrade NUTRIENT_PACK = add("nutrient_pack", BuffChannel.FERTILE, 1.25f, 12_000, 0, 0);
+    public static final BuffGrade NITRATE_PACK = add("nitrate_pack", BuffChannel.FERTILE, 1.5f, 24_000, 0, 0);
+    public static final BuffGrade LIQUID_FERTILIZER = add("liquid_fertilizer", BuffChannel.FERTILE, 1.5f, 0, 20, 0);
+    public static final BuffGrade PHOSPHATE_PACK = add("phosphate_pack", BuffChannel.FERTILE, 1.75f, 36_000, 0, 0);
+    public static final BuffGrade GUANO_PACK = add("guano_pack", BuffChannel.FERTILE, 2.0f, 48_000, 0, 0);
     // Internal
     public static final BuffGrade COOLDOWN = add("cooldown", BuffChannel.COOLDOWN, 1, 0, 0, 0);
     public static final BuffGrade GOVERNOR = add("governor", BuffChannel.GOVERNOR, 1, 0, 0, 1.0f);

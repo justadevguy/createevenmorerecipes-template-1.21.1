@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "createevenmorerecipes:glycerin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bioplastic_sheet",
+      "count": 2
+    }
+  ]
+}

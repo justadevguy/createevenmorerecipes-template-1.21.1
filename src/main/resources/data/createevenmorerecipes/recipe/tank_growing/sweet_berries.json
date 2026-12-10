@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:tank_growing",
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sweet_berries",
+      "count": 3
+    }
+  ],
+  "processing_time": 200
+}

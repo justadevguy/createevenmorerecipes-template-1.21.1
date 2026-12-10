@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "item": "createevenmorerecipes:plant_fibre"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wood_pulp",
+      "count": 3
+    }
+  ]
+}

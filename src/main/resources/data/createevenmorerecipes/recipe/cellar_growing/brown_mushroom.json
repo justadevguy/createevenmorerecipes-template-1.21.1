@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:cellar_growing",
+  "ingredients": [
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "createevenmorerecipes:rich_compost"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:brown_mushroom",
+      "count": 4
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:guano_pack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.guano_pack.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.guano_pack.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "guano_pack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:guano_pack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "guano_pack"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/fertilizer_spreader"
+}

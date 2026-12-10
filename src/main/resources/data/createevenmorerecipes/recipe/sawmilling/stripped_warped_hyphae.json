@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:sawmilling",
+  "ingredients": [
+    {
+      "item": "minecraft:stripped_warped_hyphae"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:warped_planks",
+      "count": 6
+    },
+    {
+      "id": "createevenmorerecipes:sawdust"
+    }
+  ],
+  "processing_time": 60
+}

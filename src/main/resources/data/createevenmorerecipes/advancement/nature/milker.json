@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:milker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.nature.milker.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.nature.milker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "milker": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:milker"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "milker"
+    ]
+  ],
+  "parent": "createevenmorerecipes:nature/animal_breeder"
+}
