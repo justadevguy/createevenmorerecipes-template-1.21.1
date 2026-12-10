@@ -1,0 +1,15 @@
+{
+  "_comment": "Run order for tools/check_generated.py. Every tools/**/gen_*.py runs in a throwaway copy of the repo; `first` run before the rest (alphabetical), `last` after. skip: {script: reason}. A generator that changes a tracked file or exits non-zero is a finding (see guide/generated-files.md: a run must leave git status clean).",
+  "first": [
+    "tools/gen_ore_recipes.py",
+    "tools/fabrication/gen_fabrication_recipes.py",
+    "tools/gen_salvage_recipes.py",
+    "tools/hardware/gen_hardware_recipes.py"
+  ],
+  "last": [
+    "tools/gen_ponder_structures.py",
+    "tools/gen_ponder_lang.py",
+    "tools/gen_guide_toc.py"
+  ],
+  "skip": {}
+}

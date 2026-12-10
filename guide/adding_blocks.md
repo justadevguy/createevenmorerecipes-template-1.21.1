@@ -34,8 +34,8 @@ All paths start at `src/main/resources/` unless they're Java files.
 > `loot_table/blocks` (plural), `tags/block` (singular).
 
 Every block needs a blockstate, models, a loot table, a lang entry, and an entry in
-`data/minecraft/tags/block/mineable/*.json`. Then run `python3 tools/check_assets.py`
-and `python3 tools/check_gated_tags.py`.
+`data/minecraft/tags/block/mineable/*.json`. Then run `python3 tools/check_all.py --fast`
+(it includes `check_assets.py` and `check_gated_tags.py`).
 
 ---
 
