@@ -1,6 +1,6 @@
 # Nature update (spec, v1.0.44)
 
-Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stages 1-3 built (see "As built"), stages 4-6 planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
+Package `com/more_recipes/even_more_recipes/nature/`, holder `Nature`, client holder `NatureClient`, advancement root `nature/root`. Branch `nature`, worktree `.worktrees/nature`. Status: stages 1-4 built (see "As built"), stages 5-6 planned. Fan Bulk Growing (`growing/`, saplings and blocks) and Sweetening (`sweetening/`, sugar cane) already exist and stay unchanged except for the Greenhouse segment (see Fan).
 
 ## Already built elsewhere (do NOT duplicate; found when stage 1 started, 2026-12-09)
 
@@ -56,10 +56,8 @@ Revised after the overlap audit: Tree Tap (Pine Resin, Latex, Tree Sap), Rubber,
 
 ## Animals and bees
 
-- **Apiary** with Bee Frames (Honey, Wax, Royal Jelly, tiers).
-- **Animal Pen** controller with modules: Feeder, Milker, Shearer, Egg Collector, Breeder.
-- **Tannery** (leather).
-- Honey and Milk as pipeable fluids.
+Revised after the overlap audit: the Honey Extractor, Apiary Frames and Hive Sweetening, the Tanning Vat and the Mechanical Fisher already exist, so there is no Tannery and no frame tiers. Stage 4 adds animal machines on the area-machine base (`nature/farm/`) and a Royal Jelly source.
+- **Animal Breeder**, **Milker**, **Shearer**, **Egg Collector**, **Apiary** (each + Compressed); Royal Jelly, Cheese; milk as a pipeable fluid (NeoForge's `minecraft:milk`).
 
 ## Crop Genetics (extra)
 
@@ -131,4 +129,15 @@ Agents (CLAUDE.md rules): main agent keeps mixins, balance and cross-system work
 - **Data maps**: furnace fuel Sawdust 100, Plant Fibre 100, Particle Board 300 ticks; compost chances Sawdust 0.2, Plant Fibre 0.3, Wood Pulp 0.3 (`data/neoforge/data_maps/item/compostables.json`, new file).
 - JEI: `NatureBedCategory` page `sawmilling`. Verified with a temporary game test (deleted): all 42 sawmilling recipes and the other 14 recipes checked by id load. Models and textures not seen in a client.
 - Found while testing (not Nature): two `reacting/titanium/titanium_tetrachloride_from_*_slag` recipes fail validation at load (from the Titanium commit on main).
+
+**Stage 4 Animals and bees** (all in `nature/farm/`, registered as more `CropMachines.Pair`s; same numbers as the other area machines: stress 4 SU/RPM, Compressed 32; 4 jobs per 40 ticks, Compressed 16 per 20; reach 2 + RPM/32 up to 5, Compressed 7, horizontally, plus 3 blocks up and down for animals):
+- `CropAreaBlockEntity` gained `fluidHandler()` (the Milker's, registered for all pairs, null for the rest), `entitiesInReach` (box in world space; a Sable sub-level machine is projected out, distances go through `SableCompat`) and `cooldownOver` (per-animal cooldown kept in the entity's persistent data).
+- **Animal Breeder** (`AnimalBreederBlockEntity`): per species, puts adult pairs in love (`setInLove`) with food from its store (`Animal.isFood`, 2 items per pair, 2 jobs); stops feeding a species at 12 animals in reach (24 Compressed, `populationCap`), so farms cannot run away. Insert-only handler (any item).
+- **Milker** (`MilkerBlockEntity`): Cows, Mooshrooms and Goats, adults only, 250 mB milk each, at most once per 1200 ticks per animal, into a 8000 mB tank (Compressed 64000), drain-only fluid handler; `Nature.init` calls `NeoForgeMod.enableMilkFluid()` (Create enables it too). Goggles: milk amount.
+- **Shearer** (`ShearerBlockEntity`): every `IShearable` that is shearable (Sheep, Mooshrooms, modded), drops into the buffer; stops with fewer than 2 free slots. Extract-only.
+- **Egg Collector** (`EggCollectorBlockEntity`): 1 Egg per adult Chicken per 3000 ticks (cooldown in the chicken); stops when an Egg does not fit. Extract-only.
+- **Apiary** (`ApiaryBlockEntity`): each Sugar lifts the honey level of one Beehive / Bee Nest in reach that has bees inside and is not full by 1 (1 job); 1 job in 8 also leaves a **Royal Jelly** in the buffer. The handler lets only Sugar in and only non-Sugar out; the Honey Extractor and Deployers still harvest the honey.
+- **Items** (`NatureMaterials`): `royal_jelly` (food: 6 hunger, Regeneration II for 10 s), `cheese` (food: 5 hunger). Cheese: `recipe/fermenting/cheese.json` (Fermenting Vat, 2400 ticks: 1000 mB milk + Salt -> 2 Cheese; written by `gen_nature_foundation.py`). The Fertile channel (stage 2) applies to these machines too.
+- Recipes: `NHN/SMS/ C ` with Wheat (Breeder), Bucket (Milker), Shears (Shearer), Egg (Egg Collector), Beehive (Apiary); Compressed `GMG/SXS/RSR` (Thermal-gated). `gen_nature_farm.py` writes all assets and recipes.
+- Verified with a temporary game test (deleted): two cows put in love with 2 of 4 wheat, two cows milked 500 mB and the cooldown held, drain works, a sheep sheared into the buffer, a chicken's egg collected, a hive with a bee fed (empty hive untouched, 1 Sugar used), the cheese recipe loads. Not looked at in a client. Found: NeoForge's milk fluid is `minecraft:milk`, not `neoforge:milk`.
 

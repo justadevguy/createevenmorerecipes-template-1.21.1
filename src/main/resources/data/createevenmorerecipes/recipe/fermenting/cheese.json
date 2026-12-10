@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "processing_time": 2400,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:milk"
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cheese",
+      "count": 2
+    }
+  ]
+}

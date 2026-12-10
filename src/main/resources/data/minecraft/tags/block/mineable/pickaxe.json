@@ -1155,6 +1155,16 @@
     "createevenmorerecipes:compressed_kelp_tank",
     "createevenmorerecipes:sawmill",
     "createevenmorerecipes:compressed_sawmill",
-    "createevenmorerecipes:bioplastic_block"
+    "createevenmorerecipes:bioplastic_block",
+    "createevenmorerecipes:animal_breeder",
+    "createevenmorerecipes:milker",
+    "createevenmorerecipes:shearer",
+    "createevenmorerecipes:egg_collector",
+    "createevenmorerecipes:apiary",
+    "createevenmorerecipes:compressed_animal_breeder",
+    "createevenmorerecipes:compressed_milker",
+    "createevenmorerecipes:compressed_shearer",
+    "createevenmorerecipes:compressed_egg_collector",
+    "createevenmorerecipes:compressed_apiary"
   ]
 }

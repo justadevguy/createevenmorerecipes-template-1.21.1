@@ -1,0 +1,6 @@
+{
+  "parent": "createevenmorerecipes:block/milker/spin",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_milker/vessel"
+  }
+}

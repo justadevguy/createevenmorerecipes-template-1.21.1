@@ -43,6 +43,14 @@ public final class CropMachines {
         CaneCutterBlockEntity::new, MapColor.COLOR_LIGHT_GREEN);
     public static final Pair<FertilizerSpreaderBlockEntity> SPREADER = pair("fertilizer_spreader",
         FertilizerSpreaderBlockEntity.class, FertilizerSpreaderBlockEntity::new, MapColor.COLOR_BROWN);
+    public static final Pair<AnimalBreederBlockEntity> BREEDER = pair("animal_breeder", AnimalBreederBlockEntity.class,
+        AnimalBreederBlockEntity::new, MapColor.COLOR_ORANGE);
+    public static final Pair<MilkerBlockEntity> MILKER = pair("milker", MilkerBlockEntity.class, MilkerBlockEntity::new, MapColor.SNOW);
+    public static final Pair<ShearerBlockEntity> SHEARER = pair("shearer", ShearerBlockEntity.class, ShearerBlockEntity::new,
+        MapColor.COLOR_LIGHT_GRAY);
+    public static final Pair<EggCollectorBlockEntity> EGG_COLLECTOR = pair("egg_collector", EggCollectorBlockEntity.class,
+        EggCollectorBlockEntity::new, MapColor.SAND);
+    public static final Pair<ApiaryBlockEntity> APIARY = pair("apiary", ApiaryBlockEntity.class, ApiaryBlockEntity::new, MapColor.GOLD);
     public static final Pair<IrrigationPumpBlockEntity> PUMP = pair("irrigation_pump", IrrigationPumpBlockEntity.class,
         IrrigationPumpBlockEntity::new, MapColor.COLOR_LIGHT_BLUE);
 
@@ -79,6 +87,10 @@ public final class CropMachines {
             for (Machine machine : List.of(pair.base(), pair.compressed()))
                 event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, (BlockEntityType<CropAreaBlockEntity>) machine.type().get(),
                     (be, side) -> side == Direction.DOWN ? null : be.handler());
+        for (Pair<?> pair : ALL)
+            for (Machine machine : List.of(pair.base(), pair.compressed()))
+                event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, (BlockEntityType<CropAreaBlockEntity>) machine.type().get(),
+                    (be, side) -> side == Direction.DOWN ? null : be.fluidHandler());
     }
 
     public static List<ItemStack> tabItems() {

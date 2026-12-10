@@ -56,6 +56,7 @@ public final class Nature {
 
     /** Called from the mod constructor: loading the holders adds their blocks, items and block entities. */
     public static void init() {
+        net.neoforged.neoforge.common.NeoForgeMod.enableMilkFluid(); // the Milker's output (Create enables it too)
         com.more_recipes.even_more_recipes.nature.farm.CropMachines.init();
         com.more_recipes.even_more_recipes.nature.bed.GrowingBeds.init();
         com.more_recipes.even_more_recipes.nature.timber.Sawmills.init();

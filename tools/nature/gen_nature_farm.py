@@ -29,6 +29,11 @@ TEX = {
     "tree_planter": tex("stripped_spruce_log", hopper="minecraft:block/hopper_outside", dibble="minecraft:block/stripped_oak_log"),
     "cane_cutter": tex("stripped_jungle_log", blade="minecraft:block/copper_block"),
     "fertilizer_spreader": tex("stripped_dark_oak_log", hopper="minecraft:block/hopper_outside", paddle="minecraft:block/bone_block_side"),
+    "animal_breeder": tex("stripped_cherry_log", hopper="minecraft:block/hopper_outside", paddle="minecraft:block/hay_block_side"),
+    "milker": tex("stripped_birch_log", spout="minecraft:block/white_concrete", fin="minecraft:block/white_wool"),
+    "shearer": tex("stripped_oak_log", blade="minecraft:block/iron_block"),
+    "egg_collector": tex("stripped_acacia_log", hopper="minecraft:block/hopper_outside", dibble="minecraft:block/yellow_wool"),
+    "apiary": tex("stripped_mangrove_log", hopper="minecraft:block/hopper_outside", fin="minecraft:block/honeycomb_block"),
     "irrigation_pump": tex("stripped_warped_stem", spout="minecraft:block/copper_block", fin="minecraft:block/blue_ice"),
 }
 
@@ -111,6 +116,11 @@ def main():
         "cane_cutter": ([], blades(), ("casing", "vessel"), ("axis", "axis_top", "blade")),
         "fertilizer_spreader": (hopper, flinger(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "paddle")),
         "irrigation_pump": (spout(), impeller(), ("casing", "vessel", "spout"), ("axis", "axis_top", "fin")),
+        "animal_breeder": (hopper, flinger(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "paddle")),
+        "milker": (spout(), impeller(), ("casing", "vessel", "spout"), ("axis", "axis_top", "fin")),
+        "shearer": ([], blades(), ("casing", "vessel"), ("axis", "axis_top", "blade")),
+        "egg_collector": (hopper, dibbler(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "dibble")),
+        "apiary": (hopper, impeller(), ("casing", "vessel", "hopper"), ("axis", "axis_top", "fin")),
     }
     for base, (top, part, frame_keys, part_keys) in specs.items():
         textures = TEX[base]
@@ -143,7 +153,9 @@ def main():
                 "key": {k: item(v) for k, v in key.items()}, "result": {"count": 1, "id": "%s:%s" % (MOD, result)}}
 
     centres = {"crop_harvester": "minecraft:iron_hoe", "crop_planter": "minecraft:hopper", "tree_planter": "#minecraft:saplings",
-               "cane_cutter": "minecraft:shears", "fertilizer_spreader": "minecraft:bone_meal", "irrigation_pump": "create:mechanical_pump"}
+               "cane_cutter": "minecraft:shears", "fertilizer_spreader": "minecraft:bone_meal", "irrigation_pump": "create:mechanical_pump",
+               "animal_breeder": "minecraft:wheat", "milker": "minecraft:bucket", "shearer": "minecraft:shears",
+               "egg_collector": "minecraft:egg", "apiary": "minecraft:beehive"}
     recipes = {}
     for base, centre in centres.items():
         recipes[base] = shaped(["NHN", "SMS", " C "], {

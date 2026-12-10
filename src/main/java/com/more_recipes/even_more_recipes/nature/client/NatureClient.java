@@ -62,6 +62,7 @@ public final class NatureClient {
 
     private static java.util.List<CropMachines.Pair<?>> pairs() {
         return java.util.List.of(CropMachines.HARVESTER, CropMachines.PLANTER, CropMachines.TREE_PLANTER, CropMachines.CANE_CUTTER,
-            CropMachines.SPREADER, CropMachines.PUMP);
+            CropMachines.SPREADER, CropMachines.BREEDER, CropMachines.MILKER, CropMachines.SHEARER, CropMachines.EGG_COLLECTOR,
+            CropMachines.APIARY, CropMachines.PUMP);
     }
 }

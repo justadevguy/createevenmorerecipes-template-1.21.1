@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/egg_collector/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/compressed_egg_collector/casing",
+    "vessel": "createevenmorerecipes:block/compressed_egg_collector/vessel",
+    "particle": "createevenmorerecipes:block/compressed_egg_collector/vessel"
+  }
+}

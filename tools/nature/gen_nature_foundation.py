@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nature update, stage 1 (Foundation): textures, models, blockstate and loot table of Loam, the four fertilizer
-item textures and item models (basic_fertilizer, nitrate_fertilizer, phosphate_fertilizer, guano), and the four Fertile
+item textures and item models (basic_fertilizer, nitrate_fertilizer, phosphate_fertilizer, guano), the royal_jelly and cheese textures / models, recipe/fermenting/cheese.json, and the four Fertile
 pack items (nutrient_pack, nitrate_pack, phosphate_pack, guano_pack: textures, item models, shapeless recipes).
 
 Writes textures/block/loam.png, textures/item/<fertilizer>.png, models/block/loam.json, models/item/{loam,<fert>}.json,
@@ -69,6 +69,33 @@ def fertilizer_texture(seed, palette):
     return img
 
 
+FOODS = {  # item id -> palette of a round wedge (cheese) or a glossy drop (royal jelly)
+    "royal_jelly": ((176, 140, 70), (236, 214, 150), (255, 250, 214)),
+    "cheese": ((196, 140, 28), (244, 196, 64), (255, 232, 120)),
+}
+
+
+def food_texture(name, palette, seed):
+    dark, mid, light = palette
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    rnd = random.Random(seed)
+    for y in range(4, 13):
+        for x in range(3, 14):
+            if name == "cheese":
+                inside = x - 3 <= (y - 4) * 1.2 + 1 and y >= 4
+            else:
+                inside = ((x - 8) ** 2) / 20 + ((y - 8.5) ** 2) / 14 <= 1
+            if inside:
+                px[x, y] = (light if y < 7 else mid if rnd.random() > 0.2 else dark) + (255,)
+    if name == "cheese":
+        for x, y in ((7, 9), (10, 11), (5, 11)):
+            px[x, y] = dark + (255,)
+    else:
+        px[7, 6] = (255, 255, 255, 255)
+    return img
+
+
 PACKS = {"nutrient_pack": "basic_fertilizer", "nitrate_pack": "nitrate_fertilizer", "phosphate_pack": "phosphate_fertilizer",
          "guano_pack": "guano"}
 
@@ -107,6 +134,14 @@ def main():
         save_texture("item/" + name, fertilizer_texture(100 + i, palette))
         write_json(ASSETS / ("models/item/%s.json" % name), {"parent": "minecraft:item/generated",
                                                               "textures": {"layer0": "%s:item/%s" % (MOD, name)}})
+    for i, (name, palette) in enumerate(FOODS.items()):
+        save_texture("item/" + name, food_texture(name, palette, 300 + i))
+        write_json(ASSETS / ("models/item/%s.json" % name), {"parent": "minecraft:item/generated",
+                                                              "textures": {"layer0": "%s:item/%s" % (MOD, name)}})
+    write_json(DATA / "recipe/fermenting/cheese.json", {
+        "type": MOD + ":fermenting", "processing_time": 2400,
+        "ingredients": [{"type": "neoforge:single", "amount": 1000, "fluid": "minecraft:milk"}, {"item": MOD + ":salt"}],
+        "results": [{"id": MOD + ":cheese", "count": 2}]})
     for i, (pack, fertilizer) in enumerate(PACKS.items()):
         save_texture("item/" + pack, pack_texture(200 + i, FERTILIZERS[fertilizer]))
         write_json(ASSETS / ("models/item/%s.json" % pack), {"parent": "minecraft:item/generated",

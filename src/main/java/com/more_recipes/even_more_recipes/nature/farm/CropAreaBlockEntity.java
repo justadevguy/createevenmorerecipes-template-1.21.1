@@ -91,6 +91,33 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
     /** One pass over the area: do up to {@code actions} jobs. */
     protected abstract void pass(ServerLevel level, int radius, int actions);
 
+    /** The fluid handler other blocks see (the Milker's tank), null for the others. */
+    public net.neoforged.neoforge.fluids.capability.IFluidHandler fluidHandler() {
+        return null;
+    }
+
+    /**
+     * Entities of {@code type} within reach: a box of the radius horizontally and 3 blocks up and down, measured in world
+     * space (the machine is projected out of a Sable sub-level, distances go through {@code SableCompat}).
+     */
+    protected <T extends net.minecraft.world.entity.Entity> List<T> entitiesInReach(ServerLevel server, int radius, Class<T> type) {
+        net.minecraft.world.phys.Vec3 centre = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
+        net.minecraft.world.phys.Vec3 world = dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.projectOutOfSubLevel(server, centre);
+        double reach = radius + 0.5;
+        double limit = 2 * reach * reach + 9;
+        return server.getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(world, world).inflate(reach, 3, reach),
+            e -> e.isAlive() && com.more_recipes.even_more_recipes.compat.sable.SableCompat.distanceSqr(server, centre, e.position()) <= limit);
+    }
+
+    /** Per-animal cooldown kept in the entity's persistent data: true (and re-armed for {@code ticks}) when it has run out. */
+    protected static boolean cooldownOver(net.minecraft.world.entity.Entity entity, String key, long now, int ticks) {
+        net.minecraft.nbt.CompoundTag data = entity.getPersistentData();
+        if (data.getLong(key) > now)
+            return false;
+        data.putLong(key, now + ticks);
+        return true;
+    }
+
     /** The item handler other blocks see: the Harvester lets items out, the Planter lets seeds in. */
     public abstract IItemHandler handler();
 
