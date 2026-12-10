@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:pyrolysis",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:oil_sludge"
+    },
+    {
+      "item": "createevenmorerecipes:oil_sludge"
+    },
+    {
+      "item": "createevenmorerecipes:oil_sludge"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbon_black"
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 100
+    }
+  ]
+}

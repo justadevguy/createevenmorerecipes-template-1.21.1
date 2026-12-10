@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/oilworks/petroleum_coke_block"
+  }
+}

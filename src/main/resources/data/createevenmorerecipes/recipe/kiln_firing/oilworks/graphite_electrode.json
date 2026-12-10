@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:kiln_firing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:petroleum_coke"
+    },
+    {
+      "item": "createevenmorerecipes:rosin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:graphite_electrode"
+    }
+  ],
+  "processing_time": 400
+}

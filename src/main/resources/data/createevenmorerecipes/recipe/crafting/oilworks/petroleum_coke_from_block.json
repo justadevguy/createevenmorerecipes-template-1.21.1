@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:petroleum_coke_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "createevenmorerecipes:petroleum_coke"
+  }
+}

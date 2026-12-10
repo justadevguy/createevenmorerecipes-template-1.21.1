@@ -18,6 +18,7 @@ public final class OilWorks {
     /** Mod constructor: loading the sub-holders registers blocks, items, block entity types and recipe types. */
     public static void init() {
         // one line per stage sub-holder: Xxx.init();
+        com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.init(); // ow-s4
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
@@ -34,6 +35,7 @@ public final class OilWorks {
     /** Creative tab entries (fluid buckets are added by FluidExpansion). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(com.more_recipes.even_more_recipes.oilworks.decor.OilMaterials.tabItems()); // ow-s4
         return items;
     }
 }

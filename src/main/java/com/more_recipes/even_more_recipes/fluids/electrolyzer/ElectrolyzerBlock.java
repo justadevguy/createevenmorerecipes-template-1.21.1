@@ -1,6 +1,5 @@
 package com.more_recipes.even_more_recipes.fluids.electrolyzer;
 
-import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.core.BlockPos;
@@ -23,7 +22,7 @@ public class ElectrolyzerBlock extends WorkshopMachineBlock<ElectrolyzerBlockEnt
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hitResult) {
-        if (!stack.is(ExpansionItems.COPPER_ELECTRODE.get()))
+        if (!ElectrolyzerBlockEntity.isElectrode(stack))
             return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
         ElectrolyzerBlockEntity machine = getBlockEntity(level, pos);
         if (machine == null || !machine.inputInv.getStackInSlot(0).isEmpty())

@@ -1070,6 +1070,13 @@
     "createevenmorerecipes:compressed_service_bay",
     "createevenmorerecipes:service_gauge",
     "createevenmorerecipes:oxygen_lance",
-    "createevenmorerecipes:compressed_oxygen_lance"
+    "createevenmorerecipes:compressed_oxygen_lance",
+    "createevenmorerecipes:petroleum_coke_block",
+    "createevenmorerecipes:asphalt_shingles",
+    "createevenmorerecipes:asphalt_shingles_slab",
+    "createevenmorerecipes:asphalt_shingles_stairs",
+    "createevenmorerecipes:road_marking_white",
+    "createevenmorerecipes:road_marking_yellow",
+    "createevenmorerecipes:tyre_stack"
   ]
 }
