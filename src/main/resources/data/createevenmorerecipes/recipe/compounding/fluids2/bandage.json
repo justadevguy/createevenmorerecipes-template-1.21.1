@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:antiseptic",
+      "amount": 50
+    },
+    {
+      "item": "createevenmorerecipes:canvas"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bandage",
+      "count": 1
+    }
+  ]
+}

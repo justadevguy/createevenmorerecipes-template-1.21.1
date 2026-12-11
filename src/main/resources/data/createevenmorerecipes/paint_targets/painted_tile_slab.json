@@ -1,0 +1,43 @@
+{
+  "family": "painted_tile_slab",
+  "base": [
+    "minecraft:smooth_stone_slab",
+    "minecraft:polished_andesite_slab"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_tile_slab",
+    "orange": "createevenmorerecipes:orange_painted_tile_slab",
+    "magenta": "createevenmorerecipes:magenta_painted_tile_slab",
+    "light_blue": "createevenmorerecipes:light_blue_painted_tile_slab",
+    "yellow": "createevenmorerecipes:yellow_painted_tile_slab",
+    "lime": "createevenmorerecipes:lime_painted_tile_slab",
+    "pink": "createevenmorerecipes:pink_painted_tile_slab",
+    "gray": "createevenmorerecipes:gray_painted_tile_slab",
+    "light_gray": "createevenmorerecipes:light_gray_painted_tile_slab",
+    "cyan": "createevenmorerecipes:cyan_painted_tile_slab",
+    "purple": "createevenmorerecipes:purple_painted_tile_slab",
+    "blue": "createevenmorerecipes:blue_painted_tile_slab",
+    "brown": "createevenmorerecipes:brown_painted_tile_slab",
+    "green": "createevenmorerecipes:green_painted_tile_slab",
+    "red": "createevenmorerecipes:red_painted_tile_slab",
+    "black": "createevenmorerecipes:black_painted_tile_slab"
+  },
+  "sealed": {
+    "white": "createevenmorerecipes:white_glossy_tile_slab",
+    "orange": "createevenmorerecipes:orange_glossy_tile_slab",
+    "magenta": "createevenmorerecipes:magenta_glossy_tile_slab",
+    "light_blue": "createevenmorerecipes:light_blue_glossy_tile_slab",
+    "yellow": "createevenmorerecipes:yellow_glossy_tile_slab",
+    "lime": "createevenmorerecipes:lime_glossy_tile_slab",
+    "pink": "createevenmorerecipes:pink_glossy_tile_slab",
+    "gray": "createevenmorerecipes:gray_glossy_tile_slab",
+    "light_gray": "createevenmorerecipes:light_gray_glossy_tile_slab",
+    "cyan": "createevenmorerecipes:cyan_glossy_tile_slab",
+    "purple": "createevenmorerecipes:purple_glossy_tile_slab",
+    "blue": "createevenmorerecipes:blue_glossy_tile_slab",
+    "brown": "createevenmorerecipes:brown_glossy_tile_slab",
+    "green": "createevenmorerecipes:green_glossy_tile_slab",
+    "red": "createevenmorerecipes:red_glossy_tile_slab",
+    "black": "createevenmorerecipes:black_glossy_tile_slab"
+  }
+}

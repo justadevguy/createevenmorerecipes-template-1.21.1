@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:whitewashed_stone_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:whitewashed_stone_brick_stairs"
+  }
+}

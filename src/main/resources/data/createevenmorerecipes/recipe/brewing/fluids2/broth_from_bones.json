@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:brewing",
+  "heat_requirement": "heated",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:broth",
+      "amount": 1000
+    }
+  ]
+}

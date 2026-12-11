@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/brewing_kettle",
+  "textures": {
+    "body": "createevenmorerecipes:block/fluids2/compressed_kettle_body",
+    "particle": "createevenmorerecipes:block/fluids2/compressed_kettle_body"
+  }
+}

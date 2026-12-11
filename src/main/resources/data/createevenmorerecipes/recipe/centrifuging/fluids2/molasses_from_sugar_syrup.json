@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sugar_syrup",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molasses",
+      "amount": 400
+    },
+    {
+      "id": "minecraft:sugar",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

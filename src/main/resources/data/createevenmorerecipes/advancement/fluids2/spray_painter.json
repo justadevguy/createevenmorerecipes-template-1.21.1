@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:spray_painter"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.spray_painter.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.spray_painter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spray_painter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:spray_painter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spray_painter"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

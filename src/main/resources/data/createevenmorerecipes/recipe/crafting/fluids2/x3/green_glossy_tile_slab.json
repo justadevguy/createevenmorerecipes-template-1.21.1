@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:green_glossy_tile"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:green_glossy_tile_slab"
+  }
+}

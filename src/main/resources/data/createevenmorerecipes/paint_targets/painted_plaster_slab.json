@@ -1,0 +1,24 @@
+{
+  "family": "painted_plaster_slab",
+  "base": [
+    "createevenmorerecipes:plaster_slab"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_plaster_slab",
+    "orange": "createevenmorerecipes:orange_painted_plaster_slab",
+    "magenta": "createevenmorerecipes:magenta_painted_plaster_slab",
+    "light_blue": "createevenmorerecipes:light_blue_painted_plaster_slab",
+    "yellow": "createevenmorerecipes:yellow_painted_plaster_slab",
+    "lime": "createevenmorerecipes:lime_painted_plaster_slab",
+    "pink": "createevenmorerecipes:pink_painted_plaster_slab",
+    "gray": "createevenmorerecipes:gray_painted_plaster_slab",
+    "light_gray": "createevenmorerecipes:light_gray_painted_plaster_slab",
+    "cyan": "createevenmorerecipes:cyan_painted_plaster_slab",
+    "purple": "createevenmorerecipes:purple_painted_plaster_slab",
+    "blue": "createevenmorerecipes:blue_painted_plaster_slab",
+    "brown": "createevenmorerecipes:brown_painted_plaster_slab",
+    "green": "createevenmorerecipes:green_painted_plaster_slab",
+    "red": "createevenmorerecipes:red_painted_plaster_slab",
+    "black": "createevenmorerecipes:black_painted_plaster_slab"
+  }
+}

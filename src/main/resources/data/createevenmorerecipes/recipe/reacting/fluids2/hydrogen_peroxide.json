@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_hydrogen",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:oxygen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hydrogen_peroxide",
+      "amount": 500
+    }
+  ],
+  "processing_time": 200
+}

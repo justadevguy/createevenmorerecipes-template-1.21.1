@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:rocket_kerosene",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:flare_mix",
+      "amount": 500
+    }
+  ]
+}

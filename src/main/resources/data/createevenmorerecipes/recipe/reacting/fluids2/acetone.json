@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:isopropanol",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acetone",
+      "amount": 750
+    },
+    {
+      "id": "createevenmorerecipes:crude_hydrogen",
+      "amount": 250
+    }
+  ],
+  "processing_time": 200
+}

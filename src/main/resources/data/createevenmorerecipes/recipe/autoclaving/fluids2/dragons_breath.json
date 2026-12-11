@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:autoclaving",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ender_vapor",
+      "amount": 500
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dragons_breath",
+      "amount": 250
+    }
+  ],
+  "processing_time": 200
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phenol",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:herbicide",
+      "amount": 500
+    }
+  ],
+  "processing_time": 200
+}

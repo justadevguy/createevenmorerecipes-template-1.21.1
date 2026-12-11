@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:brown_painted_planks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:brown_painted_planks_stairs"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:hydrolyzing",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cellulose_pulp",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:enzyme_solution",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glucose_solution",
+      "amount": 500
+    }
+  ],
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sewage_digester"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.sewage_digester.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.sewage_digester.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sewage_digester": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:sewage_digester"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sewage_digester"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/septic_inlet"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carbonator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.carbonator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.carbonator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "carbonator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:carbonator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "carbonator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/juice_press"
+}

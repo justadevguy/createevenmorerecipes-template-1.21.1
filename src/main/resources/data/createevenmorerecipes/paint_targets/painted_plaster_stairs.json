@@ -1,0 +1,24 @@
+{
+  "family": "painted_plaster_stairs",
+  "base": [
+    "createevenmorerecipes:plaster_stairs"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_plaster_stairs",
+    "orange": "createevenmorerecipes:orange_painted_plaster_stairs",
+    "magenta": "createevenmorerecipes:magenta_painted_plaster_stairs",
+    "light_blue": "createevenmorerecipes:light_blue_painted_plaster_stairs",
+    "yellow": "createevenmorerecipes:yellow_painted_plaster_stairs",
+    "lime": "createevenmorerecipes:lime_painted_plaster_stairs",
+    "pink": "createevenmorerecipes:pink_painted_plaster_stairs",
+    "gray": "createevenmorerecipes:gray_painted_plaster_stairs",
+    "light_gray": "createevenmorerecipes:light_gray_painted_plaster_stairs",
+    "cyan": "createevenmorerecipes:cyan_painted_plaster_stairs",
+    "purple": "createevenmorerecipes:purple_painted_plaster_stairs",
+    "blue": "createevenmorerecipes:blue_painted_plaster_stairs",
+    "brown": "createevenmorerecipes:brown_painted_plaster_stairs",
+    "green": "createevenmorerecipes:green_painted_plaster_stairs",
+    "red": "createevenmorerecipes:red_painted_plaster_stairs",
+    "black": "createevenmorerecipes:black_painted_plaster_stairs"
+  }
+}

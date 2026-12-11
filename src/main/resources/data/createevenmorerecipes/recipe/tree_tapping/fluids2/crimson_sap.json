@@ -1,0 +1,8 @@
+{
+  "type": "createevenmorerecipes:tree_tapping",
+  "log": "#minecraft:crimson_stems",
+  "result": {
+    "id": "createevenmorerecipes:crimson_sap",
+    "amount": 20
+  }
+}

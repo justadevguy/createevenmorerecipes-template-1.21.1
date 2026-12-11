@@ -57,6 +57,13 @@ for tok in TABLE.split():
     FLUIDS.append((p[0], p[1], tuple(int(p[2][i:i + 2], 16) for i in (0, 2, 4)), len(p) > 3))
 assert len(FLUIDS) == 83
 
+# Fluid Expansion II fluids (tools/fluids2/fe2_fluids.py is their single table)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids2"))
+from fe2_fluids import FLUIDS as FE2_FLUIDS  # noqa: E402
+
+for _f in FE2_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
 STILL_OF = {"WATERY": "slurry", "MOLTEN": "molten", "OILY": "oily", "CRYO": "cryo"}
 
 FLUID_DIR = ASSETS / "textures/block/fluid"

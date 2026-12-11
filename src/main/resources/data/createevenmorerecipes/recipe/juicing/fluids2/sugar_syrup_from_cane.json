@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sugar_syrup",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:wood_pulp",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

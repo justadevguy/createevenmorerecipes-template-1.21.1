@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x2/whitewashed_stone",
+    "top": "createevenmorerecipes:block/fluids2/x2/whitewashed_stone",
+    "side": "createevenmorerecipes:block/fluids2/x2/whitewashed_stone"
+  }
+}

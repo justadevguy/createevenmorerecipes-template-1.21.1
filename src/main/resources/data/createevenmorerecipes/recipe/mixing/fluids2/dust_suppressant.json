@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glycerin",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 750
+    },
+    {
+      "item": "createevenmorerecipes:soap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:dust_suppressant",
+      "amount": 1000
+    }
+  ]
+}

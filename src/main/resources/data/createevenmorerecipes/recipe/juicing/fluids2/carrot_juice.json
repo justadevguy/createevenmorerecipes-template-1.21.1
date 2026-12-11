@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carrot_juice",
+      "amount": 250
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

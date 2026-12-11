@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:injection_molding",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:polystyrene_melt",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:mould_bushing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polystyrene_pellets",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:experience_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_experience",
+      "amount": 70
+    }
+  ],
+  "processing_time": 100
+}

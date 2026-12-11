@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/fluid_expansion/polyethylene_melt_bucket"
+  }
+}

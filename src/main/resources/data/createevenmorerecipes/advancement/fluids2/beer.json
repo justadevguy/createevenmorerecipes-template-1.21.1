@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beer_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.beer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.beer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beer_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beer_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beer_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/brewing_kettle"
+}

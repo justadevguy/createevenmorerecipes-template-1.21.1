@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crop": "createevenmorerecipes:block/fluids2/coffee_bush_stage1"
+  }
+}

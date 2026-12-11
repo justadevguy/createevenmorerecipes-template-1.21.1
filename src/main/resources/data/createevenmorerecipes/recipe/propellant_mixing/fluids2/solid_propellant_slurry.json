@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:propellant_mixing",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonium_perchlorate_slurry",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:synthetic_rubber_blend"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:solid_propellant_slurry",
+      "amount": 750
+    }
+  ]
+}

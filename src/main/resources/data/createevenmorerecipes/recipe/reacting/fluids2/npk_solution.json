@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:urea_solution",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phosphoric_acid",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:potash_brine",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:npk_solution",
+      "amount": 1500
+    }
+  ],
+  "processing_time": 200
+}

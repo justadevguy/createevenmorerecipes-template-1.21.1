@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hydrolyzer"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.hydrolyzer.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.hydrolyzer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hydrolyzer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:hydrolyzer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hydrolyzer"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

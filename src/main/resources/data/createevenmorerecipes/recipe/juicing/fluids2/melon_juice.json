@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:melon_juice",
+      "amount": 200
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

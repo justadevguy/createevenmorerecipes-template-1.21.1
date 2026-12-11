@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/x2/injection_molder",
+  "textures": {
+    "band": "createevenmorerecipes:block/fluids2/x2/molder_band_routed",
+    "rim": "createevenmorerecipes:block/fluids2/x2/molder_band_routed"
+  }
+}

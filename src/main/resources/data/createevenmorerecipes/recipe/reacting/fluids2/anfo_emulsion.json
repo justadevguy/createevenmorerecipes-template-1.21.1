@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ammonium_nitrate"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diesel",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:anfo_emulsion",
+      "amount": 500
+    }
+  ],
+  "processing_time": 200
+}

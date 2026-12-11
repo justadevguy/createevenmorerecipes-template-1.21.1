@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gypsum"
+    },
+    {
+      "item": "createevenmorerecipes:gypsum"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:phosphoric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fireproofing_compound",
+      "amount": 500
+    }
+  ]
+}

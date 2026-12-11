@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/brewing_kettle",
+  "textures": {
+    "body": "createevenmorerecipes:block/fluids2/digester_body",
+    "particle": "createevenmorerecipes:block/fluids2/digester_body",
+    "inside": "createevenmorerecipes:block/fluids2/digester_inside",
+    "band": "createevenmorerecipes:block/fluids2/kettle_band_parallel",
+    "rim": "createevenmorerecipes:block/fluids2/kettle_band_parallel"
+  }
+}

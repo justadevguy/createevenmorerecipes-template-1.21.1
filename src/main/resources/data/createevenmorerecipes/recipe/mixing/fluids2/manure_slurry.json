@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rich_compost"
+    },
+    {
+      "item": "createevenmorerecipes:rich_compost"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:manure_slurry",
+      "amount": 1000
+    }
+  ]
+}

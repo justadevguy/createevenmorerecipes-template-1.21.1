@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fertigation_manifold"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.fertigation_manifold.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.fertigation_manifold.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fertigation_manifold": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:fertigation_manifold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fertigation_manifold"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/sewage_digester"
+}

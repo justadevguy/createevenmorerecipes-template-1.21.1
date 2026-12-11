@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:algae_oil_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.algae_oil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.algae_oil.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "algae_oil_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:algae_oil_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "algae_oil_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/algae_bioreactor"
+}

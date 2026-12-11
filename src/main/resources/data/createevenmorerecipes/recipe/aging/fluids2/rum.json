@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:aging",
+  "processing_time": 48000,
+  "woods": [
+    "dark_oak"
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethanol",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molasses",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rum",
+      "amount": 1000
+    }
+  ]
+}

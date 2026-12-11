@@ -69,6 +69,9 @@ OWN_NATURAL_SOURCES = {
     MOD + ":raw_rubber",
     MOD + ":kelp_ash",
     MOD + ":sea_salt",
+    # Fluid Expansion II: coffee bush drop, epoxy hardened in world from Epoxy Resin
+    MOD + ":coffee_cherries",
+    MOD + ":epoxy_block",
 }
 
 OWN_NATURAL_FLUIDS = {
@@ -89,8 +92,10 @@ OWN_NATURAL_FLUIDS = {
 }
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.
-NATURAL_PREFIXES = ("incomplete_",)
-NATURAL_SUFFIXES = ("_poured_concrete", "_bucket", "_spawn_egg")
+# whitewashed_/fireproofed_/sealed_: made in world by the Liquid Sprayer (Fluid Expansion II)
+NATURAL_PREFIXES = ("incomplete_", "whitewashed_", "fireproofed_", "sealed_")
+# *_painted_* / *_glossy_tile: coloured in world by the Spray Painter
+NATURAL_SUFFIXES = ("_poured_concrete", "_bucket", "_spawn_egg", "_glossy_tile", "_painted_brick", "_painted_planks", "_painted_plaster", "_painted_tile")
 
 # Known metals/gems/alloys for cross-recipe rank checks (mirrors ore_yields.py).
 METALS = [

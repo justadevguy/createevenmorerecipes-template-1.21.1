@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:chilling",
+  "cold": "cryogenic",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:dry_hydrogen",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:liquid_hydrogen",
+      "amount": 500
+    }
+  ],
+  "processing_time": 300
+}

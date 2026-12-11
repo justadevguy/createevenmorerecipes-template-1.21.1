@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bandage"
+    },
+    {
+      "item": "createevenmorerecipes:bandage"
+    },
+    {
+      "item": "createevenmorerecipes:antidote_vial"
+    },
+    {
+      "item": "createevenmorerecipes:stim_shot"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:healing_salve",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:medkit",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:wort",
+      "amount": 1000
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:yeast_culture",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:beer",
+      "amount": 800
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 100
+    }
+  ],
+  "processing_time": 1800
+}

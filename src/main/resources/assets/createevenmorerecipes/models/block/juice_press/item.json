@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/seed_oil_press/item",
+  "textures": {
+    "casing": "createevenmorerecipes:block/infrastructure/bronze_casing",
+    "frame": "createevenmorerecipes:block/infrastructure/bronze_casing",
+    "vat": "createevenmorerecipes:block/juice_press/vat",
+    "particle": "createevenmorerecipes:block/juice_press/vat",
+    "plate": "createevenmorerecipes:block/bronze_sheet_block"
+  }
+}

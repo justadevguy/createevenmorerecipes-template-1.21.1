@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:osmosis",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mineral_water",
+      "amount": 1000
+    }
+  ]
+}

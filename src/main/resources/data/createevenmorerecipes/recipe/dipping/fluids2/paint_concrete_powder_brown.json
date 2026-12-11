@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:white_concrete_powder"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:brown_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:brown_concrete_powder"
+    }
+  ],
+  "processing_time": 40
+}

@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:saline_solution",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:antidote",
+      "amount": 500
+    }
+  ]
+}

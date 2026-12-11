@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:cast_iron_fluid_pipe"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:hydraulic_line"
+  }
+}

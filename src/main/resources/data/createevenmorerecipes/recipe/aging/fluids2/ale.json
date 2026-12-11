@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:aging",
+  "processing_time": 12000,
+  "woods": [
+    "spruce"
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:beer",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ale",
+      "amount": 1000
+    }
+  ]
+}

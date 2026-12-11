@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:soul_oil_lantern"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.soul_oil_lantern.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.soul_oil_lantern.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "soul_oil_lantern": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:soul_oil_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "soul_oil_lantern"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/soul_still"
+}

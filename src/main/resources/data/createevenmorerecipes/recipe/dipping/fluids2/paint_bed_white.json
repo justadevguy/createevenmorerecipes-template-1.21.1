@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "tag": "minecraft:beds"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:white_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:white_bed"
+    }
+  ],
+  "processing_time": 40
+}

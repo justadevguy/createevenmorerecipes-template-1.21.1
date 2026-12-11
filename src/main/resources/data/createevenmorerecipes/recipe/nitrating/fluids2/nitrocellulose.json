@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:nitrating",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:cellulose_pulp",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitrocellulose",
+      "count": 2
+    }
+  ]
+}

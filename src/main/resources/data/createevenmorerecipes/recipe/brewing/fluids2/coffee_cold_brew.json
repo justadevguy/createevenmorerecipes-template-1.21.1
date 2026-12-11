@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:brewing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:coffee_beans"
+    },
+    {
+      "item": "createevenmorerecipes:coffee_beans"
+    },
+    {
+      "item": "createevenmorerecipes:coffee_beans"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coffee",
+      "amount": 800
+    }
+  ]
+}

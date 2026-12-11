@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "charge": "createevenmorerecipes:block/fluids2/blasting_charge",
+    "fuse": "createevenmorerecipes:block/fluids2/blasting_charge_fuse_lit",
+    "particle": "createevenmorerecipes:block/fluids2/blasting_charge"
+  },
+  "elements": [
+    {
+      "name": "sticks",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#charge"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#charge"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#charge"
+        },
+        "west": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#charge"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#charge"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#charge"
+        }
+      }
+    },
+    {
+      "name": "fuse",
+      "from": [
+        7,
+        8,
+        7
+      ],
+      "to": [
+        9,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#fuse"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#fuse"
+        },
+        "south": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#fuse"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#fuse"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#fuse"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#fuse"
+        }
+      }
+    }
+  ]
+}

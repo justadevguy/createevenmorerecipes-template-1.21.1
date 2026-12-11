@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:medkit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.medkit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.medkit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "medkit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:medkit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "medkit"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

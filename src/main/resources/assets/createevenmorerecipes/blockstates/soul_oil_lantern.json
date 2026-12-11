@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/soul_oil_lantern"
+    },
+    "lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/soul_oil_lantern_lit"
+    }
+  }
+}

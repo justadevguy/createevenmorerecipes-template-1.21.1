@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:carbonating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:soda_syrup",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_dioxide",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:soda_pop",
+      "amount": 750
+    }
+  ]
+}

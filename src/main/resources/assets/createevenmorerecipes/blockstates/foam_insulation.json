@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hardened=false": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_insulation_soft"
+    },
+    "hardened=true": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_insulation"
+    }
+  }
+}

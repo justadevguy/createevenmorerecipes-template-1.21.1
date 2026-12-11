@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:guano"
+    },
+    {
+      "item": "createevenmorerecipes:guano"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:phosphoric_acid",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:gypsum"
+    }
+  ],
+  "processing_time": 200
+}

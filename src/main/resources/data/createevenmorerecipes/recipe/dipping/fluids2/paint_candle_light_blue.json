@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "tag": "minecraft:candles"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:light_blue_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:light_blue_candle"
+    }
+  ],
+  "processing_time": 40
+}

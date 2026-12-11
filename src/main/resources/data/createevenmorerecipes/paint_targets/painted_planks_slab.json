@@ -1,0 +1,34 @@
+{
+  "family": "painted_planks_slab",
+  "base": [
+    "minecraft:oak_slab",
+    "minecraft:spruce_slab",
+    "minecraft:birch_slab",
+    "minecraft:jungle_slab",
+    "minecraft:acacia_slab",
+    "minecraft:dark_oak_slab",
+    "minecraft:mangrove_slab",
+    "minecraft:cherry_slab",
+    "minecraft:bamboo_slab",
+    "minecraft:crimson_slab",
+    "minecraft:warped_slab"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_planks_slab",
+    "orange": "createevenmorerecipes:orange_painted_planks_slab",
+    "magenta": "createevenmorerecipes:magenta_painted_planks_slab",
+    "light_blue": "createevenmorerecipes:light_blue_painted_planks_slab",
+    "yellow": "createevenmorerecipes:yellow_painted_planks_slab",
+    "lime": "createevenmorerecipes:lime_painted_planks_slab",
+    "pink": "createevenmorerecipes:pink_painted_planks_slab",
+    "gray": "createevenmorerecipes:gray_painted_planks_slab",
+    "light_gray": "createevenmorerecipes:light_gray_painted_planks_slab",
+    "cyan": "createevenmorerecipes:cyan_painted_planks_slab",
+    "purple": "createevenmorerecipes:purple_painted_planks_slab",
+    "blue": "createevenmorerecipes:blue_painted_planks_slab",
+    "brown": "createevenmorerecipes:brown_painted_planks_slab",
+    "green": "createevenmorerecipes:green_painted_planks_slab",
+    "red": "createevenmorerecipes:red_painted_planks_slab",
+    "black": "createevenmorerecipes:black_painted_planks_slab"
+  }
+}

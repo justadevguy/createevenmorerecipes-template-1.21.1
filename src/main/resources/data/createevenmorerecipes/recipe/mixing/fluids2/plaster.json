@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:quicklime_slurry",
+      "amount": 500
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "item": "createevenmorerecipes:gypsum"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plaster",
+      "amount": 1000
+    }
+  ]
+}

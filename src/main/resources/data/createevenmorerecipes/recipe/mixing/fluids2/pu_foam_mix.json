@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glycerin",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plasticizer",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:soap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pu_foam_mix",
+      "amount": 500
+    }
+  ]
+}

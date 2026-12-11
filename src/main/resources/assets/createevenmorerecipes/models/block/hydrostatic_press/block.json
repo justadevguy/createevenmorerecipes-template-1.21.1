@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_press/block",
+  "textures": {
+    "4": "createevenmorerecipes:block/hydrostatic_press/side",
+    "particle": "createevenmorerecipes:block/hydrostatic_press/side",
+    "gearbox": "createevenmorerecipes:block/hydrostatic_press/side",
+    "gearbox_top": "createevenmorerecipes:block/hydrostatic_press/side",
+    "mechanical_press_top": "createevenmorerecipes:block/hydrostatic_press/top",
+    "mechanical_press_bottom": "createevenmorerecipes:block/hydrostatic_press/bottom"
+  }
+}

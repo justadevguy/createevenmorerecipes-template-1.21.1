@@ -56,7 +56,12 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
         new Cooling(() -> ExpansionFluids.CHILLED_BRINE.source().get(), ColdLevel.FROZEN,
             () -> ExpansionFluids.BRINE.source().get(), DRAIN),
         new Cooling(() -> ExpansionFluids.LIQUID_NITROGEN.source().get(), ColdLevel.CRYOGENIC,
-            () -> ExpansionFluids.NITROGEN.source().get(), DRAIN * 4));
+            () -> ExpansionFluids.NITROGEN.source().get(), DRAIN * 4),
+        // Fluid Expansion II (X7)
+        new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.ANTIFREEZE.source().get(), ColdLevel.CHILLED,
+            () -> ExpansionFluids.SPENT_COOLANT.source().get(), DRAIN),
+        new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.LIQUID_HELIUM.source().get(), ColdLevel.CRYOGENIC,
+            () -> ExpansionFluids.HELIUM.source().get(), DRAIN * 4));
 
     /** What the plate is doing, for goggles. */
     public enum Status { IDLE, WORKING, OUTPUT_FULL }

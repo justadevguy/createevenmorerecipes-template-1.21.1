@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "createevenmorerecipes:block/hydraulics/line_cast_iron",
+    "band": "createevenmorerecipes:block/cast_iron_sheet_block",
+    "particle": "createevenmorerecipes:block/hydraulics/line_cast_iron"
+  },
+  "elements": [
+    {
+      "name": "collar",
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            12,
+            3,
+            13,
+            13
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            3,
+            3,
+            4,
+            13
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            4
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            3,
+            12,
+            13,
+            13
+          ],
+          "texture": "#band"
+        }
+      }
+    }
+  ]
+}

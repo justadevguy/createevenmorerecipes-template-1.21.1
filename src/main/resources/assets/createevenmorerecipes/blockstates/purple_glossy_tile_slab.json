@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/fluids2/x3/purple_glossy_tile_slab"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/fluids2/x3/purple_glossy_tile_slab_top"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/fluids2/x3/purple_glossy_tile"
+    }
+  }
+}

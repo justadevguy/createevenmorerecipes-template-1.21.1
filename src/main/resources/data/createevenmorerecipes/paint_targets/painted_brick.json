@@ -1,0 +1,25 @@
+{
+  "family": "painted_brick",
+  "base": [
+    "minecraft:bricks",
+    "minecraft:stone_bricks"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_brick",
+    "orange": "createevenmorerecipes:orange_painted_brick",
+    "magenta": "createevenmorerecipes:magenta_painted_brick",
+    "light_blue": "createevenmorerecipes:light_blue_painted_brick",
+    "yellow": "createevenmorerecipes:yellow_painted_brick",
+    "lime": "createevenmorerecipes:lime_painted_brick",
+    "pink": "createevenmorerecipes:pink_painted_brick",
+    "gray": "createevenmorerecipes:gray_painted_brick",
+    "light_gray": "createevenmorerecipes:light_gray_painted_brick",
+    "cyan": "createevenmorerecipes:cyan_painted_brick",
+    "purple": "createevenmorerecipes:purple_painted_brick",
+    "blue": "createevenmorerecipes:blue_painted_brick",
+    "brown": "createevenmorerecipes:brown_painted_brick",
+    "green": "createevenmorerecipes:green_painted_brick",
+    "red": "createevenmorerecipes:red_painted_brick",
+    "black": "createevenmorerecipes:black_painted_brick"
+  }
+}

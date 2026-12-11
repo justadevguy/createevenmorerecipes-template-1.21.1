@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "createevenmorerecipes:coffee_cherries"
+  },
+  "result": {
+    "id": "createevenmorerecipes:coffee_beans"
+  }
+}

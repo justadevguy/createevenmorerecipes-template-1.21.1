@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:fiberglass_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:fiberglass_stairs"
+  }
+}

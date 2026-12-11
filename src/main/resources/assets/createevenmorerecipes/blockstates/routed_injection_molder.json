@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluids2/x2/routed_injection_molder"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluids2/x2/routed_injection_molder",
+      "y": 90
+    }
+  }
+}

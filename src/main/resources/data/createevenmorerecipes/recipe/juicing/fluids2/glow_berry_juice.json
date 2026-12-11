@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glow_berry_juice",
+      "amount": 200
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,24 @@
+{
+  "family": "epoxy_floor",
+  "base": [
+    "createevenmorerecipes:epoxy_floor"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_epoxy_floor",
+    "orange": "createevenmorerecipes:orange_epoxy_floor",
+    "magenta": "createevenmorerecipes:magenta_epoxy_floor",
+    "light_blue": "createevenmorerecipes:light_blue_epoxy_floor",
+    "yellow": "createevenmorerecipes:yellow_epoxy_floor",
+    "lime": "createevenmorerecipes:lime_epoxy_floor",
+    "pink": "createevenmorerecipes:pink_epoxy_floor",
+    "gray": "createevenmorerecipes:gray_epoxy_floor",
+    "light_gray": "createevenmorerecipes:light_gray_epoxy_floor",
+    "cyan": "createevenmorerecipes:cyan_epoxy_floor",
+    "purple": "createevenmorerecipes:purple_epoxy_floor",
+    "blue": "createevenmorerecipes:blue_epoxy_floor",
+    "brown": "createevenmorerecipes:brown_epoxy_floor",
+    "green": "createevenmorerecipes:green_epoxy_floor",
+    "red": "createevenmorerecipes:red_epoxy_floor",
+    "black": "createevenmorerecipes:black_epoxy_floor"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "family": "painted_brick_slab",
+  "base": [
+    "minecraft:brick_slab",
+    "minecraft:stone_brick_slab"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_brick_slab",
+    "orange": "createevenmorerecipes:orange_painted_brick_slab",
+    "magenta": "createevenmorerecipes:magenta_painted_brick_slab",
+    "light_blue": "createevenmorerecipes:light_blue_painted_brick_slab",
+    "yellow": "createevenmorerecipes:yellow_painted_brick_slab",
+    "lime": "createevenmorerecipes:lime_painted_brick_slab",
+    "pink": "createevenmorerecipes:pink_painted_brick_slab",
+    "gray": "createevenmorerecipes:gray_painted_brick_slab",
+    "light_gray": "createevenmorerecipes:light_gray_painted_brick_slab",
+    "cyan": "createevenmorerecipes:cyan_painted_brick_slab",
+    "purple": "createevenmorerecipes:purple_painted_brick_slab",
+    "blue": "createevenmorerecipes:blue_painted_brick_slab",
+    "brown": "createevenmorerecipes:brown_painted_brick_slab",
+    "green": "createevenmorerecipes:green_painted_brick_slab",
+    "red": "createevenmorerecipes:red_painted_brick_slab",
+    "black": "createevenmorerecipes:black_painted_brick_slab"
+  }
+}

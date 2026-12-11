@@ -5,12 +5,15 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
@@ -75,6 +78,23 @@ public class LiquidSprayerBlock extends Block implements IBE<LiquidSprayerBlockE
             }
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    /** A wrench on the back face toggles "bee safe" (Agro Pesticide); any other face rotates as usual. */ // X4
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (context.getClickedFace() == state.getValue(FACING).getOpposite()) {
+            Level level = context.getLevel();
+            if (!level.isClientSide && level.getBlockEntity(context.getClickedPos()) instanceof LiquidSprayerBlockEntity sprayer) {
+                boolean safe = sprayer.toggleBeeSafe();
+                if (context.getPlayer() != null)
+                    context.getPlayer().displayClientMessage(Component.translatable(safe
+                        ? "createevenmorerecipes.fluids.sprayer.bee_safe" : "createevenmorerecipes.fluids.sprayer.bee_unsafe"), true);
+                IWrenchable.playRotateSound(level, context.getClickedPos());
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return IWrenchable.super.onWrenched(state, context);
     }
 
     @Override

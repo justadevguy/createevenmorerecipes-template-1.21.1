@@ -9,6 +9,12 @@
     "createevenmorerecipes:liquid_oxygen",
     "createevenmorerecipes:flowing_liquid_oxygen",
     "createevenmorerecipes:lng",
-    "createevenmorerecipes:flowing_lng"
+    "createevenmorerecipes:flowing_lng",
+    "createevenmorerecipes:liquid_hydrogen",
+    "createevenmorerecipes:flowing_liquid_hydrogen",
+    "createevenmorerecipes:liquid_methane",
+    "createevenmorerecipes:flowing_liquid_methane",
+    "createevenmorerecipes:liquid_helium",
+    "createevenmorerecipes:flowing_liquid_helium"
   ]
 }

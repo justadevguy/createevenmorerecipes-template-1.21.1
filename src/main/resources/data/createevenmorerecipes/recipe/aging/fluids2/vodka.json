@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:aging",
+  "processing_time": 6000,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethanol",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:vodka",
+      "amount": 1000
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "family": "painted_tile_stairs",
+  "base": [
+    "minecraft:polished_andesite_stairs"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_tile_stairs",
+    "orange": "createevenmorerecipes:orange_painted_tile_stairs",
+    "magenta": "createevenmorerecipes:magenta_painted_tile_stairs",
+    "light_blue": "createevenmorerecipes:light_blue_painted_tile_stairs",
+    "yellow": "createevenmorerecipes:yellow_painted_tile_stairs",
+    "lime": "createevenmorerecipes:lime_painted_tile_stairs",
+    "pink": "createevenmorerecipes:pink_painted_tile_stairs",
+    "gray": "createevenmorerecipes:gray_painted_tile_stairs",
+    "light_gray": "createevenmorerecipes:light_gray_painted_tile_stairs",
+    "cyan": "createevenmorerecipes:cyan_painted_tile_stairs",
+    "purple": "createevenmorerecipes:purple_painted_tile_stairs",
+    "blue": "createevenmorerecipes:blue_painted_tile_stairs",
+    "brown": "createevenmorerecipes:brown_painted_tile_stairs",
+    "green": "createevenmorerecipes:green_painted_tile_stairs",
+    "red": "createevenmorerecipes:red_painted_tile_stairs",
+    "black": "createevenmorerecipes:black_painted_tile_stairs"
+  },
+  "sealed": {
+    "white": "createevenmorerecipes:white_glossy_tile_stairs",
+    "orange": "createevenmorerecipes:orange_glossy_tile_stairs",
+    "magenta": "createevenmorerecipes:magenta_glossy_tile_stairs",
+    "light_blue": "createevenmorerecipes:light_blue_glossy_tile_stairs",
+    "yellow": "createevenmorerecipes:yellow_glossy_tile_stairs",
+    "lime": "createevenmorerecipes:lime_glossy_tile_stairs",
+    "pink": "createevenmorerecipes:pink_glossy_tile_stairs",
+    "gray": "createevenmorerecipes:gray_glossy_tile_stairs",
+    "light_gray": "createevenmorerecipes:light_gray_glossy_tile_stairs",
+    "cyan": "createevenmorerecipes:cyan_glossy_tile_stairs",
+    "purple": "createevenmorerecipes:purple_glossy_tile_stairs",
+    "blue": "createevenmorerecipes:blue_glossy_tile_stairs",
+    "brown": "createevenmorerecipes:brown_glossy_tile_stairs",
+    "green": "createevenmorerecipes:green_glossy_tile_stairs",
+    "red": "createevenmorerecipes:red_glossy_tile_stairs",
+    "black": "createevenmorerecipes:black_glossy_tile_stairs"
+  }
+}

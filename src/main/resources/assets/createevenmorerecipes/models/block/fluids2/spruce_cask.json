@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/oak_cask",
+  "textures": {
+    "side": "minecraft:block/spruce_planks",
+    "top": "minecraft:block/stripped_spruce_log_top",
+    "particle": "minecraft:block/spruce_planks"
+  }
+}

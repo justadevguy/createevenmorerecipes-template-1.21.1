@@ -1,0 +1,217 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "minecraft:block/oak_planks",
+    "post": "minecraft:block/stripped_oak_log",
+    "particle": "minecraft:block/oak_planks"
+  },
+  "elements": [
+    {
+      "name": "seat",
+      "from": [
+        3,
+        10,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            6
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            3,
+            3,
+            13,
+            6
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            6
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            3,
+            3,
+            13,
+            6
+          ],
+          "texture": "#post"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "post",
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            9,
+            15
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            7,
+            6,
+            9,
+            15
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            9,
+            15
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            7,
+            6,
+            9,
+            15
+          ],
+          "texture": "#post"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#post"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "foot",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#post"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#post"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#post"
+        }
+      }
+    }
+  ]
+}

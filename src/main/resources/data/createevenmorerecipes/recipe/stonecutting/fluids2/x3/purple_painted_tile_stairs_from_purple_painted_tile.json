@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:purple_painted_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:purple_painted_tile_stairs"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:wood_pulp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cellulose_pulp",
+      "amount": 1000
+    }
+  ]
+}

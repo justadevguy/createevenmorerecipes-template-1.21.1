@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:neon_tube_red"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.neon_tube.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.neon_tube.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "neon_tube_red": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:neon_tube_red"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "neon_tube_red"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

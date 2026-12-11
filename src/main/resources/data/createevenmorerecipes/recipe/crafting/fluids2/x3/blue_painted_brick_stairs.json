@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:blue_painted_brick"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:blue_painted_brick_stairs"
+  }
+}

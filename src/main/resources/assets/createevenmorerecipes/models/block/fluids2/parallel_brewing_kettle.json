@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/brewing_kettle",
+  "textures": {
+    "band": "createevenmorerecipes:block/fluids2/kettle_band_parallel",
+    "rim": "createevenmorerecipes:block/fluids2/kettle_band_parallel",
+    "particle": "createevenmorerecipes:block/fluids2/kettle_band_parallel"
+  }
+}

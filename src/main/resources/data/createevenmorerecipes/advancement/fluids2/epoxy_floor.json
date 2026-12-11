@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:epoxy_floor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.epoxy_floor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.epoxy_floor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "epoxy_floor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:epoxy_floor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "epoxy_floor"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/plaster_wall"
+}

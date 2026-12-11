@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside_alt",
+  "textures": {
+    "pane": "createevenmorerecipes:block/fluids2/x3/krypton_glass",
+    "edge": "createevenmorerecipes:block/fluids2/x3/krypton_glass",
+    "particle": "createevenmorerecipes:block/fluids2/x3/krypton_glass"
+  },
+  "render_type": "minecraft:translucent"
+}

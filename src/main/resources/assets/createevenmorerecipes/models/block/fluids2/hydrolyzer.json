@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/brewing_kettle",
+  "textures": {
+    "body": "createevenmorerecipes:block/fluids2/hydrolyzer_body",
+    "particle": "createevenmorerecipes:block/fluids2/hydrolyzer_body",
+    "inside": "createevenmorerecipes:block/fluids2/hydrolyzer_inside",
+    "rim": "createevenmorerecipes:block/bronze_sheet_block",
+    "band": "createevenmorerecipes:block/bronze_sheet_block"
+  }
+}

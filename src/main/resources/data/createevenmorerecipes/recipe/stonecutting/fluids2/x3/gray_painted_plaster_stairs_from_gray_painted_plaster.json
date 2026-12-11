@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:gray_painted_plaster"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:gray_painted_plaster_stairs"
+  }
+}

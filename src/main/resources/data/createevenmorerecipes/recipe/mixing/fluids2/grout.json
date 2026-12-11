@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cement"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:latex",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grout",
+      "amount": 500
+    }
+  ]
+}

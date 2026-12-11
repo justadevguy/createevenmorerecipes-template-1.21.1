@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fluids2/mending_bath"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fluids2/mending_bath",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fluids2/mending_bath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fluids2/mending_bath",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:mineral_water",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "create:honey",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:antidote",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tonic",
+      "amount": 500
+    }
+  ]
+}
