@@ -189,6 +189,63 @@ def machines(lang):
         pass
 
 
+def furniture(lang):
+    """Weapon Rack (wall plate, four pegs) and Armory Workbench (repair bench): models, blockstates, loot, recipes, lang."""
+    wood, steel = "#wood", "#steel"
+    rack = [box([0, 0, 13], [16, 16, 16], wood, name="plate"),
+            box([0, 7, 12], [16, 9, 13], steel, name="rail_mid"),
+            box([0, 0, 12], [16, 2, 13], steel, name="rail_low"),
+            box([0, 14, 12], [16, 16, 13], steel, name="rail_high")]
+    for x in (3, 11):
+        for y in (4, 11):
+            rack.append(box([x - 1, y - 1, 11], [x + 1, y + 1, 13], steel, name="peg"))
+    write_model("block/weapon_rack", {"parent": "minecraft:block/block",
+                                      "textures": {"wood": "minecraft:block/dark_oak_planks", "steel": f"{MOD}:block/steel_sheet_block",
+                                                   "particle": "minecraft:block/dark_oak_planks"},
+                                      "elements": rack})
+    write_json(ASSETS / "blockstates" / "weapon_rack.json", {"variants": {
+        f"facing={d}": {"model": f"{MOD}:block/weapon_rack", "y": y}
+        for d, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+    bench = [box([0, 0, 0], [3, 10, 3], steel, name="leg"), box([13, 0, 0], [16, 10, 3], steel, name="leg"),
+             box([0, 0, 13], [3, 10, 16], steel, name="leg"), box([13, 0, 13], [16, 10, 16], steel, name="leg"),
+             box([1, 3, 1], [15, 5, 15], steel, name="shelf"),
+             box([0, 10, 0], [16, 14, 16], wood, name="top"),
+             box([2, 14, 2], [6, 15, 14], steel, name="vise_jaw"),
+             box([9, 14, 9], [14, 16, 14], steel, name="anvil_block")]
+    write_model("block/armory_workbench", {"parent": "minecraft:block/block",
+                                           "textures": {"wood": "minecraft:block/dark_oak_planks", "steel": f"{MOD}:block/steel_sheet_block",
+                                                        "particle": f"{MOD}:block/steel_sheet_block"},
+                                           "elements": bench})
+    write_json(ASSETS / "blockstates" / "armory_workbench.json", {"variants": {"": {"model": f"{MOD}:block/armory_workbench"}}})
+    for bid in ("weapon_rack", "armory_workbench"):
+        write_json(ASSETS / "models" / "item" / f"{bid}.json", {"parent": f"{MOD}:block/{bid}"})
+        write_json(DATA / "loot_table" / "blocks" / f"{bid}.json", {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{bid}"}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+            "random_sequence": f"{MOD}:blocks/{bid}"})
+    write_json(DATA / "recipe" / "crafting" / "armory" / "weapon_rack.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SPS", "BBB", "SPS"],
+        "key": {"S": {"tag": "minecraft:planks"}, "P": {"item": f"{MOD}:pistol_grip"},
+                "B": {"tag": f"{MOD}:gated/bolts/steel"}},
+        "result": {"count": 1, "id": f"{MOD}:weapon_rack"}})
+    write_json(DATA / "recipe" / "crafting" / "armory" / "armory_workbench.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PPP", "SHS", "SBS"],
+        "key": {"P": {"tag": "minecraft:planks"}, "S": {"item": f"{MOD}:steel_sheet_block"},
+                "H": {"item": f"{MOD}:rail_segment"}, "B": {"item": f"{MOD}:steel_casing"}},
+        "result": {"count": 1, "id": f"{MOD}:armory_workbench"}})
+    merge_tag(RES / "data" / "minecraft" / "tags" / "block" / "mineable" / "axe.json", [f"{MOD}:weapon_rack"])
+    merge_tag(RES / "data" / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json", [f"{MOD}:armory_workbench"])
+    lang[f"block.{MOD}.weapon_rack"] = "Weapon Rack"
+    lang[f"block.{MOD}.weapon_rack.tooltip.summary"] = "A wall rack for _four_ guns, melee weapons or grenades, shown on the wall."
+    lang[f"block.{MOD}.weapon_rack.tooltip.condition1"] = "When clicked with a weapon"
+    lang[f"block.{MOD}.weapon_rack.tooltip.behaviour1"] = "Hangs it on the rack. An _empty hand_ takes the last one back."
+    lang[f"block.{MOD}.armory_workbench"] = "Armory Workbench"
+    lang[f"block.{MOD}.armory_workbench.tooltip.summary"] = "A repair bench for Armory weapons, Rifling Dies and End Mills."
+    lang[f"block.{MOD}.armory_workbench.tooltip.condition1"] = "When clicked with a worn item, holding its repair material in the _off hand_"
+    lang[f"block.{MOD}.armory_workbench.tooltip.behaviour1"] = "Uses one material to restore _25%%_ of the item's durability."
+
+
 TOOLS = [  # id, name, metal, gated tag, palette ramp, kind tag
     ("steel_rifling_die", "Steel Rifling Die", "steel", "rifling_dies", STEEL, 512),
     ("tool_steel_rifling_die", "Tool-Steel Rifling Die", "tool_steel", "rifling_dies", [(0.0, (20, 26, 40)), (0.5, (80, 94, 120)), (1.0, (160, 178, 205))], 1536),
@@ -528,6 +585,7 @@ def advancements(lang):
 def main():
     lang = load_lang()
     machines(lang)
+    furniture(lang)
     tools(lang)
     parts(lang)
     weapons(lang)

@@ -127,6 +127,7 @@
     "createevenmorerecipes:titanium_carbide_bolt_keg",
     "createevenmorerecipes:titanium_carbide_gear_crate",
     "createevenmorerecipes:titanium_carbide_spring_crate",
-    "createevenmorerecipes:titanium_carbide_wire_spool"
+    "createevenmorerecipes:titanium_carbide_wire_spool",
+    "createevenmorerecipes:weapon_rack"
   ]
 }
