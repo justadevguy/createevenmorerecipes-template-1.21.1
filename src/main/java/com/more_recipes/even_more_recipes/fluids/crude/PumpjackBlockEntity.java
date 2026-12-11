@@ -99,13 +99,16 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
             return;
         }
         boolean mud = well.hasMud();
+        // Fluid Expansion II X5: Fracking Fluid in the Wellhead drains 2x and yields 1.5x (2x with Proppant Slurry).
+        double frackYield = com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.boost(server, well, chunk, INTERVAL);
         double perSecond = baseRate() * deposit.richness() * (rpm / REFERENCE_RPM) * (mud ? WellheadBlockEntity.MUD_BOOST : 1.0)
-            * (deposit.heavy() ? HEAVY_FACTOR : 1.0) * well.rateMultiplier();
+            * (deposit.heavy() ? HEAVY_FACTOR : 1.0) * well.rateMultiplier()
+            * (frackYield > 0 ? com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.DRAIN_FACTOR : 1.0);
         pending += perSecond * INTERVAL / 20.0;
         int whole = (int) pending;
         pending -= whole;
         double got = whole > 0 ? OilDeposits.drain(server, chunk, whole) : 0;
-        carry += got;
+        carry += got * (frackYield > 0 ? frackYield : 1.0);
         int moved = (int) carry;
         if (moved > 0) {
             int fitted = well.pump(oil.copyWithAmount(moved));

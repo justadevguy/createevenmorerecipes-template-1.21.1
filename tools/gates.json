@@ -51,7 +51,9 @@
       "^compressed_(coolant_jacket|cutting_fluid_nozzle|oxygen_lance)$",
       "^(compressed_|parallel_|routed_)?(brewing_kettle|juice_press)$",
       "^carbonator$",
-      "^(nitrator|propellant_mixer)$"
+      "^(nitrator|propellant_mixer)$",
+      "^(compressed_)?soul_still$",
+      "^(mending_bath|charge_loader)$"
     ],
     "_comment": "Targets only. An input counts as gated when it is the mechanism, matches these patterns, or is itself made only by gated recipes (computed)."
   },

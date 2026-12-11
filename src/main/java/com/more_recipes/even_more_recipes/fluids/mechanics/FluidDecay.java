@@ -180,6 +180,7 @@ public final class FluidDecay {
             0.3, 0.01);
         if (FluidHazards.isToxic(fluid))
             poison(level, pos);
+        com.more_recipes.even_more_recipes.fluids2.leak.LeakEffects.apply(level, pos, fluid); // Fluid Expansion II X5
     }
 
     /** Poison I (5 s) for living entities within {@link #TOXIC_RADIUS}, distance measured through Sable. */

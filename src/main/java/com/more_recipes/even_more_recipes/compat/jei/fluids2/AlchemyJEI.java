@@ -3,7 +3,12 @@ package com.more_recipes.even_more_recipes.compat.jei.fluids2;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks;
+import com.more_recipes.even_more_recipes.fluids2.charge.ChargeLoading;
+import com.more_recipes.even_more_recipes.fluids2.charge.Charges;
+import com.more_recipes.even_more_recipes.fluids2.mending.Mending;
 import com.more_recipes.even_more_recipes.fluids2.nitrator.Nitrating;
+import com.more_recipes.even_more_recipes.fluids2.soulstill.SoulStilling;
 import com.more_recipes.even_more_recipes.fluids2.propellant.PropellantMixing;
 import com.more_recipes.even_more_recipes.fluids2.propellant.Propellants;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -27,6 +32,11 @@ public final class AlchemyJEI {
             List.<Supplier<ItemLike>>of(Nitrating.NITRATOR::get)));
         categories.add(BrewingCategory.chem("propellant_mixing", PropellantMixing.PROPELLANT_MIXING, false,
             PropellantMixing.PROPELLANT_MIXER_ITEM.get(), List.<Supplier<ItemLike>>of(PropellantMixing.PROPELLANT_MIXER::get)));
+        categories.add(BrewingCategory.chem("soul_distilling", SoulStilling.SOUL_DISTILLING, true,
+            SoulStilling.SOUL_STILL_ITEM.get(), List.<Supplier<ItemLike>>of(SoulStilling.SOUL_STILL::get,
+                SoulStilling.COMPRESSED_SOUL_STILL::get)));
+        categories.add(BrewingCategory.chem("charge_loading", ChargeLoading.CHARGE_LOADING, false,
+            ChargeLoading.CHARGE_LOADER_ITEM.get(), List.<Supplier<ItemLike>>of(ChargeLoading.CHARGE_LOADER::get)));
     }
 
     public static void register(IRecipeRegistration registration) {
@@ -38,6 +48,13 @@ public final class AlchemyJEI {
         info(registration, Propellants.SMOKE_CANISTER.toStack(), "smoke_canister");
         info(registration, Propellants.FLARE_CARTRIDGE.toStack(), "flare_cartridge");
         info(registration, Propellants.SIGNAL_FLARE_ITEM.toStack(), "signal_flare");
+        info(registration, SoulStilling.SOUL_STILL_ITEM.toStack(), "soul_still");
+        info(registration, SoulStilling.COMPRESSED_SOUL_STILL_ITEM.toStack(), "compressed_soul_still");
+        info(registration, SoulStilling.SOUL_OIL_LANTERN_ITEM.toStack(), "soul_oil_lantern");
+        info(registration, Mending.MENDING_BATH_ITEM.toStack(), "mending_bath");
+        info(registration, ChargeLoading.CHARGE_LOADER_ITEM.toStack(), "charge_loader");
+        info(registration, Charges.BLASTING_CHARGE_ITEM.toStack(), "blasting_charge");
+        info(registration, CrudeWorks.WELLHEAD_MACHINE.stack(), "fracking");
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {}

@@ -3,7 +3,11 @@ package com.more_recipes.even_more_recipes.fluids2.alchemy;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.fluids2.charge.Charges;
+import com.more_recipes.even_more_recipes.fluids2.leak.LeakEffects;
+import com.more_recipes.even_more_recipes.fluids2.mending.Mending;
 import com.more_recipes.even_more_recipes.fluids2.propellant.Propellants;
+import com.more_recipes.even_more_recipes.fluids2.soulstill.SoulStilling;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -19,22 +23,35 @@ public final class Alchemy {
 
     public static void init() {
         Propellants.init();
+        SoulStilling.init();
+        Mending.init();
+        Charges.init();
     }
 
     public static void register(IEventBus modEventBus) {
         Propellants.register(modEventBus);
+        Charges.register(modEventBus);
     }
 
     public static void commonSetup() {
         Propellants.commonSetup();
+        SoulStilling.commonSetup();
+        Charges.commonSetup();
+        LeakEffects.init();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         Propellants.registerCapabilities(event);
+        SoulStilling.registerCapabilities(event);
+        Mending.registerCapabilities(event);
+        Charges.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>(Propellants.tabItems());
+        items.addAll(SoulStilling.tabItems());
+        items.addAll(Mending.tabItems());
+        items.addAll(Charges.tabItems());
         return items;
     }
 }

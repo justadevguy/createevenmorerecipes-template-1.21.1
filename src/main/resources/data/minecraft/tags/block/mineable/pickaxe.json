@@ -1181,6 +1181,12 @@
     "createevenmorerecipes:parallel_brewing_kettle_lane",
     "createevenmorerecipes:routed_brewing_kettle_lane",
     "createevenmorerecipes:nitrator",
-    "createevenmorerecipes:propellant_mixer"
+    "createevenmorerecipes:propellant_mixer",
+    "createevenmorerecipes:soul_still",
+    "createevenmorerecipes:compressed_soul_still",
+    "createevenmorerecipes:charge_loader",
+    "createevenmorerecipes:mending_bath",
+    "createevenmorerecipes:soul_oil_lantern",
+    "createevenmorerecipes:blasting_charge"
   ]
 }

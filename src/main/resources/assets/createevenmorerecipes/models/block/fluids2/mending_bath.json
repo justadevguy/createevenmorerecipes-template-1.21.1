@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/dip_tank/block",
+  "textures": {
+    "casing": "createevenmorerecipes:block/fluids2/mending_bath_casing",
+    "tank": "createevenmorerecipes:block/steel_fluid_tank/fluid_tank",
+    "sheet": "createevenmorerecipes:block/steel_sheet_block",
+    "particle": "createevenmorerecipes:block/fluids2/mending_bath_casing"
+  }
+}
