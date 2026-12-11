@@ -2,6 +2,14 @@ package com.more_recipes.even_more_recipes.tacz.rockets;
 
 import java.util.List;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
@@ -52,7 +60,30 @@ public final class Rockets {
         "mortar_shell",
         "demolition_rocket");
 
+    // --- Real Java projectiles (Stage 3) ---
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+        DeferredRegister.create(Registries.ENTITY_TYPE, CreateEvenMoreRecipes.MODID);
+
+    /** Visual and drop-less item of the cluster bomblet entity (not in the creative tab). */
+    public static final DeferredItem<Item> CLUSTER_BOMBLET =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cluster_bomblet");
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ClusterBombletEntity>> BOMBLET =
+        ENTITY_TYPES.register("cluster_bomblet", () -> EntityType.Builder.<ClusterBombletEntity>of(
+                ClusterBombletEntity::new, MobCategory.MISC)
+            .sized(0.25f, 0.25f)
+            .clientTrackingRange(4)
+            .updateInterval(5)
+            .build("cluster_bomblet"));
+
+    public static final ResourceLocation GUIDED_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "guided_rocket");
+    public static final ResourceLocation CLUSTER_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "cluster_rocket");
+
     private Rockets() {}
+
+    public static void register(IEventBus modEventBus) {
+        ENTITY_TYPES.register(modEventBus);
+    }
 
     public static void init() {}
 

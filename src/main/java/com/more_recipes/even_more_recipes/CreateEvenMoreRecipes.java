@@ -623,6 +623,7 @@ public class CreateEvenMoreRecipes {
         Armory.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
+        com.more_recipes.even_more_recipes.tacz.rockets.Rockets.register(modEventBus);
         com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.init();
         com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.register(modEventBus);
         // Redstone Synthesis update: items, fluids and recipe types (on the Workshop's registers)

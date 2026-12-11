@@ -88,6 +88,26 @@ def draw_part(dst: Path, pid: str) -> None:
     img.save(dst)
 
 
+def bomblet(lang: dict) -> None:
+    """The cluster bomblet's visual item (an entity's thrown-item model; not in the creative tab)."""
+    dst = ASSETS / "textures" / "item" / "cluster_bomblet.png"
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rm, rd, rh = PALETTES["red_alloy"]
+    sm, sd, sh = PALETTES["steel"]
+    d.ellipse([5, 5, 10, 10], fill=sm, outline=sd)
+    d.point((6, 6), fill=sh)
+    d.rectangle([7, 3, 8, 4], fill=rm)
+    d.point((7, 2), fill=rh)
+    img.save(dst)
+    write_json(ASSETS / "models" / "item" / "cluster_bomblet.json", {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": f"{MOD}:item/cluster_bomblet"},
+    })
+    lang[f"item.{MOD}.cluster_bomblet"] = "Cluster Bomblet"
+    lang[f"entity.{MOD}.cluster_bomblet"] = "Cluster Bomblet"
+
+
 def gated(tag: str) -> dict:
     return {"tag": f"{MOD}:gated/{tag}"}
 
@@ -352,6 +372,7 @@ def launchers(lang: dict) -> None:
 def main() -> None:
     lang: dict[str, str] = json.loads(LANG_PATH.read_text())
     parts(lang)
+    bomblet(lang)
     launchers(lang)
     LANG_PATH.write_text(json.dumps(lang, indent=2) + "\n")
 

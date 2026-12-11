@@ -10128,5 +10128,7 @@
   "createevenmorerecipes.ammo.demolition_rocket.name": "Demolition Rocket",
   "createevenmorerecipes.ammo.demolition_rocket.desc": "Breaching rocket with a block-destroying blast.",
   "createevenmorerecipes.gun.demolition_launcher.name": "Demolition Launcher",
-  "createevenmorerecipes.gun.demolition_launcher.desc": "Fires demolition rockets that blast craters in terrain. One of only two launchers that destroy blocks."
+  "createevenmorerecipes.gun.demolition_launcher.desc": "Fires demolition rockets that blast craters in terrain. One of only two launchers that destroy blocks.",
+  "item.createevenmorerecipes.cluster_bomblet": "Cluster Bomblet",
+  "entity.createevenmorerecipes.cluster_bomblet": "Cluster Bomblet"
 }
