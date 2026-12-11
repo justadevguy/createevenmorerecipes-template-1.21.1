@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "B": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pressure_cooker_boiler"
+  }
+}

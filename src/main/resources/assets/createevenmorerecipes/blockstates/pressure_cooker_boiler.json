@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/pressure_cooker_boiler"
+    }
+  }
+}

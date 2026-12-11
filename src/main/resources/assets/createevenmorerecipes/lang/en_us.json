@@ -10371,5 +10371,18 @@
   "createevenmorerecipes.tooltip.cupola_furnace.needs_heat": "Needs %s heat below",
   "createevenmorerecipes.tooltip.cupola_furnace.stalled": "Output tank full",
   "createevenmorerecipes.recipe.cupola_melting": "Cupola Melting",
-  "createevenmorerecipes.recipe.rolling": "Rolling"
+  "createevenmorerecipes.recipe.rolling": "Rolling",
+  "block.createevenmorerecipes.cast_iron_trip_hammer": "Cast Iron Trip Hammer",
+  "block.createevenmorerecipes.slag_granulator": "Slag Granulator",
+  "block.createevenmorerecipes.slag_sand": "Slag Sand",
+  "block.createevenmorerecipes.slag_insulation": "Slag Insulation",
+  "block.createevenmorerecipes.pressure_cooker_boiler": "Pressure Cooker Boiler",
+  "block.createevenmorerecipes.dutch_oven": "Dutch Oven",
+  "block.createevenmorerecipes.cast_iron_griddle": "Cast Iron Griddle",
+  "block.createevenmorerecipes.cast_iron_kettle": "Cast Iron Kettle",
+  "block.createevenmorerecipes.salvage_bench": "Salvage Bench",
+  "block.createevenmorerecipes.fluid_depot": "Fluid Depot",
+  "item.createevenmorerecipes.cast_iron_stew": "Cast Iron Stew",
+  "item.createevenmorerecipes.griddled_steak": "Griddled Steak",
+  "item.createevenmorerecipes.spiced_tea": "Spiced Tea"
 }
