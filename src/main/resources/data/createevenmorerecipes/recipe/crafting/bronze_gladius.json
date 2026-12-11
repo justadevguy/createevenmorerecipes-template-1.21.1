@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    " B ",
+    " R "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/wrought_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_gladius",
+    "count": 1
+  }
+}

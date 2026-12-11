@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/blazesteel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "muzzle",
+    "id": "createevenmorerecipes:blazesteel_flash_hider"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.tool_steel_bullpup.name",
+  "display": "createevenmorerecipes:tool_steel_bullpup_display",
+  "data": "createevenmorerecipes:tool_steel_bullpup_data",
+  "tooltip": "createevenmorerecipes.gun.tool_steel_bullpup.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 138
+}

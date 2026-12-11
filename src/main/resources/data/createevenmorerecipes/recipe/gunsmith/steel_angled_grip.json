@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/steel"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "grip",
+    "id": "createevenmorerecipes:steel_angled_grip"
+  }
+}

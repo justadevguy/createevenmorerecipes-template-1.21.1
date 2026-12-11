@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  T",
+    " T ",
+    "MR "
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium_carbide"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_rapier",
+    "count": 1
+  }
+}

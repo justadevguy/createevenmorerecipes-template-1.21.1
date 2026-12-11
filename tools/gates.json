@@ -51,6 +51,7 @@
       "^compressed_(coolant_jacket|cutting_fluid_nozzle|oxygen_lance)$",
       "^(compressed_)?(induction_heater|alloy_hearth|tempering_bath)$",
       "^rocket_mechanism$",
+      "^compressed_mechanical_gunsmith$",
       "^(compressed_|parallel_|routed_)?(brewing_kettle|juice_press)$",
       "^carbonator$",
       "^(compressed_|parallel_|routed_)?sewage_digester$",

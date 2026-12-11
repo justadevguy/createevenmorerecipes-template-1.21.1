@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/tool_steel"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/springs/spring_steel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "extended_mag",
+    "id": "createevenmorerecipes:tool_steel_drum_mag"
+  }
+}

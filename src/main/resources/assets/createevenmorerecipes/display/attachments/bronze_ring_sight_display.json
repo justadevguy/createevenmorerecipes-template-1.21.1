@@ -1,0 +1,19 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/bronze_ring_sight",
+  "model": "tacz:attachment/sight_t1_geo",
+  "texture": "createevenmorerecipes:attachment/uv/bronze_ring_sight",
+  "lod": {
+    "model": "tacz:attachment/lod/sight_t1",
+    "texture": "tacz:attachment/lod/sight_t1"
+  },
+  "zoom": [
+    1.5
+  ],
+  "scope": false,
+  "sight": true,
+  "fov": 35.0,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_c",
+    "uninstall": "tacz:attachments/scope_general_c"
+  }
+}

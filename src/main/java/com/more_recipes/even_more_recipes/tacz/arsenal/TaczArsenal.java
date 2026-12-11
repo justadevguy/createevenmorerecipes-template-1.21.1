@@ -113,6 +113,8 @@ public final class TaczArsenal {
             case EMP -> RED_ALLOY_EMP_GRENADE.get();
             case STICKY -> STICKY_STEEL_GRENADE.get();
             case DEMOLITION -> HARDENED_DEMOLITION_CHARGE.get();
+            case MOLOTOV, PIPE_BOMB, FROST, ACID, FLARE, THROWING_KNIFE, CALTROPS ->
+                com.more_recipes.even_more_recipes.tacz.frontline.Frontline.grenade(kind);
             default -> com.more_recipes.even_more_recipes.tacz.armory.Armory.grenade(kind);
         };
     }

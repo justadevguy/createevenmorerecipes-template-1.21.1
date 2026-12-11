@@ -1,0 +1,9 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/steel_angled_grip",
+  "model": "tacz:attachment/grip_magpul_afg_2_geo",
+  "texture": "createevenmorerecipes:attachment/uv/steel_angled_grip",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

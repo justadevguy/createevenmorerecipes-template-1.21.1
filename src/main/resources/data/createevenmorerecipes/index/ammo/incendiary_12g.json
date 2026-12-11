@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.incendiary_12g.name",
+  "display": "createevenmorerecipes:incendiary_12g_display",
+  "stack_size": 36,
+  "tooltip": "createevenmorerecipes.ammo.incendiary_12g.desc",
+  "sort": 102
+}

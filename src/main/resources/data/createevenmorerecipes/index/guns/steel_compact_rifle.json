@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_compact_rifle.name",
+  "display": "createevenmorerecipes:steel_compact_rifle_display",
+  "data": "createevenmorerecipes:steel_compact_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.steel_compact_rifle.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 125
+}

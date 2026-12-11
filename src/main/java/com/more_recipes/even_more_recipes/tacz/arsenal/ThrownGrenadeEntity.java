@@ -84,7 +84,7 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
         super.tick();
         if (level().isClientSide) {
             level().addParticle(ParticleTypes.SMOKE, getX(), getY() + 0.15, getZ(), 0, 0.02, 0);
-            if (getKind() == GrenadeKind.THERMITE) {
+            if (getKind() == GrenadeKind.THERMITE || getKind() == GrenadeKind.MOLOTOV) {
                 level().addParticle(ParticleTypes.FLAME, getX(), getY() + 0.15, getZ(), 0, 0.03, 0);
             }
             return;
@@ -101,7 +101,12 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
         if (level().isClientSide)
             return;
         Entity hit = result.getEntity();
-        hit.hurt(damageSources().thrown(this, getOwner()), 1.0f);
+        GrenadeKind hitKind = getKind();
+        hit.hurt(damageSources().thrown(this, getOwner()), hitKind == GrenadeKind.THROWING_KNIFE ? 7.0f : 1.0f);
+        if (hitKind.impact()) {
+            fuse = 1;
+            return;
+        }
         if (getKind().sticks()) {
             stuck = true;
             stuckEntityId = hit.getId();
@@ -118,6 +123,10 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
     protected void onHitBlock(BlockHitResult result) {
         if (level().isClientSide)
             return;
+        if (getKind().impact()) {
+            fuse = 1;
+            return;
+        }
         if (getKind().sticks()) {
             stuck = true;
             setNoGravity(true);
@@ -255,6 +264,66 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
                 if (victim != null)
                     victim.hurt(damageSources().magic(), 30.0f);
                 server.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y + 0.3, pos.z, 3, 0.2, 0.2, 0.2, 0);
+            }
+            case MOLOTOV -> {
+                server.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(2.5))) {
+                    e.igniteForSeconds(6);
+                    e.hurt(damageSources().onFire(), 4.0f);
+                }
+                BlockPos center = blockPosition();
+                for (BlockPos p : BlockPos.betweenClosed(center.offset(-2, -1, -2), center.offset(2, 1, 2))) {
+                    if (p.distSqr(center) <= 6 && server.isEmptyBlock(p) && BaseFireBlock.canBePlacedAt(server, p, Direction.UP)
+                        && server.random.nextFloat() < 0.7f)
+                        server.setBlockAndUpdate(p, BaseFireBlock.getState(server, p));
+                }
+                server.sendParticles(ParticleTypes.FLAME, pos.x, pos.y + 0.3, pos.z, 50, 1.4, 0.6, 1.4, 0.08);
+            }
+            case PIPE_BOMB -> {
+                server.explode(this, pos.x, pos.y, pos.z, 2.2f, Level.ExplosionInteraction.TNT);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(4.0))) {
+                    double dist = e.position().distanceTo(pos);
+                    if (dist <= 4.0)
+                        e.hurt(damageSources().explosion(this, getOwner()), (float) (8.0 * (1.0 - dist / 4.0)));
+                }
+                server.sendParticles(ParticleTypes.CRIT, pos.x, pos.y + 0.3, pos.z, 25, 1.0, 0.6, 1.0, 0.3);
+            }
+            case FROST -> {
+                cloud(server, pos, 4.0f, 400, ParticleTypes.SNOWFLAKE,
+                    new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 3), new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 1));
+                server.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0f, 1.6f);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(4.5))) {
+                    e.clearFire();
+                    e.setTicksFrozen(260);
+                }
+                server.sendParticles(ParticleTypes.SNOWFLAKE, pos.x, pos.y + 0.4, pos.z, 40, 1.5, 0.6, 1.5, 0.05);
+            }
+            case ACID -> {
+                cloud(server, pos, 3.5f, 300, ParticleTypes.ITEM_SLIME,
+                    new MobEffectInstance(MobEffects.POISON, 80, 1), new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+                server.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0f, 0.5f);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(3.5))) {
+                    e.hurt(damageSources().magic(), 5.0f);
+                    e.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+                    if (e.getArmorValue() > 0)
+                        e.hurt(damageSources().magic(), 3.0f);
+                }
+                server.sendParticles(ParticleTypes.ITEM_SLIME, pos.x, pos.y + 0.3, pos.z, 40, 1.3, 0.5, 1.3, 0.05);
+            }
+            case FLARE -> {
+                cloud(server, pos, 9.0f, 900, ParticleTypes.FIREWORK, new MobEffectInstance(MobEffects.GLOWING, 120, 0));
+                server.playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.2f, 1.0f);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(9.0)))
+                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 600, 0));
+                server.sendParticles(ParticleTypes.FIREWORK, pos.x, pos.y + 0.5, pos.z, 40, 0.6, 0.8, 0.6, 0.15);
+            }
+            case THROWING_KNIFE -> {
+                server.sendParticles(ParticleTypes.CRIT, pos.x, pos.y + 0.1, pos.z, 8, 0.2, 0.2, 0.2, 0.15);
+            }
+            case CALTROPS -> {
+                cloud(server, pos, 3.0f, 1200, ParticleTypes.CRIT,
+                    new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), new MobEffectInstance(MobEffects.WEAKNESS, 40, 0));
+                server.playSound(null, blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.0f, 1.2f);
             }
             case CONCUSSION -> {
                 server.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.6f, 0.7f);

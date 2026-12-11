@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.red_alloy_burst_carbine.name",
+  "display": "createevenmorerecipes:red_alloy_burst_carbine_display",
+  "data": "createevenmorerecipes:red_alloy_burst_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.red_alloy_burst_carbine.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 145
+}

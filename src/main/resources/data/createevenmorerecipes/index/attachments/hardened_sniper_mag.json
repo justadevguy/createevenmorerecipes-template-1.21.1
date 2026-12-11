@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.hardened_sniper_mag.name",
+  "display": "createevenmorerecipes:hardened_sniper_mag_display",
+  "data": "createevenmorerecipes:hardened_sniper_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.hardened_sniper_mag.desc",
+  "type": "extended_mag",
+  "sort": 111
+}

@@ -12,6 +12,8 @@ RES = ROOT / "src" / "main" / "resources"
 ASSETS = RES / "assets" / "createevenmorerecipes"
 DATA = RES / "data" / "createevenmorerecipes"
 TACZ_PACK = ROOT / "run" / "tacz" / "tacz_default_gun"
+if not TACZ_PACK.exists():  # a git worktree (.worktrees/<name>) uses the main checkout's git-ignored run/ directory
+    TACZ_PACK = ROOT.parent.parent / "run" / "tacz" / "tacz_default_gun"
 
 PALETTES = {
     "bronze": ((196, 132, 66), (138, 86, 36), (235, 178, 108)),

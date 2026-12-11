@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_heavy_sidearm.name",
+  "display": "createevenmorerecipes:bronze_heavy_sidearm_display",
+  "data": "createevenmorerecipes:bronze_heavy_sidearm_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_heavy_sidearm.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 117
+}

@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/steel_compensator",
+  "model": "tacz:attachment/muzzle_compensator_trident_geo",
+  "texture": "createevenmorerecipes:attachment/uv/steel_compensator",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  },
+  "muzzle_flash_offset": 2.7
+}

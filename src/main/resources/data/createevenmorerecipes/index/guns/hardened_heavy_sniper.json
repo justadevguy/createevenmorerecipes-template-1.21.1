@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.hardened_heavy_sniper.name",
+  "display": "createevenmorerecipes:hardened_heavy_sniper_display",
+  "data": "createevenmorerecipes:hardened_heavy_sniper_data",
+  "tooltip": "createevenmorerecipes.gun.hardened_heavy_sniper.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 141
+}

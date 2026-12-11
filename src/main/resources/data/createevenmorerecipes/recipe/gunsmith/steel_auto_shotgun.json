@@ -1,0 +1,46 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:machined_steel_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:thermal_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:trigger_group"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:smoothbore_barrel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:wooden_handguard"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "shotgun",
+    "id": "createevenmorerecipes:steel_auto_shotgun"
+  }
+}

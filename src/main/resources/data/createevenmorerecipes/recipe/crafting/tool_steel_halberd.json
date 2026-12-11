@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTM",
+    " R ",
+    " R "
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:tool_steel_halberd",
+    "count": 1
+  }
+}

@@ -26,5 +26,8 @@
   "tacz:scope_amg_10",
   "tacz:scope_reap_ir",
   "tacz:scope_xl50",
-  "createevenmorerecipes:ground_scope"
+  "createevenmorerecipes:ground_scope",
+  "createevenmorerecipes:steel_acog_scope",
+  "createevenmorerecipes:tool_steel_dmr_scope",
+  "createevenmorerecipes:titanium_long_range_scope"
 ]

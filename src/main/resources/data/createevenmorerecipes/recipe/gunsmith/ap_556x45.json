@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_cartridge_pack"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/tool_steel"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "ifp_rifle_cartridges",
+    "id": "createevenmorerecipes:ap_556x45",
+    "count": 45
+  }
+}

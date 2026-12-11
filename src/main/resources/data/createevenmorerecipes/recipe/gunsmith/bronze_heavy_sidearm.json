@@ -1,0 +1,40 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:stamped_bronze_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:clockwork_trigger_assembly"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/bronze"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/bushings/bronze"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/wrought_iron"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "pistol",
+    "id": "createevenmorerecipes:bronze_heavy_sidearm"
+  }
+}

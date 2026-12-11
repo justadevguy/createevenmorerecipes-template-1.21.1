@@ -166,6 +166,7 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(Thermal.THERMAL_FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), PackagerDriveRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
+        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
@@ -217,6 +218,10 @@ public class CreateEvenMoreRecipesClient {
                 .skipVanillaRender(be -> true)
                 .apply();
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get())
+                .factory(BottomShaftRenderer.visual())
+                .skipVanillaRender(be -> true)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH_BE.get())
                 .factory(BottomShaftRenderer.visual())
                 .skipVanillaRender(be -> true)
                 .apply();

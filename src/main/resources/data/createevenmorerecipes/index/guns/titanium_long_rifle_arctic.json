@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.titanium_long_rifle_arctic.name",
+  "display": "createevenmorerecipes:titanium_long_rifle_arctic_display",
+  "data": "createevenmorerecipes:titanium_long_rifle_arctic_data",
+  "tooltip": "createevenmorerecipes.gun.titanium_long_rifle_arctic.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 210
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "R"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/wrought_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:throwing_knife",
+    "count": 4
+  }
+}

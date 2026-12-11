@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_peasant_rifle.name",
+  "display": "createevenmorerecipes:bronze_peasant_rifle_display",
+  "data": "createevenmorerecipes:bronze_peasant_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_peasant_rifle.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 110
+}

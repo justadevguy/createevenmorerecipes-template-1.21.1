@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:molotov_cocktail"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_frontline.throwables.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_frontline.throwables.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:molotov_cocktail",
+              "createevenmorerecipes:pipe_bomb",
+              "createevenmorerecipes:frost_grenade",
+              "createevenmorerecipes:acid_grenade",
+              "createevenmorerecipes:flare_grenade",
+              "createevenmorerecipes:throwing_knife",
+              "createevenmorerecipes:caltrop_pouch"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:tacz_frontline/root"
+}

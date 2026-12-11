@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWM",
+    " R ",
+    " R "
+  ],
+  "key": {
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:red_alloy_shock_baton",
+    "count": 1
+  }
+}

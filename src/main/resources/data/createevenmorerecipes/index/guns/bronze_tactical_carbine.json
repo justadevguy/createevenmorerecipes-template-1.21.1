@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_tactical_carbine.name",
+  "display": "createevenmorerecipes:bronze_tactical_carbine_display",
+  "data": "createevenmorerecipes:bronze_tactical_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_tactical_carbine.desc",
+  "type": "dmr",
+  "item_type": "modern_kinetic",
+  "sort": 111
+}

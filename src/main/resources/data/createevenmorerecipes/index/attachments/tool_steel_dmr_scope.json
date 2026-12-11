@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.tool_steel_dmr_scope.name",
+  "display": "createevenmorerecipes:tool_steel_dmr_scope_display",
+  "data": "createevenmorerecipes:tool_steel_dmr_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.tool_steel_dmr_scope.desc",
+  "type": "scope",
+  "sort": 103
+}

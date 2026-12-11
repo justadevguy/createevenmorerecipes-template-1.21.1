@@ -1,0 +1,199 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blazesteel_thermal_lance"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_frontline.collector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_frontline.collector.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_bronze_gladius": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_gladius"
+            ]
+          }
+        ]
+      }
+    },
+    "has_brass_knuckles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:brass_knuckles"
+            ]
+          }
+        ]
+      }
+    },
+    "has_wrought_iron_tomahawk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:wrought_iron_tomahawk"
+            ]
+          }
+        ]
+      }
+    },
+    "has_cast_iron_sledge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:cast_iron_sledge"
+            ]
+          }
+        ]
+      }
+    },
+    "has_tool_steel_halberd": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tool_steel_halberd"
+            ]
+          }
+        ]
+      }
+    },
+    "has_red_alloy_shock_baton": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:red_alloy_shock_baton"
+            ]
+          }
+        ]
+      }
+    },
+    "has_blazesteel_thermal_lance": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:blazesteel_thermal_lance"
+            ]
+          }
+        ]
+      }
+    },
+    "has_titanium_rapier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:titanium_rapier"
+            ]
+          }
+        ]
+      }
+    },
+    "has_molotov_cocktail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:molotov_cocktail"
+            ]
+          }
+        ]
+      }
+    },
+    "has_pipe_bomb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:pipe_bomb"
+            ]
+          }
+        ]
+      }
+    },
+    "has_frost_grenade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:frost_grenade"
+            ]
+          }
+        ]
+      }
+    },
+    "has_acid_grenade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:acid_grenade"
+            ]
+          }
+        ]
+      }
+    },
+    "has_flare_grenade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:flare_grenade"
+            ]
+          }
+        ]
+      }
+    },
+    "has_throwing_knife": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:throwing_knife"
+            ]
+          }
+        ]
+      }
+    },
+    "has_caltrop_pouch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:caltrop_pouch"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:tacz_frontline/root"
+}

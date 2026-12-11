@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_vortex_smg.name",
+  "display": "createevenmorerecipes:steel_vortex_smg_display",
+  "data": "createevenmorerecipes:steel_vortex_smg_data",
+  "tooltip": "createevenmorerecipes.gun.steel_vortex_smg.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 121
+}

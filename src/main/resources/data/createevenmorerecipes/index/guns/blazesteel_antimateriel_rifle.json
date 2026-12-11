@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.blazesteel_antimateriel_rifle.name",
+  "display": "createevenmorerecipes:blazesteel_antimateriel_rifle_display",
+  "data": "createevenmorerecipes:blazesteel_antimateriel_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.blazesteel_antimateriel_rifle.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 140
+}

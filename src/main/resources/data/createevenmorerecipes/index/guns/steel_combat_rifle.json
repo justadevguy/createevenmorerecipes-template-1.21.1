@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_combat_rifle.name",
+  "display": "createevenmorerecipes:steel_combat_rifle_display",
+  "data": "createevenmorerecipes:steel_combat_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.steel_combat_rifle.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 126
+}

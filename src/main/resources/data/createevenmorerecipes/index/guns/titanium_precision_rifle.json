@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.titanium_precision_rifle.name",
+  "display": "createevenmorerecipes:titanium_precision_rifle_display",
+  "data": "createevenmorerecipes:titanium_precision_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.titanium_precision_rifle.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 143
+}

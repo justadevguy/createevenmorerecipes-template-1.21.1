@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_rapier"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_frontline.melee.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_frontline.melee.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_gladius",
+              "createevenmorerecipes:brass_knuckles",
+              "createevenmorerecipes:wrought_iron_tomahawk",
+              "createevenmorerecipes:cast_iron_sledge",
+              "createevenmorerecipes:tool_steel_halberd",
+              "createevenmorerecipes:red_alloy_shock_baton",
+              "createevenmorerecipes:blazesteel_thermal_lance",
+              "createevenmorerecipes:titanium_rapier"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:tacz_frontline/root"
+}

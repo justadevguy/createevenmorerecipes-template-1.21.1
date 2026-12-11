@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.ap_556x45.name",
+  "display": "createevenmorerecipes:ap_556x45_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.ap_556x45.desc",
+  "sort": 103
+}

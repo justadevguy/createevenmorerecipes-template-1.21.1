@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_long_range_scope.name",
+  "display": "createevenmorerecipes:titanium_long_range_scope_display",
+  "data": "createevenmorerecipes:titanium_long_range_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_long_range_scope.desc",
+  "type": "scope",
+  "sort": 104
+}

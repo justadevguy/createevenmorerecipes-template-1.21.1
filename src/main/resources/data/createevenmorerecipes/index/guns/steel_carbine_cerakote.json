@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_carbine_cerakote.name",
+  "display": "createevenmorerecipes:steel_carbine_cerakote_display",
+  "data": "createevenmorerecipes:steel_carbine_cerakote_data",
+  "tooltip": "createevenmorerecipes.gun.steel_carbine_cerakote.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 201
+}

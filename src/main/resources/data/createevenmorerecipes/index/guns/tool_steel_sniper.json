@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.tool_steel_sniper.name",
+  "display": "createevenmorerecipes:tool_steel_sniper_display",
+  "data": "createevenmorerecipes:tool_steel_sniper_data",
+  "tooltip": "createevenmorerecipes.gun.tool_steel_sniper.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 131
+}

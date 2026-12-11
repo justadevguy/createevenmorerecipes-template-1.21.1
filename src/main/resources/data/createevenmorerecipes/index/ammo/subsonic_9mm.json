@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.subsonic_9mm.name",
+  "display": "createevenmorerecipes:subsonic_9mm_display",
+  "stack_size": 60,
+  "tooltip": "createevenmorerecipes.ammo.subsonic_9mm.desc",
+  "sort": 101
+}
