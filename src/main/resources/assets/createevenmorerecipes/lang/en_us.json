@@ -10330,5 +10330,19 @@
   "createevenmorerecipes.info.fluids2.steel_hydraulic_motor": "A Steel Motor: up to 256 RPM at 92%% base efficiency, ratio 1/2, 1 or 2.",
   "createevenmorerecipes.info.fluids2.hydraulic_accumulator": "Holds 1000 mB of Hydraulic Fluid. When the Units stop, each Accumulator with at least 100 mB spends 100 mB to keep the Motors turning for 5 seconds while they slow down. Up to 4 count per network.",
   "createevenmorerecipes.info.fluids2.hydrostatic_press": "Presses at 3 times the Mechanical Press speed, driven by a line instead of a shaft (20 SU per RPM of network power while it works). Runs Pressing and basin Packing recipes.",
-  "createevenmorerecipes.info.fluids2.compressed_hydrostatic_press": "A Compressed Hydrostatic Press: 6 times the Mechanical Press speed, up to 512 RPM equivalent."
+  "createevenmorerecipes.info.fluids2.compressed_hydrostatic_press": "A Compressed Hydrostatic Press: 6 times the Mechanical Press speed, up to 512 RPM equivalent.",
+  "createevenmorerecipes.display_source.hydraulic_power_unit": "Hydraulic Power Unit",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.mode": "Show",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.mode.efficiency": "Base efficiency",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.mode.fluid": "Fluid in the tank",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.mode.network": "Network size",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.mode.state": "State",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.efficiency": "%s%% efficiency",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.fluid": "%1$s / %2$s mB",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.network": "%1$s / %2$s blocks",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.state.driving": "Driving",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.state.no_fluid": "No fluid",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.state.no_line": "No line",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.state.oversize": "Network too big",
+  "createevenmorerecipes.display_source.hydraulic_power_unit.state.stalled": "Stalled"
 }

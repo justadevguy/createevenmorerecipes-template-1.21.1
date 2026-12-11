@@ -92,12 +92,21 @@ public final class Hydraulics {
     /** Loading the class registers everything above. */
     public static void init() {}
 
+    public static final net.neoforged.neoforge.registries.DeferredRegister<com.simibubi.create.api.behaviour.display.DisplaySource> DISPLAY_SOURCES =
+        net.neoforged.neoforge.registries.DeferredRegister.create(com.simibubi.create.api.registry.CreateRegistries.DISPLAY_SOURCE,
+            com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.MODID);
+    public static final DeferredHolder<com.simibubi.create.api.behaviour.display.DisplaySource, PowerUnitDisplaySource> POWER_UNIT_SOURCE =
+        DISPLAY_SOURCES.register("hydraulic_power_unit", PowerUnitDisplaySource::new);
+
     public static void register(IEventBus modEventBus) {
+        DISPLAY_SOURCES.register(modEventBus);
         HydraulicNetworks.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: the stress numbers Create's tooltips and the stressometer read. */
     public static void commonSetup() {
+        com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(POWER_UNIT.get(), POWER_UNIT_SOURCE.get());
+        com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(STEEL_POWER_UNIT.get(), POWER_UNIT_SOURCE.get());
         for (DeferredBlock<PowerUnitBlock> unit : List.of(POWER_UNIT, STEEL_POWER_UNIT)) {
             double impact = unit.get().tier().unitImpact;
             BlockStressValues.IMPACTS.register(unit.get(), () -> impact);

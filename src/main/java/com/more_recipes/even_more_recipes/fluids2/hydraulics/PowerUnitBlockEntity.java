@@ -67,6 +67,18 @@ public class PowerUnitBlockEntity extends KineticBlockEntity {
     }
 
     /** Whether the unit pumped on its last tick. Read by {@link HydraulicNetwork#update}. */
+    public State state() {
+        return state;
+    }
+
+    public int networkSize() {
+        return netSize;
+    }
+
+    public int networkMax() {
+        return netMax;
+    }
+
     public boolean isDriving() {
         return driving;
     }

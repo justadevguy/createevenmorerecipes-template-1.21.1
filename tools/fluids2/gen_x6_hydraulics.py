@@ -394,6 +394,19 @@ def lang_entries():
         "while it works). Runs Pressing and basin Packing recipes.")
     L[info + "compressed_hydrostatic_press"] = (
         "A Compressed Hydrostatic Press: 6 times the Mechanical Press speed, up to 512 RPM equivalent.")
+    ds = "createevenmorerecipes.display_source.hydraulic_power_unit"
+    L[ds] = "Hydraulic Power Unit"
+    L[ds + ".mode"] = "Show"
+    L[ds + ".mode.efficiency"] = "Base efficiency"
+    L[ds + ".mode.fluid"] = "Fluid in the tank"
+    L[ds + ".mode.network"] = "Network size"
+    L[ds + ".mode.state"] = "State"
+    L[ds + ".efficiency"] = "%s%% efficiency"
+    L[ds + ".fluid"] = "%1$s / %2$s mB"
+    L[ds + ".network"] = "%1$s / %2$s blocks"
+    for st, text in (("driving", "Driving"), ("no_fluid", "No fluid"), ("no_line", "No line"), ("oversize", "Network too big"),
+                     ("stalled", "Stalled")):
+        L[ds + ".state." + st] = text
     return L
 
 
