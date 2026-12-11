@@ -36,6 +36,8 @@ NO_ITEM_SUFFIXES = ("_encased_fluid_pipe", "_glass_fluid_pipe")
 LANES = (
     "parallel_coil_winder_lane",
     "routed_coil_winder_lane",
+    "parallel_injection_molder_lane",
+    "routed_injection_molder_lane",
     "parallel_amalgamator_lane",
     "routed_amalgamator_lane",
     "parallel_charge_infuser_lane",
