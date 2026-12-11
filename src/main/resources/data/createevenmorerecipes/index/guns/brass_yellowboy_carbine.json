@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.brass_yellowboy_carbine.name",
+  "display": "createevenmorerecipes:brass_yellowboy_carbine_display",
+  "data": "createevenmorerecipes:brass_yellowboy_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.brass_yellowboy_carbine.desc",
+  "type": "dmr",
+  "item_type": "modern_kinetic",
+  "sort": 102
+}

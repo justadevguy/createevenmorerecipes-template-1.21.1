@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:pistol_cartridge_pack"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:white_wool"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "pd_cartridges",
+    "id": "createevenmorerecipes:subsonic_9mm",
+    "count": 50
+  }
+}

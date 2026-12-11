@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_assault_rifle_desert.name",
+  "display": "createevenmorerecipes:bronze_assault_rifle_desert_display",
+  "data": "createevenmorerecipes:bronze_assault_rifle_desert_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_assault_rifle_desert.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 208
+}

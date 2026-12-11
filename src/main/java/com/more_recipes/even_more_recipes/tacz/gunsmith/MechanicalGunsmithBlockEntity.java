@@ -113,11 +113,21 @@ public class MechanicalGunsmithBlockEntity extends KineticBlockEntity implements
             progress = 0;
             return;
         }
-        progress += speed * Lubrications.speedFactor(this);
+        progress += speed * Lubrications.speedFactor(this) * speedMultiplier();
         if (progress >= WORK_PER_CRAFT) {
             progress = 0;
             craft(recipe);
         }
+    }
+
+    /** Crafting speed factor (the Compressed Mechanical Gunsmith overrides it). */
+    protected float speedMultiplier() {
+        return 1;
+    }
+
+    /** How many crafts' worth of each material is accepted. */
+    protected int bufferedCrafts() {
+        return BUFFERED_CRAFTS;
     }
 
     /** The recipes that make the filter item (empty if the filter is empty). */
@@ -199,7 +209,7 @@ public class MechanicalGunsmithBlockEntity extends KineticBlockEntity implements
         for (GunSmithTableRecipe recipe : candidates())
             for (GunSmithTableIngredient ingredient : recipe.getInputs())
                 if (ingredient.getIngredient().test(stack))
-                    limit = Math.max(limit, ingredient.getCount() * BUFFERED_CRAFTS);
+                    limit = Math.max(limit, ingredient.getCount() * bufferedCrafts());
         if (limit == 0)
             return 0;
         int held = 0;
@@ -240,7 +250,7 @@ public class MechanicalGunsmithBlockEntity extends KineticBlockEntity implements
     /** Goggles: what it's making and which materials are still missing, then Create's kinetic stats. */
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    ").append(Component.translatable("block.createevenmorerecipes.mechanical_gunsmith")));
+        tooltip.add(Component.literal("    ").append(Component.translatable(getBlockState().getBlock().getDescriptionId())));
         ItemStack filter = filtering.getFilter();
         List<GunSmithTableRecipe> recipes = candidates();
         if (filter.isEmpty()) {

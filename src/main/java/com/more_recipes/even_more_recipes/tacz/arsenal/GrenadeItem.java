@@ -32,7 +32,15 @@ public class GrenadeItem extends Item {
         SMOKE("smoke_grenade", 30, 1.4f),
         CLUSTER("cluster_grenade", 55, 1.3f),
         SHAPED_CHARGE("shaped_charge_grenade", 60, 1.35f),
-        CONCUSSION("concussion_grenade", 35, 1.4f);
+        CONCUSSION("concussion_grenade", 35, 1.4f),
+        // TaCZ Frontline: tacz/frontline/ (appended: ordinals are saved)
+        MOLOTOV("molotov_cocktail", 80, 1.2f),
+        PIPE_BOMB("pipe_bomb", 45, 1.25f),
+        FROST("frost_grenade", 40, 1.35f),
+        ACID("acid_grenade", 40, 1.35f),
+        FLARE("flare_grenade", 20, 1.3f),
+        THROWING_KNIFE("throwing_knife", 200, 1.8f),
+        CALTROPS("caltrop_pouch", 30, 1.2f);
 
         public final String id;
         public final int defaultFuse;
@@ -41,6 +49,16 @@ public class GrenadeItem extends Item {
         /** True if it sticks to the block or mob it hits. */
         public boolean sticks() {
             return this == STICKY || this == SHAPED_CHARGE;
+        }
+
+        /** True if it detonates the tick after hitting a mob or block. */
+        public boolean impact() {
+            return this == MOLOTOV || this == THROWING_KNIFE;
+        }
+
+        /** Use cooldown in ticks. */
+        public int cooldown() {
+            return this == THROWING_KNIFE ? 6 : 15;
         }
 
         GrenadeKind(String id, int defaultFuse, float throwSpeed) {
@@ -73,7 +91,7 @@ public class GrenadeItem extends Item {
             level.addFreshEntity(entity);
         }
         player.awardStat(Stats.ITEM_USED.get(this));
-        player.getCooldowns().addCooldown(this, 15);
+        player.getCooldowns().addCooldown(this, kind.cooldown());
         stack.consume(1, player);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

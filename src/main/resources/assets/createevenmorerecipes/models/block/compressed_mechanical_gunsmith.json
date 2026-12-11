@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/compressed_mechanical_gunsmith/top",
+    "side": "create:block/brass_casing",
+    "bottom": "create:block/brass_casing",
+    "particle": "create:block/brass_casing"
+  }
+}

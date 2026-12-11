@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BTB",
+    " R ",
+    " R "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_core_assembly"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_thermal_lance",
+    "count": 1
+  }
+}

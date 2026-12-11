@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.brass_rhino_revolver.name",
+  "display": "createevenmorerecipes:brass_rhino_revolver_display",
+  "data": "createevenmorerecipes:brass_rhino_revolver_data",
+  "tooltip": "createevenmorerecipes.gun.brass_rhino_revolver.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 106
+}

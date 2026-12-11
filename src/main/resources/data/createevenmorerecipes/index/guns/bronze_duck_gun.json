@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_duck_gun.name",
+  "display": "createevenmorerecipes:bronze_duck_gun_display",
+  "data": "createevenmorerecipes:bronze_duck_gun_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_duck_gun.desc",
+  "type": "shotgun",
+  "item_type": "modern_kinetic",
+  "sort": 114
+}

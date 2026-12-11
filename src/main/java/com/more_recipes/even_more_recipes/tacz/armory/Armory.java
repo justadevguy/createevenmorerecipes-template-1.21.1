@@ -170,7 +170,8 @@ public final class Armory {
 
     static {
         for (var kind : com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem.GrenadeKind.values()) {
-            if (kind.ordinal() < com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem.GrenadeKind.TEAR_GAS.ordinal())
+            if (kind.ordinal() < com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem.GrenadeKind.TEAR_GAS.ordinal()
+                || kind.ordinal() > com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem.GrenadeKind.CONCUSSION.ordinal())
                 continue;
             GRENADES.put(kind, CreateEvenMoreRecipes.ITEMS.registerItem(kind.id,
                 p -> new com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem(kind, p)));

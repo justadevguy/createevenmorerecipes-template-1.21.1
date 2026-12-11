@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_carbine.name",
+  "display": "createevenmorerecipes:steel_carbine_display",
+  "data": "createevenmorerecipes:steel_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.steel_carbine.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 123
+}

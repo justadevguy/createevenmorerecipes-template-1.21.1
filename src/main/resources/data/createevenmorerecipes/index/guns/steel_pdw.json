@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_pdw.name",
+  "display": "createevenmorerecipes:steel_pdw_display",
+  "data": "createevenmorerecipes:steel_pdw_data",
+  "tooltip": "createevenmorerecipes.gun.steel_pdw.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 120
+}

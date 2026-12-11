@@ -1,0 +1,46 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:hardened_heavy_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:thermal_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:trigger_group"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:heavy_fluted_barrel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/wires/red_alloy"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "rifle",
+    "id": "createevenmorerecipes:red_alloy_burst_carbine"
+  }
+}

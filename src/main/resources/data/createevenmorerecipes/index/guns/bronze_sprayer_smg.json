@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_sprayer_smg.name",
+  "display": "createevenmorerecipes:bronze_sprayer_smg_display",
+  "data": "createevenmorerecipes:bronze_sprayer_smg_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_sprayer_smg.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 109
+}

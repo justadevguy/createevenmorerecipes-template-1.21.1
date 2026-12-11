@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.tool_steel_drum_mag.name",
+  "display": "createevenmorerecipes:tool_steel_drum_mag_display",
+  "data": "createevenmorerecipes:tool_steel_drum_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.tool_steel_drum_mag.desc",
+  "type": "extended_mag",
+  "sort": 110
+}

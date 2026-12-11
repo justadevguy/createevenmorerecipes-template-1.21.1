@@ -17,6 +17,8 @@ import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
 import com.more_recipes.even_more_recipes.tacz.armory.Armory;
 import com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenal;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
+import com.more_recipes.even_more_recipes.tacz.gunsmith.CompressedMechanicalGunsmithBlock;
+import com.more_recipes.even_more_recipes.tacz.gunsmith.CompressedMechanicalGunsmithBlockEntity;
 import com.more_recipes.even_more_recipes.tacz.gunsmith.MechanicalGunsmithBlock;
 import com.more_recipes.even_more_recipes.tacz.gunsmith.MechanicalGunsmithBlockEntity;
 import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
@@ -508,6 +510,21 @@ public class CreateEvenMoreRecipes {
                     (pos, state) -> new MechanicalGunsmithBlockEntity(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), pos, state),
                     MECHANICAL_GUNSMITH.get()).build(null));
 
+    // Compressed Mechanical Gunsmith: 2x speed, 4 crafts buffered, 4x stress (TaCZ Frontline).
+    public static final DeferredBlock<CompressedMechanicalGunsmithBlock> COMPRESSED_MECHANICAL_GUNSMITH = BLOCKS.registerBlock(
+        "compressed_mechanical_gunsmith",
+        CompressedMechanicalGunsmithBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_YELLOW));
+
+    public static final DeferredItem<BlockItem> COMPRESSED_MECHANICAL_GUNSMITH_ITEM =
+        ITEMS.registerSimpleBlockItem(COMPRESSED_MECHANICAL_GUNSMITH);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechanicalGunsmithBlockEntity>> COMPRESSED_MECHANICAL_GUNSMITH_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_mechanical_gunsmith",
+            () -> BlockEntityType.Builder.<MechanicalGunsmithBlockEntity>of(
+                    (pos, state) -> new CompressedMechanicalGunsmithBlockEntity(CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH_BE.get(), pos, state),
+                    COMPRESSED_MECHANICAL_GUNSMITH.get()).build(null));
+
     // Factory gauge tiers: each places a panel on Create's own gauge block, carrying its tier (see advanced_gauge/GaugeTier).
     public static final DeferredItem<TieredFactoryGaugeItem> ADVANCED_FACTORY_GAUGE = ITEMS.registerItem(
         "advanced_factory_gauge",
@@ -624,6 +641,7 @@ public class CreateEvenMoreRecipes {
         Hardware.register(modEventBus);
         TaczArsenal.init();
         Armory.init();
+        com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.register(modEventBus);
@@ -814,6 +832,7 @@ public class CreateEvenMoreRecipes {
             Autoclaves.commonSetup();
             // Mechanical Gunsmith stress: 8 SU per RPM, like Create's press.
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
+            BlockStressValues.IMPACTS.register(COMPRESSED_MECHANICAL_GUNSMITH.get(), () -> CompressedMechanicalGunsmithBlockEntity.STRESS_IMPACT);
             // Q12 Onyx: Null Field Generator stress.
             com.more_recipes.even_more_recipes.quartz.onyx.Onyx.commonSetup();
             com.more_recipes.even_more_recipes.traps.Traps.commonSetup();
@@ -840,6 +859,7 @@ public class CreateEvenMoreRecipes {
         CompressedFrogportBlockEntity.registerCapabilities(event, COMPRESSED_FROGPORT_BE.get());
         CompressedPackagerBlockEntity.registerCapabilities(event, COMPRESSED_PACKAGER_BE.get());
         MechanicalGunsmithBlockEntity.registerCapabilities(event, MECHANICAL_GUNSMITH_BE.get());
+        MechanicalGunsmithBlockEntity.registerCapabilities(event, COMPRESSED_MECHANICAL_GUNSMITH_BE.get());
         // TaCZ's Ammo Storage: let hoppers, funnels and Packagers reach its ammo.
         TaczCompat.registerCapabilities(event);
         Canisters.registerCapabilities(event);
@@ -971,6 +991,7 @@ public class CreateEvenMoreRecipes {
             Hardware.tabItems().forEach(event::accept);
             TaczArsenal.tabItems().forEach(event::accept);
             Armory.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.tacz.frontline.Frontline.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.tacz.rockets.Rockets.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
@@ -1006,6 +1027,7 @@ public class CreateEvenMoreRecipes {
             KineticTier.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
+            event.accept(COMPRESSED_MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);
             event.accept(SUGARED_BERRIES);

@@ -1,0 +1,37 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/titanium_long_range_scope",
+  "model": "tacz:attachment/scope_standard_8x_geo",
+  "texture": "createevenmorerecipes:attachment/uv/titanium_long_range_scope",
+  "lod": {
+    "model": "tacz:attachment/lod/scope_standard_8x",
+    "texture": "tacz:attachment/lod/scope_standard_8x"
+  },
+  "zoom": [
+    5.0,
+    10.0
+  ],
+  "views": [
+    1,
+    1
+  ],
+  "views_fov": [
+    20.0,
+    20.0
+  ],
+  "text_show": {
+    "ammo_count_text": {
+      "scale": 1,
+      "align": "center",
+      "shadow": false,
+      "color": "#FFFFFF",
+      "light": 15,
+      "text": "%ammo_count%"
+    }
+  },
+  "idle_scope_height_adjust": 0.75,
+  "scope": true,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_a",
+    "uninstall": "tacz:attachments/scope_general_a"
+  }
+}

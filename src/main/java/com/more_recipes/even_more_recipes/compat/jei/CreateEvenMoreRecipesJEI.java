@@ -200,6 +200,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
         TaczArsenalInfo.register(registration);
+        FrontlineInfo.register(registration);
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
         FluidExpansionJEI.register(registration);
@@ -289,7 +290,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         registration.getJeiHelpers().getAllRecipeTypes()
             .filter(type -> type.getUid().getNamespace().equals("tacz")
                 && RecipeHolder.class.isAssignableFrom(type.getRecipeClass()))
-            .forEach(type -> registration.addRecipeCatalysts(type, CreateEvenMoreRecipes.MECHANICAL_GUNSMITH.get()));
+            .forEach(type -> registration.addRecipeCatalysts(type, CreateEvenMoreRecipes.MECHANICAL_GUNSMITH.get(),
+                CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH.get()));
         RevolutionJEI.registerCatalysts(registration);
     }
 

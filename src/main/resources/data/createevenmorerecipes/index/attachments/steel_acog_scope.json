@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.steel_acog_scope.name",
+  "display": "createevenmorerecipes:steel_acog_scope_display",
+  "data": "createevenmorerecipes:steel_acog_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.steel_acog_scope.desc",
+  "type": "scope",
+  "sort": 102
+}

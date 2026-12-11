@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cast_iron_choke.name",
+  "display": "createevenmorerecipes:cast_iron_choke_display",
+  "data": "createevenmorerecipes:cast_iron_choke_data",
+  "tooltip": "createevenmorerecipes.attachment.cast_iron_choke.desc",
+  "type": "muzzle",
+  "sort": 107
+}

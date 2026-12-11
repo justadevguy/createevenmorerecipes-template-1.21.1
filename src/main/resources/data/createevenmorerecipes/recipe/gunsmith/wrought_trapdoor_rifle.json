@@ -1,0 +1,40 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:andesite_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/wrought_iron"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/wrought_iron"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "create:brass_sheet"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "minecraft:planks"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "sniper",
+    "id": "createevenmorerecipes:wrought_trapdoor_rifle"
+  }
+}

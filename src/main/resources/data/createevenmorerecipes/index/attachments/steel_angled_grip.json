@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.steel_angled_grip.name",
+  "display": "createevenmorerecipes:steel_angled_grip_display",
+  "data": "createevenmorerecipes:steel_angled_grip_data",
+  "tooltip": "createevenmorerecipes.attachment.steel_angled_grip.desc",
+  "type": "grip",
+  "sort": 109
+}

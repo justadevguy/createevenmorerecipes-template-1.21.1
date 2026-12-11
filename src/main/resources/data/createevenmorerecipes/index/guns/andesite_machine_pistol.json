@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.andesite_machine_pistol.name",
+  "display": "createevenmorerecipes:andesite_machine_pistol_display",
+  "data": "createevenmorerecipes:andesite_machine_pistol_data",
+  "tooltip": "createevenmorerecipes.gun.andesite_machine_pistol.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 105
+}

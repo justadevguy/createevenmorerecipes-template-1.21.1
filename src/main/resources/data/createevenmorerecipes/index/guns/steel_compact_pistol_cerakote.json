@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_compact_pistol_cerakote.name",
+  "display": "createevenmorerecipes:steel_compact_pistol_cerakote_display",
+  "data": "createevenmorerecipes:steel_compact_pistol_cerakote_data",
+  "tooltip": "createevenmorerecipes.gun.steel_compact_pistol_cerakote.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 200
+}

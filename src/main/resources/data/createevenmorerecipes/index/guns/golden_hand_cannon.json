@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.golden_hand_cannon.name",
+  "display": "createevenmorerecipes:golden_hand_cannon_display",
+  "data": "createevenmorerecipes:golden_hand_cannon_data",
+  "tooltip": "createevenmorerecipes.gun.golden_hand_cannon.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 144
+}

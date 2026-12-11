@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.blazesteel_flash_hider.name",
+  "display": "createevenmorerecipes:blazesteel_flash_hider_display",
+  "data": "createevenmorerecipes:blazesteel_flash_hider_data",
+  "tooltip": "createevenmorerecipes.attachment.blazesteel_flash_hider.desc",
+  "type": "muzzle",
+  "sort": 105
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_vertical_grip.name",
+  "display": "createevenmorerecipes:bronze_vertical_grip_display",
+  "data": "createevenmorerecipes:bronze_vertical_grip_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_vertical_grip.desc",
+  "type": "grip",
+  "sort": 108
+}

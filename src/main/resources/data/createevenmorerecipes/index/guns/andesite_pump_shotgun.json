@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.andesite_pump_shotgun.name",
+  "display": "createevenmorerecipes:andesite_pump_shotgun_display",
+  "data": "createevenmorerecipes:andesite_pump_shotgun_data",
+  "tooltip": "createevenmorerecipes.gun.andesite_pump_shotgun.desc",
+  "type": "shotgun",
+  "item_type": "modern_kinetic",
+  "sort": 104
+}

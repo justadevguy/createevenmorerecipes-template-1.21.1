@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.wrought_pocket_revolver.name",
+  "display": "createevenmorerecipes:wrought_pocket_revolver_display",
+  "data": "createevenmorerecipes:wrought_pocket_revolver_data",
+  "tooltip": "createevenmorerecipes.gun.wrought_pocket_revolver.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 107
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS",
+    "GUG",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "create:precision_mechanism"
+    },
+    "U": {
+      "item": "createevenmorerecipes:mechanical_gunsmith"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_mechanical_gunsmith",
+    "count": 1
+  }
+}

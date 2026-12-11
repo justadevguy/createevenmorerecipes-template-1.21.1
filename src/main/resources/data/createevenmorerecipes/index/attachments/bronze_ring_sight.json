@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_ring_sight.name",
+  "display": "createevenmorerecipes:bronze_ring_sight_display",
+  "data": "createevenmorerecipes:bronze_ring_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_ring_sight.desc",
+  "type": "scope",
+  "sort": 101
+}

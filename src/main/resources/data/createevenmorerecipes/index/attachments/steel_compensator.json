@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.steel_compensator.name",
+  "display": "createevenmorerecipes:steel_compensator_display",
+  "data": "createevenmorerecipes:steel_compensator_data",
+  "tooltip": "createevenmorerecipes.attachment.steel_compensator.desc",
+  "type": "muzzle",
+  "sort": 106
+}

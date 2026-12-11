@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/cast_iron_choke",
+  "model": "tacz:attachment/muzzle_choke_sg_geo",
+  "texture": "createevenmorerecipes:attachment/uv/cast_iron_choke",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  },
+  "muzzle_flash_offset": 5.4
+}

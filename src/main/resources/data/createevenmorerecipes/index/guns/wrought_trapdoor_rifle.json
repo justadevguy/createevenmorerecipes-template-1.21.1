@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.wrought_trapdoor_rifle.name",
+  "display": "createevenmorerecipes:wrought_trapdoor_rifle_display",
+  "data": "createevenmorerecipes:wrought_trapdoor_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.wrought_trapdoor_rifle.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 101
+}

@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/blazesteel_flash_hider",
+  "model": "tacz:attachment/muzzle_brake_cyclone_d2_geo",
+  "texture": "createevenmorerecipes:attachment/uv/blazesteel_flash_hider",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  },
+  "muzzle_flash_offset": 3
+}

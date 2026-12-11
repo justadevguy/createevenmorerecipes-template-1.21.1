@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_tactical_shotgun.name",
+  "display": "createevenmorerecipes:steel_tactical_shotgun_display",
+  "data": "createevenmorerecipes:steel_tactical_shotgun_data",
+  "tooltip": "createevenmorerecipes.gun.steel_tactical_shotgun.desc",
+  "type": "shotgun",
+  "item_type": "modern_kinetic",
+  "sort": 127
+}

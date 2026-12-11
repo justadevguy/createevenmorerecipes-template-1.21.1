@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NLN"
+  ],
+  "key": {
+    "N": {
+      "tag": "createevenmorerecipes:gated/nuggets/wrought_iron"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:caltrop_pouch",
+    "count": 2
+  }
+}

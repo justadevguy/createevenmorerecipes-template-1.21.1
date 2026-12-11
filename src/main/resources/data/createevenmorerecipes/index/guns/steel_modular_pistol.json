@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_modular_pistol.name",
+  "display": "createevenmorerecipes:steel_modular_pistol_display",
+  "data": "createevenmorerecipes:steel_modular_pistol_data",
+  "tooltip": "createevenmorerecipes.gun.steel_modular_pistol.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 119
+}

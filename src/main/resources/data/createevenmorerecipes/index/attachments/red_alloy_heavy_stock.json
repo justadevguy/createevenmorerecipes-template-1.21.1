@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.red_alloy_heavy_stock.name",
+  "display": "createevenmorerecipes:red_alloy_heavy_stock_display",
+  "data": "createevenmorerecipes:red_alloy_heavy_stock_data",
+  "tooltip": "createevenmorerecipes.attachment.red_alloy_heavy_stock.desc",
+  "type": "stock",
+  "sort": 112
+}

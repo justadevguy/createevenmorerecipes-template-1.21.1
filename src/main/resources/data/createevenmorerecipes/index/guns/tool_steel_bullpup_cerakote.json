@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.tool_steel_bullpup_cerakote.name",
+  "display": "createevenmorerecipes:tool_steel_bullpup_cerakote_display",
+  "data": "createevenmorerecipes:tool_steel_bullpup_cerakote_data",
+  "tooltip": "createevenmorerecipes.gun.tool_steel_bullpup_cerakote.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 203
+}

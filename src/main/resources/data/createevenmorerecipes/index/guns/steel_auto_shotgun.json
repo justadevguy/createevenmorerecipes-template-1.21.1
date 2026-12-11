@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_auto_shotgun.name",
+  "display": "createevenmorerecipes:steel_auto_shotgun_display",
+  "data": "createevenmorerecipes:steel_auto_shotgun_data",
+  "tooltip": "createevenmorerecipes.gun.steel_auto_shotgun.desc",
+  "type": "shotgun",
+  "item_type": "modern_kinetic",
+  "sort": 128
+}

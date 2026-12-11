@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "PGP",
+    " S "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/wrought_iron"
+    },
+    "G": {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pipe_bomb",
+    "count": 2
+  }
+}
