@@ -63,6 +63,8 @@ public final class HydraulicNetwork {
     private float impact;
     private float synth;
     private int consumers = 1;
+    /** The counted Motors and working Presses, without the floor of one. */
+    private int rawConsumers;
     private boolean holding;
     private int holdLeft;
     private int holdTotal;
@@ -268,6 +270,7 @@ public final class HydraulicNetwork {
         for (HydrostaticPressBlockEntity p : presses)
             if (!p.isRemoved() && p.isCounted(now))
                 counted++;
+        rawConsumers = counted;
         consumers = Math.max(1, counted);
 
         if (oversize || lines == 0) {
@@ -362,7 +365,7 @@ public final class HydraulicNetwork {
     public float pressRpm(HydrostaticPressBlockEntity press, long now) {
         if (oversize || impact <= 0 || rpm <= 0)
             return 0;
-        int n = consumers + (press.isCounted(now) ? 0 : 1);
+        int n = Math.max(1, rawConsumers + (press.isCounted(now) ? 0 : 1));
         return rpm * impact * efficiencyAt(press.getBlockPos()) / n / PRESS_IMPACT;
     }
 }
