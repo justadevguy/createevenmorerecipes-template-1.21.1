@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.furniture_stock.name",
+  "display": "createevenmorerecipes:furniture_stock_display",
+  "data": "createevenmorerecipes:furniture_stock_data",
+  "tooltip": "createevenmorerecipes.attachment.furniture_stock.desc",
+  "type": "stock",
+  "sort": 104
+}

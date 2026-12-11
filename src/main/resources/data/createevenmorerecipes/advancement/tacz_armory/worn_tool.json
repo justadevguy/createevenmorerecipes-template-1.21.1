@@ -1,0 +1,22 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:carbide_end_mill"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.worn_tool.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.worn_tool.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

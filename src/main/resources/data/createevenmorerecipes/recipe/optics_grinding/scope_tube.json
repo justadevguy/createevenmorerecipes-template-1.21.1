@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    {
+      "item": "createevenmorerecipes:rubber_gasket"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/titanium_carbide"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:scope_tube",
+      "count": 1
+    }
+  ]
+}

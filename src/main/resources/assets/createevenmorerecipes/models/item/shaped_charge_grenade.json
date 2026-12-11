@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/shaped_charge_grenade"
+  }
+}

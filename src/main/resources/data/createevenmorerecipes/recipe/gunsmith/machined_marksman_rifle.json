@@ -1,0 +1,46 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:long_rifled_barrel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:trigger_group"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:wooden_stock"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:scope_tube"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:optic_lens"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "sniper",
+    "id": "createevenmorerecipes:machined_marksman_rifle"
+  }
+}

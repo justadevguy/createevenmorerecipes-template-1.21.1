@@ -1,0 +1,52 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:heavy_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:heavy_fluted_barrel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:bolt_carrier_group"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:trigger_group"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:gas_tube"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:polymer_stock"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:rail_segment"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "rifle",
+    "id": "createevenmorerecipes:masterwork_battle_rifle"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rifling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoothbore_barrel",
+      "count": 1
+    }
+  ]
+}

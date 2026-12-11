@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:forge_folding",
+  "processing_time": 240,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_head",
+      "count": 1
+    }
+  ]
+}

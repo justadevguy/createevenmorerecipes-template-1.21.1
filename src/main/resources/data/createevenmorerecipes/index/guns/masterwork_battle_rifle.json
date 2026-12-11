@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.masterwork_battle_rifle.name",
+  "display": "createevenmorerecipes:masterwork_battle_rifle_display",
+  "data": "createevenmorerecipes:masterwork_battle_rifle_data",
+  "tooltip": "createevenmorerecipes.gun.masterwork_battle_rifle.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 107
+}

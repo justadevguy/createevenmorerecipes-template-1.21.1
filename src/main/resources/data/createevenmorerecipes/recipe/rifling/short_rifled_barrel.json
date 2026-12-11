@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:rifling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:short_rifled_barrel",
+      "count": 1
+    }
+  ]
+}

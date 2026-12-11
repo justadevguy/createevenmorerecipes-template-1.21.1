@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:timer_fuze"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pyroligneous_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoke_grenade",
+      "count": 2
+    }
+  ]
+}

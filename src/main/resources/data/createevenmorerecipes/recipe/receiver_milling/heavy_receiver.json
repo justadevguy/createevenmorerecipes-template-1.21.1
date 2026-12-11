@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 260,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/titanium_carbide"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_receiver",
+      "count": 1
+    }
+  ]
+}

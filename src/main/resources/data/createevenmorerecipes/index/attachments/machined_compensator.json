@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.machined_compensator.name",
+  "display": "createevenmorerecipes:machined_compensator_display",
+  "data": "createevenmorerecipes:machined_compensator_data",
+  "tooltip": "createevenmorerecipes.attachment.machined_compensator.desc",
+  "type": "muzzle",
+  "sort": 101
+}

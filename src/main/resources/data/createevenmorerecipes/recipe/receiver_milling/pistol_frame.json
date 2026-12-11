@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pistol_frame",
+      "count": 1
+    }
+  ]
+}

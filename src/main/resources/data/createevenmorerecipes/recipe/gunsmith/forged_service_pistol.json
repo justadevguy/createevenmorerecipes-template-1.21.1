@@ -1,0 +1,40 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:pistol_frame"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:short_rifled_barrel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:trigger_group"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:pistol_grip"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:bolt_carrier_group"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "pistol",
+    "id": "createevenmorerecipes:forged_service_pistol"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:furniture_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/spring_steel"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:folding_stock",
+      "count": 1
+    }
+  ]
+}

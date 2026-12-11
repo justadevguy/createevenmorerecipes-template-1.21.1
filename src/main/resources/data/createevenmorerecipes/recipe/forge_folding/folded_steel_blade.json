@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:forge_folding",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:folded_steel_blade",
+      "count": 1
+    }
+  ]
+}

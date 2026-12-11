@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:furniture_pressing",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:varnish",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wooden_stock",
+      "count": 1
+    }
+  ]
+}

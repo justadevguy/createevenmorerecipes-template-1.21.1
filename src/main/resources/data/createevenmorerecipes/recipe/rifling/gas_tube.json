@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:rifling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/spring_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gas_tube",
+      "count": 2
+    }
+  ]
+}

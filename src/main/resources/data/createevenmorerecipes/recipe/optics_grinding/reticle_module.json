@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    {
+      "item": "create:electron_tube"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:reticle_module",
+      "count": 1
+    }
+  ]
+}

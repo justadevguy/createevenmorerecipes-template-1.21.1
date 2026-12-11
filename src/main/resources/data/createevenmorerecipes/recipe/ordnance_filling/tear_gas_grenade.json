@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:timer_fuze"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tear_gas_grenade",
+      "count": 2
+    }
+  ]
+}

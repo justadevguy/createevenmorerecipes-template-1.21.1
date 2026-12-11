@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/furniture_stock",
+  "model": "tacz:attachment/stock_tactical_ar_geo",
+  "texture": "createevenmorerecipes:attachment/uv/furniture_stock",
+  "adapter": "ar_stock_adapter",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

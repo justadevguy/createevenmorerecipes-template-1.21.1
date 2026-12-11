@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/springs/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:impact_fuze",
+      "count": 2
+    }
+  ]
+}

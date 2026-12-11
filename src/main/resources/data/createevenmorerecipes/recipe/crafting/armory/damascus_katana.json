@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "G",
+    "H"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:damascus_blade"
+    },
+    "G": {
+      "item": "createevenmorerecipes:cross_guard"
+    },
+    "H": {
+      "item": "createevenmorerecipes:wrapped_haft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:damascus_katana",
+    "count": 1
+  }
+}

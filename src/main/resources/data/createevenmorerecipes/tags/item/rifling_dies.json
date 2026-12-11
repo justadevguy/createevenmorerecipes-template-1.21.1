@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:steel_rifling_die",
+    "createevenmorerecipes:tool_steel_rifling_die",
+    "createevenmorerecipes:carbide_rifling_die"
+  ]
+}

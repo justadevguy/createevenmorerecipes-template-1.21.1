@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:forge_folding",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wrapped_haft",
+      "count": 2
+    }
+  ]
+}

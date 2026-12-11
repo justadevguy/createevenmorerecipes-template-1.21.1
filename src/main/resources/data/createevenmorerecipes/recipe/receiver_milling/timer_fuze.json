@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:timer_fuze",
+      "count": 2
+    }
+  ]
+}

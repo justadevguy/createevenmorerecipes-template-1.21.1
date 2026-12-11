@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/springs/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:magazine_well",
+      "count": 2
+    }
+  ]
+}

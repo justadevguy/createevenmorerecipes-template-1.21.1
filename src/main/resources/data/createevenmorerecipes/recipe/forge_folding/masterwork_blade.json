@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:forge_folding",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:masterwork_blade",
+      "count": 1
+    }
+  ]
+}

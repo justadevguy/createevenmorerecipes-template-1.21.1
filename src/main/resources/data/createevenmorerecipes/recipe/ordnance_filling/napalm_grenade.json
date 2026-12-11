@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:impact_fuze"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gasoline",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:napalm_grenade",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T",
+    "H",
+    "H"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:heavy_head"
+    },
+    "H": {
+      "item": "createevenmorerecipes:wrapped_haft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:forge_war_hammer",
+    "count": 1
+  }
+}

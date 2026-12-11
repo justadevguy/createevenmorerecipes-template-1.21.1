@@ -1,0 +1,33 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:short_rifled_barrel"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.first_barrel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.first_barrel.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:short_rifled_barrel",
+              "createevenmorerecipes:long_rifled_barrel",
+              "createevenmorerecipes:smoothbore_barrel"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

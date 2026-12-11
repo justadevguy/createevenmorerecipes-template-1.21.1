@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:damascus_katana"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.edged.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.edged.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:folded_steel_machete",
+              "createevenmorerecipes:damascus_katana",
+              "createevenmorerecipes:forge_war_hammer",
+              "createevenmorerecipes:chain_whip",
+              "createevenmorerecipes:masterwork_carbide_saber"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

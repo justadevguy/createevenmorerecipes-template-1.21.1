@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:shaped_liner",
+      "count": 1
+    }
+  ]
+}

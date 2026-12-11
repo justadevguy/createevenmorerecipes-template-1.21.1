@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grenade_shell",
+      "count": 2
+    }
+  ]
+}

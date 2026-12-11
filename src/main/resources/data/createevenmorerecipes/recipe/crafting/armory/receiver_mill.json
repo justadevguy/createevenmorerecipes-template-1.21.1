@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "GMG",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:steel_sheet_block"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:kinetic_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:receiver_mill"
+  }
+}

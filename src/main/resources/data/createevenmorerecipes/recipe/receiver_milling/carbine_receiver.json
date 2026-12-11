@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 140,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/tool_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:carbine_receiver",
+      "count": 1
+    }
+  ]
+}

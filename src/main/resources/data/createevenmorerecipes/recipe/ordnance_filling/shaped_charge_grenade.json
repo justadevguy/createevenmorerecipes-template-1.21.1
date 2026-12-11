@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 180,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:impact_fuze"
+    },
+    {
+      "item": "createevenmorerecipes:shaped_liner"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:shaped_charge_grenade",
+      "count": 2
+    }
+  ]
+}

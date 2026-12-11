@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PBP",
+    "PRP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/tool_steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tool_steel_rifling_die"
+  }
+}

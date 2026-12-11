@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "PRP",
+    " R "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium_carbide"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:carbide_end_mill"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:timer_fuze"
+    },
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:petroleum_gas",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:cluster_grenade",
+      "count": 2
+    }
+  ]
+}

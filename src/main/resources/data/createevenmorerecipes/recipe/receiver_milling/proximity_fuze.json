@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:proximity_fuze",
+      "count": 1
+    }
+  ]
+}

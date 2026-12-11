@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.precision_carbine.name",
+  "display": "createevenmorerecipes:precision_carbine_display",
+  "data": "createevenmorerecipes:precision_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.precision_carbine.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 102
+}

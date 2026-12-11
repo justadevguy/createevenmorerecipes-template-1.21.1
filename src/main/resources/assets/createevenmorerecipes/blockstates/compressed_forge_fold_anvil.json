@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/compressed_forge_fold_anvil/block"
+    }
+  }
+}

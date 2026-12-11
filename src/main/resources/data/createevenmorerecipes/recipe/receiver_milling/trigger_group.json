@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:trigger_group",
+      "count": 1
+    }
+  ]
+}

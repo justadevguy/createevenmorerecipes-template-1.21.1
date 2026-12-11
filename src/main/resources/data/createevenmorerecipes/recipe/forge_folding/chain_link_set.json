@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:forge_folding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chain_link_set",
+      "count": 2
+    }
+  ]
+}

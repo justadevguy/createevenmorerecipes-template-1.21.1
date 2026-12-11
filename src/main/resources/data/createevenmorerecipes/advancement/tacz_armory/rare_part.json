@@ -1,0 +1,34 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/first_receiver",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heavy_fluted_barrel"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.rare_part.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.rare_part.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:heavy_fluted_barrel",
+              "createevenmorerecipes:heavy_receiver",
+              "createevenmorerecipes:precision_lens",
+              "createevenmorerecipes:masterwork_blade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

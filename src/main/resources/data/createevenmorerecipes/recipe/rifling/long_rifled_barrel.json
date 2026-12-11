@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:rifling",
+  "processing_time": 160,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/tool_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:long_rifled_barrel",
+      "count": 1
+    }
+  ]
+}

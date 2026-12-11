@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C",
+    "H"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:chain_link_set"
+    },
+    "H": {
+      "item": "createevenmorerecipes:wrapped_haft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:chain_whip",
+    "count": 1
+  }
+}

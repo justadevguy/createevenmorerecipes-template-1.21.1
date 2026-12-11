@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:heavy_fluted_barrel",
+    "createevenmorerecipes:heavy_receiver",
+    "createevenmorerecipes:precision_lens",
+    "createevenmorerecipes:masterwork_blade"
+  ]
+}

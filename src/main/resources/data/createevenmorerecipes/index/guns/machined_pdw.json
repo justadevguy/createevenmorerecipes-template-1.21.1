@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.machined_pdw.name",
+  "display": "createevenmorerecipes:machined_pdw_display",
+  "data": "createevenmorerecipes:machined_pdw_data",
+  "tooltip": "createevenmorerecipes.gun.machined_pdw.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 101
+}

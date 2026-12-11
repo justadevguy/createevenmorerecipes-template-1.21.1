@@ -1,0 +1,33 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/first_barrel",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rifle_receiver"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.first_receiver.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.first_receiver.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:pistol_frame",
+              "createevenmorerecipes:carbine_receiver",
+              "createevenmorerecipes:rifle_receiver"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

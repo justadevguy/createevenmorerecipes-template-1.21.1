@@ -1,0 +1,29 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_cartridge_pack"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/nuggets/pewter"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:smokeless_powder"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "shotgun",
+    "id": "tacz:12g",
+    "count": 24
+  }
+}

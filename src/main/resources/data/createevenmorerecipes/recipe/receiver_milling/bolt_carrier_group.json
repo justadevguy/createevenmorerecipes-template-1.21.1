@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:receiver_milling",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bolt_carrier_group",
+      "count": 1
+    }
+  ]
+}

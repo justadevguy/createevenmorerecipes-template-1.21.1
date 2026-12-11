@@ -1,0 +1,36 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tear_gas_grenade"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.filled.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.filled.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tear_gas_grenade",
+              "createevenmorerecipes:napalm_grenade",
+              "createevenmorerecipes:smoke_grenade",
+              "createevenmorerecipes:cluster_grenade",
+              "createevenmorerecipes:shaped_charge_grenade",
+              "createevenmorerecipes:concussion_grenade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

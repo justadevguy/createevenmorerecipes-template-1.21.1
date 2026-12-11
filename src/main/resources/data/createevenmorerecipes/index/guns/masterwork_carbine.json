@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.masterwork_carbine.name",
+  "display": "createevenmorerecipes:masterwork_carbine_display",
+  "data": "createevenmorerecipes:masterwork_carbine_data",
+  "tooltip": "createevenmorerecipes.gun.masterwork_carbine.desc",
+  "type": "rifle",
+  "item_type": "modern_kinetic",
+  "sort": 106
+}

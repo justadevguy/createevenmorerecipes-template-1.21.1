@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:barrel_shroud"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:gas_tube"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "muzzle",
+    "id": "createevenmorerecipes:armory_suppressor"
+  }
+}

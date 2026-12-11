@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:furniture_pressing",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polymer_stock",
+      "count": 1
+    }
+  ]
+}

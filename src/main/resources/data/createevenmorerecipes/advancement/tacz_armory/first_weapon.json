@@ -1,0 +1,36 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/first_receiver",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:machined_pdw"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.first_weapon.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.first_weapon.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:forged_service_pistol",
+              "createevenmorerecipes:machined_pdw",
+              "createevenmorerecipes:precision_carbine",
+              "createevenmorerecipes:machined_battle_rifle",
+              "createevenmorerecipes:machined_marksman_rifle",
+              "createevenmorerecipes:machined_combat_shotgun"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

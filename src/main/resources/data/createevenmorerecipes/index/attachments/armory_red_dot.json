@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.armory_red_dot.name",
+  "display": "createevenmorerecipes:armory_red_dot_display",
+  "data": "createevenmorerecipes:armory_red_dot_data",
+  "tooltip": "createevenmorerecipes.attachment.armory_red_dot.desc",
+  "type": "scope",
+  "sort": 103
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.armory_suppressor.name",
+  "display": "createevenmorerecipes:armory_suppressor_display",
+  "data": "createevenmorerecipes:armory_suppressor_data",
+  "tooltip": "createevenmorerecipes.attachment.armory_suppressor.desc",
+  "type": "muzzle",
+  "sort": 100
+}

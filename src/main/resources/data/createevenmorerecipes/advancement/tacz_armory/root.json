@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rifling_bench"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "background": "minecraft:textures/block/smooth_stone.png",
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.root.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rifling_bench",
+              "createevenmorerecipes:receiver_mill",
+              "createevenmorerecipes:furniture_press",
+              "createevenmorerecipes:optics_bench",
+              "createevenmorerecipes:ordnance_filling_station",
+              "createevenmorerecipes:forge_fold_anvil"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

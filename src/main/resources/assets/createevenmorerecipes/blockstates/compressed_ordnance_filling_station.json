@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/compressed_ordnance_filling_station/block"
+    }
+  }
+}

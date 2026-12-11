@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.damascus_bayonet.name",
+  "display": "createevenmorerecipes:damascus_bayonet_display",
+  "data": "createevenmorerecipes:damascus_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.damascus_bayonet.desc",
+  "type": "muzzle",
+  "sort": 105
+}

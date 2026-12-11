@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.ground_scope.name",
+  "display": "createevenmorerecipes:ground_scope_display",
+  "data": "createevenmorerecipes:ground_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.ground_scope.desc",
+  "type": "scope",
+  "sort": 102
+}

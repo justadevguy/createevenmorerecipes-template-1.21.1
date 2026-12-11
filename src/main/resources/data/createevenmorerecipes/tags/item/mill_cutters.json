@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "createevenmorerecipes:steel_end_mill",
+    "createevenmorerecipes:tool_steel_end_mill",
+    "createevenmorerecipes:carbide_end_mill"
+  ]
+}

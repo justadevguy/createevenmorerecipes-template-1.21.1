@@ -1,0 +1,29 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_cartridge_pack"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/nuggets/titanium_carbide"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:smokeless_powder"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "sniper",
+    "id": "tacz:308",
+    "count": 40
+  }
+}

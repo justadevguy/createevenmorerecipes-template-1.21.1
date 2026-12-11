@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:red_dot_housing",
+      "count": 1
+    }
+  ]
+}

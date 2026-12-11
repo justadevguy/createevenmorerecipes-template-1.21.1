@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PBP",
+    "PRP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/titanium_carbide"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium_carbide"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:carbide_rifling_die"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:furniture_pressing",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:latex",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:recoil_pad",
+      "count": 2
+    }
+  ]
+}

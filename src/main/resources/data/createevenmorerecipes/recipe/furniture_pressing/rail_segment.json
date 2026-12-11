@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:furniture_pressing",
+  "processing_time": 60,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rail_segment",
+      "count": 2
+    }
+  ]
+}

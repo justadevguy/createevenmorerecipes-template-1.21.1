@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:optics_grinding",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "item": "createevenmorerecipes:optic_lens"
+    },
+    {
+      "item": "createevenmorerecipes:diamond_grit"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_glass",
+      "amount": 125
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:precision_lens",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:rifling",
+  "processing_time": 220,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/titanium"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/bushings/titanium_carbide"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:heavy_fluted_barrel",
+      "count": 1
+    }
+  ]
+}

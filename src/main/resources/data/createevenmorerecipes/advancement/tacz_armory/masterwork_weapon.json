@@ -1,0 +1,33 @@
+{
+  "parent": "createevenmorerecipes:tacz_armory/first_weapon",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:masterwork_carbine"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.masterwork_weapon.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.masterwork_weapon.description"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:masterwork_carbine",
+              "createevenmorerecipes:masterwork_battle_rifle",
+              "createevenmorerecipes:masterwork_marksman_rifle"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

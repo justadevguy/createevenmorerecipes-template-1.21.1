@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:ordnance_filling",
+  "processing_time": 120,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:grenade_shell"
+    },
+    {
+      "item": "createevenmorerecipes:proximity_fuze"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:concussion_grenade",
+      "count": 2
+    }
+  ]
+}
