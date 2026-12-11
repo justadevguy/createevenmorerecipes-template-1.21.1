@@ -19,6 +19,7 @@
     "#c:ingots/constantan",
     "#c:ingots/titanium_carbide",
     "#c:ingots/ductile_iron",
-    "#c:ingots/gunmetal"
+    "#c:ingots/gunmetal",
+    "#c:ingots/stainless_steel"
   ]
 }

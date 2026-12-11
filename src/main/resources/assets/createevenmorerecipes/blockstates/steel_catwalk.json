@@ -1,10 +1,7 @@
 {
   "variants": {
-    "half=bottom": {
+    "": {
       "model": "createevenmorerecipes:block/steel_catwalk"
-    },
-    "half=top": {
-      "model": "createevenmorerecipes:block/steel_catwalk_top"
     }
   }
 }

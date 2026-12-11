@@ -16,6 +16,7 @@
     "#c:nuggets/constantan",
     "#c:nuggets/titanium_carbide",
     "#c:nuggets/ductile_iron",
-    "#c:nuggets/gunmetal"
+    "#c:nuggets/gunmetal",
+    "#c:nuggets/stainless_steel"
   ]
 }

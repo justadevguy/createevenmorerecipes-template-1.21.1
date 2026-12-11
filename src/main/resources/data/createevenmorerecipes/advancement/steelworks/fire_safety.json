@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fire_suppression_sprinkler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.fire_safety.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.fire_safety.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fire_suppression_sprinkler"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/hydraulics"
+}

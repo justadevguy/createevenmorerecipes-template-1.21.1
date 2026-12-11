@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fuel_cell_stack"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fuel_cell_stack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fuel_cell_stack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fuel_cell_stack",
+      "y": 270
+    }
+  }
+}

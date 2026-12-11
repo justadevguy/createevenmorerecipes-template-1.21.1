@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hydraulic_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.hydraulics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.hydraulics.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hydraulic_press"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/root"
+}

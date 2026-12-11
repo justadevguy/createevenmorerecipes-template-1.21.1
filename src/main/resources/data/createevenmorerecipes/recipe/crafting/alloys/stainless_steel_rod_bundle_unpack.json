@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:stainless_steel_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:stainless_steel_rod",
+    "count": 9
+  }
+}

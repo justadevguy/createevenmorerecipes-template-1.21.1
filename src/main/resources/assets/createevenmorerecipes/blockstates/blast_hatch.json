@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "createevenmorerecipes:block/blast_hatch"
+    },
+    "open=true": {
+      "model": "createevenmorerecipes:block/blast_hatch"
+    }
+  }
+}

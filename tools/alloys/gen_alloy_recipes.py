@@ -31,6 +31,7 @@ METALS = [
     "titanium_carbide",
     "ductile_iron",
     "gunmetal",
+    "stainless_steel",
 ]
 
 
@@ -272,6 +273,11 @@ def generate_alloy_production():
             gated("ingots", "bronze"), gated("ingots", "bronze"), gated("ingots", "bronze"),
             {"tag": "c:ingots/zinc"},
         ], [], "heated", 140, [result("gunmetal_ingot", 4)]),
+        # Steel Works: 2 Steel + 1 Copper + 1 Zinc -> 4
+        ("stainless_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"),
+            {"tag": "c:ingots/copper"}, {"tag": "c:ingots/zinc"},
+        ], [], "superheated", 180, [result("stainless_steel_ingot", 4)]),
     ]
     for name, ings, fluids, heat, time, res in alloying:
         data = {

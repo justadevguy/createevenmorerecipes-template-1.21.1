@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/electroplating_bath"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/electroplating_bath",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/electroplating_bath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/electroplating_bath",
+      "y": 270
+    }
+  }
+}

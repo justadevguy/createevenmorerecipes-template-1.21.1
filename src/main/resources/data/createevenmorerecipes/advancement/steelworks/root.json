@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_pressure_vessel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/iron_block.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_pressure_vessel"
+          }
+        ]
+      }
+    }
+  }
+}

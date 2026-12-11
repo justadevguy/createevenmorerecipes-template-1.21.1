@@ -223,6 +223,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         MillworksJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.steelworks.SteelWorksJEI.registerRecipes(registration);
         QuartzJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:enamelled_steel_block"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.steel_decor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.steel_decor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:enamelled_steel_block"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/root"
+}

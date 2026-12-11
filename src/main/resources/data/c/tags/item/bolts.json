@@ -15,6 +15,7 @@
     "#c:bolts/constantan",
     "#c:bolts/titanium_carbide",
     "#c:bolts/ductile_iron",
-    "#c:bolts/gunmetal"
+    "#c:bolts/gunmetal",
+    "#c:bolts/stainless_steel"
   ]
 }

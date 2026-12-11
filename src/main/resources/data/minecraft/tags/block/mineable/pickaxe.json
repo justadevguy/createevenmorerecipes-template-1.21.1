@@ -1681,6 +1681,8 @@
     "createevenmorerecipes:yellow_poured_concrete_slab",
     "createevenmorerecipes:yellow_poured_concrete_stairs",
     "createevenmorerecipes:yellow_poured_concrete_wall",
-    "createevenmorerecipes:yellow_shipping_container"
+    "createevenmorerecipes:yellow_shipping_container",
+    "createevenmorerecipes:stainless_steel_sheet_block",
+    "createevenmorerecipes:stainless_steel_rod_bundle"
   ]
 }

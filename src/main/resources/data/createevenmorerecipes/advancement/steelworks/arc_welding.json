@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:arc_welder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.arc_welding.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.arc_welding.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:arc_welder"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/root"
+}

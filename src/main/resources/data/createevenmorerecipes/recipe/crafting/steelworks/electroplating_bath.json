@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "SMS",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:electroplating_bath",
+    "count": 1
+  }
+}

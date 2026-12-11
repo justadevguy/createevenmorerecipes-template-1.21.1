@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/stainless_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stainless_steel_gear"
+    }
+  ]
+}

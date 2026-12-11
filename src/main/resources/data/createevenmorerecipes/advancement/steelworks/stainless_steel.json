@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stainless_steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.stainless_steel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.stainless_steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stainless_steel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/root"
+}

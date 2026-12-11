@@ -21,7 +21,8 @@ public enum UtilityMetal {
     CONSTANTAN("constantan", "Constantan", 0xFFC98A68, 5.0f, 6.5f, MapColor.COLOR_ORANGE),
     TITANIUM_CARBIDE("titanium_carbide", "Titanium Carbide", 0xFF3E4452, 7.0f, 10.0f, MapColor.COLOR_BLACK),
     DUCTILE_IRON("ductile_iron", "Ductile Iron", 0xFF4A5058, 5.0f, 7.0f, MapColor.COLOR_GRAY),
-    GUNMETAL("gunmetal", "Gunmetal", 0xFF7A5C3E, 5.0f, 6.5f, MapColor.COLOR_BROWN);
+    GUNMETAL("gunmetal", "Gunmetal", 0xFF7A5C3E, 5.0f, 6.5f, MapColor.COLOR_BROWN),
+    STAINLESS_STEEL("stainless_steel", "Stainless Steel", 0xFFD0D8E0, 6.0f, 8.5f, MapColor.METAL);
 
     public final String id;
     public final String displayName;

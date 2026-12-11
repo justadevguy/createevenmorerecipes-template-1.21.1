@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_steam_cracker"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.compressed_chem.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.compressed_chem.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_steam_cracker"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/heat_treatment"
+}

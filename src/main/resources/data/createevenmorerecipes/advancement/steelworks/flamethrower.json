@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flamethrower"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.flamethrower.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.flamethrower.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:flamethrower"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/arc_welding"
+}

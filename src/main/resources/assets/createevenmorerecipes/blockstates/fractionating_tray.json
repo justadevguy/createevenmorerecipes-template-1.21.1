@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fractionating_tray"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fractionating_tray",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fractionating_tray",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fractionating_tray",
+      "y": 270
+    }
+  }
+}

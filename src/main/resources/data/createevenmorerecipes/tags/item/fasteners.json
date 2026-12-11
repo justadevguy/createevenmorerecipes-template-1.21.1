@@ -17,6 +17,7 @@
     "createevenmorerecipes:constantan_bolts",
     "createevenmorerecipes:titanium_carbide_bolts",
     "createevenmorerecipes:ductile_iron_bolts",
-    "createevenmorerecipes:gunmetal_bolts"
+    "createevenmorerecipes:gunmetal_bolts",
+    "createevenmorerecipes:stainless_steel_bolts"
   ]
 }

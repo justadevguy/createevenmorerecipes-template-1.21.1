@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_prilling_tower"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_prilling_tower",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_prilling_tower",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_prilling_tower",
+      "y": 270
+    }
+  }
+}

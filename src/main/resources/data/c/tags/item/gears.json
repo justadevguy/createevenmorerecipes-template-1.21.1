@@ -20,6 +20,7 @@
     "#c:gears/constantan",
     "#c:gears/titanium_carbide",
     "#c:gears/ductile_iron",
-    "#c:gears/gunmetal"
+    "#c:gears/gunmetal",
+    "#c:gears/stainless_steel"
   ]
 }

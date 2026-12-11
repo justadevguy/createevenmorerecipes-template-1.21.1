@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/stainless_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stainless_steel_rod",
+      "count": 2
+    }
+  ]
+}

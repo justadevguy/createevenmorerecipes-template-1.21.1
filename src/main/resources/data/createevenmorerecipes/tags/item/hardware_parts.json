@@ -130,6 +130,13 @@
     "createevenmorerecipes:gunmetal_spring",
     "createevenmorerecipes:gunmetal_wire",
     "createevenmorerecipes:gunmetal_bushing",
-    "createevenmorerecipes:gunmetal_offcuts"
+    "createevenmorerecipes:gunmetal_offcuts",
+    "createevenmorerecipes:stainless_steel_rod",
+    "createevenmorerecipes:stainless_steel_gear",
+    "createevenmorerecipes:stainless_steel_bolts",
+    "createevenmorerecipes:stainless_steel_spring",
+    "createevenmorerecipes:stainless_steel_wire",
+    "createevenmorerecipes:stainless_steel_bushing",
+    "createevenmorerecipes:stainless_steel_offcuts"
   ]
 }

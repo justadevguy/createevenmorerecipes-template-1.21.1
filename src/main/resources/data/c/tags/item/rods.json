@@ -18,6 +18,7 @@
     "#c:rods/constantan",
     "#c:rods/titanium_carbide",
     "#c:rods/ductile_iron",
-    "#c:rods/gunmetal"
+    "#c:rods/gunmetal",
+    "#c:rods/stainless_steel"
   ]
 }

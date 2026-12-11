@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/pneumatic_drill_rig"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/pneumatic_drill_rig",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/pneumatic_drill_rig",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/pneumatic_drill_rig",
+      "y": 270
+    }
+  }
+}

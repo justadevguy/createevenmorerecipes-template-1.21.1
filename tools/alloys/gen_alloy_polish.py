@@ -66,6 +66,7 @@ def main():
         "titanium_carbide": "Endgame cermet quenched in Coolant. Crafts Carbide Cutting Tips and Steel Hobs.",
         "ductile_iron": "Tough Cast Iron alloyed with Copper in the Alloy Hearth. For pressure pipes, radiators and heavy hardware.",
         "gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts.",
+        "stainless_steel": "Corrosion-proof Steel alloyed with Copper and Zinc in a superheated Alloy Hearth. For chemical vessels and pressure hardware.",
     }
     for m, txt in metal_info.items():
         lang[f"{MOD}.info.utility_alloys.metal.{m}"] = txt

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_hydrotreater"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_hydrotreater",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_hydrotreater",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_hydrotreater",
+      "y": 270
+    }
+  }
+}

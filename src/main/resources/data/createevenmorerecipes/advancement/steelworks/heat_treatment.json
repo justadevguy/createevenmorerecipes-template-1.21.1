@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heat_treatment_furnace"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.heat_treatment.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.heat_treatment.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:heat_treatment_furnace"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/root"
+}

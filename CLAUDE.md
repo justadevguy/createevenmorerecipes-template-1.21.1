@@ -65,6 +65,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `infrastructure.md` (`infrastructure/`); `lubrication.md` (`lubrication/`); `maintenance.md`, Maintenance machine buffs (`maintenance/`); `millworks.md` (`millworks/`); `quartz.md` (`quartz/`); `redstone.md`, Redstone Synthesis (`redstone/`); `sable.md` (`compat/sable/`)
 - `nature.md`: Nature: farming area machines (Crop Harvester / Planter, Tree Planter, Cane Cutter, Fertilizer Spreader, Irrigation Pump), animal machines and Apiary, Mushroom Cellar, Kelp Tank, Sawmill and plant materials, fertilizers, Loam, Crop Genetics, the Fertile buff channel (`nature/`)
 - `ironworks.md`: Iron Works: Cast Iron expansion (Cupola, Ladle, Rolling Mill, Trip Hammer, Radiator, Ductile Iron, Gunmetal; `ironworks/`)
+- `steelworks.md`: Steel Works: Steel expansion (Pressure Vessel, Heat Treatment, Fuel Cell, Hydraulics, Stainless Steel; `steelworks/`)
 - `fluid-expansion.md`: Fluid Expansion: crude oil, ~60 fluids, corrosion / viscosity / gases, Oxy-Hydrogen Ultra heat, Bronze / Cast Iron / Steel fluid machines, PVC tier, decor (`fluids/`, `compat/jei/fluids/`)
 - `progression.md`: Progression: the intended path from the first Workshop machines to the end game and what gates each tier (`advancement/`)
 - `revolution.md`: Industrial Revolution: Bronze-to-Steel continuous processing, mechanisms, Drafting Table, steam / heat recovery, factory control (`revolution/`, `compat/jei/RevolutionJEI`)

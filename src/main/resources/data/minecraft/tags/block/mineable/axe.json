@@ -227,6 +227,10 @@
     "createevenmorerecipes:gunmetal_bolt_keg",
     "createevenmorerecipes:gunmetal_gear_crate",
     "createevenmorerecipes:gunmetal_spring_crate",
-    "createevenmorerecipes:gunmetal_wire_spool"
+    "createevenmorerecipes:gunmetal_wire_spool",
+    "createevenmorerecipes:stainless_steel_bolt_keg",
+    "createevenmorerecipes:stainless_steel_gear_crate",
+    "createevenmorerecipes:stainless_steel_spring_crate",
+    "createevenmorerecipes:stainless_steel_wire_spool"
   ]
 }

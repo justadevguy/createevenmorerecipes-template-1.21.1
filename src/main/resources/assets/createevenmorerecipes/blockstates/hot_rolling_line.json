@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/hot_rolling_line"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/hot_rolling_line",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/hot_rolling_line",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/hot_rolling_line",
+      "y": 270
+    }
+  }
+}

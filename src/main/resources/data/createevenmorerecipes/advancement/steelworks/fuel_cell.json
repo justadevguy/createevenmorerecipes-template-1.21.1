@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fuel_cell_stack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.steelworks.fuel_cell.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.steelworks.fuel_cell.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fuel_cell_stack"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:steelworks/root"
+}

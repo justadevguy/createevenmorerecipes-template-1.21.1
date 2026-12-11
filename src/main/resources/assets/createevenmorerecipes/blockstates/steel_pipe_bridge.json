@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/steel_pipe_bridge"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/steel_pipe_bridge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/steel_pipe_bridge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/steel_pipe_bridge",
+      "y": 270
+    }
+  }
+}

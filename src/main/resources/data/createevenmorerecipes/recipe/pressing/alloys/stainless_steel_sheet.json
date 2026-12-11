@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/stainless_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:stainless_steel_sheet"
+    }
+  ]
+}

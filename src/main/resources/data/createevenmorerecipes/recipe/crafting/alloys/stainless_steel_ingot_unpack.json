@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/stainless_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:stainless_steel_nugget",
+    "count": 9
+  }
+}

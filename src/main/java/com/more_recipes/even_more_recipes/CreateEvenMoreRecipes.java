@@ -641,6 +641,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.ironworks.IronWorksB.register(modEventBus);
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.init();
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.register(modEventBus);
+        com.more_recipes.even_more_recipes.steelworks.SteelWorks.init();
+        com.more_recipes.even_more_recipes.steelworks.SteelWorks.register(modEventBus);
         com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.init();
         com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
         com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.init();
@@ -779,6 +781,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.ironworks.IronWorks.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksB.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksC.commonSetup();
+            com.more_recipes.even_more_recipes.steelworks.SteelWorks.commonSetup();
             com.more_recipes.even_more_recipes.titanium.Titanium.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
@@ -882,6 +885,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.ironworks.IronWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksB.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.steelworks.SteelWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.traps.Traps.registerCapabilities(event);
     }
 
@@ -949,6 +953,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.ironworks.IronWorks.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.ironworks.IronWorksB.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.ironworks.IronWorksC.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.steelworks.SteelWorks.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
