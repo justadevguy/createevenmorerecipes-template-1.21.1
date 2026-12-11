@@ -21,6 +21,7 @@ public final class FluidExpansion2 {
         Fluids2.init();
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.init(); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.init(); // X1b
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.init(); // X6
         // one line per stage sub-holder: Xxx.init();
     }
 
@@ -28,6 +29,7 @@ public final class FluidExpansion2 {
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.register(modEventBus); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.register(modEventBus); // X1b
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.register(modEventBus); // X6
         // one line per stage sub-holder: Xxx.register(modEventBus);
     }
 
@@ -35,12 +37,14 @@ public final class FluidExpansion2 {
     public static void commonSetup() {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.commonSetup(); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.commonSetup(); // X1b
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.commonSetup(); // X6
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.registerCapabilities(event); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.registerCapabilities(event); // X1b
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.registerCapabilities(event); // X6
         // one line per stage sub-holder: Xxx.registerCapabilities(event);
     }
 
@@ -49,6 +53,7 @@ public final class FluidExpansion2 {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.tabItems()); // X1a
         items.addAll(com.more_recipes.even_more_recipes.fluids2.Cellar.tabItems()); // X1b
+        items.addAll(com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.tabItems()); // X6
         // one line per stage sub-holder: items.addAll(Xxx.tabItems());
         return items;
     }

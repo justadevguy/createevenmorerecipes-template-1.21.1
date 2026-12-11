@@ -23,10 +23,12 @@ public final class FluidExpansion2JEI {
     public static void register(IRecipeRegistration registration) {
         BreweryJEI.register(registration); // X1a
         CellarJEI.register(registration); // X1b
+        HydraulicsJEI.register(registration); // X6
         // one line per stage: XxxJEI.register(registration);
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        HydraulicsJEI.registerCatalysts(registration); // X6
         // one line per stage: XxxJEI.registerCatalysts(registration);
     }
 }
