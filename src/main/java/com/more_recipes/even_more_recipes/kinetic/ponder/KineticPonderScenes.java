@@ -115,6 +115,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.nature.ponder.NaturePonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.redstone.ponder.RedstonePonderScenes.register(helper);
         // The Millworks update's scenes (same plugin)
         com.more_recipes.even_more_recipes.millworks.ponder.MillworksPonderScenes.register(helper);

@@ -39,6 +39,7 @@ PONDERS = [
     (JAVA / "nature/ponder", "NaturePonderTags.java"),
     (JAVA / "fluids2/ponder", "BreweryPonderTags.java"),
     (JAVA / "fluids2/ponder", "ChemistryPonderTags.java"),
+    (JAVA / "fluids2/ponder", "AgroPonderTags.java"),
     (JAVA / "redstone/ponder", "RedstonePonderTags.java"),
     (JAVA / "millworks/ponder", "MillworksPonderTags.java"),
     (JAVA / "quartz/ponder", "QuartzPonderTags.java"),
