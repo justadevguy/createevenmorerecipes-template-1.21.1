@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "P P",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:warhead_casing",
+    "count": 2
+  }
+}

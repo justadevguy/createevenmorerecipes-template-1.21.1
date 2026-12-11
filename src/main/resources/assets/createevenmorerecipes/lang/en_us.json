@@ -10081,5 +10081,16 @@
   "createevenmorerecipes.jei.armory.time": "%s s",
   "createevenmorerecipes.info.tacz_armory.tools": "The Rifling Bench and Receiver Mill cut with a tool you place in the machine: a Rifling Die or an End Mill. Steel lasts 512 cuts, Tool Steel 1536 and Carbide 4096. Right-click with the tool, or sneak with an empty hand to take it back. Maintenance Cutting Fluid slows the wear.",
   "createevenmorerecipes.info.tacz_armory.forge": "The Forge-Fold Anvil folds and forges blades, heads and hafts. It needs heat from a Blaze Burner or other heater underneath, and works faster the hotter that is.",
-  "createevenmorerecipes.info.tacz_armory.filling": "The Ordnance Filling Station turns a Grenade Shell, a fuze and a fluid into a finished grenade (two per run): Tear Gas (Chlorine), Napalm (Gasoline), Smoke (Pyroligneous Acid), Cluster (Petroleum Gas), Shaped Charge (Nitric Acid) and Concussion (Nitrogen)."
+  "createevenmorerecipes.info.tacz_armory.filling": "The Ordnance Filling Station turns a Grenade Shell, a fuze and a fluid into a finished grenade (two per run): Tear Gas (Chlorine), Napalm (Gasoline), Smoke (Pyroligneous Acid), Cluster (Petroleum Gas), Shaped Charge (Nitric Acid) and Concussion (Nitrogen).",
+  "item.createevenmorerecipes.rocket_motor": "Rocket Motor",
+  "item.createevenmorerecipes.rocket_motor.tooltip.summary": "A steel tube packed with Smokeless Powder and a bronze nozzle. The heart of every rocket.",
+  "item.createevenmorerecipes.warhead_casing": "Warhead Casing",
+  "item.createevenmorerecipes.warhead_casing.tooltip.summary": "A pressed steel shell that holds a rocket's explosive charge.",
+  "item.createevenmorerecipes.rocket_mechanism": "Rocket Mechanism",
+  "item.createevenmorerecipes.rocket_mechanism.tooltip.summary": "Gates rockets and rocket launchers. Built on a Thermal Mechanism.",
+  "item.createevenmorerecipes.guidance_module": "Guidance Module",
+  "item.createevenmorerecipes.guidance_module.tooltip.summary": "A Rocket Mechanism with a lens and red-alloy wiring. Steers a rocket toward where its shooter aims.",
+  "item.createevenmorerecipes.bomblet_dispenser": "Bomblet Dispenser",
+  "item.createevenmorerecipes.bomblet_dispenser.tooltip.summary": "A spring-loaded hopper that sheds bomblets from a rocket in flight.",
+  "item.createevenmorerecipes.incomplete_rocket_mechanism": "Incomplete Rocket Mechanism"
 }

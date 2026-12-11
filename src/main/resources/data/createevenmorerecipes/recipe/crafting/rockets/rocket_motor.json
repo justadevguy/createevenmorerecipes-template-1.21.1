@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "PSP",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "S": {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bushings/bronze"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rocket_motor",
+    "count": 1
+  }
+}

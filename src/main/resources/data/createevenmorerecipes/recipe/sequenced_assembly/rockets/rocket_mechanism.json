@@ -1,0 +1,78 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:thermal_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createevenmorerecipes:rocket_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rocket_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:rocket_motor"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rocket_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rocket_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:clockwork_trigger_assembly"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rocket_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rocket_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/bolts/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rocket_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_rocket_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_rocket_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_rocket_mechanism"
+  }
+}

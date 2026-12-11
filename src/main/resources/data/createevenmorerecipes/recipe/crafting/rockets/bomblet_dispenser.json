@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    " H ",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:warhead_casing"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bomblet_dispenser",
+    "count": 1
+  }
+}

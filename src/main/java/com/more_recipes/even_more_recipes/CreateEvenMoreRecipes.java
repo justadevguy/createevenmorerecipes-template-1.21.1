@@ -621,6 +621,7 @@ public class CreateEvenMoreRecipes {
         Hardware.register(modEventBus);
         TaczArsenal.init();
         Armory.init();
+        com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
         com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.init();
         com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.register(modEventBus);
@@ -942,6 +943,7 @@ public class CreateEvenMoreRecipes {
             Hardware.tabItems().forEach(event::accept);
             TaczArsenal.tabItems().forEach(event::accept);
             Armory.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.tacz.rockets.Rockets.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(event::accept);

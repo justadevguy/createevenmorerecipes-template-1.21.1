@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WAW",
+    "WMW",
+    " P "
+  ],
+  "key": {
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "M": {
+      "item": "createevenmorerecipes:rocket_mechanism"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:guidance_module",
+    "count": 1
+  }
+}
