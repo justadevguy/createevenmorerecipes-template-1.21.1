@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/vibratory_classifier"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/vibratory_classifier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/vibratory_classifier",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/vibratory_classifier",
+      "y": 90
+    }
+  }
+}

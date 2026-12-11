@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/plasma_cutter"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/plasma_cutter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/plasma_cutter",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/plasma_cutter",
+      "y": 90
+    }
+  }
+}

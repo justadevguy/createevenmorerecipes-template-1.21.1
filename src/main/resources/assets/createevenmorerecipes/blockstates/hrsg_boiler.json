@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/hrsg_boiler"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/hrsg_boiler"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/hrsg_boiler"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/hrsg_boiler"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/hrsg_boiler"
+    }
+  }
+}

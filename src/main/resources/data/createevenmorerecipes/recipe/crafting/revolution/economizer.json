@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "UMU",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "U": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:economizer",
+    "count": 1
+  }
+}

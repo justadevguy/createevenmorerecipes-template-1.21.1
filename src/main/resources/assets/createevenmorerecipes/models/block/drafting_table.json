@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/revolution/drafting_table_top",
+    "side": "createevenmorerecipes:block/revolution/drafting_table_side",
+    "bottom": "createevenmorerecipes:block/revolution/drafting_table_bottom"
+  }
+}

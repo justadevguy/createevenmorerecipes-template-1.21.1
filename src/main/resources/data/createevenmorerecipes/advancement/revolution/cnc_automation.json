@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/industrial_gate",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cnc_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.cnc_automation.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.cnc_automation.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cnc_mill"
+          }
+        ]
+      }
+    }
+  }
+}

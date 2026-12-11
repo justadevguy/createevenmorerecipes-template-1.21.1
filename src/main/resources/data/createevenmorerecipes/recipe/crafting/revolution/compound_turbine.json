@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "GMG",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:industrial_mechanism"
+    },
+    "W": {
+      "item": "createevenmorerecipes:steel_steam_engine"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compound_turbine",
+    "count": 1
+  }
+}

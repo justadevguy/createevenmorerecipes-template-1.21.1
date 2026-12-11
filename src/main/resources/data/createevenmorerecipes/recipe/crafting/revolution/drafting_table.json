@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "UCU",
+    "P P"
+  ],
+  "key": {
+    "B": { "item": "createevenmorerecipes:machining_blueprint" },
+    "M": { "item": "createevenmorerecipes:thermal_mechanism" },
+    "U": { "item": "createevenmorerecipes:bronze_bushing" },
+    "C": { "item": "createevenmorerecipes:bronze_casing" },
+    "P": { "tag": "createevenmorerecipes:gated/plates/bronze" }
+  },
+  "result": {
+    "id": "createevenmorerecipes:drafting_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/revolution/producer_gasifier_top",
+    "side": "createevenmorerecipes:block/revolution/producer_gasifier_side",
+    "bottom": "createevenmorerecipes:block/revolution/producer_gasifier_bottom"
+  }
+}

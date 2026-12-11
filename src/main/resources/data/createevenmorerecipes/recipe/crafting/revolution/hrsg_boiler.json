@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "GMG",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:industrial_mechanism"
+    },
+    "T": {
+      "item": "createevenmorerecipes:steel_fluid_tank"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:hrsg_boiler",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/bronze_industry",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:casting_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.casting_gate.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.casting_gate.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:casting_mechanism"
+          }
+        ]
+      }
+    }
+  }
+}

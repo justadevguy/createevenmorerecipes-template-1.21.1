@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "GUG",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    },
+    "U": {
+      "item": "createevenmorerecipes:cnc_mill"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_cnc_mill",
+    "count": 1
+  }
+}

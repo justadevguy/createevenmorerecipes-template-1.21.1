@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "GUG",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    "G": {
+      "item": "createevenmorerecipes:steel_gear"
+    },
+    "U": {
+      "item": "createevenmorerecipes:cone_crusher"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_cone_crusher",
+    "count": 1
+  }
+}

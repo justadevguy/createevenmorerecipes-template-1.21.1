@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/revolution/vibratory_classifier_top",
+    "side": "createevenmorerecipes:block/revolution/vibratory_classifier_side",
+    "bottom": "createevenmorerecipes:block/revolution/vibratory_classifier_bottom"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cone_crusher"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.bronze_industry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.bronze_industry.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cone_crusher"
+          }
+        ]
+      }
+    }
+  }
+}

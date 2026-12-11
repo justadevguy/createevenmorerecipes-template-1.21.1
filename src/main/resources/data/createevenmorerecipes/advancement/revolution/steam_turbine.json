@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/industrial_gate",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compound_turbine"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.steam_turbine.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.steam_turbine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compound_turbine"
+          }
+        ]
+      }
+    }
+  }
+}

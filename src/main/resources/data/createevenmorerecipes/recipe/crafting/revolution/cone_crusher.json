@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "UMU",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "U": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    },
+    "W": {
+      "item": "create:crushing_wheel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cone_crusher",
+    "count": 1
+  }
+}

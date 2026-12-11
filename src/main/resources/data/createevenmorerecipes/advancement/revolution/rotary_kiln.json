@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/casting_gate",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rotary_kiln"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.rotary_kiln.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.rotary_kiln.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rotary_kiln"
+          }
+        ]
+      }
+    }
+  }
+}

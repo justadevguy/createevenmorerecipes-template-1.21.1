@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/rotary_kiln",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:industrial_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.industrial_gate.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.industrial_gate.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:industrial_mechanism"
+          }
+        ]
+      }
+    }
+  }
+}

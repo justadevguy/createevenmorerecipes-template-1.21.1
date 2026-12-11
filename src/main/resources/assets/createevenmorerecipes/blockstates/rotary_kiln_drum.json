@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/rotary_kiln_drum"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/rotary_kiln_drum",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/rotary_kiln_drum",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/rotary_kiln_drum",
+      "y": 90
+    }
+  }
+}

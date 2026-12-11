@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "GMG",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:industrial_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "S": {
+      "item": "createevenmorerecipes:steel_saw"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:plasma_cutter",
+    "count": 1
+  }
+}

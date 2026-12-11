@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "GMG",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/cast_iron"
+    },
+    "M": {
+      "item": "createevenmorerecipes:casting_mechanism"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rotary_kiln",
+    "count": 1
+  }
+}

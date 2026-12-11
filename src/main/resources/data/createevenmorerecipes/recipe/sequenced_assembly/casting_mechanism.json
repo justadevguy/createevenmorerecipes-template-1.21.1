@@ -1,0 +1,89 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "createevenmorerecipes:thermal_mechanism"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "createevenmorerecipes:casting_mechanism"
+    },
+    {
+      "chance": 8.0,
+      "id": "createevenmorerecipes:thermal_mechanism"
+    },
+    {
+      "chance": 6.0,
+      "id": "createevenmorerecipes:cast_iron_sheet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_casting_mechanism"
+        },
+        {
+          "tag": "createevenmorerecipes:gated/plates/cast_iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_casting_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_casting_mechanism"
+        },
+        {
+          "item": "createevenmorerecipes:casting_sand"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_casting_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_casting_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "createevenmorerecipes:molten_cast_iron",
+          "amount": 90
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_casting_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createevenmorerecipes:incomplete_casting_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createevenmorerecipes:incomplete_casting_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "createevenmorerecipes:incomplete_casting_mechanism"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/compressed_cnc_mill"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/compressed_cnc_mill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/compressed_cnc_mill",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/compressed_cnc_mill",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/industrial_plc"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/industrial_plc"
+    }
+  }
+}

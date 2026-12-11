@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/hydraulic_hammer"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/hydraulic_hammer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/hydraulic_hammer",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/hydraulic_hammer",
+      "y": 90
+    }
+  }
+}

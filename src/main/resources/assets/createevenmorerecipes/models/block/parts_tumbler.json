@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/revolution/parts_tumbler_top",
+    "side": "createevenmorerecipes:block/revolution/parts_tumbler_side",
+    "bottom": "createevenmorerecipes:block/revolution/parts_tumbler_bottom"
+  }
+}

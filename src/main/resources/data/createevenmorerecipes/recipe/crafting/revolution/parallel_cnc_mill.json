@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "UUU",
+    " M "
+  ],
+  "key": {
+    "U": {
+      "item": "createevenmorerecipes:cnc_mill"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:parallel_cnc_mill",
+    "count": 1
+  }
+}

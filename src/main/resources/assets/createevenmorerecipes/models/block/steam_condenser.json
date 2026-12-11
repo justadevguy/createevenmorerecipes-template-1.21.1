@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/revolution/steam_condenser_top",
+    "side": "createevenmorerecipes:block/revolution/steam_condenser_side",
+    "bottom": "createevenmorerecipes:block/revolution/steam_condenser_bottom"
+  }
+}

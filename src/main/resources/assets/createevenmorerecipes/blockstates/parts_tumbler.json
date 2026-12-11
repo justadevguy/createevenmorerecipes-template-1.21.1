@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/parts_tumbler"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/parts_tumbler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/parts_tumbler",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/parts_tumbler",
+      "y": 90
+    }
+  }
+}

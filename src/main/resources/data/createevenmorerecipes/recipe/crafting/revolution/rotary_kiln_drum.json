@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "FCF",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rotary_kiln_drum",
+    "count": 1
+  }
+}

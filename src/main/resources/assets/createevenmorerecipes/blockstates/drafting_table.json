@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "createevenmorerecipes:block/drafting_table" },
+    "facing=south": { "model": "createevenmorerecipes:block/drafting_table", "y": 180 },
+    "facing=west":  { "model": "createevenmorerecipes:block/drafting_table", "y": 270 },
+    "facing=east":  { "model": "createevenmorerecipes:block/drafting_table", "y": 90 }
+  }
+}

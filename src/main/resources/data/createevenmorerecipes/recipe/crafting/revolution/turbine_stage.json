@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "GCG",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "W": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:turbine_stage",
+    "count": 1
+  }
+}

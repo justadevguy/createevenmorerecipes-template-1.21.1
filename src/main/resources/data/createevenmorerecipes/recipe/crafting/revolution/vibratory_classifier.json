@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "UMU",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "U": {
+      "item": "createevenmorerecipes:bronze_bushing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:bronze_casing"
+    },
+    "F": {
+      "item": "create:brass_funnel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:vibratory_classifier",
+    "count": 1
+  }
+}

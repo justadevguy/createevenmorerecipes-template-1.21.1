@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/welding_station"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/welding_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/welding_station",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/welding_station",
+      "y": 90
+    }
+  }
+}

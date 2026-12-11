@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/optical_scanner"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/optical_scanner"
+    }
+  }
+}

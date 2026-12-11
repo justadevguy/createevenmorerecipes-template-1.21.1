@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:revolution/cnc_automation",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_cnc_mill"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.revolution.compressed_industry.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.revolution.compressed_industry.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cnc_mill"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:paper" },
+    { "tag": "c:dyes/blue" },
+    { "tag": "c:plates/iron" }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:machining_blueprint",
+    "count": 2
+  }
+}

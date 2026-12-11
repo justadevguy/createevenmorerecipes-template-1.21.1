@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/revolution/industrial_plc_top",
+    "side": "createevenmorerecipes:block/revolution/industrial_plc_side",
+    "bottom": "createevenmorerecipes:block/revolution/industrial_plc_bottom"
+  }
+}

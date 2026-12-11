@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/batch_counter"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/batch_counter"
+    }
+  }
+}
