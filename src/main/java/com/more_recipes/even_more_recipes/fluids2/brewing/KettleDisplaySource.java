@@ -50,6 +50,7 @@ public class KettleDisplaySource extends DisplaySource {
             case RUNNING -> Component.translatable(KEY + "running", kettle.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
             case TOO_SLOW -> Component.translatable(KEY + "too_slow", KettleBlockEntity.MIN_RPM);
+            case TOO_WARM -> Component.translatable("createevenmorerecipes.nitrator.too_warm");
             case NEEDS_HEAT -> Component.translatable(KEY + "needs_heat");
             case IDLE -> Component.translatable(KEY + "idle");
         };

@@ -1217,6 +1217,20 @@
     "createevenmorerecipes:sealed_concrete",
     "createevenmorerecipes:fiberglass_panel",
     "createevenmorerecipes:parallel_injection_molder_lane",
-    "createevenmorerecipes:routed_injection_molder_lane"
+    "createevenmorerecipes:routed_injection_molder_lane",
+    "createevenmorerecipes:nitrator",
+    "createevenmorerecipes:propellant_mixer",
+    "createevenmorerecipes:soul_still",
+    "createevenmorerecipes:compressed_soul_still",
+    "createevenmorerecipes:charge_loader",
+    "createevenmorerecipes:mending_bath",
+    "createevenmorerecipes:soul_oil_lantern",
+    "createevenmorerecipes:blasting_charge",
+    "createevenmorerecipes:pharmacy_reactor",
+    "createevenmorerecipes:compressed_pharmacy_reactor",
+    "createevenmorerecipes:parallel_pharmacy_reactor",
+    "createevenmorerecipes:routed_pharmacy_reactor",
+    "createevenmorerecipes:parallel_pharmacy_reactor_lane",
+    "createevenmorerecipes:routed_pharmacy_reactor_lane"
   ]
 }

@@ -18,6 +18,7 @@ public final class FluidExpansion2JEI {
         BreweryJEI.addCategories(categories); // X1a
         CellarJEI.addCategories(categories); // X1b
         PolymersJEI.addCategories(categories); // X2
+        AlchemyJEI.addCategories(categories); // X5
         // one line per stage: XxxJEI.addCategories(categories);
     }
 
@@ -25,11 +26,13 @@ public final class FluidExpansion2JEI {
         BreweryJEI.register(registration); // X1a
         CellarJEI.register(registration); // X1b
         PolymersJEI.register(registration); // X2
+        AlchemyJEI.register(registration); // X5
         // one line per stage: XxxJEI.register(registration);
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
         PolymersJEI.registerCatalysts(registration); // X2
+        AlchemyJEI.registerCatalysts(registration); // X5
         // one line per stage: XxxJEI.registerCatalysts(registration);
     }
 }

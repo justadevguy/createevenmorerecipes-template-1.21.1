@@ -59,6 +59,14 @@
     "createevenmorerecipes:parallel_injection_molder",
     "createevenmorerecipes:routed_injection_molder",
     "createevenmorerecipes:parallel_injection_molder_lane",
-    "createevenmorerecipes:routed_injection_molder_lane"
+    "createevenmorerecipes:routed_injection_molder_lane",
+    "createevenmorerecipes:nitrator",
+    "createevenmorerecipes:propellant_mixer",
+    "createevenmorerecipes:soul_still",
+    "createevenmorerecipes:compressed_soul_still",
+    "createevenmorerecipes:charge_loader",
+    "createevenmorerecipes:mending_bath",
+    "createevenmorerecipes:pharmacy_reactor",
+    "createevenmorerecipes:compressed_pharmacy_reactor"
   ]
 }

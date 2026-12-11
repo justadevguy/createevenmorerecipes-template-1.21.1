@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:charge_loading",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:anfo_emulsion",
+      "amount": 250
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:blasting_charge",
+      "count": 1
+    }
+  ]
+}

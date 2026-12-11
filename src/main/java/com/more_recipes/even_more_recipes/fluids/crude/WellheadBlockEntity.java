@@ -52,6 +52,22 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
             setChanged();
         }
     };
+    /** Fluid Expansion II X5: Fracking Fluid and Proppant Slurry tanks (see {@code fluids2.fracking.Fracking}). */
+    private final FluidTank frack = new FluidTank(com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.TANK_CAPACITY,
+        stack -> stack.getFluid() == com.more_recipes.even_more_recipes.fluids2.Fluids2.FRACKING_FLUID.source().get()) {
+        @Override
+        protected void onContentsChanged() {
+            setChanged();
+        }
+    };
+    private final FluidTank proppant = new FluidTank(com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.TANK_CAPACITY,
+        stack -> stack.getFluid() == com.more_recipes.even_more_recipes.fluids2.Fluids2.PROPPANT_SLURRY.source().get()) {
+        @Override
+        protected void onContentsChanged() {
+            setChanged();
+        }
+    };
+    private double frackDebt;
     private final IFluidHandler handler = new WellHandler();
     private double mudDebt;
 
@@ -83,6 +99,22 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
     public IFluidHandler fluidHandler() {
         return handler;
+    }
+
+    public FluidTank frackTank() {
+        return frack;
+    }
+
+    public FluidTank proppantTank() {
+        return proppant;
+    }
+
+    public double frackDebt() {
+        return frackDebt;
+    }
+
+    public void setFrackDebt(double value) {
+        frackDebt = value;
     }
 
     public Status status() {
@@ -185,6 +217,7 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         containedFluidTooltip(tooltip, isPlayerSneaking, output);
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "mud", mud.getFluidAmount(), MUD_CAPACITY)
             .withStyle(ChatFormatting.GOLD)));
+        com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.goggleLines(tooltip, frack, proppant);
         wellLines(tooltip, reportedDeposit(), repRate, repMud, status);
         return true;
     }
@@ -234,6 +267,9 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tag.put("Output", output.writeToNBT(registries, new CompoundTag()));
         tag.put("Mud", mud.writeToNBT(registries, new CompoundTag()));
         tag.putDouble("MudDebt", mudDebt);
+        tag.put("Frack", frack.writeToNBT(registries, new CompoundTag()));
+        tag.put("Proppant", proppant.writeToNBT(registries, new CompoundTag()));
+        tag.putDouble("FrackDebt", frackDebt);
         tag.putInt("RepCapacity", repCapacity);
         tag.putLong("RepRemaining", repRemaining);
         tag.putBoolean("RepSour", repSour);
@@ -250,6 +286,9 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         output.readFromNBT(registries, tag.getCompound("Output"));
         mud.readFromNBT(registries, tag.getCompound("Mud"));
         mudDebt = tag.getDouble("MudDebt");
+        frack.readFromNBT(registries, tag.getCompound("Frack"));
+        proppant.readFromNBT(registries, tag.getCompound("Proppant"));
+        frackDebt = tag.getDouble("FrackDebt");
         repCapacity = tag.getInt("RepCapacity");
         repRemaining = tag.getLong("RepRemaining");
         repSour = tag.getBoolean("RepSour");
@@ -264,26 +303,32 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
     private final class WellHandler implements IFluidHandler {
         @Override
         public int getTanks() {
-            return 2;
+            return 4;
         }
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? output.getFluid() : mud.getFluid();
+            return tank == 0 ? output.getFluid() : tank == 1 ? mud.getFluid() : tank == 2 ? frack.getFluid() : proppant.getFluid();
         }
 
         @Override
         public int getTankCapacity(int tank) {
-            return tank == 0 ? OUTPUT_CAPACITY : MUD_CAPACITY;
+            return tank == 0 ? OUTPUT_CAPACITY : tank == 1 ? MUD_CAPACITY
+                : com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.TANK_CAPACITY;
         }
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 1 && mud.isFluidValid(stack);
+            return tank == 1 ? mud.isFluidValid(stack) : tank == 2 ? frack.isFluidValid(stack)
+                : tank == 3 && proppant.isFluidValid(stack);
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            if (frack.isFluidValid(resource))
+                return frack.fill(resource, action);
+            if (proppant.isFluidValid(resource))
+                return proppant.fill(resource, action);
             return mud.fill(resource, action);
         }
 

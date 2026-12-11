@@ -43,14 +43,21 @@ public class BrewingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
         List<String> errors = super.validate();
         if (fluidIngredients.isEmpty() && ingredients.isEmpty())
             errors.add("Needs at least one ingredient.");
-        if (needsFluidResult() ? fluidResults.size() != 1 : !fluidResults.isEmpty() || results.isEmpty())
-            errors.add(needsFluidResult() ? "Needs exactly one fluid result." : "Needs an item result and no fluid result.");
+        if (needsFluidResult() && (fluidResults.size() > 1 || (fluidResults.isEmpty() && !allowNoFluidResult())))
+            errors.add(allowNoFluidResult() ? "Needs at most one fluid result." : "Needs exactly one fluid result.");
+        if (!needsFluidResult() && (!fluidResults.isEmpty() || results.isEmpty()))
+            errors.add("Needs an item result and no fluid result.");
         return errors;
     }
 
-    /** True (brewing, carbonating): the result is one fluid. False (X2 Molding / Layup): the result is an item. */
+    /** True (brewing, carbonating, X5 chemistry): the result is a fluid. False (X2 Molding / Layup): the result is an item. */
     protected boolean needsFluidResult() {
         return true;
+    }
+
+    /** Brewing and Carbonating always make a fluid; the X5 chemistry types may make an item only. */
+    protected boolean allowNoFluidResult() {
+        return false;
     }
 
     @Override

@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:antidote",
+      "amount": 100
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:antidote_vial",
+      "count": 1
+    }
+  ]
+}

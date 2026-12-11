@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diethyl_ether",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:saline_solution",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:anesthetic",
+      "amount": 500
+    }
+  ]
+}

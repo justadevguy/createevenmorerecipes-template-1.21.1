@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:compounding",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:plant_oil",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "create:honey",
+      "amount": 250
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:healing_salve",
+      "amount": 500
+    }
+  ]
+}

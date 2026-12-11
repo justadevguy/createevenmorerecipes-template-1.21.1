@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "flare": "createevenmorerecipes:block/fluids2/signal_flare",
+    "particle": "createevenmorerecipes:block/fluids2/signal_flare"
+  },
+  "elements": [
+    {
+      "name": "stick",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#flare"
+        },
+        "east": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#flare"
+        },
+        "south": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#flare"
+        },
+        "west": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#flare"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#flare"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#flare"
+        }
+      }
+    }
+  ]
+}

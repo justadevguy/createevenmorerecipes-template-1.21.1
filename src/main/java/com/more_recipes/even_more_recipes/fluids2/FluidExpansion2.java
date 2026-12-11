@@ -22,6 +22,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.init(); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.init(); // X1b
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.init(); // X2
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.init(); // X5
         // one line per stage sub-holder: Xxx.init();
     }
 
@@ -29,6 +30,7 @@ public final class FluidExpansion2 {
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.register(modEventBus); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.register(modEventBus); // X1b
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.register(modEventBus); // X5
         // one line per stage sub-holder: Xxx.register(modEventBus);
     }
 
@@ -37,6 +39,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.commonSetup(); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.commonSetup(); // X1b
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.commonSetup(); // X2
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.commonSetup(); // X5
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 
@@ -44,6 +47,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.registerCapabilities(event); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.registerCapabilities(event); // X1b
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.registerCapabilities(event); // X2
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.registerCapabilities(event); // X5
         // one line per stage sub-holder: Xxx.registerCapabilities(event);
     }
 
@@ -53,6 +57,7 @@ public final class FluidExpansion2 {
         items.addAll(com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.tabItems()); // X1a
         items.addAll(com.more_recipes.even_more_recipes.fluids2.Cellar.tabItems()); // X1b
         items.addAll(com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.tabItems()); // X2
+        items.addAll(com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.tabItems()); // X5
         // one line per stage sub-holder: items.addAll(Xxx.tabItems());
         return items;
     }

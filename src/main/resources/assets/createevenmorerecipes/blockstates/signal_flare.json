@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "long=true": {
+      "model": "createevenmorerecipes:block/fluids2/signal_flare"
+    },
+    "long=false": {
+      "model": "createevenmorerecipes:block/fluids2/signal_flare"
+    }
+  }
+}

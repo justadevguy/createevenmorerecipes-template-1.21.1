@@ -39,10 +39,31 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 public class BrewingCategory extends CreateRecipeCategory<BrewingRecipe> {
 
     private final boolean kettle;
+    private final net.minecraft.world.level.ItemLike machine;
 
     public BrewingCategory(Info<BrewingRecipe> info, boolean kettle) {
+        this(info, kettle, kettle ? Brewing.KETTLE_ITEM.get() : Carbonating.CARBONATOR_ITEM.get());
+    }
+
+    /** {@code machine} is drawn over the arrow (the X5 chemistry categories pass their own machine). */
+    public BrewingCategory(Info<BrewingRecipe> info, boolean kettle, net.minecraft.world.level.ItemLike machine) {
         super(info);
         this.kettle = kettle;
+        this.machine = machine;
+    }
+
+    /** A category of a recipe type that shares the Kettle's layout (no heat bar unless {@code heated}). */
+    public static CreateRecipeCategory<BrewingRecipe> chem(String id, com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType type,
+                                                           boolean heated, net.minecraft.world.level.ItemLike icon,
+                                                           List<java.util.function.Supplier<net.minecraft.world.level.ItemLike>> catalysts) {
+        CreateRecipeCategory.Builder<BrewingRecipe> builder = new CreateRecipeCategory.Builder<BrewingRecipe>(BrewingRecipe.class)
+            .addTypedRecipes(type);
+        for (java.util.function.Supplier<net.minecraft.world.level.ItemLike> catalyst : catalysts)
+            builder = builder.catalyst(catalyst);
+        if (heated)
+            builder = builder.catalyst(AllBlocks.BLAZE_BURNER::get);
+        return builder.itemIcon(icon).emptyBackground(178, heated ? 103 : 78)
+            .build(BreweryJEI.id(id), info -> new BrewingCategory(info, heated, icon));
     }
 
     /** The Brewing category, registered by {@link BreweryJEI}. */
@@ -108,7 +129,7 @@ public class BrewingCategory extends CreateRecipeCategory<BrewingRecipe> {
     @Override
     protected void draw(BrewingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
         AllGuiTextures.JEI_ARROW.render(graphics, 80, 33);
-        GuiGameElement.of((kettle ? Brewing.KETTLE_ITEM.get() : Carbonating.CARBONATOR_ITEM.get()))
+        GuiGameElement.of(machine.asItem())
             .scale(1.5)
             .at(81, 4)
             .render(graphics);

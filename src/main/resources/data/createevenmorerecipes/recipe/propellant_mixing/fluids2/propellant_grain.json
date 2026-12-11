@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:propellant_mixing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:solid_propellant_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:propellant_grain",
+      "count": 3
+    }
+  ]
+}

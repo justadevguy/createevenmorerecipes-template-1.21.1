@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/fluids2/parallel_pharmacy_reactor"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/fluids2/parallel_pharmacy_reactor",
+      "y": 90
+    }
+  }
+}
