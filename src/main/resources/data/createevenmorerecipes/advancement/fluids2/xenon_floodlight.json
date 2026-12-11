@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:xenon_floodlight"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.xenon_floodlight.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.xenon_floodlight.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "xenon_floodlight": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:xenon_floodlight"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "xenon_floodlight"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/neon_tube"
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mug_of_coffee"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.coffee.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.coffee.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mug_of_coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_coffee"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mug_of_coffee"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/brewing_kettle"
+}

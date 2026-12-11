@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:brewing_kettle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "brewing_kettle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:brewing_kettle"
+          }
+        ]
+      }
+    },
+    "injection_molder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:injection_molder"
+          }
+        ]
+      }
+    },
+    "hydraulic_line": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:hydraulic_line"
+          }
+        ]
+      }
+    },
+    "spray_painter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:spray_painter"
+          }
+        ]
+      }
+    },
+    "pharmacy_reactor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pharmacy_reactor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "brewing_kettle",
+      "injection_molder",
+      "hydraulic_line",
+      "spray_painter",
+      "pharmacy_reactor"
+    ]
+  ]
+}

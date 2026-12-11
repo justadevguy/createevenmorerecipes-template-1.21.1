@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blasting_charge"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.blasting_charge.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.blasting_charge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "blasting_charge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blasting_charge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "blasting_charge"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

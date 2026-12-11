@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:large_cask"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.large_cask.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.large_cask.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "large_cask": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:large_cask"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "large_cask"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/oak_cask"
+}

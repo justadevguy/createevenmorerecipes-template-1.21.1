@@ -1,0 +1,269 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beer_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.all_drinks.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.all_drinks.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beer_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:beer_bottle"
+          }
+        ]
+      }
+    },
+    "ale_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ale_bottle"
+          }
+        ]
+      }
+    },
+    "stout_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stout_bottle"
+          }
+        ]
+      }
+    },
+    "berry_wine_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_wine_bottle"
+          }
+        ]
+      }
+    },
+    "glow_wine_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glow_wine_bottle"
+          }
+        ]
+      }
+    },
+    "dandelion_wine_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:dandelion_wine_bottle"
+          }
+        ]
+      }
+    },
+    "whiskey_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:whiskey_bottle"
+          }
+        ]
+      }
+    },
+    "rum_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rum_bottle"
+          }
+        ]
+      }
+    },
+    "vodka_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:vodka_bottle"
+          }
+        ]
+      }
+    },
+    "apple_juice_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:apple_juice_bottle"
+          }
+        ]
+      }
+    },
+    "carrot_juice_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:carrot_juice_bottle"
+          }
+        ]
+      }
+    },
+    "berry_juice_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:berry_juice_bottle"
+          }
+        ]
+      }
+    },
+    "melon_juice_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:melon_juice_bottle"
+          }
+        ]
+      }
+    },
+    "glow_berry_juice_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:glow_berry_juice_bottle"
+          }
+        ]
+      }
+    },
+    "soda_pop_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:soda_pop_bottle"
+          }
+        ]
+      }
+    },
+    "sparkling_water_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:sparkling_water_bottle"
+          }
+        ]
+      }
+    },
+    "mineral_water_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mineral_water_bottle"
+          }
+        ]
+      }
+    },
+    "mug_of_coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_coffee"
+          }
+        ]
+      }
+    },
+    "mug_of_broth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mug_of_broth"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beer_bottle"
+    ],
+    [
+      "ale_bottle"
+    ],
+    [
+      "stout_bottle"
+    ],
+    [
+      "berry_wine_bottle"
+    ],
+    [
+      "glow_wine_bottle"
+    ],
+    [
+      "dandelion_wine_bottle"
+    ],
+    [
+      "whiskey_bottle"
+    ],
+    [
+      "rum_bottle"
+    ],
+    [
+      "vodka_bottle"
+    ],
+    [
+      "apple_juice_bottle"
+    ],
+    [
+      "carrot_juice_bottle"
+    ],
+    [
+      "berry_juice_bottle"
+    ],
+    [
+      "melon_juice_bottle"
+    ],
+    [
+      "glow_berry_juice_bottle"
+    ],
+    [
+      "soda_pop_bottle"
+    ],
+    [
+      "sparkling_water_bottle"
+    ],
+    [
+      "mineral_water_bottle"
+    ],
+    [
+      "mug_of_coffee"
+    ],
+    [
+      "mug_of_broth"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/whiskey"
+}

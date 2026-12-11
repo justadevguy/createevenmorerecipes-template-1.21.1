@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mending_bath"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.mending_bath.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.mending_bath.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mending_bath": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:mending_bath"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mending_bath"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/soul_still"
+}

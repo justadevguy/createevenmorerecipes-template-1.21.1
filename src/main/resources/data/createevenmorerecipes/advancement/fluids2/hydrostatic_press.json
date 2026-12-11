@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hydrostatic_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.hydrostatic_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.hydrostatic_press.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hydrostatic_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:hydrostatic_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hydrostatic_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/hydraulic_motor"
+}

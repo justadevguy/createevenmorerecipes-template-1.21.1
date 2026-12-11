@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:plaster_wall"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.plaster_wall.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.plaster_wall.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "plaster_wall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:plaster_wall"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plaster_wall"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

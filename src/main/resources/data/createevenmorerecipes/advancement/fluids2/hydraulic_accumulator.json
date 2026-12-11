@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hydraulic_accumulator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.hydraulic_accumulator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.hydraulic_accumulator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hydraulic_accumulator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:hydraulic_accumulator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hydraulic_accumulator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/hydraulic_motor"
+}

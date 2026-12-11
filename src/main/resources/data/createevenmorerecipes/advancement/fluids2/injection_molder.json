@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:injection_molder"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.injection_molder.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.injection_molder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "injection_molder": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:injection_molder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "injection_molder"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

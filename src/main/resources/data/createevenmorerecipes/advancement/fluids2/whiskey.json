@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:whiskey_bottle"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.whiskey.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.whiskey.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "whiskey_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:whiskey_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "whiskey_bottle"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/oak_cask"
+}

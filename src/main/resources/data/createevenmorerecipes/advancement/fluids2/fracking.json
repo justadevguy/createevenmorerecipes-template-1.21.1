@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fracking_fluid_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.fracking.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.fracking.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fracking_fluid_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:fracking_fluid_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fracking_fluid_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:juice_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.juice_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.juice_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "juice_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:juice_press"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "juice_press"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

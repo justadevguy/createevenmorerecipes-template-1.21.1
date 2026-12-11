@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:beverage_tap"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.beverage_tap.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.beverage_tap.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "beverage_tap": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:beverage_tap"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "beverage_tap"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/oak_cask"
+}

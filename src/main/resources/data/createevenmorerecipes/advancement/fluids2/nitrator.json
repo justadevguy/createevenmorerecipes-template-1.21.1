@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:nitrator"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.nitrator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.nitrator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nitrator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:nitrator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nitrator"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

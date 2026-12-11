@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cryo_dewar"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.cryo_dewar.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.cryo_dewar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cryo_dewar": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryo_dewar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cryo_dewar"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/neon_tube"
+}
