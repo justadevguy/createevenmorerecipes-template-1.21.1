@@ -176,7 +176,7 @@ public class ParallelKettleBlockEntity extends KettleBlockEntity implements Rout
         if (packItem.isEmpty() || master == null || !packageInv.getStackInSlot(0).isEmpty())
             return;
         for (int slot = 0; slot < inputInv.getSlots(); slot++)
-            if (!inputInv.getStackInSlot(slot).isEmpty())
+            if (!inputInv.getStackInSlot(slot).isEmpty() && !isReusable(inputInv.getStackInSlot(slot)))
                 return;
         List<ItemStack> items = new ArrayList<>();
         for (int slot = 0; slot < outputInv.getSlots(); slot++) {
@@ -192,6 +192,11 @@ public class ParallelKettleBlockEntity extends KettleBlockEntity implements Rout
         packItem = ItemStack.EMPTY;
         packAddress = "";
         setChanged();
+    }
+
+    /** True for an input item that stays in the slot between runs (X2: a mould), so it does not hold up packing. */
+    protected boolean isReusable(ItemStack stack) {
+        return false;
     }
 
     private static ItemStack withSlots(ItemStack box, List<ItemStack> slots) {

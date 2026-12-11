@@ -87,7 +87,7 @@ public final class Brewing {
     }
 
     /** Fluid and item handler of a Kettle-like block entity type. */
-    static void registerKettle(RegisterCapabilitiesEvent event, BlockEntityType<? extends KettleBlockEntity> type) {
+    public static void registerKettle(RegisterCapabilitiesEvent event, BlockEntityType<? extends KettleBlockEntity> type) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler());
     }

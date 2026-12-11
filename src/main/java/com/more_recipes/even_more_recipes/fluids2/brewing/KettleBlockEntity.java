@@ -366,7 +366,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     // ---- Matching -----------------------------------------------------------------------------------------------
 
     /** For each fluid ingredient, the input tank that covers it (each tank used once), or null if one is not covered. */
-    private int @Nullable [] fluidPlan(BrewingRecipe recipe) {
+    public int @Nullable [] fluidPlan(BrewingRecipe recipe) {
         List<SizedFluidIngredient> wanted = recipe.getFluidIngredients();
         int[] plan = new int[wanted.size()];
         boolean[] used = new boolean[INPUT_TANKS];
@@ -519,7 +519,8 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         return true;
     }
 
-    private void consume(BrewingRecipe recipe) {
+    /** Takes one run's inputs (X2: the Injection Molder keeps its moulds). */
+    protected void consume(BrewingRecipe recipe) {
         int[] plan = fluidPlan(recipe);
         List<SizedFluidIngredient> wanted = recipe.getFluidIngredients();
         if (plan != null)
