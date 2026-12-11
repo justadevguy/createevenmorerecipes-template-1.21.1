@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "CXB",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "C": {
+      "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "X": {
+      "item": "create:mechanical_press"
+    },
+    "B": {
+      "item": "createevenmorerecipes:hydraulic_fluid_bucket"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hydrostatic_press"
+  }
+}

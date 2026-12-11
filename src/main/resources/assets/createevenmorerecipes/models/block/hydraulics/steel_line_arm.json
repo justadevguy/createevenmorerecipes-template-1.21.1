@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/hydraulics/line_arm",
+  "textures": {
+    "body": "createevenmorerecipes:block/hydraulics/line_steel",
+    "band": "createevenmorerecipes:block/steel_sheet_block",
+    "particle": "createevenmorerecipes:block/hydraulics/line_steel"
+  }
+}
