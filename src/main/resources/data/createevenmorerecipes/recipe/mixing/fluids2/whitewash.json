@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lime_water",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:whitewash",
+      "amount": 500
+    }
+  ]
+}

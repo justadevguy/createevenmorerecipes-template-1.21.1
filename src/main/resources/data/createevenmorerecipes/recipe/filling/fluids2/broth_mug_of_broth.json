@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mug"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:broth",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mug_of_broth"
+    }
+  ]
+}

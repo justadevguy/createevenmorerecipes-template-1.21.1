@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:styrene",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polystyrene_pellets",
+      "count": 4
+    }
+  ],
+  "processing_time": 200
+}

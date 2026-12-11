@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ammonium_sulfate_solution",
+      "amount": 750
+    }
+  ],
+  "processing_time": 200
+}

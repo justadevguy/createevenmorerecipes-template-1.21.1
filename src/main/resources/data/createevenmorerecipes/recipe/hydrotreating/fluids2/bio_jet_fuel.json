@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:hydrotreating",
+  "catalyst": {
+    "item": "createevenmorerecipes:zeolite_catalyst"
+  },
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:algae_oil",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:crude_hydrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bio_jet_fuel",
+      "amount": 500
+    }
+  ],
+  "processing_time": 200
+}

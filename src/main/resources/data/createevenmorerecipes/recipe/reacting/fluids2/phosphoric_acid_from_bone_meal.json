@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:phosphoric_acid",
+      "amount": 100
+    },
+    {
+      "id": "createevenmorerecipes:gypsum"
+    }
+  ],
+  "processing_time": 200
+}

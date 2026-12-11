@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "ingredients": [
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:glucose_solution",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:enzyme_solution",
+      "amount": 500
+    }
+  ],
+  "processing_time": 1800
+}

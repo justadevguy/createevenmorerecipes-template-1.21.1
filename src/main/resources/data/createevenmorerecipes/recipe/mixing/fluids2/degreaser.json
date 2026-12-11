@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:hexane",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:soap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:degreaser",
+      "amount": 500
+    }
+  ]
+}

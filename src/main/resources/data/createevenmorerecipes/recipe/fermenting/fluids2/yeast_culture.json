@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:yeast_culture",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 1200
+}

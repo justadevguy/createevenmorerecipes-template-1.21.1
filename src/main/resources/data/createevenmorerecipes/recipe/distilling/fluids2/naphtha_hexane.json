@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "levels": [
+    4,
+    8
+  ],
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:naphtha",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hexane",
+      "amount": 300
+    },
+    {
+      "id": "createevenmorerecipes:petroleum_gas",
+      "amount": 150
+    }
+  ],
+  "processing_time": 200
+}

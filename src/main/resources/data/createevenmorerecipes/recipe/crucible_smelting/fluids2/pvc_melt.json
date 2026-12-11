@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    },
+    {
+      "item": "createevenmorerecipes:pvc_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:pvc_melt",
+      "amount": 500
+    }
+  ],
+  "processing_time": 100
+}

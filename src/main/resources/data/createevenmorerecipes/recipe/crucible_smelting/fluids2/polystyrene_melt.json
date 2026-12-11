@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:polystyrene_pellets"
+    },
+    {
+      "item": "createevenmorerecipes:polystyrene_pellets"
+    },
+    {
+      "item": "createevenmorerecipes:polystyrene_pellets"
+    },
+    {
+      "item": "createevenmorerecipes:polystyrene_pellets"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:polystyrene_melt",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 100
+}

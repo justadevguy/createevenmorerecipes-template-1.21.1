@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:algae_slurry",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:algae_oil",
+      "amount": 250
+    },
+    {
+      "id": "minecraft:water",
+      "amount": 700
+    }
+  ],
+  "processing_time": 200
+}

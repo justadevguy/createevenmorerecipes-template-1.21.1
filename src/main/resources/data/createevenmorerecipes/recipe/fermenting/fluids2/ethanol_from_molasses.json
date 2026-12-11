@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:fermenting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molasses",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:yeast_culture",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:carbon_dioxide",
+      "amount": 150
+    }
+  ],
+  "processing_time": 2400
+}

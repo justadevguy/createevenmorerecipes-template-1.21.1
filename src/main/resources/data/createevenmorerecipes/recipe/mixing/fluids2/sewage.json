@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:manure_slurry",
+      "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:soap"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sewage",
+      "amount": 1000
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:polymerizing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acrylic_monomer",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acrylic_sheet",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}
