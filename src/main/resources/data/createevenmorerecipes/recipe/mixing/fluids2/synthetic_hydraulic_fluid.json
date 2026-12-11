@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:synthetic_lubricant",
+      "amount": 750
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ethylene_glycol",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:synthetic_hydraulic_fluid",
+      "amount": 1000
+    }
+  ]
+}

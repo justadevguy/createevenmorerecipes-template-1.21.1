@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:magma_slurry",
+      "amount": 500
+    }
+  ],
+  "processing_time": 200
+}

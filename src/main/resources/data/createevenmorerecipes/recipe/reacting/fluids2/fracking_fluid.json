@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 700
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bentonite_slurry",
+      "amount": 200
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acid_wash",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fracking_fluid",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 100
+}

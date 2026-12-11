@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:reacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:chlorine",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:ammonia",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:lye",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ammonium_perchlorate_slurry",
+      "amount": 500
+    }
+  ],
+  "processing_time": 200
+}

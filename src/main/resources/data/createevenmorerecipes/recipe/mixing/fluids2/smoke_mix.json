@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:potash_brine",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoke_mix",
+      "amount": 500
+    }
+  ]
+}

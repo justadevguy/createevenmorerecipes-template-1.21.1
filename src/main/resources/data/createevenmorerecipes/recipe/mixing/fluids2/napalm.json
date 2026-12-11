@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:soap"
+    },
+    {
+      "item": "createevenmorerecipes:rubber"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:gasoline",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:napalm",
+      "amount": 500
+    }
+  ]
+}

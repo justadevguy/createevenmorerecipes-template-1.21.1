@@ -249,6 +249,51 @@ def biorefinery():
          [fr(m("bio_jet_fuel"), 500)], 200, "superheated", catalyst=ZEOLITE)
 
 
+# ---- X5 fluids on existing machines (Propellants, Nether, Pharmacy, Mining, Rocket-ready oxidisers) ------------------------
+def x5_fluids():
+    mix = "create:mixing"
+    proc(mix, "saline_solution", it(m("salt")) + [fl(m("distilled_water"), 500)], [fr(m("saline_solution"), 500)])
+    proc(mix, "antiseptic_isopropanol", [fl(m("isopropanol"), 250), fl("minecraft:water", 750)], [fr(m("antiseptic"), 1000)])
+    proc(mix, "antiseptic_vodka", [fl(m("vodka"), 250), fl("minecraft:water", 750)], [fr(m("antiseptic"), 1000)])
+    proc(mix, "liquid_light", it("minecraft:glowstone_dust") + [fl(m("acetic_acid"), 250)], [fr(m("liquid_light"), 250)])
+    proc(mix, "nether_brine", it("minecraft:netherrack") + [fl(m("lye"), 250), fl("minecraft:water", 250)],
+         [fr(m("nether_brine"), 500)])
+    proc(mix, "napalm", it(m("soap")) + it(m("rubber")) + [fl(m("gasoline"), 500)], [fr(m("napalm"), 500)], None, "heated")
+    proc(mix, "greek_fire", it(m("sulfur")) + it(m("rosin")) + [fl(m("naphtha"), 500)], [fr(m("greek_fire"), 500)], None,
+         "heated")
+    proc(mix, "flare_mix", it(m("rosin")) + it(m("sulfur")) + [fl(m("rocket_kerosene"), 250)], [fr(m("flare_mix"), 500)])
+    proc(mix, "smoke_mix", it(m("rosin")) + [fl(m("potash_brine"), 250)], [fr(m("smoke_mix"), 500)])
+    proc(mix, "bentonite_slurry", it("minecraft:clay_ball", 2) + [fl("minecraft:water", 500)], [fr(m("bentonite_slurry"), 500)])
+    proc(mix, "proppant_slurry", [tg("c:sands")] * 2 + [fl("minecraft:water", 500), fl(m("plant_oil"), 100)],
+         [fr(m("proppant_slurry"), 500)])
+    proc("reacting", "fracking_fluid",
+         [fl("minecraft:water", 700), fl(m("bentonite_slurry"), 200), fl(m("acid_wash"), 100)], [fr(m("fracking_fluid"), 1000)], 100)
+    proc(mix, "hydraulic_fluid", [fl(m("base_oil"), 950), fl(m("silicone_oil"), 50)], [fr(m("hydraulic_fluid"), 1000)])
+    proc(mix, "synthetic_hydraulic_fluid", [fl(m("synthetic_lubricant"), 750), fl(m("ethylene_glycol"), 250)],
+         [fr(m("synthetic_hydraulic_fluid"), 1000)])
+    # rocket-ready oxidisers / fuels (the Rocket update consumes them)
+    proc("hydrotreating", "rocket_kerosene", [fl(m("kerosene"), 1000), fl(m("crude_hydrogen"), 100)],
+         [fr(m("rocket_kerosene"), 900)], 200, "superheated", catalyst=ZEOLITE)
+    proc("reacting", "hydrogen_peroxide", [fl(m("crude_hydrogen"), 500), fl(m("oxygen"), 500)],
+         [fr(m("hydrogen_peroxide"), 500)], 200)
+    proc("reacting", "hydrazine", [fl(m("ammonia"), 500), fl(m("hydrogen_peroxide"), 500)], [fr(m("hydrazine"), 500)], 200,
+         "heated")
+    proc("reacting", "hypergolic_fuel", [fl(m("hydrazine"), 500), fl(m("methanol"), 500)], [fr(m("hypergolic_fuel"), 750)], 200)
+    proc("reacting", "ammonium_perchlorate_slurry", [fl(m("chlorine"), 250), fl(m("ammonia"), 250), fl(m("lye"), 250)],
+         [fr(m("ammonium_perchlorate_slurry"), 500)], 200, "heated")
+    proc("reacting", "anfo_emulsion", it(m("ammonium_nitrate")) + [fl(m("diesel"), 500)], [fr(m("anfo_emulsion"), 500)], 200)
+    # cryogenic liquids on the Cryo Chiller
+    proc("chilling", "liquid_hydrogen", [fl(m("dry_hydrogen"), 2000)], [fr(m("liquid_hydrogen"), 500)], 300, cold="cryogenic")
+    proc("chilling", "liquid_methane", [fl(m("natural_gas"), 2000)], [fr(m("liquid_methane"), 500)], 300, cold="cryogenic")
+    proc("chilling", "liquid_helium", [fl(m("helium"), 2000)], [fr(m("liquid_helium"), 500)], 300, cold="cryogenic")
+    # nether / end / experience
+    proc("crucible_smelting", "magma_slurry", it("minecraft:magma_block"), [fr(m("magma_slurry"), 500)], 200, "superheated")
+    proc("crucible_smelting", "liquid_experience", it("minecraft:experience_bottle"), [fr(m("liquid_experience"), 70)], 100,
+         "heated")
+    proc("autoclaving", "dragons_breath", [fl(m("ender_vapor"), 500)] + it("minecraft:blaze_powder"),
+         [fr(m("dragons_breath"), 250)], 200, "heated")
+
+
 def build():
     brewery()
     polymers()
@@ -256,6 +301,7 @@ def build():
     construction()
     agro()
     biorefinery()
+    x5_fluids()
 
 
 # ---- checks ---------------------------------------------------------------------------------------------------------

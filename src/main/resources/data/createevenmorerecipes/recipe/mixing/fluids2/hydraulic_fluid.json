@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:base_oil",
+      "amount": 950
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:silicone_oil",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:hydraulic_fluid",
+      "amount": 1000
+    }
+  ]
+}

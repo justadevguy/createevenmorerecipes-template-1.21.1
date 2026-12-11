@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:sulfur"
+    },
+    {
+      "item": "createevenmorerecipes:rosin"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:naphtha",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:greek_fire",
+      "amount": 500
+    }
+  ]
+}
