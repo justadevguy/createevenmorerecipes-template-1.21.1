@@ -713,6 +713,7 @@ def lang_entries():
     tip("foam_insulation", "Soft foam you can walk through; it hardens after _10 seconds_ into a solid block.")
     L["createevenmorerecipes.recipe.injection_molding"] = "Injection Molding"
     L["createevenmorerecipes.recipe.layup"] = "Fibreglass Layup"
+    L["createevenmorerecipes.jei.molding.mould_kept"] = "The mould is not used up"
     info = "createevenmorerecipes.info.fluids2."
     L[info + "injection_molder"] = ("Fluid + a mould item -> a shaped item, 10 to 15 s at 64 RPM. Moulds (Plastic Sheet + Steel "
                                     "Plates around a Cogwheel, Andesite Casing, Shaft or Copper Casing) are kept. Needs 16 RPM.")

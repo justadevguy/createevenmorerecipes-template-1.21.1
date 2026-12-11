@@ -9673,5 +9673,6 @@
   "createevenmorerecipes.info.fluids2.fiberglass_layup_table": "Glass Fibre Mat + Epoxy Resin 250 + Epoxy Hardener 100 -> 2 Fiberglass Sheets, 15 s at 64 RPM. 6 SU per RPM, needs 16 RPM.",
   "createevenmorerecipes.info.fluids2.foam_sprayer": "PU Foam Mix, 50 mB per block, fills up to 6 air blocks in front of it with Foam Insulation every 2 s (4000 mB tank). Foam hardens after 10 s. Works on contraptions.",
   "createevenmorerecipes.info.fluids2.foam_insulation": "Passable while soft; hardens after 200 ticks into a solid block.",
-  "createevenmorerecipes.info.fluids2.sprayer_modes": "Liquid Sprayer modes: Plaster 250 mB -> Plaster Block, Cement Slurry 250 -> Cement Block, Whitewash 50 -> Whitewashed stone, bricks and logs, Fireproofing Compound 50 -> Fireproofed planks, logs and wool, Waterproof Sealant 50 -> Sealed stone and concrete, Dust Suppressant 50 -> settles dust, Epoxy Resin 250 -> Epoxy Floor on steel plating, smooth stone or polished stone."
+  "createevenmorerecipes.info.fluids2.sprayer_modes": "Liquid Sprayer modes: Plaster 250 mB -> Plaster Block, Cement Slurry 250 -> Cement Block, Whitewash 50 -> Whitewashed stone, bricks and logs, Fireproofing Compound 50 -> Fireproofed planks, logs and wool, Waterproof Sealant 50 -> Sealed stone and concrete, Dust Suppressant 50 -> settles dust, Epoxy Resin 250 -> Epoxy Floor on steel plating, smooth stone or polished stone.",
+  "createevenmorerecipes.jei.molding.mould_kept": "The mould is not used up"
 }
