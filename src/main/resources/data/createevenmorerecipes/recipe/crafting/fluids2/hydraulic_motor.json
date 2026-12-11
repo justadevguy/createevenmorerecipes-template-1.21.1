@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "FSF",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "F": {
+      "item": "createevenmorerecipes:cast_iron_fluid_pipe"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "item": "create:gearbox"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hydraulic_motor"
+  }
+}

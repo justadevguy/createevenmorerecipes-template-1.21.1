@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_core"
+      }
+    },
+    {
+      "when": {
+        "north": "link"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "cut"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_cut"
+      }
+    },
+    {
+      "when": {
+        "east": "link"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "cut"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_cut",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "link"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "cut"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_cut",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "link"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "cut"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_cut",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "link"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "cut"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_cut",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "link"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "cut"
+      },
+      "apply": {
+        "model": "createevenmorerecipes:block/hydraulics/line_cut",
+        "x": 90
+      }
+    }
+  ]
+}

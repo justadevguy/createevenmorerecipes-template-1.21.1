@@ -24,6 +24,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.init(); // X2
         com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.init(); // X5
         com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.init(); // X3
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.init(); // X6
         // one line per stage sub-holder: Xxx.init();
     }
 
@@ -33,6 +34,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.Cellar.register(modEventBus); // X1b
         com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.register(modEventBus); // X5
         com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.register(modEventBus); // X3
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.register(modEventBus); // X6
         // one line per stage sub-holder: Xxx.register(modEventBus);
     }
 
@@ -44,6 +46,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.commonSetup(); // X5
         com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.commonSetup(); // X3
         com.more_recipes.even_more_recipes.fluids2.fuels.Fe2Fuels.commonSetup(); // X7
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.commonSetup(); // X6
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 
@@ -53,6 +56,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.registerCapabilities(event); // X2
         com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.registerCapabilities(event); // X5
         com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.registerCapabilities(event); // X3
+        com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.registerCapabilities(event); // X6
         // one line per stage sub-holder: Xxx.registerCapabilities(event);
     }
 
@@ -64,6 +68,7 @@ public final class FluidExpansion2 {
         items.addAll(com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.tabItems()); // X2
         items.addAll(com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.tabItems()); // X5
         items.addAll(com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.tabItems()); // X3
+        items.addAll(com.more_recipes.even_more_recipes.fluids2.hydraulics.Hydraulics.tabItems()); // X6
         // one line per stage sub-holder: items.addAll(Xxx.tabItems());
         return items;
     }

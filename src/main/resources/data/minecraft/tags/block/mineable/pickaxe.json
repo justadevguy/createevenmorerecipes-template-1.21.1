@@ -1443,6 +1443,15 @@
     "createevenmorerecipes:spray_painter",
     "createevenmorerecipes:cryo_dewar",
     "createevenmorerecipes:compressed_cryo_dewar",
-    "createevenmorerecipes:xenon_floodlight"
+    "createevenmorerecipes:xenon_floodlight",
+    "createevenmorerecipes:hydraulic_line",
+    "createevenmorerecipes:steel_hydraulic_line",
+    "createevenmorerecipes:hydraulic_power_unit",
+    "createevenmorerecipes:steel_hydraulic_power_unit",
+    "createevenmorerecipes:hydraulic_motor",
+    "createevenmorerecipes:steel_hydraulic_motor",
+    "createevenmorerecipes:hydraulic_accumulator",
+    "createevenmorerecipes:hydrostatic_press",
+    "createevenmorerecipes:compressed_hydrostatic_press"
   ]
 }

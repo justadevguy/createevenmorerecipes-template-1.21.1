@@ -28,12 +28,14 @@ public final class FluidExpansion2JEI {
         PolymersJEI.register(registration); // X2
         AlchemyJEI.register(registration); // X5
         PaintsJEI.register(registration); // X3
+        HydraulicsJEI.register(registration); // X6
         // one line per stage: XxxJEI.register(registration);
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
         PolymersJEI.registerCatalysts(registration); // X2
         AlchemyJEI.registerCatalysts(registration); // X5
+        HydraulicsJEI.registerCatalysts(registration); // X6
         // one line per stage: XxxJEI.registerCatalysts(registration);
     }
 }
