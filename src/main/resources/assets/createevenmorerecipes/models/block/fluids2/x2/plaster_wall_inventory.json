@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "createevenmorerecipes:block/fluids2/x2/plaster"
+  }
+}

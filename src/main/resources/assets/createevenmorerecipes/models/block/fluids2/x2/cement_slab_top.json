@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x2/cement",
+    "top": "createevenmorerecipes:block/fluids2/x2/cement",
+    "side": "createevenmorerecipes:block/fluids2/x2/cement"
+  }
+}

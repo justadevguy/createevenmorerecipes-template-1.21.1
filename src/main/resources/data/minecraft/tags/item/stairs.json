@@ -67,6 +67,13 @@
     "createevenmorerecipes:varnished_crimson_stairs",
     "createevenmorerecipes:varnished_warped_stairs",
     "createevenmorerecipes:varnished_bamboo_stairs",
-    "createevenmorerecipes:asphalt_shingles_stairs"
+    "createevenmorerecipes:asphalt_shingles_stairs",
+    "createevenmorerecipes:plaster_stairs",
+    "createevenmorerecipes:cement_stairs",
+    "createevenmorerecipes:whitewashed_stone_stairs",
+    "createevenmorerecipes:whitewashed_cobblestone_stairs",
+    "createevenmorerecipes:whitewashed_stone_brick_stairs",
+    "createevenmorerecipes:whitewashed_brick_stairs",
+    "createevenmorerecipes:fiberglass_stairs"
   ]
 }

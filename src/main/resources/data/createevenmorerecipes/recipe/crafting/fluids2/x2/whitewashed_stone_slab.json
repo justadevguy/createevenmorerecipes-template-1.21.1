@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:whitewashed_stone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:whitewashed_stone_slab"
+  }
+}

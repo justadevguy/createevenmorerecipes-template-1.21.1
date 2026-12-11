@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:whitewashed_cobblestone"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:whitewashed_cobblestone_slab"
+  }
+}

@@ -96,6 +96,9 @@
     "createevenmorerecipes:spruce_bar_stool",
     "createevenmorerecipes:dark_oak_bar_stool",
     "createevenmorerecipes:cherry_bar_stool",
-    "createevenmorerecipes:acacia_bar_stool"
+    "createevenmorerecipes:acacia_bar_stool",
+    "createevenmorerecipes:fireproofed_planks",
+    "createevenmorerecipes:fireproofed_log",
+    "createevenmorerecipes:whitewashed_log"
   ]
 }

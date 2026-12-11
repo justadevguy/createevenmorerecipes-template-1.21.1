@@ -101,7 +101,7 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
         if (stack.isEmpty())
             return false;
         Fluid f = stack.getFluid();
-        return isLiquidConcrete(f) || isBitumen(f) || isVarnish(f) || isFertilizer(f);
+        return isLiquidConcrete(f) || isBitumen(f) || isVarnish(f) || isFertilizer(f) || SprayerModes.of(f) != null; // X2
     }
 
     public static boolean isLiquidConcrete(Fluid f) {
@@ -132,7 +132,8 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
             return VARNISH_COST;
         if (isFertilizer(f))
             return FERTILIZER_COST;
-        return 0;
+        SprayerModes.Mode mode = SprayerModes.of(f); // X2
+        return mode == null ? 0 : mode.cost();
     }
 
     @Override
@@ -257,6 +258,9 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
             return applied;
         }
 
+        SprayerModes.Mode mode = SprayerModes.of(fluid); // X2
+        if (mode != null)
+            return mode.apply(level, target, facing, contraptionMode);
         return false;
     }
 

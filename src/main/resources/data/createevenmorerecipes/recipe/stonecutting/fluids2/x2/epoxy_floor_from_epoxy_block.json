@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:epoxy_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:epoxy_floor"
+  }
+}

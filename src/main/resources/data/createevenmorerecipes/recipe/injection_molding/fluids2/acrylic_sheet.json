@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:injection_molding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:polystyrene_melt",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:mould_casing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:acrylic_sheet",
+      "count": 2
+    }
+  ]
+}

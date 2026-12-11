@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side",
+  "textures": {
+    "pane": "createevenmorerecipes:block/fluids2/x2/fiberglass",
+    "edge": "createevenmorerecipes:block/fluids2/x2/fiberglass",
+    "particle": "createevenmorerecipes:block/fluids2/x2/fiberglass"
+  },
+  "render_type": "minecraft:translucent"
+}
