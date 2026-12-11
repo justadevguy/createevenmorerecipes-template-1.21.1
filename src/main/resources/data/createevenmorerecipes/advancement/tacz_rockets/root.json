@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rocket_mechanism"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_rockets.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_rockets.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "has_root": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:rocket_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

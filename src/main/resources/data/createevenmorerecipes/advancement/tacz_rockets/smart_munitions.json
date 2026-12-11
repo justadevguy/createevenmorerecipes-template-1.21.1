@@ -1,0 +1,43 @@
+{
+  "parent": "createevenmorerecipes:tacz_rockets/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:guidance_module"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_rockets.smart_munitions.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_rockets.smart_munitions.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_guidance_module": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:guidance_module"
+            ]
+          }
+        ]
+      }
+    },
+    "has_bomblet_dispenser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bomblet_dispenser"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

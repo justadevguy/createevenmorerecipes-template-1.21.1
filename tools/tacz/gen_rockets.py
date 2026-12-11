@@ -428,12 +428,62 @@ def attachments(lang: dict) -> None:
                    [f"#{MOD}:{t}" for t in ALLOW_TAGS])
 
 
+ADVANCEMENTS = [
+    # id, parent, icon, frame, items, title, description
+    ("root", None, "rocket_mechanism", "task", ["rocket_mechanism"], "Rocketry",
+     "Assemble a Rocket Mechanism from a Thermal Mechanism, a Rocket Motor and a Clockwork Trigger Assembly."),
+    ("smart_munitions", "root", "guidance_module", "goal", ["guidance_module", "bomblet_dispenser"], "Smart Munitions",
+     "Hold a Guidance Module and a Bomblet Dispenser."),
+]
+
+
+def advancements(lang: dict) -> None:
+    adv = DATA / "advancement" / "tacz_rockets"
+    for aid, parent, icon, frame, items, title, desc in ADVANCEMENTS:
+        obj: dict = {}
+        if parent:
+            obj["parent"] = f"{MOD}:tacz_rockets/{parent}"
+        display = {
+            "icon": {"id": f"{MOD}:{icon}"},
+            "title": {"translate": f"advancements.{MOD}.tacz_rockets.{aid}.title"},
+            "description": {"translate": f"advancements.{MOD}.tacz_rockets.{aid}.description"},
+            "frame": frame, "show_toast": True, "announce_to_chat": True,
+        }
+        if not parent:
+            display["background"] = "minecraft:textures/block/smooth_stone.png"
+        obj["display"] = display
+        if len(items) == 1:
+            obj["criteria"] = {f"has_{aid}": {"trigger": "minecraft:inventory_changed",
+                                               "conditions": {"items": [{"items": [f"{MOD}:{items[0]}"]}]}}}
+        else:
+            obj["criteria"] = {f"has_{i}": {"trigger": "minecraft:inventory_changed",
+                                            "conditions": {"items": [{"items": [f"{MOD}:{i}"]}]}} for i in items}
+        write_json(adv / f"{aid}.json", obj)
+        lang[f"advancements.{MOD}.tacz_rockets.{aid}.title"] = title
+        lang[f"advancements.{MOD}.tacz_rockets.{aid}.description"] = desc
+
+
+INFO = {
+    "mechanism": "The Rocket Mechanism gates every rocket and launcher. Build it by sequenced assembly from a Thermal Mechanism: deploy a Rocket Motor, a Clockwork Trigger Assembly and a Steel Bolt, then press. Gunsmith recipes for rockets and launchers contain one (or a Guidance Module / Bomblet Dispenser, which contain one).",
+    "guided": "Guided Rockets (Tool Steel Guided Launcher) steer toward whatever you aim at while they fly: the first entity or block along your crosshair, out to 128 blocks. They fly straight for the first 8 ticks and turn gently, so aim before you fire and keep aiming. If you die or log out they fly straight.",
+    "cluster": "Cluster Rockets (Red Alloy Cluster Launcher) burst into 8 bomblets where they explode. Each bomblet detonates on impact or after 1 to 2 seconds. The bomblets hurt entities, not blocks.",
+    "blocks": "Only the Siege Mortar and the Demolition Launcher destroy blocks. Every other launcher's rockets hurt entities only.",
+}
+
+
+def info(lang: dict) -> None:
+    for k, v in INFO.items():
+        lang[f"{MOD}.info.tacz_rockets.{k}"] = v
+
+
 def main() -> None:
     lang: dict[str, str] = json.loads(LANG_PATH.read_text())
     parts(lang)
     bomblet(lang)
     launchers(lang)
     attachments(lang)
+    advancements(lang)
+    info(lang)
     LANG_PATH.write_text(json.dumps(lang, indent=2) + "\n")
 
 

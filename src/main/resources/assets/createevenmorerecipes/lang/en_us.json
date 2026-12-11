@@ -10138,5 +10138,13 @@
   "createevenmorerecipes.attachment.backblast_compensator.name": "Backblast Compensator",
   "createevenmorerecipes.attachment.backblast_compensator.desc": "Tool steel compensator that tames launcher kick at the cost of a heavier tube.",
   "createevenmorerecipes.attachment.launcher_bipod.name": "Launcher Bipod",
-  "createevenmorerecipes.attachment.launcher_bipod.desc": "Folding cast-iron bipod: steadies heavy launchers when braced."
+  "createevenmorerecipes.attachment.launcher_bipod.desc": "Folding cast-iron bipod: steadies heavy launchers when braced.",
+  "advancements.createevenmorerecipes.tacz_rockets.root.title": "Rocketry",
+  "advancements.createevenmorerecipes.tacz_rockets.root.description": "Assemble a Rocket Mechanism from a Thermal Mechanism, a Rocket Motor and a Clockwork Trigger Assembly.",
+  "advancements.createevenmorerecipes.tacz_rockets.smart_munitions.title": "Smart Munitions",
+  "advancements.createevenmorerecipes.tacz_rockets.smart_munitions.description": "Hold a Guidance Module and a Bomblet Dispenser.",
+  "createevenmorerecipes.info.tacz_rockets.mechanism": "The Rocket Mechanism gates every rocket and launcher. Build it by sequenced assembly from a Thermal Mechanism: deploy a Rocket Motor, a Clockwork Trigger Assembly and a Steel Bolt, then press. Gunsmith recipes for rockets and launchers contain one (or a Guidance Module / Bomblet Dispenser, which contain one).",
+  "createevenmorerecipes.info.tacz_rockets.guided": "Guided Rockets (Tool Steel Guided Launcher) steer toward whatever you aim at while they fly: the first entity or block along your crosshair, out to 128 blocks. They fly straight for the first 8 ticks and turn gently, so aim before you fire and keep aiming. If you die or log out they fly straight.",
+  "createevenmorerecipes.info.tacz_rockets.cluster": "Cluster Rockets (Red Alloy Cluster Launcher) burst into 8 bomblets where they explode. Each bomblet detonates on impact or after 1 to 2 seconds. The bomblets hurt entities, not blocks.",
+  "createevenmorerecipes.info.tacz_rockets.blocks": "Only the Siege Mortar and the Demolition Launcher destroy blocks. Every other launcher's rockets hurt entities only."
 }
