@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.cast_iron_40mm_launcher.name",
+  "display": "createevenmorerecipes:cast_iron_40mm_launcher_display",
+  "data": "createevenmorerecipes:cast_iron_40mm_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.cast_iron_40mm_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 8
+}

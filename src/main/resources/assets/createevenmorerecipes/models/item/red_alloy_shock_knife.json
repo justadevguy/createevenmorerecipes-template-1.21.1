@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "createevenmorerecipes:item/red_alloy_shock_knife"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/bushings/bronze"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:gold_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "muzzle",
+    "id": "createevenmorerecipes:steel_combat_bayonet"
+  }
+}

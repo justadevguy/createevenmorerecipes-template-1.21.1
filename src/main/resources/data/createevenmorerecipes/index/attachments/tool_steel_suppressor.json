@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.tool_steel_suppressor.name",
+  "display": "createevenmorerecipes:tool_steel_suppressor_display",
+  "data": "createevenmorerecipes:tool_steel_suppressor_data",
+  "tooltip": "createevenmorerecipes.attachment.tool_steel_suppressor.desc",
+  "type": "muzzle",
+  "sort": 3
+}

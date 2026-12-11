@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.red_alloy_reflex_sight.name",
+  "display": "createevenmorerecipes:red_alloy_reflex_sight_display",
+  "data": "createevenmorerecipes:red_alloy_reflex_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.red_alloy_reflex_sight.desc",
+  "type": "scope",
+  "sort": 5
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.steel_combat_bayonet.name",
+  "display": "createevenmorerecipes:steel_combat_bayonet_display",
+  "data": "createevenmorerecipes:steel_combat_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.steel_combat_bayonet.desc",
+  "type": "muzzle",
+  "sort": 2
+}

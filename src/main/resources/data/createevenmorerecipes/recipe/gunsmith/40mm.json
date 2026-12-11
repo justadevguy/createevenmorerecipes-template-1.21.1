@@ -1,0 +1,29 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/nuggets/cast_iron"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:smokeless_powder"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "rpg",
+    "id": "tacz:40mm",
+    "count": 6
+  }
+}

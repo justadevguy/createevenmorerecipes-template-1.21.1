@@ -1,0 +1,34 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:machined_steel_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifled_tool_steel_barrel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/springs/spring_steel"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/cast_iron"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "shotgun",
+    "id": "createevenmorerecipes:spring_steel_riot_shotgun"
+  }
+}

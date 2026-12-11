@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_combat_knife"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_arsenal.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_arsenal.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "has_knife": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_trench_knife",
+              "createevenmorerecipes:steel_combat_knife"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

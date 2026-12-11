@@ -1,0 +1,34 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:hardened_heavy_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:thermal_core_assembly"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/blazesteel"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/bolts/titanium"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "mg",
+    "id": "createevenmorerecipes:blazesteel_thermal_lmg"
+  }
+}

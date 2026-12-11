@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.blazesteel_thermal_lmg.name",
+  "display": "createevenmorerecipes:blazesteel_thermal_lmg_display",
+  "data": "createevenmorerecipes:blazesteel_thermal_lmg_data",
+  "tooltip": "createevenmorerecipes.gun.blazesteel_thermal_lmg.desc",
+  "type": "mg",
+  "item_type": "modern_kinetic",
+  "sort": 6
+}

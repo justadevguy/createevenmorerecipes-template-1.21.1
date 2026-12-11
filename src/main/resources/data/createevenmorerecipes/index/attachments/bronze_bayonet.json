@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_bayonet.name",
+  "display": "createevenmorerecipes:bronze_bayonet_display",
+  "data": "createevenmorerecipes:bronze_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_bayonet.desc",
+  "type": "muzzle",
+  "sort": 1
+}

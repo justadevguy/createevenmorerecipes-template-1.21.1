@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "SPS",
+    " N "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/wrought_iron"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "P": {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    "N": {
+      "tag": "createevenmorerecipes:gated/nuggets/cast_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_frag_grenade",
+    "count": 2
+  }
+}

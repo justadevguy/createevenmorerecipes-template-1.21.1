@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    "SPS",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "P": {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    "L": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:sticky_steel_grenade",
+    "count": 2
+  }
+}

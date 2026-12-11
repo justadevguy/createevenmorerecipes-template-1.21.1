@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/steel_combat_bayonet",
+  "model": "tacz:attachment/bayonet_m9_geo",
+  "texture": "createevenmorerecipes:attachment/uv/steel_combat_bayonet",
+  "show_muzzle": true,
+  "sounds": {
+    "install": "tacz:attachments/bayonet_install",
+    "uninstall": "tacz:attachments/bayonet_uninstall"
+  }
+}

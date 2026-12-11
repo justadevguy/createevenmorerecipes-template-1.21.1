@@ -1,0 +1,31 @@
+{
+  "parent": "createevenmorerecipes:tacz_arsenal/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blazesteel_thermal_blade"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_arsenal.thermal_blade.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_arsenal.thermal_blade.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_thermal_blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:blazesteel_thermal_blade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

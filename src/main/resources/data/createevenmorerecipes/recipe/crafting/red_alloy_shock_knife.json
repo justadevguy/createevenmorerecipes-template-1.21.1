@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RR ",
+    "WBW",
+    " S "
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/plates/red_alloy"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bushings/silicon_bronze"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/rods/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:red_alloy_shock_knife",
+    "count": 1
+  }
+}

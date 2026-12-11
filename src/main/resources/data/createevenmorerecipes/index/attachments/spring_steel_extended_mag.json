@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.spring_steel_extended_mag.name",
+  "display": "createevenmorerecipes:spring_steel_extended_mag_display",
+  "data": "createevenmorerecipes:spring_steel_extended_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.spring_steel_extended_mag.desc",
+  "type": "extended_mag",
+  "sort": 4
+}

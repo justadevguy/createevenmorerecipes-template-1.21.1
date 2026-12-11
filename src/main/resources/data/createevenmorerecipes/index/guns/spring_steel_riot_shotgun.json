@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.spring_steel_riot_shotgun.name",
+  "display": "createevenmorerecipes:spring_steel_riot_shotgun_display",
+  "data": "createevenmorerecipes:spring_steel_riot_shotgun_data",
+  "tooltip": "createevenmorerecipes.gun.spring_steel_riot_shotgun.desc",
+  "type": "shotgun",
+  "item_type": "modern_kinetic",
+  "sort": 5
+}

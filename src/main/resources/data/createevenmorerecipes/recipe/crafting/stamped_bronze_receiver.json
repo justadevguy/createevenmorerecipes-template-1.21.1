@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "W W"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/bolts/wrought_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:stamped_bronze_receiver",
+    "count": 1
+  }
+}

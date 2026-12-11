@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT ",
+    "SRS",
+    " R "
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:tool_steel_stiletto",
+    "count": 1
+  }
+}

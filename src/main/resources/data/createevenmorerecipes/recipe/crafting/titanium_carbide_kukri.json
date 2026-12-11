@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT ",
+    "BNB",
+    " R "
+  ],
+  "key": {
+    "T": {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_carbide_kukri",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB ",
+    "WRW",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/bolts/wrought_iron"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/bronze"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_trench_knife",
+    "count": 1
+  }
+}

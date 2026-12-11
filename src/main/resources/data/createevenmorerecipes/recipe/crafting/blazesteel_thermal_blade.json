@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB ",
+    "NGN",
+    " R "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "N": {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/blazesteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_thermal_blade",
+    "count": 1
+  }
+}

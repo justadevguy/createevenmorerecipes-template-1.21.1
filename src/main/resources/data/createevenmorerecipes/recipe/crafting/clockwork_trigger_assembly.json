@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "BWB"
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bushings/bronze"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/bolts/wrought_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:clockwork_trigger_assembly",
+    "count": 1
+  }
+}

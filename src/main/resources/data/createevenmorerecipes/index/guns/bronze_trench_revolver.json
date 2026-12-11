@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_trench_revolver.name",
+  "display": "createevenmorerecipes:bronze_trench_revolver_display",
+  "data": "createevenmorerecipes:bronze_trench_revolver_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_trench_revolver.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 1
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "RCR",
+    " W "
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/plates/red_alloy"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:red_alloy_emp_grenade",
+    "count": 2
+  }
+}

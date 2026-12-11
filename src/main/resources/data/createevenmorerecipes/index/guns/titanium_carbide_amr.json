@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.titanium_carbide_amr.name",
+  "display": "createevenmorerecipes:titanium_carbide_amr_display",
+  "data": "createevenmorerecipes:titanium_carbide_amr_data",
+  "tooltip": "createevenmorerecipes.gun.titanium_carbide_amr.desc",
+  "type": "sniper",
+  "item_type": "modern_kinetic",
+  "sort": 7
+}

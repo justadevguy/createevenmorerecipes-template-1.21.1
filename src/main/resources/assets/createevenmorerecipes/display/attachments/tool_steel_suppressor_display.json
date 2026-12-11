@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/tool_steel_suppressor",
+  "model": "tacz:attachment/muzzle_silencer_phantom_s1_geo",
+  "texture": "createevenmorerecipes:attachment/uv/tool_steel_suppressor",
+  "sounds": {
+    "install": "tacz:attachments/muzzle_general",
+    "uninstall": "tacz:attachments/muzzle_general"
+  },
+  "muzzle_flash_offset": 10.5
+}

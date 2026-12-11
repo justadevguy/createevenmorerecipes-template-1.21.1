@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "TBT",
+    "RRR"
+  ],
+  "key": {
+    "H": {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bushings/titanium_carbide"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:hardened_heavy_receiver",
+    "count": 1
+  }
+}

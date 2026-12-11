@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WNW",
+    "BGB",
+    "WNW"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "N": {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    "G": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:thermal_core_assembly",
+    "count": 1
+  }
+}

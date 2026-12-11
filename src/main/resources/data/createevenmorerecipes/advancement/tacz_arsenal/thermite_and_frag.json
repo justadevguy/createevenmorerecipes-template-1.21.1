@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:tacz_arsenal/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_frag_grenade"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_arsenal.thermite_and_frag.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_arsenal.thermite_and_frag.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_thermite_and_frag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:steel_frag_grenade",
+              "createevenmorerecipes:blazesteel_thermite_grenade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

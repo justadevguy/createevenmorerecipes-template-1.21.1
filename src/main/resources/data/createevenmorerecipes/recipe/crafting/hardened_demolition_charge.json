@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "HTH",
+    " P "
+  ],
+  "key": {
+    "H": {
+      "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "P": {
+      "item": "createevenmorerecipes:smokeless_powder"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:hardened_demolition_charge",
+    "count": 2
+  }
+}

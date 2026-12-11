@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RTR",
+    " S "
+  ],
+  "key": {
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/tool_steel"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/bushings/tool_steel"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rifled_tool_steel_barrel",
+    "count": 1
+  }
+}

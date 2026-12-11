@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    "BPB",
+    " F "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "P": {
+      "item": "createevenmorerecipes:smokeless_powder"
+    },
+    "F": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_thermite_grenade",
+    "count": 2
+  }
+}
