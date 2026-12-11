@@ -1,0 +1,23 @@
+{
+  "parent": "createevenmorerecipes:homestead/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:zipline_pulley"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.homestead.zipline_ride.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.homestead.zipline_ride.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:homestead_zipline_ride"
+    }
+  }
+}

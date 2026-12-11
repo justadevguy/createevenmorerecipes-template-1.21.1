@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "GCG",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "G": {
+      "item": "minecraft:charcoal"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blasting_keg",
+    "count": 1
+  }
+}

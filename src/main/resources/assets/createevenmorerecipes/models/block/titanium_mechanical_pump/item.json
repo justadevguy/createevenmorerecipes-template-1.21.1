@@ -1,7 +1,7 @@
 {
   "parent": "create:block/mechanical_pump/item",
   "textures": {
-    "4": "createevenmorerecipes:block/steel_fluid_pipe/pump",
-    "particle": "createevenmorerecipes:block/steel_fluid_pipe/pump"
+    "4": "createevenmorerecipes:block/titanium_fluid_pipe/pump",
+    "particle": "createevenmorerecipes:block/titanium_fluid_pipe/pump"
   }
 }

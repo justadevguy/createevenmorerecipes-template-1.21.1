@@ -1,0 +1,23 @@
+{
+  "parent": "createevenmorerecipes:homestead/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:flare_tube"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.homestead.flare_fired.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.homestead.flare_fired.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:homestead_flare_fired"
+    }
+  }
+}

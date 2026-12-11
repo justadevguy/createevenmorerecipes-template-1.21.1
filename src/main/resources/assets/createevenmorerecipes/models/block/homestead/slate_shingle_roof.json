@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/homestead/slate_shingle_roof",
+    "top": "createevenmorerecipes:block/homestead/slate_shingle_roof",
+    "side": "createevenmorerecipes:block/homestead/slate_shingle_roof"
+  }
+}

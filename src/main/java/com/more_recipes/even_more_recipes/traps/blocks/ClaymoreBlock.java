@@ -138,7 +138,7 @@ public class ClaymoreBlock extends Block implements EntityBlock, IWrenchable, Di
         AABB scanBox = new AABB(pos).expandTowards(facing.getStepX() * CONE_RANGE, 2, facing.getStepZ() * CONE_RANGE).inflate(2);
 
         boolean triggered = false;
-        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, scanBox)) {
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, scanBox)) { // perf-ok: scheduled block tick every 10t
             if (!TrapBlockHelper.shouldTrigger(level, pos, living)) {
                 continue;
             }

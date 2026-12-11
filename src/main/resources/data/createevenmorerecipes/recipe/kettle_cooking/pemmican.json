@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:kettle_cooking",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:smoked_jerky"
+    },
+    {
+      "item": "createevenmorerecipes:rendered_tallow"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "processing_time": 140,
+  "results": [
+    {
+      "id": "createevenmorerecipes:pemmican",
+      "count": 2
+    }
+  ]
+}

@@ -26,13 +26,26 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 | `check_recipes.py` | dangling own items / fluids / tags, `amount` vs `count` mixups, fluid ingredient shape, shaped pattern vs key, `chance` / `count` range, unregistered recipe types, duplicate files |
 | `check_limits.py` | a recipe that goes over its class's limits and that the game rejects at load (Create's `validate()`): too many item / fluid inputs or outputs (`ReactingRecipe` allows 2 item ingredients), a `processing_time` or `heat_requirement` on a type that cannot take one. Limits come from the Java `getMax…Count` / `canSpecifyDuration` / `canRequireHeat` overrides (and `ChemRecipe.Kind` rows) and a table of Create's own types; the simple `if (...) errors.add(...)` rules of a class's own `validate()` (counts, `isEmpty`, `size() != N`) are evaluated too, and every step of a sequenced assembly is checked against its own type; rules that read other fields are not |
 | `check_registry.py` | mixin config vs files, helper classes in the mixin package, mixin targets missing from the Create jar, `method = "..."` / `@Invoker` / `@Accessor` names missing from the target (`javap`), duplicate registrations, registered ids with no model / blockstate, stale assets |
+| `check_mixins.py` | deep `javap -s` verification of `@Mixin`, `@Shadow`, `@Invoker`, `@Accessor`, `method = "..."` descriptors, and `@At(target = "...")` descriptors across all cached jars (Create, Ponder, Flywheel, Registrate, TaCZ, JEI, Sable, NeoForge); missing `remap = false` |
 | `check_tags.py` | tag entries that do not exist, tag cycles, the hand-listed advancement tags missing a metal / gem |
 | `check_lang.py` | advancement and Java-named lang keys that are missing, Create tooltip `conditionN` / `behaviourN` gaps, `%d`, orphan name keys |
 | `check_gates.py` | Blazesteel only consumed by Bulk Fluxing, no Bronze / Steel / Cast Iron / Thermal input in a base-tier Frontier recipe, Thermal gate (warning), sifting nugget-only and gravel-only-sifting, no intermediates in `c:dusts/*`, metal-free non-block loot. Ids and patterns in `tools/gates.json` |
+| `check_progression.py` | full-mod recipe graph reachability from base resources, cross-recipe metal/gem/alloy rank cycles, global 10x yield cap, and gate-bypass simulation (Blazesteel, Galvanizing, Blast Furnace, Thermal) |
+| `check_numbers.py` | hand-copied numbers in `en_us.json` (ore/gem ladder yields, tank capacities) and `guide/systems/*.md` constant annotations against Java and `tools/ore_yields.py` |
+| `check_balance.py` | raw-item BOM cost comparison across Compressed / Parallel / Routed tiers (`--table` prints full tier-ratio table) |
+| `check_jei.py` | own recipe types registered in `compat/jei/` with `recipe.<id>` title keys and catalysts, `*Info.java` lang keys, `.tooltip.summary` resolution and BE machine coverage |
+| `check_advancements.py` | advancement parent cycles, criterion/icon/trigger/reward references, BE machine progression coverage |
+| `check_ponder.py` | `ponder/scenes/` packages in `tools/gen_ponder_lang.py` and `KineticPonderScenes`, missing/unused `.nbt` structures, `forComponents` targets, Ponder lang keys |
+| `check_loot.py` | `minecraft:mineable/*` coverage, `data/minecraft/tags/block/` entry refs, `survives_explosion`, single-drop mismatches |
+| `check_unused.py` | unreferenced models, orphan block loot tables, skipped entries in `tools/generators.json` |
+| `check_perf.py` | unthrottled world/entity/recipe scans, collection/stream allocations, or capability/registry lookups inside `tick`/`serverTick`/`clientTick` (`// perf-ok` suppresses) |
+| `check_version.py` | `gradle.properties` semver and `mod_id`, `create_version_range` `[6.0.10,6.1)` cap, `neoforge.mods.toml` placeholders and required/optional dependencies |
 | `check_guide.py` | stale Contents blocks, `tools/` / `guide/` / `src/` paths that no longer exist, renamed mixin and holder classes |
 | `check_textures.py` | corrupt PNGs, animation frame sizes, `.mcmeta` errors, orphan textures (warning) |
-| `check_generated.py` | reruns every `tools/**/gen_*.py` in a throwaway copy and fails when one rewrites a file (hand-edited or stale generator) or exits non-zero. ~70 s; order in `tools/generators.json` |
+| `check_generated.py` | reruns every `tools/**/gen_*.py` in a throwaway copy and fails when one rewrites a file (hand-edited or stale generator) or exits non-zero. ~70 s; order in `tools/generators.json` (runs in nightly / `tools/**` PR CI) |
 | `check_log.py` | a dev-run log: `/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`, parse errors, grouped and counted; no mixins applied; stale log |
+
+Pre-commit hook: copy `tools/hooks/pre-commit` to `.git/hooks/pre-commit` (`chmod +x`) to run `python3 tools/check_all.py --fast --changed --no-warn` automatically before commits. Nightly and `tools/**` PR runs in `.github/workflows/nightly.yml` execute `check_generated.py` and `check_boot.py` (with and without Sable).
 
 Deliberate exceptions go in `tools/check_allow.json` (`{"<finding id>": ["glob"]}`, matched
 against the finding's file or key); `check_all.py` warns about entries that match nothing.
@@ -59,6 +72,14 @@ what the code does at runtime; these tests can. Each test collects every problem
 
 Not covered: machine behaviour (inputs to outputs), client code, visuals, and states other than the default one for
 block entities. The template is the empty `data/createevenmorerecipes/structure/smoke.nbt`
+
+### Client-side manual checklist
+
+Static scripts and `check_boot.py` run headless and cannot execute client renderers, Flywheel visuals, or model baking:
+
+- Launch `./gradlew runClient`, place/spin any changed machine, and inspect it with Flywheel enabled and disabled (`/flywheel backend off` vs instancing) so both `BlockEntityRenderer` and `SimpleBlockEntityVisualizer` paths execute.
+- Check block item rendering in hand, inventory, and JEI, plus connected textures (`CreateClient.MODEL_SWAPPER`) and Ponder scenes.
+- After closing the client, run `python3 tools/check_log.py` (and `check_log.py --sable` after `-Pwith_sable=true`) to verify zero `Missing textures`, `Unable to resolve`, or `InvalidInjection` errors.
 (`tools/gen_gametest_structure.py`). To add a test: a `@GameTest(template = "smoke", batch = "<own>")` in
 `SmokeGameTests`, collecting problems with `Problems`; the rules below apply. The game tests ship in the jar but only
 run under a game test server.

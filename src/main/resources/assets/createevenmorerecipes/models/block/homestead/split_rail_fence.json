@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "createevenmorerecipes:block/homestead/split_rail_fence"
+  }
+}

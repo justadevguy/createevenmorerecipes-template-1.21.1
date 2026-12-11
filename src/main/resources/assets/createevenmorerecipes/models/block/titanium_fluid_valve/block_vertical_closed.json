@@ -2,8 +2,8 @@
   "parent": "create:block/fluid_valve/block_vertical_closed",
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "2": "createevenmorerecipes:block/steel_fluid_pipe/fluid_valve",
-    "4": "createevenmorerecipes:block/steel_fluid_pipe/valve_closed",
-    "particle": "createevenmorerecipes:block/steel_fluid_pipe/copper_underside"
+    "2": "createevenmorerecipes:block/titanium_fluid_pipe/fluid_valve",
+    "4": "createevenmorerecipes:block/titanium_fluid_pipe/valve_closed",
+    "particle": "createevenmorerecipes:block/titanium_fluid_pipe/copper_underside"
   }
 }

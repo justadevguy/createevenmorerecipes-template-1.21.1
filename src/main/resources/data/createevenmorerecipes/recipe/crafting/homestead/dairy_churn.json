@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "PMP",
+    "ACA"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:dairy_churn",
+    "count": 1
+  }
+}

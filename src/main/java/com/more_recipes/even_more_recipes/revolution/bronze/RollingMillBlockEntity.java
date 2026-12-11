@@ -74,6 +74,8 @@ public class RollingMillBlockEntity extends KineticBlockEntity {
     };
 
     private float progress;
+    private ItemStack cachedInput = ItemStack.EMPTY;
+    private Optional<RecipeHolder<PressingRecipe>> cachedRecipe = Optional.empty();
 
     public RollingMillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -102,8 +104,7 @@ public class RollingMillBlockEntity extends KineticBlockEntity {
             progress = 0;
             return;
         }
-        Optional<RecipeHolder<PressingRecipe>> recipeOpt = level.getRecipeManager()
-            .getRecipeFor(AllRecipeTypes.PRESSING.getType(), new SingleRecipeInput(in), level);
+        Optional<RecipeHolder<PressingRecipe>> recipeOpt = lookupRecipe(in);
         if (recipeOpt.isEmpty()) {
             progress = 0;
             return;
@@ -126,6 +127,15 @@ public class RollingMillBlockEntity extends KineticBlockEntity {
                 ItemHandlerHelper.insertItemStacked(output, res.copy(), false);
             }
         }
+    }
+
+    private Optional<RecipeHolder<PressingRecipe>> lookupRecipe(ItemStack in) {
+        if (!ItemStack.isSameItemSameComponents(in, cachedInput)) {
+            cachedInput = in.copyWithCount(1);
+            cachedRecipe = level.getRecipeManager()
+                .getRecipeFor(AllRecipeTypes.PRESSING.getType(), new SingleRecipeInput(in), level);
+        }
+        return cachedRecipe;
     }
 
     public void insertFromPlayer(Player player, InteractionHand hand, ItemStack stack) {

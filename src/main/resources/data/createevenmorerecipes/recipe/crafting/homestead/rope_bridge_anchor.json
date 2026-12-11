@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "RMR",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "item": "createevenmorerecipes:rope"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:rope_bridge_anchor",
+    "count": 2
+  }
+}

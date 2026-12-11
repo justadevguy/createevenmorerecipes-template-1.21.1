@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cargo_packager"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.cargo_network.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.cargo_network.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/compressed_logistics",
+  "criteria": {
+    "cargo_frogport": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:cargo_frogport"}]
+      }
+    },
+    "cargo_packager": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:cargo_packager"}]
+      }
+    },
+    "cargo_postbox": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:cargo_postbox"}]
+      }
+    },
+    "network_monitor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:network_monitor"}]
+      }
+    },
+    "production_port": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:production_port"}]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cargo_frogport",
+      "cargo_packager",
+      "cargo_postbox",
+      "network_monitor",
+      "production_port"
+    ]
+  ]
+}

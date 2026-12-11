@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:kettle_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:rendered_tallow",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:sluicing",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "processing_time": 80,
+  "results": [
+    {
+      "id": "createevenmorerecipes:river_silt",
+      "chance": 0.45
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.12
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.15
+    }
+  ]
+}

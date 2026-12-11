@@ -7,7 +7,7 @@ import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxes.CargoPo
 import com.simibubi.create.content.trains.station.GlobalPackagePort;
 
 /** Whether a station's postbox port belongs to a Cargo Postbox (see CargoPostboxes). */
-@Mixin(GlobalPackagePort.class)
+@Mixin(value = GlobalPackagePort.class, remap = false)
 public abstract class GlobalPackagePortMixin implements CargoPortFlag {
 
     @Unique

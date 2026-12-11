@@ -205,6 +205,7 @@ def append_tag(path, ids):
 
 def tags():
     append_tag(MC_TAGS / "mineable/pickaxe.json", ["gas_wellhead", "offshore_wellhead", "platform_riser", "platform_deck", "oil_skimmer"])
+    append_tag(MC_TAGS / "mineable/axe.json", ["oil_boom"])
     append_tag(MC_TAGS / "mineable/shovel.json", ["tar_sand"])
     append_tag(MC_TAGS / "needs_iron_tool.json", ["gas_wellhead", "offshore_wellhead", "platform_riser", "platform_deck"])
     write_json(DATA / "tags/worldgen/biome/tar_sand_biomes.json", {"values": ["#minecraft:is_badlands", "minecraft:desert"]})

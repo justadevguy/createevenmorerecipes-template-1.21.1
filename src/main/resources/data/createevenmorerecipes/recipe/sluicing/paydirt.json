@@ -1,0 +1,32 @@
+{
+  "type": "createevenmorerecipes:sluicing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:paydirt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "processing_time": 80,
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.45
+    },
+    {
+      "id": "create:copper_nugget",
+      "chance": 0.35
+    },
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.25
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "chance": 0.18
+    }
+  ]
+}

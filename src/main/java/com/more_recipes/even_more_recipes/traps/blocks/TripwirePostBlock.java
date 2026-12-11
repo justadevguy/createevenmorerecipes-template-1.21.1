@@ -130,7 +130,7 @@ public class TripwirePostBlock extends Block implements EntityBlock, IWrenchable
         int range = 12;
         AABB beam = new AABB(pos).expandTowards(facing.getStepX() * range, 0.5, facing.getStepZ() * range);
         boolean tripped = false;
-        for (Entity e : level.getEntities(null, beam)) {
+        for (Entity e : level.getEntities(null, beam)) { // perf-ok: scheduled block tick every 5t
             if (TrapBlockHelper.shouldTrigger(level, pos, e)) {
                 tripped = true;
                 break;

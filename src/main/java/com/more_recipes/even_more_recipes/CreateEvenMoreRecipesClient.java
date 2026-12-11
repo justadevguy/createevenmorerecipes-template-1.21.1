@@ -116,6 +116,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.foundry.client.FoundryClient.init(modEventBus);
         // Frontier update: fluids, partials, renderers, visuals and screens of its machines
         com.more_recipes.even_more_recipes.frontier.client.FrontierClient.init(modEventBus);
+        // Homestead & Frontier Expansion
+        com.more_recipes.even_more_recipes.homestead.client.HomesteadClient.init(modEventBus);
         // Drivetrain & Gearing update: partials, renderers, and visuals
         com.more_recipes.even_more_recipes.drivetrain.client.DrivetrainClient.init(modEventBus);
         // Infrastructure update: partials, renderers and visuals of its blocks

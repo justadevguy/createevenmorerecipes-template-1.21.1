@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:mechanical_gunsmith"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.mechanical_gunsmith.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_armory.mechanical_gunsmith.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:tacz_armory/root",
+  "criteria": {
+    "has_gunsmith": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:mechanical_gunsmith"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_gunsmith"
+    ]
+  ]
+}

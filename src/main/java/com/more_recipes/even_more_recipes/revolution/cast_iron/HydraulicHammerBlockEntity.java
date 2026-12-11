@@ -65,6 +65,9 @@ public class HydraulicHammerBlockEntity extends KineticBlockEntity {
     });
 
     private float progress;
+    private int cachedSlot = -1;
+    private ItemStack cachedInput = ItemStack.EMPTY;
+    private Optional<PressingRecipe> cachedRecipe = Optional.empty();
 
     public HydraulicHammerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -88,19 +91,8 @@ public class HydraulicHammerBlockEntity extends KineticBlockEntity {
         if (speed < 1f || isOverStressed()) {
             return;
         }
-        int activeSlot = -1;
-        Optional<PressingRecipe> recipeOpt = Optional.empty();
-        for (int i = 0; i < input.getSlots(); i++) {
-            ItemStack in = input.getStackInSlot(i);
-            if (!in.isEmpty()) {
-                var opt = level.getRecipeManager().getRecipeFor(AllRecipeTypes.PRESSING.getType(), new SingleRecipeInput(in), level);
-                if (opt.isPresent() && opt.get().value() instanceof PressingRecipe pr) {
-                    activeSlot = i;
-                    recipeOpt = Optional.of(pr);
-                    break;
-                }
-            }
-        }
+        int activeSlot = findActiveSlot();
+        Optional<PressingRecipe> recipeOpt = activeSlot >= 0 ? cachedRecipe : Optional.empty();
         if (activeSlot < 0 || recipeOpt.isEmpty()) {
             progress = 0;
             return;
@@ -132,6 +124,31 @@ public class HydraulicHammerBlockEntity extends KineticBlockEntity {
                 hydraulicFluid.drain(20, IFluidHandler.FluidAction.EXECUTE);
             }
         }
+    }
+
+    private int findActiveSlot() {
+        if (cachedSlot >= 0 && cachedSlot < input.getSlots()) {
+            ItemStack in = input.getStackInSlot(cachedSlot);
+            if (!in.isEmpty() && ItemStack.isSameItemSameComponents(in, cachedInput) && cachedRecipe.isPresent()) {
+                return cachedSlot;
+            }
+        }
+        for (int i = 0; i < input.getSlots(); i++) {
+            ItemStack in = input.getStackInSlot(i);
+            if (!in.isEmpty()) {
+                var opt = level.getRecipeManager().getRecipeFor(AllRecipeTypes.PRESSING.getType(), new SingleRecipeInput(in), level);
+                if (opt.isPresent() && opt.get().value() instanceof PressingRecipe pr) {
+                    cachedSlot = i;
+                    cachedInput = in.copyWithCount(1);
+                    cachedRecipe = Optional.of(pr);
+                    return i;
+                }
+            }
+        }
+        cachedSlot = -1;
+        cachedInput = ItemStack.EMPTY;
+        cachedRecipe = Optional.empty();
+        return -1;
     }
 
     public void insertFromPlayer(Player player, InteractionHand hand, ItemStack stack) {

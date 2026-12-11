@@ -265,7 +265,7 @@ def write_fluid_tier_and_canister_recipes():
         )
     write_json(
         REC / "crafting/compressed_titanium_smart_fluid_pipe_from_compressed_steel.json",
-        shapeless([item(m("compressed_steel_smart_fluid_pipe")), tblock], m("compressed_titanium_smart_fluid_pipe")),
+        shapeless([item(m("compressed_steel_smart_fluid_pipe")), tblock, mech], m("compressed_titanium_smart_fluid_pipe")),
     )
     write_json(
         REC / "crafting/compressed_titanium_fluid_pipe_from_compressed_steel.json",
@@ -291,7 +291,7 @@ def write_fluid_tier_and_canister_recipes():
     )
     write_json(
         REC / "crafting/smart_pump/upgrade/smart_compressed_titanium_mechanical_pump_from_compressed_steel.json",
-        shapeless([item(m("compressed_steel_smart_mechanical_pump")), tblock, tbolt, tbolt], m("compressed_titanium_smart_mechanical_pump")),
+        shapeless([item(m("compressed_steel_smart_mechanical_pump")), tblock, mech, tbolt, tbolt], m("compressed_titanium_smart_mechanical_pump")),
     )
 
 

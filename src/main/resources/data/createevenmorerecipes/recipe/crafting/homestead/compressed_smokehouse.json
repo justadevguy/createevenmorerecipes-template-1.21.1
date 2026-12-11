@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "RSR"
+  ],
+  "key": {
+    "G": {
+      "item": "createevenmorerecipes:bronze_gear"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "S": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:smokehouse"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_smokehouse",
+    "count": 1
+  }
+}

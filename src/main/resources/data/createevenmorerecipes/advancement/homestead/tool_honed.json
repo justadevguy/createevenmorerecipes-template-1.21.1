@@ -1,0 +1,23 @@
+{
+  "parent": "createevenmorerecipes:homestead/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:whetstone_bench"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.homestead.tool_honed.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.homestead.tool_honed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:homestead_tool_honed"
+    }
+  }
+}

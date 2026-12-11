@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:solar_evaporating",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "createevenmorerecipes:evaporated_salt",
+      "count": 2
+    }
+  ]
+}

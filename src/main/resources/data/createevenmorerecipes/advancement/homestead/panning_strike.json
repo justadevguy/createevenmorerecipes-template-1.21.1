@@ -1,0 +1,23 @@
+{
+  "parent": "createevenmorerecipes:homestead/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:prospecting_pan"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.homestead.panning_strike.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.homestead.panning_strike.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "createevenmorerecipes:homestead_panning_strike"
+    }
+  }
+}

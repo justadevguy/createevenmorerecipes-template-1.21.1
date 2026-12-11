@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IGI",
+    " T "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "T": {
+      "item": "createevenmorerecipes:rendered_tallow"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:oil_lantern",
+    "count": 1
+  }
+}

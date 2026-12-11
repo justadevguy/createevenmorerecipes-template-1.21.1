@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_packager"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.compressed_logistics.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.compressed_logistics.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/root",
+  "criteria": {
+    "compressed_packager": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_packager"}]
+      }
+    },
+    "packager_drive": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:packager_drive"}]
+      }
+    },
+    "compressed_frogport": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_frogport"}]
+      }
+    },
+    "advanced_display_link": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:advanced_display_link"}]
+      }
+    },
+    "advanced_mechanical_arm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:advanced_mechanical_arm"}]
+      }
+    },
+    "advanced_redstone_link": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:advanced_redstone_link"}]
+      }
+    },
+    "advanced_redstone_requester": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:advanced_redstone_requester"}]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_packager",
+      "packager_drive",
+      "compressed_frogport",
+      "advanced_display_link",
+      "advanced_mechanical_arm",
+      "advanced_redstone_link",
+      "advanced_redstone_requester"
+    ]
+  ]
+}

@@ -172,6 +172,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(BlastSmeltingCategory.create());
         // Frontier update
         FrontierJEI.addCategories(categories);
+        HomesteadJEI.addCategories(categories);
         RevolutionJEI.addCategories(categories);
         ArmoryJEI.addCategories(categories);
         categories.add(StabilizingCategory.create());
@@ -216,6 +217,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         WorkshopJEI.registerRecipes(registration);
         NatureJEI.registerRecipes(registration);
         FrontierJEI.registerRecipes(registration);
+        HomesteadJEI.registerRecipes(registration);
         MillworksJEI.registerRecipes(registration);
         QuartzJEI.registerRecipes(registration);
         KineticInfo.register(registration);
@@ -230,6 +232,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         WorkshopJEI.registerCatalysts(registration);
         NatureJEI.registerCatalysts(registration);
         FrontierJEI.registerCatalysts(registration);
+        HomesteadJEI.registerCatalysts(registration);
         MillworksJEI.registerCatalysts(registration);
         NozzleInfo.registerCatalysts(registration);
         FabricationJEI.registerCatalysts(registration);

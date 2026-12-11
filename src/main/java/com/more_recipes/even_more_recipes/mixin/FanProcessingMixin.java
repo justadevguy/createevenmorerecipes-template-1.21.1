@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
  * Bulk Growing gets half the boost ({@link Growing#boost}; a fraction is a chance of one more step).
  * A processed item in a Growing or Sanding current also awards the first-use advancements.
  */
-@Mixin(FanProcessing.class)
+@Mixin(value = FanProcessing.class, remap = false)
 public abstract class FanProcessingMixin {
 
     /** Loose items flying through the air current. */

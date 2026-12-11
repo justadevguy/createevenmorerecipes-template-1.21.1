@@ -16,7 +16,7 @@ import com.simibubi.create.content.kinetics.fan.AirCurrent;
  * Bulk Growing's block effects (see {@link GrowingBlocks}), which Create has no hook for. After every rebuild it
  * tells a nozzle the current ends on about it ({@link NozzleFeeds#offer}).
  */
-@Mixin(AirCurrent.class)
+@Mixin(value = AirCurrent.class, remap = false)
 public abstract class AirCurrentMixin {
 
     /** This current's catalyst saplings and growable blocks, refreshed whenever Create rebuilds it. */

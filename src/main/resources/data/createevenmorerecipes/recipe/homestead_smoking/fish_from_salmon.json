@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:homestead_smoking",
+  "ingredients": [
+    {
+      "item": "minecraft:salmon"
+    },
+    {
+      "tag": "minecraft:logs"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createevenmorerecipes:smoked_fish",
+      "count": 1
+    }
+  ]
+}

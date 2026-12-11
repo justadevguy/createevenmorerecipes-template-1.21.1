@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C  ",
+    "CC ",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:waterproof_canvas"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:canvas_tent",
+    "count": 4
+  }
+}

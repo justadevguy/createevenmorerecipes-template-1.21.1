@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pre-commit hook: runs fast static safety checks against changed files (errors block commit).
+# Install: cp tools/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+set -e
+if [ -n "$(git status --porcelain)" ]; then
+    python3 tools/check_all.py --fast --changed --no-warn
+fi

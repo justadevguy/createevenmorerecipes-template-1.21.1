@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:churning",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 120,
+  "results": [
+    {
+      "id": "createevenmorerecipes:churned_butter",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:whey_bottle",
+      "count": 1
+    }
+  ]
+}

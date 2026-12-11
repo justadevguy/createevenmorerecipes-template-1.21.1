@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/homestead/canvas_tent",
+    "top": "createevenmorerecipes:block/homestead/canvas_tent",
+    "side": "createevenmorerecipes:block/homestead/canvas_tent"
+  }
+}

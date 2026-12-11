@@ -952,6 +952,7 @@
     "createevenmorerecipes:pvc_encased_fluid_pipe",
     "createevenmorerecipes:pvc_glass_fluid_pipe",
     "createevenmorerecipes:pvc_mechanical_pump",
+    "createevenmorerecipes:pvc_smart_mechanical_pump",
     "createevenmorerecipes:pvc_smart_fluid_pipe",
     "createevenmorerecipes:pvc_fluid_valve",
     "createevenmorerecipes:rubber_flooring",
@@ -1339,7 +1340,22 @@
     "createevenmorerecipes:compressed_ordnance_filling_station",
     "createevenmorerecipes:forge_fold_anvil",
     "createevenmorerecipes:compressed_forge_fold_anvil",
-    "createevenmorerecipes:armory_workbench"
-  ],
-  "replace": false
+    "createevenmorerecipes:armory_workbench",
+    "createevenmorerecipes:wind_vane",
+    "createevenmorerecipes:compressed_sluice_box",
+    "createevenmorerecipes:tripod_kettle",
+    "createevenmorerecipes:smokehouse",
+    "createevenmorerecipes:compressed_smokehouse",
+    "createevenmorerecipes:compressed_dairy_churn",
+    "createevenmorerecipes:solar_pan",
+    "createevenmorerecipes:compressed_solar_pan",
+    "createevenmorerecipes:whetstone_bench",
+    "createevenmorerecipes:brass_spigot",
+    "createevenmorerecipes:iron_piton",
+    "createevenmorerecipes:oil_lantern",
+    "createevenmorerecipes:tallow_candle",
+    "createevenmorerecipes:stone_brazier",
+    "createevenmorerecipes:slate_shingle_roof",
+    "createevenmorerecipes:cave_chalk_mark"
+  ]
 }

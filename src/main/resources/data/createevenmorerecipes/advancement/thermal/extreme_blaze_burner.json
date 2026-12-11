@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:extreme_blaze_burner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.thermal.extreme_blaze_burner.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.thermal.extreme_blaze_burner.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:thermal/steel_tier",
+  "criteria": {
+    "has_burner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:extreme_blaze_burner"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_burner"
+    ]
+  ]
+}

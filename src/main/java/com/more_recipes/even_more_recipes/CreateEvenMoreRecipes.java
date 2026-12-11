@@ -608,6 +608,9 @@ public class CreateEvenMoreRecipes {
         // Frontier update: the pre-Bronze tiers (Andesite, Copper, Galvanized Iron, Brass)
         com.more_recipes.even_more_recipes.frontier.Frontier.init();
         com.more_recipes.even_more_recipes.frontier.Frontier.register(modEventBus);
+        // Homestead & Frontier Expansion: early-game rustic kinetics, prospecting, kitchen, traversal, decor
+        com.more_recipes.even_more_recipes.homestead.Homestead.init();
+        com.more_recipes.even_more_recipes.homestead.Homestead.register(modEventBus);
         // Drivetrain & Gearing update: new shafts and cogwheels across all tiers
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.init();
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.register(modEventBus);
@@ -761,6 +764,7 @@ public class CreateEvenMoreRecipes {
             Armory.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
+            com.more_recipes.even_more_recipes.homestead.Homestead.commonSetup();
             com.more_recipes.even_more_recipes.drivetrain.Drivetrain.commonSetup();
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
@@ -844,6 +848,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.homestead.Homestead.registerCapabilities(event);
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.BathTiers.registerCapabilities(event);
@@ -923,6 +928,7 @@ public class CreateEvenMoreRecipes {
             Fabrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.homestead.Homestead.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.drivetrain.Drivetrain.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.tabItems().forEach(event::accept);

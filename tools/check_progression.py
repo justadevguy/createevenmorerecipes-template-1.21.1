@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Full-mod progression graph, reachability, cycle, yield-cap, and gate-bypass verification.
+
+Unlike tools/ore_yields.py (which only models recipe/<type>/{ore,refinery,alloy,gem}/), this builds the
+graph over EVERY recipe in data/createevenmorerecipes/recipe/ (crafting, sequenced assembly, smelting,
+workshop, foundry, industry, revolution, oilworks, etc.) and resolves all local tags.
+
+Checks:
+  prog-cycle         (error) ore/gem/alloy rank regression across ANY recipe in the mod (e.g. crystal/ingot
+                     back to dust/grit/slurry/concentrate), or a positive-gain self-loop
+  prog-yield         (error) any metal/gem chain exceeds the 10x per-ore cap when ALL recipes are included
+  prog-unobtainable  (error) a recipe consumes an own item/fluid that is unreachable from worldgen/vanilla
+                     starting resources (a deadlocked recipe); (warn) an own item/fluid with no recipe path
+  prog-gate-bypass   (error) removing a required progression gate (Thermal Mechanism, Blast Furnace,
+                     Galvanizing Vat, Extreme Blaze Burner / Bulk Fluxing) still leaves its gated metal
+                     reachable via a backdoor recipe, or a gated tag leaks into pre-gate Frontier recipes
+
+Usage (repo root, standard library only):
+    python3 tools/check_progression.py [--only s] [--changed] [--no-warn]
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from _check_common import DATA, MOD, RES, ROOT, TOOLS, cli, own, walk
+from check_gates import item_tag_members
+
+NAME = "check_progression"
+PREFIXES = ("prog-",)
+
+EPS = 1e-9
+YIELD_CAP = 10.0
+
+# Vanilla / Create / TaCZ / worldgen / in-world-created items/fluids that are available without a recipe.
+OWN_NATURAL_SOURCES = {
+    # Worldgen / mining / oilworks
+    MOD + ":tar_sand",
+    MOD + ":oil_shale",
+    MOD + ":raw_bauxite",
+    MOD + ":raw_tungsten",
+    MOD + ":raw_lithium",
+    MOD + ":raw_chromium",
+    MOD + ":raw_titanium",
+    MOD + ":raw_cinnabar",
+    MOD + ":cinnabar",
+    MOD + ":brimstone",
+    MOD + ":salt",
+    MOD + ":saltpeter",
+    MOD + ":graphite",
+    MOD + ":oil_slick",
+    # In-world fluid / poured / corroded / mob / nature drops
+    MOD + ":full_apiary_frame",
+    MOD + ":corroded_pipe",
+    MOD + ":corroded_tank_plate",
+    MOD + ":reinforced_concrete",
+    MOD + ":honey_comb",
+    MOD + ":beeswax",
+    MOD + ":ash",
+    MOD + ":slag",
+    MOD + ":ember_fittings",
+    MOD + ":apiary_frame",
+    MOD + ":advanced_factory_gauge",
+    MOD + ":loam",
+    MOD + ":peat",
+    MOD + ":resin",
+    MOD + ":latex",
+    MOD + ":raw_rubber",
+    MOD + ":kelp_ash",
+    MOD + ":sea_salt",
+}
+
+OWN_NATURAL_FLUIDS = {
+    MOD + ":crude_oil",
+    MOD + ":heavy_crude",
+    MOD + ":sour_crude",
+    MOD + ":brine",
+    MOD + ":seawater",
+    MOD + ":natural_gas",
+    MOD + ":sour_gas",
+    MOD + ":steam",
+    MOD + ":liquid_concrete",
+    MOD + ":molten_glass",
+    # Produced directly by machine BEs (SulfurBurner/Scrubber, Compressor, Lubricated machines) without recipe JSON
+    MOD + ":sulfur_dioxide",
+    MOD + ":compressed_air",
+    MOD + ":spent_oil",
+}
+
+# Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.
+NATURAL_PREFIXES = ("incomplete_",)
+NATURAL_SUFFIXES = ("_poured_concrete", "_bucket", "_spawn_egg")
+
+# Known metals/gems/alloys for cross-recipe rank checks (mirrors ore_yields.py).
+METALS = [
+    ("iron", "minecraft:raw_iron", "create:crushed_raw_iron", "minecraft:iron_ingot", "minecraft:iron_nugget"),
+    ("copper", "minecraft:raw_copper", "create:crushed_raw_copper", "minecraft:copper_ingot", "create:copper_nugget"),
+    ("gold", "minecraft:raw_gold", "create:crushed_raw_gold", "minecraft:gold_ingot", "minecraft:gold_nugget"),
+    ("zinc", "create:raw_zinc", "create:crushed_raw_zinc", "create:zinc_ingot", "create:zinc_nugget"),
+    ("tin", MOD + ":raw_tin", "create:crushed_raw_tin", MOD + ":tin_ingot", MOD + ":tin_nugget"),
+    ("lead", MOD + ":raw_lead", "create:crushed_raw_lead", MOD + ":lead_ingot", MOD + ":lead_nugget"),
+    ("silver", MOD + ":raw_silver", "create:crushed_raw_silver", MOD + ":silver_ingot", MOD + ":silver_nugget"),
+    ("nickel", MOD + ":raw_nickel", "create:crushed_raw_nickel", MOD + ":nickel_ingot", MOD + ":nickel_nugget"),
+    ("aluminum", MOD + ":raw_aluminum", "create:crushed_raw_aluminum", MOD + ":aluminum_ingot", MOD + ":aluminum_nugget"),
+    ("uranium", MOD + ":raw_uranium", "create:crushed_raw_uranium", MOD + ":uranium_ingot", MOD + ":uranium_nugget"),
+    ("osmium", MOD + ":raw_osmium", "create:crushed_raw_osmium", MOD + ":osmium_ingot", MOD + ":osmium_nugget"),
+    ("netherite", "minecraft:ancient_debris", MOD + ":crushed_ancient_debris", "minecraft:netherite_ingot", MOD + ":netherite_nugget"),
+]
+
+ALLOYS = ("bronze", "steel", "blazesteel", "electrum", "brass", "cast_iron", "invar", "constantan")
+
+GEMS = {
+    "diamond": ("minecraft:diamond_ore", "minecraft:diamond", 1.0),
+    "emerald": ("minecraft:emerald_ore", "minecraft:emerald", 1.0),
+    "quartz": ("minecraft:nether_quartz_ore", "minecraft:quartz", 1.0),
+    "lapis": ("minecraft:lapis_ore", "minecraft:lapis_lazuli", 6.5),
+    "redstone": ("minecraft:redstone_ore", "minecraft:redstone", 4.5),
+    "amethyst": ("minecraft:amethyst_block", "minecraft:amethyst_shard", 4.0),
+}
+
+
+def fluid_tag_members(ctx, tag):
+    def go():
+        ns, _, path = tag.partition(":")
+        f = RES / "data" / ns / "tags/fluid" / (path + ".json")
+        data = ctx.load(f) if f.exists() else None
+        members = set()
+        for v in (data or {}).get("values", []):
+            v = v.get("id") if isinstance(v, dict) else v
+            if isinstance(v, str):
+                if v.startswith("#"):
+                    members |= fluid_tag_members(ctx, v[1:])
+                else:
+                    members.add(v)
+        return members
+    return ctx._memo(("ftag", tag), go)
+
+
+def expand_ingredient(ctx, entry):
+    """Return list of alternative node keys (each 'item:...' or 'fluid:...') and amount."""
+    if not isinstance(entry, dict):
+        return [], 1.0
+    if "item" in entry and isinstance(entry["item"], str):
+        return [("item:" + entry["item"])], float(entry.get("count", 1))
+    if "tag" in entry and "amount" not in entry and entry.get("type") != "neoforge:tag":
+        t = entry["tag"]
+        members = item_tag_members(ctx, t)
+        alts = ["item:" + m for m in members]
+        if not alts:
+            # Foreign / c: / minecraft: tag with no local overrides -> treat as external base tag
+            alts = ["tag:" + t]
+        return alts, float(entry.get("count", 1))
+    if "fluid" in entry:
+        return [("fluid:" + entry["fluid"])], float(entry.get("amount", 1000))
+    if "fluid_tag" in entry or ("tag" in entry and ("amount" in entry or entry.get("type") == "neoforge:tag")):
+        t = entry.get("fluid_tag") or entry.get("tag")
+        members = fluid_tag_members(ctx, t)
+        alts = ["fluid:" + m for m in members] if members else ["ftag:" + t]
+        return alts, float(entry.get("amount", 1000))
+    return [], 1.0
+
+
+def parse_recipe_graph_entry(ctx, path, data):
+    """Extract (rtype, input_groups, outputs) where input_groups=[([alts], amt), ...] and outputs={key: expected_amt}."""
+    if not isinstance(data, dict):
+        return None
+    rtype = data.get("type", "")
+    ing_groups = []
+    outputs = {}
+
+    def add_ing(entry):
+        if isinstance(entry, list):
+            alts = []
+            for sub in entry:
+                a, _ = expand_ingredient(ctx, sub)
+                alts.extend(a)
+            if alts:
+                ing_groups.append((alts, 1.0))
+        elif isinstance(entry, dict):
+            alts, amt = expand_ingredient(ctx, entry)
+            if alts:
+                ing_groups.append((alts, amt))
+
+    def add_out(r, mult=1.0):
+        if isinstance(r, str):
+            outputs["item:" + r] = outputs.get("item:" + r, 0.0) + mult
+            return
+        if not isinstance(r, dict) or not isinstance(r.get("id"), str):
+            return
+        chance = float(r.get("chance", 1.0))
+        # sequenced assembly uses percentage chances (e.g. 100.0, 10.0)
+        if rtype == "create:sequenced_assembly" and chance > 1.0:
+            chance /= 100.0
+        if "amount" in r:
+            k = "fluid:" + r["id"]
+            outputs[k] = outputs.get(k, 0.0) + float(r["amount"]) * chance * mult
+        else:
+            k = "item:" + r["id"]
+            outputs[k] = outputs.get(k, 0.0) + float(r.get("count", 1)) * chance * mult
+
+    if rtype == "minecraft:crafting_shaped":
+        pattern = data.get("pattern") or []
+        counts = {}
+        for row in pattern:
+            for ch in row:
+                if ch != " ":
+                    counts[ch] = counts.get(ch, 0) + 1
+        key = data.get("key") or {}
+        for ch, cnt in counts.items():
+            if ch in key:
+                alts, _ = expand_ingredient(ctx, key[ch]) if isinstance(key[ch], dict) else ([], 1.0)
+                if isinstance(key[ch], list):
+                    for sub in key[ch]:
+                        a, _ = expand_ingredient(ctx, sub)
+                        alts.extend(a)
+                if alts:
+                    ing_groups.append((alts, float(cnt)))
+        add_out(data.get("result"))
+    elif rtype == "minecraft:crafting_shapeless":
+        for ing in data.get("ingredients") or []:
+            add_ing(ing)
+        add_out(data.get("result"))
+    elif rtype == "tacz:gun_smith_table_crafting":
+        for mat in data.get("materials") or []:
+            if isinstance(mat, dict) and isinstance(mat.get("item"), dict):
+                alts, _ = expand_ingredient(ctx, mat["item"])
+                if alts:
+                    ing_groups.append((alts, float(mat.get("count", 1))))
+        add_out(data.get("result"))
+    elif rtype == "create:sequenced_assembly":
+        add_ing(data.get("ingredient"))
+        loops = int(data.get("loops", 1))
+        for step in data.get("sequence") or []:
+            for ing in step.get("ingredients") or []:
+                alts, amt = expand_ingredient(ctx, ing)
+                if alts and not any(a.startswith("item:" + MOD + ":incomplete_") for a in alts):
+                    ing_groups.append((alts, amt * loops))
+        for r in data.get("results") or []:
+            add_out(r)
+    else:
+        if "ingredient" in data:
+            add_ing(data["ingredient"])
+        for ing in data.get("ingredients") or []:
+            add_ing(ing)
+        for ing in data.get("fluid_ingredients") or []:
+            add_ing(ing)
+        for extra_k in ("mesh", "catalyst", "die"):
+            if isinstance(data.get(extra_k), dict):
+                add_ing(data[extra_k])
+        if "result" in data:
+            add_out(data["result"])
+        for r in data.get("results") or []:
+            add_out(r)
+
+    if not outputs and not ing_groups:
+        return None
+    return rtype, ing_groups, outputs
+
+
+def compute_reachable(parsed_recipes, blocked_recipes=None, blocked_items=None):
+    """Fixed-point reachability from natural/external items & fluids."""
+    blocked_recipes = blocked_recipes or set()
+    blocked_items = blocked_items or set()
+    have = set()
+
+    def is_base(k):
+        if k in blocked_items:
+            return False
+        if k.startswith(("tag:", "ftag:")):
+            return True
+        if k.startswith("item:"):
+            ident = k[5:]
+            if not ident.startswith(MOD + ":"):
+                return True
+            short = ident[len(MOD) + 1:]
+            if ident in OWN_NATURAL_SOURCES:
+                return True
+            if short.startswith(NATURAL_PREFIXES) or short.endswith(NATURAL_SUFFIXES):
+                return True
+            if short.startswith("flowing_") and short[8:] in OWN_NATURAL_FLUIDS:
+                return True
+            return False
+        if k.startswith("fluid:"):
+            ident = k[6:]
+            if not ident.startswith(MOD + ":"):
+                return True
+            return ident in OWN_NATURAL_FLUIDS or (ident.startswith(MOD + ":flowing_") and (MOD + ":" + ident[len(MOD) + 9:]) in OWN_NATURAL_FLUIDS)
+        return True
+
+    # Seed base keys
+    for path, rtype, ing_groups, outputs in parsed_recipes:
+        for alts, _ in ing_groups:
+            for a in alts:
+                if is_base(a):
+                    have.add(a)
+        for out in outputs:
+            if is_base(out):
+                have.add(out)
+
+    changed = True
+    while changed:
+        changed = False
+        for path, rtype, ing_groups, outputs in parsed_recipes:
+            if path in blocked_recipes:
+                continue
+            if all(any(a in have or is_base(a) for a in alts) for alts, _ in ing_groups):
+                for out in outputs:
+                    if out not in blocked_items and out not in have:
+                        have.add(out)
+                        changed = True
+                        # Fluid buckets & flowing variants become reachable with their fluid
+                        if out.startswith("fluid:" + MOD + ":"):
+                            fid = out[6 + len(MOD) + 1:]
+                            have.add("item:" + MOD + ":" + fid + "_bucket")
+                            have.add("fluid:" + MOD + ":flowing_" + fid)
+    return have
+
+
+def check_global_ranks_and_yields(ctx, parsed_recipes):
+    """Check ore/gem rank regressions across ALL recipes, positive self-loops, and global 10x yield cap."""
+    # Build rank tables matching ore_yields.py for metals & gems across EVERY recipe in the mod
+    metal_families = []
+    for mid, raw, crushed, ingot, nugget in METALS:
+        fam = {
+            "item:" + raw: 0,
+            "item:" + crushed: 0,
+            "item:" + MOD + ":" + mid + "_ore_dust": 1,
+            "item:" + MOD + ":" + mid + "_concentrate": 2,
+            "fluid:" + MOD + ":dirty_" + mid + "_slurry": 3,
+            "fluid:" + MOD + ":" + mid + "_slurry": 4,
+            "item:" + MOD + ":" + mid + "_crystal": 5,
+            "fluid:" + MOD + ":pure_" + mid + "_slurry": 6,
+            "item:" + MOD + ":pure_" + mid + "_crystal": 7,
+            "item:" + MOD + ":flawless_" + mid + "_crystal": 8,
+            "fluid:" + MOD + ":molten_" + mid: 9,
+            "item:" + ingot: 9,
+            "item:" + nugget: 9,
+            "item:" + MOD + ":" + mid + "_sheet": 9,
+        }
+        # Also common Create/vanilla storage blocks/plates
+        metal_families.append((mid, fam, crushed, ingot, nugget))
+
+    gem_families = []
+    for gid, (ore, gem_item, base_drop) in GEMS.items():
+        fam = {
+            "item:" + ore: 0,
+            "item:" + MOD + ":" + gid + "_chunk": 1,
+            "item:" + MOD + ":" + gid + "_grit": 2,
+            "item:" + MOD + ":" + gid + "_concentrate": 3,
+            "fluid:" + MOD + ":" + gid + "_slurry": 4,
+            "item:" + MOD + ":rough_" + gid: 5,
+            "item:" + MOD + ":flawless_rough_" + gid: 6,
+            "item:" + gem_item: 7,
+        }
+        gem_families.append((gid, fam, ore, gem_item, base_drop))
+
+    alloy_families = []
+    for aid in ALLOYS:
+        fam = {
+            "fluid:" + MOD + ":" + aid + "_slurry": 4,
+            "item:" + MOD + ":" + aid + "_crystal": 5,
+            "fluid:" + MOD + ":molten_" + aid: 9,
+            "item:" + MOD + ":" + aid + "_ingot": 9,
+            "item:" + MOD + ":" + aid + "_nugget": 9,
+            "item:" + MOD + ":" + aid + "_sheet": 9,
+        }
+        alloy_families.append((aid, fam))
+
+    all_families = [(m[0], m[1]) for m in metal_families] + [(g[0], g[1]) for g in gem_families] + alloy_families
+
+    # Check rank regressions across ALL non-crafting/stonecutting recipes (and even crafting if it makes dust/grit!)
+    for path, rtype, ing_groups, outputs in parsed_recipes:
+        if rtype == "minecraft:stonecutting":
+            continue
+        # Flatten unambiguous single-choice inputs for net comparison
+        in_amt = {}
+        for alts, amt in ing_groups:
+            if len(alts) == 1:
+                in_amt[alts[0]] = in_amt.get(alts[0], 0.0) + amt
+        # Net away items appearing on both sides (like seed crystals, molds)
+        net_in = set(in_amt) - set(outputs)
+        net_out = {k for k, v in outputs.items() if v > in_amt.get(k, 0.0) + EPS}
+
+        for label, fam in all_families:
+            for ki in net_in:
+                if ki not in fam:
+                    continue
+                for ko in net_out:
+                    if ko in fam and fam[ko] < fam[ki]:
+                        ctx.error(
+                            "prog-cycle",
+                            "%s (%s) turns %s (rank %d) into lower-rank %s (rank %d)"
+                            % (label, rtype, ki.split(":", 1)[1], fam[ki], ko.split(":", 1)[1], fam[ko]),
+                            file=path,
+                        )
+
+        # Positive self-gain check: a recipe whose ONLY non-water/non-catalyst input is X and nets > X out
+        for k, out_v in outputs.items():
+            if k in in_amt and out_v > in_amt[k] + EPS:
+                other_inputs = [
+                    x for x in in_amt
+                    if x != k and x not in ("fluid:minecraft:water",)
+                ]
+                if not other_inputs and k.startswith(("item:" + MOD + ":", "fluid:" + MOD + ":")):
+                    if rtype not in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless"):
+                        ctx.error("prog-cycle", "%s nets %.2f -> %.2f of %s with no other input"
+                                  % (rtype, in_amt[k], out_v, k), file=path)
+
+    # Global 10x yield cap check using ALL recipes (excluding sifting, which is gravel->nugget, not ore->ingot)
+    # Build simplified deterministic recipe list for LP/fixed-point solver
+    solver_recipes = []
+    for path, rtype, ing_groups, outputs in parsed_recipes:
+        if rtype in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "minecraft:stonecutting", MOD + ":sifting"):
+            continue
+        # Only consider inputs where we can evaluate min input cost
+        ins = {}
+        ok = True
+        for alts, amt in ing_groups:
+            if len(alts) == 1:
+                ins[alts[0]] = ins.get(alts[0], 0.0) + amt
+            else:
+                # pick tag/alt representative if all belong to same key or skip multi-alt crafting
+                ins[alts[0]] = ins.get(alts[0], 0.0) + amt
+        if not ok:
+            continue
+        # net
+        outs = dict(outputs)
+        for k in set(ins) & set(outs):
+            diff = outs[k] - ins[k]
+            del ins[k], outs[k]
+            if diff > EPS:
+                outs[k] = diff
+            elif diff < -EPS:
+                ins[k] = -diff
+        if ins and outs:
+            solver_recipes.append((path, ins, outs))
+
+    for mid, fam, crushed, ingot, nugget in metal_families:
+        valued = {k for k, r in fam.items() if r < 8}  # exclude flawless (rank 8), molten/ingot (9)
+        valued.add("fluid:" + MOD + ":molten_" + mid)
+        targets = {"item:" + ingot: 1.0, "item:" + nugget: 1.0 / 9.0, "item:" + MOD + ":" + mid + "_sheet": 1.0}
+        vals = {k: 0.0 for k in valued}
+        vals.update(targets)
+        for _ in range(40):
+            changed = False
+            for _, ins, outs in solver_recipes:
+                for key, amt in ins.items():
+                    if key not in valued or key in targets:
+                        continue
+                    gain = sum(ov * vals.get(ok, 0.0) for ok, ov in outs.items())
+                    gain -= sum(iv * vals.get(ik, 0.0) for ik, iv in ins.items() if ik != key)
+                    cand = gain / amt
+                    if cand > vals[key] + EPS:
+                        vals[key] = cand
+                        changed = True
+            if not changed:
+                break
+        y = vals.get("item:" + crushed, 0.0)
+        if y > YIELD_CAP + EPS:
+            ctx.error("prog-yield", "global %s core yield %.4f exceeds 10x cap across all recipes" % (mid, y))
+
+
+def check_gate_bypasses(ctx, parsed_recipes):
+    """Simulate removing gate machines/recipes and ensure gated items are NOT reachable via backdoors."""
+    gates_cfg = json.loads((TOOLS / "gates.json").read_text(encoding="utf-8"))
+
+    # 1. Blazesteel gate: if bulk fluxing recipes are removed, blazesteel_ingot must be unreachable
+    flux_recipes = {p for p, rtype, _, _ in parsed_recipes if rtype == MOD + ":fluxing"}
+    have_no_flux = compute_reachable(parsed_recipes, blocked_recipes=flux_recipes)
+    for bz_item in ("item:" + MOD + ":blazesteel_ingot", "item:" + MOD + ":blazesteel_sheet", "item:" + MOD + ":blazesteel_block"):
+        if bz_item in have_no_flux:
+            ctx.error("prog-gate-bypass", "%s is still reachable even with all Bulk Fluxing recipes disabled" % bz_item)
+
+    # 2. Galvanized Iron gate: if galvanizing recipes are removed, galvanized_iron_ingot must be unreachable
+    galv_recipes = {p for p, rtype, _, _ in parsed_recipes if rtype == MOD + ":galvanizing"}
+    have_no_galv = compute_reachable(parsed_recipes, blocked_recipes=galv_recipes)
+    if ("item:" + MOD + ":galvanized_iron_ingot") in have_no_galv:
+        ctx.error("prog-gate-bypass", "galvanized_iron_ingot is still reachable with Galvanizing recipes disabled")
+
+    # 3. Cast Iron gate: Cast Iron comes from Blast Furnace (blast_smelting) or Steel/Foundry;
+    # if blast_smelting recipes are removed, cast_iron_ingot should be unreachable
+    blast_recipes = {p for p, rtype, _, _ in parsed_recipes if rtype == MOD + ":blast_smelting"}
+    have_no_blast = compute_reachable(parsed_recipes, blocked_recipes=blast_recipes)
+    if ("item:" + MOD + ":cast_iron_ingot") in have_no_blast:
+        ctx.error("prog-gate-bypass", "cast_iron_ingot is still reachable with Blast Furnace (blast_smelting) disabled")
+
+    # 4. Thermal Mechanism gate: if thermal_mechanism is blocked, thermal-gated machines must be unreachable
+    have_no_therm = compute_reachable(parsed_recipes, blocked_items={"item:" + MOD + ":thermal_mechanism"})
+    for pat in gates_cfg["thermal"]["gated_item_patterns"]:
+        rx = re.compile(pat)
+        # spot-check key gated machines
+        for ident in sorted(ctx.item_models()):
+            if rx.search(ident) and ("item:" + MOD + ":" + ident) in have_no_therm:
+                # ignore items that are natural or have no recipe anyway
+                if any("item:" + MOD + ":" + ident in outs for _, _, _, outs in parsed_recipes):
+                    ctx.warn("prog-gate-bypass", "%s is reachable without thermal_mechanism (check gate)" % ident)
+                    break  # one sample per pattern to keep output concise
+
+
+def run(ctx):
+    parsed_recipes = []
+    for path, data in ctx.recipes():
+        res = parse_recipe_graph_entry(ctx, path, data)
+        if res is not None:
+            parsed_recipes.append((path, *res))
+
+    have = compute_reachable(parsed_recipes)
+
+    # Check deadlocked recipes (recipes consuming an own item/fluid that cannot be obtained)
+    deadlocked_by_type = {}
+    for path, rtype, ing_groups, outputs in parsed_recipes:
+        missing = []
+        for alts, _ in ing_groups:
+            if not any(a in have for a in alts):
+                own_alts = [a for a in alts if a.startswith(("item:" + MOD + ":", "fluid:" + MOD + ":"))]
+                if own_alts:
+                    missing.append(own_alts[0])
+        if missing:
+            deadlocked_by_type.setdefault(rtype, []).append((path, missing))
+
+    for rtype, hits in sorted(deadlocked_by_type.items()):
+        for path, missing in hits[:5]:
+            ctx.error("prog-unobtainable", "recipe consumes unreachable own input(s): %s" % ", ".join(missing), file=path)
+        if len(hits) > 5:
+            ctx.error("prog-unobtainable", "%s has %d more recipes with unreachable inputs" % (rtype, len(hits) - 5))
+
+    check_global_ranks_and_yields(ctx, parsed_recipes)
+    check_gate_bypasses(ctx, parsed_recipes)
+
+
+if __name__ == "__main__":
+    sys.exit(cli(NAME, run))

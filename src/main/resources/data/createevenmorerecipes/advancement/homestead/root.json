@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:prospecting_pan"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.homestead.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.homestead.root.description"
+    },
+    "background": "minecraft:textures/block/oak_planks.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:homestead_items"
+          }
+        ]
+      }
+    }
+  }
+}

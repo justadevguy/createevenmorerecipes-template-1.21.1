@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "BSB",
+    "ACA"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    },
+    "S": {
+      "item": "minecraft:smoker"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:smokehouse",
+    "count": 1
+  }
+}

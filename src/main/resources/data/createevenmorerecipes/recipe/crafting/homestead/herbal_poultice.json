@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:mortar_and_pestle"
+    },
+    {
+      "tag": "minecraft:small_flowers"
+    },
+    {
+      "item": "createevenmorerecipes:rendered_tallow"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:herbal_poultice",
+    "count": 2
+  }
+}

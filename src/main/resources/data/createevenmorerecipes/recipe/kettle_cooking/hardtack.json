@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:kettle_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "createevenmorerecipes:evaporated_salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "processing_time": 120,
+  "results": [
+    {
+      "id": "createevenmorerecipes:hardtack",
+      "count": 2
+    }
+  ]
+}

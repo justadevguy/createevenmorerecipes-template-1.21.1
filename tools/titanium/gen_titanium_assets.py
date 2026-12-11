@@ -271,7 +271,7 @@ def generate_assets():
         for part, has_item in fluid_parts:
             src_id = prefix_src + part
             dst_id = prefix_dst + part
-            extra = [("steel_", "titanium_")] if prefix_src == "compressed_steel_" else ()
+            extra = [("steel_", "titanium_")]
             mirror_block(src_id, dst_id, extra_replacements=extra, has_item=has_item, model_subdir=src_id)
 
     # Casing + encased shaft/cogwheels (mirror Cast Iron)

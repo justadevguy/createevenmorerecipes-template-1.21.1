@@ -9,7 +9,7 @@ import com.more_recipes.even_more_recipes.lubrication.contraption.LubricatedCont
 import com.simibubi.create.content.contraptions.Contraption;
 
 /** Lubrication: a contraption remembers what a mounted Drip Oiler gave it ({@link LubricatedContraption}). */
-@Mixin(Contraption.class)
+@Mixin(value = Contraption.class, remap = false)
 public abstract class ContraptionLubricationMixin implements LubricatedContraption {
 
     @Unique

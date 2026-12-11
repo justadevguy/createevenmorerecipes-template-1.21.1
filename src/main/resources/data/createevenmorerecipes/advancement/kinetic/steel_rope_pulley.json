@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_rope_pulley"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.steel_rope_pulley.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.steel_rope_pulley.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/root",
+  "criteria": {
+    "has_pulley": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:steel_rope_pulley"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_pulley"
+    ]
+  ]
+}

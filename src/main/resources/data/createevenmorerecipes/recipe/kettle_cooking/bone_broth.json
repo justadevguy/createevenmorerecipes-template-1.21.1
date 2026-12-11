@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:kettle_cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "createevenmorerecipes:evaporated_salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "processing_time": 120,
+  "results": [
+    {
+      "id": "createevenmorerecipes:bone_broth",
+      "count": 1
+    }
+  ]
+}

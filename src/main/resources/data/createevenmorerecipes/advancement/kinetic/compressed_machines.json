@@ -1,0 +1,87 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_mechanical_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.compressed_machines.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.compressed_machines.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/root",
+  "criteria": {
+    "compressed_crushing_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_crushing_wheel"}]
+      }
+    },
+    "compressed_deployer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_deployer"}]
+      }
+    },
+    "compressed_item_drain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_item_drain"}]
+      }
+    },
+    "compressed_mechanical_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_mechanical_mixer"}]
+      }
+    },
+    "compressed_mechanical_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_mechanical_press"}]
+      }
+    },
+    "compressed_millstone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_millstone"}]
+      }
+    },
+    "compressed_spout": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_spout"}]
+      }
+    },
+    "compressed_water_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_water_wheel"}]
+      }
+    },
+    "compressed_windmill_bearing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": "createevenmorerecipes:compressed_windmill_bearing"}]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressed_crushing_wheel",
+      "compressed_deployer",
+      "compressed_item_drain",
+      "compressed_mechanical_mixer",
+      "compressed_mechanical_press",
+      "compressed_millstone",
+      "compressed_spout",
+      "compressed_water_wheel",
+      "compressed_windmill_bearing"
+    ]
+  ]
+}

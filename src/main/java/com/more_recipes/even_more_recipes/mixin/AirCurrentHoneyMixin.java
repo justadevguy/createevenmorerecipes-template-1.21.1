@@ -10,7 +10,7 @@ import com.more_recipes.even_more_recipes.workshop.honey.HiveSweetening;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
 
 /** Bulk Sweetening speeds up beehives (see {@link HiveSweetening}). Separate from AirCurrentMixin, which other stages share. */
-@Mixin(AirCurrent.class)
+@Mixin(value = AirCurrent.class, remap = false)
 public abstract class AirCurrentHoneyMixin {
 
     /** The hives in this current's Sweetening stretch, refreshed whenever Create rebuilds it. */

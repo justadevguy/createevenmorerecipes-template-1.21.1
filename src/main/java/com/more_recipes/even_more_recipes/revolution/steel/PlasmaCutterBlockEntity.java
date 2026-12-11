@@ -76,6 +76,8 @@ public class PlasmaCutterBlockEntity extends KineticBlockEntity implements Cutti
     };
 
     private float progress;
+    private ItemStack cachedInput = ItemStack.EMPTY;
+    private Optional<RecipeHolder<CuttingRecipe>> cachedRecipe = Optional.empty();
 
     public PlasmaCutterBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -101,8 +103,7 @@ public class PlasmaCutterBlockEntity extends KineticBlockEntity implements Cutti
             progress = 0;
             return;
         }
-        Optional<RecipeHolder<CuttingRecipe>> recipeOpt = level.getRecipeManager()
-            .getRecipeFor(AllRecipeTypes.CUTTING.getType(), new RecipeWrapper(input), level);
+        Optional<RecipeHolder<CuttingRecipe>> recipeOpt = lookupRecipe(in);
         if (recipeOpt.isEmpty()) {
             progress = 0;
             return;
@@ -125,6 +126,15 @@ public class PlasmaCutterBlockEntity extends KineticBlockEntity implements Cutti
                 ItemHandlerHelper.insertItemStacked(output, res.copy(), false);
             }
         }
+    }
+
+    private Optional<RecipeHolder<CuttingRecipe>> lookupRecipe(ItemStack in) {
+        if (!ItemStack.isSameItemSameComponents(in, cachedInput)) {
+            cachedInput = in.copyWithCount(1);
+            cachedRecipe = level.getRecipeManager()
+                .getRecipeFor(AllRecipeTypes.CUTTING.getType(), new RecipeWrapper(input), level);
+        }
+        return cachedRecipe;
     }
 
     public void insertFromPlayer(Player player, InteractionHand hand, ItemStack stack) {

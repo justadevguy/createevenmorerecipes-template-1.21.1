@@ -73,6 +73,8 @@ public class GasCompressorBlockEntity extends WorkshopMachineBlockEntity<GasComp
         super.tick();
         if (level == null || level.isClientSide || inputTank == null || inputTank.isEmpty())
             return;
+        if (level.getGameTime() % 4 != 0)
+            return;
         ItemStack cylinder = inputInv.getStackInSlot(0);
         if (cylinder.isEmpty() || !cylinder.is(GasCylinders.TAG))
             return;
@@ -82,7 +84,7 @@ public class GasCompressorBlockEntity extends WorkshopMachineBlockEntity<GasComp
         IFluidHandlerItem handler = cylinder.getCapability(Capabilities.FluidHandler.ITEM);
         if (handler == null)
             return;
-        int want = Math.max(1, Math.round(FILL_PER_TICK * speed / REFERENCE_RPM * speedMultiplier()));
+        int want = Math.max(1, Math.round(FILL_PER_TICK * 4 * speed / REFERENCE_RPM * speedMultiplier()));
         FluidStack offer = inputTank.drain(want, IFluidHandler.FluidAction.SIMULATE);
         if (offer.isEmpty())
             return;

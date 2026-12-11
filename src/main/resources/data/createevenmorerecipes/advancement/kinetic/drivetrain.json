@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wooden_cogwheel"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.drivetrain.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.drivetrain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/root",
+  "criteria": {
+    "wooden_shaft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wooden_shaft"
+          }
+        ]
+      }
+    },
+    "wooden_cogwheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wooden_cogwheel"
+          }
+        ]
+      }
+    },
+    "half_shaft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:half_shaft"
+          }
+        ]
+      }
+    },
+    "stub_cogwheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:stub_cogwheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wooden_shaft",
+      "wooden_cogwheel",
+      "half_shaft",
+      "stub_cogwheel"
+    ]
+  ]
+}

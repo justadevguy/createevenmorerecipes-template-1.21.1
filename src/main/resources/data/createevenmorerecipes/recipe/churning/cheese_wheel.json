@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:churning",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:evaporated_salt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:milk",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 160,
+  "results": [
+    {
+      "id": "createevenmorerecipes:cheese_wheel",
+      "count": 1
+    }
+  ]
+}
