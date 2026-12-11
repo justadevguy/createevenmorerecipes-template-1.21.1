@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:cupola_melting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_offcuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_cast_iron",
+      "amount": 108
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "heated"
+}

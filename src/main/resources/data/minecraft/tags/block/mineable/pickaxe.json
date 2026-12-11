@@ -1360,6 +1360,12 @@
     "createevenmorerecipes:ductile_iron_sheet_block",
     "createevenmorerecipes:ductile_iron_rod_bundle",
     "createevenmorerecipes:gunmetal_sheet_block",
-    "createevenmorerecipes:gunmetal_rod_bundle"
+    "createevenmorerecipes:gunmetal_rod_bundle",
+    "createevenmorerecipes:cupola_furnace",
+    "createevenmorerecipes:ladle",
+    "createevenmorerecipes:parallel_mold_row",
+    "createevenmorerecipes:routed_mold_row",
+    "createevenmorerecipes:parallel_mold_row_lane",
+    "createevenmorerecipes:routed_mold_row_lane"
   ]
 }

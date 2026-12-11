@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:rolling",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:iron_sheet",
+      "count": 1
+    }
+  ],
+  "processing_time": 100
+}

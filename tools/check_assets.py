@@ -34,6 +34,8 @@ warnings = []
 NO_ITEM_SUFFIXES = ("_encased_fluid_pipe", "_glass_fluid_pipe")
 # Row-machine lane blocks: no item, no loot. One id per line so parallel branches can each add theirs.
 LANES = (
+    "parallel_mold_row_lane",
+    "routed_mold_row_lane",
     "parallel_coil_winder_lane",
     "routed_coil_winder_lane",
     "parallel_amalgamator_lane",

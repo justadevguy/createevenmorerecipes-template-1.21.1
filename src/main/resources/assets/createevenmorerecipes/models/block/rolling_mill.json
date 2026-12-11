@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "top": "createevenmorerecipes:block/revolution/rolling_mill_top",
-    "side": "createevenmorerecipes:block/revolution/rolling_mill_side",
-    "bottom": "createevenmorerecipes:block/revolution/rolling_mill_bottom"
+    "all": "createevenmorerecipes:block/rolling_mill"
   }
 }

@@ -10361,5 +10361,15 @@
   "block.createevenmorerecipes.gunmetal_spring_crate": "Gunmetal Spring Crate",
   "block.createevenmorerecipes.gunmetal_wire_spool": "Gunmetal Wire Spool",
   "createevenmorerecipes.info.utility_alloys.metal.ductile_iron": "Tough Cast Iron alloyed with Copper in the Alloy Hearth. For pressure pipes, radiators and heavy hardware.",
-  "createevenmorerecipes.info.utility_alloys.metal.gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts."
+  "createevenmorerecipes.info.utility_alloys.metal.gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts.",
+  "block.createevenmorerecipes.cupola_furnace": "Cupola Furnace",
+  "block.createevenmorerecipes.ladle": "Foundry Ladle",
+  "block.createevenmorerecipes.parallel_mold_row": "Parallel Mold Row",
+  "block.createevenmorerecipes.routed_mold_row": "Routed Mold Row",
+  "block.createevenmorerecipes.parallel_mold_row_lane": "Parallel Mold Row Lane",
+  "block.createevenmorerecipes.routed_mold_row_lane": "Routed Mold Row Lane",
+  "createevenmorerecipes.tooltip.cupola_furnace.needs_heat": "Needs %s heat below",
+  "createevenmorerecipes.tooltip.cupola_furnace.stalled": "Output tank full",
+  "createevenmorerecipes.recipe.cupola_melting": "Cupola Melting",
+  "createevenmorerecipes.recipe.rolling": "Rolling"
 }

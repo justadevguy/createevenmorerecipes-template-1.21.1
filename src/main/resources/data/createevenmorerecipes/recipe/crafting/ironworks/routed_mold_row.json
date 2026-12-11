@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:parallel_mold_row"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_node"
+    },
+    {
+      "item": "createevenmorerecipes:logistics_mechanism"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:routed_mold_row",
+    "count": 1
+  }
+}

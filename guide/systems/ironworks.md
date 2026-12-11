@@ -47,3 +47,9 @@ Each needs `gated/<form>/<alloy>.json` tags, written by the Utility Alloys gener
 
 ## Verification
 `./gradlew build`, `python3 tools/check_all.py` (NOT `--fast`), `python3 tools/check_boot.py` (+ `--sable`), `python3 tools/check_log.py` after a run. Run `python3 tools/gen_guide_toc.py` after editing guides.
+
+## As built (I2-I5)
+- **I2 Cupola Furnace** (`ironworks/cupola/`: `Cupolas`, `CupolaFurnaceBlock`, `CupolaFurnaceBlockEntity`, `CupolaMeltingRecipe`): 4 input slots, 8000 mB drain-only tank, `cupola_melting` recipe type (`cast_iron_offcuts` -> 108 mB `molten_cast_iron`, 75% of 144 mB ingot, heated, 100 ticks; optional `boostAir` 1.5x speed).
+- **I3 Ladle** (`ironworks/ladle/`: `Ladles`, `LadleBlock`, `LadleBlockEntity`, `LadleItem`): 2000 mB tank accepting `molten_cast_iron`, `molten_slag`, `molten_glass`.
+- **I4 Mold Row** (`ironworks/mold/`: `MoldRows`, `MoldRowBlock`, `MoldRowLaneBlock`, `MoldRowBlockEntity`): 3-wide `parallel_mold_row` (36 SU/RPM) and `routed_mold_row` (54 SU/RPM) extending `SandCasterBlockEntity`.
+- **I5 Rolling Mill** (`ironworks/rolling/`: `RollingMills`, `RollingMillBlock`, `RollingMillBlockEntity`, `RollingRecipe`): `rolling_mill` (8 SU/RPM) and `compressed_rolling_mill` (64 SU/RPM), `rolling` recipe type (iron/copper/gold/cast iron ingots -> sheets, 100 ticks).

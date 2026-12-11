@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/routed_mold_row"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/routed_mold_row",
+      "y": 90
+    }
+  }
+}
