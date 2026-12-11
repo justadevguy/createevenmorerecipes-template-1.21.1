@@ -271,3 +271,5 @@ src/main/resources/data/createevenmorerecipes/recipe/reacting/fluids2/silicone_o
 src/main/resources/data/createevenmorerecipes/recipe/reacting/fluids2/styrene.json
 src/main/resources/data/createevenmorerecipes/recipe/reacting/fluids2/urea_solution.json
 src/main/resources/data/createevenmorerecipes/recipe/steam_cracking/fluids2/butadiene_from_naphtha.json
+src/main/resources/data/createevenmorerecipes/recipe/tree_tapping/fluids2/crimson_sap.json
+src/main/resources/data/createevenmorerecipes/recipe/tree_tapping/fluids2/warped_sap.json

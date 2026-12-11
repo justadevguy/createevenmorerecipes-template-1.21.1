@@ -43,6 +43,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.commonSetup(); // X2
         com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.commonSetup(); // X5
         com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.commonSetup(); // X3
+        com.more_recipes.even_more_recipes.fluids2.fuels.Fe2Fuels.commonSetup(); // X7
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 

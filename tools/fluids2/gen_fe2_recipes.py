@@ -329,7 +329,15 @@ def x3_gases_and_paints():
             proc("dipping", "paint_%s_%s" % (fam, c), [src, fl(m(c + "_paint"), 250)], [ir(target % c)], 40)
 
 
+def taps():
+    # Tree Tap (data-driven): the two Nether stems give their saps (a Nether wood needs no leaves, so 20 mB each).
+    for wood, sap in (("crimson", "crimson_sap"), ("warped", "warped_sap")):
+        put("tree_tapping", sap, {"type": "%s:tree_tapping" % MOD, "log": "#minecraft:%s_stems" % wood,
+                                  "result": {"id": "%s:%s" % (MOD, sap), "amount": 20}})
+
+
 def build():
+    taps()
     brewery()
     polymers()
     paints_and_solvents()

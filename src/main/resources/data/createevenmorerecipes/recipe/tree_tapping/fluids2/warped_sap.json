@@ -1,0 +1,8 @@
+{
+  "type": "createevenmorerecipes:tree_tapping",
+  "log": "#minecraft:warped_stems",
+  "result": {
+    "id": "createevenmorerecipes:warped_sap",
+    "amount": 20
+  }
+}
