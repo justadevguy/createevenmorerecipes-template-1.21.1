@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:iron_spikes"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.traps.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.traps.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_spikes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:iron_spikes"
+          }
+        ]
+      }
+    }
+  }
+}

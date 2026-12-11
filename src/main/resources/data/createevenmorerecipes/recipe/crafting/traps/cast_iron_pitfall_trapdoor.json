@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    " T "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "T": {
+      "item": "minecraft:iron_trapdoor"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_pitfall_trapdoor",
+    "count": 2
+  }
+}

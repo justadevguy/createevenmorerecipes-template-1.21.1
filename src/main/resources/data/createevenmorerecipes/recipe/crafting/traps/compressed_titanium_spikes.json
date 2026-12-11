@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SPS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:titanium_spikes"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_titanium_spikes",
+    "count": 1
+  }
+}

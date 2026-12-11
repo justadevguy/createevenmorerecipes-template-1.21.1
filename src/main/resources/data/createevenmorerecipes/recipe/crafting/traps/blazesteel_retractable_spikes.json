@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "RPR",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:blazesteel_spikes"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_retractable_spikes",
+    "count": 1
+  }
+}

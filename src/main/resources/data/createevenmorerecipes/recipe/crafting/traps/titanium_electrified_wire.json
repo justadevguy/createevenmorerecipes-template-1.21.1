@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "CWC",
+    " R "
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:titanium_barbed_wire"
+    },
+    "C": {
+      "item": "createevenmorerecipes:copper_wire"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_electrified_wire",
+    "count": 2
+  }
+}

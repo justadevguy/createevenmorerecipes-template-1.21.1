@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:traps/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blazesteel_spikes"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.traps.blazesteel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.traps.blazesteel.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_blazesteel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:blazesteel_spikes"
+          }
+        ]
+      }
+    }
+  }
+}

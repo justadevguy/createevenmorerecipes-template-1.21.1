@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    " P ",
+    "R R"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_wire_cutters",
+    "count": 1
+  }
+}

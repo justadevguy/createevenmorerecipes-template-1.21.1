@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "armed=false": {
+      "model": "createevenmorerecipes:block/traps/compressed_steel_cluster_mine_disarmed"
+    },
+    "armed=true": {
+      "model": "createevenmorerecipes:block/traps/compressed_steel_cluster_mine_armed"
+    }
+  }
+}

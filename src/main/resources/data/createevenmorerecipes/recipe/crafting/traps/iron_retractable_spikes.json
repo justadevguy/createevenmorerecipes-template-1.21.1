@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "RPR",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:iron_spikes"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_retractable_spikes",
+    "count": 1
+  }
+}

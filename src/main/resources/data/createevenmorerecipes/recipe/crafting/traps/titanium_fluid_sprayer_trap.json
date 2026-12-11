@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "PTP",
+    " R "
+  ],
+  "key": {
+    "N": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_fluid_sprayer_trap",
+    "count": 1
+  }
+}

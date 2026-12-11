@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_embrasure",
+    "count": 4
+  }
+}

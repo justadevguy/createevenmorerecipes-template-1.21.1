@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "BGB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_barbed_wire",
+    "count": 4
+  }
+}

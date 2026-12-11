@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_landmine"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_chemical_landmine",
+    "count": 1
+  }
+}

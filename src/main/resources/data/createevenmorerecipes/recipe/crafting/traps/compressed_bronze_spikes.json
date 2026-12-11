@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SPS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bronze_spikes"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_bronze_spikes",
+    "count": 1
+  }
+}

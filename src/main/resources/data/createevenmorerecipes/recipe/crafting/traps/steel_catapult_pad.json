@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    " S ",
+    "CGC"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "S": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_catapult_pad",
+    "count": 1
+  }
+}

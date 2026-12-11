@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    " S ",
+    "CGC"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "G": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_catapult_pad",
+    "count": 1
+  }
+}

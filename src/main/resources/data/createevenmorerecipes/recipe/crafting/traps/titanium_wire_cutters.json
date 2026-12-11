@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    " P ",
+    "R R"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_wire_cutters",
+    "count": 1
+  }
+}

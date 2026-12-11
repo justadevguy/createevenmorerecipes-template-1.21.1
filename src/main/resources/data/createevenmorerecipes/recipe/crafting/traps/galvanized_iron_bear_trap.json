@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "PGP",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "R": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:galvanized_iron_bear_trap",
+    "count": 1
+  }
+}

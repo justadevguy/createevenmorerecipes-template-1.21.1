@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "WPW",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "createevenmorerecipes:cast_iron_barbed_wire"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_concertina_wire",
+    "count": 2
+  }
+}

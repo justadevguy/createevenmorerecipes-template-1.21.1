@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "BGB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_barbed_wire",
+    "count": 4
+  }
+}

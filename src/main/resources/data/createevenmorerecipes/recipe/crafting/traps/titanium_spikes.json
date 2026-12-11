@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IPI",
+    "PPP"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_spikes",
+    "count": 2
+  }
+}

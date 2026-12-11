@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/traps/bronze_catapult_pad"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/traps/bronze_catapult_pad",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/traps/bronze_catapult_pad",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/traps/bronze_catapult_pad",
+      "y": 270
+    }
+  }
+}

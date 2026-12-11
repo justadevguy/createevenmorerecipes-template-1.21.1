@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "armed=false": {
+      "model": "createevenmorerecipes:block/traps/blazesteel_landmine_disarmed"
+    },
+    "armed=true": {
+      "model": "createevenmorerecipes:block/traps/blazesteel_landmine_armed"
+    }
+  }
+}

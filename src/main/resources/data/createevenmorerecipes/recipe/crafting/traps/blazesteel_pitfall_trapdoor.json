@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    " T "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "T": {
+      "item": "minecraft:iron_trapdoor"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_pitfall_trapdoor",
+    "count": 2
+  }
+}

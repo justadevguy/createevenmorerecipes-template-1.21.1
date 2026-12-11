@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SPS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:galvanized_iron_spikes"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_galvanized_iron_spikes",
+    "count": 1
+  }
+}

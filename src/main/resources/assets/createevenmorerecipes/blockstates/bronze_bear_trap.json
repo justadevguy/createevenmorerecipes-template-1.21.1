@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "armed=false": {
+      "model": "createevenmorerecipes:block/traps/bronze_bear_trap_sprung"
+    },
+    "armed=true": {
+      "model": "createevenmorerecipes:block/traps/bronze_bear_trap_armed"
+    }
+  }
+}

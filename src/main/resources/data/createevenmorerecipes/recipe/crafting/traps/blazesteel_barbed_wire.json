@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "BGB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_barbed_wire",
+    "count": 4
+  }
+}

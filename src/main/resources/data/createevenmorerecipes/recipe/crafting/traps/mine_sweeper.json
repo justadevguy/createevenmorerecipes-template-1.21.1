@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_wire_cutters"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:mine_sweeper",
+    "count": 1
+  }
+}

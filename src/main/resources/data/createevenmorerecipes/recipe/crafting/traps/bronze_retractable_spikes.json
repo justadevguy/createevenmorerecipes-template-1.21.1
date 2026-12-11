@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "RPR",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bronze_spikes"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_retractable_spikes",
+    "count": 1
+  }
+}

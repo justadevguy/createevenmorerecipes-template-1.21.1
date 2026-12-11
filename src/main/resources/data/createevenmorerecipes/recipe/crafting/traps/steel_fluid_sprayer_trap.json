@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "PTP",
+    " R "
+  ],
+  "key": {
+    "N": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_fluid_sprayer_trap",
+    "count": 1
+  }
+}

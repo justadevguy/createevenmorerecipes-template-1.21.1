@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/traps/bronze_spinning_grinder"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/traps/bronze_spinning_grinder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/traps/bronze_spinning_grinder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/traps/bronze_spinning_grinder",
+      "y": 270
+    }
+  }
+}

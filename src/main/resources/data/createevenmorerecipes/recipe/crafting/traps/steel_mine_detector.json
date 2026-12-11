@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    " R ",
+    "PBP"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:bronze_mine_detector"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_mine_detector",
+    "count": 1
+  }
+}

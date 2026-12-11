@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "PGP",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "G": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "R": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:bronze_bear_trap",
+    "count": 1
+  }
+}

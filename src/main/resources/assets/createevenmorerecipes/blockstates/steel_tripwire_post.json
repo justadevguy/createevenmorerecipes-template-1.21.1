@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/traps/steel_tripwire_post"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/traps/steel_tripwire_post",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/traps/steel_tripwire_post",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/traps/steel_tripwire_post",
+      "y": 270
+    }
+  }
+}

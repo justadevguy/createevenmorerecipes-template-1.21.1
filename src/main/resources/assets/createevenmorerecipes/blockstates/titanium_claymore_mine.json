@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,armed=false": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_disarmed"
+    },
+    "facing=east,armed=false": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_disarmed",
+      "y": 90
+    },
+    "facing=south,armed=false": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_disarmed",
+      "y": 180
+    },
+    "facing=west,armed=false": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_disarmed",
+      "y": 270
+    },
+    "facing=north,armed=true": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_armed"
+    },
+    "facing=east,armed=true": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_armed",
+      "y": 90
+    },
+    "facing=south,armed=true": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_armed",
+      "y": 180
+    },
+    "facing=west,armed=true": {
+      "model": "createevenmorerecipes:block/traps/titanium_claymore_mine_armed",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "PGP",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "R": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:steel_bear_trap",
+    "count": 1
+  }
+}

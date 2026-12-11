@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "PGP",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:iron_spikes"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:iron_spinning_grinder",
+    "count": 1
+  }
+}

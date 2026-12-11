@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blazesteel_landmine"
+    },
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_chemical_landmine",
+    "count": 1
+  }
+}

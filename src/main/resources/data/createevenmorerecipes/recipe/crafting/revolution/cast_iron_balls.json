@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "I I",
+    " I "
+  ],
+  "key": {
+    "I": { "tag": "createevenmorerecipes:gated/ingots/cast_iron" }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_balls",
+    "count": 1
+  }
+}

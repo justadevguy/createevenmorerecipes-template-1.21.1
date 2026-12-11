@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "PGP",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/plates/titanium"
+    },
+    "R": {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:titanium_bear_trap",
+    "count": 1
+  }
+}

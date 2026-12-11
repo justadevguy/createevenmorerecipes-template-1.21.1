@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "armed=false": {
+      "model": "createevenmorerecipes:block/traps/cast_iron_landmine_disarmed"
+    },
+    "armed=true": {
+      "model": "createevenmorerecipes:block/traps/cast_iron_landmine_armed"
+    }
+  }
+}
