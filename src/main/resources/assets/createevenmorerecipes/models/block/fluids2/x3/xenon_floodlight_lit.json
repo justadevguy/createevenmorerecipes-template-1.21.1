@@ -1,0 +1,80 @@
+{
+  "textures": {
+    "side": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_side",
+    "back": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_back",
+    "lens": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lens_lit",
+    "particle": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_side"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        6
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        0
+      ],
+      "to": [
+        15,
+        15,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lens",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

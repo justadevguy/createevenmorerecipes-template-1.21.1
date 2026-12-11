@@ -1,0 +1,22 @@
+{
+  "family": "wall_banner",
+  "base": [],
+  "colours": {
+    "white": "minecraft:white_wall_banner",
+    "orange": "minecraft:orange_wall_banner",
+    "magenta": "minecraft:magenta_wall_banner",
+    "light_blue": "minecraft:light_blue_wall_banner",
+    "yellow": "minecraft:yellow_wall_banner",
+    "lime": "minecraft:lime_wall_banner",
+    "pink": "minecraft:pink_wall_banner",
+    "gray": "minecraft:gray_wall_banner",
+    "light_gray": "minecraft:light_gray_wall_banner",
+    "cyan": "minecraft:cyan_wall_banner",
+    "purple": "minecraft:purple_wall_banner",
+    "blue": "minecraft:blue_wall_banner",
+    "brown": "minecraft:brown_wall_banner",
+    "green": "minecraft:green_wall_banner",
+    "red": "minecraft:red_wall_banner",
+    "black": "minecraft:black_wall_banner"
+  }
+}

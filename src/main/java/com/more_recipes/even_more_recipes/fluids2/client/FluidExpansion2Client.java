@@ -10,6 +10,7 @@ public final class FluidExpansion2Client {
         com.more_recipes.even_more_recipes.fluids2.brewing.client.BreweryClient.init(modEventBus); // X1a
         com.more_recipes.even_more_recipes.fluids2.polymers.client.PolymersClient.init(modEventBus); // X2
         com.more_recipes.even_more_recipes.fluids2.alchemy.client.AlchemyClient.init(modEventBus); // X5
+        com.more_recipes.even_more_recipes.fluids2.floodlight.client.FloodlightClient.init(modEventBus); // X3
         // one line per stage: XxxClient.init(modEventBus);
     }
 }

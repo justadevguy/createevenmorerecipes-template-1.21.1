@@ -27,6 +27,7 @@ public final class FluidExpansion2JEI {
         CellarJEI.register(registration); // X1b
         PolymersJEI.register(registration); // X2
         AlchemyJEI.register(registration); // X5
+        PaintsJEI.register(registration); // X3
         // one line per stage: XxxJEI.register(registration);
     }
 

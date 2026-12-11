@@ -1,0 +1,34 @@
+{
+  "family": "painted_planks_stairs",
+  "base": [
+    "minecraft:oak_stairs",
+    "minecraft:spruce_stairs",
+    "minecraft:birch_stairs",
+    "minecraft:jungle_stairs",
+    "minecraft:acacia_stairs",
+    "minecraft:dark_oak_stairs",
+    "minecraft:mangrove_stairs",
+    "minecraft:cherry_stairs",
+    "minecraft:bamboo_stairs",
+    "minecraft:crimson_stairs",
+    "minecraft:warped_stairs"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_planks_stairs",
+    "orange": "createevenmorerecipes:orange_painted_planks_stairs",
+    "magenta": "createevenmorerecipes:magenta_painted_planks_stairs",
+    "light_blue": "createevenmorerecipes:light_blue_painted_planks_stairs",
+    "yellow": "createevenmorerecipes:yellow_painted_planks_stairs",
+    "lime": "createevenmorerecipes:lime_painted_planks_stairs",
+    "pink": "createevenmorerecipes:pink_painted_planks_stairs",
+    "gray": "createevenmorerecipes:gray_painted_planks_stairs",
+    "light_gray": "createevenmorerecipes:light_gray_painted_planks_stairs",
+    "cyan": "createevenmorerecipes:cyan_painted_planks_stairs",
+    "purple": "createevenmorerecipes:purple_painted_planks_stairs",
+    "blue": "createevenmorerecipes:blue_painted_planks_stairs",
+    "brown": "createevenmorerecipes:brown_painted_planks_stairs",
+    "green": "createevenmorerecipes:green_painted_planks_stairs",
+    "red": "createevenmorerecipes:red_painted_planks_stairs",
+    "black": "createevenmorerecipes:black_painted_planks_stairs"
+  }
+}

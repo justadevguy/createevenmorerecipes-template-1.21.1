@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:cyan_glossy_tile"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:cyan_glossy_tile_stairs"
+  }
+}

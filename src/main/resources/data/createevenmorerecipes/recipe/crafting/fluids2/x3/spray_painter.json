@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "PXP",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "X": {
+      "item": "createevenmorerecipes:liquid_sprayer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:spray_painter"
+  }
+}

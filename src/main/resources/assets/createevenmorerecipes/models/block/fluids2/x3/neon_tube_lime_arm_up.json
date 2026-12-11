@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/x3/neon_tube_arm_up",
+  "textures": {
+    "tube": "createevenmorerecipes:block/fluids2/x3/neon_tube_lime",
+    "particle": "createevenmorerecipes:block/fluids2/x3/neon_tube_lime"
+  }
+}

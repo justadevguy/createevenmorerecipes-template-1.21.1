@@ -1,0 +1,43 @@
+{
+  "family": "painted_tile",
+  "base": [
+    "minecraft:smooth_stone",
+    "minecraft:polished_andesite"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_tile",
+    "orange": "createevenmorerecipes:orange_painted_tile",
+    "magenta": "createevenmorerecipes:magenta_painted_tile",
+    "light_blue": "createevenmorerecipes:light_blue_painted_tile",
+    "yellow": "createevenmorerecipes:yellow_painted_tile",
+    "lime": "createevenmorerecipes:lime_painted_tile",
+    "pink": "createevenmorerecipes:pink_painted_tile",
+    "gray": "createevenmorerecipes:gray_painted_tile",
+    "light_gray": "createevenmorerecipes:light_gray_painted_tile",
+    "cyan": "createevenmorerecipes:cyan_painted_tile",
+    "purple": "createevenmorerecipes:purple_painted_tile",
+    "blue": "createevenmorerecipes:blue_painted_tile",
+    "brown": "createevenmorerecipes:brown_painted_tile",
+    "green": "createevenmorerecipes:green_painted_tile",
+    "red": "createevenmorerecipes:red_painted_tile",
+    "black": "createevenmorerecipes:black_painted_tile"
+  },
+  "sealed": {
+    "white": "createevenmorerecipes:white_glossy_tile",
+    "orange": "createevenmorerecipes:orange_glossy_tile",
+    "magenta": "createevenmorerecipes:magenta_glossy_tile",
+    "light_blue": "createevenmorerecipes:light_blue_glossy_tile",
+    "yellow": "createevenmorerecipes:yellow_glossy_tile",
+    "lime": "createevenmorerecipes:lime_glossy_tile",
+    "pink": "createevenmorerecipes:pink_glossy_tile",
+    "gray": "createevenmorerecipes:gray_glossy_tile",
+    "light_gray": "createevenmorerecipes:light_gray_glossy_tile",
+    "cyan": "createevenmorerecipes:cyan_glossy_tile",
+    "purple": "createevenmorerecipes:purple_glossy_tile",
+    "blue": "createevenmorerecipes:blue_glossy_tile",
+    "brown": "createevenmorerecipes:brown_glossy_tile",
+    "green": "createevenmorerecipes:green_glossy_tile",
+    "red": "createevenmorerecipes:red_glossy_tile",
+    "black": "createevenmorerecipes:black_glossy_tile"
+  }
+}
