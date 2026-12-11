@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bio_jet_fuel_bucket"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.bio_jet_fuel.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.bio_jet_fuel.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bio_jet_fuel_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:bio_jet_fuel_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bio_jet_fuel_bucket"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/algae_oil"
+}

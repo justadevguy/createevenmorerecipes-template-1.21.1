@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:septic_inlet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.septic_inlet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.septic_inlet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "septic_inlet": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:septic_inlet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "septic_inlet"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

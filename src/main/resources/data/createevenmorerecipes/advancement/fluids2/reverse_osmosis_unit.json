@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:reverse_osmosis_unit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.reverse_osmosis_unit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.reverse_osmosis_unit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "reverse_osmosis_unit": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:reverse_osmosis_unit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reverse_osmosis_unit"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

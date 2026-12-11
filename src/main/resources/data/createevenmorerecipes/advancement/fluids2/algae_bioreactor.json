@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:algae_bioreactor"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.fluids2.algae_bioreactor.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.fluids2.algae_bioreactor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "algae_bioreactor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:algae_bioreactor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "algae_bioreactor"
+    ]
+  ],
+  "parent": "createevenmorerecipes:fluids2/root"
+}

@@ -10505,5 +10505,21 @@
   "createevenmorerecipes.info.fluids2.routed_sewage_digester": "A Parallel Sewage Digester with routable lanes (1.5x more stress).",
   "createevenmorerecipes.info.fluids2.reverse_osmosis_unit": "Seawater 1000 + Membrane -> 600 Water + 400 Brine; Brackish Water 1000 + Membrane -> 800 Water + 200 Brine; Water 1000 + Salt -> Mineral Water. 16 RPM, 16 SU per RPM, 20 s. The Membrane wears 1 per 8 mB of input and is kept between runs.",
   "createevenmorerecipes.info.fluids2.compressed_reverse_osmosis_unit": "A Reverse Osmosis Unit with 4 times the speed and 16 bucket tanks.",
-  "createevenmorerecipes.info.fluids2.membrane": "Made from 2 Plastic Sheets and a Nylon Bushing. 1000 durability: it filters 8000 mB, then it is gone."
+  "createevenmorerecipes.info.fluids2.membrane": "Made from 2 Plastic Sheets and a Nylon Bushing. 1000 durability: it filters 8000 mB, then it is gone.",
+  "advancements.createevenmorerecipes.fluids2.septic_inlet.title": "Waste Not",
+  "advancements.createevenmorerecipes.fluids2.septic_inlet.description": "Place a Septic Inlet and turn rotten leftovers into Sewage",
+  "advancements.createevenmorerecipes.fluids2.sewage_digester.title": "Gas from Garbage",
+  "advancements.createevenmorerecipes.fluids2.sewage_digester.description": "Place a Sewage Digester: Biogas and Digestate from Sewage",
+  "advancements.createevenmorerecipes.fluids2.fertigation_manifold.title": "Liquid Gold",
+  "advancements.createevenmorerecipes.fluids2.fertigation_manifold.description": "Place a Fertigation Manifold and feed the farmland through pipes",
+  "advancements.createevenmorerecipes.fluids2.reverse_osmosis_unit.title": "Pure Water",
+  "advancements.createevenmorerecipes.fluids2.reverse_osmosis_unit.description": "Place a Reverse Osmosis Unit and drink the sea",
+  "advancements.createevenmorerecipes.fluids2.algae_bioreactor.title": "Green Gold",
+  "advancements.createevenmorerecipes.fluids2.algae_bioreactor.description": "Place an Algae Bioreactor in the sun",
+  "advancements.createevenmorerecipes.fluids2.algae_oil.title": "Pond Scum Pays",
+  "advancements.createevenmorerecipes.fluids2.algae_oil.description": "Press Algae Oil from Algae Slurry",
+  "advancements.createevenmorerecipes.fluids2.bio_jet_fuel.title": "Green Skies",
+  "advancements.createevenmorerecipes.fluids2.bio_jet_fuel.description": "Hydrotreat Algae Oil into Bio Jet Fuel",
+  "advancements.createevenmorerecipes.fluids2.hydrolyzer.title": "Sugar from Straw",
+  "advancements.createevenmorerecipes.fluids2.hydrolyzer.description": "Place a Hydrolyzer and break crops down into Glucose Solution"
 }

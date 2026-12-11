@@ -53,6 +53,16 @@ TREE = [
     ("medkit", "root", "own", "medkit", "task", "Patch Up", "Compound a Medkit in a Pharmacy Reactor"),
     ("blasting_charge", "root", "own", "blasting_charge", "goal", "Fire in the Hole", "Make a Blasting Charge from Nitroglycerin"),
     ("fracking", "root", "own", "fracking_fluid_bucket", "goal", "Shake It Loose", "Make Fracking Fluid for a Wellhead"),
+    # Agrochemistry and Biorefinery
+    ("septic_inlet", "root", "place", "septic_inlet", "task", "Waste Not", "Place a Septic Inlet and turn rotten leftovers into Sewage"),
+    ("sewage_digester", "septic_inlet", "place", "sewage_digester", "task", "Gas from Garbage", "Place a Sewage Digester: Biogas and Digestate from Sewage"),
+    ("fertigation_manifold", "sewage_digester", "place", "fertigation_manifold", "goal", "Liquid Gold",
+     "Place a Fertigation Manifold and feed the farmland through pipes"),
+    ("reverse_osmosis_unit", "root", "place", "reverse_osmosis_unit", "task", "Pure Water", "Place a Reverse Osmosis Unit and drink the sea"),
+    ("algae_bioreactor", "root", "place", "algae_bioreactor", "task", "Green Gold", "Place an Algae Bioreactor in the sun"),
+    ("algae_oil", "algae_bioreactor", "own", "algae_oil_bucket", "goal", "Pond Scum Pays", "Press Algae Oil from Algae Slurry"),
+    ("bio_jet_fuel", "algae_oil", "own", "bio_jet_fuel_bucket", "challenge", "Green Skies", "Hydrotreat Algae Oil into Bio Jet Fuel"),
+    ("hydrolyzer", "root", "place", "hydrolyzer", "task", "Sugar from Straw", "Place a Hydrolyzer and break crops down into Glucose Solution"),
     # Hydraulics
     ("hydraulic_motor", "root", "place", "hydraulic_motor", "task", "Pressure Drive", "Place a Hydraulic Motor on a line"),
     ("hydrostatic_press", "hydraulic_motor", "place", "hydrostatic_press", "goal", "Crushing Pressure", "Place a Hydrostatic Press"),
