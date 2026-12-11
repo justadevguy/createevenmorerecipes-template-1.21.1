@@ -133,10 +133,13 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.utility_alloys.client.UtilityAlloysClient.init(modEventBus);
         // Lubrication update: fluid tints, oilers, cans, Central Lubricator
         LubricationClient.init(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.client.MaintenanceClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.revolution.client.RevolutionClient.init(modEventBus);
         com.more_recipes.even_more_recipes.nature.client.NatureClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.traps.client.TrapsClient.init(modEventBus);
         // Quartz update: Quartz Solution tint
         com.more_recipes.even_more_recipes.quartz.client.QuartzClient.init(modEventBus);
         com.more_recipes.even_more_recipes.quartz.frost.client.FrostClient.init(modEventBus); // Q6 Frost
@@ -170,6 +173,8 @@ public class CreateEvenMoreRecipesClient {
         NetworkClient.registerRenderers(event);
         KineticClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenalClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.traps.client.TrapsClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
         FlotationClient.registerRenderers(event);
         AutoclaveClient.registerRenderers(event);
@@ -229,6 +234,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();
         CentrifugeClient.registerVisuals();
         AutoclaveClient.registerVisuals();
+        com.more_recipes.even_more_recipes.traps.client.TrapsClient.registerVisuals();
 
         // Blaze head, rods and flame (BlazeBurnerVisualMixin picks the purple Ultra parts).
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.EXTREME_BLAZE_BURNER_BE.get())

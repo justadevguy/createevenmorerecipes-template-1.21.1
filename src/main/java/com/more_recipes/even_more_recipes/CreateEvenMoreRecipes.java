@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.industry.Industry;
 import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
+import com.more_recipes.even_more_recipes.tacz.armory.Armory;
+import com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenal;
 import com.more_recipes.even_more_recipes.tacz.TaczCompat;
 import com.more_recipes.even_more_recipes.tacz.gunsmith.MechanicalGunsmithBlock;
 import com.more_recipes.even_more_recipes.tacz.gunsmith.MechanicalGunsmithBlockEntity;
@@ -617,6 +619,11 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.millworks.Millworks.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
+        TaczArsenal.init();
+        Armory.init();
+        TaczArsenal.register(modEventBus);
+        com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.init();
+        com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.register(modEventBus);
         // Redstone Synthesis update: items, fluids and recipe types (on the Workshop's registers)
         com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.init();
         // Fluid Expansion (F0a): fluids, buckets, placeable blocks
@@ -639,9 +646,12 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
         com.more_recipes.even_more_recipes.maintenance.Maintenance.init();
+        com.more_recipes.even_more_recipes.revolution.Revolution.init();
         com.more_recipes.even_more_recipes.nature.Nature.init();
+        com.more_recipes.even_more_recipes.traps.Traps.init();
         Lubrication.register(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.register(modEventBus);
+        com.more_recipes.even_more_recipes.revolution.Revolution.register(modEventBus);
         com.more_recipes.even_more_recipes.nature.Nature.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
@@ -746,6 +756,7 @@ public class CreateEvenMoreRecipes {
             Workshop.commonSetup();
             Industry.commonSetup();
             Fabrication.commonSetup();
+            Armory.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.drivetrain.Drivetrain.commonSetup();
@@ -759,8 +770,10 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             Hardware.commonSetup();
+            com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.commonSetup();
             Lubrication.commonSetup();
             com.more_recipes.even_more_recipes.maintenance.Maintenance.commonSetup();
+            com.more_recipes.even_more_recipes.revolution.Revolution.commonSetup();
             com.more_recipes.even_more_recipes.nature.Nature.commonSetup();
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.commonSetup(); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.commonSetup();
@@ -784,6 +797,7 @@ public class CreateEvenMoreRecipes {
             BlockStressValues.IMPACTS.register(MECHANICAL_GUNSMITH.get(), () -> MechanicalGunsmithBlockEntity.STRESS_IMPACT);
             // Q12 Onyx: Null Field Generator stress.
             com.more_recipes.even_more_recipes.quartz.onyx.Onyx.commonSetup();
+            com.more_recipes.even_more_recipes.traps.Traps.commonSetup();
 
             // Create's item tooltips, which Create adds to its own items through Registrate: the "Hold [Shift]"
             // description (from <description id>.tooltip.summary / .conditionN / .behaviourN lang keys; items
@@ -823,6 +837,7 @@ public class CreateEvenMoreRecipes {
         Workshop.registerCapabilities(event);
         Industry.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
+        Armory.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
@@ -834,8 +849,10 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.registerCapabilities(event);
         Hardware.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.registerCapabilities(event);
         Lubrication.registerCapabilities(event);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.revolution.Revolution.registerCapabilities(event);
         com.more_recipes.even_more_recipes.nature.Nature.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
@@ -845,6 +862,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.traps.Traps.registerCapabilities(event);
     }
 
     // Add the example block item to the building blocks tab
@@ -922,8 +940,12 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
+            TaczArsenal.tabItems().forEach(event::accept);
+            Armory.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.tabItems().forEach(event::accept);
             Lubrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.revolution.Revolution.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.nature.Nature.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.quartz.ember.Ember.tabItems().forEach(event::accept); // Q11 Ember
@@ -952,6 +974,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(event::accept); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(event::accept); // Q14 Dispatch Core
             KineticTier.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(event::accept);
             event.accept(MECHANICAL_GUNSMITH_ITEM);
             AMMO_PARTS.tabItems().forEach(event::accept);
             event.accept(CANDIED_APPLE);

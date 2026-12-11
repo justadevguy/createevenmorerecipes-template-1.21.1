@@ -593,7 +593,7 @@ def lang_block():
     data = json.loads(lang_path.read_text())
     for k, v in LANG_BLOCK.items():
         data[k] = v
-    lang_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    lang_path.write_text(json.dumps(data, indent=2) + "\n")
 
 
 def main():

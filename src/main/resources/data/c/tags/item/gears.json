@@ -6,6 +6,18 @@
     "#c:gears/hardened_steel",
     "#c:gears/brass",
     "#c:gears/cast_iron",
-    "#c:gears/titanium"
+    "#c:gears/titanium",
+    "#c:gears/wrought_iron",
+    "#c:gears/pewter",
+    "#c:gears/babbitt_metal",
+    "#c:gears/brazing_alloy",
+    "#c:gears/silicon_bronze",
+    "#c:gears/spring_steel",
+    "#c:gears/tool_steel",
+    "#c:gears/ferrosilicon",
+    "#c:gears/nichrome",
+    "#c:gears/invar",
+    "#c:gears/constantan",
+    "#c:gears/titanium_carbide"
   ]
 }

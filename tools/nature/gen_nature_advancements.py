@@ -102,7 +102,7 @@ def main():
     prefix = "advancements.%s.nature." % MOD
     lang = {k: wanted.get(k, v) for k, v in lang.items() if not k.startswith(prefix) or k in wanted}
     lang.update({k: v for k, v in wanted.items() if k not in lang})
-    LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
+    LANG.write_text(json.dumps(lang, indent=2) + "\n")
 
 
 if __name__ == "__main__":

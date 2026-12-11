@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "src" / "main" / "resources"
-METALS = "steel|bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy"
-FORMS = "ingots|plates|nuggets|rods|wires|gears|bolts|springs|flanges|storage_blocks|dusts"
+METALS = "steel|bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy|wrought_iron|pewter|babbitt_metal|brazing_alloy|silicon_bronze|spring_steel|tool_steel|ferrosilicon|nichrome|invar|constantan|titanium_carbide"
+FORMS = "ingots|plates|nuggets|rods|wires|gears|bolts|springs|bushings|flanges|storage_blocks|dusts"
 COMMON = re.compile(r"^#?c:(%s)/(%s)$" % (FORMS, METALS))
 GATED = re.compile(r"^#?createevenmorerecipes:gated/([a-z_]+)/([a-z_]+)$")
 JAVA = re.compile(r'fromNamespaceAndPath\(\s*"c"\s*,\s*"(%s)/(%s)"' % (FORMS, METALS))

@@ -5,6 +5,18 @@
     "#c:ingots/blazesteel",
     "#c:ingots/cast_iron",
     "#c:ingots/red_alloy",
-    "#c:ingots/titanium"
+    "#c:ingots/titanium",
+    "#c:ingots/wrought_iron",
+    "#c:ingots/pewter",
+    "#c:ingots/babbitt_metal",
+    "#c:ingots/brazing_alloy",
+    "#c:ingots/silicon_bronze",
+    "#c:ingots/spring_steel",
+    "#c:ingots/tool_steel",
+    "#c:ingots/ferrosilicon",
+    "#c:ingots/nichrome",
+    "#c:ingots/invar",
+    "#c:ingots/constantan",
+    "#c:ingots/titanium_carbide"
   ]
 }

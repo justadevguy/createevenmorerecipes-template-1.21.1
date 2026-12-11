@@ -369,7 +369,7 @@ def lang():
             data[key] = current.replace(old, new)
     for key, value in LANG_BLOCK.items():
         data.setdefault(key, value)
-    LANG.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    LANG.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

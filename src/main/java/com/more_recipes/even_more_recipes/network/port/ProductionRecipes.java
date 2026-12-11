@@ -91,6 +91,10 @@ public final class ProductionRecipes {
             return List.of(BulkRecipeTypes.FLOTATION.getType());
         if (be instanceof AutoclaveBlockEntity)
             return List.of(BulkRecipeTypes.AUTOCLAVING.getType());
+        if (be instanceof com.more_recipes.even_more_recipes.utility_alloys.hearth.AlloyHearthBlockEntity)
+            return List.of(com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.ALLOYING.getType());
+        if (be instanceof com.more_recipes.even_more_recipes.utility_alloys.quench.TemperingBathBlockEntity)
+            return List.of(com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.TEMPERING.getType());
         if (be instanceof com.more_recipes.even_more_recipes.industry.crucible.CrucibleBlockEntity)
             return List.of(com.more_recipes.even_more_recipes.industry.crucible.Crucibles.SMELTING.getType());
         if (be instanceof com.more_recipes.even_more_recipes.industry.distillation.DistillationColumnBlockEntity)

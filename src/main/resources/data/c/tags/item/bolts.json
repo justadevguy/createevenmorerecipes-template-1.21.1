@@ -1,6 +1,18 @@
 {
   "values": [
     "#c:bolts/steel",
-    "#c:bolts/titanium"
+    "#c:bolts/titanium",
+    "#c:bolts/wrought_iron",
+    "#c:bolts/pewter",
+    "#c:bolts/babbitt_metal",
+    "#c:bolts/brazing_alloy",
+    "#c:bolts/silicon_bronze",
+    "#c:bolts/spring_steel",
+    "#c:bolts/tool_steel",
+    "#c:bolts/ferrosilicon",
+    "#c:bolts/nichrome",
+    "#c:bolts/invar",
+    "#c:bolts/constantan",
+    "#c:bolts/titanium_carbide"
   ]
 }

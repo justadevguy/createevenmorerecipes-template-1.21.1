@@ -8,6 +8,10 @@
     "createevenmorerecipes:advanced_spring_loader",
     "createevenmorerecipes:flywheel_upgrade",
     "createevenmorerecipes:titanium_bearing_kit",
-    "createevenmorerecipes:titanium_gearset"
+    "createevenmorerecipes:titanium_gearset",
+    "createevenmorerecipes:babbitt_bearing_kit",
+    "createevenmorerecipes:spring_steel_loader",
+    "createevenmorerecipes:invar_stabilizer",
+    "createevenmorerecipes:carbide_cutting_tip"
   ]
 }

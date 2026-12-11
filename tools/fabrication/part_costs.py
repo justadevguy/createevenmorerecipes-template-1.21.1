@@ -151,7 +151,9 @@ _metal("copper", COPPER_N, {"createevenmorerecipes:red_alloy_ingot": 9, "createe
 _metal("zinc", ZINC_N, {"create:zinc_nugget": 1, "create:zinc_ingot": 9, "create:zinc_block": 81})
 _metal("brass", BRASS_N, {"create:brass_nugget": 1, "create:brass_ingot": 9, "create:brass_sheet": 9,
                           "create:brass_block": 81, "createevenmorerecipes:brass_sheet_block": 81,
-                          "createevenmorerecipes:brass_offcuts": 1})
+                          "createevenmorerecipes:brass_offcuts": 1,
+                          "createevenmorerecipes:babbitt_metal_ingot": 9, "createevenmorerecipes:babbitt_metal_sheet": 9,
+                          "createevenmorerecipes:babbitt_metal_nugget": 1})
 _metal("bronze", BRONZE_N, {"createevenmorerecipes:bronze_ingot": 9, "createevenmorerecipes:bronze_sheet": 9,
                             "createevenmorerecipes:bronze_sheet_block": 81,
                             "createevenmorerecipes:forged_bronze_sheet": 9,
@@ -159,7 +161,9 @@ _metal("bronze", BRONZE_N, {"createevenmorerecipes:bronze_ingot": 9, "createeven
 _metal("steel", STEEL_N, {"createevenmorerecipes:steel_ingot": 9, "createevenmorerecipes:steel_sheet": 9,
                           "createevenmorerecipes:steel_sheet_block": 81,
                           "createevenmorerecipes:hardened_steel_sheet": 9,
-                          "createevenmorerecipes:red_hot_steel_sheet": 9})
+                          "createevenmorerecipes:red_hot_steel_sheet": 9,
+                          "createevenmorerecipes:spring_steel_ingot": 9, "createevenmorerecipes:spring_steel_sheet": 9,
+                          "createevenmorerecipes:spring_steel_nugget": 1})
 _metal("titanium", TITANIUM_N, {"createevenmorerecipes:titanium_nugget": 1, "createevenmorerecipes:titanium_ingot": 9,
                                 "createevenmorerecipes:titanium_sheet": 9, "createevenmorerecipes:titanium_sheet_block": 81,
                                 "createevenmorerecipes:titanium_offcuts": 1})
@@ -170,7 +174,8 @@ BASE["minecraft:netherite_scrap"] = NETHERITE_N * F(9, 4)
 
 #: metal -> (nugget vector, ids of this metal's gear/rod tags) for tag resolution
 METAL_NUGGET = {"cast_iron": IRON_N, "iron": IRON_N, "gold": GOLD_N, "copper": COPPER_N, "red_alloy": COPPER_N, "zinc": ZINC_N,
-                "brass": BRASS_N, "bronze": BRONZE_N, "steel": STEEL_N, "titanium": TITANIUM_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
+                "brass": BRASS_N, "babbitt_metal": BRASS_N, "bronze": BRONZE_N, "steel": STEEL_N, "spring_steel": STEEL_N,
+                "titanium": TITANIUM_N, "blazesteel": BLAZE_N, "netherite": NETHERITE_N}
 TAG_UNITS = {"ingots": 9, "plates": 9, "nuggets": 1, "storage_blocks": 81}
 
 #: Molten fluids: id suffix -> nugget vector. 10 mB = 1 nugget.
@@ -533,7 +538,7 @@ def _load_json_routes():
             if len(products) != 1:
                 continue  # several products: not a single-part recipe
             prod = products[0]
-            hw = d == "crafting" or "hardware" in path.relative_to(base).parts
+            hw = d == "crafting" or "hardware" in path.relative_to(base).parts or "alloys_alt" in path.relative_to(base).parts
             raw.setdefault(prod[0], []).append(
                 (d, str(path.relative_to(RECIPES)), prod[1] * prod[2], recipe_inputs(data),
                  [r for r in results if is_metal_result(r[0])], hw))

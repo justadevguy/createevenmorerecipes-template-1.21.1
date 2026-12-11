@@ -138,7 +138,7 @@ def main():
             "Scrubs a pipe line when launched: lowers every pipe's corrosion stage by one and removes viscosity and leak slowdown for 60 seconds. Reaches up to 64 pipes.",
     }.items():
         lang.setdefault(k, v)
-    lang_path.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lang_path.write_text(json.dumps(lang, indent=2) + "\n", encoding="utf-8")
     print("oilworks pig: pipeline_pig, pig_launcher")
 
 

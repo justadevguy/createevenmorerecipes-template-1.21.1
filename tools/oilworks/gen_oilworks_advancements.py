@@ -84,7 +84,7 @@ def main():
         wj(A / f"{key}.json", adv(icon, key, parent, frame, [item]))
         lang[f"advancements.{MOD}.oilworks.{key}.title"] = title
         lang[f"advancements.{MOD}.oilworks.{key}.description"] = desc
-    LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    LANG.write_text(json.dumps(lang, indent=2) + "\n", encoding="utf-8")
     tag = D / "tags/item/oilworks_items.json"
     values = json.loads(tag.read_text(encoding="utf-8"))["values"] if tag.exists() else []
     for i in ROOT_ITEMS:

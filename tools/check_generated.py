@@ -96,6 +96,8 @@ def run(ctx):
     try:
         for sub in COPY:
             clone(ROOT / sub, work / sub)
+        if (ROOT / "run").exists() and not (work / "run").exists():
+            os.symlink(ROOT / "run", work / "run")
         # Compare against the working tree itself (not the clone, which is identical by construction).
         baseline = hash_tree(work)
         seen = dict(baseline)

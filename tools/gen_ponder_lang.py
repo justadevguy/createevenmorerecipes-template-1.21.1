@@ -17,6 +17,7 @@ All keys starting with `createevenmorerecipes.ponder.` are removed from en_us.js
 end of the file; everything else in the file is left byte for byte as it was. A second run changes nothing.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -44,6 +45,7 @@ PONDERS = [
     (JAVA / "fluids/ponder", "FluidPonderTags.java"),
     (JAVA / "fluids/ponder", "ChemPonderTags.java"),
     (JAVA / "fluids/ponder", "OilWorksPonderTags.java"),
+    (JAVA / "revolution/ponder", "RevolutionPonderTags.java"),
     (JAVA / "smart_pump/ponder", "SmartPumpPonderTags.java"),  # no tags class: the pumps are in the Infrastructure tag
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
@@ -67,7 +69,7 @@ def unjava(literal):
 
 
 def jstr(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+    return json.dumps(s)
 
 
 def scene_entries():

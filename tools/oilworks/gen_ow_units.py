@@ -365,7 +365,7 @@ def build_lang():
     lang = json.loads(LANG.read_text(encoding="utf-8"))
     for k, v in keys.items():
         lang.setdefault(k, v)
-    LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    LANG.write_text(json.dumps(lang, indent=2) + "\n", encoding="utf-8")
 
 
 def main():

@@ -86,7 +86,7 @@ def main():
             "Leaking pipes, open pipe ends and broken tanks of flammable or toxic gases release vapour. Above the threshold a nearby flame sets off a Flash Fire.",
     }.items():
         lang.setdefault(k, v)
-    lang_path.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lang_path.write_text(json.dumps(lang, indent=2) + "\n", encoding="utf-8")
     print("oilworks safety: gas_detector")
 
 

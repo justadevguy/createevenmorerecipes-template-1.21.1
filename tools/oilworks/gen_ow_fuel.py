@@ -326,7 +326,7 @@ def lang():
     data = json.loads(LANG.read_text())
     for k, v in LANG_BLOCK.items():
         data[k] = v  # an existing key keeps its place, a new one goes at the end
-    LANG.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    LANG.write_text(json.dumps(data, indent=2) + "\n")
 
 
 def main():

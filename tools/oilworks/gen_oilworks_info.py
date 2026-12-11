@@ -44,7 +44,7 @@ def main():
     for k, add in FOAM.items():
         if add.strip() not in lang[k]:
             lang[k] = lang[k].rstrip() + add
-    LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    LANG.write_text(json.dumps(lang, indent=2) + "\n", encoding="utf-8")
     print("oilworks info:", len(INFO))
 
 

@@ -39,6 +39,7 @@
     "createevenmorerecipes:reformate",
     "createevenmorerecipes:flowing_reformate",
     "createevenmorerecipes:oil_slick",
-    "createevenmorerecipes:flowing_oil_slick"
+    "createevenmorerecipes:flowing_oil_slick",
+    "createevenmorerecipes:producer_gas"
   ]
 }

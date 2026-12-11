@@ -33,18 +33,26 @@ public final class MachineUpgrades {
 
     /** Stress x0.85. */
     public static final DeferredItem<MachineUpgradeItem> BRONZE_BEARING_KIT = upgrade("bronze_bearing_kit", Kind.BEARING, 1, 0.85f, 0, false);
+    /** Stress x0.78. */
+    public static final DeferredItem<MachineUpgradeItem> BABBITT_BEARING_KIT = upgrade("babbitt_bearing_kit", Kind.BEARING, 1, 0.78f, 0, false);
     /** Stress x0.70. */
     public static final DeferredItem<MachineUpgradeItem> STEEL_BEARING_KIT = upgrade("steel_bearing_kit", Kind.BEARING, 1, 0.70f, 0, false);
     /** Stress x0.55. */
     public static final DeferredItem<MachineUpgradeItem> TITANIUM_BEARING_KIT = upgrade("titanium_bearing_kit", Kind.BEARING, 1, 0.55f, 0, false);
+    /** Speed x1.25, stress x0.85. */
+    public static final DeferredItem<MachineUpgradeItem> INVAR_STABILIZER = upgrade("invar_stabilizer", Kind.GEARSET, 1.25f, 0.85f, 0, false);
     /** Speed x1.5, stress x1.25. */
     public static final DeferredItem<MachineUpgradeItem> STEEL_GEARSET = upgrade("steel_gearset", Kind.GEARSET, 1.5f, 1.25f, 0, false);
     /** Speed x2, stress x1.25. */
     public static final DeferredItem<MachineUpgradeItem> HARDENED_GEARSET = upgrade("hardened_gearset", Kind.GEARSET, 2f, 1.25f, 0, false);
     /** Speed x2.5, stress x1.15. */
     public static final DeferredItem<MachineUpgradeItem> TITANIUM_GEARSET = upgrade("titanium_gearset", Kind.GEARSET, 2.5f, 1.15f, 0, false);
+    /** Speed x3.0, stress x1.15. */
+    public static final DeferredItem<MachineUpgradeItem> CARBIDE_CUTTING_TIP = upgrade("carbide_cutting_tip", Kind.GEARSET, 3.0f, 1.15f, 0, false);
     /** Pushes 16 items per 8 ticks. */
     public static final DeferredItem<MachineUpgradeItem> SPRING_LOADER = upgrade("spring_loader", Kind.LOADER, 1, 1, 16, false);
+    /** Pushes 32 items per 8 ticks. */
+    public static final DeferredItem<MachineUpgradeItem> SPRING_STEEL_LOADER = upgrade("spring_steel_loader", Kind.LOADER, 1, 1, 32, false);
     /** Pushes 64 and pulls 16 items per 8 ticks. */
     public static final DeferredItem<MachineUpgradeItem> ADVANCED_SPRING_LOADER = upgrade("advanced_spring_loader", Kind.LOADER, 1, 1, 64, true);
 
@@ -71,12 +79,16 @@ public final class MachineUpgrades {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.add(BRONZE_BEARING_KIT.toStack());
+        items.add(BABBITT_BEARING_KIT.toStack());
         items.add(STEEL_BEARING_KIT.toStack());
         items.add(TITANIUM_BEARING_KIT.toStack());
+        items.add(INVAR_STABILIZER.toStack());
         items.add(STEEL_GEARSET.toStack());
         items.add(HARDENED_GEARSET.toStack());
         items.add(TITANIUM_GEARSET.toStack());
+        items.add(CARBIDE_CUTTING_TIP.toStack());
         items.add(SPRING_LOADER.toStack());
+        items.add(SPRING_STEEL_LOADER.toStack());
         items.add(ADVANCED_SPRING_LOADER.toStack());
         items.add(FLYWHEEL_UPGRADE.toStack());
         return items;

@@ -3,6 +3,18 @@
     "createevenmorerecipes:iron_nails",
     "createevenmorerecipes:bronze_rivets",
     "createevenmorerecipes:steel_bolts",
-    "createevenmorerecipes:titanium_bolts"
+    "createevenmorerecipes:titanium_bolts",
+    "createevenmorerecipes:wrought_iron_bolts",
+    "createevenmorerecipes:pewter_bolts",
+    "createevenmorerecipes:babbitt_metal_bolts",
+    "createevenmorerecipes:brazing_alloy_bolts",
+    "createevenmorerecipes:silicon_bronze_bolts",
+    "createevenmorerecipes:spring_steel_bolts",
+    "createevenmorerecipes:tool_steel_bolts",
+    "createevenmorerecipes:ferrosilicon_bolts",
+    "createevenmorerecipes:nichrome_bolts",
+    "createevenmorerecipes:invar_bolts",
+    "createevenmorerecipes:constantan_bolts",
+    "createevenmorerecipes:titanium_carbide_bolts"
   ]
 }

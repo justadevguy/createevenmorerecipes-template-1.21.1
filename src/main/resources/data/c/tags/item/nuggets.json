@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     "#c:nuggets/cast_iron",
-    "#c:nuggets/titanium"
+    "#c:nuggets/titanium",
+    "#c:nuggets/wrought_iron",
+    "#c:nuggets/pewter",
+    "#c:nuggets/babbitt_metal",
+    "#c:nuggets/brazing_alloy",
+    "#c:nuggets/silicon_bronze",
+    "#c:nuggets/spring_steel",
+    "#c:nuggets/tool_steel",
+    "#c:nuggets/ferrosilicon",
+    "#c:nuggets/nichrome",
+    "#c:nuggets/invar",
+    "#c:nuggets/constantan",
+    "#c:nuggets/titanium_carbide"
   ]
 }

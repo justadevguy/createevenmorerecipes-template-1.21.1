@@ -2,6 +2,18 @@
   "values": [
     "#c:springs/iron",
     "#c:springs/steel",
-    "#c:springs/titanium"
+    "#c:springs/titanium",
+    "#c:springs/wrought_iron",
+    "#c:springs/pewter",
+    "#c:springs/babbitt_metal",
+    "#c:springs/brazing_alloy",
+    "#c:springs/silicon_bronze",
+    "#c:springs/spring_steel",
+    "#c:springs/tool_steel",
+    "#c:springs/ferrosilicon",
+    "#c:springs/nichrome",
+    "#c:springs/invar",
+    "#c:springs/constantan",
+    "#c:springs/titanium_carbide"
   ]
 }

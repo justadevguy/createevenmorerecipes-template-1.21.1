@@ -57,7 +57,7 @@ def main():
     # Everything but `redstone/` (tools/redstone/gen_redstone_recipes.py writes that subdirectory).
     if KILN.exists():
         for entry in KILN.iterdir():
-            if entry.name == "redstone":
+            if entry.name in ("redstone", "alloys", "oilworks", "wrought_iron_ingot.json"):
                 continue
             if entry.is_dir():
                 shutil.rmtree(entry)

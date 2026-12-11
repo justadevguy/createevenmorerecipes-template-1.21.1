@@ -3,6 +3,18 @@
     "#c:wires/copper",
     "#c:wires/gold",
     "#c:wires/steel",
-    "#c:wires/red_alloy"
+    "#c:wires/red_alloy",
+    "#c:wires/wrought_iron",
+    "#c:wires/pewter",
+    "#c:wires/babbitt_metal",
+    "#c:wires/brazing_alloy",
+    "#c:wires/silicon_bronze",
+    "#c:wires/spring_steel",
+    "#c:wires/tool_steel",
+    "#c:wires/ferrosilicon",
+    "#c:wires/nichrome",
+    "#c:wires/invar",
+    "#c:wires/constantan",
+    "#c:wires/titanium_carbide"
   ]
 }

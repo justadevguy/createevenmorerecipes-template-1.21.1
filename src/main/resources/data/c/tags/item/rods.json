@@ -4,6 +4,18 @@
     "#c:rods/bronze",
     "#c:rods/steel",
     "#c:rods/blazesteel",
-    "#c:rods/titanium"
+    "#c:rods/titanium",
+    "#c:rods/wrought_iron",
+    "#c:rods/pewter",
+    "#c:rods/babbitt_metal",
+    "#c:rods/brazing_alloy",
+    "#c:rods/silicon_bronze",
+    "#c:rods/spring_steel",
+    "#c:rods/tool_steel",
+    "#c:rods/ferrosilicon",
+    "#c:rods/nichrome",
+    "#c:rods/invar",
+    "#c:rods/constantan",
+    "#c:rods/titanium_carbide"
   ]
 }

@@ -75,7 +75,7 @@ def update_lang(entries):
     for k, v in entries.items():
         if k in existing:
             comma = "," if lines[existing[k]].rstrip().endswith(",") else ""
-            lines[existing[k]] = '  "%s": "%s"%s' % (k, v, comma)
+            lines[existing[k]] = '  "%s": %s%s' % (k, json.dumps(v), comma)
         else:
             add.append((k, v))
     if add:
@@ -83,7 +83,7 @@ def update_lang(entries):
             lines[-2] = lines[-2] + ","
         for i, (k, v) in enumerate(add):
             comma = "," if i < len(add) - 1 else ""
-            lines.insert(-1, '  "%s": "%s"%s' % (k, v, comma))
+            lines.insert(-1, '  "%s": %s%s' % (k, json.dumps(v), comma))
     LANG.write_text("\n".join(lines) + "\n")
 
 

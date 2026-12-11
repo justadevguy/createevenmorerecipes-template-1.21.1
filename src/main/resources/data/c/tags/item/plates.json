@@ -8,6 +8,18 @@
     "#c:plates/cast_iron",
     "#c:plates/galvanized_iron",
     "#c:plates/red_alloy",
-    "#c:plates/titanium"
+    "#c:plates/titanium",
+    "#c:plates/wrought_iron",
+    "#c:plates/pewter",
+    "#c:plates/babbitt_metal",
+    "#c:plates/brazing_alloy",
+    "#c:plates/silicon_bronze",
+    "#c:plates/spring_steel",
+    "#c:plates/tool_steel",
+    "#c:plates/ferrosilicon",
+    "#c:plates/nichrome",
+    "#c:plates/invar",
+    "#c:plates/constantan",
+    "#c:plates/titanium_carbide"
   ]
 }
