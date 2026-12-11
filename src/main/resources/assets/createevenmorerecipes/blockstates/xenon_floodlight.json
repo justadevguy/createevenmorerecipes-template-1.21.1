@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight"
+    },
+    "facing=north,lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lit"
+    },
+    "facing=south,lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lit",
+      "y": 180
+    },
+    "facing=east,lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lit",
+      "y": 90
+    },
+    "facing=west,lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lit",
+      "y": 270
+    },
+    "facing=up,lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight",
+      "x": 270
+    },
+    "facing=up,lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lit",
+      "x": 270
+    },
+    "facing=down,lit=false": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight",
+      "x": 90
+    },
+    "facing=down,lit=true": {
+      "model": "createevenmorerecipes:block/fluids2/x3/xenon_floodlight_lit",
+      "x": 90
+    }
+  }
+}

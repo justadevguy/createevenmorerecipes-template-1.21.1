@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "createevenmorerecipes:block/fluids2/x3/cryo_dewar_single"
+    },
+    "part=bottom": {
+      "model": "createevenmorerecipes:block/fluids2/x3/cryo_dewar_bottom"
+    },
+    "part=middle": {
+      "model": "createevenmorerecipes:block/fluids2/x3/cryo_dewar_middle"
+    },
+    "part=top": {
+      "model": "createevenmorerecipes:block/fluids2/x3/cryo_dewar_top"
+    }
+  }
+}

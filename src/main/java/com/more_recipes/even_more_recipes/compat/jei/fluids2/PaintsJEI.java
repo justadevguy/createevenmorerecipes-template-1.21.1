@@ -16,7 +16,8 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
  * JEI of Fluid Expansion II stage X3, Line 3 Paints and Finishes: info pages of the Spray Painter and the painted decor
- * (the paint families are data, not a recipe type, so there is no category). Hooked from {@code FluidExpansion2JEI}.
+ * (the paint families are data, not a recipe type, so there is no category). Hooked from {@code FluidExpansion2JEI}; it also
+ * calls {@link GasesJEI} so the stage keeps one hook line.
  */
 @ParametersAreNonnullByDefault
 public final class PaintsJEI {
@@ -33,5 +34,6 @@ public final class PaintsJEI {
                 painted.add(block.get().asItem().getDefaultInstance());
         }
         registration.addItemStackInfo(painted, Component.translatable("createevenmorerecipes.info.fluids2.painted_blocks"));
+        GasesJEI.register(registration); // Line 9 Noble Gases, same stage hook
     }
 }

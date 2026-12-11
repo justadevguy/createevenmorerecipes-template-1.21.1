@@ -30,6 +30,7 @@ public final class FluidExpansion2 {
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.register(modEventBus); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.register(modEventBus); // X1b
+        com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.register(modEventBus); // X3
         // one line per stage sub-holder: Xxx.register(modEventBus);
     }
 

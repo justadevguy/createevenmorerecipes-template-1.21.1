@@ -1426,6 +1426,9 @@
     "createevenmorerecipes:black_glossy_tile_slab",
     "createevenmorerecipes:black_glossy_tile_stairs",
     "createevenmorerecipes:black_epoxy_floor",
-    "createevenmorerecipes:spray_painter"
+    "createevenmorerecipes:spray_painter",
+    "createevenmorerecipes:cryo_dewar",
+    "createevenmorerecipes:compressed_cryo_dewar",
+    "createevenmorerecipes:xenon_floodlight"
   ]
 }
