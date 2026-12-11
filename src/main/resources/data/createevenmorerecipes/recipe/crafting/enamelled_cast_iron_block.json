@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:enamelled_cast_iron_block",
+    "count": 1
+  }
+}

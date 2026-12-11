@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ladle"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.ladle.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.ladle.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_ladle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:ladle"
+          }
+        ]
+      }
+    }
+  }
+}

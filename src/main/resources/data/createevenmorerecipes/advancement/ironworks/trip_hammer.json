@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/rolling_mill",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_trip_hammer"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.trip_hammer.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.trip_hammer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_trip_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_trip_hammer"
+          }
+        ]
+      }
+    }
+  }
+}

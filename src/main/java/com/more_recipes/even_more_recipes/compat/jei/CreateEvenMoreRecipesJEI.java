@@ -189,6 +189,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Fluid Expansion update
         FluidExpansionJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -221,6 +222,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         HomesteadJEI.registerRecipes(registration);
         MillworksJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerRecipes(registration);
         QuartzJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
@@ -243,6 +245,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         QuartzJEI.registerCatalysts(registration);
         FluidExpansionJEI.registerCatalysts(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());

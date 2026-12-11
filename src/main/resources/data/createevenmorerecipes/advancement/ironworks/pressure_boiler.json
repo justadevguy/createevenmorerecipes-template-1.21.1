@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/radiator",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:pressure_cooker_boiler"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.pressure_boiler.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.pressure_boiler.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_pressure_boiler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:pressure_cooker_boiler"
+          }
+        ]
+      }
+    }
+  }
+}

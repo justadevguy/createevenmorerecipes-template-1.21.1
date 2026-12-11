@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cupola_furnace"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.cupola.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.cupola.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_cupola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cupola_furnace"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rolling_mill"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.rolling_mill.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.rolling_mill.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_rolling_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:rolling_mill"
+          }
+        ]
+      }
+    }
+  }
+}

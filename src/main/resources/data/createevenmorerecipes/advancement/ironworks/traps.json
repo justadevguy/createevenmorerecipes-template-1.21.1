@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/welder",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:napalm_sprayer"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.traps.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.traps.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_traps": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:napalm_sprayer"
+          }
+        ]
+      }
+    }
+  }
+}

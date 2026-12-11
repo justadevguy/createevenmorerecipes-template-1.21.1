@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS",
+    "MTM",
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "M": {
+      "item": "createevenmorerecipes:concrete_mixer"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_concrete_mixer",
+    "count": 1
+  }
+}

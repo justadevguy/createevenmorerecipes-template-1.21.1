@@ -48,6 +48,12 @@ Each needs `gated/<form>/<alloy>.json` tags, written by the Utility Alloys gener
 ## Verification
 `./gradlew build`, `python3 tools/check_all.py` (NOT `--fast`), `python3 tools/check_boot.py` (+ `--sable`), `python3 tools/check_log.py` after a run. Run `python3 tools/gen_guide_toc.py` after editing guides.
 
+## As built
+- **I10 Tier gaps** (`ironworks/tiers/`): `compressed_glass_tank_furnace` (64,000 mB, 2x speed), `compressed_concrete_mixer` (48 SU/RPM, 2x speed).
+- **I15 Mechanics** (`ironworks/mechanics/`): `cast_iron_welder` (durability 64, repairs fatigued/cracked Cast Iron machines on right-click), `ThermalNetwork` (shared heat-bus lookup between adjacent `CastIronRadiatorBlockEntity`, `ThermalStoreBlockEntity`, and `HeatDemander` blocks).
+- **I16 Decor & traps** (`ironworks/decor/`): `cast_iron_fence`, `cast_iron_lamppost` (light 14), `cast_iron_fire_escape`, `enamelled_cast_iron_block` (+ `_red`, `_blue`, `_green`), `napalm_sprayer`, `acid_spill_trap`.
+- **I17 Polish**: `advancement/ironworks/` (`root.json` + 9 child advancements), `compat/jei/ironworks/IronWorksCJEI.java` (JEI info pages), `ironworks/ponder/IronWorksPonder.java` (Iron Works Ponder tag + 2 scenes), hooked via `IronWorksC.java` / `IronWorksCClient.java`. Generator: `tools/ironworks/gen_c_assets.py`.
+
 ## As built (I2-I5)
 - **I2 Cupola Furnace** (`ironworks/cupola/`: `Cupolas`, `CupolaFurnaceBlock`, `CupolaFurnaceBlockEntity`, `CupolaMeltingRecipe`): 4 input slots, 8000 mB drain-only tank, `cupola_melting` recipe type (`cast_iron_offcuts` -> 108 mB `molten_cast_iron`, 75% of 144 mB ingot, heated, 100 ticks; optional `boostAir` 1.5x speed).
 - **I3 Ladle** (`ironworks/ladle/`: `Ladles`, `LadleBlock`, `LadleBlockEntity`, `LadleItem`): 2000 mB tank accepting `molten_cast_iron`, `molten_slag`, `molten_glass`.

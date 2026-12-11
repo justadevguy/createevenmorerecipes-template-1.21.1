@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_welder"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.welder.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.welder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_welder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_welder"
+          }
+        ]
+      }
+    }
+  }
+}
