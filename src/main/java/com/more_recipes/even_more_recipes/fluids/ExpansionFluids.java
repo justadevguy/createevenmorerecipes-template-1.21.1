@@ -32,7 +32,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 /**
  * The Fluid Expansion's fluids (see {@code guide/systems/fluid-expansion.md}). Each is defined by one spec string
  * {@code id:KIND:RRGGBB[:flags]} (P placeable, F flammable, C1/C2 corrosive mild/strong, T toxic, H hot, Vn viscosity
- * divisor n) and registered on OreProcessing's fluid registers. Non-gas fluids get a bucket; placeable ones also get
+ * divisor n, Knnn temperature in kelvin, Ln light level) and registered on OreProcessing's fluid registers. Non-gas fluids get a bucket; placeable ones also get
  * a block and a real bucket, the rest a {@link SealedBucketItem}.
  */
 public final class ExpansionFluids {
@@ -136,13 +136,16 @@ public final class ExpansionFluids {
     /** Loading the class registers the fluids. */
     static void init() {}
 
-    private static ExpansionFluid def(String spec) {
+    /** Registers one fluid from a spec string; public so {@code fluids2.Fluids2} (generated) can define its own. */
+    public static ExpansionFluid def(String spec) {
         String[] p = spec.split(":");
         String id = p[0];
         Kind kind = Kind.valueOf(p[1]);
         int tint = 0xFF000000 | Integer.parseInt(p[2], 16);
         Set<Flag> flags = EnumSet.noneOf(Flag.class);
         int visc = 1;
+        int tempOverride = 0;
+        int lightOverride = -1;
         if (p.length > 3) {
             for (String f : p[3].split(",")) {
                 switch (f) {
@@ -154,6 +157,8 @@ public final class ExpansionFluids {
                     case "H" -> flags.add(Flag.HOT);
                     default -> {
                         if (f.startsWith("V")) visc = Integer.parseInt(f.substring(1));
+                        else if (f.startsWith("K")) tempOverride = Integer.parseInt(f.substring(1));
+                        else if (f.startsWith("L")) lightOverride = Integer.parseInt(f.substring(1));
                         else throw new IllegalArgumentException("bad flag " + f + " in " + spec);
                     }
                 }
@@ -174,12 +179,13 @@ public final class ExpansionFluids {
             case MOLTEN -> 6000;
             case CRYO -> 800;
         };
-        int temperature = switch (kind) {
+        int baseTemperature = switch (kind) {
             case MOLTEN -> 1500;
             case CRYO -> 80;
             default -> 300;
         };
-        int light = molten ? 15 : 0;
+        int temperature = tempOverride > 0 ? tempOverride : baseTemperature;
+        int light = lightOverride >= 0 ? lightOverride : molten ? 15 : 0;
         DeferredHolder<FluidType, FluidType> type = OreProcessing.FLUID_TYPES.register(id, () -> new FluidType(
             FluidType.Properties.create()
                 .density(density)

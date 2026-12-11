@@ -1,0 +1,8 @@
+{
+  "values": [
+    "createevenmorerecipes:hydraulic_fluid",
+    "createevenmorerecipes:flowing_hydraulic_fluid",
+    "createevenmorerecipes:synthetic_hydraulic_fluid",
+    "createevenmorerecipes:flowing_synthetic_hydraulic_fluid"
+  ]
+}

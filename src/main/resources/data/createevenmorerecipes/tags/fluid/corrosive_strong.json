@@ -13,6 +13,14 @@
     "createevenmorerecipes:hydrogen_sulfide",
     "createevenmorerecipes:flowing_hydrogen_sulfide",
     "createevenmorerecipes:titanium_tetrachloride",
-    "createevenmorerecipes:flowing_titanium_tetrachloride"
+    "createevenmorerecipes:flowing_titanium_tetrachloride",
+    "createevenmorerecipes:quicklime_slurry",
+    "createevenmorerecipes:flowing_quicklime_slurry",
+    "createevenmorerecipes:phosphoric_acid",
+    "createevenmorerecipes:flowing_phosphoric_acid",
+    "createevenmorerecipes:nitrogen_tetroxide",
+    "createevenmorerecipes:flowing_nitrogen_tetroxide",
+    "createevenmorerecipes:acid_wash",
+    "createevenmorerecipes:flowing_acid_wash"
   ]
 }

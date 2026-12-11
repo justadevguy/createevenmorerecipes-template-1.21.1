@@ -1,0 +1,22 @@
+{
+  "values": [
+    "createevenmorerecipes:liquid_hydrogen",
+    "createevenmorerecipes:flowing_liquid_hydrogen",
+    "createevenmorerecipes:rocket_kerosene",
+    "createevenmorerecipes:flowing_rocket_kerosene",
+    "createevenmorerecipes:liquid_methane",
+    "createevenmorerecipes:flowing_liquid_methane",
+    "createevenmorerecipes:hydrogen_peroxide",
+    "createevenmorerecipes:flowing_hydrogen_peroxide",
+    "createevenmorerecipes:hydrazine",
+    "createevenmorerecipes:flowing_hydrazine",
+    "createevenmorerecipes:hypergolic_fuel",
+    "createevenmorerecipes:flowing_hypergolic_fuel",
+    "createevenmorerecipes:nitrogen_tetroxide",
+    "createevenmorerecipes:flowing_nitrogen_tetroxide",
+    "createevenmorerecipes:solid_propellant_slurry",
+    "createevenmorerecipes:flowing_solid_propellant_slurry",
+    "createevenmorerecipes:ammonium_perchlorate_slurry",
+    "createevenmorerecipes:flowing_ammonium_perchlorate_slurry"
+  ]
+}

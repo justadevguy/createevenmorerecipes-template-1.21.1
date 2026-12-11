@@ -1,0 +1,12 @@
+package com.more_recipes.even_more_recipes.fluids2.client;
+
+import net.neoforged.bus.api.IEventBus;
+
+/** Client side of Fluid Expansion II; one line per stage client class in {@link #init}. */
+public final class FluidExpansion2Client {
+    private FluidExpansion2Client() {}
+
+    public static void init(IEventBus modEventBus) {
+        // one line per stage: XxxClient.init(modEventBus);
+    }
+}

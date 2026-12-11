@@ -19,6 +19,14 @@
     "createevenmorerecipes:methanol",
     "createevenmorerecipes:flowing_methanol",
     "createevenmorerecipes:ethanol",
-    "createevenmorerecipes:flowing_ethanol"
+    "createevenmorerecipes:flowing_ethanol",
+    "createevenmorerecipes:butanol",
+    "createevenmorerecipes:flowing_butanol",
+    "createevenmorerecipes:bio_jet_fuel",
+    "createevenmorerecipes:flowing_bio_jet_fuel",
+    "createevenmorerecipes:rocket_kerosene",
+    "createevenmorerecipes:flowing_rocket_kerosene",
+    "createevenmorerecipes:algae_oil",
+    "createevenmorerecipes:flowing_algae_oil"
   ]
 }

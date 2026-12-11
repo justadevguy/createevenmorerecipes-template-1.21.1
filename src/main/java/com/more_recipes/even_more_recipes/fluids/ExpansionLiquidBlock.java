@@ -52,17 +52,17 @@ public class ExpansionLiquidBlock extends LiquidBlock {
 
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return fluidId.equals("crude_oil");
+        return fluidId.equals("crude_oil") || com.more_recipes.even_more_recipes.fluids2.PlacedFluids.flammability(fluidId) > 0;
     }
 
     @Override
     public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return fluidId.equals("crude_oil") ? 60 : 0;
+        return fluidId.equals("crude_oil") ? 60 : com.more_recipes.even_more_recipes.fluids2.PlacedFluids.flammability(fluidId) / 2;
     }
 
     @Override
     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return fluidId.equals("crude_oil") ? 100 : 0;
+        return fluidId.equals("crude_oil") ? 100 : com.more_recipes.even_more_recipes.fluids2.PlacedFluids.flammability(fluidId);
     }
 
     // ---- entities ----------------------------------------------------------------------------------------------
@@ -90,7 +90,7 @@ public class ExpansionLiquidBlock extends LiquidBlock {
                     entity.setTicksFrozen(Math.min(entity.getTicksRequiredToFreeze() + 20, entity.getTicksFrozen() + 3));
             }
             case "molten_glass" -> entity.lavaHurt();
-            default -> {}
+            default -> com.more_recipes.even_more_recipes.fluids2.PlacedFluids.entityInside(fluidId, level, pos, entity);
         }
     }
 
@@ -107,7 +107,7 @@ public class ExpansionLiquidBlock extends LiquidBlock {
             case "liquid_nitrogen" -> 200;
             case "liquid_concrete" -> 600;
             case "brine" -> BRINE_DELAY;
-            default -> 0;
+            default -> com.more_recipes.even_more_recipes.fluids2.PlacedFluids.delay(fluidId);
         };
     }
 
@@ -148,7 +148,7 @@ public class ExpansionLiquidBlock extends LiquidBlock {
             }
             // Placeholder until F11's Poured Concrete.
             case "liquid_concrete" -> level.setBlockAndUpdate(pos, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
-            default -> {}
+            default -> com.more_recipes.even_more_recipes.fluids2.PlacedFluids.tick(fluidId, level, pos, random);
         }
     }
 

@@ -39,6 +39,14 @@
     "createevenmorerecipes:reformate",
     "createevenmorerecipes:flowing_reformate",
     "createevenmorerecipes:oil_slick",
-    "createevenmorerecipes:flowing_oil_slick"
+    "createevenmorerecipes:flowing_oil_slick",
+    "createevenmorerecipes:butadiene",
+    "createevenmorerecipes:flowing_butadiene",
+    "createevenmorerecipes:hexane",
+    "createevenmorerecipes:flowing_hexane",
+    "createevenmorerecipes:acetone",
+    "createevenmorerecipes:flowing_acetone",
+    "createevenmorerecipes:methyl_chloride",
+    "createevenmorerecipes:flowing_methyl_chloride"
   ]
 }

@@ -69,6 +69,9 @@ LANES = (
 FLUID_BLOCKS = (
     "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
     "heavy_crude", "oil_slick",  # Oil Works
+    # Fluid Expansion II (tools/fluids2/fe2_fluids.py, flag P)
+    "soul_oil", "napalm", "molasses", "sewage", "manure_slurry", "plaster", "cement_slurry", "epoxy_resin",
+    "whitewash", "liquid_experience", "greek_fire", "acid_wash", "nether_brine", "liquid_helium",
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")

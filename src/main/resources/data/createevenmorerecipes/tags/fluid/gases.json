@@ -37,6 +37,20 @@
     "createevenmorerecipes:sour_gas",
     "createevenmorerecipes:flowing_sour_gas",
     "createevenmorerecipes:helium",
-    "createevenmorerecipes:flowing_helium"
+    "createevenmorerecipes:flowing_helium",
+    "createevenmorerecipes:butadiene",
+    "createevenmorerecipes:flowing_butadiene",
+    "createevenmorerecipes:methyl_chloride",
+    "createevenmorerecipes:flowing_methyl_chloride",
+    "createevenmorerecipes:neon",
+    "createevenmorerecipes:flowing_neon",
+    "createevenmorerecipes:krypton",
+    "createevenmorerecipes:flowing_krypton",
+    "createevenmorerecipes:xenon",
+    "createevenmorerecipes:flowing_xenon",
+    "createevenmorerecipes:ender_vapor",
+    "createevenmorerecipes:flowing_ender_vapor",
+    "createevenmorerecipes:dragons_breath",
+    "createevenmorerecipes:flowing_dragons_breath"
   ]
 }
