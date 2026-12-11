@@ -66,7 +66,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `nature.md`: Nature: farming area machines (Crop Harvester / Planter, Tree Planter, Cane Cutter, Fertilizer Spreader, Irrigation Pump), animal machines and Apiary, Mushroom Cellar, Kelp Tank, Sawmill and plant materials, fertilizers, Loam, Crop Genetics, the Fertile buff channel (`nature/`)
 - `fluid-expansion.md`: Fluid Expansion: crude oil, ~60 fluids, corrosion / viscosity / gases, Oxy-Hydrogen Ultra heat, Bronze / Cast Iron / Steel fluid machines, PVC tier, decor (`fluids/`, `compat/jei/fluids/`)
 - `oilworks.md`: Oil Works: FCC, Coker, Desalter, Amine Treater, Blending Tank, Vacuum Segment, gas wells, Tar Sands, Offshore, Pig, Jerrycan / Fuel Pump, Flash Fire, materials (`oilworks/`, `compat/jei/oilworks/`)
-- `fluid-expansion-2.md`: Fluid Expansion II (spec only, not built; v1.0.45): ~140 fluids, Brewery, Polymers, Paints, Construction, Agrochemistry and Sewage, Biorefinery, Solvents, Propellants, Noble Gases, Nether/End Alchemy, Pharmacy, Mining Fluids, Hydraulics (`fluids2/`, `compat/jei/fluids2/`)
+- `fluid-expansion-2.md`: Fluid Expansion II (v1.0.45): ~140 fluids, Brewery, Polymers, Paints, Construction, Agrochemistry and Sewage, Biorefinery, Solvents, Propellants, Noble Gases, Nether/End Alchemy, Pharmacy, Mining Fluids, Hydraulics (`fluids2/`, `compat/jei/fluids2/`)
 
 - **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories. Per-system categories and info pages are listed in each guide.
 
