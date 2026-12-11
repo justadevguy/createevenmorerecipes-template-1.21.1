@@ -55,6 +55,8 @@
     "createevenmorerecipes:parallel_brewing_kettle",
     "createevenmorerecipes:routed_brewing_kettle",
     "createevenmorerecipes:parallel_brewing_kettle_lane",
-    "createevenmorerecipes:routed_brewing_kettle_lane"
+    "createevenmorerecipes:routed_brewing_kettle_lane",
+    "createevenmorerecipes:nitrator",
+    "createevenmorerecipes:propellant_mixer"
   ]
 }

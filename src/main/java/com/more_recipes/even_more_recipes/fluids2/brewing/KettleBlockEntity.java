@@ -82,7 +82,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     public static final float COLD_FACTOR = 0.5f;
 
     /** What the machine is doing (goggles, Display Links). */
-    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NEEDS_HEAT }
+    public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NEEDS_HEAT, TOO_WARM }
 
     /** The recipes of one type in the order a machine tries them, for one recipe manager. */
     private record Sorted(RecipeManager manager, List<RecipeHolder<BrewingRecipe>> recipes) {}
@@ -91,7 +91,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
     // Assigned after super(): Create's constructor runs addBehaviours before this class's fields exist.
     private final boolean compressed;
-    public final FluidTank[] inputs = new FluidTank[INPUT_TANKS];
+    public final FluidTank[] inputs = new FluidTank[inputTankCount()];
     public final FluidTank output;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
@@ -104,6 +104,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     private boolean stalled;
     private boolean running;
     private boolean needsHeat;
+    private boolean tooWarm;
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     private boolean dirty;
     private boolean heatScanRequested = true;
@@ -120,7 +121,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         this.compressed = compressed;
         setLazyTickRate(10);
         int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
-        for (int i = 0; i < INPUT_TANKS; i++)
+        for (int i = 0; i < inputs.length; i++)
             inputs[i] = tank(capacity, true);
         output = tank(capacity, false);
         inputInv = new ItemStackHandler(inputSlots) {
@@ -197,9 +198,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
             return State.STALLED;
         if (!active)
             return State.IDLE;
+        if (tooWarm)
+            return State.TOO_WARM;
         if (needsHeat)
             return State.NEEDS_HEAT;
-        return Math.abs(getSpeed()) < MIN_RPM ? State.TOO_SLOW : State.RUNNING;
+        return workSpeed() < MIN_RPM ? State.TOO_SLOW : State.RUNNING;
     }
 
     /** Progress of the current run, 0 to 100. */
@@ -210,7 +213,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     /** What a Heat Exchanger below should provide: the active recipe's heat while the Kettle turns fast enough. */
     @Override
     public HeatCondition heatDemand() {
-        if (!usesHeat() || lastRecipe == null || stalled || Math.abs(getSpeed()) < MIN_RPM)
+        if (!usesHeat() || lastRecipe == null || stalled || workSpeed() < MIN_RPM)
             return HeatCondition.NONE;
         return lastRecipe.heat();
     }
@@ -252,6 +255,26 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         return recipe.time(defaultTime());
     }
 
+    /** True for a machine driven by a shaft; false (the Soul Still) works as if turned at {@link #REFERENCE_RPM}. */
+    protected boolean needsRotation() {
+        return true;
+    }
+
+    /** The speed the machine works at: the shaft's, or the reference speed of one that needs no shaft. */
+    public float workSpeed() {
+        return needsRotation() ? Math.abs(getSpeed()) : REFERENCE_RPM;
+    }
+
+    /** Number of input fluid tanks (called from the constructor: return a constant). */
+    protected int inputTankCount() {
+        return INPUT_TANKS;
+    }
+
+    /** An extra condition a subclass can put on running a recipe (the Nitrator's cold plate); false shows "Too warm". */
+    protected boolean conditionOk(BrewingRecipe recipe) {
+        return true;
+    }
+
     /** Length of a recipe that gives no {@code processing_time}. */
     protected int defaultTime() {
         return DEFAULT_TIME;
@@ -279,6 +302,22 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
         BrewingRecipe recipe = findRecipe();
         if (recipe == null) {
+            if (tooWarm) {
+                tooWarm = false;
+                dirty = true;
+            }
+            setNeedsHeat(false);
+            setStalled(false);
+            setRunning(false);
+            return;
+        }
+        boolean warm = !conditionOk(recipe);
+        if (warm != tooWarm) {
+            tooWarm = warm;
+            dirty = true;
+            setChanged();
+        }
+        if (tooWarm) {
             setNeedsHeat(false);
             setStalled(false);
             setRunning(false);
@@ -290,7 +329,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
             setRunning(false);
             return;
         }
-        float speed = Math.abs(getSpeed());
+        float speed = workSpeed();
         if (speed < MIN_RPM) {
             setRunning(false);
             return;
@@ -369,10 +408,10 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     private int @Nullable [] fluidPlan(BrewingRecipe recipe) {
         List<SizedFluidIngredient> wanted = recipe.getFluidIngredients();
         int[] plan = new int[wanted.size()];
-        boolean[] used = new boolean[INPUT_TANKS];
+        boolean[] used = new boolean[inputs.length];
         for (int i = 0; i < plan.length; i++) {
             plan[i] = -1;
-            for (int t = 0; t < INPUT_TANKS && plan[i] < 0; t++) {
+            for (int t = 0; t < inputs.length && plan[i] < 0; t++) {
                 FluidStack fluid = inputs[t].getFluid();
                 if (!used[t] && !fluid.isEmpty() && wanted.get(i).ingredient().test(fluid)
                     && fluid.getAmount() >= wanted.get(i).amount()) {
@@ -551,9 +590,10 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         compound.putBoolean("Stalled", stalled);
         compound.putBoolean("Running", running);
         compound.putBoolean("NeedsHeat", needsHeat);
+        compound.putBoolean("TooWarm", tooWarm);
         compound.putInt("HeatLevel", heat.level().ordinal());
         compound.putBoolean("HeatUltra", heat.ultra());
-        for (int i = 0; i < INPUT_TANKS; i++)
+        for (int i = 0; i < inputs.length; i++)
             compound.put("Input" + i, inputs[i].writeToNBT(registries, new CompoundTag()));
         compound.put("Output", output.writeToNBT(registries, new CompoundTag()));
         compound.put("InputItems", inputInv.serializeNBT(registries));
@@ -569,10 +609,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         stalled = compound.getBoolean("Stalled");
         running = compound.getBoolean("Running");
         needsHeat = compound.getBoolean("NeedsHeat");
+        tooWarm = compound.getBoolean("TooWarm");
         HeatLevel[] levels = HeatLevel.values();
         heat = new AutoclaveHeat(levels[Math.max(0, Math.min(levels.length - 1, compound.getInt("HeatLevel")))],
             compound.getBoolean("HeatUltra"));
-        for (int i = 0; i < INPUT_TANKS; i++)
+        for (int i = 0; i < inputs.length; i++)
             inputs[i].readFromNBT(registries, compound.getCompound("Input" + i));
         output.readFromNBT(registries, compound.getCompound("Output"));
         inputInv.deserializeNBT(registries, compound.getCompound("InputItems"));
@@ -590,8 +631,10 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         if (usesHeat())
             tooltip.add(line(Component.translatable("createevenmorerecipes.brewing.heat",
                 Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())), ChatFormatting.GRAY));
-        if (Math.abs(getSpeed()) < MIN_RPM)
+        if (needsRotation() && workSpeed() < MIN_RPM)
             tooltip.add(line(Component.translatable("createevenmorerecipes.brewing.too_slow", MIN_RPM), ChatFormatting.RED));
+        if (active && tooWarm)
+            tooltip.add(line(Component.translatable("createevenmorerecipes.nitrator.too_warm"), ChatFormatting.RED));
         if (active && needsHeat)
             tooltip.add(line(Component.translatable("createevenmorerecipes.autoclave.needs_heat"), ChatFormatting.RED));
         if (state() == State.RUNNING) {
@@ -617,17 +660,17 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     private class KettleFluids implements IFluidHandler {
 
         private FluidTank tankAt(int index) {
-            return index < INPUT_TANKS ? inputs[index] : output;
+            return index < inputs.length ? inputs[index] : output;
         }
 
         /** The input tank this fluid would go to: the one holding it, else an empty one; -1 if none or not a recipe fluid. */
         private int inputFor(FluidStack stack) {
             if (stack.isEmpty() || !isRecipeFluid(stack))
                 return -1;
-            for (int i = 0; i < INPUT_TANKS; i++)
+            for (int i = 0; i < inputs.length; i++)
                 if (!inputs[i].isEmpty() && FluidStack.isSameFluidSameComponents(inputs[i].getFluid(), stack))
                     return i;
-            for (int i = 0; i < INPUT_TANKS; i++)
+            for (int i = 0; i < inputs.length; i++)
                 if (inputs[i].isEmpty())
                     return i;
             return -1;
@@ -644,7 +687,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
         @Override
         public int getTanks() {
-            return INPUT_TANKS + 1;
+            return inputs.length + 1;
         }
 
         @Override
@@ -659,7 +702,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank < INPUT_TANKS && inputFor(stack) == tank;
+            return tank < inputs.length && inputFor(stack) == tank;
         }
 
         @Override

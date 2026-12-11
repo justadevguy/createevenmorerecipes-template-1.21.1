@@ -20,23 +20,27 @@ public final class FluidExpansion2 {
     public static void init() {
         Fluids2.init();
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.init(); // X1a
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.init(); // X5
         // one line per stage sub-holder: Xxx.init();
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.register(modEventBus); // X1a
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.register(modEventBus); // X5
         // one line per stage sub-holder: Xxx.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.commonSetup(); // X1a
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.commonSetup(); // X5
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.registerCapabilities(event); // X1a
+        com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.registerCapabilities(event); // X5
         // one line per stage sub-holder: Xxx.registerCapabilities(event);
     }
 
@@ -44,6 +48,7 @@ public final class FluidExpansion2 {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.tabItems()); // X1a
+        items.addAll(com.more_recipes.even_more_recipes.fluids2.alchemy.Alchemy.tabItems()); // X5
         // one line per stage sub-holder: items.addAll(Xxx.tabItems());
         return items;
     }

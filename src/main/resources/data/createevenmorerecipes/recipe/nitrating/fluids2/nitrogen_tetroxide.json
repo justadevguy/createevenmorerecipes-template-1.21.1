@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:nitrating",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:nitric_acid",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sulfur_dioxide",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nitrogen_tetroxide",
+      "amount": 250
+    }
+  ]
+}

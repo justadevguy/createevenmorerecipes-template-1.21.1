@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/carbonator",
+  "textures": {
+    "body": "createevenmorerecipes:block/fluids2/nitrator_body",
+    "particle": "createevenmorerecipes:block/fluids2/nitrator_body"
+  }
+}
