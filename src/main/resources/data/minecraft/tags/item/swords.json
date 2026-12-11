@@ -1,11 +1,16 @@
 {
-  "replace": false,
   "values": [
+    "createevenmorerecipes:copper_sword",
     "createevenmorerecipes:bronze_trench_knife",
     "createevenmorerecipes:steel_combat_knife",
     "createevenmorerecipes:tool_steel_stiletto",
     "createevenmorerecipes:red_alloy_shock_knife",
     "createevenmorerecipes:blazesteel_thermal_blade",
-    "createevenmorerecipes:titanium_carbide_kukri"
+    "createevenmorerecipes:titanium_carbide_kukri",
+    "createevenmorerecipes:folded_steel_machete",
+    "createevenmorerecipes:damascus_katana",
+    "createevenmorerecipes:forge_war_hammer",
+    "createevenmorerecipes:chain_whip",
+    "createevenmorerecipes:masterwork_carbide_saber"
   ]
 }

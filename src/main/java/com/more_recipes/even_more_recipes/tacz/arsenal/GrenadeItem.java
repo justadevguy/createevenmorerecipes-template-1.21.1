@@ -25,11 +25,23 @@ public class GrenadeItem extends Item {
         FLASHBANG("pewter_flashbang_grenade", 35, 1.45f),
         EMP("red_alloy_emp_grenade", 40, 1.4f),
         STICKY("sticky_steel_grenade", 60, 1.35f),
-        DEMOLITION("hardened_demolition_charge", 70, 1.1f);
+        DEMOLITION("hardened_demolition_charge", 70, 1.1f),
+        // Armory update: filled at the Ordnance Filling Station (tacz/armory/)
+        TEAR_GAS("tear_gas_grenade", 40, 1.35f),
+        NAPALM("napalm_grenade", 45, 1.3f),
+        SMOKE("smoke_grenade", 30, 1.4f),
+        CLUSTER("cluster_grenade", 55, 1.3f),
+        SHAPED_CHARGE("shaped_charge_grenade", 60, 1.35f),
+        CONCUSSION("concussion_grenade", 35, 1.4f);
 
         public final String id;
         public final int defaultFuse;
         public final float throwSpeed;
+
+        /** True if it sticks to the block or mob it hits. */
+        public boolean sticks() {
+            return this == STICKY || this == SHAPED_CHARGE;
+        }
 
         GrenadeKind(String id, int defaultFuse, float throwSpeed) {
             this.id = id;

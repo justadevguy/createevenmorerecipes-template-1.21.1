@@ -474,10 +474,13 @@ def main() -> None:
         "replace": False,
         "values": ["createevenmorerecipes:bronze_bushing"],
     })
-    write_json(RES / "data" / "minecraft" / "tags" / "item" / "swords.json", {
-        "replace": False,
-        "values": [f"createevenmorerecipes:{k[0]}" for k in KNIVES],
-    })
+    swords_path = RES / "data" / "minecraft" / "tags" / "item" / "swords.json"
+    swords = json.loads(swords_path.read_text()) if swords_path.exists() else {"replace": False, "values": []}
+    for k in KNIVES:
+        sid = f"createevenmorerecipes:{k[0]}"
+        if sid not in swords["values"]:
+            swords["values"].append(sid)
+    write_json(swords_path, swords)
 
     # 2. Gun parts (textures, models, lang, crafting recipes)
     for pid, pname, mat, accent, desc in GUN_PARTS:
@@ -680,8 +683,10 @@ def main() -> None:
         base_tag = json.loads(strip_json_comments(
             (TACZ_PACK / "data" / "tacz" / "tacz_tags" / "attachments" / f"{tname}.json").read_text()
         ))
-        merged = list(dict.fromkeys(list(base_tag) + new_ids))
-        write_json(RES / "data" / "tacz" / "tacz_tags" / "attachments" / f"{tname}.json", merged)
+        out_tag = RES / "data" / "tacz" / "tacz_tags" / "attachments" / f"{tname}.json"
+        kept = json.loads(out_tag.read_text()) if out_tag.exists() else []  # other generators' (Armory) entries stay
+        merged = list(dict.fromkeys(list(base_tag) + kept + new_ids))
+        write_json(out_tag, merged)
 
     # 7. Special Ammo Gunsmith Recipes
     write_json(DATA / "recipe" / "gunsmith" / "40mm.json", {

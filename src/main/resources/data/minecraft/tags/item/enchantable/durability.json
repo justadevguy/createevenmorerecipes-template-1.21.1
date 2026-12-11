@@ -3,6 +3,8 @@
     "createevenmorerecipes:ultra_glue",
     "#createevenmorerecipes:meshes",
     "#createevenmorerecipes:hobs",
-    "createevenmorerecipes:cast_iron_skillet"
+    "createevenmorerecipes:cast_iron_skillet",
+    "#createevenmorerecipes:rifling_dies",
+    "#createevenmorerecipes:mill_cutters"
   ]
 }

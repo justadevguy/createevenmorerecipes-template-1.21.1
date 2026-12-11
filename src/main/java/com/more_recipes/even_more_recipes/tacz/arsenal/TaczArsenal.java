@@ -113,6 +113,7 @@ public final class TaczArsenal {
             case EMP -> RED_ALLOY_EMP_GRENADE.get();
             case STICKY -> STICKY_STEEL_GRENADE.get();
             case DEMOLITION -> HARDENED_DEMOLITION_CHARGE.get();
+            default -> com.more_recipes.even_more_recipes.tacz.armory.Armory.grenade(kind);
         };
     }
 

@@ -102,7 +102,7 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
             return;
         Entity hit = result.getEntity();
         hit.hurt(damageSources().thrown(this, getOwner()), 1.0f);
-        if (getKind() == GrenadeKind.STICKY) {
+        if (getKind().sticks()) {
             stuck = true;
             stuckEntityId = hit.getId();
             setNoGravity(true);
@@ -118,7 +118,7 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
     protected void onHitBlock(BlockHitResult result) {
         if (level().isClientSide)
             return;
-        if (getKind() == GrenadeKind.STICKY) {
+        if (getKind().sticks()) {
             stuck = true;
             setNoGravity(true);
             setDeltaMovement(Vec3.ZERO);
@@ -206,7 +206,87 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile {
             case DEMOLITION -> {
                 server.explode(this, pos.x, pos.y, pos.z, 4.8f, Level.ExplosionInteraction.TNT);
             }
+            case TEAR_GAS -> {
+                cloud(server, pos, 4.0f, 400, ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                    new MobEffectInstance(MobEffects.CONFUSION, 120, 0), new MobEffectInstance(MobEffects.BLINDNESS, 60, 0),
+                    new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), new MobEffectInstance(MobEffects.POISON, 60, 0));
+                server.playSound(null, blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.2f, 0.6f);
+            }
+            case SMOKE -> {
+                // A screen: whoever stands in it cannot be seen, and sees little themselves.
+                cloud(server, pos, 5.0f, 600, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE,
+                    new MobEffectInstance(MobEffects.INVISIBILITY, 60, 0), new MobEffectInstance(MobEffects.DARKNESS, 40, 0));
+                server.playSound(null, blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.2f, 0.4f);
+            }
+            case NAPALM -> {
+                server.playSound(null, blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.4f, 0.6f);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(4.5))) {
+                    e.igniteForSeconds(14);
+                    e.hurt(damageSources().onFire(), 6.0f);
+                }
+                BlockPos center = blockPosition();
+                for (BlockPos p : BlockPos.betweenClosed(center.offset(-3, -1, -3), center.offset(3, 1, 3))) {
+                    if (p.distSqr(center) <= 12 && server.isEmptyBlock(p) && BaseFireBlock.canBePlacedAt(server, p, Direction.UP)
+                        && server.random.nextFloat() < 0.7f)
+                        server.setBlockAndUpdate(p, BaseFireBlock.getState(server, p));
+                }
+                server.sendParticles(ParticleTypes.FLAME, pos.x, pos.y + 0.3, pos.z, 90, 2.4, 0.8, 2.4, 0.1);
+                server.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x, pos.y + 0.6, pos.z, 25, 1.8, 0.8, 1.8, 0.05);
+            }
+            case CLUSTER -> {
+                // Six bomblets scatter and go off together: no block damage.
+                for (int i = 0; i < 6; i++) {
+                    double dx = (server.random.nextDouble() - 0.5) * 7, dz = (server.random.nextDouble() - 0.5) * 7;
+                    Vec3 at = pos.add(dx, 0.2, dz);
+                    server.explode(this, at.x, at.y, at.z, 1.6f, Level.ExplosionInteraction.NONE);
+                    for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(2.5)))
+                        e.hurt(damageSources().explosion(this, getOwner()), 5.0f);
+                }
+            }
+            case SHAPED_CHARGE -> {
+                // Armour-ignoring jet: it sticks, then the one it is on takes a huge hit.
+                server.explode(this, pos.x, pos.y, pos.z, 1.2f, Level.ExplosionInteraction.NONE);
+                LivingEntity victim = stuckEntityId >= 0 && server.getEntity(stuckEntityId) instanceof LivingEntity l ? l : null;
+                if (victim == null) {
+                    List<LivingEntity> near = server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(2.0));
+                    if (!near.isEmpty())
+                        victim = near.get(0);
+                }
+                if (victim != null)
+                    victim.hurt(damageSources().magic(), 30.0f);
+                server.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y + 0.3, pos.z, 3, 0.2, 0.2, 0.2, 0);
+            }
+            case CONCUSSION -> {
+                server.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.6f, 0.7f);
+                for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(6.0))) {
+                    Vec3 away = e.position().subtract(pos);
+                    double len = Math.max(0.5, away.length());
+                    double force = 1.6 * (1.0 - Math.min(1.0, len / 7.0));
+                    e.push(away.x / len * force, 0.45 * force, away.z / len * force);
+                    e.hurtMarked = true;
+                    e.hurt(damageSources().explosion(this, getOwner()), 4.0f);
+                    e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+                }
+                server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, pos.x, pos.y + 0.3, pos.z, 1, 0, 0, 0, 0);
+            }
         }
+    }
+
+    /** A lingering cloud (vanilla area effect cloud): {@code radius} blocks, {@code ticks} long, shrinking as it ends. */
+    private void cloud(ServerLevel server, Vec3 pos, float radius, int ticks,
+                       net.minecraft.core.particles.ParticleOptions particle, MobEffectInstance... effects) {
+        net.minecraft.world.entity.AreaEffectCloud cloud = new net.minecraft.world.entity.AreaEffectCloud(server, pos.x, pos.y, pos.z);
+        if (getOwner() instanceof LivingEntity owner)
+            cloud.setOwner(owner);
+        cloud.setRadius(radius);
+        cloud.setDuration(ticks);
+        cloud.setRadiusPerTick(-radius / ticks);
+        cloud.setWaitTime(5);
+        cloud.setParticle(particle);
+        for (MobEffectInstance effect : effects)
+            cloud.addEffect(effect);
+        server.addFreshEntity(cloud);
     }
 
     @Override
