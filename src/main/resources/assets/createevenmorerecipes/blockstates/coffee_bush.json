@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "createevenmorerecipes:block/fluids2/coffee_bush_stage0"
+    },
+    "age=1": {
+      "model": "createevenmorerecipes:block/fluids2/coffee_bush_stage1"
+    },
+    "age=2": {
+      "model": "createevenmorerecipes:block/fluids2/coffee_bush_stage2"
+    },
+    "age=3": {
+      "model": "createevenmorerecipes:block/fluids2/coffee_bush_stage3"
+    }
+  }
+}

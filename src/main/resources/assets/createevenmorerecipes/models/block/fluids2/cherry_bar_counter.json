@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/oak_bar_counter",
+  "textures": {
+    "top": "minecraft:block/cherry_planks",
+    "body": "minecraft:block/stripped_cherry_log",
+    "particle": "minecraft:block/cherry_planks"
+  }
+}

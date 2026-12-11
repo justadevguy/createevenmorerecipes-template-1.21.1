@@ -79,6 +79,23 @@
     "createevenmorerecipes:wooden_cogwheel",
     "createevenmorerecipes:particle_board",
     "createevenmorerecipes:bee_box",
-    "createevenmorerecipes:scarecrow"
+    "createevenmorerecipes:scarecrow",
+    "createevenmorerecipes:oak_cask",
+    "createevenmorerecipes:spruce_cask",
+    "createevenmorerecipes:dark_oak_cask",
+    "createevenmorerecipes:cherry_cask",
+    "createevenmorerecipes:acacia_cask",
+    "createevenmorerecipes:large_cask",
+    "createevenmorerecipes:bottle_rack",
+    "createevenmorerecipes:oak_bar_counter",
+    "createevenmorerecipes:spruce_bar_counter",
+    "createevenmorerecipes:dark_oak_bar_counter",
+    "createevenmorerecipes:cherry_bar_counter",
+    "createevenmorerecipes:acacia_bar_counter",
+    "createevenmorerecipes:oak_bar_stool",
+    "createevenmorerecipes:spruce_bar_stool",
+    "createevenmorerecipes:dark_oak_bar_stool",
+    "createevenmorerecipes:cherry_bar_stool",
+    "createevenmorerecipes:acacia_bar_stool"
   ]
 }

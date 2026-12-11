@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "BMB",
+    "CBC"
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:oak_cask"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:andesite_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:large_cask"
+  }
+}
