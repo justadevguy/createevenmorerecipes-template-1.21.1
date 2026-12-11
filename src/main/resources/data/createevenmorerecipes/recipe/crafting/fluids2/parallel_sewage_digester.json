@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "SMS",
+    " C "
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:sewage_digester"
+    },
+    "M": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:parallel_sewage_digester"
+  }
+}

@@ -1452,6 +1452,19 @@
     "createevenmorerecipes:steel_hydraulic_motor",
     "createevenmorerecipes:hydraulic_accumulator",
     "createevenmorerecipes:hydrostatic_press",
-    "createevenmorerecipes:compressed_hydrostatic_press"
+    "createevenmorerecipes:compressed_hydrostatic_press",
+    "createevenmorerecipes:sewage_digester",
+    "createevenmorerecipes:compressed_sewage_digester",
+    "createevenmorerecipes:parallel_sewage_digester",
+    "createevenmorerecipes:routed_sewage_digester",
+    "createevenmorerecipes:parallel_sewage_digester_lane",
+    "createevenmorerecipes:routed_sewage_digester_lane",
+    "createevenmorerecipes:reverse_osmosis_unit",
+    "createevenmorerecipes:compressed_reverse_osmosis_unit",
+    "createevenmorerecipes:algae_bioreactor",
+    "createevenmorerecipes:compressed_algae_bioreactor",
+    "createevenmorerecipes:hydrolyzer",
+    "createevenmorerecipes:fertigation_manifold",
+    "createevenmorerecipes:septic_inlet"
   ]
 }

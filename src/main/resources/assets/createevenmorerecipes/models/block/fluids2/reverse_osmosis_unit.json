@@ -1,0 +1,10 @@
+{
+  "parent": "createevenmorerecipes:block/fluids2/brewing_kettle",
+  "textures": {
+    "body": "createevenmorerecipes:block/fluids2/osmosis_body",
+    "particle": "createevenmorerecipes:block/fluids2/osmosis_body",
+    "inside": "createevenmorerecipes:block/fluids2/osmosis_inside",
+    "rim": "createevenmorerecipes:block/steel_sheet_block",
+    "band": "createevenmorerecipes:block/steel_sheet_block"
+  }
+}

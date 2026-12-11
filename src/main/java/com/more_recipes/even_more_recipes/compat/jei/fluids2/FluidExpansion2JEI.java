@@ -19,6 +19,7 @@ public final class FluidExpansion2JEI {
         CellarJEI.addCategories(categories); // X1b
         PolymersJEI.addCategories(categories); // X2
         AlchemyJEI.addCategories(categories); // X5
+        AgroJEI.addCategories(categories); // X4
         // one line per stage: XxxJEI.addCategories(categories);
     }
 
@@ -29,6 +30,7 @@ public final class FluidExpansion2JEI {
         AlchemyJEI.register(registration); // X5
         PaintsJEI.register(registration); // X3
         HydraulicsJEI.register(registration); // X6
+        AgroJEI.register(registration); // X4
         // one line per stage: XxxJEI.register(registration);
     }
 
@@ -36,6 +38,7 @@ public final class FluidExpansion2JEI {
         PolymersJEI.registerCatalysts(registration); // X2
         AlchemyJEI.registerCatalysts(registration); // X5
         HydraulicsJEI.registerCatalysts(registration); // X6
+        AgroJEI.registerCatalysts(registration); // X4
         // one line per stage: XxxJEI.registerCatalysts(registration);
     }
 }

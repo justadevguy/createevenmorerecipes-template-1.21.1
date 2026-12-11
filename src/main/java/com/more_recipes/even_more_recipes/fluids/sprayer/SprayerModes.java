@@ -29,6 +29,12 @@ public final class SprayerModes {
 
     private static final Map<String, Mode> MODES = new HashMap<>();
 
+    /**
+     * Set by a stationary sprayer around its {@code applyAt} call (the server thread is single-threaded): whether its
+     * wrench "bee safe" toggle is on. Contraption sprayers never touch it, so they are always bee safe. // X4
+     */
+    public static boolean beeSafe = true;
+
     private SprayerModes() {}
 
     public static void register(String fluidId, Mode mode) {

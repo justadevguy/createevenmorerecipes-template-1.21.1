@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "XCX",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "X": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "W": {
+      "item": "create:whisk"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:hydrolyzer"
+  }
+}
