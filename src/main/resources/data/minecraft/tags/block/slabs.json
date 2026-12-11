@@ -90,6 +90,13 @@
     "createevenmorerecipes:varnished_bamboo_slab",
     "createevenmorerecipes:rubber_flooring_slab",
     "createevenmorerecipes:titanium_plating_slab",
-    "createevenmorerecipes:asphalt_shingles_slab"
+    "createevenmorerecipes:asphalt_shingles_slab",
+    "createevenmorerecipes:plaster_slab",
+    "createevenmorerecipes:cement_slab",
+    "createevenmorerecipes:whitewashed_stone_slab",
+    "createevenmorerecipes:whitewashed_cobblestone_slab",
+    "createevenmorerecipes:whitewashed_stone_brick_slab",
+    "createevenmorerecipes:whitewashed_brick_slab",
+    "createevenmorerecipes:fiberglass_slab"
   ]
 }

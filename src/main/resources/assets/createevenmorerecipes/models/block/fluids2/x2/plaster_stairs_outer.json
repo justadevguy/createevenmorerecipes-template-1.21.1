@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x2/plaster",
+    "top": "createevenmorerecipes:block/fluids2/x2/plaster",
+    "side": "createevenmorerecipes:block/fluids2/x2/plaster"
+  }
+}

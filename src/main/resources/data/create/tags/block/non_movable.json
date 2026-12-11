@@ -55,6 +55,10 @@
     "createevenmorerecipes:parallel_brewing_kettle",
     "createevenmorerecipes:routed_brewing_kettle",
     "createevenmorerecipes:parallel_brewing_kettle_lane",
-    "createevenmorerecipes:routed_brewing_kettle_lane"
+    "createevenmorerecipes:routed_brewing_kettle_lane",
+    "createevenmorerecipes:parallel_injection_molder",
+    "createevenmorerecipes:routed_injection_molder",
+    "createevenmorerecipes:parallel_injection_molder_lane",
+    "createevenmorerecipes:routed_injection_molder_lane"
   ]
 }

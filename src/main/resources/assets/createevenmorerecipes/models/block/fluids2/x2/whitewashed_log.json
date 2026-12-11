@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/fluids2/x2/whitewashed_log_top",
+    "side": "createevenmorerecipes:block/fluids2/x2/whitewashed_log_side"
+  }
+}

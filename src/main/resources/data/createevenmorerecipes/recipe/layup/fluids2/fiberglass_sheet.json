@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:layup",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_fibre_mat"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_resin",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:epoxy_hardener",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fiberglass_sheet",
+      "count": 2
+    }
+  ]
+}

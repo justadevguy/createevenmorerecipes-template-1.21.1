@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:injection_molding",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:polyethylene_melt",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:mould_housing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:plastic_housing",
+      "count": 1
+    }
+  ]
+}

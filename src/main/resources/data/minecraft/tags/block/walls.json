@@ -48,6 +48,8 @@
     "createevenmorerecipes:red_poured_concrete_wall",
     "createevenmorerecipes:black_poured_concrete_wall",
     "createevenmorerecipes:reinforced_concrete_wall",
-    "createevenmorerecipes:titanium_plating_wall"
+    "createevenmorerecipes:titanium_plating_wall",
+    "createevenmorerecipes:plaster_wall",
+    "createevenmorerecipes:cement_wall"
   ]
 }

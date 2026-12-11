@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:injection_molding",
+  "processing_time": 150,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:pvc_melt",
+      "amount": 250
+    },
+    {
+      "item": "createevenmorerecipes:mould_casing"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rubber_gasket",
+      "count": 1
+    }
+  ]
+}

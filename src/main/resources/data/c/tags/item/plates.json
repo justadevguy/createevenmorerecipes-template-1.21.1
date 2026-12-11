@@ -8,6 +8,7 @@
     "#c:plates/cast_iron",
     "#c:plates/galvanized_iron",
     "#c:plates/red_alloy",
-    "#c:plates/titanium"
+    "#c:plates/titanium",
+    "#c:plates/fiberglass"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/fluid_expansion/uses/liquid_sprayer",
+  "textures": {
+    "side": "createevenmorerecipes:block/fluids2/x2/foam_sprayer_side",
+    "front": "createevenmorerecipes:block/fluids2/x2/foam_sprayer_front",
+    "back": "createevenmorerecipes:block/fluids2/x2/foam_sprayer_side",
+    "particle": "createevenmorerecipes:block/fluids2/x2/foam_sprayer_side"
+  }
+}

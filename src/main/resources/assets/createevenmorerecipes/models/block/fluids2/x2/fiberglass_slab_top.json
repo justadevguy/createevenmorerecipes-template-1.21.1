@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x2/fiberglass",
+    "top": "createevenmorerecipes:block/fluids2/x2/fiberglass",
+    "side": "createevenmorerecipes:block/fluids2/x2/fiberglass"
+  },
+  "render_type": "minecraft:translucent"
+}

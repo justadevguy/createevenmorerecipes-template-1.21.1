@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:whitewashed_cobblestone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:whitewashed_cobblestone_stairs"
+  }
+}

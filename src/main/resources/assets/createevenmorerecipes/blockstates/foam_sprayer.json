@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_sprayer"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_sprayer",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_sprayer",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_sprayer",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_sprayer",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/fluids2/x2/foam_sprayer",
+      "x": 90
+    }
+  }
+}

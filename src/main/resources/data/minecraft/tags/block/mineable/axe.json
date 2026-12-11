@@ -79,6 +79,9 @@
     "createevenmorerecipes:wooden_cogwheel",
     "createevenmorerecipes:particle_board",
     "createevenmorerecipes:bee_box",
-    "createevenmorerecipes:scarecrow"
+    "createevenmorerecipes:scarecrow",
+    "createevenmorerecipes:fireproofed_planks",
+    "createevenmorerecipes:fireproofed_log",
+    "createevenmorerecipes:whitewashed_log"
   ]
 }
