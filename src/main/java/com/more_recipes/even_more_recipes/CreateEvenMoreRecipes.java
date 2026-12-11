@@ -634,6 +634,9 @@ public class CreateEvenMoreRecipes {
         // Fluid Expansion (F0a): fluids, buckets, placeable blocks
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.init();
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.register(modEventBus);
+        // Iron Works B (I6-I9, I12-I14)
+        com.more_recipes.even_more_recipes.ironworks.IronWorksB.init();
+        com.more_recipes.even_more_recipes.ironworks.IronWorksB.register(modEventBus);
         com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.init();
         com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
         com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.init();
@@ -769,6 +772,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
             com.more_recipes.even_more_recipes.fluids.FluidExpansion.commonSetup();
+            com.more_recipes.even_more_recipes.ironworks.IronWorksB.commonSetup();
             com.more_recipes.even_more_recipes.titanium.Titanium.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
@@ -869,6 +873,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.ironworks.IronWorksB.registerCapabilities(event);
         com.more_recipes.even_more_recipes.traps.Traps.registerCapabilities(event);
     }
 
@@ -933,6 +938,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.fluids.FluidExpansion.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.ironworks.IronWorksB.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);

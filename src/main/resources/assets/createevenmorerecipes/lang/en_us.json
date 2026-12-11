@@ -10361,5 +10361,18 @@
   "block.createevenmorerecipes.gunmetal_spring_crate": "Gunmetal Spring Crate",
   "block.createevenmorerecipes.gunmetal_wire_spool": "Gunmetal Wire Spool",
   "createevenmorerecipes.info.utility_alloys.metal.ductile_iron": "Tough Cast Iron alloyed with Copper in the Alloy Hearth. For pressure pipes, radiators and heavy hardware.",
-  "createevenmorerecipes.info.utility_alloys.metal.gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts."
+  "createevenmorerecipes.info.utility_alloys.metal.gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts.",
+  "block.createevenmorerecipes.cast_iron_trip_hammer": "Cast Iron Trip Hammer",
+  "block.createevenmorerecipes.slag_granulator": "Slag Granulator",
+  "block.createevenmorerecipes.slag_sand": "Slag Sand",
+  "block.createevenmorerecipes.slag_insulation": "Slag Insulation",
+  "block.createevenmorerecipes.pressure_cooker_boiler": "Pressure Cooker Boiler",
+  "block.createevenmorerecipes.dutch_oven": "Dutch Oven",
+  "block.createevenmorerecipes.cast_iron_griddle": "Cast Iron Griddle",
+  "block.createevenmorerecipes.cast_iron_kettle": "Cast Iron Kettle",
+  "block.createevenmorerecipes.salvage_bench": "Salvage Bench",
+  "block.createevenmorerecipes.fluid_depot": "Fluid Depot",
+  "item.createevenmorerecipes.cast_iron_stew": "Cast Iron Stew",
+  "item.createevenmorerecipes.griddled_steak": "Griddled Steak",
+  "item.createevenmorerecipes.spiced_tea": "Spiced Tea"
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "ACA"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "C": {
+      "item": "createevenmorerecipes:cast_iron_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:salvage_bench"
+  }
+}

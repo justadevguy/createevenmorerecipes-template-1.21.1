@@ -47,3 +47,13 @@ Each needs `gated/<form>/<alloy>.json` tags, written by the Utility Alloys gener
 
 ## Verification
 `./gradlew build`, `python3 tools/check_all.py` (NOT `--fast`), `python3 tools/check_boot.py` (+ `--sable`), `python3 tools/check_log.py` after a run. Run `python3 tools/gen_guide_toc.py` after editing guides.
+
+## As built (I6-I9, I12-I14)
+Aggregators: `ironworks/IronWorksB`, `ironworks/client/IronWorksBClient`, `compat/jei/ironworks/IronWorksBJEI`, generator `tools/ironworks/gen_b_assets.py`.
+- **I6 Trip Hammer** (`ironworks/hammer/`): `CastIronTripHammers.CAST_IRON_TRIP_HAMMER` (`cast_iron_trip_hammer`), `WorkshopMachineBlockEntity<HammeringRecipe>` running `createevenmorerecipes:hammering` at 2.0x speed, 8 SU/RPM, min 16 RPM; JEI catalyst on `hammering`.
+- **I7 Slag Granulator** (`ironworks/slag/`): `SlagGranulators` (`slag_granulator`, `slag_sand`, `slag_insulation`); 2x 4000 mB tanks (`molten_slag` + `minecraft:water`, 250 mB each -> 1 `slag_sand` in 40 ticks).
+- **I8 Cast Iron Radiator** (`ironworks/radiator/`): `CastIronRadiators.CAST_IRON_RADIATOR` (`cast_iron_radiator`); 2000 mB hot-fluid tank, sets `LIT` (light 7) and registers `BoilerHeater` (1.0 when lit), drains 1 mB per 20-tick lazy tick.
+- **I9 Pressure Cooker Boiler** (`ironworks/boiler/`): `PressureCookerBoilers.PRESSURE_COOKER_BOILER` (`pressure_cooker_boiler`); 2x 8000 mB tanks, converts 50 mB water/feedwater -> 100 mB `steam` per 20 ticks when heated, explodes (2.5f) after 60 ticks if heated with acid.
+- **I12 Cookware** (`ironworks/cookware/`): `Cookware` (`dutch_oven`, `cast_iron_griddle`, `cast_iron_kettle`, plus foods `cast_iron_stew`, `griddled_steak`, `spiced_tea` with Regeneration / Strength / Haste).
+- **I13 Scrap Yard** (`ironworks/scrap/`): `ScrapYards.SALVAGE_BENCH` (`salvage_bench`); salvages damaged or Cast Iron items into 1 `cast_iron_offcuts` in 30 ticks.
+- **I14 Fluid Depot** (`ironworks/depot/`): `FluidDepots.FLUID_DEPOT` (`fluid_depot`); 8000 mB tank + 1 item slot, fills fluid-container items at 250 mB/tick.
