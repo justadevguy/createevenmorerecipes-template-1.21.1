@@ -15,6 +15,8 @@
     "createevenmorerecipes:nichrome_bolts",
     "createevenmorerecipes:invar_bolts",
     "createevenmorerecipes:constantan_bolts",
-    "createevenmorerecipes:titanium_carbide_bolts"
+    "createevenmorerecipes:titanium_carbide_bolts",
+    "createevenmorerecipes:ductile_iron_bolts",
+    "createevenmorerecipes:gunmetal_bolts"
   ]
 }

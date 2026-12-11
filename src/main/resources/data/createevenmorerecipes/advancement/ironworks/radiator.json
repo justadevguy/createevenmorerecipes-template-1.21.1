@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_radiator"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.radiator.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.radiator.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_radiator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cast_iron_radiator"
+          }
+        ]
+      }
+    }
+  }
+}

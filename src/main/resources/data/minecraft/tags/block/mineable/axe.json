@@ -219,6 +219,14 @@
     "createevenmorerecipes:red_painted_planks_stairs",
     "createevenmorerecipes:black_painted_planks",
     "createevenmorerecipes:black_painted_planks_slab",
-    "createevenmorerecipes:black_painted_planks_stairs"
+    "createevenmorerecipes:black_painted_planks_stairs",
+    "createevenmorerecipes:ductile_iron_bolt_keg",
+    "createevenmorerecipes:ductile_iron_gear_crate",
+    "createevenmorerecipes:ductile_iron_spring_crate",
+    "createevenmorerecipes:ductile_iron_wire_spool",
+    "createevenmorerecipes:gunmetal_bolt_keg",
+    "createevenmorerecipes:gunmetal_gear_crate",
+    "createevenmorerecipes:gunmetal_spring_crate",
+    "createevenmorerecipes:gunmetal_wire_spool"
   ]
 }

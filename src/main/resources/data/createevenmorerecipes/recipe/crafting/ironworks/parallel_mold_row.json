@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "PXP",
+    " C "
+  ],
+  "key": {
+    "M": {
+      "item": "createevenmorerecipes:sand_caster"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "X": {
+      "item": "createevenmorerecipes:parallel_mechanism"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:parallel_mold_row",
+    "count": 1
+  }
+}

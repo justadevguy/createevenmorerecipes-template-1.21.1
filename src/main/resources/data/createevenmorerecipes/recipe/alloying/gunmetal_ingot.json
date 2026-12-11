@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 140,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/bronze"
+    },
+    {
+      "tag": "c:ingots/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gunmetal_ingot",
+      "count": 4
+    }
+  ]
+}

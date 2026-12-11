@@ -14,6 +14,8 @@
     "#c:nuggets/nichrome",
     "#c:nuggets/invar",
     "#c:nuggets/constantan",
-    "#c:nuggets/titanium_carbide"
+    "#c:nuggets/titanium_carbide",
+    "#c:nuggets/ductile_iron",
+    "#c:nuggets/gunmetal"
   ]
 }

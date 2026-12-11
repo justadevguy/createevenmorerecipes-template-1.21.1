@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ductile_iron_ingot",
+      "count": 3
+    }
+  ]
+}

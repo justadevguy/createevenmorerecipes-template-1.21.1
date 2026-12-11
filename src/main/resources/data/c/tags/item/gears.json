@@ -18,6 +18,8 @@
     "#c:gears/nichrome",
     "#c:gears/invar",
     "#c:gears/constantan",
-    "#c:gears/titanium_carbide"
+    "#c:gears/titanium_carbide",
+    "#c:gears/ductile_iron",
+    "#c:gears/gunmetal"
   ]
 }

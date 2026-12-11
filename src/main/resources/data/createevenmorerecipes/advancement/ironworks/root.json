@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_sheet_block"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.root.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.root.desc"
+    },
+    "background": "minecraft:textures/block/iron_block.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_cast_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#createevenmorerecipes:gated/ingots/cast_iron"
+          }
+        ]
+      }
+    }
+  }
+}

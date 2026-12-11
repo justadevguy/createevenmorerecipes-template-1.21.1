@@ -1,0 +1,29 @@
+{
+  "parent": "createevenmorerecipes:ironworks/pressure_boiler",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_glass_tank_furnace"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.ironworks.compressed_tiers.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.ironworks.compressed_tiers.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_compressed_tiers": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_glass_tank_furnace"
+          }
+        ]
+      }
+    }
+  }
+}

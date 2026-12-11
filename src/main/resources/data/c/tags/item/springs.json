@@ -14,6 +14,8 @@
     "#c:springs/nichrome",
     "#c:springs/invar",
     "#c:springs/constantan",
-    "#c:springs/titanium_carbide"
+    "#c:springs/titanium_carbide",
+    "#c:springs/ductile_iron",
+    "#c:springs/gunmetal"
   ]
 }

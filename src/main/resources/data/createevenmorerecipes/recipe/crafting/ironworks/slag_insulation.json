@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:slag_sand"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:slag_insulation",
+    "count": 2
+  }
+}

@@ -21,6 +21,8 @@
     "#c:plates/invar",
     "#c:plates/constantan",
     "#c:plates/titanium_carbide",
-    "#c:plates/fiberglass"
+    "#c:plates/fiberglass",
+    "#c:plates/ductile_iron",
+    "#c:plates/gunmetal"
   ]
 }

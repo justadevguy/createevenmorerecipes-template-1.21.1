@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,positive=false": {
+      "model": "createevenmorerecipes:block/routed_mold_row_lane"
+    },
+    "axis=x,positive=true": {
+      "model": "createevenmorerecipes:block/routed_mold_row_lane"
+    },
+    "axis=z,positive=false": {
+      "model": "createevenmorerecipes:block/routed_mold_row_lane",
+      "y": 90
+    },
+    "axis=z,positive=true": {
+      "model": "createevenmorerecipes:block/routed_mold_row_lane",
+      "y": 90
+    }
+  }
+}

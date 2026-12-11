@@ -15,6 +15,8 @@
     "#c:wires/nichrome",
     "#c:wires/invar",
     "#c:wires/constantan",
-    "#c:wires/titanium_carbide"
+    "#c:wires/titanium_carbide",
+    "#c:wires/ductile_iron",
+    "#c:wires/gunmetal"
   ]
 }

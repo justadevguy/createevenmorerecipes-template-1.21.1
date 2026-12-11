@@ -29,6 +29,8 @@ METALS = [
     "invar",
     "constantan",
     "titanium_carbide",
+    "ductile_iron",
+    "gunmetal",
 ]
 
 
@@ -260,6 +262,16 @@ def generate_alloy_production():
             {"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"},
             gated("ingots", "steel"), {"tag": "c:gems/quartz"},
         ], [], "superheated", 180, [result("constantan_ingot", 3)]),
+        # Iron Works: 3 Cast Iron + 1 Copper -> 3 (never more ingots than go in)
+        ("ductile_iron_ingot", [
+            gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "cast_iron"),
+            {"tag": "c:ingots/copper"},
+        ], [], "superheated", 180, [result("ductile_iron_ingot", 3)]),
+        # Iron Works: 3 Bronze + 1 Zinc -> 4
+        ("gunmetal_ingot", [
+            gated("ingots", "bronze"), gated("ingots", "bronze"), gated("ingots", "bronze"),
+            {"tag": "c:ingots/zinc"},
+        ], [], "heated", 140, [result("gunmetal_ingot", 4)]),
     ]
     for name, ings, fluids, heat, time, res in alloying:
         data = {

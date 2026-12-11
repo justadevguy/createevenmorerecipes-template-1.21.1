@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/ductile_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:ductile_iron_ingot",
+    "count": 9
+  }
+}
