@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:plastic_sheet"
+    },
+    {
+      "item": "createevenmorerecipes:nylon_bushing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:membrane"
+  }
+}

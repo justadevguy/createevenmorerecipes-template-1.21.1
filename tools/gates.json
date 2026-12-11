@@ -51,6 +51,8 @@
       "^compressed_(coolant_jacket|cutting_fluid_nozzle|oxygen_lance)$",
       "^(compressed_|parallel_|routed_)?(brewing_kettle|juice_press)$",
       "^carbonator$",
+      "^(compressed_|parallel_|routed_)?sewage_digester$",
+      "^(compressed_)?reverse_osmosis_unit$",
       "^(compressed_|parallel_|routed_)?injection_molder$",
       "^fiberglass_layup_table$",
       "^foam_sprayer$",

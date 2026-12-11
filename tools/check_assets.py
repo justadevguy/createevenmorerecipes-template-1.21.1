@@ -58,6 +58,8 @@ LANES = (
     "routed_chemical_reactor_lane",
     "routed_electrolyzer_lane",
     "parallel_brewing_kettle_lane",
+    "parallel_sewage_digester_lane",
+    "routed_sewage_digester_lane",
     "routed_brewing_kettle_lane",
     "parallel_pharmacy_reactor_lane",
     "routed_pharmacy_reactor_lane",

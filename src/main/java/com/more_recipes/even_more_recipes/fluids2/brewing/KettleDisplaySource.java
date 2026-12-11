@@ -41,6 +41,8 @@ public class KettleDisplaySource extends DisplaySource {
                     lines.add(tank("input", tank.getFluid()));
             if (!kettle.output.isEmpty())
                 lines.add(tank("output", kettle.output.getFluid()));
+            if (kettle.output2 != null && !kettle.output2.isEmpty())
+                lines.add(tank("output", kettle.output2.getFluid()));
         }
         return lines;
     }
@@ -50,7 +52,7 @@ public class KettleDisplaySource extends DisplaySource {
             case RUNNING -> Component.translatable(KEY + "running", kettle.progressPercent());
             case STALLED -> Component.translatable(KEY + "stalled");
             case TOO_SLOW -> Component.translatable(KEY + "too_slow", KettleBlockEntity.MIN_RPM);
-            case TOO_WARM -> Component.translatable("createevenmorerecipes.nitrator.too_warm");
+            case TOO_WARM -> kettle.conditionText().copy();
             case NEEDS_HEAT -> Component.translatable(KEY + "needs_heat");
             case IDLE -> Component.translatable(KEY + "idle");
         };

@@ -93,6 +93,8 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     private final boolean compressed;
     public final FluidTank[] inputs = new FluidTank[inputTankCount()];
     public final FluidTank output;
+    /** The second output tank (X4: the Sewage Digester's Digestate, Reverse Osmosis' Brine); null unless {@link #outputTankCount()} is 2. */
+    public final @Nullable FluidTank output2;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
     private final IFluidHandler fluidHandler = new KettleFluids();
@@ -124,6 +126,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         for (int i = 0; i < inputs.length; i++)
             inputs[i] = tank(capacity, true);
         output = tank(capacity, false);
+        output2 = outputTankCount() > 1 ? tank(capacity, false) : null;
         inputInv = new ItemStackHandler(inputSlots) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
@@ -270,9 +273,23 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         return INPUT_TANKS;
     }
 
+    /** Number of output fluid tanks, 1 or 2 (called from the constructor: return a constant). */
+    protected int outputTankCount() {
+        return 1;
+    }
+
     /** An extra condition a subclass can put on running a recipe (the Nitrator's cold plate); false shows "Too warm". */
     protected boolean conditionOk(BrewingRecipe recipe) {
         return true;
+    }
+
+    /** The lang key shown while {@link #conditionOk} is false (X4: the Algae Bioreactor says "Needs light"). */
+    protected String conditionKey() {
+        return "createevenmorerecipes.nitrator.too_warm";
+    }
+
+    public Component conditionText() {
+        return Component.translatable(conditionKey());
     }
 
     /** Length of a recipe that gives no {@code processing_time}. */
@@ -532,13 +549,17 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
     // ---- Running ------------------------------------------------------------------------------------------------
 
     private boolean fluidFits(List<FluidStack> results) {
-        if (results.isEmpty())
-            return true;
-        FluidStack result = results.get(0);
-        if (output.isEmpty())
-            return result.getAmount() <= output.getCapacity();
-        return FluidStack.isSameFluidSameComponents(output.getFluid(), result)
-            && output.getFluidAmount() + result.getAmount() <= output.getCapacity();
+        for (int i = 0; i < results.size(); i++) {
+            FluidTank tank = i == 0 ? output : output2;
+            if (tank == null)
+                return false;
+            FluidStack result = results.get(i);
+            if (tank.isEmpty() ? result.getAmount() > tank.getCapacity()
+                : !FluidStack.isSameFluidSameComponents(tank.getFluid(), result)
+                    || tank.getFluidAmount() + result.getAmount() > tank.getCapacity())
+                return false;
+        }
+        return true;
     }
 
     /** Runs the recipe once if the inputs are there and all results fit; false if the output has no room. */
@@ -549,8 +570,9 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         if (!fluidFits(recipe.getFluidResults()) || !ProcessingOutputs.itemsFit(outputInv, items))
             return false;
         consume(recipe);
-        for (FluidStack result : recipe.getFluidResults())
-            output.fill(result.copy(), IFluidHandler.FluidAction.EXECUTE);
+        List<FluidStack> fluids = recipe.getFluidResults();
+        for (int i = 0; i < fluids.size(); i++)
+            (i == 0 ? output : output2).fill(fluids.get(i).copy(), IFluidHandler.FluidAction.EXECUTE);
         for (ItemStack stack : items)
             ItemHandlerHelper.insertItemStacked(outputInv, stack, false);
         dirty = true;
@@ -597,6 +619,8 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         for (int i = 0; i < inputs.length; i++)
             compound.put("Input" + i, inputs[i].writeToNBT(registries, new CompoundTag()));
         compound.put("Output", output.writeToNBT(registries, new CompoundTag()));
+        if (output2 != null)
+            compound.put("Output2", output2.writeToNBT(registries, new CompoundTag()));
         compound.put("InputItems", inputInv.serializeNBT(registries));
         compound.put("Items", outputInv.serializeNBT(registries));
         super.write(compound, registries, clientPacket);
@@ -617,6 +641,8 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         for (int i = 0; i < inputs.length; i++)
             inputs[i].readFromNBT(registries, compound.getCompound("Input" + i));
         output.readFromNBT(registries, compound.getCompound("Output"));
+        if (output2 != null)
+            output2.readFromNBT(registries, compound.getCompound("Output2"));
         inputInv.deserializeNBT(registries, compound.getCompound("InputItems"));
         outputInv.deserializeNBT(registries, compound.getCompound("Items"));
         recheck = true;
@@ -635,7 +661,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
         if (needsRotation() && workSpeed() < MIN_RPM)
             tooltip.add(line(Component.translatable("createevenmorerecipes.brewing.too_slow", MIN_RPM), ChatFormatting.RED));
         if (active && tooWarm)
-            tooltip.add(line(Component.translatable("createevenmorerecipes.nitrator.too_warm"), ChatFormatting.RED));
+            tooltip.add(line(conditionText(), ChatFormatting.RED));
         if (active && needsHeat)
             tooltip.add(line(Component.translatable("createevenmorerecipes.autoclave.needs_heat"), ChatFormatting.RED));
         if (state() == State.RUNNING) {
@@ -657,11 +683,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
 
-    /** Three tanks: [0-1] inputs (fill only), [2] the output (drain only). */
+    /** Inputs first (fill only), then the output tank(s) (drain only). */
     private class KettleFluids implements IFluidHandler {
 
         private FluidTank tankAt(int index) {
-            return index < inputs.length ? inputs[index] : output;
+            return index < inputs.length ? inputs[index] : index == inputs.length || output2 == null ? output : output2;
         }
 
         /** The input tank this fluid would go to: the one holding it, else an empty one; -1 if none or not a recipe fluid. */
@@ -688,7 +714,7 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
 
         @Override
         public int getTanks() {
-            return inputs.length + 1;
+            return inputs.length + (output2 == null ? 1 : 2);
         }
 
         @Override
@@ -719,6 +745,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
             FluidStack drained = output.drain(resource, action);
             if (!drained.isEmpty())
                 return drained;
+            if (output2 != null) {
+                drained = output2.drain(resource, action);
+                if (!drained.isEmpty())
+                    return drained;
+            }
             FluidTank stuck = stuckInput(resource);
             return stuck == null ? FluidStack.EMPTY : stuck.drain(resource, action);
         }
@@ -728,6 +759,11 @@ public class KettleBlockEntity extends KineticBlockEntity implements CompressedM
             FluidStack drained = output.drain(maxDrain, action);
             if (!drained.isEmpty())
                 return drained;
+            if (output2 != null) {
+                drained = output2.drain(maxDrain, action);
+                if (!drained.isEmpty())
+                    return drained;
+            }
             FluidTank stuck = stuckInput(FluidStack.EMPTY);
             return stuck == null ? FluidStack.EMPTY : stuck.drain(maxDrain, action);
         }
