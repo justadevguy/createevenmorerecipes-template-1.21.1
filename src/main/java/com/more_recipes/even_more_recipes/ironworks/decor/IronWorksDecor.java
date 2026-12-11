@@ -33,14 +33,6 @@ public final class IronWorksDecor {
             .requiresCorrectToolForDrops();
     }
 
-    public static final DeferredBlock<FenceBlock> CAST_IRON_FENCE =
-        CreateEvenMoreRecipes.BLOCKS.register("cast_iron_fence",
-            () -> new FenceBlock(metalProps().noOcclusion()));
-
-    public static final DeferredItem<BlockItem> CAST_IRON_FENCE_ITEM =
-        CreateEvenMoreRecipes.ITEMS.register("cast_iron_fence",
-            () -> new BlockItem(CAST_IRON_FENCE.get(), new Item.Properties()));
-
     public static final DeferredBlock<CastIronLamppostBlock> CAST_IRON_LAMPPOST =
         CreateEvenMoreRecipes.BLOCKS.register("cast_iron_lamppost",
             () -> new CastIronLamppostBlock(metalProps().noOcclusion().lightLevel(s -> 14)));
@@ -110,25 +102,11 @@ public final class IronWorksDecor {
     }
 
     public static void commonSetup() {
-        for (DeferredItem<BlockItem> item : List.of(
-            CAST_IRON_FENCE_ITEM,
-            CAST_IRON_LAMPPOST_ITEM,
-            CAST_IRON_FIRE_ESCAPE_ITEM,
-            ENAMELLED_CAST_IRON_BLOCK_ITEM,
-            ENAMELLED_CAST_IRON_BLOCK_RED_ITEM,
-            ENAMELLED_CAST_IRON_BLOCK_BLUE_ITEM,
-            ENAMELLED_CAST_IRON_BLOCK_GREEN_ITEM,
-            NAPALM_SPRAYER_ITEM,
-            ACID_SPILL_TRAP_ITEM
-        )) {
-            TooltipModifier.REGISTRY.register(item.get(),
-                new ItemDescription.Modifier(item.get(), Palette.STANDARD_CREATE));
-        }
+        // Tooltips: the blanket loop in CreateEvenMoreRecipes.commonSetup covers every item of its ITEMS register.
     }
 
     public static List<ItemStack> tabItems() {
         return List.of(
-            new ItemStack(CAST_IRON_FENCE_ITEM.get()),
             new ItemStack(CAST_IRON_LAMPPOST_ITEM.get()),
             new ItemStack(CAST_IRON_FIRE_ESCAPE_ITEM.get()),
             new ItemStack(ENAMELLED_CAST_IRON_BLOCK_ITEM.get()),

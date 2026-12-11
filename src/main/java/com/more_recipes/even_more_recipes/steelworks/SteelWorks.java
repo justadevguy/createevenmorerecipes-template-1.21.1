@@ -59,7 +59,6 @@ public final class SteelWorks {
     // S4: Tier Gaps & Logistics
     public static final DeferredBlock<Block> COMPRESSED_STEAM_CRACKER = machine("compressed_steam_cracker");
     public static final DeferredBlock<Block> COMPRESSED_HYDROTREATER = machine("compressed_hydrotreater");
-    public static final DeferredBlock<Block> COMPRESSED_GAS_TURBINE = machine("compressed_gas_turbine");
     public static final DeferredBlock<Block> COMPRESSED_PRILLING_TOWER = machine("compressed_prilling_tower");
     public static final DeferredBlock<Block> STEEL_PIPE_BRIDGE = machine("steel_pipe_bridge");
     public static final DeferredBlock<Block> BLAST_HATCH = registerBlock("blast_hatch", () -> new BlastHatchBlock(steelProps(8.0f, 12.0f)));
@@ -77,7 +76,6 @@ public final class SteelWorks {
     public static final DeferredBlock<Block> CRYO_FREEZER_TRAP = machine("cryo_freezer_trap");
     public static final DeferredBlock<Block> STEEL_SPIKE_PIT = registerBlock("steel_spike_pit", () -> new SteelSpikePitBlock(steelProps(5.0f, 8.0f)));
     public static final DeferredBlock<Block> STEEL_GIRDER = registerBlock("steel_girder", () -> new Block(steelProps(5.0f, 8.0f).noOcclusion()));
-    public static final DeferredBlock<Block> STEEL_CATWALK = registerBlock("steel_catwalk", () -> new Block(steelProps(4.0f, 6.0f).noOcclusion()));
     public static final DeferredBlock<Block> STEEL_SCAFFOLD = registerBlock("steel_scaffold", () -> new Block(steelProps(4.0f, 6.0f).noOcclusion()));
     public static final DeferredBlock<Block> CORRUGATED_STEEL_PANEL = registerBlock("corrugated_steel_panel", () -> new Block(steelProps(5.0f, 8.0f)));
     public static final DeferredBlock<Block> ENAMELLED_STEEL_BLOCK = registerBlock("enamelled_steel_block", () -> new Block(steelProps(5.0f, 8.0f)));
@@ -94,7 +92,7 @@ public final class SteelWorks {
                         HYDRAULIC_PRESS.get(), HYDRAULIC_LIFT.get(), FIRE_SUPPRESSION_SPRINKLER.get(),
                         FOAM_CANNON.get(), FRACTIONATING_TRAY.get(),
                         COMPRESSED_STEAM_CRACKER.get(), COMPRESSED_HYDROTREATER.get(),
-                        COMPRESSED_GAS_TURBINE.get(), COMPRESSED_PRILLING_TOWER.get(),
+                        COMPRESSED_PRILLING_TOWER.get(),
                         STEEL_PIPE_BRIDGE.get(), STEEL_WINCH.get(), ELECTROPLATING_BATH.get(),
                         HOT_ROLLING_LINE.get(), SMART_BOILER_CONTROLLER.get(),
                         ARC_WELDER.get(), CHLORINE_GAS_TRAP.get(), CRYO_FREEZER_TRAP.get()

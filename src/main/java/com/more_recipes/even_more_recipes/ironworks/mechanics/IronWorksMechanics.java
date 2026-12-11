@@ -27,8 +27,6 @@ public final class IronWorksMechanics {
     }
 
     public static void commonSetup() {
-        TooltipModifier.REGISTRY.register(CAST_IRON_WELDER.get(),
-            new ItemDescription.Modifier(CAST_IRON_WELDER.get(), Palette.STANDARD_CREATE));
     }
 
     public static List<ItemStack> tabItems() {

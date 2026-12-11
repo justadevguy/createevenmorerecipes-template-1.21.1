@@ -26,20 +26,20 @@ public final class RollingMills {
     public static final MachineLayout COMPRESSED_LAYOUT = LAYOUT.compressed();
 
     public static final Machine<RollingMillBlock, RollingMillBlockEntity> ROLLING_MILL =
-        WorkshopMachines.register("rolling_mill",
+        WorkshopMachines.register("ingot_rolling_mill",
             props -> new RollingMillBlock(props, false, () -> RollingMills.ROLLING_MILL.type().get()),
             (type, pos, state) -> new RollingMillBlockEntity(type, pos, state, false),
             WorkshopMachines.properties(MapColor.COLOR_GRAY));
 
     public static final Machine<RollingMillBlock, RollingMillBlockEntity> COMPRESSED_ROLLING_MILL =
-        WorkshopMachines.register("compressed_rolling_mill",
+        WorkshopMachines.register("compressed_ingot_rolling_mill",
             props -> new RollingMillBlock(props, true, () -> RollingMills.COMPRESSED_ROLLING_MILL.type().get()),
             (type, pos, state) -> new RollingMillBlockEntity(type, pos, state, true),
             WorkshopMachines.properties(MapColor.COLOR_BLACK));
 
     static {
-        WorkshopMachines.armPoint("rolling_mill", ROLLING_MILL.block());
-        WorkshopMachines.armPoint("compressed_rolling_mill", COMPRESSED_ROLLING_MILL.block());
+        WorkshopMachines.armPoint("ingot_rolling_mill", ROLLING_MILL.block());
+        WorkshopMachines.armPoint("compressed_ingot_rolling_mill", COMPRESSED_ROLLING_MILL.block());
     }
 
     private RollingMills() {}

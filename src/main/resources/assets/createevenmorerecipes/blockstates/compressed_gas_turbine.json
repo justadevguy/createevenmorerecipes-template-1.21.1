@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "createevenmorerecipes:block/compressed_gas_turbine"
+    "facing=north,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine"
     },
-    "facing=east": {
-      "model": "createevenmorerecipes:block/compressed_gas_turbine",
+    "facing=north,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine_lit"
+    },
+    "facing=east,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine",
       "y": 90
     },
-    "facing=south": {
-      "model": "createevenmorerecipes:block/compressed_gas_turbine",
+    "facing=east,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine_lit",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine",
       "y": 180
     },
-    "facing=west": {
-      "model": "createevenmorerecipes:block/compressed_gas_turbine",
+    "facing=south,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine_lit",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "createevenmorerecipes:block/fluid_expansion/uses/compressed_gas_turbine_lit",
       "y": 270
     }
   }

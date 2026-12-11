@@ -75,10 +75,6 @@ public final class IronWorksTiers {
     public static void commonSetup() {
         BlockStressValues.IMPACTS.register(COMPRESSED_CONCRETE_MIXER.get(),
             () -> CompressedConcreteMixerBlockEntity.STRESS_IMPACT);
-        TooltipModifier.REGISTRY.register(COMPRESSED_GLASS_TANK_FURNACE_ITEM.get(),
-            new ItemDescription.Modifier(COMPRESSED_GLASS_TANK_FURNACE_ITEM.get(), Palette.STANDARD_CREATE));
-        TooltipModifier.REGISTRY.register(COMPRESSED_CONCRETE_MIXER_ITEM.get(),
-            new ItemDescription.Modifier(COMPRESSED_CONCRETE_MIXER_ITEM.get(), Palette.STANDARD_CREATE));
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

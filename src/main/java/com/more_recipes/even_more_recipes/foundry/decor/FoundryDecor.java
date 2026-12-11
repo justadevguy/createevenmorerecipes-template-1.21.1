@@ -57,8 +57,8 @@ public final class FoundryDecor {
     public static final DeferredBlock<TrapDoorBlock> CAST_IRON_MANHOLE_COVER = CreateEvenMoreRecipes.BLOCKS.registerBlock(
         "cast_iron_manhole_cover", props -> new TrapDoorBlock(CAST_IRON_SET, props),
         metal().noOcclusion().isValidSpawn((state, level, pos, type) -> false));
-    public static final DeferredBlock<CastIronRadiatorBlock> CAST_IRON_RADIATOR = CreateEvenMoreRecipes.BLOCKS.registerBlock(
-        "cast_iron_radiator", CastIronRadiatorBlock::new, metal().noOcclusion());
+    public static final DeferredBlock<CastIronRadiatorBlock> CAST_IRON_WALL_RADIATOR = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "cast_iron_wall_radiator", CastIronRadiatorBlock::new, metal().noOcclusion());
     public static final DeferredBlock<Block> SLAG_WOOL = CreateEvenMoreRecipes.BLOCKS.registerSimpleBlock(
         "slag_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_GRAY).strength(0.8f));
 
@@ -66,7 +66,7 @@ public final class FoundryDecor {
     public static final DeferredItem<BlockItem> CAST_IRON_FENCE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CAST_IRON_FENCE);
     public static final DeferredItem<BlockItem> CAST_IRON_LAMP_POST_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CAST_IRON_LAMP_POST);
     public static final DeferredItem<BlockItem> CAST_IRON_MANHOLE_COVER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CAST_IRON_MANHOLE_COVER);
-    public static final DeferredItem<BlockItem> CAST_IRON_RADIATOR_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CAST_IRON_RADIATOR);
+    public static final DeferredItem<BlockItem> CAST_IRON_WALL_RADIATOR_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CAST_IRON_WALL_RADIATOR);
     public static final DeferredItem<BlockItem> SLAG_WOOL_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SLAG_WOOL);
 
     public static final DeferredItem<CastIronSkilletItem> CAST_IRON_SKILLET = CreateEvenMoreRecipes.ITEMS.registerItem(
@@ -103,7 +103,7 @@ public final class FoundryDecor {
         items.add(CAST_IRON_FENCE_ITEM.toStack());
         items.add(CAST_IRON_LAMP_POST_ITEM.toStack());
         items.add(CAST_IRON_MANHOLE_COVER_ITEM.toStack());
-        items.add(CAST_IRON_RADIATOR_ITEM.toStack());
+        items.add(CAST_IRON_WALL_RADIATOR_ITEM.toStack());
         items.add(SLAG_WOOL_ITEM.toStack());
         items.add(CAST_IRON_SKILLET.toStack());
         return items;

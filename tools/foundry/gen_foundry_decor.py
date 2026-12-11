@@ -6,7 +6,7 @@ Usage (from the repo root, needs Pillow):
     python3 tools/foundry/gen_foundry_decor.py [path/to/minecraft_client.jar]
 
 Blocks (all drop themselves): cast_iron_bars, cast_iron_fence, cast_iron_lamp_post, cast_iron_manhole_cover,
-cast_iron_radiator, slag_wool. Item: cast_iron_skillet.
+cast_iron_wall_radiator, slag_wool. Item: cast_iron_skillet.
 
 Textures (graphite ramp #1E1F22 > #3B3D42 > #55585E > #7A7E86 from gen_material_textures.py):
   block/cast_iron_bars          two 2 px bars on transparency (columns 7-8, which is all the vanilla models show)
@@ -14,7 +14,7 @@ Textures (graphite ramp #1E1F22 > #3B3D42 > #55585E > #7A7E86 from gen_material_
   block/cast_iron_lamp_post     shaft and base plate, banded
   block/cast_iron_lamp_post_lamp warm yellow glowing lamp panes
   block/cast_iron_manhole_cover a round cover with a ring groove and cross ribs
-  block/cast_iron_radiator      vertical fins
+  block/cast_iron_wall_radiator      vertical fins
   block/slag_wool               vanilla white wool's luminance on the slag ramp #5A524C > #9A9088
   item/cast_iron_skillet        a pan with its handle to the lower left
 
@@ -288,16 +288,16 @@ def radiator_models():
     for x in (1, 4, 7, 10, 13):
         elements.append({"from": [x, 3, 9], "to": [x + 2, 13, 14],
                          "faces": {f: {"texture": t} for f in ("up", "down", "north", "south", "west", "east")}})
-    write_json("models/block/cast_iron_radiator.json", {
+    write_json("models/block/cast_iron_wall_radiator.json", {
         "render_type": "minecraft:cutout",
-        "textures": {"particle": tex("cast_iron_radiator"), "texture": tex("cast_iron_radiator")},
+        "textures": {"particle": tex("cast_iron_wall_radiator"), "texture": tex("cast_iron_wall_radiator")},
         "elements": elements,
     })
-    write_json("blockstates/cast_iron_radiator.json", {"variants": {
-        "facing=%s" % f: ({"model": "%s:block/cast_iron_radiator" % MOD} | ({"y": y} if y else {}))
+    write_json("blockstates/cast_iron_wall_radiator.json", {"variants": {
+        "facing=%s" % f: ({"model": "%s:block/cast_iron_wall_radiator" % MOD} | ({"y": y} if y else {}))
         for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
-    write_json("models/item/cast_iron_radiator.json", {
-        "parent": "%s:block/cast_iron_radiator" % MOD,
+    write_json("models/item/cast_iron_wall_radiator.json", {
+        "parent": "%s:block/cast_iron_wall_radiator" % MOD,
         "display": {
             "gui": {"rotation": [30, 45, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]},
             "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
@@ -396,7 +396,7 @@ def main():
     save_tex(lamp_post(), "block/cast_iron_lamp_post.png")
     save_tex(lamp(), "block/cast_iron_lamp_post_lamp.png")
     save_tex(manhole(), "block/cast_iron_manhole_cover.png")
-    save_tex(radiator(), "block/cast_iron_radiator.png")
+    save_tex(radiator(), "block/cast_iron_wall_radiator.png")
     save_tex(slag_wool(wool), "block/slag_wool.png")
     save_tex(skillet(), "item/cast_iron_skillet.png")
 
@@ -409,7 +409,7 @@ def main():
     write_json("models/item/cast_iron_skillet.json", {
         "parent": "minecraft:item/handheld", "textures": {"layer0": "%s:item/cast_iron_skillet" % MOD}})
     for block_id in ("cast_iron_bars", "cast_iron_fence", "cast_iron_lamp_post", "cast_iron_manhole_cover",
-                     "cast_iron_radiator", "slag_wool"):
+                     "cast_iron_wall_radiator", "slag_wool"):
         write_json("data/loot_table/blocks/%s.json" % block_id, loot(block_id))
 
 

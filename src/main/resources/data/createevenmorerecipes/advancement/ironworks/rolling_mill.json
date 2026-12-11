@@ -2,7 +2,7 @@
   "parent": "createevenmorerecipes:ironworks/root",
   "display": {
     "icon": {
-      "id": "createevenmorerecipes:rolling_mill"
+      "id": "createevenmorerecipes:ingot_rolling_mill"
     },
     "title": {
       "translate": "advancement.createevenmorerecipes.ironworks.rolling_mill.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "createevenmorerecipes:rolling_mill"
+            "items": "createevenmorerecipes:ingot_rolling_mill"
           }
         ]
       }

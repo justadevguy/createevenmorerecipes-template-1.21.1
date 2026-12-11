@@ -110,15 +110,6 @@ def main() -> None:
         },
         "result": {"id": "createevenmorerecipes:cast_iron_welder", "count": 1}
     })
-    write_json(DATA / "recipe" / "crafting" / "cast_iron_fence.json", {
-        "type": "minecraft:crafting_shaped",
-        "pattern": ["PIP", "PIP"],
-        "key": {
-            "P": {"tag": "createevenmorerecipes:gated/plates/cast_iron"},
-            "I": {"tag": "createevenmorerecipes:gated/ingots/cast_iron"},
-        },
-        "result": {"id": "createevenmorerecipes:cast_iron_fence", "count": 4}
-    })
     write_json(DATA / "recipe" / "crafting" / "cast_iron_lamppost.json", {
         "type": "minecraft:crafting_shaped",
         "pattern": [" G ", " P ", " P "],
@@ -196,7 +187,7 @@ def main() -> None:
     children = [
         ("cupola", "root", "createevenmorerecipes:cupola_furnace"),
         ("ladle", "root", "createevenmorerecipes:ladle"),
-        ("rolling_mill", "root", "createevenmorerecipes:rolling_mill"),
+        ("rolling_mill", "root", "createevenmorerecipes:ingot_rolling_mill"),
         ("trip_hammer", "rolling_mill", "createevenmorerecipes:cast_iron_trip_hammer"),
         ("radiator", "root", "createevenmorerecipes:cast_iron_radiator"),
         ("pressure_boiler", "radiator", "createevenmorerecipes:pressure_cooker_boiler"),
@@ -223,13 +214,7 @@ def main() -> None:
             }
         })
 
-    # 5b. Ponder structures
-    ponder_src = next((ASSETS / "ponder").rglob("*.nbt"), None)
-    if ponder_src is not None:
-        for scene_name in ("compressed_furnace", "napalm_sprayer"):
-            dst = ASSETS / "ponder" / "ironworks" / f"{scene_name}.nbt"
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(ponder_src.read_bytes())
+    # 5b. Ponder structures: tools/ponder/ironworks_steelworks.py
 
     # 6. Lang (contiguous block at end of en_us.json)
     lang_path = ASSETS / "lang" / "en_us.json"
@@ -242,7 +227,6 @@ def main() -> None:
         "item.createevenmorerecipes.cast_iron_welder": "Cast Iron Welder",
         "item.createevenmorerecipes.cast_iron_welder.tooltip.summary": "Repairs fatigued or cracked Cast Iron machines on right-click.",
         "item.createevenmorerecipes.cast_iron_welder.repaired": "Cast Iron machine repaired.",
-        "block.createevenmorerecipes.cast_iron_fence": "Cast Iron Fence",
         "block.createevenmorerecipes.cast_iron_lamppost": "Cast Iron Lamppost",
         "block.createevenmorerecipes.cast_iron_fire_escape": "Cast Iron Fire Escape",
         "block.createevenmorerecipes.enamelled_cast_iron_block": "Enamelled Cast Iron Block",
@@ -265,7 +249,7 @@ def main() -> None:
         "advancement.createevenmorerecipes.ironworks.ladle.title": "Molten Pour",
         "advancement.createevenmorerecipes.ironworks.ladle.desc": "Craft a Ladle to carry molten metal.",
         "advancement.createevenmorerecipes.ironworks.rolling_mill.title": "Rolling Stock",
-        "advancement.createevenmorerecipes.ironworks.rolling_mill.desc": "Craft a Rolling Mill for plates and rods.",
+        "advancement.createevenmorerecipes.ironworks.rolling_mill.desc": "Craft an Ingot Rolling Mill for sheets.",
         "advancement.createevenmorerecipes.ironworks.trip_hammer.title": "Heavy Forging",
         "advancement.createevenmorerecipes.ironworks.trip_hammer.desc": "Craft a Cast Iron Trip Hammer.",
         "advancement.createevenmorerecipes.ironworks.radiator.title": "Thermal Bus",
@@ -280,7 +264,6 @@ def main() -> None:
         "advancement.createevenmorerecipes.ironworks.traps.desc": "Craft a Napalm Sprayer.",
     }
     for k, v in new_keys.items():
-        lang.pop(k, None)
         lang[k] = v
     lang_path.write_text(json.dumps(lang, indent=2) + "\n", encoding="utf-8")
     print(f"Generated IronWorksC assets, {len(new_keys)} lang keys, 10 advancements.")

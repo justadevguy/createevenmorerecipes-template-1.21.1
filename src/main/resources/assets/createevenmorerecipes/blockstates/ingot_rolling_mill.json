@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/ingot_rolling_mill"
+    }
+  }
+}

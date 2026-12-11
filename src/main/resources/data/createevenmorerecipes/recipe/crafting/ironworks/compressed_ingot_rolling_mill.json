@@ -7,14 +7,14 @@
   ],
   "key": {
     "R": {
-      "item": "createevenmorerecipes:rolling_mill"
+      "item": "createevenmorerecipes:ingot_rolling_mill"
     },
     "C": {
       "item": "create:sturdy_sheet"
     }
   },
   "result": {
-    "id": "createevenmorerecipes:compressed_rolling_mill",
+    "id": "createevenmorerecipes:compressed_ingot_rolling_mill",
     "count": 1
   }
 }

@@ -31,7 +31,6 @@ ENTRIES = [
     # S4: Tier Gaps & Logistics
     ("compressed_steam_cracker", "Compressed Steam Cracker", (0x50, 0x58, 0x64), (0xE0, 0x80, 0x30), False, True, "High-throughput compressed steam cracker."),
     ("compressed_hydrotreater", "Compressed Hydrotreater", (0x50, 0x58, 0x64), (0x40, 0xA0, 0xD8), False, True, "High-throughput compressed hydrotreater."),
-    ("compressed_gas_turbine", "Compressed Gas Turbine", (0x50, 0x58, 0x64), (0xD8, 0xB0, 0x40), False, True, "High-throughput compressed gas turbine."),
     ("compressed_prilling_tower", "Compressed Prilling Tower", (0x50, 0x58, 0x64), (0xB0, 0xD8, 0xA0), False, True, "High-throughput compressed prilling tower."),
     ("steel_pipe_bridge", "Steel Pipe Bridge", (0x78, 0x82, 0x8E), (0xA8, 0xB4, 0xC0), False, True, "Long-span corrosion-proof steel fluid pipe."),
     ("blast_hatch", "Blast Hatch", (0x58, 0x60, 0x6C), (0xD8, 0xA8, 0x30), False, False, "Reinforced steel airlock hatch; toggle with right-click or redstone."),
@@ -48,7 +47,6 @@ ENTRIES = [
     ("cryo_freezer_trap", "Cryo Freezer Trap", (0x64, 0x70, 0x7C), (0x70, 0xD8, 0xF8), False, True, "Redstone-triggered cryogenic freezing trap."),
     ("steel_spike_pit", "Steel Spike Pit", (0x58, 0x60, 0x6C), (0xC0, 0xC8, 0xD0), False, False, "Damages entities that step onto the spikes."),
     ("steel_girder", "Steel Girder", (0x6C, 0x74, 0x80), (0x8C, 0x94, 0xA0), False, False, "Structural steel I-beam girder."),
-    ("steel_catwalk", "Steel Catwalk", (0x68, 0x70, 0x7C), (0x98, 0xA0, 0xAC), False, False, "Industrial grated steel walkway."),
     ("steel_scaffold", "Steel Scaffold", (0x70, 0x78, 0x84), (0xA0, 0xA8, 0xB4), False, False, "Lightweight modular steel scaffolding."),
     ("corrugated_steel_panel", "Corrugated Steel Panel", (0x78, 0x80, 0x8C), (0x98, 0xA0, 0xAC), False, False, "Ribbed industrial steel cladding."),
     ("enamelled_steel_block", "Enamelled Steel Block", (0xD8, 0xDE, 0xE4), (0xF0, 0xF4, 0xF8), False, False, "Clean white enamelled steel plating."),

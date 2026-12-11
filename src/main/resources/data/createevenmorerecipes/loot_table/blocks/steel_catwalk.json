@@ -2,7 +2,8 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -15,5 +16,6 @@
         }
       ]
     }
-  ]
+  ],
+  "random_sequence": "createevenmorerecipes:blocks/steel_catwalk"
 }

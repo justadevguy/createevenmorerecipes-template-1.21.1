@@ -15,8 +15,8 @@ BLOCKS = [
     "ladle",
     "parallel_mold_row",
     "routed_mold_row",
-    "rolling_mill",
-    "compressed_rolling_mill",
+    "ingot_rolling_mill",
+    "compressed_ingot_rolling_mill",
 ]
 LANES = [
     "parallel_mold_row_lane",
@@ -30,8 +30,8 @@ COLORS = {
     "routed_mold_row": ((150, 45, 130, 255), (85, 88, 94, 255)),
     "parallel_mold_row_lane": ((130, 40, 40, 255), (75, 78, 84, 255)),
     "routed_mold_row_lane": ((130, 40, 110, 255), (75, 78, 84, 255)),
-    "rolling_mill": ((85, 88, 94, 255), (120, 124, 132, 255)),
-    "compressed_rolling_mill": ((45, 47, 52, 255), (100, 104, 112, 255)),
+    "ingot_rolling_mill": ((85, 88, 94, 255), (120, 124, 132, 255)),
+    "compressed_ingot_rolling_mill": ((45, 47, 52, 255), (100, 104, 112, 255)),
 }
 
 
@@ -137,8 +137,8 @@ def main():
         "block.createevenmorerecipes.routed_mold_row": "Routed Mold Row",
         "block.createevenmorerecipes.parallel_mold_row_lane": "Parallel Mold Row Lane",
         "block.createevenmorerecipes.routed_mold_row_lane": "Routed Mold Row Lane",
-        "block.createevenmorerecipes.rolling_mill": "Rolling Mill",
-        "block.createevenmorerecipes.compressed_rolling_mill": "Compressed Rolling Mill",
+        "block.createevenmorerecipes.ingot_rolling_mill": "Ingot Rolling Mill",
+        "block.createevenmorerecipes.compressed_ingot_rolling_mill": "Compressed Ingot Rolling Mill",
         "createevenmorerecipes.tooltip.cupola_furnace.needs_heat": "Needs %s heat below",
         "createevenmorerecipes.tooltip.cupola_furnace.stalled": "Output tank full",
         "createevenmorerecipes.recipe.cupola_melting": "Cupola Melting",

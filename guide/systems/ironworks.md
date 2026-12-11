@@ -25,7 +25,7 @@ Each needs `gated/<form>/<alloy>.json` tags, written by the Utility Alloys gener
 | I2 Cupola Furnace | Remelts Offcuts / scrap (75%), coke + Air Intake optional boost | `ironworks/cupola/` |
 | I3 Ladle | Item + movable block carrying a fluid (Molten Cast Iron, Slag, Molten Glass); pours into Sand Caster / molds | `ironworks/ladle/` |
 | I4 Mold Row | Parallel and Routed Sand Caster (Coil Winder pattern, `LANES` in `check_assets.py`) | `ironworks/mold/` |
-| I5 Rolling Mill (+ Compressed) | Kinetic, ingot -> plate / rod / rail stock | `ironworks/rolling/` |
+| I5 Ingot Rolling Mill (+ Compressed) | Kinetic, ingot -> plate / rod / rail stock | `ironworks/rolling/` |
 | I6 Trip Hammer | Kinetic forging block, Cast Iron parts | `ironworks/hammer/` |
 | I7 Slag Granulator | Molten Slag + Water -> Slag Sand, insulation blocks | `ironworks/slag/` |
 | I8 Cast Iron Radiator | Heat sink to Heated block, warms Greenhouse / Cellar; Thermal Network hook | `ironworks/radiator/` |
@@ -36,7 +36,7 @@ Each needs `gated/<form>/<alloy>.json` tags, written by the Utility Alloys gener
 | I13 Scrap Yard | Salvage Bench: broken Cast Iron items -> Offcuts | `ironworks/scrap/` |
 | I14 Fluid Depot | Canister / Jerrycan filler | `ironworks/depot/` |
 | I15 Mechanics | Fatigue (cracks when cold / overheated, Cast Iron Welder repairs), Thermal Network heat bus | `ironworks/mechanics/` (mixins by main agent) |
-| I16 Decor and traps | Fences, lampposts, fire escape, Enamelled Cast Iron; Napalm Sprayer, Acid Spill Trap (`traps.md` pattern) | `ironworks/decor/`, `traps/` |
+| I16 Decor and traps | Lampposts, fire escape, Enamelled Cast Iron; Napalm Sprayer, Acid Spill Trap (`traps.md` pattern) | `ironworks/decor/`, `traps/` |
 | I17 Polish | ~8 Ponder scenes, 10 advancements, 4 JEI categories + info pages, Display Sources | `ironworks/ponder/` etc. |
 
 ## Build plan (Hydrogen main, subagents)
@@ -51,14 +51,14 @@ Each needs `gated/<form>/<alloy>.json` tags, written by the Utility Alloys gener
 ## As built
 - **I10 Tier gaps** (`ironworks/tiers/`): `compressed_glass_tank_furnace` (64,000 mB, 2x speed), `compressed_concrete_mixer` (48 SU/RPM, 2x speed).
 - **I15 Mechanics** (`ironworks/mechanics/`): `cast_iron_welder` (durability 64, repairs fatigued/cracked Cast Iron machines on right-click), `ThermalNetwork` (shared heat-bus lookup between adjacent `CastIronRadiatorBlockEntity`, `ThermalStoreBlockEntity`, and `HeatDemander` blocks).
-- **I16 Decor & traps** (`ironworks/decor/`): `cast_iron_fence`, `cast_iron_lamppost` (light 14), `cast_iron_fire_escape`, `enamelled_cast_iron_block` (+ `_red`, `_blue`, `_green`), `napalm_sprayer`, `acid_spill_trap`.
+- **I16 Decor & traps** (`ironworks/decor/`): `cast_iron_lamppost` (light 14), `cast_iron_fire_escape`, `enamelled_cast_iron_block` (+ `_red`, `_blue`, `_green`), `napalm_sprayer`, `acid_spill_trap`.
 - **I17 Polish**: `advancement/ironworks/` (`root.json` + 9 child advancements), `compat/jei/ironworks/IronWorksCJEI.java` (JEI info pages), `ironworks/ponder/IronWorksPonder.java` (Iron Works Ponder tag + 2 scenes), hooked via `IronWorksC.java` / `IronWorksCClient.java`. Generator: `tools/ironworks/gen_c_assets.py`.
 
 ## As built (I2-I5)
-- **I2 Cupola Furnace** (`ironworks/cupola/`: `Cupolas`, `CupolaFurnaceBlock`, `CupolaFurnaceBlockEntity`, `CupolaMeltingRecipe`): 4 input slots, 8000 mB drain-only tank, `cupola_melting` recipe type (`cast_iron_offcuts` -> 108 mB `molten_cast_iron`, 75% of 144 mB ingot, heated, 100 ticks; optional `boostAir` 1.5x speed).
+- **I2 Cupola Furnace** (`ironworks/cupola/`: `Cupolas`, `CupolaFurnaceBlock`, `CupolaFurnaceBlockEntity`, `CupolaMeltingRecipe`): 4 input slots, 8000 mB drain-only tank, `cupola_melting` recipe type (`cast_iron_offcuts` -> 7 mB `molten_cast_iron`, 70% of a 10 mB nugget (an offcut is worth one nugget; the fabrication loop check fails above 10), heated, 100 ticks; optional `boostAir` 1.5x speed).
 - **I3 Ladle** (`ironworks/ladle/`: `Ladles`, `LadleBlock`, `LadleBlockEntity`, `LadleItem`): 2000 mB tank accepting `molten_cast_iron`, `molten_slag`, `molten_glass`.
 - **I4 Mold Row** (`ironworks/mold/`: `MoldRows`, `MoldRowBlock`, `MoldRowLaneBlock`, `MoldRowBlockEntity`): 3-wide `parallel_mold_row` (36 SU/RPM) and `routed_mold_row` (54 SU/RPM) extending `SandCasterBlockEntity`.
-- **I5 Rolling Mill** (`ironworks/rolling/`: `RollingMills`, `RollingMillBlock`, `RollingMillBlockEntity`, `RollingRecipe`): `rolling_mill` (8 SU/RPM) and `compressed_rolling_mill` (64 SU/RPM), `rolling` recipe type (iron/copper/gold/cast iron ingots -> sheets, 100 ticks).
+- **I5 Ingot Rolling Mill** (`ironworks/rolling/`: `RollingMills`, `RollingMillBlock`, `RollingMillBlockEntity`, `RollingRecipe`): `ingot_rolling_mill` (8 SU/RPM; Revolution owns `rolling_mill`) and `compressed_ingot_rolling_mill` (64 SU/RPM), `rolling` recipe type (iron/copper/gold/cast iron ingots -> sheets, 100 ticks).
 ## As built (I6-I9, I12-I14)
 Aggregators: `ironworks/IronWorksB`, `ironworks/client/IronWorksBClient`, `compat/jei/ironworks/IronWorksBJEI`, generator `tools/ironworks/gen_b_assets.py`.
 - **I6 Trip Hammer** (`ironworks/hammer/`): `CastIronTripHammers.CAST_IRON_TRIP_HAMMER` (`cast_iron_trip_hammer`), `WorkshopMachineBlockEntity<HammeringRecipe>` running `createevenmorerecipes:hammering` at 2.0x speed, 8 SU/RPM, min 16 RPM; JEI catalyst on `hammering`.

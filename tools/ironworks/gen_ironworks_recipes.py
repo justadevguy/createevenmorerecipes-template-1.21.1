@@ -72,7 +72,7 @@ def main():
 
     # Rolling Mill
     write_json(
-        RECIPES / "crafting/ironworks/rolling_mill.json",
+        RECIPES / "crafting/ironworks/ingot_rolling_mill.json",
         {
             "type": "minecraft:crafting_shaped",
             "pattern": ["PSP", "F F", "PPP"],
@@ -81,31 +81,31 @@ def main():
                 "F": {"tag": "createevenmorerecipes:gated/flanges/cast_iron"},
                 "S": {"item": "create:shaft"},
             },
-            "result": {"id": "createevenmorerecipes:rolling_mill", "count": 1},
+            "result": {"id": "createevenmorerecipes:ingot_rolling_mill", "count": 1},
         },
     )
 
     # Compressed Rolling Mill
     write_json(
-        RECIPES / "crafting/ironworks/compressed_rolling_mill.json",
+        RECIPES / "crafting/ironworks/compressed_ingot_rolling_mill.json",
         {
             "type": "minecraft:crafting_shaped",
             "pattern": ["RRR", "RCR", "RRR"],
             "key": {
-                "R": {"item": "createevenmorerecipes:rolling_mill"},
+                "R": {"item": "createevenmorerecipes:ingot_rolling_mill"},
                 "C": {"item": "create:sturdy_sheet"},
             },
-            "result": {"id": "createevenmorerecipes:compressed_rolling_mill", "count": 1},
+            "result": {"id": "createevenmorerecipes:compressed_ingot_rolling_mill", "count": 1},
         },
     )
 
-    # Cupola Melting: Cast Iron Offcuts -> 108 mB Molten Cast Iron (75% of 144 mB)
+    # Cupola Melting: Cast Iron Offcuts -> 7 mB Molten Cast Iron (70% of a 10 mB nugget; an offcut is worth one nugget)
     write_json(
         RECIPES / "cupola_melting/cast_iron_offcuts.json",
         {
             "type": "createevenmorerecipes:cupola_melting",
             "ingredients": [{"item": "createevenmorerecipes:cast_iron_offcuts"}],
-            "results": [{"id": "createevenmorerecipes:molten_cast_iron", "amount": 108}],
+            "results": [{"id": "createevenmorerecipes:molten_cast_iron", "amount": 7}],
             "processing_time": 100,
             "heat_requirement": "heated",
         },
