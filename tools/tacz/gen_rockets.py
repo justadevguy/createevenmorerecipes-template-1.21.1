@@ -352,6 +352,7 @@ def launchers(lang: dict) -> None:
             if isinstance(grp, dict):
                 for k in grp:
                     grp[k] = round(grp[k] * sc, 2)
+        gdata["allow_attachment_types"] = ["scope", "muzzle", "grip"]
         if "weight" in l:
             gdata["weight"] = l["weight"]
         write_json(DATA / "data" / "guns" / f"{gid}_data.json", gdata)
@@ -369,11 +370,70 @@ def launchers(lang: dict) -> None:
         })
 
 
+# Stage 4: launcher attachments. The base rpg7/m320 data allows none, so every launcher gets `allow_attachment_types`
+# plus an allow_attachments tag file listing the tags below (namespace-local tag files).
+ATTACHMENTS = [
+    dict(id="rocket_ranging_sight", name="Rocket Ranging Sight", type="scope", base="oem_sight_2", palette="red_alloy",
+         tag="rocket_sights", desc="Ranging reticle for rocket launchers: steadier lead on lobbed and guided rockets.",
+         materials=[(g("plates", "steel"), 1), (g("wires", "red_alloy"), 2), (item("minecraft:glass_pane"), 1)]),
+    dict(id="rocket_blast_shield", name="Rocket Blast Shield", type="muzzle", base="muzzle_brake_pioneer", palette="steel",
+         tag="rocket_muzzles", desc="Vents backblast to the sides, soaking up launcher recoil.",
+         materials=[(g("plates", "steel"), 2), (g("bushings", "bronze"), 2)]),
+    dict(id="backblast_compensator", name="Backblast Compensator", type="muzzle", base="muzzle_compensator_trident", palette="tool_steel",
+         tag="rocket_muzzles", desc="Tool steel compensator that tames launcher kick at the cost of a heavier tube.",
+         materials=[(g("plates", "tool_steel"), 2), (g("rods", "tool_steel"), 1), (g("bolts", "steel"), 2)]),
+    dict(id="launcher_bipod", name="Launcher Bipod", type="grip", base="grip_vertical_ranger", palette="cast_iron",
+         tag="rocket_grips", desc="Folding cast-iron bipod: steadies heavy launchers when braced.",
+         materials=[(g("plates", "cast_iron"), 2), (g("springs", "spring_steel"), 1), (g("bolts", "steel"), 2)]),
+]
+ALLOW_TAGS = ["rocket_sights", "rocket_muzzles", "rocket_grips"]
+
+
+def attachments(lang: dict) -> None:
+    by_tag: dict[str, list[str]] = {}
+    for sort_idx, att in enumerate(ATTACHMENTS, start=1):
+        aid, base = att["id"], att["base"]
+        pal = PALETTES[att["palette"]][0]
+        write_json(DATA / "index" / "attachments" / f"{aid}.json", {
+            "name": f"{MOD}.attachment.{aid}.name",
+            "display": f"{MOD}:{aid}_display",
+            "data": f"{MOD}:{aid}_data",
+            "tooltip": f"{MOD}.attachment.{aid}.desc",
+            "type": att["type"],
+            "sort": 100 + sort_idx,
+        })
+        lang[f"{MOD}.attachment.{aid}.name"] = att["name"]
+        lang[f"{MOD}.attachment.{aid}.desc"] = att["desc"]
+        write_json(DATA / "data" / "attachments" / f"{aid}_data.json",
+                   A.load_tacz_json(f"data/tacz/data/attachments/{base}_data.json"))
+        adisp = A.load_tacz_json(f"assets/tacz/display/attachments/{base}_display.json")
+        for key, sub, strength in (("texture", "uv", 0.55), ("slot", "slot", 0.45)):
+            rel = adisp.get(key, "")
+            if rel.startswith("tacz:"):
+                src = A.TACZ_PACK / "assets" / "tacz" / "textures" / (rel.split(":", 1)[1] + ".png")
+                if src.exists():
+                    A.tint_image(src, ASSETS / "textures" / "attachment" / sub / f"{aid}.png", pal, strength)
+                    adisp[key] = f"{MOD}:attachment/{sub}/{aid}"
+        write_json(ASSETS / "display" / "attachments" / f"{aid}_display.json", adisp)
+        write_json(DATA / "recipe" / "gunsmith" / f"{aid}.json", {
+            "type": "tacz:gun_smith_table_crafting",
+            "materials": [{"item": ing, "count": cnt} for ing, cnt in att["materials"]],
+            "result": {"type": "attachment", "group": att["type"], "id": f"{MOD}:{aid}"},
+        })
+        by_tag.setdefault(att["tag"], []).append(f"{MOD}:{aid}")
+    for tag, ids in by_tag.items():
+        write_json(DATA / "tacz_tags" / "attachments" / f"{tag}.json", ids)
+    for l in LAUNCHERS:
+        write_json(DATA / "tacz_tags" / "attachments" / "allow_attachments" / f"{l['id']}.json",
+                   [f"#{MOD}:{t}" for t in ALLOW_TAGS])
+
+
 def main() -> None:
     lang: dict[str, str] = json.loads(LANG_PATH.read_text())
     parts(lang)
     bomblet(lang)
     launchers(lang)
+    attachments(lang)
     LANG_PATH.write_text(json.dumps(lang, indent=2) + "\n")
 
 

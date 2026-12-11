@@ -10130,5 +10130,13 @@
   "createevenmorerecipes.gun.demolition_launcher.name": "Demolition Launcher",
   "createevenmorerecipes.gun.demolition_launcher.desc": "Fires demolition rockets that blast craters in terrain. One of only two launchers that destroy blocks.",
   "item.createevenmorerecipes.cluster_bomblet": "Cluster Bomblet",
-  "entity.createevenmorerecipes.cluster_bomblet": "Cluster Bomblet"
+  "entity.createevenmorerecipes.cluster_bomblet": "Cluster Bomblet",
+  "createevenmorerecipes.attachment.rocket_ranging_sight.name": "Rocket Ranging Sight",
+  "createevenmorerecipes.attachment.rocket_ranging_sight.desc": "Ranging reticle for rocket launchers: steadier lead on lobbed and guided rockets.",
+  "createevenmorerecipes.attachment.rocket_blast_shield.name": "Rocket Blast Shield",
+  "createevenmorerecipes.attachment.rocket_blast_shield.desc": "Vents backblast to the sides, soaking up launcher recoil.",
+  "createevenmorerecipes.attachment.backblast_compensator.name": "Backblast Compensator",
+  "createevenmorerecipes.attachment.backblast_compensator.desc": "Tool steel compensator that tames launcher kick at the cost of a heavier tube.",
+  "createevenmorerecipes.attachment.launcher_bipod.name": "Launcher Bipod",
+  "createevenmorerecipes.attachment.launcher_bipod.desc": "Folding cast-iron bipod: steadies heavy launchers when braced."
 }

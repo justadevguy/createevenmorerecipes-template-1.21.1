@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.rocket_blast_shield.name",
+  "display": "createevenmorerecipes:rocket_blast_shield_display",
+  "data": "createevenmorerecipes:rocket_blast_shield_data",
+  "tooltip": "createevenmorerecipes.attachment.rocket_blast_shield.desc",
+  "type": "muzzle",
+  "sort": 102
+}

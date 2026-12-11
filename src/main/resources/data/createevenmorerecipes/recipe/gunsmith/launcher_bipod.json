@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/cast_iron"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/springs/spring_steel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/bolts/steel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "grip",
+    "id": "createevenmorerecipes:launcher_bipod"
+  }
+}

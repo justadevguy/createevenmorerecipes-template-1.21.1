@@ -133,5 +133,10 @@
       "knockback": 0.75,
       "prep": 0.1
     }
-  }
+  },
+  "allow_attachment_types": [
+    "scope",
+    "muzzle",
+    "grip"
+  ]
 }

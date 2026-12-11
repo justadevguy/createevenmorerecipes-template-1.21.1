@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.launcher_bipod.name",
+  "display": "createevenmorerecipes:launcher_bipod_display",
+  "data": "createevenmorerecipes:launcher_bipod_data",
+  "tooltip": "createevenmorerecipes.attachment.launcher_bipod.desc",
+  "type": "grip",
+  "sort": 104
+}

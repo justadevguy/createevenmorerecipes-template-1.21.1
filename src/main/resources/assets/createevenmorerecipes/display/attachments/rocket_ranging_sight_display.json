@@ -1,0 +1,14 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/rocket_ranging_sight",
+  "model": "tacz:attachment/oem_sight_2_geo",
+  "texture": "createevenmorerecipes:attachment/uv/rocket_ranging_sight",
+  "sight": true,
+  "fov": 40.0,
+  "zoom": [
+    1.33
+  ],
+  "sounds": {
+    "install": "tacz:attachments/scope_general_c",
+    "uninstall": "tacz:attachments/scope_general_c"
+  }
+}

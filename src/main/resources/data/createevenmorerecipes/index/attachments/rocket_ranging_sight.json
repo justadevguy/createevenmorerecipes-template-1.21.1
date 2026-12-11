@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.rocket_ranging_sight.name",
+  "display": "createevenmorerecipes:rocket_ranging_sight_display",
+  "data": "createevenmorerecipes:rocket_ranging_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.rocket_ranging_sight.desc",
+  "type": "scope",
+  "sort": 101
+}

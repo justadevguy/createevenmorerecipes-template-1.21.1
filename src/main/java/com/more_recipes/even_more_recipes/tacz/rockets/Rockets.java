@@ -79,6 +79,12 @@ public final class Rockets {
     public static final ResourceLocation GUIDED_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "guided_rocket");
     public static final ResourceLocation CLUSTER_ROCKET = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "cluster_rocket");
 
+    public static final List<String> ATTACHMENT_IDS = List.of(
+        "rocket_ranging_sight",
+        "rocket_blast_shield",
+        "backblast_compensator",
+        "launcher_bipod");
+
     private Rockets() {}
 
     public static void register(IEventBus modEventBus) {

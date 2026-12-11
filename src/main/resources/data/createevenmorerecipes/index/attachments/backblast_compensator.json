@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.backblast_compensator.name",
+  "display": "createevenmorerecipes:backblast_compensator_display",
+  "data": "createevenmorerecipes:backblast_compensator_data",
+  "tooltip": "createevenmorerecipes.attachment.backblast_compensator.desc",
+  "type": "muzzle",
+  "sort": 103
+}
