@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.fluids2.brewing.KettleBlockEntity;
 import com.more_recipes.even_more_recipes.fluids2.brewing.client.BrewingClient;
 import com.more_recipes.even_more_recipes.fluids2.digester.Digesting;
+import com.more_recipes.even_more_recipes.fluids2.hydrolyzer.Hydrolysis;
 import com.more_recipes.even_more_recipes.fluids2.osmosis.Osmosis;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -26,6 +27,7 @@ public final class AgroClient {
     private static List<BlockEntityType<? extends KettleBlockEntity>> shaftTypes() {
         List<BlockEntityType<? extends KettleBlockEntity>> types = new ArrayList<>(Digesting.shaftTypes());
         types.addAll(Osmosis.shaftTypes());
+        types.addAll(Hydrolysis.shaftTypes());
         return types;
     }
 

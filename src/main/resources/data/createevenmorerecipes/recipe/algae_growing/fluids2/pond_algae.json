@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:algae_growing",
+  "processing_time": 1200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:carbon_dioxide",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:algae_slurry",
+      "amount": 100
+    }
+  ]
+}

@@ -24,6 +24,11 @@ DIG_SINGLE = ["sewage_digester", "compressed_sewage_digester"]
 # ---- Reverse Osmosis -------------------------------------------------------------------------------------------------
 OSMOSIS = ["reverse_osmosis_unit", "compressed_reverse_osmosis_unit"]
 
+# ---- Algae Bioreactor and Hydrolyzer ---------------------------------------------------------------------------------
+ALGAE = ["algae_bioreactor", "compressed_algae_bioreactor"]
+HYDROLYZER = ["hydrolyzer"]
+BRONZE_SHEET = "%s:block/bronze_sheet_block" % c.MOD
+
 KETTLE = mod("block/fluids2/brewing_kettle")
 CAST_GREEN = [(0.0, (22, 24, 10)), (0.5, (88, 98, 44)), (1.0, (168, 178, 98))]
 CAST_BROWN = [(0.0, (30, 18, 8)), (0.5, (104, 72, 38)), (1.0, (178, 140, 90))]
@@ -39,6 +44,13 @@ def textures():
     save_texture("%s/osmosis_body" % TEXDIR, recolour(steel, c.STEEL_BLUE))
     save_texture("%s/compressed_osmosis_body" % TEXDIR, recolour(steel, c.TEAL))
     save_texture("%s/osmosis_inside" % TEXDIR, recolour(steel, c.DARK))
+
+    bronze = Image.open(c.TEXTURES / "block/infrastructure/bronze_casing.png").convert("RGBA")
+    save_texture("%s/algae_body" % TEXDIR, recolour(bronze, c.GREEN))
+    save_texture("%s/compressed_algae_body" % TEXDIR, recolour(bronze, c.TEAL))
+    save_texture("%s/algae_inside" % TEXDIR, recolour(bronze, c.DARK))
+    save_texture("%s/hydrolyzer_body" % TEXDIR, recolour(bronze, c.RUST))
+    save_texture("%s/hydrolyzer_inside" % TEXDIR, recolour(bronze, c.DARK))
 
     img = c.new_icon()  # Membrane: a pale blue sheet with a faint grid
     c.rect(img, 2, 2, 13, 13, (170, 214, 230))
@@ -71,8 +83,19 @@ def models():
         "body": cobody, "particle": cobody, "inside": oinside, "rim": STEEL_SHEET, "band": STEEL_SHEET}))
 
 
+    ainside = mod("%s/algae_inside" % TEXDIR)
+    for name, tex in (("algae_bioreactor", "algae_body"), ("compressed_algae_bioreactor", "compressed_algae_body")):
+        body = mod("%s/%s" % (TEXDIR, tex))
+        write_model("block/fluids2/" + name, child_model(KETTLE, {
+            "body": body, "particle": body, "inside": ainside, "rim": BRONZE_SHEET, "band": BRONZE_SHEET}))
+    hbody = mod("%s/hydrolyzer_body" % TEXDIR)
+    write_model("block/fluids2/hydrolyzer", child_model(KETTLE, {
+        "body": hbody, "particle": hbody, "inside": mod("%s/hydrolyzer_inside" % TEXDIR), "rim": BRONZE_SHEET,
+        "band": BRONZE_SHEET}))
+
+
 def blockstates():
-    for b in DIG_SINGLE + DIG_MASTERS + OSMOSIS:
+    for b in DIG_SINGLE + DIG_MASTERS + OSMOSIS + ALGAE + HYDROLYZER:
         model = mod("block/fluids2/%s" % b)
         if b in DIG_MASTERS:
             states = {"axis=x": {"model": model}, "axis=z": {"model": model, "y": 90}}
@@ -96,7 +119,17 @@ def crafting():
     steel_gear = c.tag("createevenmorerecipes:gated/gears/steel")
     steel_bolt = c.tag("createevenmorerecipes:gated/bolts/steel")
     pipe = item("create:fluid_pipe")
+    bronze_plates = c.tag("createevenmorerecipes:gated/plates/bronze")
+    bronze_gear = c.tag("createevenmorerecipes:gated/gears/bronze")
+    rivets = item(mod("bronze_rivets"))
     out = {
+        "algae_bioreactor": shaped("algae_bioreactor", ["PTP", "GCG", "PRP"], {
+            "P": bronze_plates, "T": THERMAL, "G": item("minecraft:glass"), "C": item("minecraft:cauldron"), "R": rivets}),
+        "compressed_algae_bioreactor": shaped("compressed_algae_bioreactor", ["GMG", "SXS", "RSR"], {
+            "S": item(mod("bronze_sheet_block")), "X": item(mod("algae_bioreactor")), "M": THERMAL, "G": bronze_gear,
+            "R": rivets}),
+        "hydrolyzer": shaped("hydrolyzer", ["PTP", "XCX", "PWP"], {
+            "P": bronze_plates, "T": THERMAL, "X": pipe, "C": item("minecraft:cauldron"), "W": item("create:whisk")}),
         "sewage_digester": shaped("sewage_digester", ["PTP", "XCX", "PPP"], {
             "P": PLATES_CAST, "T": THERMAL, "X": pipe, "C": item("minecraft:cauldron")}),
         "compressed_sewage_digester": shaped("compressed_sewage_digester", ["GMG", "SXS", "FSF"], {
@@ -127,6 +160,33 @@ DIGESTING = [
                            item(mod("rich_compost")), fluid_in("minecraft:water", 500)],
      [fluid_out("biogas", 200), fluid_out("digestate", 250)]),
 ]
+ALGAE_RECIPES = [
+    ("pond_algae", 1200, [fluid_in("minecraft:water", 250), fluid_in(mod("carbon_dioxide"), 100)],
+     [fluid_out("algae_slurry", 100)]),
+    ("fed_algae", 1200, [fluid_in("minecraft:water", 250), fluid_in(mod("carbon_dioxide"), 100),
+                         fluid_in(mod("npk_solution"), 10)], [fluid_out("algae_slurry", 200)]),
+]
+
+
+def biochar(chance):
+    return {"id": mod("biochar"), "count": 1, "chance": chance}
+
+
+ENZYME = fluid_in(mod("enzyme_solution"), 100)
+WATER_250 = fluid_in("minecraft:water", 250)
+# name, time, ingredients, results (4 of a crop -> Glucose Solution; roughage leaves a little Biochar)
+HYDROLYZING = [
+    ("potato", 600, [item("minecraft:potato")] * 4 + [ENZYME, WATER_250], [fluid_out("glucose_solution", 500)]),
+    ("wheat", 600, [item("minecraft:wheat")] * 4 + [ENZYME, WATER_250],
+     [fluid_out("glucose_solution", 400), biochar(0.25)]),
+    ("sugar_cane", 600, [item("minecraft:sugar_cane")] * 4 + [ENZYME, WATER_250],
+     [fluid_out("glucose_solution", 300), biochar(0.25)]),
+    ("bamboo", 600, [item("minecraft:bamboo")] * 4 + [ENZYME, WATER_250],
+     [fluid_out("glucose_solution", 150), biochar(0.5)]),
+    ("dried_kelp", 600, [item("minecraft:dried_kelp")] * 4 + [ENZYME, WATER_250],
+     [fluid_out("glucose_solution", 200), biochar(0.25)]),
+    ("cellulose_pulp", 600, [fluid_in(mod("cellulose_pulp"), 500), ENZYME], [fluid_out("glucose_solution", 500)]),
+]
 MEMBRANE = item(mod("membrane"))
 OSMOSIS_RECIPES = [
     ("seawater", 400, [fluid_in(mod("seawater"), 1000), MEMBRANE], [dict(WATER, amount=600), fluid_out("brine", 400)]),
@@ -139,11 +199,13 @@ OSMOSIS_RECIPES = [
 def machine_recipes():
     c.write_recipes("digesting", "digesting", DIGESTING, heated=True)
     c.write_recipes("osmosis", "osmosis", OSMOSIS_RECIPES)
+    c.write_recipes("algae_growing", "algae_growing", ALGAE_RECIPES)
+    c.write_recipes("hydrolyzing", "hydrolyzing", HYDROLYZING, heated=True)
 
 
 def tags():
-    c.append_pickaxe(DIG_SINGLE + DIG_MASTERS + DIG_LANES + OSMOSIS)
-    c.append_non_movable(DIG_SINGLE + OSMOSIS)
+    c.append_pickaxe(DIG_SINGLE + DIG_MASTERS + DIG_LANES + OSMOSIS + ALGAE + HYDROLYZER)
+    c.append_non_movable(DIG_SINGLE + OSMOSIS + ALGAE + HYDROLYZER)
 
 
 def lang_entries():
@@ -177,6 +239,27 @@ def lang_entries():
           ("When powered from the top", "Runs at _16 RPM_ or more."))
     L.tip("item", "membrane", "A thin polymer film for the Reverse Osmosis Unit. Lasts for 8000 mB of seawater.",
           ("When in a Reverse Osmosis Unit", "Is not used up by a run, it only wears."))
+    L.block("algae_bioreactor", "Algae Bioreactor")
+    L.block("compressed_algae_bioreactor", "Compressed Algae Bioreactor")
+    L.block("hydrolyzer", "Hydrolyzer")
+    L.tip("block", "algae_bioreactor",
+          "A glass-sided bronze tank that grows Algae Slurry from Water and Carbon Dioxide. It needs no shaft and no heat, only light.",
+          ("When lit", "Light means open sky by day, or a neighbouring block with light level _12_ or more (a lit Discharge Lamp, Glowstone, Sea Lantern or Shroomlight). A run takes 60 s."))
+    L.tip("block", "compressed_algae_bioreactor",
+          "An Algae Bioreactor that grows 4 times as fast, with 16 bucket tanks.",
+          ("When lit", "Needs the same light as the plain one."))
+    L.tip("block", "hydrolyzer",
+          "A bronze vat that breaks crops and Cellulose Pulp down into Glucose Solution with an Enzyme Solution. It needs a burner below.",
+          ("When powered from the top", "Runs at _16 RPM_ or more (8 SU per RPM); a run takes 30 s at 64 RPM."))
+    L["createevenmorerecipes.algae.needs_light"] = "Needs light"
+    L["createevenmorerecipes.recipe.algae_growing"] = "Algae Growing"
+    L["createevenmorerecipes.recipe.hydrolyzing"] = "Hydrolysis"
+    L.info("algae_bioreactor", "Water 250 + Carbon Dioxide 100 -> 100 Algae Slurry; add 10 NPK Solution for 200. 60 s, no shaft "
+                               "and no heat, but light: open sky by day, or a neighbouring block with light level 12 or more.")
+    L.info("compressed_algae_bioreactor", "An Algae Bioreactor with 4 times the speed and 16 bucket tanks.")
+    L.info("hydrolyzer", "4 Potatoes, Wheat, Sugar Cane, Bamboo or Dried Kelp + 100 Enzyme Solution + 250 Water -> Glucose "
+                         "Solution (500 / 400 / 300 / 150 / 200 mB), leaving Biochar at times. Cellulose Pulp 500 + Enzyme 100 -> 500 "
+                         "Glucose. Needs a burner below. 30 s at 64 RPM.")
     L["createevenmorerecipes.recipe.digesting"] = "Digesting"
     L["createevenmorerecipes.recipe.osmosis"] = "Reverse Osmosis"
     L.info("sewage_digester", "Digests Sewage (1000 mB -> 300 Biogas + 500 Digestate), Manure Slurry (1000 -> 400 Biogas + 400 "
@@ -201,8 +284,9 @@ def main():
     machine_recipes()
     tags()
     c.write_lang(lang_entries())
-    print("Agro X4: %d digester blocks, %d osmosis blocks, %d digesting + %d osmosis recipes"
-          % (len(DIG_SINGLE + DIG_MASTERS), len(OSMOSIS), len(DIGESTING), len(OSMOSIS_RECIPES)))
+    print("Agro X4: %d blocks, %d digesting, %d osmosis, %d algae, %d hydrolyzing recipes"
+          % (len(DIG_SINGLE + DIG_MASTERS + OSMOSIS + ALGAE + HYDROLYZER), len(DIGESTING), len(OSMOSIS_RECIPES),
+             len(ALGAE_RECIPES), len(HYDROLYZING)))
 
 
 if __name__ == "__main__":

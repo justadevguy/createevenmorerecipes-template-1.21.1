@@ -3,7 +3,9 @@ package com.more_recipes.even_more_recipes.fluids2.agro;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.fluids2.algae.Algae;
 import com.more_recipes.even_more_recipes.fluids2.digester.Digesting;
+import com.more_recipes.even_more_recipes.fluids2.hydrolyzer.Hydrolysis;
 import com.more_recipes.even_more_recipes.fluids2.osmosis.Osmosis;
 
 import net.minecraft.world.item.ItemStack;
@@ -20,21 +22,29 @@ public final class Agro {
     public static void init() {
         Digesting.init();
         Osmosis.init();
+        Algae.init();
+        Hydrolysis.init();
     }
 
     public static void commonSetup() {
         Digesting.commonSetup();
         Osmosis.commonSetup();
+        Algae.commonSetup();
+        Hydrolysis.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         Digesting.registerCapabilities(event);
         Osmosis.registerCapabilities(event);
+        Algae.registerCapabilities(event);
+        Hydrolysis.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>(Digesting.tabItems());
         items.addAll(Osmosis.tabItems());
+        items.addAll(Algae.tabItems());
+        items.addAll(Hydrolysis.tabItems());
         return items;
     }
 }

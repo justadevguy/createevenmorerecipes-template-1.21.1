@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "SXS",
+    "RSR"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:bronze_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:algae_bioreactor"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/bronze"
+    },
+    "R": {
+      "item": "createevenmorerecipes:bronze_rivets"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_algae_bioreactor"
+  }
+}

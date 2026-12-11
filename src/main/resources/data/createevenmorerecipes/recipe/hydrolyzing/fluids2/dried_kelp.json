@@ -1,0 +1,40 @@
+{
+  "type": "createevenmorerecipes:hydrolyzing",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:enzyme_solution",
+      "amount": 100
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:glucose_solution",
+      "amount": 200
+    },
+    {
+      "id": "createevenmorerecipes:biochar",
+      "count": 1,
+      "chance": 0.25
+    }
+  ],
+  "heat_requirement": "heated"
+}
