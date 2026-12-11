@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids2.alchemy.client;
 
 import com.more_recipes.even_more_recipes.fluids2.brewing.client.BrewingClient;
+import com.more_recipes.even_more_recipes.fluids2.pharmacy.Pharmacy;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.more_recipes.even_more_recipes.fluids2.charge.ChargeLoading;
@@ -39,6 +40,8 @@ public final class AlchemyClient {
         BrewingClient.registerRenderer(event, Nitrating.NITRATOR_BE.get());
         BrewingClient.registerRenderer(event, PropellantMixing.PROPELLANT_MIXER_BE.get());
         BrewingClient.registerRenderer(event, ChargeLoading.CHARGE_LOADER_BE.get());
+        for (var type : Pharmacy.shaftTypes())
+            BrewingClient.registerRenderer(event, type);
         event.registerBlockEntityRenderer(Mending.MENDING_BATH_BE.get(), MendingRenderer::new);
         event.registerEntityRenderer(Propellants.FLASK.get(), ThrownItemRenderer::new);
     }
@@ -48,6 +51,8 @@ public final class AlchemyClient {
             BrewingClient.visual(Nitrating.NITRATOR_BE.get());
             BrewingClient.visual(PropellantMixing.PROPELLANT_MIXER_BE.get());
             BrewingClient.visual(ChargeLoading.CHARGE_LOADER_BE.get());
+            for (var type : Pharmacy.shaftTypes())
+                BrewingClient.visual(type);
         });
     }
 

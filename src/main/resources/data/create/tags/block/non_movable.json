@@ -61,6 +61,8 @@
     "createevenmorerecipes:soul_still",
     "createevenmorerecipes:compressed_soul_still",
     "createevenmorerecipes:charge_loader",
-    "createevenmorerecipes:mending_bath"
+    "createevenmorerecipes:mending_bath",
+    "createevenmorerecipes:pharmacy_reactor",
+    "createevenmorerecipes:compressed_pharmacy_reactor"
   ]
 }

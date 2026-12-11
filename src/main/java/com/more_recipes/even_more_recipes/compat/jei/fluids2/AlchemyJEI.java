@@ -6,6 +6,8 @@ import java.util.function.Supplier;
 import com.more_recipes.even_more_recipes.fluids.crude.CrudeWorks;
 import com.more_recipes.even_more_recipes.fluids2.charge.ChargeLoading;
 import com.more_recipes.even_more_recipes.fluids2.charge.Charges;
+import com.more_recipes.even_more_recipes.fluids2.medical.Medical;
+import com.more_recipes.even_more_recipes.fluids2.pharmacy.Pharmacy;
 import com.more_recipes.even_more_recipes.fluids2.mending.Mending;
 import com.more_recipes.even_more_recipes.fluids2.nitrator.Nitrating;
 import com.more_recipes.even_more_recipes.fluids2.soulstill.SoulStilling;
@@ -37,6 +39,9 @@ public final class AlchemyJEI {
                 SoulStilling.COMPRESSED_SOUL_STILL::get)));
         categories.add(BrewingCategory.chem("charge_loading", ChargeLoading.CHARGE_LOADING, false,
             ChargeLoading.CHARGE_LOADER_ITEM.get(), List.<Supplier<ItemLike>>of(ChargeLoading.CHARGE_LOADER::get)));
+        categories.add(BrewingCategory.chem("compounding", Pharmacy.COMPOUNDING, false, Pharmacy.REACTOR_ITEM.get(),
+            List.<Supplier<ItemLike>>of(Pharmacy.REACTOR::get, Pharmacy.COMPRESSED_REACTOR::get,
+                () -> Pharmacy.PARALLEL.master().get(), () -> Pharmacy.ROUTED.master().get())));
     }
 
     public static void register(IRecipeRegistration registration) {
@@ -55,6 +60,15 @@ public final class AlchemyJEI {
         info(registration, ChargeLoading.CHARGE_LOADER_ITEM.toStack(), "charge_loader");
         info(registration, Charges.BLASTING_CHARGE_ITEM.toStack(), "blasting_charge");
         info(registration, CrudeWorks.WELLHEAD_MACHINE.stack(), "fracking");
+        info(registration, Pharmacy.REACTOR_ITEM.toStack(), "pharmacy_reactor");
+        info(registration, Pharmacy.COMPRESSED_REACTOR_ITEM.toStack(), "compressed_pharmacy_reactor");
+        info(registration, Pharmacy.PARALLEL.item().toStack(), "parallel_pharmacy_reactor");
+        info(registration, Pharmacy.ROUTED.item().toStack(), "routed_pharmacy_reactor");
+        info(registration, Medical.BANDAGE.toStack(), "bandage");
+        info(registration, Medical.ANTIDOTE_VIAL.toStack(), "antidote_vial");
+        info(registration, Medical.STIM_SHOT.toStack(), "stim_shot");
+        info(registration, Medical.TONIC_FLASK.toStack(), "tonic_flask");
+        info(registration, Medical.MEDKIT.toStack(), "medkit");
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {}
