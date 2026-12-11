@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.blazesteel_thermal_launcher.name",
+  "display": "createevenmorerecipes:blazesteel_thermal_launcher_display",
+  "data": "createevenmorerecipes:blazesteel_thermal_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.blazesteel_thermal_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 105
+}

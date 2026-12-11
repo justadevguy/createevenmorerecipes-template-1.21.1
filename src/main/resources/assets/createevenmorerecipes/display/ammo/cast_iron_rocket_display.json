@@ -1,0 +1,39 @@
+{
+  "model": "tacz:ammo_entity/rpg_rocket",
+  "texture": "createevenmorerecipes:ammo_entity/cast_iron_rocket",
+  "slot": "createevenmorerecipes:ammo/slot/cast_iron_rocket",
+  "entity": {
+    "model": "tacz:ammo_entity/rpg_rocket",
+    "texture": "createevenmorerecipes:ammo_entity/cast_iron_rocket"
+  },
+  "particle": {
+    "name": "campfire_signal_smoke",
+    "delta": [
+      0,
+      0,
+      0
+    ],
+    "speed": 0.005,
+    "life_time": 100,
+    "count": 10
+  },
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "ground": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "fixed": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  }
+}

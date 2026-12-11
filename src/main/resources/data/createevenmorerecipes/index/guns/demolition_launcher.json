@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.demolition_launcher.name",
+  "display": "createevenmorerecipes:demolition_launcher_display",
+  "data": "createevenmorerecipes:demolition_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.demolition_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 109
+}

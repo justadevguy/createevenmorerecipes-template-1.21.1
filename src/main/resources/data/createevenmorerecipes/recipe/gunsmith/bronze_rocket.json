@@ -1,0 +1,35 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rocket_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:warhead_casing"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:rocket_motor"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:smokeless_powder"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "rpg",
+    "id": "createevenmorerecipes:bronze_rocket",
+    "count": 4
+  }
+}

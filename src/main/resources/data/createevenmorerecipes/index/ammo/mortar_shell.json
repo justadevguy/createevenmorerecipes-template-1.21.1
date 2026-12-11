@@ -1,0 +1,6 @@
+{
+  "name": "createevenmorerecipes.ammo.mortar_shell.name",
+  "display": "createevenmorerecipes:mortar_shell_display",
+  "stack_size": 6,
+  "sort": 108
+}

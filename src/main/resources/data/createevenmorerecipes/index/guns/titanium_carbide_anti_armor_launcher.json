@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.titanium_carbide_anti_armor_launcher.name",
+  "display": "createevenmorerecipes:titanium_carbide_anti_armor_launcher_display",
+  "data": "createevenmorerecipes:titanium_carbide_anti_armor_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.titanium_carbide_anti_armor_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 106
+}

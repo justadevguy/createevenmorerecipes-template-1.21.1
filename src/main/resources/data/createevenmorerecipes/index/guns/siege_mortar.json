@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.siege_mortar.name",
+  "display": "createevenmorerecipes:siege_mortar_display",
+  "data": "createevenmorerecipes:siege_mortar_data",
+  "tooltip": "createevenmorerecipes.gun.siege_mortar.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 108
+}

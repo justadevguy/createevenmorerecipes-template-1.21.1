@@ -16,7 +16,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gen_tacz_arsenal as A  # noqa: E402
 from gen_tacz_arsenal import ASSETS, DATA, PALETTES, write_json  # noqa: E402
+
+# The TaCZ default pack lives in the main checkout's run/ (git-ignored); a worktree falls back to it.
+if not A.TACZ_PACK.exists():
+    A.TACZ_PACK = Path(__file__).resolve().parents[3] / "createevenmorerecipes-template-1.21.1" / "run" / "tacz" / "tacz_default_gun"
 
 MOD = "createevenmorerecipes"
 LANG_PATH = ASSETS / "lang" / "en_us.json"
@@ -182,9 +187,172 @@ def parts(lang: dict) -> None:
     })
 
 
+def g(form: str, metal: str) -> dict:
+    return gated(f"{form}/{metal}")
+
+
+MECH = item(f"{MOD}:rocket_mechanism")
+MOTOR = item(f"{MOD}:rocket_motor")
+CASING = item(f"{MOD}:warhead_casing")
+POWDER = item(f"{MOD}:smokeless_powder")
+
+# Stage 2: launchers and rockets. One launcher per rocket type (TaCZ keeps explosion, speed and gravity in the gun
+# data, not the ammo). Only the Siege Mortar and the Demolition Launcher destroy blocks.
+# explosion: damage, radius, delay (fuse ticks); destroy defaults to False.
+LAUNCHERS = [
+    dict(id="bronze_tube_launcher", name="Bronze Tube Launcher", base="rpg7", palette="bronze",
+         desc="Tier 1 reloadable rocket tube. Cheap unguided rockets that hurt entities but spare blocks.",
+         ammo="bronze_rocket", ammo_name="Bronze Rocket", ammo_desc="Light high-explosive rocket. Entity damage only.",
+         rounds=1, rpm=150, damage=12, speed=55, gravity=0.03, friction=0.005, life=4,
+         expl=(40, 2.5, 30), reload=1.0,
+         materials=[(MECH, 1), (item(f"{MOD}:stamped_bronze_receiver"), 1), (g("plates", "bronze"), 4), (g("bushings", "bronze"), 2)],
+         ammo_materials=[(MECH, 1), (CASING, 2), (MOTOR, 2), (POWDER, 4)], ammo_count=4),
+    dict(id="cast_iron_bazooka", name="Cast-Iron Bazooka", base="rpg7", palette="cast_iron",
+         desc="Heavy cast-iron bazooka. Bigger blast than the bronze tube, still no block damage.",
+         ammo="cast_iron_rocket", ammo_name="Cast-Iron Rocket", ammo_desc="Heavy high-explosive rocket. Entity damage only.",
+         rounds=1, rpm=140, damage=18, speed=70, gravity=0.02, friction=0.005, life=4,
+         expl=(85, 3.5, 30), reload=1.1,
+         materials=[(MECH, 1), (item(f"{MOD}:machined_steel_receiver"), 1), (g("plates", "cast_iron"), 5), (g("gears", "cast_iron"), 2)],
+         ammo_materials=[(MECH, 1), (CASING, 2), (MOTOR, 2), (g("nuggets", "cast_iron"), 8), (POWDER, 4)], ammo_count=3),
+    dict(id="steel_multi_launcher", name="Steel Multi-Launcher", base="m320", palette="steel",
+         desc="Four-round drum launcher firing small, fast micro rockets.",
+         ammo="micro_rocket", ammo_name="Micro Rocket", ammo_desc="Small rocket for the Steel Multi-Launcher drum. Entity damage only.",
+         rounds=4, rpm=300, damage=6, speed=75, gravity=0.02, friction=0.005, life=3,
+         expl=(26, 2.0, 20), reload=1.3,
+         materials=[(MECH, 1), (item(f"{MOD}:machined_steel_receiver"), 1), (g("plates", "steel"), 4), (g("springs", "spring_steel"), 2)],
+         ammo_materials=[(MECH, 1), (CASING, 1), (MOTOR, 1), (POWDER, 2)], ammo_count=8),
+    dict(id="tool_steel_guided_launcher", name="Tool Steel Guided Launcher", base="rpg7", palette="tool_steel",
+         desc="Fires guided rockets that steer toward where you aim while they fly.",
+         ammo="guided_rocket", ammo_name="Guided Rocket", ammo_desc="Steers toward the shooter's aim point in flight. Entity damage only.",
+         rounds=1, rpm=100, damage=14, speed=50, gravity=0.0, friction=0.0, life=8,
+         expl=(75, 3.0, 30), reload=1.2, guided=True,
+         materials=[(MECH, 1), (item(f"{MOD}:rifled_tool_steel_barrel"), 1), (item(f"{MOD}:guidance_module"), 1), (g("plates", "tool_steel"), 3)],
+         ammo_materials=[(item(f"{MOD}:guidance_module"), 1), (CASING, 2), (MOTOR, 2), (POWDER, 4)], ammo_count=2),
+    dict(id="blazesteel_thermal_launcher", name="Blazesteel Thermal Launcher", base="rpg7", palette="blazesteel",
+         desc="Fires thermite rockets that set targets alight. Entity damage only.",
+         ammo="thermite_rocket", ammo_name="Thermite Rocket", ammo_desc="Incendiary rocket: ignites what it hits. Entity damage only.",
+         rounds=1, rpm=130, damage=10, speed=65, gravity=0.02, friction=0.005, life=4, ignite=True,
+         expl=(55, 4.0, 30), reload=1.0,
+         materials=[(MECH, 1), (item(f"{MOD}:thermal_core_assembly"), 1), (g("plates", "blazesteel"), 4), (g("plates", "steel"), 2)],
+         ammo_materials=[(MECH, 1), (CASING, 2), (MOTOR, 2), (item("minecraft:blaze_powder"), 4), (POWDER, 2)], ammo_count=3),
+    dict(id="titanium_carbide_anti_armor_launcher", name="Titanium Carbide Anti-Armor Launcher", base="rpg7", palette="titanium_carbide",
+         desc="Long-range tandem rocket launcher: huge direct damage that ignores armor, small blast.",
+         ammo="ap_rocket", ammo_name="Armor-Piercing Rocket", ammo_desc="Hypervelocity rocket with a carbide tip: heavy direct damage, ignores armor. Entity damage only.",
+         rounds=1, rpm=90, damage=55, speed=110, gravity=0.004, friction=0.002, life=5, armor_ignore=0.6, pierce=1,
+         expl=(30, 2.0, 30), reload=1.3,
+         materials=[(MECH, 1), (item(f"{MOD}:hardened_heavy_receiver"), 1), (item(f"{MOD}:rifled_tool_steel_barrel"), 1), (g("plates", "titanium_carbide"), 4)],
+         ammo_materials=[(MECH, 1), (CASING, 2), (MOTOR, 2), (g("rods", "tool_steel"), 2), (g("bushings", "titanium_carbide"), 2)], ammo_count=3),
+    dict(id="red_alloy_cluster_launcher", name="Red Alloy Cluster Launcher", base="rpg7", palette="red_alloy",
+         desc="Fires cluster rockets that burst into bomblets over the target.",
+         ammo="cluster_rocket", ammo_name="Cluster Rocket", ammo_desc="Bursts into bomblets on impact. Entity damage only.",
+         rounds=1, rpm=110, damage=8, speed=55, gravity=0.025, friction=0.005, life=4, cluster=True,
+         expl=(30, 3.0, 30), reload=1.1,
+         materials=[(MECH, 1), (item(f"{MOD}:bomblet_dispenser"), 1), (g("plates", "red_alloy"), 3), (g("plates", "steel"), 2)],
+         ammo_materials=[(item(f"{MOD}:bomblet_dispenser"), 1), (CASING, 2), (MOTOR, 2), (POWDER, 4)], ammo_count=2),
+    dict(id="siege_mortar", name="Siege Mortar", base="m320", palette="hardened_steel",
+         desc="Slow, heavy lobbed shells with a block-cratering blast. One of only two launchers that destroy blocks.",
+         ammo="mortar_shell", ammo_name="Mortar Shell", ammo_desc="Heavy shell with a wide, block-destroying blast.",
+         rounds=1, rpm=60, damage=20, speed=38, gravity=0.09, friction=0.01, life=10,
+         expl=(140, 5.0, 30), destroy=True, reload=2.0, weight=9.0,
+         materials=[(MECH, 1), (item(f"{MOD}:hardened_heavy_receiver"), 1), (g("plates", "hardened_steel"), 6), (g("gears", "hardened_steel"), 2)],
+         ammo_materials=[(MECH, 1), (CASING, 3), (MOTOR, 1), (item("minecraft:tnt"), 1), (POWDER, 4)], ammo_count=2),
+    dict(id="demolition_launcher", name="Demolition Launcher", base="rpg7", palette="hardened_steel",
+         desc="Fires demolition rockets that blast craters in terrain. One of only two launchers that destroy blocks.",
+         ammo="demolition_rocket", ammo_name="Demolition Rocket", ammo_desc="Breaching rocket with a block-destroying blast.",
+         rounds=1, rpm=100, damage=16, speed=60, gravity=0.02, friction=0.005, life=4,
+         expl=(100, 4.5, 30), destroy=True, reload=1.2,
+         materials=[(MECH, 1), (item(f"{MOD}:hardened_heavy_receiver"), 1), (g("plates", "hardened_steel"), 4), (g("rods", "tool_steel"), 2)],
+         ammo_materials=[(MECH, 1), (CASING, 2), (MOTOR, 2), (item("minecraft:tnt"), 2), (POWDER, 2)], ammo_count=2),
+]
+AMMO_TINT = {  # palette name per launcher is reused for the rocket body tint
+}
+
+
+def launchers(lang: dict) -> None:
+    base_cache: dict[str, dict] = {}
+    for sort_idx, l in enumerate(LAUNCHERS, start=1):
+        gid, base, aid = l["id"], l["base"], l["ammo"]
+        pal = PALETTES[l["palette"]][0]
+        ammo_ref = f"{MOD}:{aid}"
+        # --- ammo ---
+        write_json(DATA / "index" / "ammo" / f"{aid}.json", {
+            "name": f"{MOD}.ammo.{aid}.name",
+            "display": f"{MOD}:{aid}_display",
+            "stack_size": 6,
+            "sort": 100 + sort_idx,
+        })
+        lang[f"{MOD}.ammo.{aid}.name"] = l["ammo_name"]
+        lang[f"{MOD}.ammo.{aid}.desc"] = l["ammo_desc"]
+        adisp = A.load_tacz_json("assets/tacz/display/ammo/rpg_rocket_display.json")
+        for key, sub, strength in (("ammo_entity", "ammo_entity", 0.6), ("slot", "ammo/slot", 0.5)):
+            src = A.TACZ_PACK / "assets" / "tacz" / "textures" / sub / "rpg_rocket.png"
+            if src.exists():
+                A.tint_image(src, ASSETS / "textures" / sub / f"{aid}.png", pal, strength)
+        adisp["texture"] = f"{MOD}:ammo_entity/{aid}"
+        adisp["slot"] = f"{MOD}:ammo/slot/{aid}"
+        adisp["entity"]["texture"] = f"{MOD}:ammo_entity/{aid}"
+        if l.get("ignite"):
+            adisp["particle"] = {"name": "flame", "delta": [0, 0, 0], "speed": 0.01, "life_time": 20, "count": 4}
+        write_json(ASSETS / "display" / "ammo" / f"{aid}_display.json", adisp)
+        write_json(DATA / "recipe" / "gunsmith" / f"{aid}.json", {
+            "type": "tacz:gun_smith_table_crafting",
+            "materials": [{"item": ing, "count": cnt} for ing, cnt in l["ammo_materials"]],
+            "result": {"type": "ammo", "group": "rpg", "id": ammo_ref, "count": l["ammo_count"]},
+        })
+        # --- launcher ---
+        write_json(DATA / "index" / "guns" / f"{gid}.json", {
+            "name": f"{MOD}.gun.{gid}.name",
+            "display": f"{MOD}:{gid}_display",
+            "data": f"{MOD}:{gid}_data",
+            "tooltip": f"{MOD}.gun.{gid}.desc",
+            "type": "rpg",
+            "item_type": "modern_kinetic",
+            "sort": 100 + sort_idx,
+        })
+        lang[f"{MOD}.gun.{gid}.name"] = l["name"]
+        lang[f"{MOD}.gun.{gid}.desc"] = l["desc"]
+        gdata = A.load_tacz_json(f"data/tacz/data/guns/{base}_data.json")
+        gdata["ammo"] = ammo_ref
+        gdata["rpm"] = l["rpm"]
+        gdata["ammo_amount"] = l["rounds"]
+        b = gdata["bullet"]
+        b["life"] = l["life"]
+        b["damage"] = l["damage"]
+        b["speed"] = l["speed"]
+        b["gravity"] = l["gravity"]
+        b["friction"] = l["friction"]
+        b["ignite"] = l.get("ignite", False)
+        b["pierce"] = l.get("pierce", 0)
+        b["extra_damage"]["armor_ignore"] = l.get("armor_ignore", 0.0)
+        dmg, radius, delay = l["expl"]
+        b["explosion"] = {"explode": True, "damage": dmg, "radius": radius, "knockback": True,
+                          "destroy_block": bool(l.get("destroy", False)), "delay": delay}
+        sc = l["reload"]
+        for grp in gdata["reload"].values():
+            if isinstance(grp, dict):
+                for k in grp:
+                    grp[k] = round(grp[k] * sc, 2)
+        if "weight" in l:
+            gdata["weight"] = l["weight"]
+        write_json(DATA / "data" / "guns" / f"{gid}_data.json", gdata)
+        gdisp = A.load_tacz_json(f"assets/tacz/display/guns/{base}_display.json")
+        for sub, key, strength in (("uv", "texture", 0.55), ("hud", "hud", 0.45), ("slot", "slot", 0.45)):
+            src = A.TACZ_PACK / "assets" / "tacz" / "textures" / "gun" / sub / f"{base}.png"
+            if src.exists():
+                A.tint_image(src, ASSETS / "textures" / "gun" / sub / f"{gid}.png", pal, strength)
+                gdisp[key] = f"{MOD}:gun/{sub}/{gid}"
+        write_json(ASSETS / "display" / "guns" / f"{gid}_display.json", gdisp)
+        write_json(DATA / "recipe" / "gunsmith" / f"{gid}.json", {
+            "type": "tacz:gun_smith_table_crafting",
+            "materials": [{"item": ing, "count": cnt} for ing, cnt in l["materials"]],
+            "result": {"type": "gun", "group": "rpg", "id": f"{MOD}:{gid}"},
+        })
+
+
 def main() -> None:
     lang: dict[str, str] = json.loads(LANG_PATH.read_text())
     parts(lang)
+    launchers(lang)
     LANG_PATH.write_text(json.dumps(lang, indent=2) + "\n")
 
 

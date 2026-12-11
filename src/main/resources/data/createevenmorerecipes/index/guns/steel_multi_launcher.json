@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.steel_multi_launcher.name",
+  "display": "createevenmorerecipes:steel_multi_launcher_display",
+  "data": "createevenmorerecipes:steel_multi_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.steel_multi_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 103
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.tool_steel_guided_launcher.name",
+  "display": "createevenmorerecipes:tool_steel_guided_launcher_display",
+  "data": "createevenmorerecipes:tool_steel_guided_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.tool_steel_guided_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 104
+}

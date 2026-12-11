@@ -1,0 +1,34 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rocket_mechanism"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:hardened_heavy_receiver"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/hardened_steel"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/gears/hardened_steel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "group": "rpg",
+    "id": "createevenmorerecipes:siege_mortar"
+  }
+}

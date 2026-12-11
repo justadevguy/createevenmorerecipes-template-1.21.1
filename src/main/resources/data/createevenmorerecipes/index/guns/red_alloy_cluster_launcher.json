@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.red_alloy_cluster_launcher.name",
+  "display": "createevenmorerecipes:red_alloy_cluster_launcher_display",
+  "data": "createevenmorerecipes:red_alloy_cluster_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.red_alloy_cluster_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 107
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.bronze_tube_launcher.name",
+  "display": "createevenmorerecipes:bronze_tube_launcher_display",
+  "data": "createevenmorerecipes:bronze_tube_launcher_data",
+  "tooltip": "createevenmorerecipes.gun.bronze_tube_launcher.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 101
+}

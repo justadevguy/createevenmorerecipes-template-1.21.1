@@ -1,0 +1,39 @@
+{
+  "model": "tacz:ammo_entity/rpg_rocket",
+  "texture": "createevenmorerecipes:ammo_entity/thermite_rocket",
+  "slot": "createevenmorerecipes:ammo/slot/thermite_rocket",
+  "entity": {
+    "model": "tacz:ammo_entity/rpg_rocket",
+    "texture": "createevenmorerecipes:ammo_entity/thermite_rocket"
+  },
+  "particle": {
+    "name": "flame",
+    "delta": [
+      0,
+      0,
+      0
+    ],
+    "speed": 0.01,
+    "life_time": 20,
+    "count": 4
+  },
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "ground": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "fixed": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  }
+}

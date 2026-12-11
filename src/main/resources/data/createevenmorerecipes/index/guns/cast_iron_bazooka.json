@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.cast_iron_bazooka.name",
+  "display": "createevenmorerecipes:cast_iron_bazooka_display",
+  "data": "createevenmorerecipes:cast_iron_bazooka_data",
+  "tooltip": "createevenmorerecipes.gun.cast_iron_bazooka.desc",
+  "type": "rpg",
+  "item_type": "modern_kinetic",
+  "sort": 102
+}
