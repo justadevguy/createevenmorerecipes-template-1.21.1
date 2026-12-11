@@ -1170,6 +1170,15 @@
     "createevenmorerecipes:compressed_seed_sorter",
     "createevenmorerecipes:cross_breeder",
     "createevenmorerecipes:compressed_cross_breeder",
-    "createevenmorerecipes:bird_bath"
+    "createevenmorerecipes:bird_bath",
+    "createevenmorerecipes:brewing_kettle",
+    "createevenmorerecipes:compressed_brewing_kettle",
+    "createevenmorerecipes:parallel_brewing_kettle",
+    "createevenmorerecipes:routed_brewing_kettle",
+    "createevenmorerecipes:juice_press",
+    "createevenmorerecipes:compressed_juice_press",
+    "createevenmorerecipes:carbonator",
+    "createevenmorerecipes:parallel_brewing_kettle_lane",
+    "createevenmorerecipes:routed_brewing_kettle_lane"
   ]
 }

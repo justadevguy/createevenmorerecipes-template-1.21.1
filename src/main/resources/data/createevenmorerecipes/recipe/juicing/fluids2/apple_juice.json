@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:apple"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:apple_juice",
+      "amount": 400
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

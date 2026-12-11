@@ -1,0 +1,7 @@
+{
+  "parent": "createevenmorerecipes:block/seed_oil_press/screw",
+  "textures": {
+    "plate": "createevenmorerecipes:block/bronze_sheet_block",
+    "particle": "createevenmorerecipes:block/juice_press/vat"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:chorus_fruit"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:chorus_juice",
+      "amount": 250
+    }
+  ],
+  "processing_time": 100
+}

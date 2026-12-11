@@ -48,7 +48,9 @@
       "^(compressed_|parallel_|routed_)?coil_winder$",
       "^(bronze|steel|cast_iron)_heat_sink$",
       "^compressed_service_bay$",
-      "^compressed_(coolant_jacket|cutting_fluid_nozzle|oxygen_lance)$"
+      "^compressed_(coolant_jacket|cutting_fluid_nozzle|oxygen_lance)$",
+      "^(compressed_|parallel_|routed_)?(brewing_kettle|juice_press)$",
+      "^carbonator$"
     ],
     "_comment": "Targets only. An input counts as gated when it is the mechanism, matches these patterns, or is itself made only by gated recipes (computed)."
   },

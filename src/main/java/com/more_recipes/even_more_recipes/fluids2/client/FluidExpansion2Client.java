@@ -7,6 +7,7 @@ public final class FluidExpansion2Client {
     private FluidExpansion2Client() {}
 
     public static void init(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.fluids2.brewing.client.BreweryClient.init(modEventBus); // X1a
         // one line per stage: XxxClient.init(modEventBus);
     }
 }

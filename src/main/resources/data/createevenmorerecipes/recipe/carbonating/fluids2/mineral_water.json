@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:carbonating",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:sparkling_water",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:mineral_water",
+      "amount": 500
+    }
+  ]
+}

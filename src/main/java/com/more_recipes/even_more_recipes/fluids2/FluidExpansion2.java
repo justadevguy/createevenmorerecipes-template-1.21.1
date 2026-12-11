@@ -19,26 +19,31 @@ public final class FluidExpansion2 {
     /** Mod constructor: loading the sub-holders registers blocks, items, block entity types and recipe types. */
     public static void init() {
         Fluids2.init();
+        com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.init(); // X1a
         // one line per stage sub-holder: Xxx.init();
     }
 
     /** Mod constructor: our own registers (data attachments, features, ...). */
     public static void register(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.register(modEventBus); // X1a
         // one line per stage sub-holder: Xxx.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}. */
     public static void commonSetup() {
+        com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.commonSetup(); // X1a
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.registerCapabilities(event); // X1a
         // one line per stage sub-holder: Xxx.registerCapabilities(event);
     }
 
     /** Creative tab entries (fluid buckets are added by FluidExpansion). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.tabItems()); // X1a
         // one line per stage sub-holder: items.addAll(Xxx.tabItems());
         return items;
     }

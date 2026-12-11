@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:juicing",
+  "ingredients": [
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:sugar_syrup",
+      "amount": 150
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

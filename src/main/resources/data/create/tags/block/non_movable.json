@@ -51,6 +51,10 @@
     "createevenmorerecipes:routed_chemical_reactor",
     "createevenmorerecipes:routed_chemical_reactor_lane",
     "createevenmorerecipes:routed_electrolyzer",
-    "createevenmorerecipes:routed_electrolyzer_lane"
+    "createevenmorerecipes:routed_electrolyzer_lane",
+    "createevenmorerecipes:parallel_brewing_kettle",
+    "createevenmorerecipes:routed_brewing_kettle",
+    "createevenmorerecipes:parallel_brewing_kettle_lane",
+    "createevenmorerecipes:routed_brewing_kettle_lane"
   ]
 }

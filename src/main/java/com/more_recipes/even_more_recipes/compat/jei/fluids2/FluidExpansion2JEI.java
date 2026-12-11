@@ -15,10 +15,12 @@ public final class FluidExpansion2JEI {
     private FluidExpansion2JEI() {}
 
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
+        BreweryJEI.addCategories(categories); // X1a
         // one line per stage: XxxJEI.addCategories(categories);
     }
 
     public static void register(IRecipeRegistration registration) {
+        BreweryJEI.register(registration); // X1a
         // one line per stage: XxxJEI.register(registration);
     }
 

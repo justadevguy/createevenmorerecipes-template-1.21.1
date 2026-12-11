@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:brewing",
+  "heat_requirement": "heated",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wort",
+      "amount": 1000
+    }
+  ]
+}

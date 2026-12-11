@@ -55,6 +55,8 @@ LANES = (
     "parallel_electrolyzer_lane",
     "routed_chemical_reactor_lane",
     "routed_electrolyzer_lane",
+    "parallel_brewing_kettle_lane",
+    "routed_brewing_kettle_lane",
     "parallel_acid_etcher_lane",
     "routed_acid_etcher_lane",
     "parallel_solvent_extractor_lane",

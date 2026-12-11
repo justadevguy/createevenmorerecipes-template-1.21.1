@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,positive=true": {
+      "model": "createevenmorerecipes:block/fluids2/parallel_brewing_kettle"
+    },
+    "axis=x,positive=false": {
+      "model": "createevenmorerecipes:block/fluids2/parallel_brewing_kettle"
+    },
+    "axis=z,positive=true": {
+      "model": "createevenmorerecipes:block/fluids2/parallel_brewing_kettle",
+      "y": 90
+    },
+    "axis=z,positive=false": {
+      "model": "createevenmorerecipes:block/fluids2/parallel_brewing_kettle",
+      "y": 90
+    }
+  }
+}
