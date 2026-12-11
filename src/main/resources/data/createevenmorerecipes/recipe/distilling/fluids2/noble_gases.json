@@ -1,0 +1,36 @@
+{
+  "type": "createevenmorerecipes:distilling",
+  "cold": "cryogenic",
+  "levels": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:argon",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:neon",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:krypton",
+      "amount": 80
+    },
+    {
+      "id": "createevenmorerecipes:xenon",
+      "amount": 40
+    },
+    {
+      "id": "createevenmorerecipes:argon",
+      "amount": 1500
+    }
+  ],
+  "processing_time": 300
+}

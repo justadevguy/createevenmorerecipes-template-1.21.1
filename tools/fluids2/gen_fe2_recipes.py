@@ -294,6 +294,41 @@ def x5_fluids():
          [fr(m("dragons_breath"), 250)], 200, "heated")
 
 
+# ---- X3 on existing machines: noble gases, neon tubes, paints on the Dip Tank -----------------------------------------------
+DIP_FAMILIES = [("wool", "minecraft:wool", "minecraft:%s_wool"), ("carpet", "minecraft:wool_carpets", "minecraft:%s_carpet"),
+                ("bed", "minecraft:beds", "minecraft:%s_bed"), ("banner", "minecraft:banners", "minecraft:%s_banner"),
+                ("candle", "minecraft:candles", "minecraft:%s_candle"),
+                ("concrete_powder", None, "minecraft:%s_concrete_powder"), ("glass", None, "minecraft:%s_stained_glass"),
+                ("terracotta", None, "minecraft:%s_terracotta")]
+
+
+def x3_gases_and_paints():
+    # Noble Gas Column: cold gas column on the Argon bleed of liquid air
+    proc("distilling", "noble_gases", [fl(m("argon"), 2000)],
+         [fr(m("neon"), 150), fr(m("krypton"), 80), fr(m("xenon"), 40), fr(m("argon"), 1500)], 300, None,
+         cold="cryogenic", levels=[2, 4, 6, 8])
+    # Glass Tube (glassblowing) and the gas-filled tubes (Spout); a dye recipe tints a white tube
+    proc("glassblowing", "glass_tube", it("minecraft:glass"), [ir(m("glass_tube"), 4)], 80, "superheated")
+    proc("create:filling", "neon_tube_white", it(m("glass_tube")) + [fl(m("neon"), 100)], [ir(m("neon_tube_white"))])
+    proc("create:filling", "neon_tube_krypton", it(m("glass_tube")) + [fl(m("krypton"), 100)], [ir(m("neon_tube_krypton"))])
+    proc("create:filling", "neon_tube_xenon", it(m("glass_tube")) + [fl(m("xenon"), 100)], [ir(m("neon_tube_xenon"))])
+    proc("create:filling", "krypton_glass", it("minecraft:glass") + [fl(m("krypton"), 250)], [ir(m("krypton_glass"))])
+    for c in DYES:
+        if c == "white":
+            continue
+        put("crafting", "neon_tube_" + c, {
+            "type": "minecraft:crafting_shapeless", "category": "building",
+            "ingredients": [{"item": m("neon_tube_white")}, {"item": "minecraft:%s_dye" % c}],
+            "result": {"id": m("neon_tube_" + c)}})
+    # Dip Tank: 250 mB of a paint recolours the item (a tag of every colour in, the colour out)
+    for c in DYES:
+        for fam, tag, target in DIP_FAMILIES:
+            src = {"tag": tag} if tag else {"item": target % "white"}
+            if tag is None and c == "white":
+                continue
+            proc("dipping", "paint_%s_%s" % (fam, c), [src, fl(m(c + "_paint"), 250)], [ir(target % c)], 40)
+
+
 def build():
     brewery()
     polymers()
@@ -302,6 +337,7 @@ def build():
     agro()
     biorefinery()
     x5_fluids()
+    x3_gases_and_paints()
 
 
 # ---- checks ---------------------------------------------------------------------------------------------------------
@@ -332,7 +368,7 @@ def check():
                 if n.startswith("flowing_") or n.startswith("#"):
                     continue
                 errors.append("%s: unknown id %s" % (path.name, chunk))
-        for res in r.get("results", []):
+        for res in r.get("results", []) + ([r["result"]] if "result" in r else []):
             rid = res.get("id", "")
             if any(rid.endswith(s) for s in ("_ingot", "_nugget")) or rid.startswith(m("molten_")):
                 errors.append("%s: metal result %s" % (path.name, rid))
@@ -341,8 +377,8 @@ def check():
     # loop check: edges input fluid -> result fluid over this generator's recipes
     edges = {}
     for r in WANTED.values():
-        ins = [i["fluid"].split(":")[1] for i in r["ingredients"] if isinstance(i, dict) and "fluid" in i]
-        outs = [o["id"].split(":")[1] for o in r["results"] if "amount" in o]
+        ins = [i["fluid"].split(":")[1] for i in r.get("ingredients", []) if isinstance(i, dict) and "fluid" in i]
+        outs = [o["id"].split(":")[1] for o in r.get("results", []) if "amount" in o]
         for a in ins:
             for b in outs:
                 if a != b:

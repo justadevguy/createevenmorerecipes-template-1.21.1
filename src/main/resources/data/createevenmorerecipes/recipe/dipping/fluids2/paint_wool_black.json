@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:black_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:black_wool"
+    }
+  ],
+  "processing_time": 40
+}

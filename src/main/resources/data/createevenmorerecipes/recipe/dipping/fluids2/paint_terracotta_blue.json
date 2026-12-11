@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:white_terracotta"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:blue_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:blue_terracotta"
+    }
+  ],
+  "processing_time": 40
+}

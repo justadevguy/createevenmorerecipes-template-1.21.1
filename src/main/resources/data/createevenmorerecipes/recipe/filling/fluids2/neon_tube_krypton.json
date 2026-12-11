@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:glass_tube"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:krypton",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:neon_tube_krypton"
+    }
+  ]
+}

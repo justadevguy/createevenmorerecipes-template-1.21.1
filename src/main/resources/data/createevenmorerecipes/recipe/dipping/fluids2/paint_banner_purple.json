@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "tag": "minecraft:banners"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:purple_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:purple_banner"
+    }
+  ],
+  "processing_time": 40
+}

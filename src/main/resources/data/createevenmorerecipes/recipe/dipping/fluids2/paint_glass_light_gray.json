@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:dipping",
+  "ingredients": [
+    {
+      "item": "minecraft:white_stained_glass"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:light_gray_paint",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:light_gray_stained_glass"
+    }
+  ],
+  "processing_time": 40
+}
