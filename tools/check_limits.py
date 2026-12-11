@@ -25,7 +25,7 @@ Errors:
   limit-heat      a `heat_requirement` other than "none" on a class that cannot require heat (Create rejects it)
 Warnings:
   limit-unmapped  an own recipe type whose class this check could not find or read (its recipes are not checked)
-ChemRecipe's limits come from its `Kind` enum rows. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
+ChemRecipe's limits come from its `Kind` enum rows, the six Armory types' from the `ArmoryKind` rows. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
 """
 
 import re
@@ -165,6 +165,25 @@ def chem_kinds(java_files):
             for m in KIND_ROW_RE.finditer(text)}
 
 
+ARMORY_ROW_RE = re.compile(r'[A-Z][A-Z_0-9]*\(\s*"\w+"\s*,\s*"(\w+)"\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,')
+
+
+def armory_kinds(java_files, classes):
+    """{recipe type name: limits} of ArmoryKind rows: KIND("id", "recipe name", material slots, output slots, tank mB, ...).
+    All six types share ArmoryRecipe, whose fluid input limit is `kind.tankMb > 0 ? 1 : 0` (read here as: 1 when the row has a tank)."""
+    text = next((t for path, t in java_files.items() if path.endswith("/ArmoryKind.java")), "")
+    base = limits_of(classes, "ArmoryRecipe")
+    if base is None:
+        return {}
+    kinds = {}
+    for m in ARMORY_ROW_RE.finditer(text):
+        limits = list(base)
+        if limits[2] is None:
+            limits[2] = 1 if int(m.group(4)) > 0 else 0
+        kinds[m.group(1)] = limits
+    return kinds
+
+
 def index_java(java_text):
     """(string literal -> end positions in the text, [(ENUM CONSTANT, class)] of `NAME(X::new)` constants), built once."""
     literals = {}
@@ -214,6 +233,7 @@ def run(ctx):
     classes = parse_classes(ctx.java_files())
     java = ctx.java_text()
     kinds = chem_kinds(ctx.java_files())
+    armory = armory_kinds(ctx.java_files(), classes)
     index = index_java(java)
     unmapped = {}
     resolved = {}
@@ -227,6 +247,8 @@ def run(ctx):
         if rtype not in resolved:
             if own(rtype) in kinds:
                 resolved[rtype] = (list(kinds[own(rtype)]), "ChemRecipe.Kind", rules_for(classes, "ChemRecipe"))
+            elif own(rtype) in armory:
+                resolved[rtype] = (list(armory[own(rtype)]), "ArmoryRecipe", rules_for(classes, "ArmoryRecipe"))
             else:
                 cls, found = registered_class(java, index, classes, own(rtype))
                 resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])

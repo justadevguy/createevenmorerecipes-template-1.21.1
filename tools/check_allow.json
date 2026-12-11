@@ -1,3 +1,7 @@
 {
-  "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing."
+  "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing.",
+  "tex-orphan": [
+    "src/main/resources/assets/createevenmorerecipes/textures/block/titanium_fluid_pipe/*",
+    "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_parallel_kinetics/andesite_casing.png"
+  ]
 }

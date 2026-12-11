@@ -253,6 +253,7 @@ def check_registrations(ctx):
 def check_orphans(ctx):
     """Blockstates / item models that no Java string literal (or literal prefix / suffix) can have produced."""
     literals = {l for l in ctx.java_literals() if re.fullmatch(r"[a-z0-9_]+", l)}
+    literals |= ctx.fluids()  # fluids are defined by compact strings ("heavy_crude:OILY:..."); every one has a fluid_type lang key
     pieces = [l for l in literals if (l.endswith("_") or l.startswith("_")) and len(l) >= 4]
     for kind, ids in (("block", ctx.blockstates()), ("item", ctx.item_models())):
         for ident in sorted(ids):
