@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/invar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:invar_spring",
+      "count": 2
+    }
+  ]
+}

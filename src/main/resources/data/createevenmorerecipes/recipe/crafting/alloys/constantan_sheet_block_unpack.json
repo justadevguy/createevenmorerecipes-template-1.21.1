@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/constantan"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:constantan_ingot",
+    "count": 9
+  }
+}

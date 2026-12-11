@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ferrosilicon_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:ferrosilicon_spring",
+    "count": 9
+  }
+}

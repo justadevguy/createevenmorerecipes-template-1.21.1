@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_carbide_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_carbide_wire",
+    "count": 9
+  }
+}

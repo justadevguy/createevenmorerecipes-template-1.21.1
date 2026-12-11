@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "ETE",
+    "IGI"
+  ],
+  "key": {
+    "I": {
+      "tag": "createevenmorerecipes:gated/plates/invar"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "T": {
+      "tag": "createevenmorerecipes:gated/gears/invar"
+    }
+  },
+  "result": {
+    "id": "create:precision_mechanism",
+    "count": 2
+  }
+}

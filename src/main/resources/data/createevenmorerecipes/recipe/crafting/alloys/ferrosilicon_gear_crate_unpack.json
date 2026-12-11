@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ferrosilicon_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:ferrosilicon_gear",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:invar_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:invar_wire",
+    "count": 9
+  }
+}

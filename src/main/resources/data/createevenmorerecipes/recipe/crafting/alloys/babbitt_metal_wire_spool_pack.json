@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "createevenmorerecipes:gated/wires/babbitt_metal"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:babbitt_metal_wire_spool"
+  }
+}

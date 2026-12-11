@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WNW",
+    "NCN",
+    "WNW"
+  ],
+  "key": {
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    "N": {
+      "tag": "createevenmorerecipes:gated/plates/nichrome"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:pipe_heater",
+    "count": 2
+  }
+}

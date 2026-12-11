@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/spring_steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spring_steel_gear"
+    }
+  ]
+}

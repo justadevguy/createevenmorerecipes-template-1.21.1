@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wrought_iron_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:wrought_iron_bolts",
+    "count": 9
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:constantan_ingot",
+      "count": 3
+    }
+  ]
+}

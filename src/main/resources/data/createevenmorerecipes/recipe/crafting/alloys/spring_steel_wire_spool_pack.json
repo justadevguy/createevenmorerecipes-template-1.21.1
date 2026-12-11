@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "createevenmorerecipes:gated/wires/spring_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:spring_steel_wire_spool"
+  }
+}

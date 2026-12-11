@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nichrome_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nichrome_bolts",
+    "count": 9
+  }
+}

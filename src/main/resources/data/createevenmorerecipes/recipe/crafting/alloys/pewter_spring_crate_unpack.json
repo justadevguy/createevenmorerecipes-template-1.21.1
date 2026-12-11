@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pewter_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pewter_spring",
+    "count": 9
+  }
+}

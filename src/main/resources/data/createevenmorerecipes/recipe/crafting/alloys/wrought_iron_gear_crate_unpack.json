@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wrought_iron_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:wrought_iron_gear",
+    "count": 9
+  }
+}

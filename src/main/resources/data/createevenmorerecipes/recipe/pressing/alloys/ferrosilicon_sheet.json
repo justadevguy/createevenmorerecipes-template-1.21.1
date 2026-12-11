@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/ferrosilicon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ferrosilicon_sheet"
+    }
+  ]
+}

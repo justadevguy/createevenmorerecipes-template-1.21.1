@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_bronze_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silicon_bronze_rod",
+    "count": 9
+  }
+}

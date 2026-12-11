@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/babbitt_metal"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/babbitt_metal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_ball_bearing",
+      "count": 3
+    }
+  ]
+}

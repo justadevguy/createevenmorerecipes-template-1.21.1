@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brazing_alloy_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:brazing_alloy_wire",
+    "count": 9
+  }
+}

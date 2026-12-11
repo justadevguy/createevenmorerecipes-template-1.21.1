@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:invar_ingot",
+      "count": 3
+    }
+  ]
+}

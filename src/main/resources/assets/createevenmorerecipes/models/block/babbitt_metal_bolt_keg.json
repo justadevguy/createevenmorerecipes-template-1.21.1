@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/hardware_storage/babbitt_metal_bolt_keg_top",
+    "bottom": "createevenmorerecipes:block/hardware_storage/babbitt_metal_bolt_keg_bottom",
+    "side": "createevenmorerecipes:block/hardware_storage/babbitt_metal_bolt_keg_side"
+  }
+}

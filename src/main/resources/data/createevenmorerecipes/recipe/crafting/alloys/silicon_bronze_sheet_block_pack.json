@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "createevenmorerecipes:gated/ingots/silicon_bronze"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:silicon_bronze_sheet_block"
+  }
+}

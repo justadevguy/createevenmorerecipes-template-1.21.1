@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "CRC",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "tag": "createevenmorerecipes:gated/wires/constantan"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "create:display_link",
+    "count": 2
+  }
+}

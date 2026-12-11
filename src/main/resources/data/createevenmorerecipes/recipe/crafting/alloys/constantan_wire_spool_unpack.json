@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:constantan_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:constantan_wire",
+    "count": 9
+  }
+}

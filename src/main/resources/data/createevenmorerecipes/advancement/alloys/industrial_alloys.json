@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:invar_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.alloys.industrial_alloys.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.alloys.industrial_alloys.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_invar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:invar_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:alloys/induction_heater"
+}

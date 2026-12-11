@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pewter_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pewter_gear",
+    "count": 9
+  }
+}

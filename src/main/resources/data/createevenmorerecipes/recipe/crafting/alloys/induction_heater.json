@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "CTC",
+    "RSR"
+  ],
+  "key": {
+    "N": {
+      "tag": "createevenmorerecipes:gated/wires/nichrome"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/wires/red_alloy"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:induction_heater"
+  }
+}

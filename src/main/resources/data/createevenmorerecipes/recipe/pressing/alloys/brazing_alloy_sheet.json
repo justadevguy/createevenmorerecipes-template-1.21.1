@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/brazing_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brazing_alloy_sheet"
+    }
+  ]
+}

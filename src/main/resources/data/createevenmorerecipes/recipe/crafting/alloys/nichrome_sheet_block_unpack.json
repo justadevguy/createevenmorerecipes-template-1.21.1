@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/nichrome"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nichrome_ingot",
+    "count": 9
+  }
+}

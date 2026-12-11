@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ferrosilicon_ingot",
+      "count": 2
+    }
+  ]
+}

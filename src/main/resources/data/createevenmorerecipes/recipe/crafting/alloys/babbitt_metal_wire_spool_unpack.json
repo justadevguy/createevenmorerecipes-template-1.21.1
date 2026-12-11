@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:babbitt_metal_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:babbitt_metal_wire",
+    "count": 9
+  }
+}

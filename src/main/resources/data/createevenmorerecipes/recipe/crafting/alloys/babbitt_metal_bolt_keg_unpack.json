@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:babbitt_metal_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:babbitt_metal_bolts",
+    "count": 9
+  }
+}

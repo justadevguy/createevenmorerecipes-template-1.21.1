@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/wrought_iron_sheet_block"
+    }
+  }
+}

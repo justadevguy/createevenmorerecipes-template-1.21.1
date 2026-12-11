@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:tempering",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "type": "fluid_stack",
+      "fluid": "createevenmorerecipes:coolant",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_carbide_ingot"
+    }
+  ]
+}

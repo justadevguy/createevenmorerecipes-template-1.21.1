@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "axis=x,heat_level=none": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater",
+      "y": 90
+    },
+    "axis=x,heat_level=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit",
+      "y": 90
+    },
+    "axis=x,heat_level=fading": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit",
+      "y": 90
+    },
+    "axis=x,heat_level=kindled": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit",
+      "y": 90
+    },
+    "axis=x,heat_level=seething": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit",
+      "y": 90
+    },
+    "axis=z,heat_level=none": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater"
+    },
+    "axis=z,heat_level=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit"
+    },
+    "axis=z,heat_level=fading": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit"
+    },
+    "axis=z,heat_level=kindled": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit"
+    },
+    "axis=z,heat_level=seething": {
+      "model": "createevenmorerecipes:block/compressed_induction_heater_lit"
+    }
+  }
+}

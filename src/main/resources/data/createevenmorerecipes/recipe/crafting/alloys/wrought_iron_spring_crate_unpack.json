@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wrought_iron_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:wrought_iron_spring",
+    "count": 9
+  }
+}

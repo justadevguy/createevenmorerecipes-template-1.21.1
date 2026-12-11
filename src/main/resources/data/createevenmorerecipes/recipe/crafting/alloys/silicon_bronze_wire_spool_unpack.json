@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_bronze_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silicon_bronze_wire",
+    "count": 9
+  }
+}

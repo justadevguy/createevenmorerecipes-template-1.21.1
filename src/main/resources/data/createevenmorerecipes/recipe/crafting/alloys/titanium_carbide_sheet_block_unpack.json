@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/titanium_carbide"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_carbide_ingot",
+    "count": 9
+  }
+}

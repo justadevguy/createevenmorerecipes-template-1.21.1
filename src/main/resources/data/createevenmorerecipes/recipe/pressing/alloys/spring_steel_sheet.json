@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spring_steel_sheet"
+    }
+  ]
+}

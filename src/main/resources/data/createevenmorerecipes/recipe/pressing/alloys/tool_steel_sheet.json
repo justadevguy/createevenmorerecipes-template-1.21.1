@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/tool_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:tool_steel_sheet"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:wrought_iron_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.alloys.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.alloys.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "get_wrought": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:wrought_iron_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

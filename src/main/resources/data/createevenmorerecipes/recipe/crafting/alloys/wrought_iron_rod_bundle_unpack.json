@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:wrought_iron_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:wrought_iron_rod",
+    "count": 9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/nichrome"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nichrome_sheet"
+    }
+  ]
+}

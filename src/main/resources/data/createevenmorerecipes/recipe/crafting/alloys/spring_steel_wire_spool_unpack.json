@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:spring_steel_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:spring_steel_wire",
+    "count": 9
+  }
+}

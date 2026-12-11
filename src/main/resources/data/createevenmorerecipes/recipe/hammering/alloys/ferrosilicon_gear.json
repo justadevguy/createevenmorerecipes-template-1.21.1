@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/ferrosilicon"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/ferrosilicon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ferrosilicon_gear"
+    }
+  ]
+}

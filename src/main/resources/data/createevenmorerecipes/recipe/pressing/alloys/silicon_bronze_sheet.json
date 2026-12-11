@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/silicon_bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silicon_bronze_sheet"
+    }
+  ]
+}

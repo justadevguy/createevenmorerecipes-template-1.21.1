@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/tool_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:tool_steel_ingot",
+    "count": 9
+  }
+}

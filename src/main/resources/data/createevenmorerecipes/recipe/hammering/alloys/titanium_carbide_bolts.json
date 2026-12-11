@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium_carbide"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:titanium_carbide_bolts",
+      "count": 6
+    }
+  ]
+}

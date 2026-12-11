@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/brazing_alloy"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:brazing_alloy_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/constantan"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:constantan_nugget",
+    "count": 9
+  }
+}

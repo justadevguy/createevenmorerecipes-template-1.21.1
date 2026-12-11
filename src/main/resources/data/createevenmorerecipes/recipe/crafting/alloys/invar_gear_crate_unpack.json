@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:invar_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:invar_gear",
+    "count": 9
+  }
+}

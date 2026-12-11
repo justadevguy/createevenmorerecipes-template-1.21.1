@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CSC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/titanium_carbide"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:blazesteel_hob"
+  }
+}

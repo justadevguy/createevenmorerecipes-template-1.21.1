@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/titanium_carbide"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_carbide_nugget",
+    "count": 9
+  }
+}

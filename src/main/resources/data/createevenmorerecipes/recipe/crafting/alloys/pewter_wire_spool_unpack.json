@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:pewter_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pewter_wire",
+    "count": 9
+  }
+}

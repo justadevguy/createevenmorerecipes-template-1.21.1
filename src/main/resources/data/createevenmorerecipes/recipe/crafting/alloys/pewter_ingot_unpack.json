@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/pewter"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:pewter_nugget",
+    "count": 9
+  }
+}

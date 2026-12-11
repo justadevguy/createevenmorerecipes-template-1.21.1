@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:alloying",
+  "processing_time": 180,
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/ingots/red_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nichrome_ingot",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "RSR",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/bushings/babbitt_metal"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/babbitt_metal"
+    },
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/babbitt_metal"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:babbitt_bearing_kit"
+  }
+}

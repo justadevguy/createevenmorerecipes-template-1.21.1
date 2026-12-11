@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/nichrome"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:nichrome_bolts",
+      "count": 6
+    }
+  ]
+}

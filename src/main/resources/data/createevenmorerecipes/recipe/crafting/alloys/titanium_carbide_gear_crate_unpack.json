@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:titanium_carbide_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:titanium_carbide_gear",
+    "count": 9
+  }
+}

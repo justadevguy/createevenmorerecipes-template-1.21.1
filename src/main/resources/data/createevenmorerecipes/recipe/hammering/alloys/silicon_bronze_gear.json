@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/silicon_bronze"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/silicon_bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:silicon_bronze_gear"
+    }
+  ]
+}

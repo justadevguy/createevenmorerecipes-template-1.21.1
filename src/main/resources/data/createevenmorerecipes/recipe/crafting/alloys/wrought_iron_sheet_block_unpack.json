@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/wrought_iron"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:wrought_iron_ingot",
+    "count": 9
+  }
+}

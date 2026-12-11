@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 2,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/babbitt_metal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:bronze_bushing",
+      "count": 3
+    }
+  ]
+}

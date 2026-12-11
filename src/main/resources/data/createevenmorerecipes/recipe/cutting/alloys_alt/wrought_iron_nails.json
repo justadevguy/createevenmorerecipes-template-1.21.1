@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/wrought_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:iron_nails",
+      "count": 16
+    }
+  ]
+}

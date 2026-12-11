@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "GMG",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "M": {
+      "item": "createevenmorerecipes:industrial_mechanism"
+    },
+    "F": {
+      "item": "createevenmorerecipes:smokestack"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:baghouse",
+    "count": 1
+  }
+}

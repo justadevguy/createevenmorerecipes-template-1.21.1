@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/brazing_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:brazing_alloy_wire",
+      "count": 4
+    }
+  ]
+}

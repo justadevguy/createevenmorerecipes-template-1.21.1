@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N",
+    "I",
+    "N"
+  ],
+  "key": {
+    "N": {
+      "tag": "createevenmorerecipes:gated/nuggets/wrought_iron"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/wrought_iron"
+    }
+  },
+  "result": {
+    "id": "minecraft:chain",
+    "count": 3
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:constantan_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:constantan_gear",
+    "count": 9
+  }
+}

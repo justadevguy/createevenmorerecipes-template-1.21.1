@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nichrome_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nichrome_gear",
+    "count": 9
+  }
+}

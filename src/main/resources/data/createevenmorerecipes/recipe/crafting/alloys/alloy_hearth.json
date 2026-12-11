@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "CBC",
+    "FTF"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "tag": "createevenmorerecipes:gated/plates/silicon_bronze"
+    },
+    "B": {
+      "item": "create:basin"
+    },
+    "F": {
+      "item": "createevenmorerecipes:firebricks"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:alloy_hearth"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:babbitt_metal_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.alloys.pewter_babbitt.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.alloys.pewter_babbitt.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_babbitt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:babbitt_metal_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:alloys/alloy_hearth"
+}

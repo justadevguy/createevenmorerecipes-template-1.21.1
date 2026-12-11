@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createevenmorerecipes:block/titanium_carbide_wire_spool"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/titanium_carbide_wire_spool_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createevenmorerecipes:block/titanium_carbide_wire_spool_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

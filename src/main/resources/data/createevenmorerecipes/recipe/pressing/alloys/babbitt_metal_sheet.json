@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/babbitt_metal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:babbitt_metal_sheet"
+    }
+  ]
+}

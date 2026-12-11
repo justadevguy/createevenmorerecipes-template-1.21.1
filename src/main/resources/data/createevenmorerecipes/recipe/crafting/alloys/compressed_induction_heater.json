@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "GHG",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/storage_blocks/nichrome"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/invar"
+    },
+    "H": {
+      "item": "createevenmorerecipes:induction_heater"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_induction_heater"
+  }
+}

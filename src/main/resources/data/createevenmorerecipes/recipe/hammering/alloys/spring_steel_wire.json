@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spring_steel_wire",
+      "count": 4
+    }
+  ]
+}

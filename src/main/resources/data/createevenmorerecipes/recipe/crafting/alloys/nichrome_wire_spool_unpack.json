@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nichrome_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nichrome_wire",
+    "count": 9
+  }
+}

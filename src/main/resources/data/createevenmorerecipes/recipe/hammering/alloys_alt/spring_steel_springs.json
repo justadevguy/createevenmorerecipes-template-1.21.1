@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/rods/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:steel_spring",
+      "count": 4
+    }
+  ]
+}

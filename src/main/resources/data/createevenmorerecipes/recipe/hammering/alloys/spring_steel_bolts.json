@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/spring_steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:spring_steel_bolts",
+      "count": 6
+    }
+  ]
+}

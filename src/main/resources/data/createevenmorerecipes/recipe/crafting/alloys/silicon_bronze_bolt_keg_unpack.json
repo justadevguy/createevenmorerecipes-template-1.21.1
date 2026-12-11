@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_bronze_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silicon_bronze_bolts",
+    "count": 9
+  }
+}

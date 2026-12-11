@@ -1,0 +1,14 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wrought_iron_ingot"
+    }
+  ]
+}

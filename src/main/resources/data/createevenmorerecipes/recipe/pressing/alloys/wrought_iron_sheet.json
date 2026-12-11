@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/wrought_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:wrought_iron_sheet"
+    }
+  ]
+}

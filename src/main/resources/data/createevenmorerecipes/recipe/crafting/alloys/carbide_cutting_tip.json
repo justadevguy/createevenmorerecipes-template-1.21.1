@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "BMB",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/titanium_carbide"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/titanium_carbide"
+    },
+    "M": {
+      "item": "createevenmorerecipes:titanium_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:carbide_cutting_tip"
+  }
+}

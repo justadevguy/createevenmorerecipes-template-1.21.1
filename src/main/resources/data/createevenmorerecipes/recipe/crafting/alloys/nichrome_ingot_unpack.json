@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/nichrome"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nichrome_nugget",
+    "count": 9
+  }
+}

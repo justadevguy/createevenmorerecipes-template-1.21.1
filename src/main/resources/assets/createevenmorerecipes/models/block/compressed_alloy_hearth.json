@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/compressed_alloy_hearth_top",
+    "bottom": "createevenmorerecipes:block/compressed_alloy_hearth_side",
+    "side": "createevenmorerecipes:block/compressed_alloy_hearth_side"
+  }
+}

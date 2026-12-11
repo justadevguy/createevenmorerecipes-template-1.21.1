@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/hardware_storage/pewter_wire_spool_end",
+    "side": "createevenmorerecipes:block/hardware_storage/pewter_wire_spool_side"
+  }
+}

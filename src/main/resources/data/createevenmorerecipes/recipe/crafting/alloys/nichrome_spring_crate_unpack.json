@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:nichrome_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:nichrome_spring",
+    "count": 9
+  }
+}

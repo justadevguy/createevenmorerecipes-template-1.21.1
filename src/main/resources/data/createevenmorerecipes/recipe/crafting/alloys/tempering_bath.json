@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "GTG",
+    "SMS"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/bronze"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:tempering_bath"
+  }
+}

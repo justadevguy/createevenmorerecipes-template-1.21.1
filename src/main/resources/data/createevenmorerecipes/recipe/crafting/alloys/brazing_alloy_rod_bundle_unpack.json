@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brazing_alloy_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:brazing_alloy_rod",
+    "count": 9
+  }
+}

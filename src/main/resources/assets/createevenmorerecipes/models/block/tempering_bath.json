@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/tempering_bath_top",
+    "bottom": "createevenmorerecipes:block/tempering_bath_side",
+    "side": "createevenmorerecipes:block/tempering_bath_side"
+  }
+}

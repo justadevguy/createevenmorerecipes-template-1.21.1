@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:brazing_alloy_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:brazing_alloy_bolts",
+    "count": 9
+  }
+}

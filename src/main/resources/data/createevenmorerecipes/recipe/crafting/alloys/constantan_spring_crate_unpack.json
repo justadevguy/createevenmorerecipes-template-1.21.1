@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:constantan_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:constantan_spring",
+    "count": 9
+  }
+}

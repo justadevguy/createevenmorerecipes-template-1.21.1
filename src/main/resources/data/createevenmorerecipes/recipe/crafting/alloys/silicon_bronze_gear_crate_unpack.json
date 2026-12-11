@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:silicon_bronze_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:silicon_bronze_gear",
+    "count": 9
+  }
+}

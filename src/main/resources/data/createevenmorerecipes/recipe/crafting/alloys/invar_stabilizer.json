@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "BMB",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/invar"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/invar"
+    },
+    "M": {
+      "item": "createevenmorerecipes:steel_gearset"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:invar_stabilizer"
+  }
+}

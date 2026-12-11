@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/compressed_tempering_bath",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/compressed_tempering_bath"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createevenmorerecipes:block/compressed_induction_heater_top_lit",
+    "bottom": "createevenmorerecipes:block/compressed_induction_heater_side",
+    "side": "createevenmorerecipes:block/compressed_induction_heater_side"
+  }
+}

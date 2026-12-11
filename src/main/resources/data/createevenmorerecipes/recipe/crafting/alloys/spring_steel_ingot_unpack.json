@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/spring_steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:spring_steel_nugget",
+    "count": 9
+  }
+}

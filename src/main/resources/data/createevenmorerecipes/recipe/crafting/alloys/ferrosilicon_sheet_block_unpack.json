@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/ferrosilicon"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:ferrosilicon_ingot",
+    "count": 9
+  }
+}

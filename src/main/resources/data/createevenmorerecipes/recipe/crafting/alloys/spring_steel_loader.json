@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "RGR",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/springs/spring_steel"
+    },
+    "R": {
+      "tag": "createevenmorerecipes:gated/rods/spring_steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/spring_steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:spring_steel_loader"
+  }
+}

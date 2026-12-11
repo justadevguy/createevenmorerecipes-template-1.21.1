@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/invar"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/invar"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:invar_gear"
+    }
+  ]
+}

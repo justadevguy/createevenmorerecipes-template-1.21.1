@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/babbitt_metal"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:babbitt_metal_ingot",
+    "count": 9
+  }
+}

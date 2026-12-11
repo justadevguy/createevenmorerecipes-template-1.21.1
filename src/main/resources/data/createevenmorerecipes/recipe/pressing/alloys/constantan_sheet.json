@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/constantan"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:constantan_sheet"
+    }
+  ]
+}

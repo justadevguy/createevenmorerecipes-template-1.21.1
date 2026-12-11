@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "GHG",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/storage_blocks/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/tool_steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:alloy_hearth"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_alloy_hearth"
+  }
+}

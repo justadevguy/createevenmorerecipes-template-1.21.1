@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_carbide_ingot"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.alloys.titanium_carbide.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.alloys.titanium_carbide.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_carbide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:titanium_carbide_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:alloys/tempering_bath"
+}

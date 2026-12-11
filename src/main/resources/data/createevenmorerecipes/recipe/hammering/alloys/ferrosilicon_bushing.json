@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 3,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/ferrosilicon"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ferrosilicon_bushing",
+      "count": 2
+    }
+  ]
+}

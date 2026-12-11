@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "GHG",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/storage_blocks/steel"
+    },
+    "G": {
+      "tag": "createevenmorerecipes:gated/gears/spring_steel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:tempering_bath"
+    },
+    "T": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:compressed_tempering_bath"
+  }
+}
