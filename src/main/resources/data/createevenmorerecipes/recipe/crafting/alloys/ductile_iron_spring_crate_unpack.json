@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ductile_iron_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:ductile_iron_spring",
+    "count": 9
+  }
+}

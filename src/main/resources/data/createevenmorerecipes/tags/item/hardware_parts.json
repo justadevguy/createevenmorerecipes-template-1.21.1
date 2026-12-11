@@ -116,6 +116,20 @@
     "createevenmorerecipes:titanium_carbide_spring",
     "createevenmorerecipes:titanium_carbide_wire",
     "createevenmorerecipes:titanium_carbide_bushing",
-    "createevenmorerecipes:titanium_carbide_offcuts"
+    "createevenmorerecipes:titanium_carbide_offcuts",
+    "createevenmorerecipes:ductile_iron_rod",
+    "createevenmorerecipes:ductile_iron_gear",
+    "createevenmorerecipes:ductile_iron_bolts",
+    "createevenmorerecipes:ductile_iron_spring",
+    "createevenmorerecipes:ductile_iron_wire",
+    "createevenmorerecipes:ductile_iron_bushing",
+    "createevenmorerecipes:ductile_iron_offcuts",
+    "createevenmorerecipes:gunmetal_rod",
+    "createevenmorerecipes:gunmetal_gear",
+    "createevenmorerecipes:gunmetal_bolts",
+    "createevenmorerecipes:gunmetal_spring",
+    "createevenmorerecipes:gunmetal_wire",
+    "createevenmorerecipes:gunmetal_bushing",
+    "createevenmorerecipes:gunmetal_offcuts"
   ]
 }

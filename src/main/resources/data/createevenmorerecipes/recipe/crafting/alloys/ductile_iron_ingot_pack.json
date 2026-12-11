@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "createevenmorerecipes:gated/nuggets/ductile_iron"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:ductile_iron_ingot"
+  }
+}

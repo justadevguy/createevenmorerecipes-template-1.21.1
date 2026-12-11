@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/gunmetal"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:gunmetal_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gunmetal_rod_bundle"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:gunmetal_rod",
+    "count": 9
+  }
+}

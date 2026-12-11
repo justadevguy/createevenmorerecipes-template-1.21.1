@@ -20,6 +20,8 @@
     "#c:plates/nichrome",
     "#c:plates/invar",
     "#c:plates/constantan",
-    "#c:plates/titanium_carbide"
+    "#c:plates/titanium_carbide",
+    "#c:plates/ductile_iron",
+    "#c:plates/gunmetal"
   ]
 }

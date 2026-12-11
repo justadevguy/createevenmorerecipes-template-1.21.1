@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/ductile_iron"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/ductile_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ductile_iron_gear"
+    }
+  ]
+}

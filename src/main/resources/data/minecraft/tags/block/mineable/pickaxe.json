@@ -1356,6 +1356,10 @@
     "createevenmorerecipes:tallow_candle",
     "createevenmorerecipes:stone_brazier",
     "createevenmorerecipes:slate_shingle_roof",
-    "createevenmorerecipes:cave_chalk_mark"
+    "createevenmorerecipes:cave_chalk_mark",
+    "createevenmorerecipes:ductile_iron_sheet_block",
+    "createevenmorerecipes:ductile_iron_rod_bundle",
+    "createevenmorerecipes:gunmetal_sheet_block",
+    "createevenmorerecipes:gunmetal_rod_bundle"
   ]
 }

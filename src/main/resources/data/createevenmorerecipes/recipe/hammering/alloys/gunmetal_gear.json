@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:hammering",
+  "processing_time": 4,
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/plates/gunmetal"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/gunmetal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gunmetal_gear"
+    }
+  ]
+}

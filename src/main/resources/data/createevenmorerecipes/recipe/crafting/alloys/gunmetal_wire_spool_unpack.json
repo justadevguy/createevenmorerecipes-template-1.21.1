@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gunmetal_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:gunmetal_wire",
+    "count": 9
+  }
+}

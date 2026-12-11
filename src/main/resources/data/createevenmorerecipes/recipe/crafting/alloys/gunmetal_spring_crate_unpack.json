@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gunmetal_spring_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:gunmetal_spring",
+    "count": 9
+  }
+}

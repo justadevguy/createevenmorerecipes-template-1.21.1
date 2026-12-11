@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:ductile_iron_bolt_keg"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:ductile_iron_bolts",
+    "count": 9
+  }
+}

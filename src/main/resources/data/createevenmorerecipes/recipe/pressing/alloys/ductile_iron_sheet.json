@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/ductile_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ductile_iron_sheet"
+    }
+  ]
+}

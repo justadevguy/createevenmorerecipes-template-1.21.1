@@ -19,7 +19,9 @@ public enum UtilityMetal {
     NICHROME("nichrome", "Nichrome", 0xFF9E948C, 5.5f, 7.0f, MapColor.COLOR_LIGHT_GRAY),
     INVAR("invar", "Invar", 0xFF7B857F, 5.5f, 7.0f, MapColor.COLOR_GRAY),
     CONSTANTAN("constantan", "Constantan", 0xFFC98A68, 5.0f, 6.5f, MapColor.COLOR_ORANGE),
-    TITANIUM_CARBIDE("titanium_carbide", "Titanium Carbide", 0xFF3E4452, 7.0f, 10.0f, MapColor.COLOR_BLACK);
+    TITANIUM_CARBIDE("titanium_carbide", "Titanium Carbide", 0xFF3E4452, 7.0f, 10.0f, MapColor.COLOR_BLACK),
+    DUCTILE_IRON("ductile_iron", "Ductile Iron", 0xFF4A5058, 5.0f, 7.0f, MapColor.COLOR_GRAY),
+    GUNMETAL("gunmetal", "Gunmetal", 0xFF7A5C3E, 5.0f, 6.5f, MapColor.COLOR_BROWN);
 
     public final String id;
     public final String displayName;
