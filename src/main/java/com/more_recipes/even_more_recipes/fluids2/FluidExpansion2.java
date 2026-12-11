@@ -22,6 +22,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.init(); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.init(); // X1b
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.init(); // X2
+        com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.init(); // X3
         // one line per stage sub-holder: Xxx.init();
     }
 
@@ -37,6 +38,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.commonSetup(); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.commonSetup(); // X1b
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.commonSetup(); // X2
+        com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.commonSetup(); // X3
         // one line per stage sub-holder: Xxx.commonSetup();
     }
 
@@ -44,6 +46,7 @@ public final class FluidExpansion2 {
         com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.registerCapabilities(event); // X1a
         com.more_recipes.even_more_recipes.fluids2.Cellar.registerCapabilities(event); // X1b
         com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.registerCapabilities(event); // X2
+        com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.registerCapabilities(event); // X3
         // one line per stage sub-holder: Xxx.registerCapabilities(event);
     }
 
@@ -53,6 +56,7 @@ public final class FluidExpansion2 {
         items.addAll(com.more_recipes.even_more_recipes.fluids2.brewing.Brewery.tabItems()); // X1a
         items.addAll(com.more_recipes.even_more_recipes.fluids2.Cellar.tabItems()); // X1b
         items.addAll(com.more_recipes.even_more_recipes.fluids2.polymers.Polymers.tabItems()); // X2
+        items.addAll(com.more_recipes.even_more_recipes.fluids2.finishes.Finishes.tabItems()); // X3
         // one line per stage sub-holder: items.addAll(Xxx.tabItems());
         return items;
     }

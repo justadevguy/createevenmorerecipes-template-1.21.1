@@ -1,0 +1,42 @@
+{
+  "family": "terracotta",
+  "base": [
+    "minecraft:terracotta"
+  ],
+  "colours": {
+    "white": "minecraft:white_terracotta",
+    "orange": "minecraft:orange_terracotta",
+    "magenta": "minecraft:magenta_terracotta",
+    "light_blue": "minecraft:light_blue_terracotta",
+    "yellow": "minecraft:yellow_terracotta",
+    "lime": "minecraft:lime_terracotta",
+    "pink": "minecraft:pink_terracotta",
+    "gray": "minecraft:gray_terracotta",
+    "light_gray": "minecraft:light_gray_terracotta",
+    "cyan": "minecraft:cyan_terracotta",
+    "purple": "minecraft:purple_terracotta",
+    "blue": "minecraft:blue_terracotta",
+    "brown": "minecraft:brown_terracotta",
+    "green": "minecraft:green_terracotta",
+    "red": "minecraft:red_terracotta",
+    "black": "minecraft:black_terracotta"
+  },
+  "sealed": {
+    "white": "minecraft:white_glazed_terracotta",
+    "orange": "minecraft:orange_glazed_terracotta",
+    "magenta": "minecraft:magenta_glazed_terracotta",
+    "light_blue": "minecraft:light_blue_glazed_terracotta",
+    "yellow": "minecraft:yellow_glazed_terracotta",
+    "lime": "minecraft:lime_glazed_terracotta",
+    "pink": "minecraft:pink_glazed_terracotta",
+    "gray": "minecraft:gray_glazed_terracotta",
+    "light_gray": "minecraft:light_gray_glazed_terracotta",
+    "cyan": "minecraft:cyan_glazed_terracotta",
+    "purple": "minecraft:purple_glazed_terracotta",
+    "blue": "minecraft:blue_glazed_terracotta",
+    "brown": "minecraft:brown_glazed_terracotta",
+    "green": "minecraft:green_glazed_terracotta",
+    "red": "minecraft:red_glazed_terracotta",
+    "black": "minecraft:black_glazed_terracotta"
+  }
+}

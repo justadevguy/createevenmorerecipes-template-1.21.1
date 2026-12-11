@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:black_painted_tile"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:black_painted_tile_slab"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "family": "painted_steel_plating",
+  "base": [
+    "createevenmorerecipes:steel_plating"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_steel_plating",
+    "orange": "createevenmorerecipes:orange_painted_steel_plating",
+    "magenta": "createevenmorerecipes:magenta_painted_steel_plating",
+    "light_blue": "createevenmorerecipes:light_blue_painted_steel_plating",
+    "yellow": "createevenmorerecipes:yellow_painted_steel_plating",
+    "lime": "createevenmorerecipes:lime_painted_steel_plating",
+    "pink": "createevenmorerecipes:pink_painted_steel_plating",
+    "gray": "createevenmorerecipes:gray_painted_steel_plating",
+    "light_gray": "createevenmorerecipes:light_gray_painted_steel_plating",
+    "cyan": "createevenmorerecipes:cyan_painted_steel_plating",
+    "purple": "createevenmorerecipes:purple_painted_steel_plating",
+    "blue": "createevenmorerecipes:blue_painted_steel_plating",
+    "brown": "createevenmorerecipes:brown_painted_steel_plating",
+    "green": "createevenmorerecipes:green_painted_steel_plating",
+    "red": "createevenmorerecipes:red_painted_steel_plating",
+    "black": "createevenmorerecipes:black_painted_steel_plating"
+  }
+}

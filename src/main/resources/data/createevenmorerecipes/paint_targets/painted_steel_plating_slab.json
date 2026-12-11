@@ -1,0 +1,24 @@
+{
+  "family": "painted_steel_plating_slab",
+  "base": [
+    "createevenmorerecipes:steel_plating_slab"
+  ],
+  "colours": {
+    "white": "createevenmorerecipes:white_painted_steel_plating_slab",
+    "orange": "createevenmorerecipes:orange_painted_steel_plating_slab",
+    "magenta": "createevenmorerecipes:magenta_painted_steel_plating_slab",
+    "light_blue": "createevenmorerecipes:light_blue_painted_steel_plating_slab",
+    "yellow": "createevenmorerecipes:yellow_painted_steel_plating_slab",
+    "lime": "createevenmorerecipes:lime_painted_steel_plating_slab",
+    "pink": "createevenmorerecipes:pink_painted_steel_plating_slab",
+    "gray": "createevenmorerecipes:gray_painted_steel_plating_slab",
+    "light_gray": "createevenmorerecipes:light_gray_painted_steel_plating_slab",
+    "cyan": "createevenmorerecipes:cyan_painted_steel_plating_slab",
+    "purple": "createevenmorerecipes:purple_painted_steel_plating_slab",
+    "blue": "createevenmorerecipes:blue_painted_steel_plating_slab",
+    "brown": "createevenmorerecipes:brown_painted_steel_plating_slab",
+    "green": "createevenmorerecipes:green_painted_steel_plating_slab",
+    "red": "createevenmorerecipes:red_painted_steel_plating_slab",
+    "black": "createevenmorerecipes:black_painted_steel_plating_slab"
+  }
+}

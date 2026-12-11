@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/fluids2/x3/red_painted_plaster_slab"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/fluids2/x3/red_painted_plaster_slab_top"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/fluids2/x3/red_painted_plaster"
+    }
+  }
+}

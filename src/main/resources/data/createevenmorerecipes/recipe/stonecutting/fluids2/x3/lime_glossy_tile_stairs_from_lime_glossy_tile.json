@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:lime_glossy_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:lime_glossy_tile_stairs"
+  }
+}

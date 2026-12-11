@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:white_painted_plaster"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:white_painted_plaster_stairs"
+  }
+}

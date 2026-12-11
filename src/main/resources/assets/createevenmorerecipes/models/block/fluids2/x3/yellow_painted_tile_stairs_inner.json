@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x3/yellow_painted_tile",
+    "top": "createevenmorerecipes:block/fluids2/x3/yellow_painted_tile",
+    "side": "createevenmorerecipes:block/fluids2/x3/yellow_painted_tile"
+  }
+}

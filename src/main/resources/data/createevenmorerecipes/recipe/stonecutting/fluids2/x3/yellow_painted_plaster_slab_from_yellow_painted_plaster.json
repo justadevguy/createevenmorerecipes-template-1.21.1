@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:yellow_painted_plaster"
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:yellow_painted_plaster_slab"
+  }
+}

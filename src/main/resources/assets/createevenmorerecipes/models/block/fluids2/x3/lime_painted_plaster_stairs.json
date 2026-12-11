@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x3/lime_painted_plaster",
+    "top": "createevenmorerecipes:block/fluids2/x3/lime_painted_plaster",
+    "side": "createevenmorerecipes:block/fluids2/x3/lime_painted_plaster"
+  }
+}

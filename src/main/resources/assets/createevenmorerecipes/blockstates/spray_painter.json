@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/fluids2/x3/spray_painter"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/fluids2/x3/spray_painter",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/fluids2/x3/spray_painter",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/fluids2/x3/spray_painter",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/fluids2/x3/spray_painter",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/fluids2/x3/spray_painter",
+      "x": 90
+    }
+  }
+}

@@ -53,7 +53,8 @@
       "^carbonator$",
       "^(compressed_|parallel_|routed_)?injection_molder$",
       "^fiberglass_layup_table$",
-      "^foam_sprayer$"
+      "^foam_sprayer$",
+      "^spray_painter$"
     ],
     "_comment": "Targets only. An input counts as gated when it is the mechanism, matches these patterns, or is itself made only by gated recipes (computed)."
   },

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:light_gray_painted_brick"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:light_gray_painted_brick_stairs"
+  }
+}

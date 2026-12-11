@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/fluids2/x3/gray_glossy_tile",
+    "top": "createevenmorerecipes:block/fluids2/x3/gray_glossy_tile",
+    "side": "createevenmorerecipes:block/fluids2/x3/gray_glossy_tile"
+  }
+}

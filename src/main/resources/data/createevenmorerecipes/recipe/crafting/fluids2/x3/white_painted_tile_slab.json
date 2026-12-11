@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:white_painted_tile"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:white_painted_tile_slab"
+  }
+}
