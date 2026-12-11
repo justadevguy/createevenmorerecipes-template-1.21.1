@@ -55,6 +55,8 @@
       "^(compressed_)?reverse_osmosis_unit$",
       "^(compressed_)?algae_bioreactor$",
       "^hydrolyzer$",
+      "^fertigation_manifold$",
+      "^septic_inlet$",
       "^(compressed_|parallel_|routed_)?injection_molder$",
       "^fiberglass_layup_table$",
       "^foam_sprayer$",

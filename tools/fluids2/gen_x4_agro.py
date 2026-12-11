@@ -8,7 +8,7 @@ Usage (from the repo root, needs Pillow): python3 tools/fluids2/gen_x4_agro.py
 Writes (deterministic, a rerun leaves git status clean): textures, models (children of the X1a Kettle model), blockstates,
 item models, loot tables, crafting recipes (recipe/crafting/fluids2/), the recipes of the X4 types (`digesting`, `osmosis`,
 `algae_growing`, `hydrolyzing`) in recipe/<type>/fluids2/, the mineable/pickaxe and create:non_movable appends, the
-`septic_waste` and `algae_light_sources` tags and the lang block (appended, keys that are missing).
+`septic_waste` tag and the lang block (appended, keys that are missing).
 """
 
 import x5_common as c
@@ -27,6 +27,10 @@ OSMOSIS = ["reverse_osmosis_unit", "compressed_reverse_osmosis_unit"]
 # ---- Algae Bioreactor and Hydrolyzer ---------------------------------------------------------------------------------
 ALGAE = ["algae_bioreactor", "compressed_algae_bioreactor"]
 HYDROLYZER = ["hydrolyzer"]
+FERTIGATION = ["fertigation_manifold"]
+SEPTIC = ["septic_inlet"]
+SEPTIC_WASTE = ["minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:fermented_spider_eye",
+                "minecraft:poisonous_potato", mod("rich_compost")]
 BRONZE_SHEET = "%s:block/bronze_sheet_block" % c.MOD
 
 KETTLE = mod("block/fluids2/brewing_kettle")
@@ -51,6 +55,10 @@ def textures():
     save_texture("%s/algae_inside" % TEXDIR, recolour(bronze, c.DARK))
     save_texture("%s/hydrolyzer_body" % TEXDIR, recolour(bronze, c.RUST))
     save_texture("%s/hydrolyzer_inside" % TEXDIR, recolour(bronze, c.DARK))
+
+    save_texture("%s/fertigation_body" % TEXDIR, recolour(cast, CAST_GREEN))
+    save_texture("%s/septic_body" % TEXDIR, recolour(cast, CAST_BROWN))
+    save_texture("%s/septic_inside" % TEXDIR, recolour(cast, c.DARK))
 
     img = c.new_icon()  # Membrane: a pale blue sheet with a faint grid
     c.rect(img, 2, 2, 13, 13, (170, 214, 230))
@@ -83,6 +91,33 @@ def models():
         "body": cobody, "particle": cobody, "inside": oinside, "rim": STEEL_SHEET, "band": STEEL_SHEET}))
 
 
+    fbody = mod("%s/fertigation_body" % TEXDIR)
+    write_model("block/fluids2/fertigation_manifold", {
+        "parent": "minecraft:block/block",
+        "textures": {"body": fbody, "particle": fbody},
+        "elements": [
+            c.box([1, 0, 1], [15, 2, 15], "#body", name="base"),
+            c.box([0, 2, 6], [16, 8, 10], "#body", name="header_x"),
+            c.box([6, 2, 0], [10, 8, 16], "#body", name="header_z"),
+            c.box([5, 8, 5], [11, 10, 11], "#body", name="hub"),
+        ],
+    })
+    sbody = mod("%s/septic_body" % TEXDIR)
+    sinside = mod("%s/septic_inside" % TEXDIR)
+    write_model("block/fluids2/septic_inlet", {
+        "parent": "minecraft:block/block",
+        "textures": {"body": sbody, "inside": sinside, "particle": sbody},
+        "elements": [
+            c.box([1, 0, 1], [15, 6, 15], "#body", name="tank"),
+            c.box([0, 6, 0], [16, 8, 16], "#body", name="plate"),
+            c.box([0, 8, 0], [16, 12, 2], "#body", name="rim_n"),
+            c.box([0, 8, 14], [16, 12, 16], "#body", name="rim_s"),
+            c.box([0, 8, 2], [2, 12, 14], "#body", name="rim_w"),
+            c.box([14, 8, 2], [16, 12, 14], "#body", name="rim_e"),
+            c.box([2, 8, 2], [14, 9, 14], "#inside", name="floor"),
+        ],
+    })
+
     ainside = mod("%s/algae_inside" % TEXDIR)
     for name, tex in (("algae_bioreactor", "algae_body"), ("compressed_algae_bioreactor", "compressed_algae_body")):
         body = mod("%s/%s" % (TEXDIR, tex))
@@ -95,7 +130,7 @@ def models():
 
 
 def blockstates():
-    for b in DIG_SINGLE + DIG_MASTERS + OSMOSIS + ALGAE + HYDROLYZER:
+    for b in DIG_SINGLE + DIG_MASTERS + OSMOSIS + ALGAE + HYDROLYZER + FERTIGATION + SEPTIC:
         model = mod("block/fluids2/%s" % b)
         if b in DIG_MASTERS:
             states = {"axis=x": {"model": model}, "axis=z": {"model": model, "y": 90}}
@@ -123,6 +158,10 @@ def crafting():
     bronze_gear = c.tag("createevenmorerecipes:gated/gears/bronze")
     rivets = item(mod("bronze_rivets"))
     out = {
+        "fertigation_manifold": shaped("fertigation_manifold", ["PXP", "TCT", "PPP"], {
+            "P": PLATES_CAST, "X": pipe, "T": THERMAL, "C": item(mod("cast_iron_casing"))}),
+        "septic_inlet": shaped("septic_inlet", ["PHP", "TCT", "PPP"], {
+            "P": PLATES_CAST, "H": item("minecraft:hopper"), "T": THERMAL, "C": item(mod("cast_iron_casing"))}),
         "algae_bioreactor": shaped("algae_bioreactor", ["PTP", "GCG", "PRP"], {
             "P": bronze_plates, "T": THERMAL, "G": item("minecraft:glass"), "C": item("minecraft:cauldron"), "R": rivets}),
         "compressed_algae_bioreactor": shaped("compressed_algae_bioreactor", ["GMG", "SXS", "RSR"], {
@@ -204,8 +243,9 @@ def machine_recipes():
 
 
 def tags():
-    c.append_pickaxe(DIG_SINGLE + DIG_MASTERS + DIG_LANES + OSMOSIS + ALGAE + HYDROLYZER)
-    c.append_non_movable(DIG_SINGLE + OSMOSIS + ALGAE + HYDROLYZER)
+    c.append_pickaxe(DIG_SINGLE + DIG_MASTERS + DIG_LANES + OSMOSIS + ALGAE + HYDROLYZER + FERTIGATION + SEPTIC)
+    c.append_non_movable(DIG_SINGLE + OSMOSIS + ALGAE + HYDROLYZER + FERTIGATION + SEPTIC)
+    c.write_json(c.MODID_DATA / "tags/item/septic_waste.json", {"values": SEPTIC_WASTE})
 
 
 def lang_entries():
@@ -251,6 +291,33 @@ def lang_entries():
     L.tip("block", "hydrolyzer",
           "A bronze vat that breaks crops and Cellulose Pulp down into Glucose Solution with an Enzyme Solution. It needs a burner below.",
           ("When powered from the top", "Runs at _16 RPM_ or more (8 SU per RPM); a run takes 30 s at 64 RPM."))
+    L.block("fertigation_manifold", "Fertigation Manifold")
+    L.block("septic_inlet", "Septic Inlet")
+    L.tip("block", "fertigation_manifold",
+          "A cast iron header that feeds a field from above: NPK Solution bone-meals crops, Soil Conditioner soaks the farmland.",
+          ("When fed NPK Solution or Soil Conditioner", "Once a second it treats up to _25_ crops on moist farmland (5 mB each, NPK: a _10%%_ bone meal pulse). It reaches _3_ blocks, or the radius of a wet, turning _Irrigation Pump_ directly below it."))
+    L.tip("block", "septic_inlet",
+          "A cast iron funnel that digests waste into Sewage: 250 mB for each Rotten Flesh, Spider Eye, Fermented Spider Eye, Poisonous Potato or Rich Compost.",
+          ("When fed by hoppers, funnels, belts or a click", "Stops taking waste when its _4000 mB_ tank is full. Pipes take the Sewage out."))
+    L["createevenmorerecipes.fertigation.pump_dry"] = "The Irrigation Pump below is dry"
+    L["createevenmorerecipes.fertigation.reach"] = "Reach %s blocks, treating %s of %s crops"
+    L["createevenmorerecipes.fluids.sprayer.bee_safe"] = "Bee safe: Pesticide spares bees"
+    L["createevenmorerecipes.fluids.sprayer.bee_unsafe"] = "Not bee safe: Pesticide kills bees"
+    L.info("fertigation_manifold", "Holds 4000 mB of NPK Solution or Soil Conditioner. Each second it treats up to 25 crops on "
+                                   "farmland with some moisture in reach (3 blocks, or the radius of a wet, turning Irrigation Pump "
+                                   "directly below): NPK Solution gives each a 10%% chance of a bone meal pulse, Soil Conditioner "
+                                   "soaks the farmland. 5 mB per crop treated.")
+    L.info("septic_inlet", "Waste items (Rotten Flesh, Spider Eye, Fermented Spider Eye, Poisonous Potato, Rich Compost) put in by "
+                           "hopper, funnel, belt or a click become 250 mB of Sewage each in a 4000 mB drain-only tank. Nature does "
+                           "not produce Sewage; this does.")
+    L.info("agro_sprayer", "The Liquid Sprayer takes four Agro fluids: NPK Solution (50 mB, bone meal on a 3x3), Growth Hormone "
+                           "(100 mB, two bone meals on a 5x5), Herbicide (50 mB, clears grass, ferns, flowers, saplings and dead "
+                           "bushes from a 5x5, crops stay) and Pesticide (100 mB, 6 magic damage to spiders, silverfish and "
+                           "endermites in a 5x3x5 box). Pesticide spares bees: a wrench on the sprayer's back face toggles "
+                           "'bee safe' (contraption sprayers are always safe).")
+    L.info("agro_fuels", "Renewable fuels: Gas Turbine Biogas 5, Butanol 12, Bio Jet Fuel 14 burn ticks per mB. Combustion Engine "
+                         "Bio Jet Fuel 38, Butanol 30 (Jet Fuel is 40). Heat Exchanger (Kindled) Bio Jet Fuel 28, Butanol 30 mB "
+                         "per 60 ticks of work.")
     L["createevenmorerecipes.algae.needs_light"] = "Needs light"
     L["createevenmorerecipes.recipe.algae_growing"] = "Algae Growing"
     L["createevenmorerecipes.recipe.hydrolyzing"] = "Hydrolysis"
@@ -285,7 +352,7 @@ def main():
     tags()
     c.write_lang(lang_entries())
     print("Agro X4: %d blocks, %d digesting, %d osmosis, %d algae, %d hydrolyzing recipes"
-          % (len(DIG_SINGLE + DIG_MASTERS + OSMOSIS + ALGAE + HYDROLYZER), len(DIGESTING), len(OSMOSIS_RECIPES),
+          % (len(DIG_SINGLE + DIG_MASTERS + OSMOSIS + ALGAE + HYDROLYZER + FERTIGATION + SEPTIC), len(DIGESTING), len(OSMOSIS_RECIPES),
              len(ALGAE_RECIPES), len(HYDROLYZING)))
 
 

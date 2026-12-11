@@ -67,6 +67,8 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
     private final ItemStackHandler dyeInv;
     private int cooldown;
     private boolean dirty;
+    /** Agro pesticide spares bees while on (the wrench toggle on the back face). */ // X4
+    private boolean beeSafe = true;
 
     public LiquidSprayerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -160,6 +162,17 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
         return prev;
     }
 
+    public boolean isBeeSafe() { // X4
+        return beeSafe;
+    }
+
+    public boolean toggleBeeSafe() { // X4
+        beeSafe = !beeSafe;
+        dirty = true;
+        setChanged();
+        return beeSafe;
+    }
+
     public DyeColor dyeColour() {
         ItemStack s = dyeInv.getStackInSlot(0);
         return s.getItem() instanceof DyeItem dye ? dye.getDyeColor() : DyeColor.LIGHT_GRAY;
@@ -189,7 +202,14 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
 
         Direction facing = getBlockState().getValue(LiquidSprayerBlock.FACING);
         BlockPos front = worldPosition.relative(facing);
-        if (applyAt(level, front, facing, stack.getFluid(), dyeColour(), false))
+        SprayerModes.beeSafe = beeSafe; // X4
+        boolean applied;
+        try {
+            applied = applyAt(level, front, facing, stack.getFluid(), dyeColour(), false);
+        } finally {
+            SprayerModes.beeSafe = true; // X4
+        }
+        if (applied)
             tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
     }
 
@@ -318,6 +338,7 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
         super.write(tag, registries, clientPacket);
         tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
         tag.put("Dye", dyeInv.serializeNBT(registries));
+        tag.putBoolean("BeeSafe", beeSafe); // X4
     }
 
     @Override
@@ -325,6 +346,7 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
         super.read(tag, registries, clientPacket);
         tank.readFromNBT(registries, tag.getCompound("Tank"));
         dyeInv.deserializeNBT(registries, tag.getCompound("Dye"));
+        beeSafe = !tag.contains("BeeSafe") || tag.getBoolean("BeeSafe"); // X4
     }
 
     @Override
@@ -336,6 +358,9 @@ public class LiquidSprayerBlockEntity extends SmartBlockEntity implements IHaveG
         else
             tooltip.add(Component.literal("    ").append(Component.translatable(
                 "createevenmorerecipes.fluids.sprayer.dye", dyeColour().getName()).withStyle(ChatFormatting.GRAY)));
+        tooltip.add(Component.literal("    ").append(Component.translatable(beeSafe
+            ? "createevenmorerecipes.fluids.sprayer.bee_safe" : "createevenmorerecipes.fluids.sprayer.bee_unsafe")
+            .withStyle(beeSafe ? ChatFormatting.GREEN : ChatFormatting.RED))); // X4
         containedFluidTooltip(tooltip, isPlayerSneaking, fillOnly);
         return true;
     }

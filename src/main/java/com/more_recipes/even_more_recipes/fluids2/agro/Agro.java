@@ -5,8 +5,10 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids2.algae.Algae;
 import com.more_recipes.even_more_recipes.fluids2.digester.Digesting;
+import com.more_recipes.even_more_recipes.fluids2.fertigation.Fertigation;
 import com.more_recipes.even_more_recipes.fluids2.hydrolyzer.Hydrolysis;
 import com.more_recipes.even_more_recipes.fluids2.osmosis.Osmosis;
+import com.more_recipes.even_more_recipes.fluids2.septic.Septic;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -24,6 +26,8 @@ public final class Agro {
         Osmosis.init();
         Algae.init();
         Hydrolysis.init();
+        Fertigation.init();
+        Septic.init();
     }
 
     public static void commonSetup() {
@@ -31,6 +35,8 @@ public final class Agro {
         Osmosis.commonSetup();
         Algae.commonSetup();
         Hydrolysis.commonSetup();
+        AgroSprayer.register();
+        AgroFuels.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -38,6 +44,8 @@ public final class Agro {
         Osmosis.registerCapabilities(event);
         Algae.registerCapabilities(event);
         Hydrolysis.registerCapabilities(event);
+        Fertigation.registerCapabilities(event);
+        Septic.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -45,6 +53,8 @@ public final class Agro {
         items.addAll(Osmosis.tabItems());
         items.addAll(Algae.tabItems());
         items.addAll(Hydrolysis.tabItems());
+        items.addAll(Fertigation.tabItems());
+        items.addAll(Septic.tabItems());
         return items;
     }
 }

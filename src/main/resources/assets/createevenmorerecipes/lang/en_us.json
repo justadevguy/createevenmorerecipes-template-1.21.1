@@ -9963,5 +9963,21 @@
   "createevenmorerecipes.recipe.hydrolyzing": "Hydrolysis",
   "createevenmorerecipes.info.fluids2.algae_bioreactor": "Water 250 + Carbon Dioxide 100 -> 100 Algae Slurry; add 10 NPK Solution for 200. 60 s, no shaft and no heat, but light: open sky by day, or a neighbouring block with light level 12 or more.",
   "createevenmorerecipes.info.fluids2.compressed_algae_bioreactor": "An Algae Bioreactor with 4 times the speed and 16 bucket tanks.",
-  "createevenmorerecipes.info.fluids2.hydrolyzer": "4 Potatoes, Wheat, Sugar Cane, Bamboo or Dried Kelp + 100 Enzyme Solution + 250 Water -> Glucose Solution (500 / 400 / 300 / 150 / 200 mB), leaving Biochar at times. Cellulose Pulp 500 + Enzyme 100 -> 500 Glucose. Needs a burner below. 30 s at 64 RPM."
+  "createevenmorerecipes.info.fluids2.hydrolyzer": "4 Potatoes, Wheat, Sugar Cane, Bamboo or Dried Kelp + 100 Enzyme Solution + 250 Water -> Glucose Solution (500 / 400 / 300 / 150 / 200 mB), leaving Biochar at times. Cellulose Pulp 500 + Enzyme 100 -> 500 Glucose. Needs a burner below. 30 s at 64 RPM.",
+  "block.createevenmorerecipes.fertigation_manifold": "Fertigation Manifold",
+  "block.createevenmorerecipes.septic_inlet": "Septic Inlet",
+  "block.createevenmorerecipes.fertigation_manifold.tooltip.summary": "A cast iron header that feeds a field from above: NPK Solution bone-meals crops, Soil Conditioner soaks the farmland.",
+  "block.createevenmorerecipes.fertigation_manifold.tooltip.condition1": "When fed NPK Solution or Soil Conditioner",
+  "block.createevenmorerecipes.septic_inlet.tooltip.summary": "A cast iron funnel that digests waste into Sewage: 250 mB for each Rotten Flesh, Spider Eye, Fermented Spider Eye, Poisonous Potato or Rich Compost.",
+  "block.createevenmorerecipes.septic_inlet.tooltip.condition1": "When fed by hoppers, funnels, belts or a click",
+  "block.createevenmorerecipes.septic_inlet.tooltip.behaviour1": "Stops taking waste when its _4000 mB_ tank is full. Pipes take the Sewage out.",
+  "createevenmorerecipes.fertigation.pump_dry": "The Irrigation Pump below is dry",
+  "createevenmorerecipes.fertigation.reach": "Reach %s blocks, treating %s of %s crops",
+  "createevenmorerecipes.fluids.sprayer.bee_safe": "Bee safe: Pesticide spares bees",
+  "createevenmorerecipes.fluids.sprayer.bee_unsafe": "Not bee safe: Pesticide kills bees",
+  "createevenmorerecipes.info.fluids2.fertigation_manifold": "Holds 4000 mB of NPK Solution or Soil Conditioner. Each second it treats up to 25 crops on farmland with some moisture in reach (3 blocks, or the radius of a wet, turning Irrigation Pump directly below): NPK Solution gives each a 10%% chance of a bone meal pulse, Soil Conditioner soaks the farmland. 5 mB per crop treated.",
+  "createevenmorerecipes.info.fluids2.septic_inlet": "Waste items (Rotten Flesh, Spider Eye, Fermented Spider Eye, Poisonous Potato, Rich Compost) put in by hopper, funnel, belt or a click become 250 mB of Sewage each in a 4000 mB drain-only tank. Nature does not produce Sewage; this does.",
+  "createevenmorerecipes.info.fluids2.agro_sprayer": "The Liquid Sprayer takes four Agro fluids: NPK Solution (50 mB, bone meal on a 3x3), Growth Hormone (100 mB, two bone meals on a 5x5), Herbicide (50 mB, clears grass, ferns, flowers, saplings and dead bushes from a 5x5, crops stay) and Pesticide (100 mB, 6 magic damage to spiders, silverfish and endermites in a 5x3x5 box). Pesticide spares bees: a wrench on the sprayer's back face toggles 'bee safe' (contraption sprayers are always safe).",
+  "createevenmorerecipes.info.fluids2.agro_fuels": "Renewable fuels: Gas Turbine Biogas 5, Butanol 12, Bio Jet Fuel 14 burn ticks per mB. Combustion Engine Bio Jet Fuel 38, Butanol 30 (Jet Fuel is 40). Heat Exchanger (Kindled) Bio Jet Fuel 28, Butanol 30 mB per 60 ticks of work.",
+  "block.createevenmorerecipes.fertigation_manifold.tooltip.behaviour1": "Once a second it treats up to _25_ crops on moist farmland (5 mB each, NPK: a _10%%_ bone meal pulse). It reaches _3_ blocks, or the radius of a wet, turning _Irrigation Pump_ directly below it."
 }

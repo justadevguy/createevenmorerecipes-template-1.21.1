@@ -74,6 +74,8 @@
     "createevenmorerecipes:compressed_reverse_osmosis_unit",
     "createevenmorerecipes:algae_bioreactor",
     "createevenmorerecipes:compressed_algae_bioreactor",
-    "createevenmorerecipes:hydrolyzer"
+    "createevenmorerecipes:hydrolyzer",
+    "createevenmorerecipes:fertigation_manifold",
+    "createevenmorerecipes:septic_inlet"
   ]
 }
