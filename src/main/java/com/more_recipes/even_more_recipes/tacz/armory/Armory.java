@@ -83,6 +83,22 @@ public final class Armory {
         "chain_link_set",
         "masterwork_blade");
 
+    // --- Weapon Rack and Armory Workbench ---
+    public static final net.neoforged.neoforge.registries.DeferredBlock<WeaponRackBlock> WEAPON_RACK = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "weapon_rack", WeaponRackBlock::new,
+        net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN)
+            .strength(2.0f, 3.0f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> WEAPON_RACK_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(WEAPON_RACK);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,
+        net.minecraft.world.level.block.entity.BlockEntityType<WeaponRackBlockEntity>> WEAPON_RACK_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("weapon_rack", () ->
+            net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(WeaponRackBlockEntity::new, WEAPON_RACK.get()).build(null));
+    public static final net.neoforged.neoforge.registries.DeferredBlock<ArmoryWorkbenchBlock> ARMORY_WORKBENCH = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "armory_workbench", ArmoryWorkbenchBlock::new,
+        net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL)
+            .strength(3.5f, 6f).sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> ARMORY_WORKBENCH_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ARMORY_WORKBENCH);
+
     public static final Map<String, DeferredItem<Item>> PARTS = new java.util.LinkedHashMap<>();
 
     static {
@@ -200,6 +216,8 @@ public final class Armory {
         for (DeferredItem<Item> tool : List.of(STEEL_RIFLING_DIE, TOOL_STEEL_RIFLING_DIE, CARBIDE_RIFLING_DIE,
             STEEL_END_MILL, TOOL_STEEL_END_MILL, CARBIDE_END_MILL))
             items.add(tool.toStack());
+        items.add(WEAPON_RACK_ITEM.toStack());
+        items.add(ARMORY_WORKBENCH_ITEM.toStack());
         PARTS.values().forEach(part -> items.add(part.toStack()));
         GRENADES.values().forEach(g -> items.add(g.toStack()));
         MELEE.values().forEach(m -> items.add(m.toStack()));

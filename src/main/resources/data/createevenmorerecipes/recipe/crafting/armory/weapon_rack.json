@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "BBB",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:planks"
+    },
+    "P": {
+      "item": "createevenmorerecipes:pistol_grip"
+    },
+    "B": {
+      "tag": "createevenmorerecipes:gated/bolts/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:weapon_rack"
+  }
+}

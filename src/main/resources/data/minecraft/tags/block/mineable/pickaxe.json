@@ -1338,7 +1338,8 @@
     "createevenmorerecipes:ordnance_filling_station",
     "createevenmorerecipes:compressed_ordnance_filling_station",
     "createevenmorerecipes:forge_fold_anvil",
-    "createevenmorerecipes:compressed_forge_fold_anvil"
+    "createevenmorerecipes:compressed_forge_fold_anvil",
+    "createevenmorerecipes:armory_workbench"
   ],
   "replace": false
 }
