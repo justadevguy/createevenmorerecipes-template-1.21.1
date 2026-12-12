@@ -201,7 +201,7 @@ def parse_javap(javap, classpath, classes):
                     fields.setdefault(last_name, set()).add(desc)
                 last_kind = last_name = None
                 continue
-            mm = re.match(r"^\s+(?:[\w<>\[\],.$?@ ]+\s+)?([\w$]+|<init>)\s*\(", line)
+            mm = re.match(r"^\s+(?:[\w<>\[\],.$?@& ]+\s+)?([\w$]+|<init>)\s*\(", line)
             if mm:
                 last_kind = "method"
                 last_name = mm.group(1)
