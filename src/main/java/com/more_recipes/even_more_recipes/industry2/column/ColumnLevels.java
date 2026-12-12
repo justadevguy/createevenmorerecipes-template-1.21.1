@@ -33,7 +33,8 @@ public final class ColumnLevels {
         SIDE_DRAW("distillation_side_draw", 16000, 0.10f, 0, false),
         PUMP_AROUND("distillation_pump_around", 4000, 0f, 2, false),
         PACKED_BED("distillation_packed_bed", 4000, 0.35f, 0, false),
-        REBOILER("distillation_reboiler", 4000, 0f, 0, true);
+        REBOILER("distillation_reboiler", 4000, 0f, 0, true),
+        CONTROLLER("distillation_controller", 4000, 0f, 0, false);
 
         public final String id;
         public final int capacity;
@@ -74,6 +75,8 @@ public final class ColumnLevels {
     public static final DeferredBlock<LevelBlock> PACKED_BED = block(Kind.PACKED_BED);
     public static final DeferredBlock<LevelBlock> REBOILER = block(Kind.REBOILER);
 
+    public static final DeferredBlock<LevelBlock> CONTROLLER = block(Kind.CONTROLLER);
+    public static final DeferredItem<BlockItem> CONTROLLER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CONTROLLER);
     public static final DeferredItem<BlockItem> SIDE_DRAW_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SIDE_DRAW);
     public static final DeferredItem<BlockItem> PUMP_AROUND_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(PUMP_AROUND);
     public static final DeferredItem<BlockItem> PACKED_BED_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(PACKED_BED);
@@ -82,7 +85,7 @@ public final class ColumnLevels {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColumnLevelBlockEntity>> BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("distillation_column_level", () -> BlockEntityType.Builder.of(
             (pos, state) -> new ColumnLevelBlockEntity(ColumnLevels.BE.get(), pos, state),
-            SIDE_DRAW.get(), PUMP_AROUND.get(), PACKED_BED.get(), REBOILER.get()).build(null));
+            SIDE_DRAW.get(), PUMP_AROUND.get(), PACKED_BED.get(), REBOILER.get(), CONTROLLER.get()).build(null));
 
     private ColumnLevels() {}
 
@@ -94,7 +97,7 @@ public final class ColumnLevels {
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
-        for (DeferredItem<BlockItem> item : List.of(SIDE_DRAW_ITEM, PUMP_AROUND_ITEM, PACKED_BED_ITEM, REBOILER_ITEM))
+        for (DeferredItem<BlockItem> item : List.of(SIDE_DRAW_ITEM, PUMP_AROUND_ITEM, PACKED_BED_ITEM, REBOILER_ITEM, CONTROLLER_ITEM))
             items.add(item.toStack());
         return items;
     }
@@ -118,6 +121,12 @@ public final class ColumnLevels {
         @Override
         public int extraRefluxLevels() {
             return kind().extraReflux;
+        }
+
+        /** A Column Controller halts the column while it gets a redstone signal. */
+        @Override
+        public boolean pausesColumn() {
+            return kind() == Kind.CONTROLLER && level != null && level.hasNeighborSignal(worldPosition);
         }
 
         @Override

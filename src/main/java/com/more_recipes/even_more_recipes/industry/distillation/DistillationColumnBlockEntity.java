@@ -297,6 +297,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         float bonus = 0;
         boolean foundVacuum = false;
         boolean foundReboil = false;
+        boolean foundPause = false;
         int foundReflux = 0;
         for (int k = 1; k <= maxTowerLevels(); k++) {
             if (!(level.getBlockEntity(worldPosition.above(k)) instanceof DistillationLevel next) || !next.fitsTower(compressed))
@@ -305,8 +306,10 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             bonus += next.speedBonus();
             foundVacuum |= next.providesVacuum();
             foundReboil |= next.reboils();
+            foundPause |= next.pausesColumn();
             foundReflux += next.extraRefluxLevels();
         }
+        paused = foundPause;
         if (foundReboil != reboil || foundReflux != extraReflux) {
             reboil = foundReboil;
             extraReflux = foundReflux;
@@ -325,6 +328,8 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     }
 
     /** True while a Reboiler Segment is in the tower: Heated fuel can run Superheated recipes, slower. */
+    /** True while a Column Controller in the tower has a redstone signal: the column does nothing. */
+    private boolean paused;
     private boolean reboil;
     /** Extra reflux levels from Pump-Around Segments (a short tower still gets reflux). */
     private int extraReflux;
@@ -380,6 +385,10 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             sendData();
         }
 
+        if (paused) {
+            setFlags(false, false, false);
+            return;
+        }
         DistillingRecipe current = findRecipe();
         if (current == null) {
             setFlags(false, false, false);

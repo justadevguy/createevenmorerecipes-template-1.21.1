@@ -12413,5 +12413,15 @@
   "advancements.createevenmorerecipes.industry2.compressed_exchanger.title": "Heat in Bulk",
   "advancements.createevenmorerecipes.industry2.compressed_exchanger.description": "Craft a Compressed Heat Exchanger",
   "advancements.createevenmorerecipes.industry2.compressed_flare.title": "Burn It All",
-  "advancements.createevenmorerecipes.industry2.compressed_flare.description": "Craft a Compressed Flare Stack"
+  "advancements.createevenmorerecipes.industry2.compressed_flare.description": "Craft a Compressed Flare Stack",
+  "block.createevenmorerecipes.smart_flare_stack": "Smart Flare Stack",
+  "block.createevenmorerecipes.smart_flare_stack.tooltip.summary": "A _Flare Stack_ with a reserve valve: an _8,000 mB_ tank that burns only the excess above _1,000 mB_, at _100 mB_ per tick.",
+  "block.createevenmorerecipes.smart_flare_stack.tooltip.condition1": "Without a redstone signal",
+  "block.createevenmorerecipes.smart_flare_stack.tooltip.behaviour1": "Burns flare fuel only while the tank holds more than _1,000 mB_, at _100 mB_ per tick. Fill-only, flare fuels only.",
+  "createevenmorerecipes.info.industry.smart_flare_stack": "Smart Flare Stack burns only what is above 1,000 mB, so the tank always keeps a reserve (for a comparator or a pilot supply). Its comparator reads the fill like a Flare Stack's. A redstone signal still pauses it. Crafting: a Flare Stack, a Comparator, a Redstone Link and 2 Steel Plates.",
+  "block.createevenmorerecipes.distillation_controller": "Column Controller",
+  "block.createevenmorerecipes.distillation_controller.tooltip.summary": "A _Distillation Segment_ with a redstone brain: it can halt the whole tower.",
+  "block.createevenmorerecipes.distillation_controller.tooltip.condition1": "While it gets a redstone signal",
+  "block.createevenmorerecipes.distillation_controller.tooltip.behaviour1": "The whole column _stops_ (no progress, no fuel use); it carries on when the signal drops. Its own 4,000 mB tank is a plain level's.",
+  "createevenmorerecipes.info.industry.distillation_controller": "The Column Controller is a Distillation Segment that pauses the tower it belongs to while it gets a redstone signal, so a column can wait for a downstream tank, a shift clock or a Smart Gauge. It adds no speed. Crafting: a Distillation Segment, a Redstone Link, a Comparator and 2 Steel Plates."
 }

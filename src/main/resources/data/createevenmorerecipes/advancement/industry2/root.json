@@ -22,6 +22,8 @@
         "items": [
           {
             "items": [
+              "createevenmorerecipes:distillation_controller",
+              "createevenmorerecipes:smart_flare_stack",
               "createevenmorerecipes:distillation_side_draw",
               "createevenmorerecipes:distillation_pump_around",
               "createevenmorerecipes:distillation_packed_bed",

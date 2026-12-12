@@ -58,6 +58,11 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         behaviours.add(tank);
     }
 
+    /** The tank must hold more than this many mB for the flare to burn (a Smart Flare Stack keeps a reserve). */
+    protected int burnAbove() {
+        return 0;
+    }
+
     public SmartFluidTank fuel() {
         return tank.getPrimaryHandler();
     }
@@ -91,7 +96,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         }
 
         int before = comparatorSignal();
-        if (!powered && fuel().getFluidAmount() > 0) {
+        if (!powered && fuel().getFluidAmount() > burnAbove()) {
             fuel().drain(burnPerTick(), IFluidHandler.FluidAction.EXECUTE);
             glow = AFTERGLOW;
         } else if (glow > 0) {

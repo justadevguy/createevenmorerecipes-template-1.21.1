@@ -53,6 +53,17 @@ public final class HeatBlocks {
             (pos, state) -> new CompressedFlareBlockEntity(HeatBlocks.COMPRESSED_FLARE_BE.get(), pos, state),
             COMPRESSED_FLARE.get()).build(null));
 
+    public static final DeferredBlock<SmartFlareBlock> SMART_FLARE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "smart_flare_stack", SmartFlareBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4f, 7f).sound(SoundType.METAL)
+            .requiresCorrectToolForDrops().noOcclusion()
+            .lightLevel(state -> state.getValue(FlareStackBlock.LIT) ? 15 : 0));
+    public static final DeferredItem<BlockItem> SMART_FLARE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SMART_FLARE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmartFlareBlockEntity>> SMART_FLARE_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("smart_flare_stack", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new SmartFlareBlockEntity(HeatBlocks.SMART_FLARE_BE.get(), pos, state),
+            SMART_FLARE.get()).build(null));
+
     private HeatBlocks() {}
 
     public static void init() {}
@@ -68,10 +79,11 @@ public final class HeatBlocks {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_EXCHANGER_BE.get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED_EXCHANGER_BE.get(), (be, side) -> be.itemHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_FLARE_BE.get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SMART_FLARE_BE.get(), (be, side) -> be.fluidHandler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(COMPRESSED_EXCHANGER_ITEM.toStack(), COMPRESSED_FLARE_ITEM.toStack());
+        return List.of(COMPRESSED_EXCHANGER_ITEM.toStack(), COMPRESSED_FLARE_ITEM.toStack(), SMART_FLARE_ITEM.toStack());
     }
 
     public static class CompressedExchangerBlock extends HeatExchangerBlock {
@@ -127,6 +139,39 @@ public final class HeatBlocks {
         @Override
         protected int burnPerTick() {
             return 250;
+        }
+    }
+
+    public static class SmartFlareBlock extends FlareStackBlock {
+        public SmartFlareBlock(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public BlockEntityType<? extends FlareStackBlockEntity> getBlockEntityType() {
+            return SMART_FLARE_BE.get();
+        }
+    }
+
+    /** Burns only the excess: while the tank holds more than 1,000 mB, at 100 mB per tick. The reserve keeps a pilot supply. */
+    public static class SmartFlareBlockEntity extends FlareStackBlockEntity {
+        public SmartFlareBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+            super(type, pos, state);
+        }
+
+        @Override
+        protected int capacity() {
+            return 8000;
+        }
+
+        @Override
+        protected int burnPerTick() {
+            return 100;
+        }
+
+        @Override
+        protected int burnAbove() {
+            return 1000;
         }
     }
 }

@@ -49,6 +49,11 @@ public interface DistillationLevel {
         return false;
     }
 
+    /** True while this level (a Column Controller with a redstone signal) halts the whole column. Read on every scan. */
+    default boolean pausesColumn() {
+        return false;
+    }
+
     /** Extra reflux levels this level gives however short the tower is (a Pump-Around Segment: 2). Summed, capped by the column. */
     default int extraRefluxLevels() {
         return 0;

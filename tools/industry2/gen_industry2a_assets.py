@@ -42,6 +42,12 @@ LEVELS = [
      "The Reboiler Segment re-heats the bottoms in the tower: a column over a Heated (Kindled) burner then also runs Superheated recipes, but only at 0.6x speed. Under Superheated fuel it changes nothing. Crafting: a Distillation Segment, 2 Steel Plates, a Blaze Burner and a Fluid Pipe.",
      ["SDS", "PBP"], {"S": ("tag", "createevenmorerecipes:gated/plates/steel"), "D": ("item", "createevenmorerecipes:distillation_segment"),
                       "P": ("item", "create:fluid_pipe"), "B": ("item", "create:empty_blaze_burner")}),
+    ("distillation_controller", "Column Controller", [(24, 30, 26), (60, 110, 80), (150, 240, 170)], (120, 255, 150), "rows",
+     "A _Distillation Segment_ with a redstone brain: it can halt the whole tower.",
+     "While it gets a redstone signal", "The whole column _stops_ (no progress, no fuel use); it carries on when the signal drops. Its own 4,000 mB tank is a plain level's.",
+     "The Column Controller is a Distillation Segment that pauses the tower it belongs to while it gets a redstone signal, so a column can wait for a downstream tank, a shift clock or a Smart Gauge. It adds no speed. Crafting: a Distillation Segment, a Redstone Link, a Comparator and 2 Steel Plates.",
+     ["SDS", "LCL"], {"S": ("tag", "createevenmorerecipes:gated/plates/steel"), "D": ("item", "createevenmorerecipes:distillation_segment"),
+                      "L": ("item", "create:redstone_link"), "C": ("item", "minecraft:comparator")}),
 ]
 
 
@@ -136,6 +142,46 @@ def compressed_exchanger(lang):
 
 
 def compressed_flare(lang):
+    flare_variant(lang, "smart_flare_stack", "Smart Flare Stack", [(14, 24, 40), (50, 100, 170), (150, 214, 255)],
+        "A _Flare Stack_ with a reserve valve: an _8,000 mB_ tank that burns only the excess above _1,000 mB_, at _100 mB_ per tick.",
+        "Smart Flare Stack burns only what is above 1,000 mB, so the tank always keeps a reserve (for a comparator or a pilot supply). Its comparator reads the fill like a Flare Stack's. A redstone signal still pauses it. Crafting: a Flare Stack, a Comparator, a Redstone Link and 2 Steel Plates.",
+        ["SCS", "LFL"], {"S": {"tag": "createevenmorerecipes:gated/plates/steel"}, "C": {"item": "minecraft:comparator"}, "L": {"item": "create:redstone_link"}, "F": {"item": f"{MOD}:flare_stack"}})
+    _compressed_flare(lang)
+
+
+def flare_variant(lang, i, name, ramp_pts, summ, info, pat, keys):
+    import shutil
+    out_dir = BLK / i
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for f in sorted((BLK / "flare_stack").glob("*.png")):
+        img = Image.open(f).convert("RGBA")
+        px = img.load()
+        for y in range(img.height):
+            for x in range(img.width):
+                r = px[x, y]
+                if r[3] and r[0] - r[2] <= 60:
+                    px[x, y] = ramp(ramp_pts, lum(r)) + (r[3],)
+        img.save(out_dir / f.name)
+    shutil.copyfile(BLK / "flare_stack/flame.png.mcmeta", out_dir / "flame.png.mcmeta")
+    (ASSETS / f"models/block/{i}").mkdir(parents=True, exist_ok=True)
+    for state in ("block", "lit"):
+        t = (ASSETS / f"models/block/flare_stack/{state}.json").read_text().replace("block/flare_stack", f"block/{i}")
+        (ASSETS / f"models/block/{i}/{state}.json").write_text(t)
+    write(ASSETS / f"blockstates/{i}.json", {"variants": {"lit=false": {"model": f"{MOD}:block/{i}/block"}, "lit=true": {"model": f"{MOD}:block/{i}/lit"}}})
+    write(ASSETS / f"models/item/{i}.json", {"parent": f"{MOD}:block/{i}/block"})
+    write(DATA / f"loot_table/blocks/{i}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+          "entries": [{"type": "minecraft:item", "name": f"{MOD}:{i}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+          "random_sequence": f"{MOD}:blocks/{i}"})
+    write(DATA / f"recipe/crafting/{i}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pat, "key": keys,
+          "result": {"count": 1, "id": f"{MOD}:{i}"}})
+    lang[f"block.{MOD}.{i}"] = name
+    lang[f"block.{MOD}.{i}.tooltip.summary"] = summ
+    lang[f"block.{MOD}.{i}.tooltip.condition1"] = "Without a redstone signal"
+    lang[f"block.{MOD}.{i}.tooltip.behaviour1"] = "Burns flare fuel only while the tank holds more than _1,000 mB_, at _100 mB_ per tick. Fill-only, flare fuels only."
+    lang[f"{MOD}.info.industry.{i}"] = info
+
+
+def _compressed_flare(lang):
     """Compressed Flare Stack: the Flare Stack's models with gold-tinted textures."""
     i = "compressed_flare_stack"
     gold = [(40, 30, 14), (140, 100, 40), (255, 214, 120)]
@@ -181,7 +227,7 @@ ADV = [
     ("compressed_exchanger", "compressed_heat_exchanger", "Heat in Bulk", "Craft a Compressed Heat Exchanger"),
     ("compressed_flare", "compressed_flare_stack", "Burn It All", "Craft a Compressed Flare Stack"),
 ]
-ROOT_ITEMS = ["distillation_side_draw", "distillation_pump_around", "distillation_packed_bed", "distillation_reboiler",
+ROOT_ITEMS = ["distillation_controller", "smart_flare_stack", "distillation_side_draw", "distillation_pump_around", "distillation_packed_bed", "distillation_reboiler",
               "compressed_heat_exchanger", "compressed_flare_stack", "cast_iron_pot_still", "cryogenic_trap", "asphalt_paver"]
 
 
