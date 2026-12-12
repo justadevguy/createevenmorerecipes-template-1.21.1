@@ -22,6 +22,8 @@
         "items": [
           {
             "items": [
+              "createevenmorerecipes:heat_pipe",
+              "createevenmorerecipes:heat_manifold",
               "createevenmorerecipes:distillation_controller",
               "createevenmorerecipes:smart_flare_stack",
               "createevenmorerecipes:distillation_side_draw",

@@ -224,10 +224,11 @@ ADV = [
     ("column_levels", "distillation_pump_around", "Tall Order", "Craft a Pump-Around Segment for your Distillation tower"),
     ("packed_bed", "distillation_packed_bed", "Well Packed", "Craft a Packed Bed Segment"),
     ("reboiler", "distillation_reboiler", "Turn Up the Heat", "Craft a Reboiler Segment"),
+    ("heat_pipe", "heat_pipe", "Plumbed In", "Craft a Heat Pipe"),
     ("compressed_exchanger", "compressed_heat_exchanger", "Heat in Bulk", "Craft a Compressed Heat Exchanger"),
     ("compressed_flare", "compressed_flare_stack", "Burn It All", "Craft a Compressed Flare Stack"),
 ]
-ROOT_ITEMS = ["distillation_controller", "smart_flare_stack", "distillation_side_draw", "distillation_pump_around", "distillation_packed_bed", "distillation_reboiler",
+ROOT_ITEMS = ["heat_pipe", "heat_manifold", "distillation_controller", "smart_flare_stack", "distillation_side_draw", "distillation_pump_around", "distillation_packed_bed", "distillation_reboiler",
               "compressed_heat_exchanger", "compressed_flare_stack", "cast_iron_pot_still", "cryogenic_trap", "asphalt_paver"]
 
 
@@ -248,8 +249,59 @@ def advancements(lang):
         lang[f"advancements.{MOD}.industry2.{key}.description"] = desc
 
 
+def heat_pipes(lang):
+    """Heat Pipe and Heat Manifold: copper-tinted conduits, three heat textures each."""
+    copper = [(40, 20, 12), (150, 84, 48), (250, 170, 110)]
+    sfx = ("", "_heated", "_superheated")
+    for x in sfx:
+        img = Image.open(BLK / f"heat_exchanger_side{x}.png").convert("RGBA")
+        px = img.load()
+        for yy in range(img.height):
+            for xx in range(img.width):
+                r = px[xx, yy]
+                if r[3] and r[0] - r[2] <= 60:
+                    px[xx, yy] = ramp(copper, lum(r)) + (r[3],)
+        img.save(BLK / f"heat_pipe{x}.png")
+    for x in sfx:
+        tex = {"all": f"{MOD}:block/heat_pipe{x}", "particle": f"{MOD}:block/heat_pipe{x}"}
+        face = {"texture": "#all"}
+        faces = {d: face for d in ("north", "south", "east", "west", "up", "down")}
+        write(ASSETS / f"models/block/heat_pipe{x}.json", {"textures": tex, "elements": [
+            {"from": [4, 0, 4], "to": [12, 16, 4 + 8], "faces": faces},
+            {"from": [3, 6, 3], "to": [13, 10, 13], "faces": faces}]})
+        write(ASSETS / f"models/block/heat_manifold{x}.json", {"textures": tex, "elements": [
+            {"from": [4, 4, 0], "to": [12, 12, 16], "faces": faces},
+            {"from": [3, 3, 6], "to": [13, 13, 10], "faces": faces}]})
+    pick = {"none": "", "smouldering": "", "fading": "_heated", "kindled": "_heated", "seething": "_superheated"}
+    write(ASSETS / "blockstates/heat_pipe.json", {"variants": {f"blaze={k}": {"model": f"{MOD}:block/heat_pipe{v}"} for k, v in pick.items()}})
+    write(ASSETS / "blockstates/heat_manifold.json", {"variants": {f"blaze={k},facing={f}": {"model": f"{MOD}:block/heat_manifold{v}", "y": y}
+          for k, v in pick.items() for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+    for i in ("heat_pipe", "heat_manifold"):
+        write(ASSETS / f"models/item/{i}.json", {"parent": f"{MOD}:block/{i}"})
+        write(DATA / f"loot_table/blocks/{i}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+              "entries": [{"type": "minecraft:item", "name": f"{MOD}:{i}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+              "random_sequence": f"{MOD}:blocks/{i}"})
+    write(DATA / "recipe/crafting/heat_pipe.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SCS", "CMC", "SCS"],
+          "key": {"S": {"tag": "createevenmorerecipes:gated/plates/steel"}, "C": {"item": "minecraft:copper_ingot"}, "M": {"item": f"{MOD}:thermal_mechanism"}},
+          "result": {"count": 4, "id": f"{MOD}:heat_pipe"}})
+    write(DATA / "recipe/crafting/heat_manifold.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+          "ingredients": [{"item": f"{MOD}:heat_pipe"}, {"tag": "createevenmorerecipes:gated/plates/steel"}],
+          "result": {"count": 1, "id": f"{MOD}:heat_manifold"}})
+    lang[f"block.{MOD}.heat_pipe"] = "Heat Pipe"
+    lang[f"block.{MOD}.heat_pipe.tooltip.summary"] = "Carries a _Heat Exchanger_'s heat upwards: a machine on top of a pipe stack gets the exchanger's heat."
+    lang[f"block.{MOD}.heat_pipe.tooltip.condition1"] = "Stacked on a Heat Exchanger or another pipe"
+    lang[f"block.{MOD}.heat_pipe.tooltip.behaviour1"] = "Copies the heat of the block below. The exchanger follows up to _32_ pipes and manifolds to the machine at the end and serves that machine's demand."
+    lang[f"block.{MOD}.heat_manifold"] = "Heat Manifold"
+    lang[f"block.{MOD}.heat_manifold.tooltip.summary"] = "A _horizontal_ Heat Pipe: heat flows the way it faces."
+    lang[f"block.{MOD}.heat_manifold.tooltip.condition1"] = "Placed facing away from a Heat Exchanger or pipe"
+    lang[f"block.{MOD}.heat_manifold.tooltip.behaviour1"] = "Takes heat from the block _behind_ it and gives it to the pipe above or the next manifold ahead, so heat can reach a machine in another bay."
+    lang[f"{MOD}.info.industry.heat_pipe"] = "The Heat Pipe copies the heat level of the block below it (a Heat Exchanger or another pipe), so a Basin, Autoclave, Distillation Column or other heat-reading machine on top of a pipe stack is heated as if it sat on the exchanger. The exchanger follows a chain of up to 32 pipes and manifolds and burns fuel for the machine at the end. Crafting: 4 Steel Plates, 4 Copper Ingots and a Thermal Mechanism give 4 pipes."
+    lang[f"{MOD}.info.industry.heat_manifold"] = "The Heat Manifold is a horizontal Heat Pipe: it faces the way you looked when you placed it and takes heat from the block behind it, so heat can turn a corner but never loop. Put a Heat Pipe above it (or another manifold ahead) to continue the chain. Crafting: a Heat Pipe and a Steel Plate."
+
+
 def main():
     lang = json.loads(LANG.read_text())
+    heat_pipes(lang)
     advancements(lang)
     compressed_flare(lang)
     compressed_exchanger(lang)

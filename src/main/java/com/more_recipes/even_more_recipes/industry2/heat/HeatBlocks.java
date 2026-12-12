@@ -64,6 +64,15 @@ public final class HeatBlocks {
             (pos, state) -> new SmartFlareBlockEntity(HeatBlocks.SMART_FLARE_BE.get(), pos, state),
             SMART_FLARE.get()).build(null));
 
+    private static BlockBehaviour.Properties conduit() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3f, 6f).sound(SoundType.COPPER).requiresCorrectToolForDrops().noOcclusion();
+    }
+
+    public static final DeferredBlock<HeatPipeBlock> HEAT_PIPE = CreateEvenMoreRecipes.BLOCKS.registerBlock("heat_pipe", HeatPipeBlock::new, conduit());
+    public static final DeferredBlock<HeatManifoldBlock> HEAT_MANIFOLD = CreateEvenMoreRecipes.BLOCKS.registerBlock("heat_manifold", HeatManifoldBlock::new, conduit());
+    public static final DeferredItem<BlockItem> HEAT_PIPE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(HEAT_PIPE);
+    public static final DeferredItem<BlockItem> HEAT_MANIFOLD_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(HEAT_MANIFOLD);
+
     private HeatBlocks() {}
 
     public static void init() {}
@@ -83,7 +92,7 @@ public final class HeatBlocks {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(COMPRESSED_EXCHANGER_ITEM.toStack(), COMPRESSED_FLARE_ITEM.toStack(), SMART_FLARE_ITEM.toStack());
+        return List.of(COMPRESSED_EXCHANGER_ITEM.toStack(), COMPRESSED_FLARE_ITEM.toStack(), SMART_FLARE_ITEM.toStack(), HEAT_PIPE_ITEM.toStack(), HEAT_MANIFOLD_ITEM.toStack());
     }
 
     public static class CompressedExchangerBlock extends HeatExchangerBlock {

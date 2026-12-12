@@ -12423,5 +12423,17 @@
   "block.createevenmorerecipes.distillation_controller.tooltip.summary": "A _Distillation Segment_ with a redstone brain: it can halt the whole tower.",
   "block.createevenmorerecipes.distillation_controller.tooltip.condition1": "While it gets a redstone signal",
   "block.createevenmorerecipes.distillation_controller.tooltip.behaviour1": "The whole column _stops_ (no progress, no fuel use); it carries on when the signal drops. Its own 4,000 mB tank is a plain level's.",
-  "createevenmorerecipes.info.industry.distillation_controller": "The Column Controller is a Distillation Segment that pauses the tower it belongs to while it gets a redstone signal, so a column can wait for a downstream tank, a shift clock or a Smart Gauge. It adds no speed. Crafting: a Distillation Segment, a Redstone Link, a Comparator and 2 Steel Plates."
+  "createevenmorerecipes.info.industry.distillation_controller": "The Column Controller is a Distillation Segment that pauses the tower it belongs to while it gets a redstone signal, so a column can wait for a downstream tank, a shift clock or a Smart Gauge. It adds no speed. Crafting: a Distillation Segment, a Redstone Link, a Comparator and 2 Steel Plates.",
+  "block.createevenmorerecipes.heat_pipe": "Heat Pipe",
+  "block.createevenmorerecipes.heat_pipe.tooltip.summary": "Carries a _Heat Exchanger_'s heat upwards: a machine on top of a pipe stack gets the exchanger's heat.",
+  "block.createevenmorerecipes.heat_pipe.tooltip.condition1": "Stacked on a Heat Exchanger or another pipe",
+  "block.createevenmorerecipes.heat_pipe.tooltip.behaviour1": "Copies the heat of the block below. The exchanger follows up to _32_ pipes and manifolds to the machine at the end and serves that machine's demand.",
+  "block.createevenmorerecipes.heat_manifold": "Heat Manifold",
+  "block.createevenmorerecipes.heat_manifold.tooltip.summary": "A _horizontal_ Heat Pipe: heat flows the way it faces.",
+  "block.createevenmorerecipes.heat_manifold.tooltip.condition1": "Placed facing away from a Heat Exchanger or pipe",
+  "block.createevenmorerecipes.heat_manifold.tooltip.behaviour1": "Takes heat from the block _behind_ it and gives it to the pipe above or the next manifold ahead, so heat can reach a machine in another bay.",
+  "createevenmorerecipes.info.industry.heat_pipe": "The Heat Pipe copies the heat level of the block below it (a Heat Exchanger or another pipe), so a Basin, Autoclave, Distillation Column or other heat-reading machine on top of a pipe stack is heated as if it sat on the exchanger. The exchanger follows a chain of up to 32 pipes and manifolds and burns fuel for the machine at the end. Crafting: 4 Steel Plates, 4 Copper Ingots and a Thermal Mechanism give 4 pipes.",
+  "createevenmorerecipes.info.industry.heat_manifold": "The Heat Manifold is a horizontal Heat Pipe: it faces the way you looked when you placed it and takes heat from the block behind it, so heat can turn a corner but never loop. Put a Heat Pipe above it (or another manifold ahead) to continue the chain. Crafting: a Heat Pipe and a Steel Plate.",
+  "advancements.createevenmorerecipes.industry2.heat_pipe.title": "Plumbed In",
+  "advancements.createevenmorerecipes.industry2.heat_pipe.description": "Craft a Heat Pipe"
 }

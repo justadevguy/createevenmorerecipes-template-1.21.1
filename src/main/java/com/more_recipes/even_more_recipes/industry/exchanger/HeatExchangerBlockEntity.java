@@ -183,11 +183,19 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
             return Work.IDLE;
         }
         HeatCondition demand;
-        BlockEntity above = level.getBlockEntity(worldPosition.above());
+        // Heat Pipes / Manifolds carry the heat on: the machine at the end of the chain is the one served.
+        BlockPos end = worldPosition;
+        for (int i = 0; i < com.more_recipes.even_more_recipes.industry2.heat.HeatPipeBlock.MAX_CHAIN; i++) {
+            BlockPos next = com.more_recipes.even_more_recipes.industry2.heat.HeatPipeBlock.next(level, end);
+            if (next == null)
+                break;
+            end = next;
+        }
+        BlockEntity above = level.getBlockEntity(end.above());
         if (above instanceof HeatDemander machine)
             demand = machine.heatDemand();
         else
-            demand = HeatDemand.required(level, worldPosition);
+            demand = HeatDemand.required(level, end);
         if (demand == HeatCondition.NONE)
             return Work.IDLE;
         // A Heated fuel serves Heated; a Superheated fuel serves Heated and Superheated; nothing serves Ultra.

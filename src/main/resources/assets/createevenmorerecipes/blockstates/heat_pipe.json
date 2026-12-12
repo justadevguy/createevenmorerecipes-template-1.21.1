@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/heat_pipe"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/heat_pipe"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/heat_pipe_heated"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/heat_pipe_heated"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/heat_pipe_superheated"
+    }
+  }
+}
