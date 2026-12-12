@@ -43,9 +43,19 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        tank = SmartFluidTankBehaviour.single(this, CAPACITY).forbidExtraction();
+        tank = SmartFluidTankBehaviour.single(this, capacity()).forbidExtraction();
         tank.getPrimaryHandler().setValidator(fluid -> fluid.is(FlareStacks.FLARE_FUELS));
         behaviours.add(tank);
+    }
+
+    /** Tank size; called from the super constructor, so it must not read fields. */
+    protected int capacity() {
+        return CAPACITY;
+    }
+
+    /** mB destroyed every tick while burning. */
+    protected int burnPerTick() {
+        return BURN_PER_TICK;
     }
 
     public SmartFluidTank fuel() {
@@ -65,7 +75,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         int amount = fuel().getFluidAmount();
         if (amount <= 0)
             return 0;
-        return Math.max(1, Math.min(15, amount * 15 / CAPACITY));
+        return Math.max(1, Math.min(15, amount * 15 / capacity()));
     }
 
     @Override
@@ -82,7 +92,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
 
         int before = comparatorSignal();
         if (!powered && fuel().getFluidAmount() > 0) {
-            fuel().drain(BURN_PER_TICK, IFluidHandler.FluidAction.EXECUTE);
+            fuel().drain(burnPerTick(), IFluidHandler.FluidAction.EXECUTE);
             glow = AFTERGLOW;
         } else if (glow > 0) {
             glow--;
@@ -133,11 +143,11 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         CreateLang.builder()
             .add(CreateLang.number(fluid.getAmount()).add(CreateLang.translate("generic.unit.millibuckets")).style(ChatFormatting.GOLD))
             .text(ChatFormatting.GRAY, " / ")
-            .add(CreateLang.number(CAPACITY).add(CreateLang.translate("generic.unit.millibuckets")).style(ChatFormatting.DARK_GRAY))
+            .add(CreateLang.number(capacity()).add(CreateLang.translate("generic.unit.millibuckets")).style(ChatFormatting.DARK_GRAY))
             .forGoggles(tooltip, 1);
         CreateLang.builder()
             .add(Component.translatable(powered ? "createevenmorerecipes.flare_stack.paused" : "createevenmorerecipes.flare_stack.burning",
-                BURN_PER_TICK).withStyle(powered ? ChatFormatting.YELLOW : ChatFormatting.GOLD))
+                burnPerTick()).withStyle(powered ? ChatFormatting.YELLOW : ChatFormatting.GOLD))
             .forGoggles(tooltip, 1);
         return true;
     }

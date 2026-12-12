@@ -12285,5 +12285,10 @@
   "block.createevenmorerecipes.compressed_heat_exchanger.tooltip.summary": "A _Heat Exchanger_ in Blazesteel: a _16,000 mB_ fuel tank that burns _25%%_ less fuel per interval.",
   "block.createevenmorerecipes.compressed_heat_exchanger.tooltip.condition1": "Under a boiler or a heat-hungry machine",
   "block.createevenmorerecipes.compressed_heat_exchanger.tooltip.behaviour1": "Gives the same _Heated_ / _Superheated_ heat as a Heat Exchanger, with the same fuels. Byproducts come with the fuel burnt, so it leaves _25%%_ fewer.",
-  "createevenmorerecipes.info.industry.compressed_heat_exchanger": "The Compressed Heat Exchanger is a Heat Exchanger with a 16,000 mB fuel tank (four times the size) that burns 25%% less fuel per interval, so it serves the same Heated and Superheated demands for a third longer on a tank. Fuels, heat levels and the boiler hook are the same. Crafting: a Heat Exchanger, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
+  "createevenmorerecipes.info.industry.compressed_heat_exchanger": "The Compressed Heat Exchanger is a Heat Exchanger with a 16,000 mB fuel tank (four times the size) that burns 25%% less fuel per interval, so it serves the same Heated and Superheated demands for a third longer on a tank. Fuels, heat levels and the boiler hook are the same. Crafting: a Heat Exchanger, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates.",
+  "block.createevenmorerecipes.compressed_flare_stack": "Compressed Flare Stack",
+  "block.createevenmorerecipes.compressed_flare_stack.tooltip.summary": "A _Flare Stack_ in Blazesteel: a _16,000 mB_ tank that burns _250 mB_ every tick.",
+  "block.createevenmorerecipes.compressed_flare_stack.tooltip.condition1": "Without a redstone signal",
+  "block.createevenmorerecipes.compressed_flare_stack.tooltip.behaviour1": "Destroys _250 mB_ of flare fuel per tick, five times a Flare Stack, so a whole refinery's waste gas never backs up. Fill-only, flare fuels only.",
+  "createevenmorerecipes.info.industry.compressed_flare_stack": "The Compressed Flare Stack is a Flare Stack with a 16,000 mB tank that burns 250 mB every tick (five times as fast) unless it gets a redstone signal. It takes only fluids in the flare fuel tag and nothing can be extracted. Crafting: a Flare Stack, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
 }

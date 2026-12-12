@@ -4,6 +4,8 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangerBlock;
+import com.more_recipes.even_more_recipes.industry.flare.FlareStackBlock;
+import com.more_recipes.even_more_recipes.industry.flare.FlareStackBlockEntity;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangerBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.api.boiler.BoilerHeater;
@@ -40,6 +42,17 @@ public final class HeatBlocks {
             (pos, state) -> new CompressedExchangerBlockEntity(HeatBlocks.COMPRESSED_EXCHANGER_BE.get(), pos, state),
             COMPRESSED_EXCHANGER.get()).build(null));
 
+    public static final DeferredBlock<CompressedFlareBlock> COMPRESSED_FLARE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "compressed_flare_stack", CompressedFlareBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4.5f, 8f).sound(SoundType.METAL)
+            .requiresCorrectToolForDrops().noOcclusion()
+            .lightLevel(state -> state.getValue(FlareStackBlock.LIT) ? 15 : 0));
+    public static final DeferredItem<BlockItem> COMPRESSED_FLARE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(COMPRESSED_FLARE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedFlareBlockEntity>> COMPRESSED_FLARE_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("compressed_flare_stack", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new CompressedFlareBlockEntity(HeatBlocks.COMPRESSED_FLARE_BE.get(), pos, state),
+            COMPRESSED_FLARE.get()).build(null));
+
     private HeatBlocks() {}
 
     public static void init() {}
@@ -54,10 +67,11 @@ public final class HeatBlocks {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_EXCHANGER_BE.get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED_EXCHANGER_BE.get(), (be, side) -> be.itemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_FLARE_BE.get(), (be, side) -> be.fluidHandler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(COMPRESSED_EXCHANGER_ITEM.toStack());
+        return List.of(COMPRESSED_EXCHANGER_ITEM.toStack(), COMPRESSED_FLARE_ITEM.toStack());
     }
 
     public static class CompressedExchangerBlock extends HeatExchangerBlock {
@@ -86,6 +100,33 @@ public final class HeatBlocks {
         @Override
         protected float fuelUse() {
             return 0.75f;
+        }
+    }
+
+    public static class CompressedFlareBlock extends FlareStackBlock {
+        public CompressedFlareBlock(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public BlockEntityType<? extends FlareStackBlockEntity> getBlockEntityType() {
+            return COMPRESSED_FLARE_BE.get();
+        }
+    }
+
+    public static class CompressedFlareBlockEntity extends FlareStackBlockEntity {
+        public CompressedFlareBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+            super(type, pos, state);
+        }
+
+        @Override
+        protected int capacity() {
+            return 16000;
+        }
+
+        @Override
+        protected int burnPerTick() {
+            return 250;
         }
     }
 }

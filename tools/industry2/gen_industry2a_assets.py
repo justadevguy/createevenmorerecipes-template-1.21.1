@@ -135,8 +135,48 @@ def compressed_exchanger(lang):
     lang[f"{MOD}.info.industry.{i}"] = "The Compressed Heat Exchanger is a Heat Exchanger with a 16,000 mB fuel tank (four times the size) that burns 25%% less fuel per interval, so it serves the same Heated and Superheated demands for a third longer on a tank. Fuels, heat levels and the boiler hook are the same. Crafting: a Heat Exchanger, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
 
 
+def compressed_flare(lang):
+    """Compressed Flare Stack: the Flare Stack's models with gold-tinted textures."""
+    i = "compressed_flare_stack"
+    gold = [(40, 30, 14), (140, 100, 40), (255, 214, 120)]
+    for f in sorted((BLK).glob("flare_stack/*.png")) + sorted(BLK.glob("flare_stack*.png")):
+        img = Image.open(f).convert("RGBA")
+        px = img.load()
+        for y in range(img.height):
+            for x in range(img.width):
+                r = px[x, y]
+                if r[3] and r[0] - r[2] <= 60:
+                    px[x, y] = ramp(gold, lum(r)) + (r[3],)
+        rel = f.relative_to(BLK)
+        out = BLK / ("compressed_" + str(rel)) if rel.parent == Path(".") else BLK / "compressed_flare_stack" / rel.name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out)
+    import shutil
+    shutil.copyfile(BLK / "flare_stack/flame.png.mcmeta", BLK / "compressed_flare_stack/flame.png.mcmeta")
+    for state in ("block", "lit"):
+        text = (ASSETS / f"models/block/flare_stack/{state}.json").read_text()
+        text = text.replace("block/flare_stack", "block/compressed_flare_stack")
+        (ASSETS / f"models/block/compressed_flare_stack").mkdir(parents=True, exist_ok=True)
+        (ASSETS / f"models/block/compressed_flare_stack/{state}.json").write_text(text)
+    write(ASSETS / f"blockstates/{i}.json", {"variants": {"lit=false": {"model": f"{MOD}:block/{i}/block"}, "lit=true": {"model": f"{MOD}:block/{i}/lit"}}})
+    write(ASSETS / f"models/item/{i}.json", {"parent": f"{MOD}:block/{i}/block"})
+    write(DATA / f"loot_table/blocks/{i}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+          "entries": [{"type": "minecraft:item", "name": f"{MOD}:{i}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+          "random_sequence": f"{MOD}:blocks/{i}"})
+    write(DATA / f"recipe/crafting/{i}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["BMB", "BFB", "BTB"],
+          "key": {"B": {"tag": "createevenmorerecipes:gated/plates/blazesteel"}, "M": {"item": f"{MOD}:thermal_mechanism"},
+                  "F": {"item": f"{MOD}:flare_stack"}, "T": {"item": "create:fluid_tank"}},
+          "result": {"count": 1, "id": f"{MOD}:{i}"}})
+    lang[f"block.{MOD}.{i}"] = "Compressed Flare Stack"
+    lang[f"block.{MOD}.{i}.tooltip.summary"] = "A _Flare Stack_ in Blazesteel: a _16,000 mB_ tank that burns _250 mB_ every tick."
+    lang[f"block.{MOD}.{i}.tooltip.condition1"] = "Without a redstone signal"
+    lang[f"block.{MOD}.{i}.tooltip.behaviour1"] = "Destroys _250 mB_ of flare fuel per tick, five times a Flare Stack, so a whole refinery's waste gas never backs up. Fill-only, flare fuels only."
+    lang[f"{MOD}.info.industry.{i}"] = "The Compressed Flare Stack is a Flare Stack with a 16,000 mB tank that burns 250 mB every tick (five times as fast) unless it gets a redstone signal. It takes only fluids in the flare fuel tag and nothing can be extracted. Crafting: a Flare Stack, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
+
+
 def main():
     lang = json.loads(LANG.read_text())
+    compressed_flare(lang)
     compressed_exchanger(lang)
     for (i, name, rp, mark, kind, summ, cond, beh, info, pat, keys) in LEVELS:
         short = i.replace("distillation_", "")
