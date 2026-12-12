@@ -12280,5 +12280,10 @@
   "block.createevenmorerecipes.distillation_reboiler.tooltip.summary": "A _Distillation Segment_ with a fired heating coil that lets the column run hotter recipes on weak heat.",
   "block.createevenmorerecipes.distillation_reboiler.tooltip.condition1": "When Heated fuel is under the column",
   "block.createevenmorerecipes.distillation_reboiler.tooltip.behaviour1": "The tower also runs _Superheated_ recipes, at _0.6x_ speed. With Superheated or hotter fuel there is no penalty.",
-  "createevenmorerecipes.info.industry.distillation_reboiler": "The Reboiler Segment re-heats the bottoms in the tower: a column over a Heated (Kindled) burner then also runs Superheated recipes, but only at 0.6x speed. Under Superheated fuel it changes nothing. Crafting: a Distillation Segment, 2 Steel Plates, a Blaze Burner and a Fluid Pipe."
+  "createevenmorerecipes.info.industry.distillation_reboiler": "The Reboiler Segment re-heats the bottoms in the tower: a column over a Heated (Kindled) burner then also runs Superheated recipes, but only at 0.6x speed. Under Superheated fuel it changes nothing. Crafting: a Distillation Segment, 2 Steel Plates, a Blaze Burner and a Fluid Pipe.",
+  "block.createevenmorerecipes.compressed_heat_exchanger": "Compressed Heat Exchanger",
+  "block.createevenmorerecipes.compressed_heat_exchanger.tooltip.summary": "A _Heat Exchanger_ in Blazesteel: a _16,000 mB_ fuel tank that burns _25%%_ less fuel per interval.",
+  "block.createevenmorerecipes.compressed_heat_exchanger.tooltip.condition1": "Under a boiler or a heat-hungry machine",
+  "block.createevenmorerecipes.compressed_heat_exchanger.tooltip.behaviour1": "Gives the same _Heated_ / _Superheated_ heat as a Heat Exchanger, with the same fuels. Byproducts come with the fuel burnt, so it leaves _25%%_ fewer.",
+  "createevenmorerecipes.info.industry.compressed_heat_exchanger": "The Compressed Heat Exchanger is a Heat Exchanger with a 16,000 mB fuel tank (four times the size) that burns 25%% less fuel per interval, so it serves the same Heated and Superheated demands for a third longer on a tank. Fuels, heat levels and the boiler hook are the same. Crafting: a Heat Exchanger, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
 }

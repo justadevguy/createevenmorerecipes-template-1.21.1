@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "BEB",
+    "BTB"
+  ],
+  "key": {
+    "B": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "E": {
+      "item": "createevenmorerecipes:heat_exchanger"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_heat_exchanger"
+  }
+}

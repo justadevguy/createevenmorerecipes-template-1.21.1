@@ -87,8 +87,57 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+BLK = ASSETS / "textures/block"
+
+
+def compressed_exchanger(lang):
+    """Compressed Heat Exchanger: the exchanger's textures tinted bronze-gold with rivet rows; same three heat models."""
+    i = "compressed_heat_exchanger"
+    gold = [(40, 30, 14), (140, 100, 40), (255, 214, 120)]
+    for suffix in ("", "_heated", "_superheated"):
+        for part in ("side", "top"):
+            src = BLK / f"heat_exchanger_{part}{suffix}.png"
+            img = Image.open(src).convert("RGBA")
+            px = img.load()
+            for y in range(img.height):
+                for x in range(img.width):
+                    r = px[x, y]
+                    if not r[3]:
+                        continue
+                    # keep hot (orange/red) pixels, tint the grey steel gold
+                    if r[0] - r[2] > 60:
+                        continue
+                    px[x, y] = ramp(gold, lum(r)) + (r[3],)
+            for x in range(0, img.width, 4):
+                px[x, 0] = (255, 232, 160, 255)
+                px[x, img.height - 1] = (255, 232, 160, 255)
+            img.save(BLK / f"compressed_heat_exchanger_{part}{suffix}.png")
+    for suffix in ("", "_heated", "_superheated"):
+        m = json.loads((ASSETS / f"models/block/heat_exchanger{suffix}.json").read_text())
+        m["textures"] = {k: (v.replace("heat_exchanger_", "compressed_heat_exchanger_") if "heat_exchanger_" in v else v) for k, v in m["textures"].items()}
+        write(ASSETS / f"models/block/compressed_heat_exchanger{suffix}.json", m)
+    bs = json.loads((ASSETS / "blockstates/heat_exchanger.json").read_text())
+    for v in bs["variants"].values():
+        v["model"] = v["model"].replace("block/heat_exchanger", "block/compressed_heat_exchanger")
+    write(ASSETS / f"blockstates/{i}.json", bs)
+    write(ASSETS / f"models/item/{i}.json", {"parent": f"{MOD}:block/{i}"})
+    write(DATA / f"loot_table/blocks/{i}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+          "entries": [{"type": "minecraft:item", "name": f"{MOD}:{i}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+          "random_sequence": f"{MOD}:blocks/{i}"})
+    write(DATA / f"recipe/crafting/{i}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["BMB", "BEB", "BTB"],
+          "key": {"B": {"tag": "createevenmorerecipes:gated/plates/blazesteel"}, "M": {"item": f"{MOD}:thermal_mechanism"},
+                  "E": {"item": f"{MOD}:heat_exchanger"}, "T": {"item": "create:fluid_tank"}},
+          "result": {"count": 1, "id": f"{MOD}:{i}"}})
+    lang[f"block.{MOD}.{i}"] = "Compressed Heat Exchanger"
+    lang[f"block.{MOD}.{i}.tooltip.summary"] = "A _Heat Exchanger_ in Blazesteel: a _16,000 mB_ fuel tank that burns _25%%_ less fuel per interval."
+    lang[f"block.{MOD}.{i}.tooltip.condition1"] = "Under a boiler or a heat-hungry machine"
+    lang[f"block.{MOD}.{i}.tooltip.behaviour1"] = "Gives the same _Heated_ / _Superheated_ heat as a Heat Exchanger, with the same fuels. Byproducts come with the fuel burnt, so it leaves _25%%_ fewer."
+    lang[f"{MOD}.info.industry.{i}"] = "The Compressed Heat Exchanger is a Heat Exchanger with a 16,000 mB fuel tank (four times the size) that burns 25%% less fuel per interval, so it serves the same Heated and Superheated demands for a third longer on a tank. Fuels, heat levels and the boiler hook are the same. Crafting: a Heat Exchanger, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
+
+
 def main():
     lang = json.loads(LANG.read_text())
+    compressed_exchanger(lang)
     for (i, name, rp, mark, kind, summ, cond, beh, info, pat, keys) in LEVELS:
         short = i.replace("distillation_", "")
         for s in ("side", "cap", "top"):
