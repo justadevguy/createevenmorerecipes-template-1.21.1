@@ -14,5 +14,12 @@ Cast Iron Pot Still (2000 mB, 3 levels, `cast_iron_pot_still`), Cast Iron Heat E
 ## Part C: world and decor (branch industry-2-c)
 Cryogenic Trap (4000 mB Coolant, 1 mB / 20 ticks while a neighbour demands cold), Asphalt Paver (16 RPM, 8 SU/RPM, 1 Asphalt / 20 ticks), Rolled Asphalt (+ slab, stairs; pressing recipe), Enchantment Press (16 SU/RPM, 150 ticks at 64 RPM, type `enchantment_pressing`), industrial decor (reinforced steel door, hatch, pipe rack, Industrial Lamp light 15, hazard stripes, chimney, water tower tank).
 
+## Later additions (part A)
+- **Column Controller** (`column/ColumnLevels`, kind CONTROLLER): a redstone signal on it pauses the whole column (`pausesColumn()`; `tick()` returns early).
+- **Heat Pipe + Heat Manifold** (`heat/HeatPipeBlock`, `HeatManifoldBlock`): a pipe copies the `HEAT_LEVEL` of the block below it, chains up to `MAX_CHAIN` = 32; a Manifold (facing, one source behind it) branches sideways, so the network can never loop. `HeatExchangerBlockEntity.findWork` follows the chain to the demander.
+- **Smart Flare Stack** (`flare_variant`): 8000 mB, 100 mB/tick, burns only above 1000 mB (`burnAbove()`).
+
 ## Not built / known gaps
-Column Controller, Heat Pipe + Manifold, Continuous Caster, Tempering Bath, Smart Flare Stack, Ponder scenes. Visuals never checked by eye.
+- Continuous Caster and Tempering Bath were dropped: both already exist (Revolution `revolution/steel/ContinuousCasterBlockEntity`, Utility Alloys `utility_alloys/quench/TemperingBaths`). Compressed Cryo Chiller and Road Marking were dropped for the same reason.
+- No Ponder scenes for the Industry II machines.
+- Visuals never checked by eye.
