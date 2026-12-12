@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_funnel/block_pulling",
+  "textures": {
+    "base": "createevenmorerecipes:block/transport/bronze_funnel",
+    "block": "createevenmorerecipes:block/transport/bronze_funnel",
+    "direction": "createevenmorerecipes:block/transport/bronze_funnel_pull",
+    "particle": "createevenmorerecipes:block/transport/bronze_funnel",
+    "redstone": "create:block/funnel/brass_funnel_powered"
+  }
+}

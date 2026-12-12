@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/transport/steel_filtered_chute/block",
+  "textures": {
+    "8": "createevenmorerecipes:block/transport/steel_filtered_funnel_closed",
+    "7": "createevenmorerecipes:block/transport/steel_filtered_chute_smart_powered",
+    "particle": "createevenmorerecipes:block/transport/steel_filtered_chute_smart_powered"
+  }
+}

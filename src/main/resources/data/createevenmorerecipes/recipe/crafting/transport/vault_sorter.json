@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:steel_funnel"
+    },
+    {
+      "item": "createevenmorerecipes:vault_interface"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:vault_sorter"
+  }
+}

@@ -53,6 +53,7 @@ PONDERS = [
     (JAVA / "revolution/ponder", "RevolutionPonderTags.java"),
     (JAVA / "smart_pump/ponder", "SmartPumpPonderTags.java"),  # no tags class: the pumps are in the Infrastructure tag
     (JAVA / "industry3/ponder", "Industry3PonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
+    (JAVA / "transport/ponder", "TransportPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 

@@ -1,0 +1,33 @@
+{
+  "parent": "createevenmorerecipes:transport/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:belt_splitter"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.router.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.router.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:belt_splitter",
+              "createevenmorerecipes:belt_merger",
+              "createevenmorerecipes:chute_splitter"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

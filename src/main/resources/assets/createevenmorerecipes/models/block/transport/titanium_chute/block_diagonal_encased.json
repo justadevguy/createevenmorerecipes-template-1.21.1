@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/chute/block_diagonal_encased",
+  "textures": {
+    "3": "createevenmorerecipes:block/transport/titanium_chute",
+    "4": "createevenmorerecipes:block/transport/titanium_chute_large",
+    "5": "createevenmorerecipes:block/transport/titanium_chute_large",
+    "particle": "createevenmorerecipes:block/transport/titanium_chute_large"
+  }
+}

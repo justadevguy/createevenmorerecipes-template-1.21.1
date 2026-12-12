@@ -639,6 +639,9 @@ public class CreateEvenMoreRecipes {
         // Millworks update: industrial Cast Iron / Bronze / Steel blocks
         com.more_recipes.even_more_recipes.millworks.Millworks.init();
         com.more_recipes.even_more_recipes.millworks.Millworks.register(modEventBus);
+        // Transportation and Storage update: tiered chutes, funnels, tunnels, belts, vaults, depots
+        com.more_recipes.even_more_recipes.transport.Transport.init();
+        com.more_recipes.even_more_recipes.transport.Transport.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
         TaczArsenal.init();
@@ -819,6 +822,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
+            com.more_recipes.even_more_recipes.transport.Transport.commonSetup();
             Hardware.commonSetup();
             com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.commonSetup();
             Lubrication.commonSetup();
@@ -911,6 +915,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.transport.Transport.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
@@ -1009,6 +1014,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.transport.Transport.tabItems().forEach(event::accept);
             Hardware.tabItems().forEach(event::accept);
             TaczArsenal.tabItems().forEach(event::accept);
             Armory.tabItems().forEach(event::accept);

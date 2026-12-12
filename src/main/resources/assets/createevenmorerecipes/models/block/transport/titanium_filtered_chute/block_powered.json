@@ -1,0 +1,8 @@
+{
+  "parent": "createevenmorerecipes:block/transport/titanium_filtered_chute/block",
+  "textures": {
+    "8": "createevenmorerecipes:block/transport/titanium_filtered_funnel_closed",
+    "7": "createevenmorerecipes:block/transport/titanium_filtered_chute_smart_powered",
+    "particle": "createevenmorerecipes:block/transport/titanium_filtered_chute_smart_powered"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "createevenmorerecipes:transport/router",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:item_buffer_tunnel"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.buffer.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.buffer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:item_buffer_tunnel",
+              "createevenmorerecipes:overflow_funnel"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

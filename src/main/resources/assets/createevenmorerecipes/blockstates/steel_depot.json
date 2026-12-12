@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "createevenmorerecipes:block/transport/steel_depot"
+    },
+    "waterlogged=true": {
+      "model": "createevenmorerecipes:block/transport/steel_depot"
+    }
+  }
+}

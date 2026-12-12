@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_tunnel/straight",
+  "textures": {
+    "direction": "createevenmorerecipes:block/transport/steel_funnel_neutral",
+    "frame": "createevenmorerecipes:block/transport/steel_funnel_frame",
+    "particle": "createevenmorerecipes:block/transport/steel_funnel",
+    "top": "createevenmorerecipes:block/transport/steel_tunnel_top",
+    "tunnel": "createevenmorerecipes:block/transport/steel_tunnel"
+  }
+}

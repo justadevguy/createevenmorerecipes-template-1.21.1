@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/funnel/block_horizontal",
+  "textures": {
+    "base": "createevenmorerecipes:block/transport/titanium_funnel",
+    "block": "createevenmorerecipes:block/transport/titanium_funnel",
+    "direction": "createevenmorerecipes:block/transport/titanium_funnel_push",
+    "particle": "createevenmorerecipes:block/transport/titanium_funnel",
+    "redstone": "create:block/funnel/brass_funnel_powered"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "createevenmorerecipes:block/transport/titanium_depot"
+    },
+    "waterlogged=true": {
+      "model": "createevenmorerecipes:block/transport/titanium_depot"
+    }
+  }
+}

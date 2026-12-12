@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:transport/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_vault"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.vault.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.vault.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_vault",
+              "createevenmorerecipes:cast_iron_vault",
+              "createevenmorerecipes:steel_vault",
+              "createevenmorerecipes:titanium_vault",
+              "createevenmorerecipes:blazesteel_vault"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

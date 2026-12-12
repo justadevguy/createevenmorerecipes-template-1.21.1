@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "createevenmorerecipes:block/transport/cast_iron_filtered_chute/block"
+    },
+    "powered=true": {
+      "model": "createevenmorerecipes:block/transport/cast_iron_filtered_chute/block_powered"
+    }
+  }
+}
