@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:asphalt"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:rolled_asphalt"
+    }
+  ]
+}

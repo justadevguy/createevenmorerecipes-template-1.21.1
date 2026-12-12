@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/world/hazard_stripe_block"
+    }
+  }
+}
