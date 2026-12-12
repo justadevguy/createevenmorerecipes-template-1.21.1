@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Andesite, Brass and Galvanized Item Vacuum models (models only: Create's textures, plus this mod's
+"""Generates the Andesite, Brass, Galvanized and Compressed Item Vacuum models (models only: Create's textures, plus this mod's
 Galvanized Casing and Galvanized Sheet Block for the Galvanized tier).
 
 Usage (from the repo root; standard library only): python3 tools/workshop/gen_vacuum.py
@@ -8,7 +8,7 @@ Models (models/block/<id>/): block.json is the static frame drawn by the game (c
 top plate and a grille bar on each side, so the fan shows between the posts), fan.json the partial that spins with the
 shaft (the shaft, a hub and four tilted blades), item.json both together. The Andesite vacuum has wooden blades and
 Create's andesite casing, the Brass one brass blades and the brass casing, the Galvanized one galvanized sheet
-blades and the Galvanized Casing.
+blades and the Galvanized Casing, the Compressed one bronze sheet blades and the compressed machines' dark casing.
 """
 
 import sys
@@ -38,6 +38,13 @@ VARIANTS = {
         "axis": "create:block/axis",
         "axis_top": "create:block/axis_top",
         "particle": "createevenmorerecipes:block/galvanized_casing",
+    },
+    "compressed_item_vacuum": {
+        "casing": "createevenmorerecipes:block/compressed_seed_oil_press/casing",
+        "blade": "createevenmorerecipes:block/bronze_sheet_block",
+        "axis": "create:block/axis",
+        "axis_top": "create:block/axis_top",
+        "particle": "createevenmorerecipes:block/compressed_seed_oil_press/casing",
     },
 }
 
@@ -94,7 +101,7 @@ def main():
         write_model("block/%s/block" % block_id, model(frame(), textures, frame_keys))
         write_model("block/%s/fan" % block_id, model(fan(), textures, fan_keys))
         write_model("block/%s/item" % block_id, model(frame() + fan(), textures, frame_keys + fan_keys))
-    print("Wrote the Andesite, Brass and Galvanized Item Vacuum models.")
+    print("Wrote the Andesite, Brass, Galvanized and Compressed Item Vacuum models.")
 
 
 if __name__ == "__main__":

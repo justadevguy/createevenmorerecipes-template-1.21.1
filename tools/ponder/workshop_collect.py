@@ -1,6 +1,6 @@
 """Ponder structures of the Workshop update, group D: collection (read by tools/gen_ponder_structures.py).
 
-Kinetic Sifter (also wet sifting, the gravels, more gravels and the lava hot wash), Honey Extractor, Apiary Frames, Item Vacuums, Mechanical Fisher.
+Kinetic Sifter (also wet sifting, the gravels, more gravels and the lava hot wash), Honey Extractor, Apiary Frames, Item Vacuums (placed and on a contraption), Mechanical Fisher.
 Scenes: workshop/ponder/scenes/CollectionScenes.
 """
 
@@ -73,6 +73,14 @@ def item_vacuum():
     s.put(4, 1, 4, ours("andesite_item_vacuum"))
     _funnel(s, 5, 1, 4, "east", True)
     s.put(6, 1, 4, "create:depot")
+    return s
+
+
+def item_vacuum_contraption():
+    """A 9x9 plate with a vacuum next to a barrel at the west end (the scene lifts them off as a moving contraption)."""
+    s = Structure("item_vacuum_contraption", 9, 4, 9)
+    s.put(1, 1, 4, ours("brass_item_vacuum"))
+    s.put(2, 1, 4, "minecraft:barrel", facing="up")
     return s
 
 
@@ -180,4 +188,4 @@ def hot_wash():
     return s
 
 
-STRUCTURES = [kinetic_sifter, wet_sifting, sifting_gravels, more_sifting_gravels, hot_wash, honey_extractor, apiary_frame, item_vacuum, mechanical_fisher]
+STRUCTURES = [kinetic_sifter, wet_sifting, sifting_gravels, more_sifting_gravels, hot_wash, honey_extractor, apiary_frame, item_vacuum, item_vacuum_contraption, mechanical_fisher]

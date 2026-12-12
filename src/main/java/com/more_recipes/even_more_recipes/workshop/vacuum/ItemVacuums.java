@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 
 import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-/** Registration of the Andesite, Brass and Galvanized Item Vacuums (no recipe type: they only pull items and experience). */
+/** Registration of the Andesite, Brass, Galvanized and Compressed Item Vacuums (no recipe type: they only pull items and experience). */
 public final class ItemVacuums {
 
     public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> ANDESITE = WorkshopMachines.register("andesite_item_vacuum",
@@ -30,11 +31,17 @@ public final class ItemVacuums {
         props -> new ItemVacuumBlock(props, VacuumTier.GALVANIZED),
         (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.GALVANIZED),
         WorkshopMachines.properties(MapColor.COLOR_LIGHT_BLUE));
+    /** Compressed: radius 4 to 16, 27 slots, 16 stacks per tick, magnet reach 4, 12 SU per RPM (Bronze-graded, Thermal-gated). */
+    public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> COMPRESSED = WorkshopMachines.register("compressed_item_vacuum",
+        props -> new ItemVacuumBlock(props, VacuumTier.COMPRESSED),
+        (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.COMPRESSED),
+        WorkshopMachines.properties(MapColor.COLOR_ORANGE));
 
     static {
         WorkshopMachines.armPoint("andesite_item_vacuum", ANDESITE.block());
         WorkshopMachines.armPoint("brass_item_vacuum", BRASS.block());
         WorkshopMachines.armPoint("galvanized_item_vacuum", GALVANIZED.block());
+        WorkshopMachines.armPoint("compressed_item_vacuum", COMPRESSED.block());
     }
 
     private ItemVacuums() {}
@@ -44,6 +51,7 @@ public final class ItemVacuums {
             case ANDESITE -> ANDESITE;
             case BRASS -> BRASS;
             case GALVANIZED -> GALVANIZED;
+            case COMPRESSED -> COMPRESSED;
         };
     }
 
@@ -54,9 +62,11 @@ public final class ItemVacuums {
     public static void commonSetup() {
         for (VacuumTier tier : VacuumTier.values()) {
             WorkshopMachines.stress(machine(tier).block(), tier.stress, false);
-            // The Andesite and Brass bindings are in Workshop.commonSetup; the Galvanized one is bound here.
-            if (tier == VacuumTier.GALVANIZED)
+            // The Andesite and Brass bindings are in Workshop.commonSetup; the others are bound here.
+            if (tier == VacuumTier.GALVANIZED || tier == VacuumTier.COMPRESSED)
                 DisplaySource.BY_BLOCK.add(machine(tier).block().get(), Workshop.VACUUM_DISPLAY_SOURCE.get());
+            // On a contraption every tier works at the constant moving RPM, into the contraption's storage.
+            MovementBehaviour.REGISTRY.register(machine(tier).block().get(), new ItemVacuumMovement(tier));
         }
     }
 
@@ -68,9 +78,11 @@ public final class ItemVacuums {
             (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GALVANIZED.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED.type().get(),
+            (be, side) -> side == Direction.DOWN ? null : be.handler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(ANDESITE.stack(), BRASS.stack(), GALVANIZED.stack());
+        return List.of(ANDESITE.stack(), BRASS.stack(), GALVANIZED.stack(), COMPRESSED.stack());
     }
 }

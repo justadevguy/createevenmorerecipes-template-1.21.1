@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:galvanized_item_vacuum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.vacuum_contraption.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.vacuum_contraption.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/item_vacuum",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
