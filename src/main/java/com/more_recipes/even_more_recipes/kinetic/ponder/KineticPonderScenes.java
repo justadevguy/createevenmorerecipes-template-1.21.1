@@ -95,6 +95,7 @@ public final class KineticPonderScenes {
 
         // The Industry update's scenes (same plugin)
         com.more_recipes.even_more_recipes.industry.ponder.IndustryPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.industry2.ponder.Industry2PonderScenes.register(helper);
         // The Workshop update's scenes (same plugin)
         com.more_recipes.even_more_recipes.workshop.ponder.WorkshopPonderScenes.register(helper);
         // The Fabrication update's scenes (same plugin)

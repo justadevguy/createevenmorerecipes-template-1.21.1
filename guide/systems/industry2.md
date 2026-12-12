@@ -19,7 +19,10 @@ Cryogenic Trap (4000 mB Coolant, 1 mB / 20 ticks while a neighbour demands cold)
 - **Heat Pipe + Heat Manifold** (`heat/HeatPipeBlock`, `HeatManifoldBlock`): a pipe copies the `HEAT_LEVEL` of the block below it, chains up to `MAX_CHAIN` = 32; a Manifold (facing, one source behind it) branches sideways, so the network can never loop. `HeatExchangerBlockEntity.findWork` follows the chain to the demander.
 - **Smart Flare Stack** (`flare_variant`): 8000 mB, 100 mB/tick, burns only above 1000 mB (`burnAbove()`).
 
+## Ponder
+`industry2/ponder/` (`Industry2PonderScenes`, `scenes/Industry2Scenes`; no tags class, scenes sit under the Industry tag): `column_levels` (the five special levels, Controller with a redstone block), `heat_pipes` (stack of pipes, two Manifolds under Basins), `enchantment_press`. Structures `tools/ponder/industry2.py` through `gen_ponder_structures.py`; text through `gen_ponder_lang.py` (its PONDERS list has the package). Heat states and fluids are set by hand in the scenes.
+
 ## Not built / known gaps
 - Continuous Caster and Tempering Bath were dropped: both already exist (Revolution `revolution/steel/ContinuousCasterBlockEntity`, Utility Alloys `utility_alloys/quench/TemperingBaths`). Compressed Cryo Chiller and Road Marking were dropped for the same reason.
-- No Ponder scenes for the Industry II machines.
+- Ponder covers only the column levels, Heat Pipe / Manifold and the Enchantment Press; framing and timing were not checked in a client.
 - Visuals never checked by eye.
