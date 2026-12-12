@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:washing",
+  "ingredients": [
+    {
+      "item": "minecraft:mud"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay_ball"
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 60
+}

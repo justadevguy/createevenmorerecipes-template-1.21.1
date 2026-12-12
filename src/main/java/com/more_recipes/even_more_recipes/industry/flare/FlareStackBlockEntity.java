@@ -41,21 +41,21 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         super(type, pos, state);
     }
 
+    /** Tank size (the Cast Iron Flare Stack is smaller). Called from the super constructor: no fields. */
+    protected int capacity() {
+        return CAPACITY;
+    }
+
+    /** mB destroyed per tick while burning. */
+    protected int burnPerTick() {
+        return BURN_PER_TICK;
+    }
+
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         tank = SmartFluidTankBehaviour.single(this, capacity()).forbidExtraction();
         tank.getPrimaryHandler().setValidator(fluid -> fluid.is(FlareStacks.FLARE_FUELS));
         behaviours.add(tank);
-    }
-
-    /** Tank size; called from the super constructor, so it must not read fields. */
-    protected int capacity() {
-        return CAPACITY;
-    }
-
-    /** mB destroyed every tick while burning. */
-    protected int burnPerTick() {
-        return BURN_PER_TICK;
     }
 
     public SmartFluidTank fuel() {
@@ -132,7 +132,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    ").append(Component.translatable("block.createevenmorerecipes.flare_stack")));
+        tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         FluidStack fluid = fuel().getFluid();
         CreateLang.builder()
             .add(Component.translatable("createevenmorerecipes.flare_stack.fuel").withStyle(ChatFormatting.GRAY))

@@ -1,0 +1,64 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "createevenmorerecipes:block/castiron/infrastructure_smokestack_band",
+    "side": "createevenmorerecipes:block/castiron/infrastructure_smokestack_side",
+    "soot": "createevenmorerecipes:block/castiron/infrastructure_smokestack_side_soot",
+    "band": "createevenmorerecipes:block/castiron/infrastructure_smokestack_band",
+    "top": "createevenmorerecipes:block/castiron/infrastructure_smokestack_top"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

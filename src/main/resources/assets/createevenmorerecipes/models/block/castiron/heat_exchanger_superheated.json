@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/castiron/heat_exchanger_side_superheated",
+    "down": "createevenmorerecipes:block/castiron/steel_sheet_block",
+    "up": "createevenmorerecipes:block/castiron/heat_exchanger_top_superheated",
+    "north": "createevenmorerecipes:block/castiron/heat_exchanger_side_superheated",
+    "south": "createevenmorerecipes:block/castiron/heat_exchanger_side_superheated",
+    "east": "createevenmorerecipes:block/castiron/heat_exchanger_side_superheated",
+    "west": "createevenmorerecipes:block/castiron/heat_exchanger_side_superheated"
+  }
+}

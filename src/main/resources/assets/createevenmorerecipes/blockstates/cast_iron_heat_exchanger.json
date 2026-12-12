@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/castiron/heat_exchanger"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/castiron/heat_exchanger"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/castiron/heat_exchanger_heated"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/castiron/heat_exchanger_heated"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/castiron/heat_exchanger_superheated"
+    }
+  }
+}
