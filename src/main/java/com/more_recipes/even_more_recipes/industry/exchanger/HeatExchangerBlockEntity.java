@@ -81,9 +81,19 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        tank = SmartFluidTankBehaviour.single(this, CAPACITY).forbidExtraction();
+        tank = SmartFluidTankBehaviour.single(this, capacity()).forbidExtraction();
         tank.getPrimaryHandler().setValidator(HeatExchangerBlockEntity::isFuel);
         behaviours.add(tank);
+    }
+
+    /** Tank size; called from the super constructor, so it must not read fields. A compressed exchanger overrides it. */
+    protected int capacity() {
+        return CAPACITY;
+    }
+
+    /** Fraction of the table's fuel a burn interval uses (a compressed exchanger burns less). */
+    protected float fuelUse() {
+        return 1f;
     }
 
     /** Only the fluids in the {@link HeatExchangerFuel} table are fuels. */
@@ -144,7 +154,7 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
 
     /** Burns one interval's worth of fuel and leaves the byproduct when a full {@code perByproduct} mB has been burnt. */
     private void burn(HeatExchangerFuel fuel) {
-        FluidStack drained = fuel().drain(fuel.drain(), IFluidHandler.FluidAction.EXECUTE);
+        FluidStack drained = fuel().drain(Math.max(1, Math.round(fuel.drain() * fuelUse())), IFluidHandler.FluidAction.EXECUTE);
         if (fuel.byproduct() != null) {
             int total = burned.merge(fuel.id(), drained.getAmount(), Integer::sum);
             while (total >= fuel.perByproduct()) {
@@ -173,11 +183,19 @@ public class HeatExchangerBlockEntity extends SmartBlockEntity implements IHaveG
             return Work.IDLE;
         }
         HeatCondition demand;
-        BlockEntity above = level.getBlockEntity(worldPosition.above());
+        // Heat Pipes / Manifolds carry the heat on: the machine at the end of the chain is the one served.
+        BlockPos end = worldPosition;
+        for (int i = 0; i < com.more_recipes.even_more_recipes.industry2.heat.HeatPipeBlock.MAX_CHAIN; i++) {
+            BlockPos next = com.more_recipes.even_more_recipes.industry2.heat.HeatPipeBlock.next(level, end);
+            if (next == null)
+                break;
+            end = next;
+        }
+        BlockEntity above = level.getBlockEntity(end.above());
         if (above instanceof HeatDemander machine)
             demand = machine.heatDemand();
         else
-            demand = HeatDemand.required(level, worldPosition);
+            demand = HeatDemand.required(level, end);
         if (demand == HeatCondition.NONE)
             return Work.IDLE;
         // A Heated fuel serves Heated; a Superheated fuel serves Heated and Superheated; nothing serves Ultra.

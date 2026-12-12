@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createevenmorerecipes:block/world/steel_chimney_top",
+    "side": "createevenmorerecipes:block/world/steel_chimney_side"
+  }
+}

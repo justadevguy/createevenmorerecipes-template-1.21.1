@@ -192,6 +192,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FluidExpansionJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2BJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2CJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -227,6 +230,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         MillworksJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2BJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2CJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.steelworks.SteelWorksJEI.registerRecipes(registration);
         QuartzJEI.registerRecipes(registration);
         KineticInfo.register(registration);
@@ -251,6 +257,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FluidExpansionJEI.registerCatalysts(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerCatalysts(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2BJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2CJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());

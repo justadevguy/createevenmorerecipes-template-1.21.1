@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "ingredients": [
+    {
+      "item": "minecraft:mud"
+    },
+    {
+      "item": "minecraft:mud"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 2
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 100
+}

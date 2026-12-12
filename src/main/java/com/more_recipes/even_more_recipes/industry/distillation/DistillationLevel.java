@@ -44,6 +44,21 @@ public interface DistillationLevel {
         return false;
     }
 
+    /** True for a Reboiler Segment: Heated fuel under the column then also runs Superheated recipes, at a speed penalty. */
+    default boolean reboils() {
+        return false;
+    }
+
+    /** True while this level (a Column Controller with a redstone signal) halts the whole column. Read on every scan. */
+    default boolean pausesColumn() {
+        return false;
+    }
+
+    /** Extra reflux levels this level gives however short the tower is (a Pump-Around Segment: 2). Summed, capped by the column. */
+    default int extraRefluxLevels() {
+        return 0;
+    }
+
     /**
      * Whether this level can sit in a tower whose base is compressed or not. A plain segment fits only a plain base
      * ({@code !compressedBase}); a Compressed Segment would only fit a compressed one.

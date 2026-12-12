@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:settling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:spent_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fuel_oil",
+      "amount": 300
+    },
+    {
+      "id": "minecraft:coal",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 600
+}

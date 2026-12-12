@@ -1,0 +1,20 @@
+{
+  "type": "createevenmorerecipes:washing",
+  "ingredients": [
+    {
+      "item": "minecraft:dirt"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.15
+    }
+  ],
+  "processing_time": 40
+}

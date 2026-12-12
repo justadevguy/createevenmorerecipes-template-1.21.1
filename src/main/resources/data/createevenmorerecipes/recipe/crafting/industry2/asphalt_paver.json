@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "GCG",
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "A": {
+      "item": "createevenmorerecipes:asphalt"
+    },
+    "G": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "createevenmorerecipes:steel_casing"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:asphalt_paver"
+  }
+}

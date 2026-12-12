@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "LCL"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "D": {
+      "item": "createevenmorerecipes:distillation_segment"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:distillation_controller"
+  }
+}

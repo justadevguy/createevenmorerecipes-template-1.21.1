@@ -149,6 +149,11 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         return 1;
     }
 
+    /** The tallest tower this base counts (a Pot Still counts fewer). Default {@value DistillingRecipe#MAX_LEVELS}. */
+    protected int maxTowerLevels() {
+        return DistillingRecipe.MAX_LEVELS;
+    }
+
     /** True for a compressed base, which only accepts levels that {@linkplain DistillationLevel#fitsTower fit} it. */
     public boolean isCompressed() {
         return false;
@@ -217,7 +222,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
     /** The levels above the active recipe's top fraction that count for reflux (0 to {@value #MAX_REFLUX_LEVELS}). */
     public int spareLevels() {
         DistillingRecipe active = activeRecipe();
-        return active == null ? 0 : Math.min(Math.max(levels - active.topLevel(), 0), MAX_REFLUX_LEVELS);
+        return active == null ? 0 : Math.min(Math.max(levels - active.topLevel(), 0) + extraReflux, MAX_REFLUX_LEVELS);
     }
 
     /** The reflux speed bonus as a fraction (0 to {@code REFLUX_PER_LEVEL x MAX_REFLUX_LEVELS}). */
@@ -291,12 +296,24 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         boolean compressed = isCompressed();
         float bonus = 0;
         boolean foundVacuum = false;
-        for (int k = 1; k <= DistillingRecipe.MAX_LEVELS; k++) {
+        boolean foundReboil = false;
+        boolean foundPause = false;
+        int foundReflux = 0;
+        for (int k = 1; k <= maxTowerLevels(); k++) {
             if (!(level.getBlockEntity(worldPosition.above(k)) instanceof DistillationLevel next) || !next.fitsTower(compressed))
                 break;
             tower.add(next);
             bonus += next.speedBonus();
             foundVacuum |= next.providesVacuum();
+            foundReboil |= next.reboils();
+            foundPause |= next.pausesColumn();
+            foundReflux += next.extraRefluxLevels();
+        }
+        paused = foundPause;
+        if (foundReboil != reboil || foundReflux != extraReflux) {
+            reboil = foundReboil;
+            extraReflux = foundReflux;
+            recheck = true;
         }
         bonus = Math.min(bonus, MAX_LEVEL_BONUS);
         if (tower.size() != levels || bonus != levelBonus || foundVacuum != vacuum) {
@@ -308,6 +325,22 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             }
             markDirty();
         }
+    }
+
+    /** True while a Reboiler Segment is in the tower: Heated fuel can run Superheated recipes, slower. */
+    /** True while a Column Controller in the tower has a redstone signal: the column does nothing. */
+    private boolean paused;
+    private boolean reboil;
+    /** Extra reflux levels from Pump-Around Segments (a short tower still gets reflux). */
+    private int extraReflux;
+    /** Speed multiplier of a recipe that only runs thanks to the Reboiler. */
+    public static final float REBOIL_PENALTY = 0.6f;
+
+    /** The heat the recipe checks: the burner's, lifted from Heated to Superheated by a Reboiler Segment. */
+    private AutoclaveHeat effectiveHeat() {
+        if (reboil && heat.level() == com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED && !heat.ultra())
+            return new AutoclaveHeat(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SEETHING, false);
+        return heat;
     }
 
     /** The level k of the tower (1 = just above the base) from the last scan, or null. Clients look the block up. */
@@ -352,12 +385,16 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             sendData();
         }
 
+        if (paused) {
+            setFlags(false, false, false);
+            return;
+        }
         DistillingRecipe current = findRecipe();
         if (current == null) {
             setFlags(false, false, false);
             return;
         }
-        if (!current.conditionsSatisfied(heat, cold, vacuum)) {
+        if (!current.conditionsSatisfied(effectiveHeat(), cold, vacuum)) {
             setFlags(false, false, true);
             return;
         }
@@ -380,8 +417,9 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
 
     /** Progress per tick: base speed x reflux x (1 + level bonus). */
     private float speed(DistillingRecipe current) {
-        int spare = Math.min(Math.max(levels - current.topLevel(), 0), MAX_REFLUX_LEVELS);
-        return baseSpeed() * (1 + REFLUX_PER_LEVEL * spare) * (1 + levelBonus);
+        int spare = Math.min(Math.max(levels - current.topLevel(), 0) + extraReflux, MAX_REFLUX_LEVELS);
+        float penalty = reboil && !current.conditionsSatisfied(heat, cold, vacuum) ? REBOIL_PENALTY : 1;
+        return baseSpeed() * (1 + REFLUX_PER_LEVEL * spare) * (1 + levelBonus) * penalty;
     }
 
     /** Wisps of vapour from the top of the tower while it runs. */
@@ -438,7 +476,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
             DistillingRecipe candidate = holder.value();
             if (!candidate.matches(fluid))
                 continue;
-            boolean satisfied = candidate.conditionsSatisfied(heat, cold, vacuum);
+            boolean satisfied = candidate.conditionsSatisfied(effectiveHeat(), cold, vacuum);
             if (found == null || (satisfied && (!foundSatisfied || candidate.rank() > found.value().rank()))) {
                 found = holder;
                 foundSatisfied = satisfied;

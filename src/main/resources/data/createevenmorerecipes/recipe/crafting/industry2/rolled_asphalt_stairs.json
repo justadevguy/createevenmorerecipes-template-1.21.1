@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R  ",
+    "RR ",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "createevenmorerecipes:rolled_asphalt"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:rolled_asphalt_stairs"
+  }
+}

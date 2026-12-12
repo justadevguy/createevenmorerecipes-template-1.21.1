@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/castiron/steel_crucible_block"
+    }
+  }
+}

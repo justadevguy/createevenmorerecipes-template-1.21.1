@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "createevenmorerecipes:block/compressed_heat_exchanger_side_superheated",
+    "down": "createevenmorerecipes:block/steel_sheet_block",
+    "up": "createevenmorerecipes:block/compressed_heat_exchanger_top_superheated",
+    "north": "createevenmorerecipes:block/compressed_heat_exchanger_side_superheated",
+    "south": "createevenmorerecipes:block/compressed_heat_exchanger_side_superheated",
+    "east": "createevenmorerecipes:block/compressed_heat_exchanger_side_superheated",
+    "west": "createevenmorerecipes:block/compressed_heat_exchanger_side_superheated"
+  }
+}

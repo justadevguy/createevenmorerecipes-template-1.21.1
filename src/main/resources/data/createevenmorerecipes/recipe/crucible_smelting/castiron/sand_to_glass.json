@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_glass",
+      "amount": 100
+    }
+  ],
+  "processing_time": 200
+}

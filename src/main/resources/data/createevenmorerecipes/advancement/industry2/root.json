@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:distillation_reboiler"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry2.root.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry2.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/iron_block.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:heat_pipe",
+              "createevenmorerecipes:heat_manifold",
+              "createevenmorerecipes:distillation_controller",
+              "createevenmorerecipes:smart_flare_stack",
+              "createevenmorerecipes:distillation_side_draw",
+              "createevenmorerecipes:distillation_pump_around",
+              "createevenmorerecipes:distillation_packed_bed",
+              "createevenmorerecipes:distillation_reboiler",
+              "createevenmorerecipes:compressed_heat_exchanger",
+              "createevenmorerecipes:compressed_flare_stack",
+              "createevenmorerecipes:cast_iron_pot_still",
+              "createevenmorerecipes:cryogenic_trap",
+              "createevenmorerecipes:asphalt_paver"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

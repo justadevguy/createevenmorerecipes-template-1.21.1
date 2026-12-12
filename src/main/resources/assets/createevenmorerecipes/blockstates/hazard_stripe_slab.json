@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "createevenmorerecipes:block/world/hazard_stripe_slab"
+    },
+    "type=double": {
+      "model": "createevenmorerecipes:block/world/hazard_stripe_block"
+    },
+    "type=top": {
+      "model": "createevenmorerecipes:block/world/hazard_stripe_slab_top"
+    }
+  }
+}

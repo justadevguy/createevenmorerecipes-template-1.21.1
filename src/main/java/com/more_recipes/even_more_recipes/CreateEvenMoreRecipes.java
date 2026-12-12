@@ -663,6 +663,13 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.register(modEventBus);
         com.more_recipes.even_more_recipes.steelworks.SteelWorks.init();
         com.more_recipes.even_more_recipes.steelworks.SteelWorks.register(modEventBus);
+        // Industry II
+        com.more_recipes.even_more_recipes.industry2.Industry2A.init();
+        com.more_recipes.even_more_recipes.industry2.Industry2A.register(modEventBus);
+        com.more_recipes.even_more_recipes.industry2.Industry2B.init();
+        com.more_recipes.even_more_recipes.industry2.Industry2B.register(modEventBus);
+        com.more_recipes.even_more_recipes.industry2.Industry2C.init();
+        com.more_recipes.even_more_recipes.industry2.Industry2C.register(modEventBus);
         com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.init();
         com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.init();
         com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.init();
@@ -803,6 +810,9 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.ironworks.IronWorksB.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksC.commonSetup();
             com.more_recipes.even_more_recipes.steelworks.SteelWorks.commonSetup();
+            com.more_recipes.even_more_recipes.industry2.Industry2A.commonSetup();
+            com.more_recipes.even_more_recipes.industry2.Industry2B.commonSetup();
+            com.more_recipes.even_more_recipes.industry2.Industry2C.commonSetup();
             com.more_recipes.even_more_recipes.titanium.Titanium.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
@@ -910,6 +920,9 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.ironworks.IronWorksB.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.registerCapabilities(event);
         com.more_recipes.even_more_recipes.steelworks.SteelWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry2.Industry2A.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry2.Industry2B.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry2.Industry2C.registerCapabilities(event);
         com.more_recipes.even_more_recipes.traps.Traps.registerCapabilities(event);
     }
 
@@ -979,6 +992,9 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.ironworks.IronWorksB.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.ironworks.IronWorksC.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.steelworks.SteelWorks.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.industry2.Industry2A.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.industry2.Industry2B.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.industry2.Industry2C.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
