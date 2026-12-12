@@ -7,7 +7,7 @@
   ],
   "key": {
     "F": {
-      "tag": "c:plates/forged_bronze"
+      "tag": "createevenmorerecipes:gated/plates/forged_bronze"
     },
     "H": {
       "item": "minecraft:hopper"

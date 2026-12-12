@@ -8,7 +8,7 @@
   ],
   "key": {
     "F": {
-      "tag": "c:plates/forged_bronze"
+      "tag": "createevenmorerecipes:gated/plates/forged_bronze"
     },
     "T": {
       "item": "create:fluid_tank"

@@ -6,10 +6,10 @@
       "item": "createevenmorerecipes:thermal_mechanism"
     },
     {
-      "tag": "c:plates/forged_bronze"
+      "tag": "createevenmorerecipes:gated/plates/forged_bronze"
     },
     {
-      "tag": "c:plates/forged_bronze"
+      "tag": "createevenmorerecipes:gated/plates/forged_bronze"
     },
     {
       "item": "create:electron_tube"
