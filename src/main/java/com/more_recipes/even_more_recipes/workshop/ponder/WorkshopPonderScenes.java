@@ -100,8 +100,9 @@ public final class WorkshopPonderScenes {
             .addStoryBoard("honey_extractor", CollectionScenes::honeyExtractor, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("apiary_frame"), id("full_apiary_frame"), vanilla("beehive"), vanilla("bee_nest"))
             .addStoryBoard("apiary_frame", CollectionScenes::apiaryFrame, tag);
-        helper.forComponents(id("andesite_item_vacuum"), id("galvanized_item_vacuum"), id("brass_item_vacuum"))
-            .addStoryBoard("item_vacuum", CollectionScenes::itemVacuum, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("andesite_item_vacuum"), id("galvanized_item_vacuum"), id("brass_item_vacuum"), id("compressed_item_vacuum"))
+            .addStoryBoard("item_vacuum", CollectionScenes::itemVacuum, AllCreatePonderTags.KINETIC_APPLIANCES, tag)
+            .addStoryBoard("item_vacuum_contraption", CollectionScenes::itemVacuumContraption, AllCreatePonderTags.CONTRAPTION_ACTOR, tag);
         helper.forComponents(id("mechanical_fisher"), id("compressed_mechanical_fisher"))
             .addStoryBoard("mechanical_fisher", CollectionScenes::mechanicalFisher, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
     }

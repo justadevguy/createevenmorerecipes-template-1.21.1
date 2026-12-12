@@ -38,7 +38,7 @@ public final class WorkshopPonderTags {
         "granite_gravel", "diorite_gravel", "andesite_gravel", "dripstone_gravel", "limestone_gravel", "scoria_gravel",
         "scorchia_gravel", "netherrack_gravel", "basalt_gravel", "end_stone_gravel",
         "honey_extractor", "apiary_frame", "full_apiary_frame",
-        "andesite_item_vacuum", "brass_item_vacuum", "mechanical_fisher", "compressed_mechanical_fisher",
+        "andesite_item_vacuum", "brass_item_vacuum", "compressed_item_vacuum", "mechanical_fisher", "compressed_mechanical_fisher",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
@@ -117,6 +117,8 @@ public final class WorkshopPonderTags {
             .add(KineticPonder.id("honey_extractor"))
             .add(KineticPonder.id("andesite_item_vacuum"))
             .add(KineticPonder.id("brass_item_vacuum"))
+            .add(KineticPonder.id("galvanized_item_vacuum"))
+            .add(KineticPonder.id("compressed_item_vacuum"))
             .add(KineticPonder.id("mechanical_fisher"))
             .add(KineticPonder.id("compressed_mechanical_fisher"));
         helper.addToTag(AllCreatePonderTags.ARM_TARGETS)
@@ -125,6 +127,8 @@ public final class WorkshopPonderTags {
             .add(KineticPonder.id("honey_extractor"))
             .add(KineticPonder.id("andesite_item_vacuum"))
             .add(KineticPonder.id("brass_item_vacuum"))
+            .add(KineticPonder.id("galvanized_item_vacuum"))
+            .add(KineticPonder.id("compressed_item_vacuum"))
             .add(KineticPonder.id("mechanical_fisher"))
             .add(KineticPonder.id("compressed_mechanical_fisher"));
         helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
@@ -133,6 +137,8 @@ public final class WorkshopPonderTags {
             .add(KineticPonder.id("honey_extractor"))
             .add(KineticPonder.id("andesite_item_vacuum"))
             .add(KineticPonder.id("brass_item_vacuum"))
+            .add(KineticPonder.id("galvanized_item_vacuum"))
+            .add(KineticPonder.id("compressed_item_vacuum"))
             .add(KineticPonder.id("mechanical_fisher"))
             .add(KineticPonder.id("compressed_mechanical_fisher"));
         helper.addToTag(AllCreatePonderTags.FLUIDS)

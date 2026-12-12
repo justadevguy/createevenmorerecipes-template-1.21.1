@@ -21,6 +21,8 @@ import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -1041,6 +1043,74 @@ public class CollectionScenes {
             .pointAt(util.vector().blockSurface(vacPos, Direction.UP))
             .text("It also has a filter slot on top, which takes any Create filter and limits which items it collects. Experience is never filtered.");
         scene.idle(120);
+        scene.markAsFinished();
+    }
+
+    // ---- Item Vacuums on contraptions -------------------------------------------------------------------------------
+
+    public static void itemVacuumContraption(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("item_vacuum_contraption", "Item Vacuums on Contraptions");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos vacPos = util.grid().at(1, 1, 4);
+        Selection rig = util.select().fromTo(1, 1, 4, 2, 1, 4);
+        Vec3 start = util.vector().centerOf(vacPos);
+
+        scene.idle(10);
+        ElementLink<WorldSectionElement> contraption = scene.world().showIndependentSection(rig, Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(vacPos))
+            .text("An Item Vacuum on a moving contraption keeps working. It has no shaft there, so it runs at a constant 64 RPM, whatever tier it is.");
+        scene.idle(120);
+
+        scene.world().createItemEntity(new Vec3(4.5, 1.1, 4.5), Vec3.ZERO, new ItemStack(Items.COBBLESTONE, 12));
+        scene.world().createItemEntity(new Vec3(6.5, 1.1, 3.5), Vec3.ZERO, new ItemStack(Items.WHEAT, 5));
+        scene.world().createItemEntity(new Vec3(7.5, 1.1, 5.5), Vec3.ZERO, new ItemStack(Items.BONE, 3));
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(vacPos))
+            .text("Everything it collects goes into the contraption's storage: a barrel, a chest or an Item Vault. With no storage, or a full one, it swallows nothing, so nothing is dropped and picked up again.");
+        scene.world().moveSection(contraption, util.vector().of(5, 0, 0), 90);
+        for (int i = 0; i < 90; i++) {
+            Vec3 centre = start.add(5.0 * i / 90, 0, 0);
+            scene.world().modifyEntities(ItemEntity.class, item -> {
+                Vec3 delta = centre.subtract(item.position());
+                double distance = delta.length();
+                if (distance > 3.5 && !item.isNoGravity())
+                    return;
+                if (distance < 0.8) {
+                    item.discard();
+                    return;
+                }
+                item.setNoGravity(true);
+                item.setDeltaMovement(delta.scale(0.2 / distance));
+            });
+            scene.idle(1);
+        }
+        scene.idle(40);
+
+        scene.overlay().chaseBoundingBoxOutline(PonderPalette.GREEN, "reach", sphere(start.add(5, 0, 0), 3.2), 110);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(vacPos.offset(5, 0, 0)))
+            .text("The reach is a sphere of 3.2 blocks for the Andesite and Brass tiers (4.8 Galvanized, 6.4 Compressed). A fast contraption adds up to 2 blocks, and things straight ahead of its motion are reached 50%% further.");
+        scene.idle(130);
+
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(vacPos.offset(5, 0, 0)))
+            .text("The filter of a Brass, Galvanized or Compressed vacuum and an Ender Lens still count; set them before assembling. Contraption Controls can switch the vacuum off.");
+        scene.idle(140);
         scene.markAsFinished();
     }
 

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_item_vacuum"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.workshop.compressed_vacuum.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.workshop.compressed_vacuum.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:workshop/item_vacuum",
+  "criteria": {
+    "got_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_item_vacuum"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_it"
+    ]
+  ]
+}

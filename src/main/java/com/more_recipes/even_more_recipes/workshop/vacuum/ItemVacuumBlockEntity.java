@@ -1,7 +1,5 @@
 package com.more_recipes.even_more_recipes.workshop.vacuum;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -9,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.quartz.ender.EnderLens;
-import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
@@ -32,25 +29,21 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * Andesite / Brass / Galvanized Item Vacuum ({@link VacuumTier}): pulls dropped items and experience orbs towards
- * itself and keeps them in a buffer (9 slots, 18 for Galvanized) that funnels, chutes and arms can empty.
+ * itself and keeps them in a buffer (9 slots, 18 for Galvanized, 27 for Compressed) that funnels, chutes and arms can empty.
  * <p>
  * <b>Reach</b>: a SPHERE centred on the block. Its radius is linear in |RPM|: 2 blocks at 16 RPM up to 8 blocks at
  * 256 RPM (Galvanized: 3 up to 12; {@link VacuumTier#radiusFor}); below {@value #MIN_RPM} RPM it does nothing. Everything inside drifts towards the
- * block's centre (the velocity is set every tick) and is absorbed within {@link #ABSORB_RANGE} blocks of it. Items
+ * block's centre (the velocity is set every tick) and is absorbed within {@link VacuumTier#absorbRange} blocks of it (the magnet reach). Items
  * with a pickup delay (a player's throw) and items that don't fit the buffer are left alone; the Brass and Galvanized
  * filter slot (any Create filter) limits which items count. A vacuum on a Sable sub-level works in world space: its centre is
  * projected out of the plot first.
@@ -68,12 +61,8 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
     public static final int SLOTS = 9;
     /** Below this speed it does nothing. */
     public static final float MIN_RPM = VacuumTier.MIN_RPM;
-    /** Items and orbs closer than this to the centre are absorbed. */
-    public static final double ABSORB_RANGE = 1.1;
-    /** At most this many entities are pulled (the nearest) each tick, so a pile of items can't lag the server. */
-    private static final int MAX_PULLED = 64;
     /** Points of experience in one Nugget of Experience (Create's {@code ExperienceNuggetItem}: 3 per nugget). */
-    public static final int XP_PER_NUGGET = 3;
+    public static final int XP_PER_NUGGET = VacuumPull.XP_PER_NUGGET;
 
     private static final ResourceLocation ADVANCEMENT =
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "workshop/item_vacuum");
@@ -194,52 +183,17 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
         Vec3 centre = Vec3.atCenterOf(worldPosition);
         // Entities live in world space; on a Sable sub-level the block's own coordinates are in a far-away plot.
         Vec3 world = SableCompanion.INSTANCE.projectOutOfSubLevel(level, centre);
-        AABB box = new AABB(world, world).inflate(radius);
-        double radiusSqr = radius * radius;
-        float rpm = Math.abs(getSpeed());
-
-        List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box, item -> wants(item)
-            && SableCompat.distanceSqr(level, centre, item.position()) <= radiusSqr);
-        List<ExperienceOrb> orbs = level.getEntitiesOfClass(ExperienceOrb.class, box, orb -> orb.isAlive() && canTakeXp(orb.getValue())
-            && SableCompat.distanceSqr(level, centre, orb.position()) <= radiusSqr);
-        if (items.isEmpty() && orbs.isEmpty()) {
+        VacuumPull.Result result = new VacuumPull(level, world, pos -> SableCompat.distanceSqr(level, centre, pos), tier, radius,
+            null, stack -> filtering == null || filtering.test(stack), buffer, () -> xp, points -> {
+                xp = points;
+                syncPending = true;
+                setChanged();
+            }, Math.abs(getSpeed())).run();
+        if (result == VacuumPull.Result.NOTHING) {
             idle = 3;
             return;
         }
-
-        boolean absorbedAny = false;
-        int budget = tier.perTick;
-        List<Entity> pulled = new ArrayList<>();
-        items.sort(Comparator.comparingDouble(item -> item.position().distanceToSqr(world)));
-        for (ItemEntity item : items) {
-            if (budget > 0 && item.position().distanceToSqr(world) <= ABSORB_RANGE * ABSORB_RANGE && absorb(item, tier.perAbsorb)) {
-                budget--;
-                absorbedAny = true;
-                if (item.isAlive())
-                    pulled.add(item);
-            } else {
-                pulled.add(item);
-            }
-        }
-        budget = tier.perTick;
-        orbs.sort(Comparator.comparingDouble(orb -> orb.position().distanceToSqr(world)));
-        for (ExperienceOrb orb : orbs) {
-            if (budget > 0 && orb.position().distanceToSqr(world) <= ABSORB_RANGE * ABSORB_RANGE && canTakeXp(orb.getValue())) {
-                xp += orb.getValue();
-                orb.discard();
-                settleXp();
-                budget--;
-                absorbedAny = true;
-            } else {
-                pulled.add(orb);
-            }
-        }
-
-        double strength = 0.08 + 0.22 * Math.min(1, rpm / 256);
-        for (int i = 0; i < Math.min(pulled.size(), MAX_PULLED); i++)
-            pull(pulled.get(i), world, strength);
-
-        if (absorbedAny) {
+        if (result == VacuumPull.Result.ABSORBED) {
             if (level.getGameTime() % 3 == 0)
                 level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.12f,
                     0.8f + level.random.nextFloat() * 0.6f);
@@ -247,59 +201,12 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
         }
     }
 
-    /** An item entity this vacuum would take: no pickup delay, passes the filter, and some of it fits. */
-    private boolean wants(ItemEntity item) {
-        if (!item.isAlive() || item.hasPickUpDelay() || item.getPersistentData().contains("PreventRemoteMovement"))
-            return false;
-        ItemStack stack = item.getItem();
-        if (stack.isEmpty() || filtering != null && !filtering.test(stack))
-            return false;
-        return ItemHandlerHelper.insertItemStacked(buffer, stack.copyWithCount(1), true).isEmpty();
-    }
-
-    /** Moves up to {@code max} items of the entity into the buffer; false if nothing moved. */
-    private boolean absorb(ItemEntity item, int max) {
-        ItemStack stack = item.getItem();
-        int attempt = Math.min(max, stack.getCount());
-        ItemStack left = ItemHandlerHelper.insertItemStacked(buffer, stack.copyWithCount(attempt), false);
-        int moved = attempt - left.getCount();
-        if (moved <= 0)
-            return false;
-        if (moved >= stack.getCount())
-            item.discard();
-        else
-            item.setItem(stack.copyWithCount(stack.getCount() - moved));
-        return true;
-    }
-
-    private static void pull(Entity entity, Vec3 target, double strength) {
-        Vec3 delta = target.subtract(entity.position().add(0, entity.getBbHeight() / 2, 0));
-        double distance = delta.length();
-        if (distance < 1.0E-3)
-            return;
-        // Gentler right at the block, so entities don't jitter against it.
-        double scale = strength * Math.min(1, 0.25 + distance / 2);
-        entity.setDeltaMovement(entity.getDeltaMovement().scale(0.5).add(delta.scale(scale / distance)));
-        entity.hurtMarked = true;
-    }
-
-    // ---- Experience ---------------------------------------------------------------------------------------------
-
-    /** Whether the nuggets of the stored points plus {@code value} points fit the buffer. */
-    private boolean canTakeXp(int value) {
-        int nuggets = (xp + value) / XP_PER_NUGGET;
-        if (nuggets == 0)
-            return true;
-        return ItemHandlerHelper.insertItemStacked(buffer, new ItemStack(AllItems.EXP_NUGGET.get(), nuggets), true).isEmpty();
-    }
-
     /** Turns stored points into nuggets as far as the buffer has room. */
     private void settleXp() {
-        int nuggets = xp / XP_PER_NUGGET;
-        if (nuggets == 0)
+        int left = VacuumPull.settleXp(buffer, xp);
+        if (left == xp)
             return;
-        ItemStack left = ItemHandlerHelper.insertItemStacked(buffer, new ItemStack(AllItems.EXP_NUGGET.get(), nuggets), false);
-        xp -= (nuggets - left.getCount()) * XP_PER_NUGGET;
+        xp = left;
         syncPending = true;
         setChanged();
     }
@@ -399,6 +306,8 @@ public class ItemVacuumBlockEntity extends KineticBlockEntity {
         else
             tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.too_slow", (int) MIN_RPM),
                 ChatFormatting.GOLD));
+        tooltip.add(line(Component.translatable("createevenmorerecipes.workshop.vacuum.moving",
+            String.format("%.1f", ItemVacuumMovement.radius(tier, 0, enderLens))), ChatFormatting.DARK_GRAY));
         int used = 0;
         int slots = buffer.getSlots();
         for (int slot = 0; slot < slots; slot++)
