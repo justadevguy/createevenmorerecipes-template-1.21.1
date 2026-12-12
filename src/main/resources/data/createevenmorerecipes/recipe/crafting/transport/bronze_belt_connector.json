@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "C",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "C": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bronze_belt_connector"
+  }
+}

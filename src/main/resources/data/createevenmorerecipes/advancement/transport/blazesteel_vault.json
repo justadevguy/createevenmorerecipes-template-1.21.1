@@ -1,0 +1,31 @@
+{
+  "parent": "createevenmorerecipes:transport/vault",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:blazesteel_vault"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.blazesteel_vault.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.blazesteel_vault.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:blazesteel_vault"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

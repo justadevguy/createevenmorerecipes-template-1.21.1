@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/transport/chute_splitter"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/transport/chute_splitter"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/transport/chute_splitter"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/transport/chute_splitter"
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/transport/chute_splitter"
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/transport/chute_splitter"
+    }
+  }
+}

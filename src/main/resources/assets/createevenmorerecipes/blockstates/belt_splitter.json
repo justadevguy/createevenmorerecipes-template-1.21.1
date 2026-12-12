@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/transport/belt_splitter"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/transport/belt_splitter",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/transport/belt_splitter",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/transport/belt_splitter",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/transport/belt_splitter",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/transport/belt_splitter",
+      "x": 270
+    }
+  }
+}

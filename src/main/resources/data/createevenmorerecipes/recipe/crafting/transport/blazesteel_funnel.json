@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/blazesteel"
+    },
+    "F": {
+      "item": "create:brass_funnel"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "createevenmorerecipes:blazesteel_funnel"
+  }
+}

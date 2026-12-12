@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/transport/vault_interface"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/transport/vault_interface",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/transport/vault_interface",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/transport/vault_interface",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/transport/vault_interface",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/transport/vault_interface",
+      "x": 270
+    }
+  }
+}

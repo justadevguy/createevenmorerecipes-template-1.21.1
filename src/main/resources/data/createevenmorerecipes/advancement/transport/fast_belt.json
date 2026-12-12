@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:transport/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:titanium_belt_connector"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.fast_belt.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.fast_belt.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_belt_connector",
+              "createevenmorerecipes:cast_iron_belt_connector",
+              "createevenmorerecipes:steel_belt_connector",
+              "createevenmorerecipes:titanium_belt_connector",
+              "createevenmorerecipes:blazesteel_belt_connector"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

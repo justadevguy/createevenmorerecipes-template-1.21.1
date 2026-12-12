@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_tunnel/t_left",
+  "textures": {
+    "direction": "createevenmorerecipes:block/transport/cast_iron_funnel_neutral",
+    "frame": "createevenmorerecipes:block/transport/cast_iron_funnel_frame",
+    "particle": "createevenmorerecipes:block/transport/cast_iron_funnel",
+    "top": "createevenmorerecipes:block/transport/cast_iron_tunnel_top",
+    "tunnel": "createevenmorerecipes:block/transport/cast_iron_tunnel"
+  }
+}

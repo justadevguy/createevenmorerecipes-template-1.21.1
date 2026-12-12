@@ -140,6 +140,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.redstone.infuser.client.InfuserTiersClient.init(modEventBus);
         // Millworks update: partials, renderers, visuals and screens of its blocks
         com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.transport.client.TransportClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
         com.more_recipes.even_more_recipes.utility_alloys.client.UtilityAlloysClient.init(modEventBus);
@@ -216,6 +217,7 @@ public class CreateEvenMoreRecipesClient {
     // Flywheel shaft rendering (the normal path). Without this the shaft is invisible,
     // because Create's renderer stops drawing whenever Flywheel is active.
     private static void registerVisuals(FMLClientSetupEvent event) {
+        com.more_recipes.even_more_recipes.transport.client.TransportClient.registerVisuals();
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
                 .factory(BackShaftRenderer.visual())
                 .skipVanillaRender(be -> true)

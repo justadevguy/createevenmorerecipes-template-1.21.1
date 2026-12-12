@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "H",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "H": {
+      "item": "create:item_hatch"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:vault_interface"
+  }
+}

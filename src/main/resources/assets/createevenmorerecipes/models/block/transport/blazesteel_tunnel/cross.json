@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_tunnel/cross",
+  "textures": {
+    "direction": "createevenmorerecipes:block/transport/blazesteel_funnel_neutral",
+    "frame": "createevenmorerecipes:block/transport/blazesteel_funnel_frame",
+    "particle": "createevenmorerecipes:block/transport/blazesteel_funnel",
+    "top": "createevenmorerecipes:block/transport/blazesteel_tunnel_top",
+    "tunnel": "createevenmorerecipes:block/transport/blazesteel_tunnel"
+  }
+}

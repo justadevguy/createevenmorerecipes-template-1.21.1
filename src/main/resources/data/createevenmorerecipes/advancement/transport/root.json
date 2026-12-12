@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:bronze_chute"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.root.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.root.desc"
+    },
+    "background": "minecraft:textures/block/polished_blackstone.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_chute",
+              "createevenmorerecipes:cast_iron_chute",
+              "createevenmorerecipes:bronze_funnel",
+              "createevenmorerecipes:cast_iron_funnel",
+              "createevenmorerecipes:bronze_vault"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

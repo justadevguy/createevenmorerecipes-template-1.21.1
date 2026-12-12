@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/belt_tunnel/straight",
+  "textures": {
+    "direction": "createevenmorerecipes:block/transport/bronze_funnel_neutral",
+    "frame": "createevenmorerecipes:block/transport/bronze_funnel_frame",
+    "particle": "createevenmorerecipes:block/transport/bronze_funnel",
+    "top": "createevenmorerecipes:block/transport/bronze_tunnel_top",
+    "tunnel": "createevenmorerecipes:block/transport/bronze_tunnel"
+  }
+}

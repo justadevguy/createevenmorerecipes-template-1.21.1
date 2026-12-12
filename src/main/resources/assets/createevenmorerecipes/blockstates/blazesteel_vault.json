@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,large=false": {
+      "model": "createevenmorerecipes:block/transport/blazesteel_vault",
+      "y": 90
+    },
+    "axis=x,large=true": {
+      "model": "createevenmorerecipes:block/transport/blazesteel_vault",
+      "y": 90
+    },
+    "axis=z,large=false": {
+      "model": "createevenmorerecipes:block/transport/blazesteel_vault"
+    },
+    "axis=z,large=true": {
+      "model": "createevenmorerecipes:block/transport/blazesteel_vault"
+    }
+  }
+}

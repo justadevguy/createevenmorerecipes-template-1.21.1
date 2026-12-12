@@ -17,7 +17,7 @@ When planning with the user, remember that the user loves extra content, and per
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Maintenance, Millworks, Nature, Quartz, Redstone Synthesis, Smart Pump, TaCZ). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Maintenance, Millworks, Nature, Quartz, Redstone Synthesis, Smart Pump, Transportation, TaCZ). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
 
 ## Commands
 
@@ -71,6 +71,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `revolution.md`: Industrial Revolution: Bronze-to-Steel continuous processing, mechanisms, Drafting Table, steam / heat recovery, factory control (`revolution/`, `compat/jei/RevolutionJEI`)
 - `traps.md`: Traps & Fortifications: defense, area-denial and mob-farm traps across seven metal tiers (`traps/`, `compat/jei/TrapsInfo`)
 - `oilworks.md`: Oil Works: FCC, Coker, Desalter, Amine Treater, Blending Tank, Vacuum Segment, gas wells, Tar Sands, Offshore, Pig, Jerrycan / Fuel Pump, Flash Fire, materials (`oilworks/`, `compat/jei/oilworks/`)
+- `transport.md`: Transportation and Storage: Bronze to Blazesteel chutes, filtered chutes, funnels, tunnels, belts, vaults and depots, plus routers, Vault Interface / Sorter, Locked Vault, Stack Counter Sensor (`transport/`)
 - `industry3.md`: Industry III: expandable framework multiblocks (Coke Battery, Cracking Tower, Halls, Lines; Steel/Compressed segments, caps, Relief Hatch, Control Console; `industry3/frame/`)
 - `industry2.md`: Industry II: Heavy Industry: column levels, Compressed Heat Exchanger / Flare Stack, Cast Iron set, world and decor (`industry2/`)
 - `fluid-expansion-2.md`: Fluid Expansion II (v1.0.45): ~140 fluids, Brewery, Polymers, Paints, Construction, Agrochemistry and Sewage, Biorefinery, Solvents, Propellants, Noble Gases, Nether/End Alchemy, Pharmacy, Mining Fluids, Hydraulics (`fluids2/`, `compat/jei/fluids2/`)

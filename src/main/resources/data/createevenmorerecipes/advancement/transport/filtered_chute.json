@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:transport/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:steel_filtered_chute"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.filtered_chute.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.filtered_chute.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:bronze_filtered_chute",
+              "createevenmorerecipes:cast_iron_filtered_chute",
+              "createevenmorerecipes:steel_filtered_chute",
+              "createevenmorerecipes:titanium_filtered_chute",
+              "createevenmorerecipes:blazesteel_filtered_chute"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

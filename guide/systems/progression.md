@@ -102,6 +102,7 @@ Steel is made in a superheated mixer (or, the hard way, in the Bessemer Converte
 - **Network tier** adds the Smart Logistics Node, which has a route cost and smart filtering. The Dispatch Core (Quartz update, Q14) drives its Production Ports from stock goals. See `guide/systems/network.md`.
 - **TaCZ automation** (needs TaCZ): the Mechanical Gunsmith, an ammo line (Mechanical Saw, then Sequenced Assembly into cartridge packs), and Deployers that load and fire guns. See `guide/systems/tacz.md`.
 - **Fabrication** (built): one boilerplate-part machine per metal tier, each at a better yield than crafting and capped at 2.5x. They sit in the stages above: Stamping Press early (stage 1), Extruder after the Thermal gate (stage 2), Sand Caster with Cast Iron (stage 2.5, 2.1x), Gear Hobber with the Kinetic tier and Steel (stage 4), Die Caster at Blazesteel and Ultra heat (stage 6). The Parallel and Routed Stamping Presses follow the Parallel and Logistics Mechanisms (stage 3). See `guide/systems/fabrication.md`.
+- **Transportation and Storage** (built): chutes, funnels, tunnels, belts, vaults and depots in Bronze, Cast Iron, Steel, Titanium and Blazesteel, each gated by its metal's plates (Bronze tier from stage 2, Blazesteel from stage 6), plus routers, Vault Interface / Sorter, Locked Vault and the Stack Counter Sensor. See `guide/systems/transport.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
 ## Infrastructure (across stages 2 to 6)

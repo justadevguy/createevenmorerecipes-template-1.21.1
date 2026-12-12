@@ -1,0 +1,31 @@
+{
+  "parent": "createevenmorerecipes:transport/vault_interface",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:stack_counter_sensor"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.transport.stack_counter.title"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.transport.stack_counter.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:stack_counter_sensor"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

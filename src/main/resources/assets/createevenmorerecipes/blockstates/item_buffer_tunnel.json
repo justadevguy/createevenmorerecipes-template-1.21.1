@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/transport/item_buffer_tunnel"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/transport/item_buffer_tunnel",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/transport/item_buffer_tunnel",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/transport/item_buffer_tunnel",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/transport/item_buffer_tunnel",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/transport/item_buffer_tunnel",
+      "x": 270
+    }
+  }
+}

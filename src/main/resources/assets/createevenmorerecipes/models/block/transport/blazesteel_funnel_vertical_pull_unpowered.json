@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/funnel/block_vertical",
+  "textures": {
+    "base": "createevenmorerecipes:block/transport/blazesteel_funnel",
+    "direction": "createevenmorerecipes:block/transport/blazesteel_funnel_pull",
+    "frame": "createevenmorerecipes:block/transport/blazesteel_funnel_frame",
+    "open": "create:block/funnel/funnel_open",
+    "particle": "createevenmorerecipes:block/transport/blazesteel_funnel",
+    "redstone": "create:block/funnel/brass_funnel_unpowered"
+  }
+}
