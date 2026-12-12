@@ -27,7 +27,7 @@ from _check_common import ROOT, TOOLS, Ctx
 # (name, kind): "module" = tools/check_<name>.py with run(ctx); "script" = a standalone older script.
 CHECKS = [
     ("assets", "script"), ("gated_tags", "script"), ("json", "module"), ("recipes", "module"), ("limits", "module"),
-    ("registry", "module"), ("mixins", "module"),
+    ("registry", "module"), ("bus", "module"), ("mixins", "module"),
     ("tags", "module"), ("lang", "module"), ("gates", "module"), ("progression", "module"),
     ("numbers", "module"), ("balance", "module"), ("jei", "module"), ("advancements", "module"),
     ("ponder", "module"), ("loot", "module"), ("unused", "module"), ("perf", "module"), ("version", "module"),

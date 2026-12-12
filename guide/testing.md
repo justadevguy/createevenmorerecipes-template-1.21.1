@@ -38,6 +38,7 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 | `check_ponder.py` | `ponder/scenes/` packages in `tools/gen_ponder_lang.py` and `KineticPonderScenes`, missing/unused `.nbt` structures, `forComponents` targets, Ponder lang keys |
 | `check_loot.py` | `minecraft:mineable/*` coverage, `data/minecraft/tags/block/` entry refs, `survives_explosion`, single-drop mismatches |
 | `check_unused.py` | unreferenced models, orphan block loot tables, skipped entries in `tools/generators.json` |
+| `check_bus.py` | a `DeferredRegister` never attached to the mod event bus, and a `register(IEventBus)` method nothing calls (a sub-holder missing its one-line hook: its entries stay unbound and the first `.get()`, often a client renderer, crashes with "unbound value"; a server boot can miss it) |
 | `check_perf.py` | unthrottled world/entity/recipe scans, collection/stream allocations, or capability/registry lookups inside `tick`/`serverTick`/`clientTick` (`// perf-ok` suppresses) |
 | `check_version.py` | `gradle.properties` semver and `mod_id`, `create_version_range` `[6.0.10,6.1)` cap, `neoforge.mods.toml` placeholders and required/optional dependencies |
 | `check_guide.py` | stale Contents blocks, `tools/` / `guide/` / `src/` paths that no longer exist, renamed mixin and holder classes |

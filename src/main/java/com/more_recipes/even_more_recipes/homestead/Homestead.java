@@ -60,6 +60,7 @@ public final class Homestead {
         // H7 Herbalism & Tool Maintenance
         // H8 Outpost Storage & Fluids
         // H9 Frontier Traversal
+        com.more_recipes.even_more_recipes.homestead.traversal.HomesteadTraversal.register(modEventBus);
         // H10 Lighting & Signal Flares
         // H11 Homestead Architecture & Decor
         // H12 Surveyor's Kit
