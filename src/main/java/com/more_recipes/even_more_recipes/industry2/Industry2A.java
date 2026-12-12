@@ -15,6 +15,7 @@ public final class Industry2A {
     private Industry2A() {}
 
     public static void init() {
+        com.more_recipes.even_more_recipes.industry2.column.ColumnLevels.init();
     }
 
     public static void register(IEventBus modEventBus) {
@@ -25,10 +26,12 @@ public final class Industry2A {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        com.more_recipes.even_more_recipes.industry2.column.ColumnLevels.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
+        items.addAll(com.more_recipes.even_more_recipes.industry2.column.ColumnLevels.tabItems());
         return items;
     }
 }

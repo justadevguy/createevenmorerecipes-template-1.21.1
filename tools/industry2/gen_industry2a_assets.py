@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Industry II part A assets: the four column levels (textures, models, blockstates, items, loot, recipes, lang).
+
+Run from the repo root (needs Pillow): python3 tools/industry2/gen_industry2a_assets.py
+Textures come from block/distillation/segment_{side,cap,top}.png recoloured per level and marked with a fixed pattern;
+every choice is fixed, so a rerun leaves git status clean. Lang keys are merged into en_us.json (sorted insert-or-replace).
+"""
+import json
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+MOD = "createevenmorerecipes"
+ASSETS = ROOT / "src/main/resources/assets" / MOD
+DATA = ROOT / "src/main/resources/data" / MOD
+TEX = ASSETS / "textures/block/distillation"
+LANG = ASSETS / "lang/en_us.json"
+
+# id, name, ramp (dark, mid, light), mark colour, mark kind, recipe pattern/keys, tooltip summary, condition, behaviour, info
+LEVELS = [
+    ("distillation_side_draw", "Side-Draw Tray", [(40, 36, 30), (110, 96, 70), (214, 196, 150)], (240, 200, 90), "rows",
+     "A _Distillation Segment_ with a wide draw-off tray: a _16,000 mB_ output tank for its level, ten times the buffer of the others.",
+     "While the tower runs", "The tower distils _10%%_ faster. Pipes drain the tray; nothing goes in from outside.",
+     "The Side-Draw Tray is a Distillation Segment with a 16,000 mB output tank, four times a plain level, so a heavy fraction can wait for a slow consumer. It also adds 10%% to the tower's speed. Crafting: a Distillation Segment, 2 Steel Plates, a Fluid Tank and a Fluid Pipe.",
+     ["SDS", "PTP"], {"S": ("tag", "createevenmorerecipes:gated/plates/steel"), "D": ("item", "createevenmorerecipes:distillation_segment"),
+                      "P": ("item", "create:fluid_pipe"), "T": ("item", "create:fluid_tank")}),
+    ("distillation_pump_around", "Pump-Around Segment", [(26, 38, 44), (60, 100, 112), (150, 214, 226)], (100, 230, 240), "rings",
+     "A _Distillation Segment_ with a recirculation pump that keeps the upper tower wet.",
+     "While the tower runs", "Counts as _2 extra reflux levels_ however short the tower is. The tower still caps reflux at _4_ levels.",
+     "The Pump-Around Segment recirculates cooled liquid back up the tower, so a short tower refluxes as if it had two more levels, up to the usual cap of four. It holds a plain 4,000 mB output tank. Crafting: a Distillation Segment, a Mechanical Pump, 2 Steel Plates and a Fluid Pipe.",
+     ["SDS", "PMP"], {"S": ("tag", "createevenmorerecipes:gated/plates/steel"), "D": ("item", "createevenmorerecipes:distillation_segment"),
+                      "P": ("item", "create:fluid_pipe"), "M": ("item", "create:mechanical_pump")}),
+    ("distillation_packed_bed", "Packed Bed Segment", [(38, 34, 34), (118, 108, 104), (222, 214, 206)], (200, 190, 180), "dots",
+     "A _Distillation Segment_ filled with ceramic packing: more surface for the vapour, no Coolant needed.",
+     "While the tower runs", "The tower distils _35%%_ faster. A tower counts at most _+50%%_ from its levels, so it stacks with a Condenser only up to that cap.",
+     "The Packed Bed Segment is filled with ceramic rings that give the rising vapour more surface to condense on, so the tower distils 35%% faster with nothing piped in. A tower counts at most +50%% from its levels. Crafting: a Distillation Segment, 3 Steel Plates and 2 Bricks.",
+     ["SDS", "BBB"], {"S": ("tag", "createevenmorerecipes:gated/plates/steel"), "D": ("item", "createevenmorerecipes:distillation_segment"),
+                      "B": ("item", "minecraft:brick")}),
+    ("distillation_reboiler", "Reboiler Segment", [(44, 24, 20), (130, 62, 40), (250, 150, 70)], (255, 120, 40), "stripes",
+     "A _Distillation Segment_ with a fired heating coil that lets the column run hotter recipes on weak heat.",
+     "When Heated fuel is under the column", "The tower also runs _Superheated_ recipes, at _0.6x_ speed. With Superheated or hotter fuel there is no penalty.",
+     "The Reboiler Segment re-heats the bottoms in the tower: a column over a Heated (Kindled) burner then also runs Superheated recipes, but only at 0.6x speed. Under Superheated fuel it changes nothing. Crafting: a Distillation Segment, 2 Steel Plates, a Blaze Burner and a Fluid Pipe.",
+     ["SDS", "PBP"], {"S": ("tag", "createevenmorerecipes:gated/plates/steel"), "D": ("item", "createevenmorerecipes:distillation_segment"),
+                      "P": ("item", "create:fluid_pipe"), "B": ("item", "create:empty_blaze_burner")}),
+]
+
+
+def lum(c):
+    return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255
+
+
+def ramp(ramp_pts, t):
+    t = max(0.0, min(1.0, t))
+    if t < 0.5:
+        a, b, u = ramp_pts[0], ramp_pts[1], t / 0.5
+    else:
+        a, b, u = ramp_pts[1], ramp_pts[2], (t - 0.5) / 0.5
+    return tuple(int(a[i] + (b[i] - a[i]) * u) for i in range(3))
+
+
+def make_tex(src, ramp_pts, mark, kind, name):
+    img = Image.open(TEX / f"segment_{src}.png").convert("RGBA")
+    px = img.load()
+    lo, hi = 1.0, 0.0
+    for y in range(img.height):
+        for x in range(img.width):
+            if px[x, y][3]:
+                v = lum(px[x, y]); lo, hi = min(lo, v), max(hi, v)
+    span = max(hi - lo, 1e-6)
+    for y in range(img.height):
+        for x in range(img.width):
+            r = px[x, y]
+            if r[3]:
+                px[x, y] = ramp(ramp_pts, (lum(r) - lo) / span) + (r[3],)
+    if src == "side":
+        for y in range(img.height):
+            for x in range(img.width):
+                on = {"rows": y in (4, 5, 10, 11), "rings": y % 5 == 2 and x % 8 < 6, "dots": (x + y) % 4 == 0 and 3 < y < 12,
+                      "stripes": (x + y) % 6 in (0, 1) and 3 < y < 13}[kind]
+                if on and px[x, y][3]:
+                    px[x, y] = mark + (255,)
+    img.save(TEX / f"{name}_{src}.png")
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def main():
+    lang = json.loads(LANG.read_text())
+    for (i, name, rp, mark, kind, summ, cond, beh, info, pat, keys) in LEVELS:
+        short = i.replace("distillation_", "")
+        for s in ("side", "cap", "top"):
+            make_tex(s, rp, mark, kind, short)
+        for shape in ("single", "bottom", "middle", "top"):
+            write(ASSETS / f"models/block/{i}/{shape}.json", {
+                "parent": f"{MOD}:block/distillation_segment/{shape}",
+                "textures": {"particle": f"{MOD}:block/distillation/{short}_side", "side": f"{MOD}:block/distillation/{short}_side",
+                             "cap": f"{MOD}:block/distillation/{short}_cap", "top": f"{MOD}:block/distillation/{short}_top"}})
+        write(ASSETS / f"blockstates/{i}.json", {"variants": {f"shape={s}": {"model": f"{MOD}:block/{i}/{s}"} for s in ("single", "bottom", "middle", "top")}})
+        write(ASSETS / f"models/item/{i}.json", {"parent": f"{MOD}:block/{i}/single"})
+        write(DATA / f"loot_table/blocks/{i}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+              "entries": [{"type": "minecraft:item", "name": f"{MOD}:{i}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+              "random_sequence": f"{MOD}:blocks/{i}"})
+        write(DATA / f"recipe/crafting/{i}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pat,
+              "key": {k: ({"tag": v[1]} if v[0] == "tag" else {"item": v[1]}) for k, v in keys.items()},
+              "result": {"count": 1, "id": f"{MOD}:{i}"}})
+        lang[f"block.{MOD}.{i}"] = name
+        lang[f"block.{MOD}.{i}.tooltip.summary"] = summ
+        lang[f"block.{MOD}.{i}.tooltip.condition1"] = cond
+        lang[f"block.{MOD}.{i}.tooltip.behaviour1"] = beh
+        lang[f"{MOD}.info.industry.{i}"] = info
+    LANG.write_text(json.dumps(lang, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
