@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:crucible_smelting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lava",
+      "amount": 50
+    }
+  ],
+  "processing_time": 200
+}

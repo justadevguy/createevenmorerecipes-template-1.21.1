@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "createevenmorerecipes:gated/plates/cast_iron"
+  },
+  "result": {
+    "id": "createevenmorerecipes:cast_iron_ladder",
+    "count": 1
+  }
+}

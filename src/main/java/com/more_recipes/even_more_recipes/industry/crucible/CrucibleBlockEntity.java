@@ -105,11 +105,17 @@ public class CrucibleBlockEntity extends SmartBlockEntity
     private float oxygenSpeedBonus;
 
     public CrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+        this(type, pos, state, compressed, compressed ? COMPRESSED_INPUT_SLOTS : INPUT_SLOTS,
+            compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS, compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY);
+    }
+
+    /** Industry II: a smaller vessel (the Cast Iron Smelter Pot) with its own slot counts and tank size. */
+    protected CrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
+        int inputSlots, int outputSlots, int capacity) {
         super(type, pos, state);
         this.compressed = compressed;
         setLazyTickRate(10);
-        int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
-        inputInv = new ItemStackHandler(compressed ? COMPRESSED_INPUT_SLOTS : INPUT_SLOTS) {
+        inputInv = new ItemStackHandler(inputSlots) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
                 return isRecipeItem(stack);
@@ -125,7 +131,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity
         input = tank(capacity, true);
         outputA = tank(capacity, false);
         outputB = tank(capacity, false);
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        outputInv = new ItemStackHandler(outputSlots) {
             @Override
             protected void onContentsChanged(int slot) {
                 dirty = true;
@@ -149,6 +155,16 @@ public class CrucibleBlockEntity extends SmartBlockEntity
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+
+    /** Progress per tick before draft and oxygen (1, the Compressed one 2; the Smelter Pot overrides). */
+    protected float baseSpeed() {
+        return compressed ? SPEED_MULTIPLIER : 1;
+    }
+
+    /** Whether this vessel may run the recipe at all (the Smelter Pot refuses recipes that need more than Heated). */
+    protected boolean allows(CrucibleSmeltingRecipe recipe) {
+        return true;
+    }
 
     @Override
     public boolean isCompressed() {
@@ -283,7 +299,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity
         int time = recipe.time();
         float ox = level.getGameTime() - oxygenTick <= Temperature.AIR_TIMEOUT ? 1f + oxygenSpeedBonus : 1f;
         if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1) * draft.heat() * ox); // I8 Smokestacks + Oxygen Injector
+            progress = Math.min(time, progress + baseSpeed() * draft.heat() * ox); // I8 Smokestacks + Oxygen Injector
         if (progress < time) {
             setRunning(true);
             return;
@@ -377,7 +393,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity
         CrucibleSmeltingRecipe found = null;
         for (RecipeHolder<CrucibleSmeltingRecipe> holder : recipes()) {
             CrucibleSmeltingRecipe candidate = holder.value();
-            if (!candidate.matches(inputInv, fluid))
+            if (!allows(candidate) || !candidate.matches(inputInv, fluid))
                 continue;
             if (candidate.heatSatisfied(heat)) {
                 found = candidate;
@@ -407,7 +423,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity
         if (level == null)
             return false;
         for (RecipeHolder<CrucibleSmeltingRecipe> holder : recipes())
-            if (holder.value().hasFluidInput() && holder.value().fluidInput().ingredient().test(fluid))
+            if (allows(holder.value()) && holder.value().hasFluidInput() && holder.value().fluidInput().ingredient().test(fluid))
                 return true;
         return false;
     }
@@ -417,7 +433,7 @@ public class CrucibleBlockEntity extends SmartBlockEntity
         if (level == null || stack.isEmpty())
             return false;
         for (RecipeHolder<CrucibleSmeltingRecipe> holder : recipes())
-            if (holder.value().usesItem(stack))
+            if (allows(holder.value()) && holder.value().usesItem(stack))
                 return true;
         return false;
     }
