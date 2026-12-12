@@ -29,7 +29,7 @@ CHECKS = [
     ("assets", "script"), ("gated_tags", "script"), ("json", "module"), ("recipes", "module"), ("limits", "module"),
     ("registry", "module"), ("bus", "module"), ("mixins", "module"),
     ("tags", "module"), ("lang", "module"), ("gates", "module"), ("progression", "module"),
-    ("numbers", "module"), ("balance", "module"), ("jei", "module"), ("advancements", "module"),
+    ("numbers", "module"), ("balance", "module"), ("jei", "module"), ("jei_text", "module"), ("advancements", "module"),
     ("ponder", "module"), ("loot", "module"), ("unused", "module"), ("perf", "module"), ("version", "module"),
     ("guide", "module"), ("textures", "module"),
     ("generated", "module"), ("log", "module"), ("boot", "module"),

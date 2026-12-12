@@ -5,6 +5,7 @@ import java.util.Map;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys;
 import com.more_recipes.even_more_recipes.utility_alloys.quench.TemperingBaths;
 import com.more_recipes.even_more_recipes.utility_alloys.quench.TemperingRecipe;
@@ -18,6 +19,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -40,7 +42,7 @@ public class TemperingCategory extends CreateRecipeCategory<TemperingRecipe> {
             .catalyst(TemperingBaths.COMPRESSED_TEMPERING_BATH::get)
             .itemIcon(TemperingBaths.TEMPERING_BATH.get())
             .emptyBackground(177, 65)
-            .build("tempering", TemperingCategory::new);
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "tempering"), TemperingCategory::new);
     }
 
     @Override

@@ -13,6 +13,7 @@ import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -22,7 +23,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -45,7 +46,7 @@ public class AlloyingCategory extends CreateRecipeCategory<AlloyingRecipe> {
             .catalyst(AlloyHearths.COMPRESSED_ALLOY_HEARTH::get)
             .itemIcon(AlloyHearths.ALLOY_HEARTH.get())
             .emptyBackground(177, 70)
-            .build("alloying", AlloyingCategory::new);
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "alloying"), AlloyingCategory::new);
     }
 
     @Override
@@ -95,7 +96,7 @@ public class AlloyingCategory extends CreateRecipeCategory<AlloyingRecipe> {
         if (heat != HeatCondition.NONE) {
             AllGuiTextures.JEI_HEAT_BAR.render(graphics, 4, 52);
             graphics.drawString(Minecraft.getInstance().font,
-                Component.translatable(heat.getTranslationKey()),
+                CreateLang.translateDirect(heat.getTranslationKey()),
                 9, 57, heat.getColor(), false);
         }
     }

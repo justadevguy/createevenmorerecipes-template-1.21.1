@@ -34,6 +34,7 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 | `check_numbers.py` | hand-copied numbers in `en_us.json` (ore/gem ladder yields, tank capacities) and `guide/systems/*.md` constant annotations against Java and `tools/ore_yields.py` |
 | `check_balance.py` | raw-item BOM cost comparison across Compressed / Parallel / Routed tiers (`--table` prints full tier-ratio table) |
 | `check_jei.py` | own recipe types registered in `compat/jei/` with `recipe.<id>` title keys and catalysts, `*Info.java` lang keys, `.tooltip.summary` resolution and BE machine coverage |
+| `check_jei_text.py` | JEI categories showing raw lang keys: `.build("name")` on a Create category builder (title shows `create.recipe.name`) and `Component.translatable(heat.getTranslationKey())` (heat shows `recipe.heat_requirement.*`) |
 | `check_advancements.py` | advancement parent cycles, criterion/icon/trigger/reward references, BE machine progression coverage |
 | `check_ponder.py` | `ponder/scenes/` packages in `tools/gen_ponder_lang.py` and `KineticPonderScenes`, missing/unused `.nbt` structures, `forComponents` targets, Ponder lang keys |
 | `check_loot.py` | `minecraft:mineable/*` coverage, `data/minecraft/tags/block/` entry refs, `survives_explosion`, single-drop mismatches |

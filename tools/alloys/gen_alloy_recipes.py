@@ -166,7 +166,7 @@ def generate_machine_recipes():
         "pattern": [" S ", "CBC", "FTF"],
         "key": {
             "S": {"item": "create:shaft"},
-            "C": gated("plates", "silicon_bronze"),
+            "C": gated("plates", "bronze"),
             "B": {"item": "create:basin"},
             "F": {"item": f"{MOD}:firebricks"},
             "T": {"item": f"{MOD}:thermal_mechanism"},
