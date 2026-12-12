@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "createevenmorerecipes:block/world/asphalt_paver_top",
+    "bottom": "createevenmorerecipes:block/world/asphalt_paver_side",
+    "side": "createevenmorerecipes:block/world/asphalt_paver_side",
+    "front": "createevenmorerecipes:block/world/asphalt_paver_front"
+  }
+}

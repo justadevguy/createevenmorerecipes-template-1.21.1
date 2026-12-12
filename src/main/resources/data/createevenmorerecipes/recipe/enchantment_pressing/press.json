@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:enchantment_pressing",
+  "processing_time": 600,
+  "ingredients": [
+    {
+      "item": "minecraft:enchanted_book"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:enchanted_book"
+    }
+  ]
+}

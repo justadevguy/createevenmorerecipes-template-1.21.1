@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "STS",
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cryogenic_trap"
+  }
+}

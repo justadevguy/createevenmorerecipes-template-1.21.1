@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "createevenmorerecipes:hazard_stripe_block"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:hazard_stripe_slab"
+  }
+}

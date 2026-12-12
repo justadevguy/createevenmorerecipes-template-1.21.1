@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:rolled_asphalt"
+  },
+  "result": {
+    "id": "createevenmorerecipes:rolled_asphalt_slab",
+    "count": 2
+  }
+}

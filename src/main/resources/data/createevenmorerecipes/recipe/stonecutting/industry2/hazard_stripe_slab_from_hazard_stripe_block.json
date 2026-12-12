@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:hazard_stripe_block"
+  },
+  "result": {
+    "id": "createevenmorerecipes:hazard_stripe_slab",
+    "count": 2
+  }
+}

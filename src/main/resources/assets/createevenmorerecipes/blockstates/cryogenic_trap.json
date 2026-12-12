@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "cold=none": {
+      "model": "createevenmorerecipes:block/world/cryogenic_trap_none"
+    },
+    "cold=chilled": {
+      "model": "createevenmorerecipes:block/world/cryogenic_trap_chilled"
+    },
+    "cold=frozen": {
+      "model": "createevenmorerecipes:block/world/cryogenic_trap_frozen"
+    },
+    "cold=cryogenic": {
+      "model": "createevenmorerecipes:block/world/cryogenic_trap_cryogenic"
+    }
+  }
+}
