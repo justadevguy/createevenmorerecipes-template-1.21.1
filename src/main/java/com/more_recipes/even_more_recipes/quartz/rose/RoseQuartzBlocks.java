@@ -28,7 +28,7 @@ public final class RoseQuartzBlocks {
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, CreateEvenMoreRecipes.MODID);
 
     private static BlockBehaviour.Properties plate() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.5f).sound(SoundType.STONE);
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.5f).sound(SoundType.STONE).noOcclusion();
     }
 
     public static final DeferredBlock<QuartzOscillatorBlock> OSCILLATOR =

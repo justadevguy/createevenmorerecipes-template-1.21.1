@@ -38,7 +38,7 @@ public final class Pneumatics {
     public static final DeferredBlock<AirCompressorBlock> COMPRESSOR = CreateEvenMoreRecipes.BLOCKS.registerBlock(
         "air_compressor", AirCompressorBlock::new,
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK).strength(3.5f, 6.0f)
-            .requiresCorrectToolForDrops());
+            .noOcclusion().requiresCorrectToolForDrops());
 
     public static final DeferredItem<BlockItem> TUBE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(TUBE);
     public static final DeferredItem<BlockItem> JUNCTION_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(JUNCTION);

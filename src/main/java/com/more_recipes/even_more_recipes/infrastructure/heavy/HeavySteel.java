@@ -42,7 +42,7 @@ public final class HeavySteel {
 
     public static final DeferredBlock<SteelScaffoldingBlock> STEEL_SCAFFOLDING = CreateEvenMoreRecipes.BLOCKS.registerBlock(
         "steel_scaffolding", SteelScaffoldingBlock::new,
-        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).noCollission().sound(SoundType.METAL)
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).noCollission().noOcclusion().sound(SoundType.METAL)
             .strength(1.5f, 6.0f).dynamicShape().pushReaction(PushReaction.DESTROY)
             .isValidSpawn((state, level, pos, type) -> false).isRedstoneConductor((state, level, pos) -> false));
     public static final DeferredItem<SteelScaffoldingItem> STEEL_SCAFFOLDING_ITEM = CreateEvenMoreRecipes.ITEMS.register(

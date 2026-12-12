@@ -34,7 +34,7 @@ public final class KineticHeat {
 
     public static final DeferredBlock<FrictionHeaterBlock> FRICTION_HEATER = BLOCKS.registerBlock(
         "friction_heater", FrictionHeaterBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
+        BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY).noOcclusion()
             .lightLevel(state -> FrictionHeaterBlock.isKindled(state) ? 10 : 0));
     public static final DeferredItem<BlockItem> FRICTION_HEATER_ITEM = ITEMS.registerSimpleBlockItem(FRICTION_HEATER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FrictionHeaterBlockEntity>> FRICTION_HEATER_BE =

@@ -22,7 +22,7 @@ public final class HotBlastStoves {
     public static final DeferredBlock<HotBlastStoveBlock> HOT_BLAST_STOVE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
         "hot_blast_stove", HotBlastStoveBlock::new,
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.5f, 6f).sound(SoundType.STONE)
-            .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(HotBlastStoveBlock.LIT) ? 12 : 0));
+            .noOcclusion().requiresCorrectToolForDrops().lightLevel(state -> state.getValue(HotBlastStoveBlock.LIT) ? 12 : 0));
     public static final DeferredItem<BlockItem> HOT_BLAST_STOVE_ITEM =
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(HOT_BLAST_STOVE);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HotBlastStoveBlockEntity>> HOT_BLAST_STOVE_BE =

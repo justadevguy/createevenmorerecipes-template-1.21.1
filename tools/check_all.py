@@ -31,7 +31,7 @@ CHECKS = [
     ("tags", "module"), ("lang", "module"), ("gates", "module"), ("progression", "module"),
     ("numbers", "module"), ("balance", "module"), ("jei", "module"), ("jei_text", "module"), ("advancements", "module"),
     ("ponder", "module"), ("loot", "module"), ("unused", "module"), ("perf", "module"), ("version", "module"),
-    ("guide", "module"), ("textures", "module"),
+    ("guide", "module"), ("textures", "module"), ("occlusion", "module"),
     ("generated", "module"), ("log", "module"), ("boot", "module"),
 ]
 SCRIPT_FILES = {"assets": "check_assets.py", "gated_tags": "check_gated_tags.py"}
