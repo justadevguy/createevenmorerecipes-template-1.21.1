@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "sintering_hall",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:smooth_sandstone",
+      "count": 8
+    }
+  ]
+}

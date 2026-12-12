@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "cracking_tower",
+  "processing_time": 400,
+  "heat_requirement": "superheated",
+  "min_weight": 4,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:diesel",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:kerosene",
+      "amount": 400
+    },
+    {
+      "id": "createevenmorerecipes:gasoline",
+      "amount": 400
+    }
+  ]
+}

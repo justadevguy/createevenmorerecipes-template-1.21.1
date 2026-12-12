@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "cracking_tower",
+  "processing_time": 400,
+  "heat_requirement": "superheated",
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:bitumen",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:fuel_oil",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:tar",
+      "amount": 200
+    }
+  ]
+}

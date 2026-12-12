@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createevenmorerecipes:block/compressed_scrubber_tower_body"
+  }
+}

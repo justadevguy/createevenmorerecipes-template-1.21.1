@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "BTB",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "B": {
+      "item": "createevenmorerecipes:evaporation_hall_body"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:evaporation_hall_controller",
+    "count": 1
+  }
+}

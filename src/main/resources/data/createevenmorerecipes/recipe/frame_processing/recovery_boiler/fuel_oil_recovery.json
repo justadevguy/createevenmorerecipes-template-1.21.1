@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "recovery_boiler",
+  "processing_time": 300,
+  "heat_requirement": "superheated",
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fuel_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 800
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 400
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "coke_battery",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coke",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 150
+    }
+  ]
+}

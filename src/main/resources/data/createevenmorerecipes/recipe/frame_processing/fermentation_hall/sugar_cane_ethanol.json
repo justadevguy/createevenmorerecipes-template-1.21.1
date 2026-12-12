@@ -1,0 +1,42 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fermentation_hall",
+  "processing_time": 600,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 500
+    },
+    {
+      "id": "minecraft:sugar",
+      "count": 2
+    }
+  ]
+}

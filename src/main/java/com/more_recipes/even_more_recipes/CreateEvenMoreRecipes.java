@@ -615,7 +615,9 @@ public class CreateEvenMoreRecipes {
         Workshop.register(modEventBus);
         // Industry update: its shared parts and fluids (loading the holders)
         Industry.init();
+        com.more_recipes.even_more_recipes.industry3.frame.Frames.init();
         Industry.register(modEventBus);
+        com.more_recipes.even_more_recipes.industry3.frame.Frames.register(modEventBus);
         // Fabrication update: its machines and recipe types (loading the holders), and its own registers
         Fabrication.init();
         Fabrication.register(modEventBus);
@@ -787,6 +789,7 @@ public class CreateEvenMoreRecipes {
             Thermal.commonSetup();
             Workshop.commonSetup();
             Industry.commonSetup();
+            com.more_recipes.even_more_recipes.industry3.frame.Frames.commonSetup();
             Fabrication.commonSetup();
             Armory.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
@@ -875,6 +878,7 @@ public class CreateEvenMoreRecipes {
         // Workshop machines, and liquid fuel into Create's Blaze Burner
         Workshop.registerCapabilities(event);
         Industry.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry3.frame.Frames.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
         Armory.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
@@ -962,6 +966,7 @@ public class CreateEvenMoreRecipes {
             event.accept(Thermal.BOILER_MONITOR_ITEM);
             Workshop.tabItems().forEach(event::accept);
             Industry.tabItems().forEach(event::accept);
+            com.more_recipes.even_more_recipes.industry3.frame.Frames.tabItems().forEach(event::accept);
             Fabrication.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
             com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);

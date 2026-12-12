@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "BTB",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "B": {
+      "item": "createevenmorerecipes:cracking_tower_body"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:cracking_tower_controller",
+    "count": 1
+  }
+}

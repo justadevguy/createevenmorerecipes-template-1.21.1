@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/reverb_smelter_controller_front",
+    "side": "createevenmorerecipes:block/reverb_smelter_controller",
+    "top": "createevenmorerecipes:block/reverb_smelter_controller"
+  }
+}

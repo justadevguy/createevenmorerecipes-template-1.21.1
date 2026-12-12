@@ -1,0 +1,26 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "tunnel_kiln",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:brick",
+      "count": 4
+    }
+  ]
+}

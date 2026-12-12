@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "BVB",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "V": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:relief_hatch",
+    "count": 1
+  }
+}

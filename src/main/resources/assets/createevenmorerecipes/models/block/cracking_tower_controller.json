@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "createevenmorerecipes:block/cracking_tower_controller_front",
+    "side": "createevenmorerecipes:block/cracking_tower_controller",
+    "top": "createevenmorerecipes:block/cracking_tower_controller"
+  }
+}

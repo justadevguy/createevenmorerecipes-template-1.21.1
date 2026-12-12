@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fermentation_hall",
+  "processing_time": 600,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 400
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "rotary_calciner",
+  "processing_time": 400,
+  "heat_requirement": "superheated",
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:red_sand"
+    },
+    {
+      "item": "minecraft:red_sand"
+    },
+    {
+      "item": "minecraft:red_sand"
+    },
+    {
+      "item": "minecraft:red_sand"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:terracotta",
+      "count": 4
+    }
+  ]
+}

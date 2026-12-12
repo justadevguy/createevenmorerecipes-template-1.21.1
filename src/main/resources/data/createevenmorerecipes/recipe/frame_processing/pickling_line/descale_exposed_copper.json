@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "pickling_line",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:exposed_copper"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:acetic_acid",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:copper_block",
+      "count": 1
+    }
+  ]
+}

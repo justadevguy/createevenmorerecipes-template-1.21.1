@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "coke_battery",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:coke",
+      "count": 4
+    },
+    {
+      "id": "createevenmorerecipes:tar",
+      "amount": 100
+    }
+  ]
+}

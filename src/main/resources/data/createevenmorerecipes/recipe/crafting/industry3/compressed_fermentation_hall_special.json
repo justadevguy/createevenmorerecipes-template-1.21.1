@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:fermentation_hall_special"
+    },
+    {
+      "item": "createevenmorerecipes:blazesteel_sheet_block"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:compressed_fermentation_hall_special",
+    "count": 1
+  }
+}

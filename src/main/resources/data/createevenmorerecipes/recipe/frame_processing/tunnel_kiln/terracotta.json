@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "tunnel_kiln",
+  "processing_time": 400,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:clay"
+    },
+    {
+      "item": "minecraft:clay"
+    },
+    {
+      "item": "minecraft:clay"
+    },
+    {
+      "item": "minecraft:clay"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:terracotta",
+      "count": 4
+    }
+  ]
+}

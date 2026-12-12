@@ -1,0 +1,43 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "sintering_hall",
+  "processing_time": 500,
+  "heat_requirement": "superheated",
+  "min_weight": 3,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "createevenmorerecipes:coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:stone",
+      "count": 8
+    }
+  ]
+}

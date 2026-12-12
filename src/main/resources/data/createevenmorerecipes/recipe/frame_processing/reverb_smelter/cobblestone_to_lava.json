@@ -1,0 +1,39 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "reverb_smelter",
+  "processing_time": 400,
+  "heat_requirement": "superheated",
+  "min_weight": 3,
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:lava",
+      "amount": 500
+    }
+  ]
+}

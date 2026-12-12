@@ -1,0 +1,41 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "fermentation_hall",
+  "processing_time": 500,
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:ethanol",
+      "amount": 300
+    },
+    {
+      "id": "minecraft:sugar",
+      "count": 2
+    }
+  ]
+}

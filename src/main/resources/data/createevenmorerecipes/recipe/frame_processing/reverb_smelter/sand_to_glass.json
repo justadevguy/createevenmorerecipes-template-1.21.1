@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "reverb_smelter",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:molten_glass",
+      "amount": 1000
+    }
+  ]
+}

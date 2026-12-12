@@ -1,0 +1,38 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "evaporation_hall",
+  "processing_time": 400,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dried_kelp",
+      "count": 8
+    }
+  ]
+}

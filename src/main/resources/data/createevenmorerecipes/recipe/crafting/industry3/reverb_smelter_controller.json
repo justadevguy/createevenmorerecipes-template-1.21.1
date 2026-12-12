@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "BTB",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:thermal_mechanism"
+    },
+    "B": {
+      "item": "createevenmorerecipes:reverb_smelter_body"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/steel"
+    }
+  },
+  "result": {
+    "id": "createevenmorerecipes:reverb_smelter_controller",
+    "count": 1
+  }
+}

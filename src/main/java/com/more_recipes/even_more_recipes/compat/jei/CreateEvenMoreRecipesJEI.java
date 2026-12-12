@@ -154,6 +154,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         NatureJEI.addCategories(categories);
         // Industry: Steel Crucible
         categories.add(CrucibleSmeltingCategory.create());
+        // Industry III: expandable framework multiblocks
+        categories.add(FrameProcessingCategory.create());
         // Industry stage 3: Cryo Chiller, Bulk Freezing
         ChillerJEI.addCategories(categories);
         // Industry stage 2: Distillation Column
@@ -203,6 +205,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FrontlineInfo.register(registration);
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
+        FrameInfo.register(registration);
         FluidExpansionJEI.register(registration);
         TitaniumInfo.register(registration);
         FoundryInfo.register(registration);

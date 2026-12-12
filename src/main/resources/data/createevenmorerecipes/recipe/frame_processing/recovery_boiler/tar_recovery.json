@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "recovery_boiler",
+  "processing_time": 300,
+  "heat_requirement": "heated",
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:tar",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:fuel_gas",
+      "amount": 300
+    }
+  ]
+}

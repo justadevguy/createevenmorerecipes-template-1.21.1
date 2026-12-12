@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "reverb_smelter",
+  "processing_time": 400,
+  "heat_requirement": "superheated",
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:netherrack"
+    },
+    {
+      "item": "minecraft:netherrack"
+    },
+    {
+      "item": "minecraft:netherrack"
+    },
+    {
+      "item": "minecraft:netherrack"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:magma_slurry",
+      "amount": 500
+    }
+  ]
+}

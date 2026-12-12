@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "scrubber_tower",
+  "processing_time": 300,
+  "min_weight": 2,
+  "special": 1,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:petroleum_gas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lpg",
+      "amount": 600
+    },
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 200
+    }
+  ]
+}

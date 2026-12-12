@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "evaporation_hall",
+  "processing_time": 600,
+  "min_weight": 2,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:salt",
+      "count": 3
+    },
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 1000
+    }
+  ]
+}

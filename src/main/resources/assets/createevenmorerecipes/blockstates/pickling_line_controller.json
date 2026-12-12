@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/pickling_line_controller"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/pickling_line_controller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/pickling_line_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/pickling_line_controller",
+      "y": 270
+    }
+  }
+}

@@ -110,6 +110,8 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderScenes.register(helper);
         // The Smart Mechanical Pump's scenes (same plugin)
         com.more_recipes.even_more_recipes.smart_pump.ponder.SmartPumpPonderScenes.register(helper);
+        // Industry III's scenes (same plugin)
+        com.more_recipes.even_more_recipes.industry3.ponder.Industry3PonderScenes.register(helper);
         // The Lubrication update's scenes (same plugin)
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderScenes.register(helper);

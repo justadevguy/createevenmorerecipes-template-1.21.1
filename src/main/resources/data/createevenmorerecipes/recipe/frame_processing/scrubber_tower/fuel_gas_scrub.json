@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:frame_processing",
+  "machine": "scrubber_tower",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:fuel_gas",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:lpg",
+      "amount": 500
+    },
+    {
+      "id": "createevenmorerecipes:distilled_water",
+      "amount": 200
+    }
+  ]
+}
