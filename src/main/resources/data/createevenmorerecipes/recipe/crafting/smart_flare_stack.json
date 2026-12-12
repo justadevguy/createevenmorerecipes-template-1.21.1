@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "LFL"
+  ],
+  "key": {
+    "S": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "F": {
+      "item": "createevenmorerecipes:flare_stack"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:smart_flare_stack"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:industry2/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:compressed_flare_stack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry2.compressed_flare.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry2.compressed_flare.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_flare_stack"
+          }
+        ]
+      }
+    }
+  }
+}

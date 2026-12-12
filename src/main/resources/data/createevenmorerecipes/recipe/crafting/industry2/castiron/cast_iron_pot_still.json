@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "PTP",
+    "PUP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/cast_iron"
+    },
+    "F": {
+      "tag": "createevenmorerecipes:gated/flanges/cast_iron"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "U": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:cast_iron_pot_still"
+  }
+}

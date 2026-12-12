@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/distillation_segment/single",
+  "textures": {
+    "particle": "createevenmorerecipes:block/distillation/pump_around_side",
+    "side": "createevenmorerecipes:block/distillation/pump_around_side",
+    "cap": "createevenmorerecipes:block/distillation/pump_around_cap",
+    "top": "createevenmorerecipes:block/distillation/pump_around_top"
+  }
+}

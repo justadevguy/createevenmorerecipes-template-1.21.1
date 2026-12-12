@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:enchantment_press"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry2.world_enchantment_press.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry2.world_enchantment_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:enchantment_press"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "createevenmorerecipes:industry2/root"
+}

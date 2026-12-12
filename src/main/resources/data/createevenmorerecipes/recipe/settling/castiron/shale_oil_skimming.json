@@ -1,0 +1,21 @@
+{
+  "type": "createevenmorerecipes:settling",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:shale_oil",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:naphtha",
+      "amount": 150
+    },
+    {
+      "id": "createevenmorerecipes:tar",
+      "amount": 250
+    }
+  ],
+  "processing_time": 600
+}

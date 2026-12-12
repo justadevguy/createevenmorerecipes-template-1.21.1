@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/castiron/steel_railing"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/castiron/steel_railing",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/castiron/steel_railing",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/castiron/steel_railing",
+      "y": 270
+    }
+  }
+}

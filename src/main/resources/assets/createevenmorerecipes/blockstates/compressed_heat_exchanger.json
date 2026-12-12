@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "createevenmorerecipes:block/compressed_heat_exchanger"
+    },
+    "blaze=smouldering": {
+      "model": "createevenmorerecipes:block/compressed_heat_exchanger"
+    },
+    "blaze=fading": {
+      "model": "createevenmorerecipes:block/compressed_heat_exchanger_heated"
+    },
+    "blaze=kindled": {
+      "model": "createevenmorerecipes:block/compressed_heat_exchanger_heated"
+    },
+    "blaze=seething": {
+      "model": "createevenmorerecipes:block/compressed_heat_exchanger_superheated"
+    }
+  }
+}

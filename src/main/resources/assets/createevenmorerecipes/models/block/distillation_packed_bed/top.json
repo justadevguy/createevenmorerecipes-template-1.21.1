@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/distillation_segment/top",
+  "textures": {
+    "particle": "createevenmorerecipes:block/distillation/packed_bed_side",
+    "side": "createevenmorerecipes:block/distillation/packed_bed_side",
+    "cap": "createevenmorerecipes:block/distillation/packed_bed_cap",
+    "top": "createevenmorerecipes:block/distillation/packed_bed_top"
+  }
+}

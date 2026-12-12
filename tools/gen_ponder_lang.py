@@ -29,6 +29,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes"
 PONDERS = [
     (JAVA / "kinetic/ponder", "KineticPonderTags.java"),
     (JAVA / "industry/ponder", "IndustryPonderTags.java"),
+    (JAVA / "industry2/ponder", "Industry2PonderTags.java"),  # no tags class: the scenes use the Industry tag
     (JAVA / "workshop/ponder", "WorkshopPonderTags.java"),
     (JAVA / "fabrication/ponder", "FabricationPonderTags.java"),
     (JAVA / "tacz/armory/ponder", "ArmoryPonderTags.java"),

@@ -71,6 +71,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `revolution.md`: Industrial Revolution: Bronze-to-Steel continuous processing, mechanisms, Drafting Table, steam / heat recovery, factory control (`revolution/`, `compat/jei/RevolutionJEI`)
 - `traps.md`: Traps & Fortifications: defense, area-denial and mob-farm traps across seven metal tiers (`traps/`, `compat/jei/TrapsInfo`)
 - `oilworks.md`: Oil Works: FCC, Coker, Desalter, Amine Treater, Blending Tank, Vacuum Segment, gas wells, Tar Sands, Offshore, Pig, Jerrycan / Fuel Pump, Flash Fire, materials (`oilworks/`, `compat/jei/oilworks/`)
+- `industry2.md`: Industry II: Heavy Industry: column levels, Compressed Heat Exchanger / Flare Stack, Cast Iron set, world and decor (`industry2/`)
 - `fluid-expansion-2.md`: Fluid Expansion II (v1.0.45): ~140 fluids, Brewery, Polymers, Paints, Construction, Agrochemistry and Sewage, Biorefinery, Solvents, Propellants, Noble Gases, Nether/End Alchemy, Pharmacy, Mining Fluids, Hydraulics (`fluids2/`, `compat/jei/fluids2/`)
 
 - **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories. Per-system categories and info pages are listed in each guide.

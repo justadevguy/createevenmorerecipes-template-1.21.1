@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/world/hazard_stripe_block",
+    "top": "createevenmorerecipes:block/world/hazard_stripe_block",
+    "side": "createevenmorerecipes:block/world/hazard_stripe_block"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "createevenmorerecipes:industry2/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:heat_pipe"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry2.heat_pipe.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry2.heat_pipe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:heat_pipe"
+          }
+        ]
+      }
+    }
+  }
+}

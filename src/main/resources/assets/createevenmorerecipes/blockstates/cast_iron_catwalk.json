@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "createevenmorerecipes:block/castiron/steel_catwalk"
+    },
+    "half=top": {
+      "model": "createevenmorerecipes:block/castiron/steel_catwalk_top"
+    }
+  }
+}
