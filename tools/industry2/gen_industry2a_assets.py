@@ -174,8 +174,37 @@ def compressed_flare(lang):
     lang[f"{MOD}.info.industry.{i}"] = "The Compressed Flare Stack is a Flare Stack with a 16,000 mB tank that burns 250 mB every tick (five times as fast) unless it gets a redstone signal. It takes only fluids in the flare fuel tag and nothing can be extracted. Crafting: a Flare Stack, a Fluid Tank, a Thermal Mechanism and 6 Blazesteel Plates."
 
 
+ADV = [
+    ("column_levels", "distillation_pump_around", "Tall Order", "Craft a Pump-Around Segment for your Distillation tower"),
+    ("packed_bed", "distillation_packed_bed", "Well Packed", "Craft a Packed Bed Segment"),
+    ("reboiler", "distillation_reboiler", "Turn Up the Heat", "Craft a Reboiler Segment"),
+    ("compressed_exchanger", "compressed_heat_exchanger", "Heat in Bulk", "Craft a Compressed Heat Exchanger"),
+    ("compressed_flare", "compressed_flare_stack", "Burn It All", "Craft a Compressed Flare Stack"),
+]
+ROOT_ITEMS = ["distillation_side_draw", "distillation_pump_around", "distillation_packed_bed", "distillation_reboiler",
+              "compressed_heat_exchanger", "compressed_flare_stack", "cast_iron_pot_still", "cryogenic_trap", "asphalt_paver"]
+
+
+def advancements(lang):
+    adv = DATA / "advancement/industry2"
+    write(adv / "root.json", {"display": {"icon": {"id": f"{MOD}:distillation_reboiler"},
+          "title": {"translate": f"advancements.{MOD}.industry2.root.title"}, "description": {"translate": f"advancements.{MOD}.industry2.root.description"},
+          "frame": "task", "show_toast": True, "announce_to_chat": False, "hidden": False, "background": "minecraft:textures/block/iron_block.png"},
+          "criteria": {"has_item": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [f"{MOD}:{x}" for x in ROOT_ITEMS]}]}}}})
+    lang[f"advancements.{MOD}.industry2.root.title"] = "Heavy Industry"
+    lang[f"advancements.{MOD}.industry2.root.description"] = "Scale your refinery, forge and foundry up"
+    for key, item, title, desc in ADV:
+        write(adv / f"{key}.json", {"parent": f"{MOD}:industry2/root", "display": {"icon": {"id": f"{MOD}:{item}"},
+              "title": {"translate": f"advancements.{MOD}.industry2.{key}.title"}, "description": {"translate": f"advancements.{MOD}.industry2.{key}.description"},
+              "frame": "task", "show_toast": True, "announce_to_chat": True, "hidden": False},
+              "criteria": {"has_item": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": f"{MOD}:{item}"}]}}}})
+        lang[f"advancements.{MOD}.industry2.{key}.title"] = title
+        lang[f"advancements.{MOD}.industry2.{key}.description"] = desc
+
+
 def main():
     lang = json.loads(LANG.read_text())
+    advancements(lang)
     compressed_flare(lang)
     compressed_exchanger(lang)
     for (i, name, rp, mark, kind, summ, cond, beh, info, pat, keys) in LEVELS:

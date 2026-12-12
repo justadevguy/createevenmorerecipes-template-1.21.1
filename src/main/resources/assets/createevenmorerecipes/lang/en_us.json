@@ -12401,5 +12401,17 @@
   "advancements.createevenmorerecipes.industry2.world_asphalt_paver.title": "Road Crew",
   "advancements.createevenmorerecipes.industry2.world_asphalt_paver.description": "Craft an Asphalt Paver",
   "advancements.createevenmorerecipes.industry2.world_enchantment_press.title": "Book Club",
-  "advancements.createevenmorerecipes.industry2.world_enchantment_press.description": "Craft an Enchantment Press"
+  "advancements.createevenmorerecipes.industry2.world_enchantment_press.description": "Craft an Enchantment Press",
+  "advancements.createevenmorerecipes.industry2.root.title": "Heavy Industry",
+  "advancements.createevenmorerecipes.industry2.root.description": "Scale your refinery, forge and foundry up",
+  "advancements.createevenmorerecipes.industry2.column_levels.title": "Tall Order",
+  "advancements.createevenmorerecipes.industry2.column_levels.description": "Craft a Pump-Around Segment for your Distillation tower",
+  "advancements.createevenmorerecipes.industry2.packed_bed.title": "Well Packed",
+  "advancements.createevenmorerecipes.industry2.packed_bed.description": "Craft a Packed Bed Segment",
+  "advancements.createevenmorerecipes.industry2.reboiler.title": "Turn Up the Heat",
+  "advancements.createevenmorerecipes.industry2.reboiler.description": "Craft a Reboiler Segment",
+  "advancements.createevenmorerecipes.industry2.compressed_exchanger.title": "Heat in Bulk",
+  "advancements.createevenmorerecipes.industry2.compressed_exchanger.description": "Craft a Compressed Heat Exchanger",
+  "advancements.createevenmorerecipes.industry2.compressed_flare.title": "Burn It All",
+  "advancements.createevenmorerecipes.industry2.compressed_flare.description": "Craft a Compressed Flare Stack"
 }
