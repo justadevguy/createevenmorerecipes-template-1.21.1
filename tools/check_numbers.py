@@ -103,7 +103,7 @@ def check_guide_constants(ctx, by_const, by_class):
     """Verify `` `CONST_NAME` (N) `` / `` `CONST_NAME` = N `` in guide/systems/*.md."""
     if not GUIDE_DIR.exists():
         return
-    for g in sorted(GUIDE_DIR.glob("*.md")):
+    for g in sorted(GUIDE_DIR.rglob("*.md")):
         text = g.read_text(encoding="utf-8", errors="replace")
         # Classes/packages mentioned in this guide
         mentioned_classes = set(re.findall(r"\b([A-Z][A-Za-z0-9_]+)\b", text))

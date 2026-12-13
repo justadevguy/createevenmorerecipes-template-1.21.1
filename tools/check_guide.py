@@ -6,11 +6,12 @@ Usage (repo root, standard library only):  python3 tools/check_guide.py [--only 
 Errors:
   guide-toc     a guide's Contents block is stale (run `python3 tools/gen_guide_toc.py`)
   guide-ref     a backticked `tools/...py`, `guide/...md` or `src/main/...` path that does not exist (wildcards and
-                `<placeholders>` are skipped); a `guide/systems/<file>` named in CLAUDE.md that does not exist
+                `<placeholders>` are skipped); a `guide/systems/<file>` named in CLAUDE.md or guide/README.md that does not exist
 Warnings:
   guide-class   a backticked `...Mixin` / `...Accessor` / `...Invoker` name, or a `holder `X``, with no matching Java
                 class (renamed or deleted)
-  guide-orphan  a guide/systems file that CLAUDE.md does not list
+  guide-orphan  a guide/systems file that guide/README.md does not list
+  guide-tldr    a guide/systems file over 40 KB (hub or single file) with no `<!-- tldr -->` block under its title
 """
 
 import re
@@ -39,29 +40,31 @@ def run(ctx):
     # Contents blocks: regenerate into a copy and compare.
     tmp = Path(tempfile.mkdtemp(prefix="cemr_guide_"))
     try:
-        copies = []
-        for g in sorted((GUIDE / "systems").glob("*.md")):
-            c = tmp / g.name
-            shutil.copy2(g, c)
-            copies.append(c)
+        shutil.copytree(GUIDE / "systems", tmp / "systems")
+        copies = sorted((tmp / "systems").rglob("*.md"))
         proc = subprocess.run([sys.executable, str(TOOLS / "gen_guide_toc.py")] + [str(c) for c in copies], capture_output=True, text=True)
         if proc.returncode != 0:
             ctx.error("guide-toc", "gen_guide_toc.py failed: %s" % (proc.stderr.strip().splitlines() or [""])[-1])
         for c in copies:
-            if c.read_bytes() != (GUIDE / "systems" / c.name).read_bytes():
-                ctx.error("guide-toc", "Contents block is stale (python3 tools/gen_guide_toc.py)", file=GUIDE / "systems" / c.name)
+            orig = GUIDE / "systems" / c.relative_to(tmp / "systems")
+            if c.read_bytes() != orig.read_bytes():
+                ctx.error("guide-toc", "Contents/Parts block is stale (python3 tools/gen_guide_toc.py)", file=orig)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
     classes = class_names(ctx)
-    claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8") + "\n" + (GUIDE / "README.md").read_text(encoding="utf-8")  # the index lives in guide/README.md
     listed = set(re.findall(r"guide/systems/([\w.\-]+\.md)", claude)) | set(re.findall(r"`([\w\-]+\.md)`", claude))
     on_disk = {p.name for p in (GUIDE / "systems").glob("*.md")}
     for name in sorted(listed - on_disk):
         if re.fullmatch(r"[a-z\-]+\.md", name) and name not in {p.name for p in GUIDE.glob("*.md")}:
-            ctx.error("guide-ref", "CLAUDE.md names guide/systems/%s, which does not exist" % name, file=ROOT / "CLAUDE.md")
+            ctx.error("guide-ref", "CLAUDE.md or guide/README.md names guide/systems/%s, which does not exist" % name, file=ROOT / "CLAUDE.md")
     for name in sorted(on_disk - listed):
-        ctx.warn("guide-orphan", "guide/systems/%s is not listed in CLAUDE.md" % name, file=GUIDE / "systems" / name)
+        ctx.warn("guide-orphan", "guide/systems/%s is not listed in guide/README.md" % name, file=GUIDE / "systems" / name)
+
+    for g in sorted((GUIDE / "systems").glob("*.md")):
+        if g.stat().st_size > 40_000 and "<!-- tldr -->" not in g.read_text(encoding="utf-8")[:6000]:
+            ctx.warn("guide-tldr", "%s is over 40 KB and has no TL;DR block under its title" % g.name, file=g)
 
     for doc in DOCS:
         if rel(doc) in SKIP_DOCS:

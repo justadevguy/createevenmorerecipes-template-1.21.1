@@ -18,6 +18,12 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 `git status`, `--no-warn` hides warnings, `--list` lists them. Every check also runs alone
 (`python3 tools/check_<name>.py`, same options). Each module docstring lists its rules.
 
+**Iterate cheap, finish full.** The full run is about 3 minutes (the `generated` check reruns 229 generators in a throwaway copy)
+and prints every long-standing warning. While working use `check_all.py --fast --changed --no-warn` (seconds) or `--checks recipes,lang`;
+run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
+full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
+`tools/guide_find.py` and `tools/guide_section.py` do the same for the guides.
+
 | Script | Catches |
 | --- | --- |
 | `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles |
