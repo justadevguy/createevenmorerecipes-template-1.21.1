@@ -11,12 +11,12 @@ import net.minecraft.world.level.material.MapColor;
  * that scales with them. The lang text and {@code guide/systems/transport.md} quote these numbers: change them together.
  */
 public enum TransportTier {
-    //          id           name          chute: motion, extract   funnel: cooldown, amount   tunnel   belt   vault: width, length, slots   depot: stack
-    BRONZE("bronze", "Bronze", 1.5f, 32, 6, 8, 8, 1.25f, 3, 9, 20, 2),
-    CAST_IRON("cast_iron", "Cast Iron", 2.5f, 48, 5, 16, 6, 1.5f, 4, 12, 22, 4),
-    STEEL("steel", "Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8),
-    TITANIUM("titanium", "Titanium", 6f, 64, 3, 48, 3, 2f, 6, 18, 28, 12),
-    BLAZESTEEL("blazesteel", "Blazesteel", 9f, 64, 2, 64, 2, 2.5f, 7, 21, 32, 16);
+    //          id           name          chute: motion, extract   funnel: cooldown, amount   tunnel   belt   vault: width, length, slots   depot: stack, speed
+    BRONZE("bronze", "Bronze", 1.5f, 32, 6, 8, 8, 1.25f, 3, 9, 20, 2, 1.5f),
+    CAST_IRON("cast_iron", "Cast Iron", 2.5f, 48, 5, 16, 6, 1.5f, 4, 12, 22, 4, 2f),
+    STEEL("steel", "Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f),
+    TITANIUM("titanium", "Titanium", 6f, 64, 3, 48, 3, 2f, 6, 18, 28, 12, 3f),
+    BLAZESTEEL("blazesteel", "Blazesteel", 9f, 64, 2, 64, 2, 2.5f, 7, 21, 32, 16, 4f);
 
     public final String id;
     public final String displayName;
@@ -38,9 +38,11 @@ public enum TransportTier {
     public final int vaultSlots;
     /** Depot: items a depot holds as one stack, in multiples of a stack (stage 3). */
     public final int depotStacks;
+    /** Depot: how fast an item settles in the middle where it can be processed or passed on (Create's depot: 1; 4 or more is instant). */
+    public final float depotSpeed;
 
     TransportTier(String id, String displayName, float chuteMotion, int chuteExtract, int funnelCooldown, int funnelAmount,
-                  int tunnelTimer, float beltSpeed, int vaultWidth, int vaultLength, int vaultSlots, int depotStacks) {
+                  int tunnelTimer, float beltSpeed, int vaultWidth, int vaultLength, int vaultSlots, int depotStacks, float depotSpeed) {
         this.id = id;
         this.displayName = displayName;
         this.chuteMotion = chuteMotion;
@@ -53,6 +55,24 @@ public enum TransportTier {
         this.vaultLength = vaultLength;
         this.vaultSlots = vaultSlots;
         this.depotStacks = depotStacks;
+        this.depotSpeed = depotSpeed;
+    }
+
+    /** Share of the remaining distance to the middle an item covers per tick (Create's depot: a quarter). */
+    public float depotStep() {
+        return Math.min(1f, depotSpeed / 4f);
+    }
+
+    /** Ticks an item takes from the edge until it can be processed or passed on (Create's depot: 8). */
+    public int depotSettleTicks() {
+        float step = depotStep();
+        float diff = .5f;
+        int ticks = 0;
+        while (diff >= 1 / 16f) {
+            diff -= diff * step;
+            ticks++;
+        }
+        return ticks;
     }
 
     public BlockBehaviour.Properties properties() {

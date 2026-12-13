@@ -13,6 +13,7 @@
     "ItemVaultItemMixin",
     "ItemVaultBlockMixin",
     "DepotBehaviourAccessor",
+    "DepotBehaviourMixin",
     "FunnelBlockEntityMixin",
     "BrassTunnelBlockEntityMixin",
     "BrassTunnelBlockEntityAccessor",

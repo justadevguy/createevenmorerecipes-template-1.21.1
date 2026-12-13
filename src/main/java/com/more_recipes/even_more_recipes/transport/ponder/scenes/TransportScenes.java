@@ -199,7 +199,7 @@ public final class TransportScenes {
             .placeNearTarget()
             .colored(PonderPalette.RED)
             .pointAt(util.vector().centerOf(2, 1, 3))
-            .text("Metal depots hold more of what processing leaves behind: a Steel Depot has 24 buffer slots, Create's has 8. Metal belts, funnels and tunnels carry items faster too.");
+            .text("Metal depots hold more of what processing leaves behind: a Steel Depot has 24 buffer slots, Create's has 8, and it passes items on sooner. Metal belts, funnels and tunnels carry items faster too.");
         scene.idle(120);
         scene.markAsFinished();
     }

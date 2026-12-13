@@ -48,7 +48,7 @@ final class TransportJEI {
             info(Transport.TUNNEL_ITEMS.get(t), "tunnel", name, t.tunnelTimer);
             info(Transport.BELT_CONNECTORS.get(t), "belt", name, fmt(t.beltSpeed));
             info(Transport.VAULT_ITEMS.get(t), "vault", name, t.vaultWidth, t.vaultLength, t.vaultSlots);
-            info(Transport.DEPOT_ITEMS.get(t), "depot", name, 8 + 2 * t.depotStacks);
+            info(Transport.DEPOT_ITEMS.get(t), "depot", name, 8 + 2 * t.depotStacks, t.depotSettleTicks());
         }
         info(Transport.LOCKED_VAULT_ITEM, "locked_vault");
         info(Transport.VAULT_INTERFACE_ITEM, "vault_interface");
