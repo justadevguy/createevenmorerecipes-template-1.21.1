@@ -16,6 +16,7 @@ gen_redstone_recipes.py) and recipe/stonecutting/redstone_decor/. A rerun leaves
 
 import json
 import sys
+import functools
 import zipfile
 from pathlib import Path
 
@@ -88,8 +89,13 @@ def mix(a, b):
     return b[:3] + (255,)
 
 
+@functools.lru_cache(maxsize=None)
+def _zip(jar):
+    return zipfile.ZipFile(jar)
+
+
 def jar_png(jar, member):
-    with zipfile.ZipFile(jar) as z, z.open(member) as f:
+    with _zip(jar).open(member) as f:
         im = Image.open(f)
         im.load()
         return im.convert("RGBA")

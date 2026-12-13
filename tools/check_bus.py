@@ -67,9 +67,9 @@ def run(ctx):
     all_text = "\n".join(files.values())
     # One pass over the whole source for every `A.b(` call, `A.b.register(` call and `A::b` reference (a regex per
     # field / method over 11 MB of source takes minutes).
-    calls = {(m.group(1), m.group(2)) for m in re.finditer(r"(\w+)\s*\.\s*(\w+)\s*\(", all_text)}
-    refs = {(m.group(1), m.group(2)) for m in re.finditer(r"(\w+)\s*::\s*(\w+)", all_text)}
-    qualified_register = {(m.group(1), m.group(2)) for m in re.finditer(r"(\w+)\s*\.\s*(\w+)\s*\.\s*register\s*\(\s*(?!\")[A-Za-z_]", all_text)}
+    calls = {(m.group(1), m.group(2)) for m in re.finditer(r"(?<!\w)(\w+)\s*\.\s*(\w+)\s*\(", all_text)}
+    refs = {(m.group(1), m.group(2)) for m in re.finditer(r"(?<!\w)(\w+)\s*::\s*(\w+)", all_text)}
+    qualified_register = {(m.group(1), m.group(2)) for m in re.finditer(r"(?<!\w)(\w+)\s*\.\s*(\w+)\s*\.\s*register\s*\(\s*(?!\")[A-Za-z_]", all_text)}
 
     # 1. every DeferredRegister field is attached to a bus
     for path, text in files.items():

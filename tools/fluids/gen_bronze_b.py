@@ -15,6 +15,7 @@ Writes (all under src/main/resources/):
 Needs only the standard library (no textures are written: the Bronze ones are reused).
 """
 
+import functools
 import json
 import sys
 import zipfile
@@ -70,9 +71,13 @@ def single(block_id):
     return {"": {"model": "%s:block/%s/block" % (MOD, block_id)}}
 
 
+@functools.lru_cache(maxsize=None)
+def _zip(jar):
+    return zipfile.ZipFile(jar)
+
+
 def create_model_elements(path):
-    with zipfile.ZipFile(CREATE_JARS[-1]) as z, z.open("assets/create/models/block/%s.json" % path) as f:
-        return json.load(f)["elements"]
+    return json.loads(_zip(CREATE_JARS[-1]).read("assets/create/models/block/%s.json" % path))["elements"]
 
 
 # ---- Settling Tank --------------------------------------------------------------------------------------------------

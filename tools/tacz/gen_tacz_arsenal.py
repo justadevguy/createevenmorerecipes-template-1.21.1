@@ -2,8 +2,10 @@
 """Generate TaCZ Arsenal assets, TaCZ gun pack entries, recipes, tags, advancements, and lang."""
 from __future__ import annotations
 
+import array
 import json
 import re
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -53,18 +55,27 @@ def load_tacz_json(rel: str) -> dict:
 def tint_image(src: Path, dst: Path, tint_rgb: tuple[int, int, int], strength: float = 0.55) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     img = Image.open(src).convert("RGBA")
-    px = img.load()
     tr, tg, tb = tint_rgb
-    for y in range(img.height):
-        for x in range(img.width):
-            r, g, b, a = px[x, y]
-            if a == 0:
-                continue
-            lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-            nr = int(r * (1 - strength) + (tr * lum * 1.35) * strength)
-            ng = int(g * (1 - strength) + (tg * lum * 1.35) * strength)
-            nb = int(b * (1 - strength) + (tb * lum * 1.35) * strength)
-            px[x, y] = (max(0, min(255, nr)), max(0, min(255, ng)), max(0, min(255, nb)), a)
+    # Textures repeat a handful of colours: the same arithmetic per unique RGBA colour (identical output), then one remap
+    # over the pixels read as little-endian uint32 (r | g << 8 | b << 16 | a << 24), which is far cheaper than tuples.
+    remap = {}
+    for _, (r, g, b, a) in img.getcolors(img.width * img.height):
+        if a == 0:
+            continue
+        lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+        nr = int(r * (1 - strength) + (tr * lum * 1.35) * strength)
+        ng = int(g * (1 - strength) + (tg * lum * 1.35) * strength)
+        nb = int(b * (1 - strength) + (tb * lum * 1.35) * strength)
+        remap[r | g << 8 | b << 16 | a << 24] = (max(0, min(255, nr)) | max(0, min(255, ng)) << 8
+                                                  | max(0, min(255, nb)) << 16 | a << 24)
+    words = array.array("I", img.tobytes())
+    if sys.byteorder == "big":
+        words.byteswap()
+    get = remap.get
+    out = array.array("I", [get(w, w) for w in words])
+    if sys.byteorder == "big":
+        out.byteswap()
+    img = Image.frombytes("RGBA", img.size, out.tobytes())
     img.save(dst)
 
 

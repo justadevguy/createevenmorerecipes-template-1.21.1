@@ -18,8 +18,8 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 `git status`, `--no-warn` hides warnings, `--list` lists them. Every check also runs alone
 (`python3 tools/check_<name>.py`, same options). Each module docstring lists its rules.
 
-**Iterate cheap, finish full.** The full run is about 3 minutes (the `generated` check reruns 229 generators in a throwaway copy)
-and prints every long-standing warning. While working use `check_all.py --fast --changed --no-warn` (seconds) or `--checks recipes,lang`;
+**Iterate cheap, finish full.** The full run is about 40 s (the `generated` check reruns 229 generators in a throwaway copy)
+and prints every long-standing warning. While working use `check_all.py --fast --changed --no-warn` (about 7 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
 `tools/guide_find.py` and `tools/guide_section.py` do the same for the guides.
@@ -52,7 +52,7 @@ full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.p
 | `check_occlusion.py` | blocks with a non-full-cube model whose registration lacks `.noOcclusion()` (neighbour faces get culled, sky shows through, e.g. Hot Blast Stove); follows Properties helpers / constants |
 | `check_tabs.py` | JEI shows only what is in a creative tab, and NeoForge throws on an item added twice, which makes JEI drop the whole Create tab (1.0.50 shipped like that): an item or `X.tabItems()` listed twice in the Create-tab branch of `addCreative`, a direct `event.accept(` there (must be `out.accept(`), a subclass of a Create BlockItem that fixes its block (BeltConnectorItem) without a `registerBlocks` override. Items in no tab are the smoke test's job |
 | `check_textures.py` | corrupt PNGs, animation frame sizes, `.mcmeta` errors, orphan textures (warning) |
-| `check_generated.py` | reruns every `tools/**/gen_*.py` in a throwaway copy and fails when one rewrites a file (hand-edited or stale generator) or exits non-zero. ~70 s; order in `tools/generators.json` (runs in nightly / `tools/**` PR CI) |
+| `check_generated.py` | reruns every `tools/**/gen_*.py` in a throwaway copy and fails when one rewrites a file (hand-edited or stale generator) or exits non-zero. ~35 s: the checks run side by side in forked workers sharing one preloaded cache (`--serial` turns that off); `check_generated` records each generator's file reads/writes (`tools/_gen_trace.py`) in `build/check_generated_deps.json` and runs independent generators in parallel, verifying afterwards that no generator saw a file written out of order (else it reruns serially; `--serial` rebuilds the graph; `--jobs N`). `check_mixins` keeps parsed `javap` output in `build/check_mixins_javap.json` (dropped when a jar changes). Order in `tools/generators.json` (runs in nightly / `tools/**` PR CI) |
 | `check_log.py` | a dev-run log: `/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`, parse errors, grouped and counted; no mixins applied; stale log |
 
 Pre-commit hook: copy `tools/hooks/pre-commit` to `.git/hooks/pre-commit` (`chmod +x`) to run `python3 tools/check_all.py --fast --changed --no-warn` automatically before commits. Nightly and `tools/**` PR runs in `.github/workflows/nightly.yml` execute `check_generated.py` and `check_boot.py` (with and without Sable).

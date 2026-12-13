@@ -2,6 +2,7 @@
 
 import io
 import json
+import functools
 import zipfile
 from pathlib import Path
 
@@ -34,14 +35,17 @@ def save_tex(img, rel):
     img.save(path)
 
 
+@functools.lru_cache(maxsize=None)
+def _zip(jar):
+    return zipfile.ZipFile(jar)
+
+
 def vanilla_image(jar, rel):
-    with zipfile.ZipFile(jar) as z:
-        return Image.open(io.BytesIO(z.read("assets/minecraft/" + rel))).convert("RGBA")
+    return Image.open(io.BytesIO(_zip(jar).read("assets/minecraft/" + rel))).convert("RGBA")
 
 
 def vanilla_state(jar, name, replacements):
-    with zipfile.ZipFile(jar) as z:
-        text = z.read("assets/minecraft/blockstates/%s.json" % name).decode()
+    text = _zip(jar).read("assets/minecraft/blockstates/%s.json" % name).decode()
     for old, new in replacements:
         text = text.replace(old, new)
     return json.loads(text)

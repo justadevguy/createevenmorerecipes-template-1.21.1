@@ -12,6 +12,7 @@ textures/<path>.png. Ramps shared by the whole update are defined here so every 
 Needs Pillow for textures (models need only the standard library).
 """
 
+import functools
 import json
 import zipfile
 from pathlib import Path
@@ -72,9 +73,15 @@ def child_model(parent, textures):
 
 # ---- Textures -------------------------------------------------------------------------------------------------------
 
+@functools.lru_cache(maxsize=None)
+def open_zip(jar):
+    """One shared read-only ZipFile per jar (opening Create's jar parses ~50 ms of central directory each time)."""
+    return zipfile.ZipFile(jar)
+
+
 def _jar_image(jar, member):
     from PIL import Image
-    with zipfile.ZipFile(jar) as z, z.open(member) as f:
+    with open_zip(jar).open(member) as f:
         img = Image.open(f)
         img.load()
         return img.convert("RGBA")

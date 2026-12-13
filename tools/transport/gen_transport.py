@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
-from workshop_common import (ASSETS, BRONZE, CREATE_JARS, MOD, MODELS, ROOT, create_texture, recolour,  # noqa: E402
+from workshop_common import (ASSETS, BRONZE, CREATE_JARS, MOD, open_zip, MODELS, ROOT, create_texture, recolour,  # noqa: E402
                              save_texture, write_model)
 
 DATA = ROOT / "src/main/resources/data" / MOD
@@ -40,13 +40,11 @@ def write_json(path, data):
 
 
 def jar_json(member):
-    with zipfile.ZipFile(CREATE_JARS[-1]) as z:
-        return json.loads(z.read(member))
+    return json.loads(open_zip(CREATE_JARS[-1]).read(member))
 
 
 def jar_names(prefix):
-    with zipfile.ZipFile(CREATE_JARS[-1]) as z:
-        return sorted(n for n in z.namelist() if n.startswith(prefix) and n.endswith(".json"))
+    return sorted(n for n in open_zip(CREATE_JARS[-1]).namelist() if n.startswith(prefix) and n.endswith(".json"))
 
 
 def create_item_texture(name):

@@ -69,24 +69,34 @@ def statements(text):
     return out
 
 
-def helper_ok(texts, stmt):
+PROPS_DECL = re.compile(r"static\s+(?:final\s+)?(?:[\w.]+\.)?Properties\s+(\w+)\b")
+MEMBER_START = re.compile(r"\n    (?:@\w+\s+)?(?:private |public |protected )?(?:static |final )")
+
+
+def occluding_helpers(texts):
+    """Names of every static helper / constant returning Properties (any file) whose body mentions noOcclusion (up to the
+    next member). One pass over the sources; helper_ok then only looks names up."""
+    ok = set()
+    for text in texts:
+        for d in PROPS_DECL.finditer(text):
+            body = text[d.end():d.end() + 900]
+            nxt = MEMBER_START.search(body)
+            if "noOcclusion" in (body[:nxt.start()] if nxt else body):
+                ok.add(d.group(1))
+    return ok
+
+
+def helper_ok(ok_names, stmt):
     """True when a static helper method or constant (any file) used by the statement, returning / holding Properties,
-    mentions noOcclusion in its body (up to the next member)."""
+    mentions noOcclusion in its body."""
     names = set(re.findall(r"\b([a-z][A-Za-z0-9_]*)\(", stmt)) | set(re.findall(r"\b([A-Z][A-Z0-9_]{2,})\b", stmt))
-    for name in names:
-        pat = re.compile(r"static\s+(?:final\s+)?(?:[\w.]+\.)?Properties\s+" + name + r"\b")
-        for text in texts:
-            for d in pat.finditer(text):
-                body = text[d.end():d.end() + 900]
-                nxt = re.search(r"\n    (?:@\w+\s+)?(?:private |public |protected )?(?:static |final )", body)
-                if "noOcclusion" in (body[:nxt.start()] if nxt else body):
-                    return True
-    return False
+    return not names.isdisjoint(ok_names)
 
 
 def run(ctx):
     regs = {}
     files = ctx.java_files()
+    ok_names = occluding_helpers(files.values())
     for f, text in files.items():
         for name, stmt in statements(text).items():
             regs[name] = (f, stmt, text)
@@ -103,7 +113,7 @@ def run(ctx):
         f, stmt, text = regs[name]
         if re.search(r"noOcclusion|forceSolidOff", stmt):
             continue
-        if helper_ok(files.values(), stmt):
+        if helper_ok(ok_names, stmt):
             continue
         cls = re.search(r"registerBlock\(\s*\"[a-z0-9_]+\"\s*,\s*([A-Za-z0-9_]+)::new", stmt)
         if cls:

@@ -18,12 +18,15 @@ Usage (repo root, standard library only):
 """
 
 import glob
+import hashlib
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from _check_common import JAVA, ROOT, cli, rel
@@ -159,16 +162,56 @@ def mixin_info(text, class_index):
     return targets, has_remap_false
 
 
+JAVAP_CACHE = ROOT / "build" / "check_mixins_javap.json"
+
+
+def _javap_cache(classpath):
+    """{class: (methods, fields, ancestors)} parsed on an earlier run, valid while no jar changed (path, size, mtime)."""
+    sig = hashlib.md5("|".join("%s:%d:%d" % (j, os.stat(j).st_size, os.stat(j).st_mtime_ns)
+                               for j in classpath.split(os.pathsep) if os.path.exists(j)).encode()).hexdigest()
+    try:
+        data = json.loads(JAVAP_CACHE.read_text())
+        if data.get("sig") == sig:
+            return sig, {c: ({m: set(d) for m, d in v[0].items()}, {f: set(d) for f, d in v[1].items()}, v[2])
+                         for c, v in data["classes"].items()}
+    except (OSError, ValueError, KeyError, IndexError):
+        pass
+    return sig, {}
+
+
 def parse_javap(javap, classpath, classes):
+    """`javap -p -s` of `classes` -> {cls: (methods_by_name, fields_by_name, ancestors)}. javap costs a JVM start-up per call
+    and the jars hardly change, so parsed classes are kept in build/check_mixins_javap.json (dropped when a jar changes)."""
+    if not classes:
+        return {}
+    sig, cache = _javap_cache(classpath)
+    missing = {c for c in classes if c not in cache}
+    fresh = {}
+    if missing:
+        fresh = _run_javap(javap, classpath, missing)
+        if fresh:
+            cache.update(fresh)
+            try:
+                JAVAP_CACHE.parent.mkdir(parents=True, exist_ok=True)
+                JAVAP_CACHE.write_text(json.dumps({"sig": sig, "classes": {
+                    c: [{m: sorted(d) for m, d in v[0].items()}, {f: sorted(d) for f, d in v[1].items()}, v[2]]
+                    for c, v in cache.items()}}))
+            except OSError:
+                pass
+    return {**{c: cache[c] for c in classes if c in cache}, **fresh}
+
+
+def _run_javap(javap, classpath, classes):
     """Run `javap -p -s` on `classes` and return {cls: (methods_by_name, fields_by_name, ancestors)}."""
     result = {}
-    if not classes:
-        return result
     batch = sorted(classes)
     # Chunk to avoid command-line length overflow
-    for i in range(0, len(batch), 80):
-        chunk = batch[i:i + 80]
-        proc = subprocess.run([javap, "-p", "-s", "-cp", classpath] + chunk, capture_output=True, text=True)
+    chunks = [batch[i:i + 80] for i in range(0, len(batch), 80)]
+    # Each javap call pays a JVM start-up: run the chunks side by side, then parse them in order.
+    with ThreadPoolExecutor(min(len(chunks), os.cpu_count() or 4)) as pool:
+        outputs = list(pool.map(lambda chunk: subprocess.run([javap, "-p", "-s", "-cp", classpath] + chunk,
+                                                              capture_output=True, text=True), chunks))
+    for proc in outputs:
         current = None
         last_kind = None
         last_name = None

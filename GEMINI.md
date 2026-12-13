@@ -30,7 +30,7 @@ When planning with the user, remember that the user loves extra content, and per
 ./gradlew runClient -Pwith_sable=true   # any run, with Sable installed (or set with_sable in gradle.properties)
 
 # Validation (run alongside compileJava / build)
-python3 tools/check_all.py             # all static checks + check_generated (~70 s)
+python3 tools/check_all.py             # all static checks + check_generated (~40 s)
 python3 tools/check_all.py --fast      # all static checks, skip check_generated (what CI runs)
 python3 tools/check_all.py --with-log  # also run check_log.py on run/logs/latest.log
 python3 tools/check_boot.py            # boots a headless server + runs the permanent smoke game tests (~30 s, no EULA needed)
