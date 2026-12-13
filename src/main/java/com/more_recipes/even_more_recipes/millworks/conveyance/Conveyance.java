@@ -114,8 +114,9 @@ public final class Conveyance {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED_BUCKET_ELEVATOR_BE.get(), (be, side) -> be.inputHandler());
     }
 
+    /** The Steel Chute is not listed here: Transport.tabItems() lists it as the Steel tier of the chutes (a second entry makes NeoForge throw and the whole tab, and JEI's list with it, disappear). */
     public static void tabItems(List<ItemStack> items) {
-        for (DeferredItem<?> item : List.of(STEEL_CHUTE_ITEM, BUCKET_ELEVATOR_ITEM, COMPRESSED_BUCKET_ELEVATOR_ITEM,
+        for (DeferredItem<?> item : List.of(BUCKET_ELEVATOR_ITEM, COMPRESSED_BUCKET_ELEVATOR_ITEM,
             ROLLER_CONVEYOR_ITEM, POWERED_ROLLER_CONVEYOR_ITEM, ITEM_COUNTER_ITEM))
             items.add(new ItemStack(item.get()));
     }

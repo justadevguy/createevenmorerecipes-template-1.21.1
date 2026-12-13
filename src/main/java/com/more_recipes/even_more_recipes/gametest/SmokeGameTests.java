@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.gametest;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -9,6 +10,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -33,8 +37,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Permanent runtime smoke tests: they run the mod's own code in a real server world, which the static
@@ -294,6 +300,65 @@ public class SmokeGameTests {
         }
         p.finish(helper, checked);
     }
+
+    /**
+     * Every item of the mod is listed in a creative tab. JEI's item list is built from the creative tabs only (not
+     * from the registry), so an item missing from every tab is invisible in JEI: it cannot be searched and its
+     * recipes and uses cannot be looked up. Also fails when a tab crashes while building (JEI then drops the whole
+     * tab) or lists an item twice (vanilla throws, which cuts the tab off at that point).
+     * Items that are meant to stay hidden go in {@link #HIDDEN_FROM_TABS}, with the reason.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_tabs", timeoutTicks = 1200)
+    public static void everyItemIsInACreativeTab(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Problems p = new Problems("creative_tabs");
+        Set<Item> listed = new HashSet<>();
+        CreateEvenMoreRecipes.TAB_DUPLICATES.clear();
+        p.attempt("rebuild", () -> CreativeModeTabs.tryRebuildTabContents(FeatureFlags.DEFAULT_FLAGS, true, level.registryAccess()));
+        for (String dup : CreateEvenMoreRecipes.TAB_DUPLICATES) {
+            p.add(dup, "is added to the Create tab twice (two tabItems() lists both contain it; drop one)");
+        }
+        for (CreativeModeTab tab : BuiltInRegistries.CREATIVE_MODE_TAB) {
+            if (tab.getType() != CreativeModeTab.Type.CATEGORY) {
+                continue;
+            }
+            p.attempt("tab " + tab.getDisplayName().getString(), () -> {
+                for (ItemStack stack : tab.getDisplayItems()) {
+                    listed.add(stack.getItem());
+                }
+                for (ItemStack stack : tab.getSearchTabDisplayItems()) {
+                    listed.add(stack.getItem());
+                }
+            });
+        }
+        Set<Item> hiddenInJei = new HashSet<>();
+        for (ItemStack stack : OreProcessing.hiddenItems()) {
+            hiddenInJei.add(stack.getItem());
+        }
+        int checked = 0;
+        for (var e : BuiltInRegistries.ITEM.entrySet()) {
+            ResourceLocation id = e.getKey().location();
+            if (!own(id)) {
+                continue;
+            }
+            checked++;
+            if (!listed.contains(e.getValue()) && !HIDDEN_FROM_TABS.contains(id.getPath())
+                && !id.getPath().startsWith("incomplete_") && !hiddenInJei.contains(e.getValue())) {
+                p.add(id.toString(), "is in no creative tab, so JEI does not list it (add it to its holder's tabItems(), "
+                    + "or to HIDDEN_FROM_TABS in SmokeGameTests if it is meant to stay hidden)");
+            }
+        }
+        p.finish(helper, checked);
+    }
+
+    /**
+     * Own item paths that are meant to be missing from every creative tab (and from JEI). Not listed here, and
+     * skipped anyway: every {@code incomplete_*} sequenced-assembly intermediate (Create hides its own too), and the
+     * ore-refining items of metals no loaded mod provides (OreProcessing.hiddenItems(), removed from JEI on purpose).
+     */
+    private static final Set<String> HIDDEN_FROM_TABS = Set.of(
+        "cluster_bomblet",  // the payload a Cluster Rocket scatters; spawned by the rocket, not a player item
+        "cargo_crate");     // a filled crate carrying its contents, made by the Cargo network, never crafted empty
 
     // ---- recipes ---------------------------------------------------------------------------------------------
 

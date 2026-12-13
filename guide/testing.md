@@ -50,6 +50,7 @@ full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.p
 | `check_version.py` | `gradle.properties` semver and `mod_id`, `create_version_range` `[6.0.10,6.1)` cap, `neoforge.mods.toml` placeholders and required/optional dependencies |
 | `check_guide.py` | stale Contents blocks, `tools/` / `guide/` / `src/` paths that no longer exist, renamed mixin and holder classes |
 | `check_occlusion.py` | blocks with a non-full-cube model whose registration lacks `.noOcclusion()` (neighbour faces get culled, sky shows through, e.g. Hot Blast Stove); follows Properties helpers / constants |
+| `check_tabs.py` | JEI shows only what is in a creative tab, and NeoForge throws on an item added twice, which makes JEI drop the whole Create tab (1.0.50 shipped like that): an item or `X.tabItems()` listed twice in the Create-tab branch of `addCreative`, a direct `event.accept(` there (must be `out.accept(`), a subclass of a Create BlockItem that fixes its block (BeltConnectorItem) without a `registerBlocks` override. Items in no tab are the smoke test's job |
 | `check_textures.py` | corrupt PNGs, animation frame sizes, `.mcmeta` errors, orphan textures (warning) |
 | `check_generated.py` | reruns every `tools/**/gen_*.py` in a throwaway copy and fails when one rewrites a file (hand-edited or stale generator) or exits non-zero. ~70 s; order in `tools/generators.json` (runs in nightly / `tools/**` PR CI) |
 | `check_log.py` | a dev-run log: `/ERROR]`, `InvalidInjection`, `Missing textures`, `Unable to`, parse errors, grouped and counted; no mixins applied; stale log |
@@ -77,6 +78,7 @@ what the code does at runtime; these tests can. Each test collects every problem
 | `everyBlockHasLootTable` | a block (not `BuiltInLootTables.EMPTY`) whose loot table file is missing |
 | `everyBlockEntityTypeHasBlocks` | a registered block entity type that no block uses |
 | `everyItemBuildsStackAndTooltip` | an item whose stack, name, tooltip or NBT round trip throws |
+| `everyItemIsInACreativeTab` | an own item in no creative tab (so not in JEI), or listed twice (`CreateEvenMoreRecipes.TAB_DUPLICATES`); hide on purpose via `SmokeGameTests.HIDDEN_FROM_TABS` |
 | `everyRecipeIsUsable` | a recipe of ours with an ingredient that matches no item (an empty tag), or a crafting recipe with an empty result (special `CustomRecipe`s are skipped) |
 
 Not covered: machine behaviour (inputs to outputs), client code, visuals, and states other than the default one for

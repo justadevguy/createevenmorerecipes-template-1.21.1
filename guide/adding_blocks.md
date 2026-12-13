@@ -335,16 +335,23 @@ public static final DeferredItem<BlockItem> COLORFUL_BLOCK_ITEM = ITEMS.register
 
 ## Creative tab
 
-In `addCreative()`, add your item to a tab:
+JEI lists only what is in a creative tab, so an item that is in no tab cannot be found in JEI. Add every item once, inside the
+Create-tab branch of `addCreative()` (`CreateEvenMoreRecipes.java`), with `out.accept(X)` or `Holder.tabItems().forEach(out)`:
 
 ```java
-private void addCreative(BuildCreativeModeTabContentsEvent event) {
-    if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-        event.accept(COLORFUL_BLOCK_ITEM);
-        // event.accept(ANOTHER_BLOCK_ITEM);
-    }
+if (event.getTabKey() == AllCreativeModeTabs.BASE_CREATIVE_TAB.getKey()) {
+    Consumer<Object> out = entry -> acceptOnce(event, entry);
+    out.accept(MY_BLOCK_ITEM);          // never event.accept( here
+    MyHolder.tabItems().forEach(out);   // or a holder's own list
 }
 ```
+
+Rules (a mistake here cost 1.0.50 most of its JEI entries): never list an item twice, because NeoForge throws on a duplicate; `out` skips
+and records it, but fix the listing. A subclass of a Create `BlockItem` whose constructor fixes the block (`BeltConnectorItem`:
+`super(AllBlocks.BELT.get(), ..)`) must override `registerBlocks(Map<Block, Item>, Item)` with an empty body, or it replaces Create's
+own item for Create's block (see `TierBeltConnectorItem`). `check_tabs.py` (in `check_all.py`) and the smoke test
+`everyItemIsInACreativeTab` (`check_boot.py`) catch both and any item in no tab. Hide an item on purpose in
+`SmokeGameTests.HIDDEN_FROM_TABS`.
 
 ---
 

@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import org.slf4j.Logger;
 
@@ -99,6 +100,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -933,134 +935,154 @@ public class CreateEvenMoreRecipes {
 
     // Add the example block item to the building blocks tab
     
+    /** Item ids that were added to the Create tab twice by {@link #addCreative}; SmokeGameTests fails on any. */
+    public static final List<String> TAB_DUPLICATES = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * Adds a stack to the tab, skipping a duplicate. NeoForge throws on a duplicate, which aborts the whole tab
+     * (everything after it is missing and JEI drops the entire tab, so most items vanish from JEI): a listing
+     * mistake must cost one entry at most. The duplicate is logged and recorded for the smoke test.
+     */
+    private static void acceptOnce(BuildCreativeModeTabContentsEvent event, Object entry) {
+        ItemStack stack = entry instanceof ItemStack s ? s : new ItemStack((net.minecraft.world.level.ItemLike) entry);
+        try {
+            event.accept(stack);
+        } catch (IllegalArgumentException e) {
+            String id = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
+            TAB_DUPLICATES.add(id);
+            LOGGER.error("Creative tab: {} is listed twice (skipped the second): {}", id, e.getMessage());
+        }
+    }
+
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(COLORFUL_BLOCK_ITEM);
             event.accept(TRANSPARENT_FLOOR_ITEM);
         }
         if (event.getTabKey() == AllCreativeModeTabs.BASE_CREATIVE_TAB.getKey()) {
-            event.accept(FAN_EXTENSION_ITEM);
-            Nozzles.tabItems().forEach(event::accept);
-            event.accept(COPPER_SHEET_BLOCK_ITEM);
-            event.accept(IRON_SHEET_BLOCK_ITEM);
-            event.accept(GOLD_SHEET_BLOCK_ITEM);
-            event.accept(BRONZE_INGOT);
-            event.accept(BRONZE_SHEET);
-            event.accept(BRONZE_SHEET_BLOCK_ITEM);
-            event.accept(Thermal.FORGED_BRONZE_SHEET);
-            event.accept(Thermal.FORGED_BRONZE_SHEET_BLOCK_ITEM);
-            event.accept(STEEL_INGOT);
-            event.accept(STEEL_SHEET);
-            event.accept(STEEL_SHEET_BLOCK_ITEM);
-            event.accept(BRASS_SHEET_BLOCK_ITEM);
-            com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(event::accept);
-            Blazesteel.tabItems().forEach(event::accept);
-            Canisters.all().forEach(event::accept);
-            OreProcessing.tabItems().forEach(event::accept);
-            Refinery.tabItems().forEach(event::accept);
-            event.accept(ULTRA_GLUE);
+            Consumer<Object> out = entry -> acceptOnce(event, entry);
+            out.accept(FAN_EXTENSION_ITEM);
+            Nozzles.tabItems().forEach(out);
+            out.accept(COPPER_SHEET_BLOCK_ITEM);
+            out.accept(IRON_SHEET_BLOCK_ITEM);
+            out.accept(GOLD_SHEET_BLOCK_ITEM);
+            out.accept(BRONZE_INGOT);
+            out.accept(BRONZE_SHEET);
+            out.accept(BRONZE_SHEET_BLOCK_ITEM);
+            out.accept(Thermal.FORGED_BRONZE_SHEET);
+            out.accept(Thermal.FORGED_BRONZE_SHEET_BLOCK_ITEM);
+            out.accept(STEEL_INGOT);
+            out.accept(STEEL_SHEET);
+            out.accept(STEEL_SHEET_BLOCK_ITEM);
+            out.accept(BRASS_SHEET_BLOCK_ITEM);
+            com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(out);
+            Blazesteel.tabItems().forEach(out);
+            Canisters.all().forEach(out);
+            OreProcessing.tabItems().forEach(out);
+            Refinery.tabItems().forEach(out);
+            out.accept(ULTRA_GLUE);
             for (FluidSet set : List.of(IRON_FLUIDS, GALVANIZED_FLUIDS, BRONZE_FLUIDS, CAST_IRON_FLUIDS, STEEL_FLUIDS, TITANIUM_FLUIDS, BLAZESTEEL_FLUIDS,
                     COMPRESSED_FLUIDS, COMPRESSED_IRON_FLUIDS, COMPRESSED_GALVANIZED_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_CAST_IRON_FLUIDS,
                     COMPRESSED_STEEL_FLUIDS, COMPRESSED_TITANIUM_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))
-                set.items().forEach(event::accept);
-            event.accept(COMPRESSED_SPOUT_ITEM);
-            event.accept(COMPRESSED_ITEM_DRAIN_ITEM);
-            event.accept(COMPRESSED_MILLSTONE_ITEM);
-            event.accept(COMPRESSED_PRESS_ITEM);
-            event.accept(COMPRESSED_MIXER_ITEM);
-            event.accept(COMPRESSED_DEPLOYER_ITEM);
-            event.accept(COMPRESSED_CRUSHING_WHEEL_ITEM);
-            event.accept(COMPRESSED_WATER_WHEEL_ITEM);
-            event.accept(COMPRESSED_WINDMILL_BEARING_ITEM);
-            event.accept(EXTREME_BLAZE_BURNER_ITEM);
-            event.accept(COMPRESSED_PACKAGER_ITEM);
-            event.accept(PACKAGER_DRIVE_ITEM);
-            event.accept(ADVANCED_FACTORY_GAUGE);
-            event.accept(LOGISTICS_MECHANISM);
-            event.accept(Thermal.THERMAL_MECHANISM);
-            event.accept(Thermal.LAVA_HEATER_ITEM);
-            event.accept(Thermal.BURNER_CONTROLLER_ITEM);
-            event.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
-            event.accept(Thermal.BOILER_MONITOR_ITEM);
-            Workshop.tabItems().forEach(event::accept);
-            Industry.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.industry3.frame.Frames.tabItems().forEach(event::accept);
-            Fabrication.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.homestead.Homestead.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.drivetrain.Drivetrain.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.fluids.FluidExpansion.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.ironworks.IronWorks.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.ironworks.IronWorksB.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.ironworks.IronWorksC.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.steelworks.SteelWorks.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.industry2.Industry2A.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.industry2.Industry2B.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.industry2.Industry2C.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.bath.BathTiers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.still.StillTiers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.transport.Transport.tabItems().forEach(event::accept);
-            Hardware.tabItems().forEach(event::accept);
-            TaczArsenal.tabItems().forEach(event::accept);
-            Armory.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.tacz.frontline.Frontline.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.tacz.rockets.Rockets.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.tabItems().forEach(event::accept);
-            Lubrication.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.revolution.Revolution.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.nature.Nature.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.ember.Ember.tabItems().forEach(event::accept); // Q11 Ember
-            com.more_recipes.even_more_recipes.quartz.ender.Ender.tabItems().forEach(event::accept); // Q9 Ender
-            com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(event::accept); // Q6 Frost
-            com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.citrine.Citrine.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.tabItems().forEach(event::accept); // Q7b Solar Tower
-            com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.quartz.onyx.Onyx.tabItems().forEach(event::accept);
-            event.accept(PARALLEL_MECHANISM);
-            event.accept(PARALLEL_FACTORY_GAUGE);
-            event.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
-            ParallelMachines.tabItems().forEach(event::accept);
-            event.accept(COMPRESSED_FROGPORT_ITEM);
-            event.accept(LogisticsNodes.ITEM);
-            event.accept(LogisticsNodes.FILTER);
-            AdvancedLogistics.tabItems().forEach(event::accept);
-            NetworkTier.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(event::accept); // Smart Mechanical Pump
-            com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(event::accept); // Q14 Dispatch Core
-            KineticTier.tabItems().forEach(event::accept);
-            com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(event::accept);
-            event.accept(MECHANICAL_GUNSMITH_ITEM);
-            event.accept(COMPRESSED_MECHANICAL_GUNSMITH_ITEM);
-            AMMO_PARTS.tabItems().forEach(event::accept);
-            event.accept(CANDIED_APPLE);
-            event.accept(SUGARED_BERRIES);
-            event.accept(SUGARED_GLOW_BERRIES);
-            event.accept(CANDIED_MELON);
-            event.accept(SWEET_COCOA);
+                set.items().forEach(out);
+            out.accept(COMPRESSED_SPOUT_ITEM);
+            out.accept(COMPRESSED_ITEM_DRAIN_ITEM);
+            out.accept(COMPRESSED_MILLSTONE_ITEM);
+            out.accept(COMPRESSED_PRESS_ITEM);
+            out.accept(COMPRESSED_MIXER_ITEM);
+            out.accept(COMPRESSED_DEPLOYER_ITEM);
+            out.accept(COMPRESSED_CRUSHING_WHEEL_ITEM);
+            out.accept(COMPRESSED_WATER_WHEEL_ITEM);
+            out.accept(COMPRESSED_WINDMILL_BEARING_ITEM);
+            out.accept(EXTREME_BLAZE_BURNER_ITEM);
+            out.accept(COMPRESSED_PACKAGER_ITEM);
+            out.accept(PACKAGER_DRIVE_ITEM);
+            out.accept(ADVANCED_FACTORY_GAUGE);
+            out.accept(LOGISTICS_MECHANISM);
+            out.accept(Thermal.THERMAL_MECHANISM);
+            out.accept(Thermal.LAVA_HEATER_ITEM);
+            out.accept(Thermal.BURNER_CONTROLLER_ITEM);
+            out.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
+            out.accept(Thermal.BOILER_MONITOR_ITEM);
+            Workshop.tabItems().forEach(out);
+            Industry.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.industry3.frame.Frames.tabItems().forEach(out);
+            Fabrication.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.foundry.Foundry.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.frontier.Frontier.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.homestead.Homestead.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.drivetrain.Drivetrain.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.infrastructure.Infrastructure.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.fluids.FluidExpansion.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.ironworks.IronWorks.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.ironworks.IronWorksB.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.ironworks.IronWorksC.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.steelworks.SteelWorks.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.industry2.Industry2A.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.industry2.Industry2B.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.industry2.Industry2C.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.decor.RedstoneDecor.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.hardware.RedAlloy.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.gadget.RedstoneGadgets.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.bath.BathTiers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.still.MercuryStills.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.still.StillTiers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.transport.Transport.tabItems().forEach(out);
+            Hardware.tabItems().forEach(out);
+            TaczArsenal.tabItems().forEach(out);
+            Armory.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.tacz.frontline.Frontline.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.tacz.rockets.Rockets.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.tabItems().forEach(out);
+            Lubrication.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.revolution.Revolution.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.nature.Nature.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.ember.Ember.tabItems().forEach(out); // Q11 Ember
+            com.more_recipes.even_more_recipes.quartz.ender.Ender.tabItems().forEach(out); // Q9 Ender
+            com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(out); // Q6 Frost
+            com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.citrine.Citrine.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.citrine.tower.SolarTower.tabItems().forEach(out); // Q7b Solar Tower
+            com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.quartz.onyx.Onyx.tabItems().forEach(out);
+            out.accept(PARALLEL_MECHANISM);
+            out.accept(PARALLEL_FACTORY_GAUGE);
+            out.accept(COMPRESSED_PARALLEL_FACTORY_GAUGE);
+            ParallelMachines.tabItems().forEach(out);
+            out.accept(COMPRESSED_FROGPORT_ITEM);
+            out.accept(LogisticsNodes.ITEM);
+            out.accept(LogisticsNodes.FILTER);
+            AdvancedLogistics.tabItems().forEach(out);
+            NetworkTier.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(out); // Smart Mechanical Pump
+            com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
+            KineticTier.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(out);
+            out.accept(MECHANICAL_GUNSMITH_ITEM);
+            out.accept(COMPRESSED_MECHANICAL_GUNSMITH_ITEM);
+            AMMO_PARTS.tabItems().forEach(out);
+            out.accept(CANDIED_APPLE);
+            out.accept(SUGARED_BERRIES);
+            out.accept(SUGARED_GLOW_BERRIES);
+            out.accept(CANDIED_MELON);
+            out.accept(SWEET_COCOA);
         }
     }
     
