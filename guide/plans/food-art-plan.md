@@ -14,7 +14,9 @@ Food art restyle, planned 2026-12-27. Goal: the mod's food looks in the style of
 
 **Current state:** about 700 PNGs under `textures/item/culinary` (716 files, a few not food), mostly blobs, plates, bars and bottles drawn by ellipse code in `tools/culinary/culinary*_art.py`, `gen_culinary_*.py`, `tools/culinary2/` and `tools/culinary/gen_foods.py`; 538 `textures/block/culinary` files of which about 320 are machine faces (out of scope) and about 130 are plants. Food elsewhere: at least `tools/fluids/gen_food_textures.py`; the rest must be listed in chat 3.
 
-**Features and chats** (21 features, sequential, each merged into main first; Sonnet medium for all):
+## Features and chats
+
+21 features, sequential, each merged into main first; Sonnet medium for all.
 
 1. Chat 1 (Sonnet medium, the new framework): (1) art kit `tools/culinary/foodart.py`: pixel grids with palette slots, ramps with hue shift, shared wooden bowl, plate, jar and bottle bases, outline; (2) one art table (item id -> template, colours, garnish) with its generator, and the old generators skip the ids it owns, so each PNG has one writer; (3) `tools/food_sheet.py` (before/after contact sheets) and a check that fails on identical or unlisted food art; then redraw (4) soups, stews and curries, (5) plated meals and salads, (6) breads and loaves, (7) pies and tarts, (8) sandwiches, burgers, skewers and meats.
 2. Chat 2 (Sonnet medium): (9) cakes and cake slices, (10) pastries, cookies and doughnuts, (11) frozen desserts, (12) candy and chocolate, (13) world sweets, custards and puddings, (14) bottled drinks, mugs and boba, (15) jars, cans and preserves.
