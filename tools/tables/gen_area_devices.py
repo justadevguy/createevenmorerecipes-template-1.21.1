@@ -13,6 +13,7 @@ import art  # noqa: E402
 
 JAVA = g.JAVA / "areakit/GeneratedAreaDevices.java"
 TEX = "block/area_devices/"
+WORLD = ("snow", "freeze", "thaw", "convert")  # change blocks, at a few random places a use
 WHEN = {"always": None, "signal": "while it has a redstone signal", "no_signal": "until a redstone signal stops it",
         "pulse": "once at each new redstone signal", "near": "as soon as a target is in reach"}
 # Facing north: the nozzle; the back stays whole for the shaft
@@ -22,7 +23,7 @@ BODY = [((0, 0, 4), (16, 16, 16), "#side"), ((2, 2, 1), (14, 14, 4), "#front"), 
 def check(e):
     uid = e["id"]
     check_keys(e, {"id", "area", "does", "look", "craft", "info"},
-               {"when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder"})
+               {"when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots"})
     if (e["area"][0], len(e["area"])) not in (("beam", 3), ("around", 2)) or e["area"][1] < 1:
         sys.exit('%s: area is ("beam", reach, width) or ("around", radius)' % uid)
     if e["area"][1] * (2 if e.get("compressed") else 1) > 32:
@@ -35,6 +36,11 @@ def check(e):
         check_fluid(uid, fluid_id(e["fluid"][0]))
         if e["fluid"][2] > e["fluid"][1]:
             sys.exit("%s: a use takes more than the tank holds" % uid)
+    if not 1 <= e.get("spots", 8) <= 64:
+        sys.exit("%s: spots is 1 to 64" % uid)
+    for d in e["does"]:
+        if isinstance(d, tuple) and d[0] == "convert" and not (d[1].lstrip("#").count(":") == 1 and d[2].count(":") == 1 and 0 < d[3] <= 1):
+            sys.exit('%s: ("convert", "ns:block" or "#ns:tag", "ns:block", chance)' % uid)
     if not e["does"]:
         sys.exit("%s: it does nothing" % uid)
     return check_actions(uid, [d for d in e["does"] if d != "clear"])
@@ -55,8 +61,11 @@ def spec(e, does):
         out += ".stress(%s)" % e["stress"]
     if "fluid" in e:
         out += '.fluid("%s", %d, %d)' % (fluid_id(e["fluid"][0]), *e["fluid"][1:])
-    if e.get("sets_fire") or any(d[0] == "douse" for d in does):
+    world = any(d[0] in WORLD for d in does)
+    if e.get("sets_fire") or world or any(d[0] == "douse" for d in does):
         out += ".onBlocks()"
+    if world or "spots" in e:
+        out += ".spots(%d)" % e.get("spots", 8)
     if "particle" in e:
         out += '.particle("%s")' % e["particle"]
     return out

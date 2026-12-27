@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.util.device;
 
+import com.more_recipes.even_more_recipes.fitting.FittingState;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import java.util.ArrayList;
@@ -60,9 +61,11 @@ public final class DeviceParts {
     @Nullable
     private IFluidHandler fluids;
     private int lastSignal = -1;
+    final FittingState fittings;
 
     public DeviceParts(SyncedBlockEntity owner) {
         this.owner = owner;
+        fittings = new FittingState(owner);
     }
 
     /** A tank pipes fill and never drain. */
@@ -206,6 +209,7 @@ public final class DeviceParts {
     }
 
     public void drop(Level level, BlockPos pos) {
+        fittings.drop();
         for (Slots s : slots)
             for (int i = 0; i < s.slots.getSlots(); i++)
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), s.slots.getStackInSlot(i));
@@ -218,6 +222,7 @@ public final class DeviceParts {
             tag.put(s.name, s.slots.serializeNBT(registries));
         if (cycle != null)
             cycle.write(tag);
+        fittings.write(tag, registries);
     }
 
     public void read(CompoundTag tag, HolderLookup.Provider registries) {
@@ -228,6 +233,7 @@ public final class DeviceParts {
                 s.slots.deserializeNBT(registries, tag.getCompound(s.name));
         if (cycle != null)
             cycle.read(tag);
+        fittings.read(tag, registries);
     }
 
     /** Goggle lines: the state of the cycle, then every tank and the filled slots. */
@@ -241,6 +247,7 @@ public final class DeviceParts {
             CreateLang.builder().add(cycle.statusLine().withStyle(cycle.state().colour())).forGoggles(tooltip, 1);
         for (MutableComponent line : contentLines())
             CreateLang.builder().add(line.withStyle(ChatFormatting.GRAY)).forGoggles(tooltip, 1);
+        fittings.goggles(tooltip);
         return cycle != null || !tanks.isEmpty() || !slots.isEmpty();
     }
 

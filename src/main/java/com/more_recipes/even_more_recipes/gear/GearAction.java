@@ -1,5 +1,12 @@
 package com.more_recipes.even_more_recipes.gear;
 
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -69,6 +76,81 @@ public interface GearAction {
             public void block(ServerLevel level, @Nullable LivingEntity user, BlockPos pos) {
                 if (level.getBlockState(pos).getBlock() instanceof BaseFireBlock && mayChange(level, user, pos))
                     level.removeBlock(pos, false);
+            }
+        };
+    }
+
+    /** Lays snow on the ground of this column, up to three layers. */
+    static GearAction snow() {
+        return new GearAction() {
+            @Override
+            public void block(ServerLevel level, @Nullable LivingEntity user, BlockPos pos) {
+                if (level.dimensionType().ultraWarm())
+                    return;
+                BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos);
+                if (Math.abs(top.getY() - pos.getY()) > 8 || !mayChange(level, user, top))
+                    return;
+                BlockState state = level.getBlockState(top);
+                if (state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) < 3)
+                    level.setBlockAndUpdate(top, state.setValue(SnowLayerBlock.LAYERS, state.getValue(SnowLayerBlock.LAYERS) + 1));
+                else if (state.isAir() && Blocks.SNOW.defaultBlockState().canSurvive(level, top))
+                    level.setBlockAndUpdate(top, Blocks.SNOW.defaultBlockState());
+            }
+        };
+    }
+
+    /** Turns still water with air above it into ice. */
+    static GearAction freeze() {
+        return new GearAction() {
+            @Override
+            public void block(ServerLevel level, @Nullable LivingEntity user, BlockPos pos) {
+                BlockState state = level.getBlockState(pos);
+                if (!level.dimensionType().ultraWarm() && state.is(Blocks.WATER) && state.getFluidState().isSource()
+                    && level.getBlockState(pos.above()).isAir() && mayChange(level, user, pos))
+                    level.setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
+            }
+        };
+    }
+
+    /** Melts snow layers, powder snow and plain or frosted ice; packed and blue ice and snow blocks stay. */
+    static GearAction thaw() {
+        return new GearAction() {
+            @Override
+            public void block(ServerLevel level, @Nullable LivingEntity user, BlockPos pos) {
+                BlockState state = level.getBlockState(pos);
+                boolean ice = state.is(Blocks.ICE) || state.is(Blocks.FROSTED_ICE);
+                if (!(ice || state.is(Blocks.SNOW) || state.is(Blocks.POWDER_SNOW)) || !mayChange(level, user, pos))
+                    return;
+                if (ice && !level.dimensionType().ultraWarm())
+                    level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState());
+                else
+                    level.removeBlock(pos, false);
+            }
+        };
+    }
+
+    /** Takes the frost off anything freezing. */
+    static GearAction warm() {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                target.setTicksFrozen(0);
+            }
+        };
+    }
+
+    /** Turns a block ({@code from}: an id or "#tag") into another, {@code chance} of the time; blocks holding things are left alone. */
+    static GearAction convert(String from, String to, float chance) {
+        TagKey<Block> tag = from.startsWith("#") ? TagKey.create(Registries.BLOCK, ResourceLocation.parse(from.substring(1))) : null;
+        ResourceLocation block = tag == null ? ResourceLocation.parse(from) : null, result = ResourceLocation.parse(to);
+        return new GearAction() {
+            @Override
+            public void block(ServerLevel level, @Nullable LivingEntity user, BlockPos pos) {
+                BlockState state = level.getBlockState(pos);
+                if (state.isAir() || !(tag != null ? state.is(tag) : BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(block))
+                    || state.hasBlockEntity() || level.random.nextFloat() >= chance || !mayChange(level, user, pos))
+                    return;
+                BuiltInRegistries.BLOCK.getOptional(result).ifPresent(into -> level.setBlockAndUpdate(pos, into.defaultBlockState()));
             }
         };
     }

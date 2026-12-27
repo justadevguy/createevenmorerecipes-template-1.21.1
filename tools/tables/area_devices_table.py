@@ -8,6 +8,8 @@ An entry is a dict:
             ("around", 4)      everything within 4 blocks, through walls
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds  ("push", 1.0)  ("pull", 0.5)  ("effect", "minecraft:slowness", 5, 1)
             seconds and level  "douse" puts out burning entities and fires  "clear" removes lingering clouds (gas, smoke, potions)
+            World changes: "snow" lays snow layers  "freeze" still water to ice  "thaw" melts snow and ice  "warm" unfreezes entities
+            ("convert", "minecraft:cobblestone" or "#ns:tag", "minecraft:gravel", 0.25)  (never give it ore: rules.md "No infinite metal")
   look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel
   craft     (pattern, key) of the plain block. Keep the gates: guide/rules.md
   info      what it is for, in a sentence. What it does is added to the tooltip and JEI page
@@ -19,6 +21,7 @@ Optional:
   fluid     ("minecraft:lava", 4000, 50)  id or "#tag", tank, mB a use
   sets_fire True: "burn" lights the ground too (with mob griefing on), not only entities
   particle  "minecraft:flame" (default minecraft:cloud); one without settings of its own
+  spots     8: random places a use that "snow", "freeze", "thaw" and "convert" work on (twice as many Compressed)
   compressed  True: a Compressed version too, twice the reach and fluid a use, 4x the tank
   name      shown name (default: the id in words)
   mechanism of the Compressed recipe (default "thermal_mechanism")
@@ -26,6 +29,7 @@ Optional:
   ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
+  {"id": "snow_blower", "area": ("beam", 8, 2), "does": ["snow", "freeze"], "when": "signal", "every": 4, ...}
   {"id": "flame_jet_trap", "area": ("beam", 5, 1), "does": [("burn", 4), ("damage", 2)], "when": "near", "fluid": ("minecraft:lava", 2000, 25),
    "particle": "minecraft:flame", "look": ("steel", (220, 110, 40)), "compressed": True, "info": "Guards a corridor.",
    "craft": (["PNP", "PMP"], {"P": "#gated/plates/steel", "N": "create:fluid_pipe", "M": "thermal_mechanism"})},

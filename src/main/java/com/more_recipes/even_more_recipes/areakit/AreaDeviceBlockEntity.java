@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.areakit;
 
+import net.minecraft.util.RandomSource;
+import com.more_recipes.even_more_recipes.fitting.FittingState;
+import com.more_recipes.even_more_recipes.fitting.Fittable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -37,7 +40,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
 /** Works on its area as its {@link AreaDeviceSpec} says. Reach is measured in the world, so it is right on a Sable contraption too. */
-public class AreaDeviceBlockEntity extends KineticBlockEntity {
+public class AreaDeviceBlockEntity extends KineticBlockEntity implements Fittable {
 
     private static final int LOOK_INTERVAL = 5;
 
@@ -48,6 +51,12 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
     private double wait;
     private boolean pulsed;
     private boolean dirty;
+    private final FittingState fittings = new FittingState(this);
+
+    @Override
+    public FittingState fittings() {
+        return fittings;
+    }
 
     public AreaDeviceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -85,6 +94,8 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
             return "no_speed";
         if (spec.fluid != null && tank.getFluidAmount() < spec.perUse * factor)
             return "no_fluid";
+        if (fittings.missing() != null)
+            return "needs_part";
         return switch (spec.trigger) {
             case SIGNAL -> powered ? null : "no_signal";
             case NO_SIGNAL -> powered ? "stopped" : null;
@@ -110,7 +121,8 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
             return;
         pulsed = false;
         if (blocker() == null && work(server)) {
-            wait = spec.every;
+            wait = spec.every / fittings.speedFactor();
+            fittings.used(1);
             if (spec.fluid != null)
                 tank.drain(spec.perUse * factor, IFluidHandler.FluidAction.EXECUTE);
         }
@@ -146,7 +158,7 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
                 if (within(cloud, from, to, width))
                     cloud.discard();
         if (spec.blocks)
-            for (BlockPos pos : cells(from, to, width, wall))
+            for (BlockPos pos : spec.spots > 0 ? picks(server, from, to, width) : cells(from, to, width, wall))
                 if (server.isLoaded(pos))
                     spec.actions.forEach(action -> action.block(server, null, pos));
         show(server, from, to, width);
@@ -159,6 +171,16 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
         Vec3 line = to.subtract(from), middle = body.getCenter();
         double t = line.lengthSqr() < 1.0E-6 ? 0 : Mth.clamp(middle.subtract(from).dot(line) / line.lengthSqr(), 0, 1);
         return body.distanceToSqr(from.add(line.scale(t))) <= width * width;
+    }
+
+    /** {@code spec.spots} random places of the area (times the tier), so a wide one costs no more than a narrow one. */
+    private List<BlockPos> picks(ServerLevel server, Vec3 from, Vec3 to, double width) {
+        List<BlockPos> picks = new ArrayList<>();
+        RandomSource random = server.random;
+        for (int i = spec.spots * factor; i > 0; i--)
+            picks.add(BlockPos.containing(from.lerp(to, random.nextDouble())
+                .add((random.nextDouble() * 2 - 1) * width, (random.nextDouble() * 2 - 1) * width, (random.nextDouble() * 2 - 1) * width)));
+        return picks;
     }
 
     private static Set<BlockPos> cells(Vec3 from, Vec3 to, double width, @Nullable BlockPos wall) {
@@ -190,6 +212,12 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
     }
 
     @Override
+    public void destroy() {
+        super.destroy();
+        fittings.drop();
+    }
+
+    @Override
     public void invalidate() {
         super.invalidate();
         invalidateCapabilities();
@@ -201,6 +229,7 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
         if (spec.fluid != null)
             tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
         tag.putDouble("Wait", wait);
+        fittings.write(tag, registries);
     }
 
     @Override
@@ -209,6 +238,7 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
         if (tag.contains("Tank"))
             tank.readFromNBT(registries, tag.getCompound("Tank"));
         wait = tag.getDouble("Wait");
+        fittings.read(tag, registries);
     }
 
     private MutableComponent status() {
@@ -230,6 +260,7 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity {
         PlumbingText.line(tooltip, status(), blocker() == null ? ChatFormatting.GREEN : ChatFormatting.GOLD);
         if (spec.fluid != null)
             PlumbingText.tank(tooltip, tank);
+        fittings.goggles(tooltip);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

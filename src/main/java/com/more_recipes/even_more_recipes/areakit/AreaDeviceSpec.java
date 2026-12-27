@@ -40,6 +40,7 @@ public final class AreaDeviceSpec {
     int tank;
     int perUse;
     boolean blocks;
+    int spots;
     boolean clouds;
     String particle = "minecraft:cloud";
 
@@ -101,6 +102,12 @@ public final class AreaDeviceSpec {
     }
 
     /** Clears lingering clouds (gas, smoke, potions). */
+    /** Blocks are worked on at this many random places a use instead of everywhere. */
+    public AreaDeviceSpec spots(int count) {
+        spots = count;
+        return this;
+    }
+
     public AreaDeviceSpec clearsClouds() {
         clouds = true;
         return this;
