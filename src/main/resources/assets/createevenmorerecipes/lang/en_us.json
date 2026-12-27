@@ -28331,6 +28331,7 @@
   "block.createevenmorerecipes.carbon_tube_railing": "Carbon Tube Railing",
   "item.createevenmorerecipes.unfired_plate": "Unfired Plate",
   "item.createevenmorerecipes.unfired_plate.tooltip.summary": "A soft clay blank. Smelt it into a _Dinner Plate_.",
+  "createevenmorerecipes.info.item.cast_iron_trip_hammer": "Forges twice as fast. When one input has several recipes, set the filter on its side to the product you want.",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",

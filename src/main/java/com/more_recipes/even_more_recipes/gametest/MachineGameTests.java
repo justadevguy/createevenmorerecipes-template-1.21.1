@@ -80,14 +80,10 @@ public class MachineGameTests {
         Map.entry("ordnance_filling/cryo_grenade", "3 different items, the station has 2 slots"),
         Map.entry("ordnance_filling/shaped_charge_grenade", "3 different items, the station has 2 slots"),
         Map.entry("optics_grinding/red_dot_housing", "4 different items, the bench has 3 slots"),
-        Map.entry("crystal_growing/quartz/flawless_rose_quartz_from_lattice", "2 different items, the chamber has 1 slot"),
-        Map.entry("cake_decorating/culinary/yule_log", "same inputs as chocolate_cake"),
-        Map.entry("confectionery/culinary/candied_berry", "same inputs as berry_jam"),
-        Map.entry("glassblowing/molten_glass_to_pane", "the Glassworks counts items only, so the glass_pane recipe always wins"));
+        Map.entry("crystal_growing/quartz/flawless_rose_quartz_from_lattice", "2 different items, the chamber has 1 slot"));
 
     /** Known bugs of whole machines: some of their recipes cannot be chosen. Same rules. */
-    private static final Map<String, String> KNOWN_BROKEN_MACHINES = Map.of(
-        "cast_iron_trip_hammer", "no filter slot, so of several recipes for one input only the first can be made");
+    private static final Map<String, String> KNOWN_BROKEN_MACHINES = Map.of();
 
     /** What an upgrade of tools/tables/upgrades_table.py is "only" for takes upgrades at all: a block of a Workshop machine. */
     @GameTest(template = "smoke", batch = "machine_upgrades")

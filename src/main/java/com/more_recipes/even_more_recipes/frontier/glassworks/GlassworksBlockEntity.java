@@ -116,14 +116,14 @@ public class GlassworksBlockEntity extends WorkshopMachineBlockEntity<Glassblowi
         return !results.isEmpty() && filtering.test(results.get(0).getStack());
     }
 
-    /** Most different ingredients first, then by id, so "the first match" is the same everywhere. */
+    /** Most different ingredients first (the fluid counts, so Molten Glass panes beat plain ones), then by id, so "the first match" is the same everywhere. */
     @Override
     protected List<RecipeHolder<GlassblowingRecipe>> recipes() {
         RecipeManager manager = level.getRecipeManager();
         Sorted cached = sorted;
         if (cached == null || cached.manager() != manager) {
             List<RecipeHolder<GlassblowingRecipe>> all = new ArrayList<>(super.recipes());
-            all.sort(Comparator.<RecipeHolder<GlassblowingRecipe>>comparingInt(holder -> -holder.value().kinds())
+            all.sort(Comparator.<RecipeHolder<GlassblowingRecipe>>comparingInt(holder -> -holder.value().kinds() - holder.value().getFluidIngredients().size())
                 .thenComparing(holder -> holder.id().toString()));
             cached = new Sorted(manager, List.copyOf(all));
             sorted = cached;

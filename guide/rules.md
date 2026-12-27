@@ -24,3 +24,4 @@ These hold everywhere, whether or not you read a guide:
 Two recipes of one type with the same inputs (including vanilla's, Create's and TaCZ's) leave the player unable to choose.
 `check_recipe_conflicts.py` (in `check_all`) fails on it. Fix: change the inputs, use a machine with a filter, or for crafting add
 a signature item (`tools/recipe_variants.py`; its docstring has the format, and the recipe's generator must import it).
+The Cast Iron Trip Hammer has a product filter on its sides for the same reason.
