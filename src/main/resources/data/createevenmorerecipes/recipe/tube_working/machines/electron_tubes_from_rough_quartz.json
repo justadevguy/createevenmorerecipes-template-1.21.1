@@ -1,0 +1,31 @@
+{
+  "type": "createevenmorerecipes:tube_working",
+  "heat_requirement": "heated",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "create:rose_quartz"
+    },
+    {
+      "item": "create:rose_quartz"
+    },
+    {
+      "item": "create:rose_quartz"
+    },
+    {
+      "item": "create:rose_quartz"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:electron_tube",
+      "count": 4
+    }
+  ]
+}

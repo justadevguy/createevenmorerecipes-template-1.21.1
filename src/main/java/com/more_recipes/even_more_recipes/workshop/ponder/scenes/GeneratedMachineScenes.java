@@ -164,6 +164,10 @@ public final class GeneratedMachineScenes {
         "compressed_filament_winder",
         "curing_oven",
         "compressed_curing_oven",
+        "gear_bench",
+        "compressed_gear_bench",
+        "tube_works",
+        "compressed_tube_works",
         "current_turbine",
         "compressed_current_turbine",
         "tesla_turbine",
@@ -512,6 +516,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("filament_winder", GeneratedMachineScenes::filamentWinder, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("curing_oven"), id("compressed_curing_oven"))
             .addStoryBoard("curing_oven", GeneratedMachineScenes::curingOven, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("gear_bench"), id("compressed_gear_bench"))
+            .addStoryBoard("gear_bench", GeneratedMachineScenes::gearBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("tube_works"), id("compressed_tube_works"))
+            .addStoryBoard("tube_works", GeneratedMachineScenes::tubeWorks, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("current_turbine"), id("compressed_current_turbine"))
             .addStoryBoard("current_turbine", GeneratedMachineScenes::currentTurbine, AllCreatePonderTags.KINETIC_SOURCES, tag);
         helper.forComponents(id("tesla_turbine"), id("compressed_tesla_turbine"))
@@ -5813,6 +5821,141 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Curing Oven works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void gearBench(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("gear_bench", "Gear Benching with the Gear Bench");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(143)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Gear Bench: Cuts shafts, cogwheels, gearboxes, chain drives and piston poles from fewer parts than the workbench. It is powered by a shaft from below.");
+        scene.idle(153);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("create:andesite_alloy", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("create:andesite_alloy", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("create:shaft", 8));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("create:shaft", 8));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_gear_bench").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Gear Bench works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(96);
+        scene.markAsFinished();
+    }
+
+    public static void tubeWorks(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tube_works", "Tube Working with the Tube Works");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(156)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Tube Works: Seals Electron Tubes in batches over a burner, up to two and a half times as many for the iron as the workbench gives. It is powered by a shaft from above.");
+        scene.idle(166);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("create:polished_rose_quartz", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("create:polished_rose_quartz", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("create:electron_tube", 4));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("create:electron_tube", 4));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_tube_works").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Tube Works works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(96);
         scene.markAsFinished();
     }
 

@@ -142,9 +142,17 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers CURING_OVEN =
         MachineKit.machine("curing_oven", "curing", MachineLayout.items(2, 2).withHeat(), 4, MapColor.METAL);
 
+    public static final MachineKit.Tiers GEAR_BENCH =
+        MachineKit.machine("gear_bench", "gear_benching", MachineLayout.items(3, 2), 4, MapColor.METAL);
+
+    public static final MachineKit.Tiers TUBE_WORKS =
+        MachineKit.machine("tube_works", "tube_working", MachineLayout.items(3, 1).withInputTank(2000).withHeat(), 8, MapColor.METAL);
+
     public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
 
     public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);
+
+    public static final RowKit.Rows GEAR_BENCH_ROWS = RowKit.rows(GEAR_BENCH, MapColor.METAL);
 
     private GeneratedMachines() {}
 

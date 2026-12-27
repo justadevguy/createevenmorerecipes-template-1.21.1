@@ -1,0 +1,27 @@
+{
+  "type": "createevenmorerecipes:gear_benching",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "create:andesite_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:piston_extension_pole",
+      "count": 18
+    }
+  ]
+}

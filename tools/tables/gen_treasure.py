@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "workshop")]
 from tables_common import Owned, check_keys, check_trades, fill_marks, g, load, names, said, title, trade_code, trade_words  # noqa: E402
-from treasure_table import TREASURE  # noqa: E402
+from treasure_table import SPARES, TREASURE  # noqa: E402
 from workshop_common import CLIENT_JAR  # noqa: E402
 
 JAVA = g.JAVA / "util/GeneratedTreasure.java"
@@ -60,9 +60,32 @@ def place(kind, where, chance, known):
     return "%s (%s%%)" % (spot, ("%.2f" % (chance * 100)).rstrip("0").rstrip("."))
 
 
+def spare(e, owned, rows, vanilla, known):
+    """An item that exists already: its loot, trades and JEI page."""
+    check_keys({**e, "id": e["item"]}, {"id", "item", "info", "found"}, {"trades"})
+    item, uid = e["item"], e["item"].replace(":", "_")
+    key = "%s.info.other.%s" % (g.MOD, item.replace(":", "."))
+    owned.new(uid, e, key)
+    for n, (kind, where, chance, *most) in enumerate(e["found"]):
+        if kind not in ("chest", "mob", "block") or not 0 < chance <= 1:
+            sys.exit('%s: bad "found" entry %r' % (item, (kind, where, chance)))
+        ns, path = table_id(kind, where).split(":")
+        if vanilla and ns == "minecraft" and "data/minecraft/loot_table/%s.json" % path not in vanilla:
+            sys.exit("%s: there is no loot table %s:%s" % (item, ns, path))
+        name = "find/%s_%d" % (uid, n)
+        path = g.DATA / ("loot_modifiers/%s.json" % name)
+        g.write_json(path, modifier(item, kind, where, chance, *most))
+        owned.file(path)
+        owned.json(LOOT_LIST, "entries", g.ref(name))
+    rows += trade_code(check_trades(item, e.get("trades", ())), item, item)
+    places = "; ".join(place(kind, where, chance, known) for kind, where, chance, *_ in e["found"])
+    where = " ".join(filter(None, (places and "Found: " + places + ".", trade_words(e.get("trades", ())))))
+    owned.lang({key: "%s %s" % (e["info"], where)})
+
+
 def main():
     owned, rows, known = Owned(HERE / "generated_treasure.json", __file__, g.TOOLS / "art.py"), [], names()
-    vanilla = set(zipfile.ZipFile(CLIENT_JAR).namelist()) if TREASURE and CLIENT_JAR.exists() else set()
+    vanilla = set(zipfile.ZipFile(CLIENT_JAR).namelist()) if (TREASURE or SPARES) and CLIENT_JAR.exists() else set()
     sifter = load("workshop/gen_sifter_recipes.py")
     for e in TREASURE:
         check(e, vanilla, sifter.GROUPS)
@@ -83,10 +106,12 @@ def main():
         where = " ".join(filter(None, (places and places[0].upper() + places[1:] + ".", trade_words(e.get("trades", ())))))
         owned.lang({key: e.get("name", title(uid)), **g.tooltip(key, e["info"], ("Where to find it", where)),
                     **g.info(uid, "%s Where to find it: %s" % (e["info"], where))})
+    for e in SPARES:
+        spare(e, owned, rows, vanilla, known)
     fill_marks(JAVA, rows)
     if owned.changed():
         sifter.main()  # before finish(): when it stops on a rule, the next run tries again
-    print("%d finds, %d removed" % (len(TREASURE), owned.finish()))
+    print("%d finds, %d spares, %d removed" % (len(TREASURE), len(SPARES), owned.finish()))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:gear_benching",
+  "processing_time": 80,
+  "ingredients": [
+    {
+      "tag": "c:stripped_logs"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:shaft",
+      "count": 8
+    }
+  ]
+}

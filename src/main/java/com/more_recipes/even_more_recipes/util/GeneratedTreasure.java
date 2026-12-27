@@ -30,6 +30,19 @@ public final class GeneratedTreasure {
         find("rune_tablet", Rarity.EPIC, 64);
         find("crusted_relic", Rarity.COMMON, 64);
         find("map_corner", Rarity.UNCOMMON, 64);
+        TradeKit.sells("minecraft:toolsmith", 1, "create:shaft", 8, 1);
+        TradeKit.sells("wanderer", 1, "create:shaft", 6, 1);
+        TradeKit.sells("minecraft:toolsmith", 2, "create:cogwheel", 6, 1);
+        TradeKit.sells("wanderer", 1, "create:cogwheel", 4, 1);
+        TradeKit.sells("minecraft:toolsmith", 3, "create:large_cogwheel", 4, 1);
+        TradeKit.sells("minecraft:cleric", 3, "create:electron_tube", 1, 3);
+        TradeKit.sells("wanderer", 2, "create:electron_tube", 2, 7);
+        TradeKit.sells("minecraft:mason", 2, "create:andesite_alloy", 8, 2);
+        TradeKit.sells("minecraft:leatherworker", 3, "create:belt_connector", 2, 2);
+        TradeKit.sells("minecraft:cartographer", 3, "create:super_glue", 1, 4);
+        TradeKit.sells("minecraft:toolsmith", 3, "create:propeller", 1, 3);
+        TradeKit.sells("minecraft:butcher", 3, "create:whisk", 1, 3);
+        TradeKit.sells("minecraft:toolsmith", 4, "create:brass_hand", 1, 6);
         // </table>
     }
 

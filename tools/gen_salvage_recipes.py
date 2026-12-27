@@ -177,6 +177,18 @@ def build():
     add(Salvage("minecraft:powered_rail", {GOLD: nuggets(6) / 6, STICK: Fraction(1, 6), "minecraft:redstone": Fraction(1, 6)}, time=40))
     add(Salvage("minecraft:detector_rail", {IRON: nuggets(6) / 6, "minecraft:redstone": Fraction(1, 6)}, time=40))
     add(Salvage("minecraft:activator_rail", {IRON: nuggets(6) / 6, STICK: Fraction(2, 6)}, time=40))
+    # Small Parts chat 2: shafts and cogwheels back out of Create's machines. Each count is what the CHEAPEST route puts into
+    # one (Gear Hobber and hardware recipes included: 16 cogwheels make 9 gearboxes, 4 shafts 9 clutches, 2 cogwheels and
+    # molten copper 5 pumps), so the 75% that comes back is always less than went in.
+    for item, part, count in (
+            ("millstone", "cogwheel", 1), ("mechanical_mixer", "cogwheel", 1), ("gantry_carriage", "cogwheel", 1),
+            ("sequenced_gearshift", "cogwheel", 1), ("gearshift", "cogwheel", Fraction(4, 9)), ("mechanical_pump", "cogwheel", Fraction(2, 5)),
+            ("gearbox", "cogwheel", Fraction(16, 9)), ("vertical_gearbox", "cogwheel", Fraction(16, 9)),
+            ("mechanical_press", "shaft", 1), ("encased_fan", "shaft", 1), ("mechanical_bearing", "shaft", 1),
+            ("windmill_bearing", "shaft", 1), ("turntable", "shaft", 1), ("water_wheel", "shaft", 1),
+            ("clutch", "shaft", Fraction(4, 9)), ("chain_conveyor", "large_cogwheel", Fraction(1, 2))):
+        sv = Salvage("create:" + item, {"create:" + part: Fraction(count)}, time=100)
+        recipes.append((sv, dict(sv.cost)))
     # Fluid Expansion F8a: what a corroded copper pipe / tank leaves behind. Not priced by part_costs (they are not
     # crafted): a pipe is about 2.25 copper nuggets of a Fluid Pipe, a tank plate one ingot's 9; the Salvager gives back
     # a little less (floor of 75%), and a repaired block never costs more than it returns.
