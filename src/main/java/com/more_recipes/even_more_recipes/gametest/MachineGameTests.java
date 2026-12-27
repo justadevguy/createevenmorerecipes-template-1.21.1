@@ -76,11 +76,7 @@ public class MachineGameTests {
      * Known bugs: recipes no player can make at the moment, with the reason. Remove the line with the fix; the test fails while a
      * line is here that no longer fails. Never add a line for a new recipe: fix the recipe.
      */
-    private static final Map<String, String> KNOWN_BROKEN_RECIPES = Map.ofEntries(
-        Map.entry("ordnance_filling/cryo_grenade", "3 different items, the station has 2 slots"),
-        Map.entry("ordnance_filling/shaped_charge_grenade", "3 different items, the station has 2 slots"),
-        Map.entry("optics_grinding/red_dot_housing", "4 different items, the bench has 3 slots"),
-        Map.entry("crystal_growing/quartz/flawless_rose_quartz_from_lattice", "2 different items, the chamber has 1 slot"));
+    private static final Map<String, String> KNOWN_BROKEN_RECIPES = Map.of();
 
     /** Known bugs of whole machines: some of their recipes cannot be chosen. Same rules. */
     private static final Map<String, String> KNOWN_BROKEN_MACHINES = Map.of();
