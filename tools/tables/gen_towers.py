@@ -11,6 +11,10 @@ from towers_table import TOWERS  # noqa: E402
 from tables_common import METALS, Owned, check_keys, colours, g, one, title, write_text  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/util/tower/GeneratedTowers.java"
 TEX = "block/towers/"
 PARTS = ("single", "bottom", "middle", "top")

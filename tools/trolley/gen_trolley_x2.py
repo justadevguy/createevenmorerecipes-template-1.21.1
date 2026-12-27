@@ -24,6 +24,10 @@ from gen_trolley_chat1 import (  # noqa: E402
     write_json)
 from gen_trolley_x1 import advancement, icon  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 CARD_PALETTE = {"o": (60, 44, 30), "W": (236, 228, 200), "b": (70, 120, 196), "r": (206, 60, 50), "d": (120, 104, 84)}
 
 

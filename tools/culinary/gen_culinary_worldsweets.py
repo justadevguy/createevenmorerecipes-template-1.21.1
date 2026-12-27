@@ -15,6 +15,10 @@ from gen_culinary_kitchen import processing, shaped, station_model  # noqa: E402
 from gen_culinary_mithai import ball, faces, flat, fluid, image, rect, shade  # noqa: E402
 from workshop_common import box, save_texture  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 COLOURS = {"waffle_iron": (92, 96, 108), "crepe_griddle": (58, 58, 66), "mochi_mortar": (150, 108, 70)}
 TOPS = {"waffle_iron": (224, 170, 80), "crepe_griddle": (238, 204, 132), "mochi_mortar": (248, 244, 236)}
 SHAPES = {

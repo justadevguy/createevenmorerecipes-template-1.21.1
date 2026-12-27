@@ -199,7 +199,7 @@ FILLED = [
     ("apple_strudel", ["laminated_dough", "laminated_dough", "m:apple", "cinnamon_sugar"], "sugar_glaze", ("apple_strudel", 2)),
     ("baklava", ["laminated_dough", "laminated_dough", "honeycomb_crunch", "cinnamon_sugar"], "sugar_glaze", ("baklava", 3)),
     # seasonal bakes (Bakery chat 5)
-    ("yule_log", ["chocolate_sponge", "chocolate_sponge", "chocolate_shavings"], "chocolate_ganache", ("yule_log", 2)),
+    ("yule_log", ["chocolate_sponge", "chocolate_shavings", "chocolate_shavings"], "chocolate_ganache", ("yule_log", 2)),
     ("gingerbread_man", ["gingerbread_cookie", "gingerbread_cookie", "candied_berry"], "sugar_glaze", ("gingerbread_man", 2)),
 ]
 

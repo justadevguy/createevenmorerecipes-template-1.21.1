@@ -291,3 +291,5 @@ Every file listed here is written by a script: never hand-edit it. Edit the scri
 - `tools/fluids5/gen_fountains.py` (Drinking Fountain, Water Cooler) and `tools/fluids5/gen_power.py` (Salinity Power Unit, Chain Pump, Pumped Storage; run after `tables/gen_generators.py` and before `tables/gen_twins.py`): models, textures, recipes, loot, tags, lang, advancements.
 - `tools/industry5/gen_industry5.py`: Line Shaft, Drop Pulley, Warning Beacons (models, blockstates, loot, recipes, lang, advancement) and the riveted textures used by `gen_decor.py`; run it before `gen_decor.py`.
 - `tools/fluids5/gen_pressure.py` (Intensifier Pump, Hydraulic Jack and Jack Ram; run after `tables/gen_fluids.py` and before `tables/gen_twins.py`)
+- `tools/recipe_variants.py`: the signature item of each crafting recipe that would otherwise share a grid with another. Not run by
+  hand after a generator: the generators of the listed recipes import it and it reapplies its table when they exit.

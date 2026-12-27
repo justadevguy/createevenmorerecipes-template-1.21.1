@@ -14,6 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
 from workshop_common import (BRONZE, DARK_COPPER, MOD, ROOT, ASSETS, box, child_model, create_texture, minecraft_texture,
                              recolour, save_texture, write_model)  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 DATA = ROOT / "src/main/resources/data/createevenmorerecipes"
 
 COMMON = {"casing": "create:block/andesite_casing", "axis": "create:block/axis", "axis_top": "create:block/axis_top"}

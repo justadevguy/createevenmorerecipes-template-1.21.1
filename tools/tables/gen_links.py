@@ -10,6 +10,10 @@ from links_table import LINKS  # noqa: E402
 from tables_common import METALS, TURN, Owned, check_keys, g, one, title, ponder, write_text  # noqa: E402
 import art  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 JAVA = g.JAVA / "linkkit/GeneratedLinks.java"
 TEX, ITEM_TEX = "block/links/", "item/links/"
 # Stands on the north side of its place (facing north), as LinkEndBlock.SHAPE

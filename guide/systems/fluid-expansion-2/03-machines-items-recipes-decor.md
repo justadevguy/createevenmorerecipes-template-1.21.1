@@ -143,7 +143,7 @@ Drinks 25 (see Line 1; `fluids2/drinks/`), Mug, Glass Tube, Glass Fibre Mat, Fib
   - Juices: Apple 4 -> 400 mB; Sweet Berries 6 -> 300; Melon Slice 4 -> 200; Carrot 4 -> 250; Eggs 4 -> 200; Chorus Fruit 1 -> 250; Sugar Cane 4 -> 200 Sugar Syrup.
   - Paints / Construction: Quicklime 1 + Water 500 (Mixer) -> Lime Water 500; Quicklime 2 + Water 500 -> Quicklime Slurry 500; Quicklime Slurry 500 + Sand 2 + Gypsum 1 -> Plaster 1000.
   - Polymers: Benzene + Ethylene -> Styrene (Reactor), Styrene -> Polystyrene Pellets (Polymerizer), Pellets (Crucible) -> melt; Hexamethylenediamine + Adipic Acid -> nylon_melt.
-  - Agro: Guano 4 + Sulfuric Acid 250 -> Phosphoric Acid 250 + Gypsum 1; Ammonia 500 + Carbon Dioxide 500 -> Urea Solution 500; Wood Ash 4 + Water 1000 -> Potash Brine 1000; Urea + Phosphoric + Potash (Mixer) -> NPK Solution 1500.
+  - Agro: Guano 4 + Sulfuric Acid 250 -> Phosphoric Acid 250 + Gypsum 1; Ammonia 500 + Carbon Dioxide 500 -> Urea Solution 500; Wood Ash 4 + Water 1000 -> Potash Brine 1000 (in a Basin); Urea + Phosphoric + Potash (Mixer) -> NPK Solution 1500.
   - Propellants: Dry Hydrogen 4000 `cold: cryogenic` (Chiller) -> Liquid Hydrogen 1000; Glycerin 250 + Nitric 250 + Sulfuric 250 (Nitrator, chilled) -> Nitroglycerin 500; Ammonia 500 + Hydrogen Peroxide 500 -> Hydrazine 500.
   - Noble: Argon 2000 (cryogenic Column) -> Neon 150 + Krypton 80 + Xenon 40 + Argon 1500.
   - Pharmacy: Antiseptic 50 + Cloth 1 -> Bandage; Antidote 100 + Glass Bottle -> Antidote Vial; Stimulant 100 + Glass Bottle -> Stim Shot; Medkit = Bandage 2 + Antidote Vial + Healing Salve 100 + Stim Shot (Compounding).

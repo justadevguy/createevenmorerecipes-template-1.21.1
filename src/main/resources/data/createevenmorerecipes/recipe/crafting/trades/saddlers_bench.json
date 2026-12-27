@@ -4,7 +4,7 @@
   "pattern": [
     "XMX",
     "SCS",
-    "P P"
+    "PZP"
   ],
   "key": {
     "M": {
@@ -21,6 +21,9 @@
     },
     "X": {
       "item": "minecraft:leather"
+    },
+    "Z": {
+      "item": "minecraft:string"
     }
   },
   "result": {

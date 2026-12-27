@@ -26,6 +26,10 @@ import gen_andesite_decor as dec  # noqa: E402
 from workshop_common import box  # noqa: E402
 from gen_trades_leather import box_block, canvas, fill, put, save, shade  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 STRESS, HEAVY_STRESS, BRONZE_STRESS = 4, 6, 8  # SU per RPM (Farmcraft: the Bone Mill and Hay Baler are heavy, the Bronze vat heaviest)
 # Bone Mill (2000 mB water tank): id -> (inputs [(item, count)], result id, count, water mB, ticks)

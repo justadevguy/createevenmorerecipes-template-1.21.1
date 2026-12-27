@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PIP",
-    "I I",
+    "IZI",
     "PIP"
   ],
   "key": {
@@ -12,6 +12,9 @@
     },
     "I": {
       "tag": "createevenmorerecipes:gated/ingots/steel"
+    },
+    "Z": {
+      "item": "minecraft:slime_ball"
     }
   },
   "result": {

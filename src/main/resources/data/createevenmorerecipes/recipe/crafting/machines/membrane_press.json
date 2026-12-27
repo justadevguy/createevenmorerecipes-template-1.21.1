@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "CTC",
+    "ZTC",
     "PMP",
     "CKC"
   ],
@@ -21,6 +21,9 @@
     },
     "K": {
       "item": "create:shaft"
+    },
+    "Z": {
+      "item": "minecraft:dried_kelp"
     }
   },
   "result": {

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SSS",
+    "SZS",
     "AAA"
   ],
   "key": {
@@ -11,6 +11,9 @@
     },
     "A": {
       "item": "create:andesite_alloy"
+    },
+    "Z": {
+      "item": "minecraft:white_wool"
     }
   },
   "result": {

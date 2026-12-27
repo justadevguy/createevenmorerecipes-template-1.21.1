@@ -1,5 +1,6 @@
 {
-  "type": "createevenmorerecipes:settling",
+  "type": "create:mixing",
+  "heat_requirement": "heated",
   "ingredients": [
     {
       "type": "neoforge:single",

@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "S S",
+    "SZS",
     "SSS",
     "S S"
   ],
   "key": {
     "S": {
       "item": "minecraft:stick"
+    },
+    "Z": {
+      "item": "minecraft:apple"
     }
   },
   "result": {

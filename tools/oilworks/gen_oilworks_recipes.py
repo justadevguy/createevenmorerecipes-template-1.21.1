@@ -107,7 +107,8 @@ def main():
         "results": [fr("biodiesel", 1000), fr("glycerin", 100)]})
     put("reacting", "lean_amine", {
         "type": f"{MOD}:reacting", "heat_requirement": "heated", "processing_time": 160,
-        "ingredients": [f("ammonia", 500), f("ethylene", 500)], "results": [fr("lean_amine", 800)]})
+        "ingredients": [f("ammonia", 500), f("ethylene", 500),
+                        {"type": "neoforge:single", "fluid": "minecraft:water", "amount": 250}], "results": [fr("lean_amine", 800)]})
     put("reacting", "octane_booster", {
         "type": f"{MOD}:reacting", "processing_time": 160,
         "ingredients": [f("toluene", 500), f("methanol", 500)], "results": [fr("octane_booster", 800)]})

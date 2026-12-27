@@ -16,6 +16,10 @@ from genlib import (ASSETS, DATA, MOD, block_item, box, loot, lang, own_tag, ref
                     tooltip, write_json, write_model)
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 SEATS = {"trolley_seat": ((104, 72, 46), (156, 112, 72)),
          "express_seat": ((64, 72, 84), (150, 162, 178)),
          "titanium_seat": ((58, 100, 132), (158, 204, 234))}

@@ -27,6 +27,10 @@ from workshop_common import box  # noqa: E402
 from gen_trades_leather import box_block, canvas, fill, put, save, shade  # noqa: E402
 from gen_trades_farm import bale_side, bale_top  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 STRESS, HEAVY_STRESS = 4, 6  # SU per RPM (Foragecraft: the Cane Crusher is heavy)
 # Cane Crusher (2000 mB water tank): id -> (inputs [(item, count)], [(result id, count)], water mB, ticks)

@@ -21,6 +21,10 @@ sys.path.insert(0, str(HERE))
 from gen_trolley_chat1 import (  # noqa: E402
     ASSETS, B, DATA, DIRS, TEX_BLOCK, bm, box, item, lg, loot, model, panel, part, ref, save, write_json)
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 HORIZONTAL = ["north", "east", "south", "west"]
 
 

@@ -24,6 +24,10 @@ from workshop_common import box, minecraft_texture, ramp_colour  # noqa: E402
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 WATERSKIN_CAPACITY, WATERSKIN_SIP = 1000, 250       # mB; a sip equals a bottle (Fluids2Drinks.SERVING)
 SATCHEL_SLOTS, QUIVER_SLOTS = 18, 9

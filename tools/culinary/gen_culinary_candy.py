@@ -20,6 +20,10 @@ from gen_culinary_kitchen import processing, shaped, station_model  # noqa: E402
 from gen_culinary_mithai import ball, faces, flat, fluid, image, rect, shade  # noqa: E402
 from workshop_common import box, save_texture  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 METALS = {"cotton_candy_spinner": (222, 150, 186), "taffy_puller": (196, 168, 104), "rock_candy_crystallizer": (150, 190, 220),
           "jawbreaker_drum": (178, 72, 72)}
 STICK = (206, 170, 112)

@@ -12,6 +12,10 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from genlib import save_png  # noqa: E402  (leaves a picture alone when its pixels are the same)
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 ROOT = Path(__file__).resolve().parents[2]
 MOD = "createevenmorerecipes"
 ASSETS = ROOT / "src/main/resources/assets" / MOD

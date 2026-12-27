@@ -218,8 +218,10 @@ def gen_recipes():
             "type": f"{MOD}:settling", "ingredients": [fl(fin, nin)], "results": results, "processing_time": time})
     settle("tar_skimming", f"{MOD}:tar", 1000,
            [{"id": f"{MOD}:fuel_oil", "amount": 700}, {"id": "minecraft:coal", "chance": 0.25}])
-    settle("spent_oil_skimming", f"{MOD}:spent_oil", 1000,
-           [{"id": f"{MOD}:fuel_oil", "amount": 300}, {"id": "minecraft:coal", "chance": 0.25}])
+    # A Basin, not the Settling Tank: that already settles Spent Oil into sludge, and one fluid can have only one recipe there.
+    write_json(DATA / "recipe/mixing/castiron/spent_oil_skimming.json", {
+        "type": "create:mixing", "heat_requirement": "heated", "ingredients": [fl(f"{MOD}:spent_oil", 1000)],
+        "results": [{"id": f"{MOD}:fuel_oil", "amount": 300}, {"id": "minecraft:coal", "chance": 0.25}], "processing_time": 600})
     settle("shale_oil_skimming", f"{MOD}:shale_oil", 1000,
            [{"id": f"{MOD}:naphtha", "amount": 150}, {"id": f"{MOD}:tar", "amount": 250}])
 

@@ -174,7 +174,7 @@ SPONGES = [("vanilla", "vanilla_batter"), ("chocolate", "chocolate_batter"), ("c
 # Confectionery Kettle toppings: name, ingredients, (result, count)
 KETTLE_TOPPINGS = [
     ("sprinkles", ["m:sugar", "m:sugar", "m:pink_dye"], ("sprinkles", 4)),
-    ("candied_berry", ["m:sweet_berries", "m:sweet_berries", "m:sugar"], ("candied_berry", 3)),
+    ("candied_berry", ["m:sweet_berries", "m:sweet_berries", "m:honey_bottle"], ("candied_berry", 3)),
     ("cinnamon_sugar", ["cinnamon_stick", "m:sugar", "m:sugar"], ("cinnamon_sugar", 3)),
 ]
 

@@ -12,6 +12,11 @@
       "type": "neoforge:single",
       "fluid": "createevenmorerecipes:ethylene",
       "amount": 500
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
     }
   ],
   "results": [

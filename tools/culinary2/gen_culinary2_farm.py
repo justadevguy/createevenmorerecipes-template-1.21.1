@@ -37,6 +37,10 @@ from gen_culinary_kitchen import ing, out, water  # noqa: E402
 from gen_culinary_bakery import mixing  # noqa: E402
 from workshop_common import box, save_texture, write_model  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/culinary2/farm/FarmPieces.java"
 DECOR_TEX = "block/culinary/decor"
 RECIPES = MODID_DATA / "recipe"

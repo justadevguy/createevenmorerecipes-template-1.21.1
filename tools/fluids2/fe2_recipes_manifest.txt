@@ -184,7 +184,6 @@ src/main/resources/data/createevenmorerecipes/recipe/filling/fluids2/whiskey_whi
 src/main/resources/data/createevenmorerecipes/recipe/glassblowing/fluids2/glass_tube.json
 src/main/resources/data/createevenmorerecipes/recipe/hydrotreating/fluids2/bio_jet_fuel.json
 src/main/resources/data/createevenmorerecipes/recipe/hydrotreating/fluids2/rocket_kerosene.json
-src/main/resources/data/createevenmorerecipes/recipe/leaching/fluids2/potash_brine.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/acid_wash.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/antifreeze.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/antiseptic_isopropanol.json
@@ -221,6 +220,7 @@ src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/nether_brine
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/orange_paint.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/pink_paint.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/plaster.json
+src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/potash_brine.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/primer.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/proppant_slurry.json
 src/main/resources/data/createevenmorerecipes/recipe/mixing/fluids2/pu_foam_mix.json

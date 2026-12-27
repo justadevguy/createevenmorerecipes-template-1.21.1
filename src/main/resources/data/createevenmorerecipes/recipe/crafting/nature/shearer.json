@@ -4,7 +4,7 @@
   "pattern": [
     "NHN",
     "SMS",
-    " C "
+    "ZC "
   ],
   "key": {
     "N": {
@@ -21,6 +21,9 @@
     },
     "C": {
       "item": "create:andesite_casing"
+    },
+    "Z": {
+      "item": "minecraft:white_wool"
     }
   },
   "result": {

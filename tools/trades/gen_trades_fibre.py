@@ -26,6 +26,10 @@ from workshop_common import box  # noqa: E402
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 STRESS, FULLING_STRESS = 4, 6                 # SU per RPM (Fibrecraft.STRESS / FULLING_STRESS)
 ROVING_PER_WOOL, CARD_TICKS = 4, 60           # Wool Carder: 1 wool -> 4 Wool Roving

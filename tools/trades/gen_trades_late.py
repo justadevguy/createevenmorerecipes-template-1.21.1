@@ -29,6 +29,10 @@ from workshop_common import box  # noqa: E402
 from gen_trades_leather import box_block, canvas, fill, put, save, shade  # noqa: E402
 from gen_trades_bronze import PLATE, shaped, entries, tex as bronze_tex, plinth, posts  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 STRESS, HEAVY_STRESS = 6, 8  # SU per RPM (Latecraft)
 CARILLON_PITCH_MIN, CARILLON_PITCH_MAX = 0.63, 1.5  # strength 1 .. 15: 2^((n - 8) / 12)

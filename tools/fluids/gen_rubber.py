@@ -18,6 +18,10 @@ import genlib as g
 from gen_drilling import GREY, STEEL, item_art
 from gen_heavy import LUMPS, TEX, banded, tex
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 B = "block.%s." % g.MOD
 I = "item.%s." % g.MOD
 K = "%s." % g.MOD

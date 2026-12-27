@@ -26,6 +26,10 @@ from workshop_common import box  # noqa: E402
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 BARREL_CAPACITY = 4000      # mB
 BARREL_MAX_TEMP = 450       # K (water 300, lava 1300)

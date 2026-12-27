@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "SP",
+    "ZP",
     "PS"
   ],
   "key": {
@@ -10,6 +10,9 @@
     },
     "P": {
       "item": "create:fluid_pipe"
+    },
+    "Z": {
+      "item": "minecraft:coal"
     }
   },
   "result": {

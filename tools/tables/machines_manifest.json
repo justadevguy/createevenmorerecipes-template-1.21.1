@@ -1,6 +1,6 @@
 {
  "soil_grader": {
-  "hash": "0d0fcd6d27c8",
+  "hash": "66c9f75e48fb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/soil_grader_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/soil_grader_drum.png",
@@ -54,7 +54,7 @@
   ]
  },
  "appraisal_bench": {
-  "hash": "5d89a375fd72",
+  "hash": "412f3e3135ea",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/appraisal_bench_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/appraisal_bench_drum.png",
@@ -107,7 +107,7 @@
   ]
  },
  "membrane_press": {
-  "hash": "1fe46006a3fb",
+  "hash": "2204e87947ab",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/membrane_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/membrane_press_drum.png",
@@ -161,7 +161,7 @@
   ]
  },
  "ion_exchange_column": {
-  "hash": "5a521840847b",
+  "hash": "6507e02c056b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ion_exchange_column_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ion_exchange_column_drum.png",
@@ -216,7 +216,7 @@
   ]
  },
  "salt_crystallizer": {
-  "hash": "86a381f6c8ab",
+  "hash": "a878595aa271",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salt_crystallizer_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salt_crystallizer_drum.png",
@@ -272,7 +272,7 @@
   ]
  },
  "flocculator": {
-  "hash": "40c6a9e2aa8c",
+  "hash": "7cdb6e927604",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/flocculator_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/flocculator_drum.png",
@@ -328,7 +328,7 @@
   ]
  },
  "catalyst_regenerator": {
-  "hash": "63bbbbb72c49",
+  "hash": "4ecaa437c207",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/catalyst_regenerator_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/catalyst_regenerator_drum.png",
@@ -381,7 +381,7 @@
   ]
  },
  "sulfur_recovery_unit": {
-  "hash": "88df3da72b1e",
+  "hash": "c0117bc2893e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sulfur_recovery_unit_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sulfur_recovery_unit_drum.png",
@@ -434,7 +434,7 @@
   ]
  },
  "crude_assay_lab": {
-  "hash": "080ebb8031f1",
+  "hash": "4401d9c6a5dd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/crude_assay_lab_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/crude_assay_lab_drum.png",
@@ -488,7 +488,7 @@
   ]
  },
  "rotary_screen": {
-  "hash": "d3e18d5a4c5e",
+  "hash": "064825b17425",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_drum.png",
@@ -544,7 +544,7 @@
   ]
  },
  "shaker_table": {
-  "hash": "a71406f1c734",
+  "hash": "decb0a2f792d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/shaker_table_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/shaker_table_drum.png",
@@ -599,7 +599,7 @@
   ]
  },
  "log_splitter": {
-  "hash": "a908a91cb57d",
+  "hash": "9af610425e05",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/log_splitter_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/log_splitter_drum.png",
@@ -652,7 +652,7 @@
   ]
  },
  "scrap_baler": {
-  "hash": "2ed2e74b8a81",
+  "hash": "1b63cfcd304e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/scrap_baler_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/scrap_baler_drum.png",
@@ -710,7 +710,7 @@
   ]
  },
  "alligator_shear": {
-  "hash": "3573f5be97f1",
+  "hash": "6fff0565475e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/alligator_shear_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/alligator_shear_drum.png",
@@ -849,7 +849,7 @@
   ]
  },
  "plate_bending_rolls": {
-  "hash": "8d334a755b70",
+  "hash": "be72e6f72048",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/plate_bending_rolls_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/plate_bending_rolls_drum.png",
@@ -904,7 +904,7 @@
   ]
  },
  "press_brake": {
-  "hash": "7cab8697519f",
+  "hash": "3e92b58ef4bd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/press_brake_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/press_brake_drum.png",
@@ -1043,7 +1043,7 @@
   ]
  },
  "phosphating_bath": {
-  "hash": "8eff293fb0a1",
+  "hash": "c1c0db1ebc28",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/phosphating_bath_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/phosphating_bath_drum.png",
@@ -1096,7 +1096,7 @@
   ]
  },
  "drop_press": {
-  "hash": "bdff1b29ea6a",
+  "hash": "f97bfd4846ca",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/drop_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/drop_press_drum.png",
@@ -1150,7 +1150,7 @@
   ]
  },
  "hose_crimper": {
-  "hash": "22b9809fb7e7",
+  "hash": "c5bd0d5a8251",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/hose_crimper_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/hose_crimper_drum.png",
@@ -1205,7 +1205,7 @@
   ]
  },
  "marinating_tub": {
-  "hash": "67c019026b2f",
+  "hash": "22fbdb7f5456",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/marinating_tub_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/marinating_tub_drum.png",
@@ -1263,7 +1263,7 @@
   ]
  },
  "rotisserie": {
-  "hash": "24e86effe9b0",
+  "hash": "8515ffd66585",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotisserie_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotisserie_drum.png",
@@ -1320,7 +1320,7 @@
   ]
  },
  "skewer_grill": {
-  "hash": "94d7695a6add",
+  "hash": "97d55a702cc7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/skewer_grill_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/skewer_grill_drum.png",
@@ -1378,7 +1378,7 @@
   ]
  },
  "sauce_mill": {
-  "hash": "c94f8eccbf7b",
+  "hash": "1adabc72669d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sauce_mill_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sauce_mill_drum.png",
@@ -1438,7 +1438,7 @@
   ]
  },
  "breading_station": {
-  "hash": "d9a02c77ff73",
+  "hash": "83f38aa0c8aa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/breading_station_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/breading_station_drum.png",
@@ -1494,7 +1494,7 @@
   ]
  },
  "dumpling_folder": {
-  "hash": "308497f0d1ff",
+  "hash": "75f4375b1fea",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/dumpling_folder_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/dumpling_folder_drum.png",
@@ -1551,7 +1551,7 @@
   ]
  },
  "rice_cooker": {
-  "hash": "2967ff111234",
+  "hash": "c8b40ab218ce",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rice_cooker_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rice_cooker_drum.png",
@@ -1607,7 +1607,7 @@
   ]
  },
  "braising_pot": {
-  "hash": "e119be7985c9",
+  "hash": "9e258ed7e3f5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/braising_pot_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/braising_pot_drum.png",
@@ -1664,7 +1664,7 @@
   ]
  },
  "riveting_press": {
-  "hash": "b08e3d2560ad",
+  "hash": "a64f2c98da68",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/riveting_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/riveting_press_drum.png",
@@ -1720,7 +1720,7 @@
   ]
  },
  "balancing_machine": {
-  "hash": "77ad87904c15",
+  "hash": "58653499ed77",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/balancing_machine_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/balancing_machine_drum.png",
@@ -1775,7 +1775,7 @@
   ]
  },
  "wheel_press": {
-  "hash": "09c9c2b087ea",
+  "hash": "cae608c77bf3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wheel_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wheel_press_drum.png",
@@ -1830,7 +1830,7 @@
   ]
  },
  "surface_grinder": {
-  "hash": "04511d08ffea",
+  "hash": "d4de248f9d07",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/surface_grinder_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/surface_grinder_drum.png",
@@ -1885,7 +1885,7 @@
   ]
  },
  "calibration_bench": {
-  "hash": "6f3e688c783e",
+  "hash": "7417d9ca6ee0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/calibration_bench_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/calibration_bench_drum.png",
@@ -1940,7 +1940,7 @@
   ]
  },
  "waterjet_cutter": {
-  "hash": "2370d2c56937",
+  "hash": "a867421da754",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/waterjet_cutter_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/waterjet_cutter_drum.png",
@@ -1998,7 +1998,7 @@
   ]
  },
  "parts_washer": {
-  "hash": "3ccbe988f81f",
+  "hash": "7a09ac85484b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parts_washer_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parts_washer_drum.png",
@@ -2057,7 +2057,7 @@
   ]
  },
  "salamander_broiler": {
-  "hash": "2d878e91c83f",
+  "hash": "1336560bd109",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salamander_broiler_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salamander_broiler_drum.png",
@@ -2115,7 +2115,7 @@
   ]
  },
  "noodle_bar": {
-  "hash": "d41a11227558",
+  "hash": "9a6cf0cbc5fd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/noodle_bar_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/noodle_bar_drum.png",
@@ -2174,7 +2174,7 @@
   ]
  },
  "sous_vide_bath": {
-  "hash": "97b1c3ae1e1c",
+  "hash": "f19334601cf1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sous_vide_bath_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sous_vide_bath_drum.png",
@@ -2232,7 +2232,7 @@
   ]
  },
  "fish_hatchery": {
-  "hash": "1b3d6f9d0e10",
+  "hash": "6acc32bd5355",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/fish_hatchery_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/fish_hatchery_drum.png",
@@ -2286,7 +2286,7 @@
   ]
  },
  "raceway": {
-  "hash": "02aeaaae0fdc",
+  "hash": "3dc86a795395",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/raceway_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/raceway_drum.png",
@@ -2340,7 +2340,7 @@
   ]
  },
  "co2_extractor": {
-  "hash": "aba3a5c18666",
+  "hash": "42acf5582f67",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/co2_extractor_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/co2_extractor_drum.png",
@@ -2397,7 +2397,7 @@
   ]
  },
  "ice_maker": {
-  "hash": "5b4ec5929de3",
+  "hash": "349d69ba861e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ice_maker_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ice_maker_drum.png",
@@ -2452,7 +2452,7 @@
   ]
  },
  "wet_spinner": {
-  "hash": "0aca875e7f20",
+  "hash": "0d498819984a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wet_spinner_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wet_spinner_drum.png",
@@ -2505,7 +2505,7 @@
   ]
  },
  "carbonising_oven": {
-  "hash": "39546fe86383",
+  "hash": "883a0b442421",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/carbonising_oven_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/carbonising_oven_drum.png",
@@ -2559,7 +2559,7 @@
   ]
  },
  "filament_winder": {
-  "hash": "c103e9cfd341",
+  "hash": "8486444426c0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/filament_winder_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/filament_winder_drum.png",
@@ -2613,7 +2613,7 @@
   ]
  },
  "curing_oven": {
-  "hash": "c23c578734dd",
+  "hash": "de4c5b7070cc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/curing_oven_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/curing_oven_drum.png",
