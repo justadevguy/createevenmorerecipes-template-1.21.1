@@ -157,6 +157,11 @@ def food_art_owns(path):
     return path in foodblocks.paths()
 
 
+def food_art_file(file):
+    """food_art_owns for a PNG's file path, for generators that call img.save themselves."""
+    return food_art_owns(Path(file).resolve().relative_to(TEXTURES.resolve()).with_suffix("").as_posix())
+
+
 def save_texture(path, img):
     """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing"). A food texture that the food art kit
     draws is left alone: tools/culinary/gen_food_art.py is its one writer."""
