@@ -26,6 +26,10 @@ from workshop_common import box, minecraft_texture, recolour, write_model  # noq
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 THREAD_PER_CLOTH = 2         # Linen Thread or Hemp Twine per Linen / Hemp Cloth (Loom, 40 ticks)
 YARN_PER_CLOTH = 3           # Wool Yarn per Wool Cloth (Loom, 50 ticks)

@@ -12,6 +12,10 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(TOOLS)]
 import genlib as g  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 M = "createevenmorerecipes:"
 PICK = "minecraft:block/mineable/pickaxe"
 TURNS = (("north", 0), ("east", 90), ("south", 180), ("west", 270))

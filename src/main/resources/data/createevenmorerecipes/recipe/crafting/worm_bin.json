@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "P P",
+    "PZP",
     "PDP",
     "PPP"
   ],
@@ -12,6 +12,9 @@
     },
     "D": {
       "item": "minecraft:dirt"
+    },
+    "Z": {
+      "item": "minecraft:bone_meal"
     }
   },
   "result": {

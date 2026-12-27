@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "M M",
+    "MZM",
     "M M"
   ],
   "key": {
     "M": {
       "tag": "createevenmorerecipes:gated/plates/galvanized_iron"
+    },
+    "Z": {
+      "item": "minecraft:leather"
     }
   },
   "result": {

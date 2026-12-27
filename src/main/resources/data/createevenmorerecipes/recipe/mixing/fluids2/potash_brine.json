@@ -1,5 +1,5 @@
 {
-  "type": "createevenmorerecipes:leaching",
+  "type": "create:mixing",
   "ingredients": [
     {
       "item": "createevenmorerecipes:wood_ash"

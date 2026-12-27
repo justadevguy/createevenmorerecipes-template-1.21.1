@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "PP",
-    " S",
+    "ZS",
     " S"
   ],
   "key": {
@@ -11,6 +11,9 @@
     },
     "S": {
       "item": "minecraft:stick"
+    },
+    "Z": {
+      "item": "minecraft:paper"
     }
   },
   "result": {

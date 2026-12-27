@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PSP",
-    "S S",
+    "SZS",
     "PSP"
   ],
   "key": {
@@ -12,6 +12,9 @@
     },
     "S": {
       "item": "minecraft:stick"
+    },
+    "Z": {
+      "item": "minecraft:carrot"
     }
   },
   "result": {

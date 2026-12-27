@@ -125,7 +125,7 @@ def polymers():
     proc("reacting", "styrene", [fl(m("benzene"), 500), fl(m("ethylene"), 500)], [fr(m("styrene"), 500)], 200,
          "superheated", catalyst=ZEOLITE)
     proc("polymerizing", "polystyrene", [fl(m("styrene"), 1000)], [ir(m("polystyrene_pellets"), 4)], 200, "heated")
-    proc("steam_cracking", "butadiene_from_naphtha", [fl(m("naphtha"), 1000), fl("minecraft:water", 250)],
+    proc("steam_cracking", "butadiene_from_naphtha", [fl(m("naphtha"), 1000), fl(m("distilled_water"), 250)],
          [fr(m("butadiene"), 200), fr(m("ethylene"), 250)], 200, "superheated")
     proc("reacting", "acrylic_monomer", [fl(m("propylene"), 500), fl(m("oxygen"), 500)], [fr(m("acrylic_monomer"), 500)],
          200, "superheated", catalyst=ZEOLITE)
@@ -210,7 +210,8 @@ def agro():
          [fr(m("phosphoric_acid"), 100), ir(m("gypsum"))], 200, "heated")
     proc("reacting", "urea_solution", [fl(m("ammonia"), 500), fl(m("carbon_dioxide"), 500)],
          [fr(m("urea_solution"), 500)], 200, "heated")
-    proc("leaching", "potash_brine", it(m("wood_ash")) + [fl("minecraft:water", 250)],
+    # A Basin: the Lye Leacher turns the same Wood Ash and water into Lye.
+    proc("create:mixing", "potash_brine", it(m("wood_ash")) + [fl("minecraft:water", 250)],
          [fr(m("potash_brine"), 250)], 200)
     proc("reacting", "ammonium_sulfate_solution", [fl(m("ammonia"), 500), fl(m("sulfuric_acid"), 250)],
          [fr(m("ammonium_sulfate_solution"), 750)], 200)

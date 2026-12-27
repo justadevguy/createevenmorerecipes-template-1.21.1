@@ -19,6 +19,11 @@ from PIL import Image
 
 from tables_common import HERE, Owned, dishes, g, inputs, names, one, parse, results, shown, title, write_text
 from machines_table import MACHINES
+from pathlib import Path
+
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
 
 MANIFEST = HERE / "machines_manifest.json"
 JAVA = g.JAVA / "workshop/machine/kit/GeneratedMachines.java"

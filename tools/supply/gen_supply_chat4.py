@@ -16,6 +16,10 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 import genlib as g  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 MOD = g.MOD
 ID = "%s:" % MOD
 BRASS = [(0.0, (62, 44, 16)), (0.5, (188, 142, 62)), (1.0, (252, 224, 140))]

@@ -18,6 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import genlib as g  # noqa: E402
 from gen_travel_chat1 import advancement  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 OUTLINE = (38, 34, 34, 255)
 PAPER = (232, 217, 174, 255)
 WOOD = "minecraft:block/spruce_planks"

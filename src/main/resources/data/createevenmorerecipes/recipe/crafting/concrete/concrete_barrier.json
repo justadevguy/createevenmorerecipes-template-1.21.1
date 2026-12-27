@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "PPP"
+    "PZP"
   ],
   "key": {
     "P": {
       "tag": "createevenmorerecipes:poured_concrete"
+    },
+    "Z": {
+      "item": "minecraft:smooth_stone_slab"
     }
   },
   "result": {

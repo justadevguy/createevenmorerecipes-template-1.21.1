@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "PSP",
+    "PZP",
     "SMS",
     "PSP"
   ],
@@ -14,6 +14,9 @@
     },
     "M": {
       "item": "createevenmorerecipes:chemical_mechanism"
+    },
+    "Z": {
+      "item": "minecraft:snowball"
     }
   },
   "result": {

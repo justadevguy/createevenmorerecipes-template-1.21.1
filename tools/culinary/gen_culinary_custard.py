@@ -16,6 +16,10 @@ from gen_culinary_kitchen import RECIPES, shaped, station_model  # noqa: E402
 from gen_culinary_mithai import ball, faces, flat, image, rect, shade  # noqa: E402
 from workshop_common import box, save_texture  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 COPPER = (214, 162, 82)
 PLATE = (232, 232, 238)
 # (x scale, y scale) of the dessert at wobble steps 0 (rest) to 5

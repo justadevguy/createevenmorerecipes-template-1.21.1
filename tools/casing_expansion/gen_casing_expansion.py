@@ -15,6 +15,10 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
 from workshop_common import ASSETS, MOD, ROOT, create_texture, recolour, save_texture  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 DATA = ROOT / "src/main/resources/data" / MOD
 
 # Ramps matching transport/gen_transport.py

@@ -201,6 +201,11 @@ TIER_COLORS = {
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/tables"), str(pathlib.Path(__file__).resolve().parent)]
 import tables_common as tc  # noqa: E402
 from multiblocks_table import NEW_MULTIBLOCKS  # noqa: E402
+from pathlib import Path
+
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
 
 NEW_WALLS = {m["wall"]["id"]: m["wall"] for m in NEW_MULTIBLOCKS if isinstance(m["wall"], dict)}
 WALLS.update({wid: (w["base"], w["dark"], w["style"]) for wid, w in NEW_WALLS.items()})

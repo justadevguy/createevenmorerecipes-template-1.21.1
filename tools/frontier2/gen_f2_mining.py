@@ -23,6 +23,10 @@ import gen_andesite_decor as dec  # noqa: E402
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 LAMP_CAPACITY = 1000        # mB, the Safety Lamp tank
 LAMP_TICKS_PER_MB = 12      # 1 mB every 12 ticks: a bucket burns 10 minutes

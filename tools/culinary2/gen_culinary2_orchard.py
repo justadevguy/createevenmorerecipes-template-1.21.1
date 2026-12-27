@@ -34,6 +34,10 @@ from gen_culinary_core import BTEX, ITEX  # noqa: E402
 from gen_culinary_decor import faces as _faces, planks as _planks  # noqa: E402
 from workshop_common import save_texture, write_model  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/culinary2/orchard/OrchardPieces.java"
 DECOR_TEX = "block/culinary/decor"
 RECIPES = MODID_DATA / "recipe"

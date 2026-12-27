@@ -22,6 +22,10 @@ from foods_table import FOODS  # noqa: E402
 from gen_culinary2_dining import write_groups  # noqa: E402
 import servings  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 MANIFEST = HERE / "foods_manifest.json"
 JAVA = g.JAVA / "culinary/FoodTable.java"
 

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "PSP",
+    "PZP",
     "CMC",
     "PSP"
   ],
@@ -17,6 +17,9 @@
     },
     "M": {
       "item": "createevenmorerecipes:aero_mechanism"
+    },
+    "Z": {
+      "item": "minecraft:chest"
     }
   },
   "result": {

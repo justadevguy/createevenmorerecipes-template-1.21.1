@@ -10,6 +10,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import genlib as g
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 PLANKS, LOG = "minecraft:block/spruce_planks", "minecraft:block/stripped_spruce_log"
 SOILS = {"graded_loam": [(0.0, (52, 34, 22)), (0.5, (112, 80, 50)), (1.0, (164, 126, 84))],
          "black_earth": [(0.0, (26, 18, 12)), (0.5, (70, 48, 32)), (1.0, (130, 104, 68))]}

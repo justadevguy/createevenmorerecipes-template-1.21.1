@@ -18,6 +18,10 @@ sys.path[:0] = [str(TOOLS), str(TOOLS / "logistics2")]
 import genlib as g  # noqa: E402
 from gen_logistics2_chat1 import gen_link  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 MOD = g.MOD
 ID = "%s:" % MOD
 TEAL = [(0.0, (8, 34, 48)), (0.5, (30, 118, 132)), (1.0, (140, 232, 228))]

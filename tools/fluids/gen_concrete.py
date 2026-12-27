@@ -25,6 +25,10 @@ from workshop_common import ASSETS, CLIENT_JAR, ROOT, box, minecraft_texture, sa
 
 from PIL import Image  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 MOD = "createevenmorerecipes"
 DATA = ROOT / "src/main/resources/data" / MOD
 RECIPES = DATA / "recipe"

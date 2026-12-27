@@ -18,3 +18,10 @@ These hold everywhere, whether or not you read a guide:
 - **Sable.** A check that mixes a block position with a global one (players, entities, distances) goes through `SableCompat`. When adding or changing a mixin, also run with `-Pwith_sable=true` and make the target class load. See `guide/systems/sable.md`.
 - **Validation & assets.** After adding blocks, items, recipes, lang or mixins run `python3 tools/check_all.py` (every safety script plus the generator rerun: assets, JSON, recipes, limits, registry and mixin targets, tags, lang, gates, guide, textures, occlusion, creative tabs, generated files). While iterating use `--fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`; run the full check (no `--fast`, about 40 s because it also reruns every generator) once before you finish or commit, unless the user says to use `--fast` or skip it. Run `check_log.py` after a client run. After Java, registry or mixin changes also run `python3 tools/check_boot.py` (runtime smoke tests: every block, item, recipe, loot table and block entity; `--sable` for the Sable run). Details and the single-script list: `guide/testing.md`. The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem.
 - **Game tests.** The permanent tests are `gametest/SmokeGameTests` and `gametest/MachineGameTests` (every Workshop-based machine runs all its recipes; run by `check_boot.py`); any other game test is temporary. Rules in `guide/testing.md`.
+
+## Recipes must not replace each other
+
+Two recipes of one type with the same inputs (including vanilla's, Create's and TaCZ's) leave the player unable to choose.
+`check_recipe_conflicts.py` (in `check_all`) fails on it. Fix: change the inputs, use a machine with a filter, or for crafting add
+a signature item (`tools/recipe_variants.py`; its docstring has the format, and the recipe's generator must import it).
+The Cast Iron Trip Hammer has a product filter on its sides for the same reason.

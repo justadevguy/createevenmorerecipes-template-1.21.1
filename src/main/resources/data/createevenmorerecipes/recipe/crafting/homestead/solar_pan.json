@@ -1,12 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "C C",
+    "CZC",
     "CCC"
   ],
   "key": {
     "C": {
       "tag": "c:plates/copper"
+    },
+    "Z": {
+      "item": "minecraft:glass_pane"
     }
   },
   "result": {

@@ -33,6 +33,10 @@ from pathlib import Path
 
 from PIL import Image
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
 DATA = ROOT / "src/main/resources/data"

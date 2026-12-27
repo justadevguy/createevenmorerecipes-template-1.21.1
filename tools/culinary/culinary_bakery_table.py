@@ -37,7 +37,7 @@ BAKERY_INGREDIENTS = [
     ("red_velvet_sponge", "sponge", ((168, 40, 48), (122, 26, 34)), "Bake _Red Velvet Batter_ in a Brick Oven: 2 layers."),
     ("honey_sponge", "sponge", ((232, 178, 66), (198, 136, 34)), "Bake _Honey Batter_ in a Brick Oven: 2 layers."),
     ("sprinkles", "sprinkles", ((250, 120, 170), (120, 190, 250)), "Cook _Sugar and a Pink Dye_ in a Confectionery Kettle."),
-    ("candied_berry", "berry", ((206, 40, 56), (250, 130, 140)), "Cook _Sweet Berries and Sugar_ in a Confectionery Kettle."),
+    ("candied_berry", "berry", ((206, 40, 56), (250, 130, 140)), "Cook _Sweet Berries and Honey_ in a Confectionery Kettle."),
     ("fondant_flower", "flower", ((250, 238, 244), (244, 150, 180)), "Shape _a Poppy and Sugar_ with Fondant in a Decorating Station."),
     ("chocolate_shavings", "shavings", ((110, 66, 40), (160, 106, 70)), "Cut a _Chocolate Bar_ with a Mechanical Saw."),
     ("cinnamon_sugar", "sugar", ((222, 176, 120), (170, 106, 54)), "Cook _a Cinnamon Stick and Sugar_ in a Confectionery Kettle."),

@@ -27,6 +27,10 @@ from workshop_common import box  # noqa: E402
 from gen_trades_leather import box_block  # noqa: E402
 from gen_trades_crafts import entries, legs, plinth, shaped, shapeless, tex, walls  # noqa: E402
 
+# Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import recipe_variants  # noqa: E402,F401
+
 # ---- The numbers (quoted in lang, JEI and the guide) -------------------------------------------------------------------
 STRESS, SCREW_STRESS, WINCH_STRESS = 4, 3, 2          # SU per RPM (Waterworks)
 # Minecart Station (MinecartStationBlockEntity): ITEMS items every INTERVAL ticks

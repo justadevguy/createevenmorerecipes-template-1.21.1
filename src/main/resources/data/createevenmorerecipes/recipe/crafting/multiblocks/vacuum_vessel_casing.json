@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "SG",
+    "SZ",
     "GS"
   ],
   "key": {
@@ -10,6 +10,9 @@
     },
     "G": {
       "item": "minecraft:glass"
+    },
+    "Z": {
+      "item": "create:iron_sheet"
     }
   },
   "result": {
