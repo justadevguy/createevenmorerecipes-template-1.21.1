@@ -18,24 +18,24 @@
 - Fabrication tables: `91-94`, 0.6 KB
 - Coil Winder tiers: `95-98`, 0.2 KB
 - Machine Upgrades: `110-135`, 3.3 KB
-  - Flywheel (Foundry F9a).: `138-138`, 1.8 KB
-- Nail Guns: `145-149`, 0.4 KB
-- Repairs (Dies, Hobs, Meshes): `159-178`, 1.6 KB
-- Part storage blocks: `179-189`, 1.0 KB
-- "Used in" tooltips: `194-202`, 1.0 KB
-- Required parts (this mod's own recipes; replaced in place): `203-206`, 0.3 KB
-- Generator run order: `213-237`, 2.5 KB
-- Hardware recipe generator: `238-243`, 1.3 KB
-  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `244-262`, 3.0 KB
-  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `263-274`, 1.6 KB
-  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `282-291`, 0.6 KB
-  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `292-302`, 1.2 KB
-- Ponder: `303-311`, 2.6 KB
-- JEI: `312-315`, 0.4 KB
-- Testing: `316-319`, 0.3 KB
-- Not checked in game: `320-330`, 1.4 KB
-  - Tuning Crystal effects (Quartz Q3): `331-336`, 1.0 KB
-- Hardware & Fasteners Expansion: `337-340`, 0.3 KB
+  - Flywheel (Foundry F9a).: `140-140`, 1.8 KB
+- Nail Guns: `147-151`, 0.4 KB
+- Repairs (Dies, Hobs, Meshes): `161-180`, 1.6 KB
+- Part storage blocks: `181-191`, 1.0 KB
+- "Used in" tooltips: `196-204`, 1.0 KB
+- Required parts (this mod's own recipes; replaced in place): `205-208`, 0.3 KB
+- Generator run order: `215-239`, 2.5 KB
+- Hardware recipe generator: `240-245`, 1.3 KB
+  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `246-264`, 3.0 KB
+  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `265-276`, 1.6 KB
+  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `284-293`, 0.6 KB
+  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `294-304`, 1.2 KB
+- Ponder: `305-313`, 2.6 KB
+- JEI: `314-317`, 0.4 KB
+- Testing: `318-321`, 0.3 KB
+- Not checked in game: `322-332`, 1.4 KB
+  - Tuning Crystal effects (Quartz Q3): `333-338`, 1.0 KB
+- Hardware & Fasteners Expansion: `339-342`, 0.3 KB
 <!-- /contents -->
 
 Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushings, bearings, offcuts) real uses: 8 new parts, the Coil Winder tiers, Machine Upgrades, Nail Guns, repairs, part storage blocks, "Used in" tooltips, hardware recipe alternatives, mechanism routes and required parts in this mod's own recipes. Package `hardware/` (holder `Hardware`, client `hardware/client/HardwareClient`, JEI `compat/jei/HardwareJEI` + `CoilingCategory`, Ponder `hardware/ponder/`). Keep this file up to date when changing the system. Status: built and merged; **not checked in game** (see the last section).
@@ -133,6 +133,8 @@ Package `hardware/upgrade/`: `MachineUpgrades` (holder, seven items, the right-c
 
 (Numbers are copied by hand into lang `item.*.tooltip.*`, `info.hardware.upgrade.{bearing,gearset,loader}` and the Ponder text.)
 
+- **Table fittings and wearing parts** (`fitting/`, `tools/tables/fittings_table.py`): parts for any `Fittable` (Workshop machines, devices with a `DeviceCycle`, area devices); one per slot, optional wear (one use per finished run), speed, by-product odds, or required (the machine pauses without one). Another block entity joins by implementing `Fittable` with a `FittingState` and calling `speedFactor` / `missing` / `used` / `write` / `read` / `drop`.
+- **Table benches** (`benchkit/`, `tools/tables/benches_table.py`): hand-worked stations (no shaft), recipes of a type named after the bench. No Ponder scene.
 - **New upgrades** come from `tools/tables/upgrades_table.py` (`GeneratedUpgrades`, own JEI text and tooltip): the numbers below, by-product odds (`yieldFactor`, never on a recipe with a metal result, x1.5 at most with Verdant and Byproduct Recovery) and `only` (some machines; `MachineGameTests.everyUpgradeFitsItsMachines` checks the ids). Kind `SPECIAL` is a slot kind for what fits no other.
 - **Hooks in `WorkshopMachineBlockEntity`:** `public final MachineUpgradeState upgrades`; `tick` (`upgrades.serverTick()`, progress step `* upgrades.speedFactor()` on top of `speedMultiplier()`), `write`/`read` (NBT list `Upgrades`, also in client packets), `destroy` (drops), goggles (one line per upgrade), `calculateStressApplied()` override (`super * stressFactor`) and `onUpgradesChanged()` (calls `getOrCreateNetwork().updateStressFor(this, calculateStressApplied())` like Create's `GeneratingKineticBlockEntity`; `lastStressApplied` is set so saves and goggles agree).
 - **Flywheel (Foundry F9a).** State in `MachineUpgradeState` (`flywheelCharge` 0..100 ticks of momentum, `flywheelRun` ticks of continuous running, `flywheelSpeed` last absolute RPM at or above the machine's minimum; NBT `FlywheelCharge` / `FlywheelRun` / `FlywheelSpeed` next to `Upgrades`, also in client packets). `flywheelTick(speed, minRpm)` runs every server tick in `WorkshopMachineBlockEntity.tick` right after `upgrades.serverTick()`: at or above the minimum it stores the speed and counts running ticks (200 in a row refill the momentum to 100); at speed exactly 0 with momentum left and a stored speed it spends 1 tick of momentum; any other speed resets the run counter. The machine reads `workingSpeed()` (the shaft's speed, or `upgrades.coastSpeed()` while the shaft is at 0) for progress and for `state()` (so the goggles show Running, not No power, while coasting). It is a progress-only effective speed: no stress, no rotation, no extra output, and the stress / speed factors are untouched (it is `speedFactor` 1, `stressFactor` 1). Fitting fills the momentum. Every subclass that overrides `tick` calls `super.tick()`, so all of them get the hook; the ones that read the speed themselves use `workingSpeed()` too: the Honey Extractor (reach and the harvest gate), the Composter Drum's generic composting (progress and state), and the Extruder's and Sand Caster's `heatDemand()` (so a Lava Heater keeps burning while the machine coasts). Machines that are not `WorkshopMachineBlockEntity` subclasses (Trip Hammer, Stamping Press, Fisher, Item Vacuum, Bellows) are unaffected. Goggles: `Flywheel: n% momentum` (`createevenmorerecipes.upgrade.goggles.flywheel`). Texture: a graphite disc with a bronze hub (`gen_upgrade_textures.py`).
