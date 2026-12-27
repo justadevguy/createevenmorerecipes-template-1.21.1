@@ -15,6 +15,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import com.more_recipes.even_more_recipes.workshop.gravel.GeneratedGravels;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 /**
  * Registers the Workshop scenes on the registry ids of the items they explain. Called from
@@ -88,6 +90,10 @@ public final class WorkshopPonderScenes {
                 id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"), id("blazesteel_mesh"),
                 id("titanium_mesh"), id("cryosteel_mesh"), id("coarse_mesh"), id("fine_mesh"), id("magnetic_mesh"), id("silk_mesh"))
             .addStoryBoard("kinetic_sifter", CollectionScenes::kineticSifter, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        GeneratedMeshes.ITEMS.forEach(mesh -> helper.forComponents(mesh.getId())
+            .addStoryBoard("kinetic_sifter", CollectionScenes::kineticSifter, AllCreatePonderTags.KINETIC_APPLIANCES, tag));
+        GeneratedGravels.ITEMS.forEach(gravel -> helper.forComponents(gravel.getId())
+            .addStoryBoard("more_sifting_gravels", CollectionScenes::moreSiftingGravels, tag));
         helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"))
             .addStoryBoard("wet_sifting", CollectionScenes::wetSifting, tag);
         helper.forComponents(id("tuff_gravel"), id("deepslate_gravel"), id("blackstone_gravel"), id("calcite_gravel"),
