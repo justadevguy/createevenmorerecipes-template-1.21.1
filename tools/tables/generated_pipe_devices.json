@@ -1,6 +1,6 @@
 {
  "chlorinator": {
-  "hash": "2fa3899d8c3f",
+  "hash": "68446fbd0f6c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/chlorinator.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_chlorinator.json",
@@ -43,7 +43,7 @@
   ]
  },
  "uv_steriliser": {
-  "hash": "e1513e3911f1",
+  "hash": "18f972f4459d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/uv_steriliser.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_uv_steriliser.json",
@@ -86,7 +86,7 @@
   ]
  },
  "dosing_valve": {
-  "hash": "e6c4d2bf9b3d",
+  "hash": "ae3c7f926eb1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/dosing_valve.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_dosing_valve.json",

@@ -1,6 +1,6 @@
 {
  "riveting_hammer": {
-  "hash": "4d706aad7a61",
+  "hash": "f4dd1acbd4e6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/riveting_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/riveting_hammer.json",
@@ -18,7 +18,7 @@
   ]
  },
  "pressure_washer": {
-  "hash": "a6c84aeb9789",
+  "hash": "cf0bbe3d2b5d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/pressure_washer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pressure_washer.json",
@@ -36,7 +36,7 @@
   ]
  },
  "washer_backpack": {
-  "hash": "eb0065958560",
+  "hash": "ada1b084a3b4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/washer_backpack.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/washer_backpack.json",
@@ -54,7 +54,7 @@
   ]
  },
  "surface_diving_helmet": {
-  "hash": "c99d8773de2e",
+  "hash": "724ef229fe22",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/surface_diving_helmet.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/surface_diving_helmet.json",
@@ -72,7 +72,7 @@
   ]
  },
  "diving_flippers": {
-  "hash": "68290cb8af3b",
+  "hash": "834b5b0e4e68",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/diving_flippers.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/diving_flippers.json",
@@ -90,7 +90,7 @@
   ]
  },
  "carbon_glider": {
-  "hash": "537d820f5bed",
+  "hash": "aee13fd75c01",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/carbon_glider.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_glider.json",

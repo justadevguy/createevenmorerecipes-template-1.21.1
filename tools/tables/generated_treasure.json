@@ -1,6 +1,6 @@
 {
  "ammonite_fossil": {
-  "hash": "fe31e9bed23c",
+  "hash": "4761ecae8a76",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/ammonite_fossil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ammonite_fossil.json",
@@ -29,7 +29,7 @@
   ]
  },
  "trilobite_fossil": {
-  "hash": "e60aa83e0108",
+  "hash": "26d1647b3566",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/trilobite_fossil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/trilobite_fossil.json",
@@ -52,7 +52,7 @@
   ]
  },
  "fern_fossil": {
-  "hash": "f9ffb56665fa",
+  "hash": "85aa25761460",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/fern_fossil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/fern_fossil.json"
@@ -67,7 +67,7 @@
   ]
  },
  "raptor_bone": {
-  "hash": "5576bbcc2d28",
+  "hash": "4889f186f33b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/raptor_bone.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/raptor_bone.json",
@@ -90,7 +90,7 @@
   ]
  },
  "clay_idol": {
-  "hash": "bdf8ea5e7eea",
+  "hash": "d32b2ca8db12",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/clay_idol.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/clay_idol.json",
@@ -113,7 +113,7 @@
   ]
  },
  "old_coin": {
-  "hash": "a200e2c0ccb3",
+  "hash": "d3e4324dc75b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/old_coin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/old_coin.json",
@@ -136,7 +136,7 @@
   ]
  },
  "silver_coin": {
-  "hash": "01002413d31d",
+  "hash": "b61d3d4e715e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/silver_coin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/silver_coin.json",
@@ -159,7 +159,7 @@
   ]
  },
  "crown_coin": {
-  "hash": "0403a95cb759",
+  "hash": "a8b4abbec2db",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/crown_coin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/crown_coin.json",
@@ -182,7 +182,7 @@
   ]
  },
  "rune_tablet": {
-  "hash": "f15499f1da0a",
+  "hash": "ce49bb15322a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/rune_tablet.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rune_tablet.json",
@@ -205,7 +205,7 @@
   ]
  },
  "crusted_relic": {
-  "hash": "029cf104fee4",
+  "hash": "4088a5949e74",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/crusted_relic.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/crusted_relic.json"
@@ -220,7 +220,7 @@
   ]
  },
  "map_corner": {
-  "hash": "bf7e0b1963f8",
+  "hash": "218f36bad912",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/map_corner.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/map_corner.json",
