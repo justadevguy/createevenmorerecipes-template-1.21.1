@@ -24,6 +24,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 /**
  * The Hardware update's repair scene (Dies, Hobs and Meshes at the Trip Anvil). Structure:
@@ -42,6 +43,8 @@ public final class RepairScenes {
                 id("string_mesh"), id("netting_mesh"), id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"),
                 id("blazesteel_mesh"), id("titanium_mesh"), id("cryosteel_mesh"), id("coarse_mesh"), id("fine_mesh"), id("magnetic_mesh"), id("silk_mesh"))
             .addStoryBoard("hardware/repairs", RepairScenes::repairs, HardwarePonderTags.HARDWARE);
+        GeneratedMeshes.ITEMS.forEach(mesh -> helper.forComponents(mesh.getId())
+            .addStoryBoard("hardware/repairs", RepairScenes::repairs, HardwarePonderTags.HARDWARE));
     }
 
     public static void repairs(SceneBuilder builder, SceneBuildingUtil util) {

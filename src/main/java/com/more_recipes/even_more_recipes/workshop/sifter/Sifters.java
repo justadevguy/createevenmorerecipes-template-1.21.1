@@ -22,6 +22,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import java.util.ArrayList;
 
 /**
  * Registration of the Kinetic Sifter and the Compressed Kinetic Sifter, their recipe type ({@code sifting}) and the four
@@ -92,7 +93,9 @@ public final class Sifters {
     }
 
     /** Called from {@code Workshop.init()}: loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        GeneratedMeshes.init();
+    }
 
     /** From {@code Workshop.register}: the advancement triggers. */
     public static void register(IEventBus modEventBus) {
@@ -111,9 +114,11 @@ public final class Sifters {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
+        List<ItemStack> items = new ArrayList<>(List.of(SIFTER.stack(), COMPRESSED_SIFTER.stack(), STRING_MESH.toStack(), NETTING_MESH.toStack(),
             IRON_MESH.toStack(), BRONZE_MESH.toStack(), CAST_IRON_MESH.toStack(), STEEL_MESH.toStack(), TITANIUM_MESH.toStack(),
             BLAZESTEEL_MESH.toStack(), CRYOSTEEL_MESH.toStack(), COARSE_MESH.toStack(), FINE_MESH.toStack(), MAGNETIC_MESH.toStack(),
-            SILK_MESH.toStack());
+            SILK_MESH.toStack()));
+        GeneratedMeshes.ITEMS.forEach(mesh -> items.add(mesh.toStack()));
+        return items;
     }
 }

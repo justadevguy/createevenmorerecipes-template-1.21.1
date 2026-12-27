@@ -1,6 +1,6 @@
 {
  "low_tank_alarm": {
-  "hash": "93323e149634",
+  "hash": "375e18abbbe9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_drum.png",
@@ -30,7 +30,7 @@
   ]
  },
  "full_tank_alarm": {
-  "hash": "90fbbec67e35",
+  "hash": "53bd194d95cd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_drum.png",
@@ -60,7 +60,7 @@
   ]
  },
  "yield_monitor": {
-  "hash": "559208a11264",
+  "hash": "4491f475f53a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_drum.png",
@@ -90,7 +90,7 @@
   ]
  },
  "vibration_monitor": {
-  "hash": "19771c594c42",
+  "hash": "c2c212fd8ed6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/vibration_monitor_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/vibration_monitor_drum.png",

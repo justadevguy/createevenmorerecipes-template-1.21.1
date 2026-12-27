@@ -5,6 +5,7 @@ import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
 
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 /**
  * The "Hardware" Ponder tag (its title and description are read by {@code tools/gen_ponder_lang.py}, so keep them as
@@ -40,5 +41,6 @@ public final class HardwarePonderTags {
         var hardware = helper.addToTag(HARDWARE);
         for (String item : HARDWARE_ITEMS)
             hardware.add(KineticPonder.id(item));
+        GeneratedMeshes.ITEMS.forEach(mesh -> hardware.add(mesh.getId()));
     }
 }

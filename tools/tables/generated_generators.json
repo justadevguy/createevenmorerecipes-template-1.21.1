@@ -1,6 +1,6 @@
 {
  "current_turbine": {
-  "hash": "381dca96600c",
+  "hash": "073ac95e6ae7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/generators/current_turbine_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/generators/current_turbine_drum.png",
@@ -41,7 +41,7 @@
   ]
  },
  "tesla_turbine": {
-  "hash": "2c2120a2ce35",
+  "hash": "1504f5da4c3f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/generators/tesla_turbine_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/generators/tesla_turbine_drum.png",

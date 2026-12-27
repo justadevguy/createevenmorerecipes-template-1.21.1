@@ -7,6 +7,8 @@ import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import com.more_recipes.even_more_recipes.workshop.gravel.GeneratedGravels;
+import com.more_recipes.even_more_recipes.workshop.sifter.GeneratedMeshes;
 
 /**
  * The "Workshop" Ponder tag (its title and description are read by {@code tools/gen_ponder_lang.py}, so keep them as
@@ -53,6 +55,8 @@ public final class WorkshopPonderTags {
         var workshop = helper.addToTag(WORKSHOP);
         for (String item : WORKSHOP_ITEMS)
             workshop.add(KineticPonder.id(item));
+        GeneratedMeshes.ITEMS.forEach(mesh -> workshop.add(mesh.getId()));
+        GeneratedGravels.ITEMS.forEach(gravel -> workshop.add(gravel.getId()));
         for (String item : GeneratedMachineScenes.ITEMS)
             workshop.add(KineticPonder.id(item));
 
