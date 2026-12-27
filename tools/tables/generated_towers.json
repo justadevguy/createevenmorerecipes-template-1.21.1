@@ -1,6 +1,6 @@
 {
  "floating_roof_tank": {
-  "hash": "22b83691e321",
+  "hash": "424d337a33fa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_single.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_bottom.png",
@@ -31,7 +31,7 @@
   ]
  },
  "armoured_vault": {
-  "hash": "5813146ee7bf",
+  "hash": "664b45c84d64",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_single.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_bottom.png",
@@ -62,7 +62,7 @@
   ]
  },
  "cistern": {
-  "hash": "92d63d942781",
+  "hash": "d121447b09c5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_side_single.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/cistern_side_bottom.png",
@@ -93,7 +93,7 @@
   ]
  },
  "brine_tank": {
-  "hash": "ce20664615f8",
+  "hash": "28fad17e62f7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_side_single.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/brine_tank_side_bottom.png",
@@ -124,7 +124,7 @@
   ]
  },
  "gas_holder": {
-  "hash": "746a5afdfa0f",
+  "hash": "7de093dce575",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_side_single.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/gas_holder_side_bottom.png",
@@ -155,7 +155,7 @@
   ]
  },
  "composite_tank": {
-  "hash": "398544b34e49",
+  "hash": "992656720e6c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_side_single.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/towers/composite_tank_side_bottom.png",
