@@ -177,7 +177,7 @@ def textures():
     decor.save("refrigerator_top", top)
     decor.save("refrigerator_front", front)
     ITEM_TEX.mkdir(parents=True, exist_ok=True)
-    dirty_plate().save(ITEM_TEX / "dirty_plate.png")
+    save_texture("item/culinary/dirty_plate", dirty_plate())
 
 
 # ---- Models --------------------------------------------------------------------------------------------------------------

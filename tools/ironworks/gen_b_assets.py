@@ -2,8 +2,12 @@
 """Deterministic asset, recipe, and tag generator for Iron Works B (I6-I9, I12-I14)."""
 
 import json
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
+from workshop_common import food_art_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
@@ -67,7 +71,8 @@ def make_item_texture(name: str, rgba: tuple[int, int, int, int]) -> None:
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     draw.ellipse([3, 3, 12, 12], fill=rgba, outline=(30, 30, 34, 255))
-    img.save(tex_dir / f"{name}.png")
+    if not food_art_file(tex_dir / f"{name}.png"):
+        img.save(tex_dir / f"{name}.png")
 
 
 def gen_blocks() -> None:

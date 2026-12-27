@@ -23,7 +23,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
-from workshop_common import create_texture, minecraft_texture, recolour  # noqa: E402
+from workshop_common import create_texture, food_art_file, minecraft_texture, recolour  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
@@ -335,7 +335,8 @@ def main():
     items = make_items()
     for name, img in items.items():
         assert img.size == (16, 16), name
-        img.save(ITEM_TEX / (name + ".png"))
+        if not food_art_file(ITEM_TEX / (name + ".png")):
+            img.save(ITEM_TEX / (name + ".png"))
         write_json(ASSETS / ("models/item/%s.json" % name),
                    {"parent": "minecraft:item/generated", "textures": {"layer0": MOD + ":item/fluid_expansion/" + name}})
     salt_crust()

@@ -3,9 +3,12 @@
 
 import json
 import os
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
-import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
+from workshop_common import food_art_file  # noqa: E402
 
 # Recipes that share a grid get their signature item back when this script exits (tools/recipe_variants.py).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -41,7 +44,8 @@ def make_tex(path: Path, base_rgb, accent_rgb, pattern="solid"):
                 px[x, y] = (*accent_rgb, 255)
             elif pattern == "shingle" and (y % 4 == 3 or (x + (y // 4) * 2) % 4 == 0):
                 px[x, y] = (*accent_rgb, 255)
-    img.save(path)
+    if not food_art_file(path):
+        img.save(path)
 
 def make_item_tex(path: Path, base_rgb, accent_rgb, shape="gem"):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -62,7 +66,8 @@ def make_item_tex(path: Path, base_rgb, accent_rgb, shape="gem"):
         d.rectangle([7, 1, 8, 3], fill=(255, 240, 180, 255))
     else:
         d.ellipse([3, 3, 12, 12], fill=(*base_rgb, 255), outline=(*accent_rgb, 255))
-    img.save(path)
+    if not food_art_file(path):
+        img.save(path)
 
 def append_tag(path: Path, entries):
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"replace": False, "values": []}

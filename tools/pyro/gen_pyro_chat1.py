@@ -22,7 +22,7 @@ from pyro_common import (ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, build
                          processing, recipe, result, write_lang)
 import gen_tanning as tan  # noqa: E402
 import gen_andesite_decor as dec  # noqa: E402
-from workshop_common import box  # noqa: E402
+from workshop_common import food_art_file, box  # noqa: E402
 
 from PIL import Image  # noqa: E402
 
@@ -65,7 +65,8 @@ def canvas():
 def save(path, img):
     out = TEX / (path + ".png")
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
+    if not food_art_file(out):
+        img.save(out)
 
 
 def shade(c, f):
