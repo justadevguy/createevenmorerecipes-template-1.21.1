@@ -72,7 +72,7 @@
       "^alloy_annealer$", "^(magnetic_separator|magnetic_belt_puller|electromagnet_crane|induction_billet_heater|electrical_steel_motor_coil)$", "^(pasteuriser|hygienic_mixer|cip_washer|pickling_bath)$", "^stainless_steel_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|smart_mechanical_pump)$", "^centrifuge$", "^(carbide_furnace|acetylene_generator)$",
       "^(fan|press|mixer|millstone|deployer|cutter|crusher|arm|pump|bellows|crafter|machine|compressed)_extension$",
       "^pressurized_nozzle$",
-      "^compressed_(\\w+_)?steam_engine$",
+      "^compressed_(\\w+_)?steam_engine$", "^compressed_windmill_bearing$",
       "^(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|steam_engine)$",
       "^compressed_(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|steam_engine)$",
       "^steel_canister$",

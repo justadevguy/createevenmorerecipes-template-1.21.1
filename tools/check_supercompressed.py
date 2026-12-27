@@ -48,6 +48,8 @@ NO_CHANGE = {
     "compressed_steam_hammer",
     # The Supercompressed Coke Oven / Blast Furnace controllers sit in the Compressed shell (same bricks, valves, tag): shell parts have no stats to upgrade.
     "compressed_coke_oven_bricks", "compressed_coke_oven_valve",
+    # Bronze-graded only to gate it (rebalance): the Compressed Windmill Bearing has no Supercompressed tier.
+    "compressed_windmill_bearing",
 }
 
 # Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b; every Industry IV

@@ -50,7 +50,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
 
     public static final int RPM = 16;
     /** Stress capacity per RPM (4096 SU at 16 RPM). */
-    public static final double CAPACITY = 256;
+    public static final double CAPACITY = 128;
     /** Stress capacity multiplier on Distilled Water (320 SU per RPM). */
     public static final float DISTILLED_BOOST = 1.25f;
     public static final int WATER_CAPACITY = 2000;
