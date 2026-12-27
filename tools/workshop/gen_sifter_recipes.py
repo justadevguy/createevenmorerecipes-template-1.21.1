@@ -98,6 +98,23 @@ SPECIALTY = {
                  sherds=0.006),
 }
 
+# Table meshes (tools/tables/meshes_table.py): each reads one rung of the ladder and changes it.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tables"))
+from meshes_table import MESHES as TABLE_MESHES  # noqa: E402
+from sift_gravels_table import GRAVELS as TABLE_GRAVELS  # noqa: E402
+
+KEEP = {"all": lambda item, table: True, "no_minerals": lambda item, table: item not in MINERALS,
+        "rare": lambda item, table: table[2] is not None and table[2][0] * table[2][1] <= RARE_EV}
+for _e in TABLE_MESHES:
+    _column, _keep, _metals = MESHES.index(_e["reads"]), _e.get("keep", "all"), _e.get("metals", "all")
+    SPECIALTY[_e["id"][:-len("_mesh")]] = dict(
+        time=_e["time"], access=_column, column=_column, factor=_e.get("organics", 1.0),
+        keep=KEEP[_keep] if isinstance(_keep, str) else (lambda item, table, only=frozenset(_keep): item in only),
+        metals=None if _metals == "all" else tuple(_metals), mult=_e.get("mult", METAL_MULT[_column]),
+        sherds=_e.get("sherds", _e["reads"]))
+    if _e.get("lava"):
+        LAVA_MESHES += (_e["id"][:-len("_mesh")],)
+
 
 def p(*chances):
     """A chance table from the four hand-set meshes (string, netting, iron, bronze): each a chance (count 1) or a
@@ -259,9 +276,15 @@ gravel_group("end_stone_gravel", 140, [("minecraft:chorus_fruit", P_from(15, 22)
                                         ("minecraft:ender_pearl", P_from(1, 1.5))],
              [("iron", 1, 0.03), ("gold", 1, 0.03), ("osmium", 1, 0.04), ("uranium", 1, 0.02)], first=STEEL_UP)
 
+for _e in TABLE_GRAVELS:
+    gravel_group(_e["id"], _e.get("time", 100),
+                 [(item, p_up(*[c / 100 for c in chances])) for item, *chances in _e.get("drops", ())],
+                 [(metal, n, c / 100) for metal, n, c in _e["metals"]], first=MESHES.index(_e.get("mesh", "iron")))
+
 # The sifting gravels in display order (existing eight first), and the ones that can be washed in lava.
 SIFTING_GRAVELS = [g for g in GROUPS if g.endswith("_gravel")]
 LAVA_GROUPS = {"netherrack_gravel", "scoria_gravel", "scorchia_gravel", "basalt_gravel", "blackstone_gravel", "soul_soil"}
+LAVA_GROUPS |= {e["id"] for e in TABLE_GRAVELS if e.get("lava")}
 
 # ---- Organic groups: no metal, so no wet recipes; all six meshes. Percents on string / netting / iron / bronze.
 # Each group's ingredient is an item tag (the tag file lists the blocks) or one plain item.
@@ -432,6 +455,12 @@ def entry(count, chance):
     if chance < 1:
         out["chance"] = chance
     return out
+
+for _spec in SPECIALTY.values():  # "all" metals, and a table mesh's sherds named by rung
+    if "metals" in _spec and _spec["metals"] is None:
+        _spec["metals"] = tuple(ITEM_METALS) + tuple(TAG_METALS)
+    if isinstance(_spec.get("sherds"), str):
+        _spec["sherds"] = SHERD_CHANCE.get(_spec["sherds"])
 
 
 def build(group, mesh, mode):

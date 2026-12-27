@@ -10,6 +10,9 @@ import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import java.util.Map;
+import java.util.stream.Collectors;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * The sifters' moving parts: the sieve (shaft, rim, hub; the Compressed model swaps its textures) and, on top of it, the
@@ -43,10 +46,16 @@ public final class SifterClient {
     /** Must run during client mod construction, before models load. */
     public static void init() {}
 
+    private static final Map<String, PartialModel> TABLE_PARTIALS = GeneratedMeshes.ITEMS.stream().collect(Collectors.toMap(
+        mesh -> mesh.getId().getPath(),
+        mesh -> SpinningPartRenderer.partial("kinetic_sifter/tray_" + mesh.getId().getPath().replace("_mesh", ""))));
+
     /** The tray partial for a fitted mesh, or null when the mesh slot is empty. */
     public static PartialModel trayFor(ItemStack mesh) {
         if (mesh.isEmpty())
             return null;
+        PartialModel table = TABLE_PARTIALS.get(BuiltInRegistries.ITEM.getKey(mesh.getItem()).getPath());
+        if (table != null) return table;
         if (mesh.is(Sifters.STRING_MESH.get())) return TRAY_STRING;
         if (mesh.is(Sifters.NETTING_MESH.get())) return TRAY_NETTING;
         if (mesh.is(Sifters.IRON_MESH.get())) return TRAY_IRON;

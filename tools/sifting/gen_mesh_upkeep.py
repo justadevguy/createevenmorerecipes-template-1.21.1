@@ -16,6 +16,12 @@ from PIL import Image
 MESHES = ["string", "netting", "iron", "bronze", "cast_iron", "steel", "titanium", "blazesteel", "cryosteel",
           "coarse", "fine", "magnetic", "silk"]
 HAND = ["string", "netting", "iron", "coarse", "fine"]
+# Table meshes (tools/tables/meshes_table.py)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tables"))
+from meshes_table import MESHES as TABLE_MESHES  # noqa: E402
+
+MESHES += [e["id"][:-len("_mesh")] for e in TABLE_MESHES]
+HAND += [e["id"][:-len("_mesh")] for e in TABLE_MESHES if e.get("hand")]
 
 
 def crafting(mesh):
@@ -26,7 +32,8 @@ def crafting(mesh):
 def repair_materials():
     source = (g.JAVA / "hardware/HardwareRepairs.java").read_text()
     found = re.findall(r'Map\.entry\(mod\("(\w+_mesh)"\), (mod|ResourceLocation\.withDefaultNamespace)\("(\w+)"\)\)', source)
-    return {name: (item if kind == "mod" else "minecraft:" + item) for name, kind, item in found}
+    return {**{name: (item if kind == "mod" else "minecraft:" + item) for name, kind, item in found},
+            **{e["id"]: e["repair"] for e in TABLE_MESHES}}
 
 
 def frame(mesh):

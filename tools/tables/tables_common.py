@@ -348,7 +348,7 @@ class Owned:
         for path, container, name in every(self.old, "json") - every(self.new_entries, "json"):
             data = json.loads((g.ROOT / path).read_text(encoding="utf-8"))
             if isinstance(data[container], list):
-                data[container] = [n for n in data[container] if n != name]
+                data[container] = [n for n in data[container] if (tuple(n) if isinstance(n, list) else n) != name]
             else:
                 data[container].pop(name, None)
             g.write_json(g.ROOT / path, data)
