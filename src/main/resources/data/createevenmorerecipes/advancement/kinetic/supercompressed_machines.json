@@ -1046,6 +1046,16 @@
         ]
       }
     },
+    "supercompressed_gear_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_gear_bench"
+          }
+        ]
+      }
+    },
     "supercompressed_gelato_freezer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2346,6 +2356,16 @@
         ]
       }
     },
+    "supercompressed_tube_works": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tube_works"
+          }
+        ]
+      }
+    },
     "supercompressed_ultrasonic_flaw_detector": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2582,6 +2602,7 @@
       "supercompressed_furniture_press",
       "supercompressed_gas_compressor",
       "supercompressed_gas_cylinder",
+      "supercompressed_gear_bench",
       "supercompressed_gelato_freezer",
       "supercompressed_geothermal_well",
       "supercompressed_glass_tank_furnace",
@@ -2712,6 +2733,7 @@
       "supercompressed_tortilla_press",
       "supercompressed_tree_planter",
       "supercompressed_tube_mill",
+      "supercompressed_tube_works",
       "supercompressed_ultrasonic_flaw_detector",
       "supercompressed_verneuil_furnace",
       "supercompressed_waffle_iron",

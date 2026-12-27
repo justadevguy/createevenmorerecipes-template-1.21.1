@@ -1,0 +1,18 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:vertical_gearbox"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:cogwheel"
+    },
+    {
+      "id": "create:cogwheel",
+      "chance": 0.3333
+    }
+  ]
+}

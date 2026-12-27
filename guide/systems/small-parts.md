@@ -1,7 +1,7 @@
 # Small Parts
 
-More ways to get Create's basic parts, on machines and recipes that already exist. Plan: `guide/plans/small-parts-plan.md`.
-No new blocks or items in chat 1. Rows are in `tools/tables/recipes_table.py` ("Small Parts chat 1") unless noted.
+More ways to get Create's basic parts, on machines and recipes that already exist. Plan: `guide/plans/archive/small-parts-plan.md`.
+Chat 1 added no blocks or items; chat 2 added the Gear Bench and Tube Works. Rows are in `tools/tables/recipes_table.py` ("Small Parts chat 1") unless noted.
 
 ## Chat 1 routes
 
@@ -30,3 +30,17 @@ There is no iron wire item, so the tube recipes use iron sheets or molten iron (
 - No route makes a part cheaper in metal than the cheapest route before it by more than the 2.5x cap; the molten alloy
   batch is 70 mB (not 60) so a 75% salvage never returns more than went in.
 - Propeller, whisk and brass hand crafting costs are in `tools/fabrication/part_costs.py` (`CRAFT`).
+
+## Chat 2: new machines and other sources
+
+| Source | What | Where |
+|---|---|---|
+| Gear Bench (Andesite Mechanism; Compressed, Supercompressed, Parallel, Routed, Compressed Parallel) | stripped log + iron nugget -> 8 shafts; 4 shafts + 4 planks + nugget -> 12 cogwheels; 4 cogwheels + 4 planks -> 5 large; casing + 3 cogwheels -> gearbox; 2 casings + 4 nuggets -> 2 chain drives; 4 planks + alloy -> 18 piston poles | `machines_table.py` (`gear_bench`, type `gear_benching`) |
+| Tube Works (Precision Mechanism, heated) | electron tubes, 2x iron yield from (rose or polished) quartz and sheets, 2.5x with molten iron | `machines_table.py` (`tube_works`, type `tube_working`) |
+| Salvager | shafts and cogwheels back from 16 Create machines, 75% of the cheapest route's count | `gen_salvage_recipes.py` |
+| Villagers, Wandering Trader, chests | 10 spare parts (not the piston pole, gearbox or chain drive) | `treasure_table.py` `SPARES` |
+| JEI "ways to get it" page | the same 10 parts | `SPARES` `info`, lang `info.other.create.<id>`, `AutoInfoJEI` |
+
+- **Salvage counts follow the cheapest route.** A new recipe that makes one of those machines from fewer shafts or
+  cogwheels needs its count in `gen_salvage_recipes.py` lowered in the same change, or the two make a loop.
+- **`SPARES` works for any existing item** (loot chests, mob drops, trades, JEI page) without registering anything.
