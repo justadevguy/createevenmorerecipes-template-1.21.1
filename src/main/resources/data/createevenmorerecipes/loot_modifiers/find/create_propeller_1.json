@@ -1,0 +1,16 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/village/village_toolsmith"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.15
+    }
+  ],
+  "item": "create:propeller",
+  "max": 1,
+  "replace": false
+}

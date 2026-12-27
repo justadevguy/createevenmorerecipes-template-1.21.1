@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createevenmorerecipes:block/routed_gear_bench/block"
+    }
+  }
+}

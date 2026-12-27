@@ -27,6 +27,11 @@ Example:
 
 Never let a recipe turn a sifted or traded find into metal (guide/rules.md "No infinite metal"). Finds that open like a chest, maps, a museum:
 by hand. Showing them off: storage_table.py ("show") has cases and plinths.
+
+SPARES: loot, trades and a JEI "ways to get it" page for an item that exists already (Create's parts). Nothing is registered.
+  item    "create:shaft"
+  info    how to get it, in a sentence or two; the found and trade places are added to it
+  found, trades   as above ("chest" and "mob" finds are the usual ones; "sift", "dig" and "fish" do not work here)
 """
 
 TREASURE = [
@@ -53,4 +58,38 @@ TREASURE = [
      "found": [("sift", "gravel", 0.008), ("sift", "sand", 0.008), ("sift", "dirt", 0.006)], "info": "Something old under a crust. An Appraisal Bench cleans it."},
     {"id": "map_corner", "rarity": "uncommon", "look": ("tablet", (212, 188, 140), (150, 110, 70)),
      "found": [("sift", "sand", 0.002), ("sift", "red_sand", 0.002), ("chest", "shipwreck_map", 0.4, 2)], "info": "A torn corner of a map. Four make a Treasure Map."},
+]
+
+SPARES = [
+    # ---- Small Parts chat 2 ----
+    {"item": "create:shaft", "info": "Andesite Alloy makes it at the workbench or the Saw, 40 at a time by Mechanical Crafting. A Basin compacts stripped logs and iron nuggets into it, a Gear Bench cuts more, and a Salvager gets it back from machines.",
+     "found": [("chest", "abandoned_mineshaft", 0.35, 8), ("chest", "village/village_toolsmith", 0.4, 6), ("chest", "simple_dungeon", 0.2, 6)],
+     "trades": [("toolsmith", 1, "sells", 8, 1), ("wanderer", 1, "sells", 6, 1)]},
+    {"item": "create:cogwheel", "info": "A shaft and planks make it; Basins, Gear Benches and Mechanical Crafting make it in batches, and a Salvager gets it back from machines.",
+     "found": [("chest", "abandoned_mineshaft", 0.3, 6), ("chest", "village/village_toolsmith", 0.35, 4), ("chest", "simple_dungeon", 0.15, 4)],
+     "trades": [("toolsmith", 2, "sells", 6, 1), ("wanderer", 1, "sells", 4, 1)]},
+    {"item": "create:large_cogwheel", "info": "A shaft and two planks make it, or a cogwheel and planks; Basins, Gear Benches and Mechanical Crafting make it in batches.",
+     "found": [("chest", "abandoned_mineshaft", 0.15, 4), ("chest", "village/village_toolsmith", 0.2, 3)],
+     "trades": [("toolsmith", 3, "sells", 4, 1)]},
+    {"item": "create:electron_tube", "info": "Polished Rose Quartz on an iron sheet makes it. The Glassworks, Vacuum Sealer, Tube Works and Mechanical Crafting make more for the material.",
+     "found": [("chest", "abandoned_mineshaft", 0.08, 2), ("chest", "stronghold_crossing", 0.3, 3), ("chest", "woodland_mansion", 0.2, 3)],
+     "trades": [("cleric", 3, "sells", 1, 3), ("wanderer", 2, "sells", 2, 7)]},
+    {"item": "create:andesite_alloy", "info": "Andesite and iron or zinc nuggets make it, in a crafting grid or a Mixer. Heated mixing also takes diorite, granite, tuff, deepslate, basalt, blackstone or molten metal.",
+     "found": [("chest", "village/village_toolsmith", 0.3, 8), ("chest", "abandoned_mineshaft", 0.25, 8)],
+     "trades": [("mason", 2, "sells", 8, 2)]},
+    {"item": "create:belt_connector", "info": "Dried Kelp makes it, and so do rubber, leather or hemp cloth.",
+     "found": [("chest", "abandoned_mineshaft", 0.15, 3), ("chest", "village/village_toolsmith", 0.2, 2)],
+     "trades": [("leatherworker", 3, "sells", 2, 2)]},
+    {"item": "create:super_glue", "info": "Slime, iron sheet and iron nuggets make it; a Spout fills an iron sheet with hide glue, and a Mixer takes pine pitch.",
+     "found": [("chest", "shipwreck_supply", 0.15, 1)],
+     "trades": [("cartographer", 3, "sells", 1, 4)]},
+    {"item": "create:propeller", "info": "Iron sheets and Andesite Alloy make it; the Stamping Press and the Extruder make more for the metal.",
+     "found": [("chest", "shipwreck_supply", 0.15, 2), ("chest", "village/village_toolsmith", 0.15, 1)],
+     "trades": [("toolsmith", 3, "sells", 1, 3)]},
+    {"item": "create:whisk", "info": "Iron sheets and Andesite Alloy make it; the Extruder makes more for the metal.",
+     "found": [("chest", "village/village_toolsmith", 0.15, 1), ("chest", "simple_dungeon", 0.08, 1)],
+     "trades": [("butcher", 3, "sells", 1, 3)]},
+    {"item": "create:brass_hand", "info": "Brass sheets and Andesite Alloy make it; the Stamping Press and the Extruder make more for the metal.",
+     "found": [("chest", "stronghold_crossing", 0.15, 1), ("chest", "woodland_mansion", 0.15, 1)],
+     "trades": [("toolsmith", 4, "sells", 1, 6)]},
 ]

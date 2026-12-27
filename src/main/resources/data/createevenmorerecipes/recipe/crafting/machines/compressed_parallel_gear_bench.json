@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "SXS",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:compressed_gear_bench"
+    },
+    "S": {
+      "item": "createevenmorerecipes:fortified_steel_sheet_block"
+    },
+    "X": {
+      "item": "createevenmorerecipes:routed_gear_bench"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:compressed_parallel_gear_bench"
+  }
+}

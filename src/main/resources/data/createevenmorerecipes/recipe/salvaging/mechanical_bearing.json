@@ -1,0 +1,15 @@
+{
+  "type": "createevenmorerecipes:salvaging",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "create:mechanical_bearing"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:shaft",
+      "chance": 0.75
+    }
+  ]
+}

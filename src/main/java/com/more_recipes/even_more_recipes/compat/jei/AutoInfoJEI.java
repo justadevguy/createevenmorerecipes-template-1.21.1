@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 final class AutoInfoJEI {
 
     private static final String KEY = "createevenmorerecipes.info.item.";
+    private static final String OTHER = "createevenmorerecipes.info.other.";
 
     private AutoInfoJEI() {}
 
@@ -24,6 +26,13 @@ final class AutoInfoJEI {
             String key = page(item.getId().getPath());
             if (key != null)
                 registration.addItemStackInfo(new ItemStack(item.get()), Component.translatable(key));
+        }
+        // Pages for items of other mods (treasure_table.py SPARES): info.other.<namespace>.<path>
+        for (var item : BuiltInRegistries.ITEM) {
+            var id = BuiltInRegistries.ITEM.getKey(item);
+            String key = OTHER + id.getNamespace() + "." + id.getPath();
+            if (I18n.exists(key))
+                registration.addItemStackInfo(new ItemStack(item), Component.translatable(key));
         }
     }
 

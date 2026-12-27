@@ -92,6 +92,12 @@
     "createevenmorerecipes:cable_anchor",
     "createevenmorerecipes:support_tower",
     "createevenmorerecipes:cable_junction",
-    "createevenmorerecipes:ropeway_mid_station"
+    "createevenmorerecipes:ropeway_mid_station",
+    "createevenmorerecipes:compressed_parallel_gear_bench",
+    "createevenmorerecipes:compressed_parallel_gear_bench_lane",
+    "createevenmorerecipes:parallel_gear_bench",
+    "createevenmorerecipes:parallel_gear_bench_lane",
+    "createevenmorerecipes:routed_gear_bench",
+    "createevenmorerecipes:routed_gear_bench_lane"
   ]
 }
