@@ -266,7 +266,7 @@ def recipes():
             "type": "create:pressing", "ingredients": [ing(src)], "results": [out(dst)]})
     write_json(RECIPES / "smelting/culinary/dinner_plate.json", {
         "type": "minecraft:smelting", "category": "misc", "cookingtime": 200, "experience": 0.1,
-        "ingredient": ing("m:clay_ball"), "result": out("dinner_plate")})
+        "ingredient": ing("unfired_plate"), "result": out("dinner_plate")})
     shaped("proofing_cabinet", ["PGP", "GMG", "PCP"],
            {"P": "#minecraft:planks", "G": "m:glass_pane", "M": "andesite_mechanism", "C": "c:andesite_casing"}, "proofing_cabinet")
     shaped("brick_oven", ["BBB", "BFB", "BMB"], {"B": "m:bricks", "F": "m:furnace", "M": "andesite_mechanism"}, "brick_oven")
@@ -324,9 +324,9 @@ INFO = {
                   "sweet dough all fry.",
     "noodle_press": "Presses Dough into Raw Pasta (with Salt: Raw Ramen), Rice into Raw Rice Noodles, and Wheat Flour into "
                     "Dumpling Wrappers. Cook the noodles in a Pressure Cooker with water, or fry the wrappers.",
-    "plating_station": "Plates a meal from a Dinner Plate (smelt a Clay Ball) and up to four ingredients. Every meal is a Feast "
+    "plating_station": "Plates a meal from a Dinner Plate (smelt an Unfired Plate) and up to four ingredients. Every meal is a Feast "
                        "(10 or more hunger) for the Well Fed bonus; the JEI page shows each recipe.",
-    "dinner_plate": "A plate for the Plating Station. Smelt a Clay Ball in a furnace; every meal uses one up.",
+    "dinner_plate": "A plate for the Plating Station. Craft three Clay Balls in a row for Unfired Plates and smelt those; every meal uses one up.",
     "dishes": "A dish from the kitchen. Foods of 10 hunger or more are a Feast for the Well Fed variety bonus; eat different "
               "dishes in a row to keep it high. Nothing turns a dish back into an ingredient.",
     "dough": "A kitchen ingredient made in the bakery and noodle machines; see the JEI recipe pages of the Proofing Cabinet, "

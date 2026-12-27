@@ -156,4 +156,7 @@ ITEMS = [
     ("composite_tube", ("tube", (34, 36, 44)), [], {"tip": "A light, stiff carbon tube."}),
     ("composite_end_fitting", ("ring", (150, 156, 170)), ("shaped", ["SP", "PS"], {"S": "composite_tube", "P": "#gated/plates/carbon_steel"}, 2),
      {"tip": "Threaded ends that close a wound tank."}),
+    # Kitchen: plates are fired from clay blanks, so a Clay Ball still smelts into a Brick
+    ("unfired_plate", ("disc", (162, 168, 182), (146, 152, 166)), ("shaped", ["CCC"], {"C": "minecraft:clay_ball"}, 3),
+     {"tip": "A soft clay blank. Smelt it into a _Dinner Plate_."}),
 ]

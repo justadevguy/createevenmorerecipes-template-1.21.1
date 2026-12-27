@@ -83,6 +83,7 @@ public final class GeneratedItems {
         add("wet_composite_tube", new Item.Properties());
         add("composite_tube", new Item.Properties());
         add("composite_end_fitting", new Item.Properties());
+        add("unfired_plate", new Item.Properties());
     }
 
     private GeneratedItems() {}
