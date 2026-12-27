@@ -28,6 +28,8 @@ sys.path.insert(0, str(HERE.parent / "fluids"))
 sys.path.insert(0, str(HERE.parent / "cryosteel"))
 from gen_f1_blocks import loot, mix, noise, ramp  # noqa: E402
 from gen_cryosteel import ASSETS, DATA, MOD, REC, ROOT, TEX, fluid, item, m, seq_step, tag, write_json  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "workshop"))
+from workshop_common import food_art_file  # noqa: E402
 from PIL import Image  # noqa: E402
 
 LANG: dict[str, str] = {}
@@ -234,7 +236,8 @@ def assets() -> None:
     for iid, draw in draws.items():
         out = TEX / "deepfreeze" / f"{iid}.png"
         out.parent.mkdir(parents=True, exist_ok=True)
-        draw().save(out)
+        if not food_art_file(out):
+            draw().save(out)
         write_json(ASSETS / "models/item" / f"{iid}.json",
                    {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/deepfreeze/{iid}"}})
     for block, draw, render in (("mirror_glass", mirror_glass, "translucent"), ("insulated_glass", insulated_glass, "translucent"),

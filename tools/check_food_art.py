@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Every culinary item icon is either drawn by the food art table or still waiting for its restyle, and no two look alike.
+"""Every food texture is what the food art kit draws, every culinary icon has a table line, and no two icons look alike.
 
-tools/culinary/food_art_table.py lists the redrawn ids (tools/culinary/gen_food_art.py writes them),
-tools/culinary/food_art_pending.txt the ones not redrawn yet. An icon in neither is unlisted: give new food a table line.
+tools/culinary/food_art_table.py lists the icons and tools/culinary/foodblocks.py the block faces (tools/culinary/gen_food_art.py
+writes both). An unlisted culinary icon is an error: give new food a table line.
 
 Usage (repo root):  python3 tools/check_food_art.py [--only s] [--changed] [--no-warn]
 
@@ -17,7 +17,8 @@ from _check_common import cli
 NAME = "check_food_art"
 PREFIXES = ("food-art",)
 TOOLS = Path(__file__).resolve().parent
-ICONS = TOOLS.parent / "src/main/resources/assets/createevenmorerecipes/textures/item/culinary"
+TEXTURES = TOOLS.parent / "src/main/resources/assets/createevenmorerecipes/textures"
+ICONS = TEXTURES / "item/culinary"
 
 
 def pattern(image):
@@ -34,26 +35,28 @@ def run(ctx):
         return
     sys.path.insert(0, str(TOOLS / "culinary"))
     import foodart
-    from food_art_table import ART
+    import foodblocks
+    from food_art_table import ART, texture_path
 
-    pending = set((TOOLS / "culinary/food_art_pending.txt").read_text().split())
-    icons = {p.stem: p for p in ICONS.glob("*.png")}
-    for name in sorted(set(icons) - set(ART) - pending):
+    for name in sorted({p.stem for p in ICONS.glob("*.png")} - set(ART)):
         ctx.error("food-art", "item/culinary/%s.png is unlisted: add a line to tools/culinary/food_art_table.py" % name)
-    for name in sorted(pending & set(ART)):
-        ctx.error("food-art", "%s is redrawn: remove it from tools/culinary/food_art_pending.txt" % name)
-    for name in sorted(pending - set(icons)):
-        ctx.error("food-art", "%s in food_art_pending.txt has no icon" % name)
+
+    def stale(path, drawn):
+        file = TEXTURES / (path + ".png")
+        if not file.exists():
+            ctx.error("food-art", "%s.png is missing (run tools/culinary/gen_food_art.py, or drop its line)" % path)
+            return
+        with Image.open(file) as on_disk:
+            if on_disk.convert("RGBA").tobytes() != drawn.tobytes():
+                ctx.error("food-art", "%s.png is not what the food art kit draws (run tools/culinary/gen_food_art.py)" % path)
+
+    for path, drawn in foodblocks.textures().items():
+        stale(path, drawn)
 
     looks = {}
     for name, line in ART.items():
-        if name not in icons:
-            ctx.error("food-art", "%s has a table line but no icon (run tools/culinary/gen_food_art.py, or drop the line)" % name)
-            continue
         drawn = foodart.render(*line)
-        with Image.open(icons[name]) as on_disk:
-            if on_disk.convert("RGBA").tobytes() != drawn.tobytes():
-                ctx.error("food-art", "%s.png is not what its table line draws (run tools/culinary/gen_food_art.py)" % name)
+        stale(texture_path(name), drawn)
         key = pattern(drawn)
         if key in looks:
             ctx.error("food-art", "%s and %s are the same picture in other colours: give one its own detail" % (looks[key], name))
