@@ -21,7 +21,7 @@
 - Gulab jamun as built: `172-175`, 0.4 KB
 - Culinary III chat 1 as built (hands-on stations): `184-187`, 0.5 KB
 - Culinary III chat 2 as built (finishers and the restaurant): `194-197`, 0.4 KB
-- Food art kit (restyle chat 1): `205-207`, 0.9 KB
+- Food art kit (restyle chat 1): `205-207`, 1.0 KB
 <!-- /contents -->
 
 ## Chat plan (the saved plan lives in memory `culinary-plan`)
@@ -203,4 +203,4 @@ Plan `guide/plans/archive/culinary-3-plan.md`. Three `MachineKit` stations (`mac
 
 
 ## Food art kit (restyle chat 1)
-`tools/culinary/foodart.py` draws icons in one hand pixelled style: `render(template, materials, extras)` from hand drawn shapes, shared vessels (wooden / dark / china bowls, plates, boards, baskets, pans, trays) and small stamps, with hue shifted ramps and a tinted outline. `food_art_table.py` holds one line per redrawn id (groups soups, meals, breads, pies, handheld: 226), `gen_food_art.py` writes the PNGs, and `workshop_common.save_texture` skips those ids so older generators cannot overwrite them. `food_art_pending.txt` lists the icons not redrawn yet (chats 2 and 3 move them into the table). `tools/check_food_art.py` fails on an unlisted icon, a PNG that differs from its line, or two icons that are only recolours. `tools/food_sheet.py` makes before / after sheets. **New food still gets its old-style art from its own generator: add a table line for it.**
+`tools/culinary/foodart.py` draws icons in one hand pixelled style: `render(template, materials, extras)` from hand drawn shapes, shared vessels (wooden / dark / china bowls, plates, boards, baskets, pans, trays) and small stamps, with hue shifted ramps and a tinted outline. `food_art_table.py` holds one line per redrawn id (chat 1: soups, meals, breads, pies, handheld; chat 2: cakes, pastries, frozen, candy, sweets, drinks, jars; 529 in all), `gen_food_art.py` writes the PNGs, and `workshop_common.save_texture` skips those ids so older generators cannot overwrite them. `food_art_pending.txt` lists the icons not redrawn yet (chat 3 moves them into the table). `tools/check_food_art.py` fails on an unlisted icon, a PNG that differs from its line, or two icons that are only recolours. `tools/food_sheet.py` makes before / after sheets. **New food still gets its old-style art from its own generator: add a table line for it.**
