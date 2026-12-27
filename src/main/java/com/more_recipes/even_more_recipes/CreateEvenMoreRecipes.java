@@ -751,6 +751,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.gear.GearKit.init(modEventBus); // tools/tables/gen_gear.py
         com.more_recipes.even_more_recipes.gear.ArmorSetKit.init(modEventBus); // tools/tables/gen_armor_sets.py
         com.more_recipes.even_more_recipes.hardware.upgrade.GeneratedUpgrades.init(); // tools/tables/gen_upgrades.py
+        com.more_recipes.even_more_recipes.fitting.Fittings.register(); // tools/tables/gen_fittings.py
         com.more_recipes.even_more_recipes.culinary.crops.GeneratedCrops.init(); // tools/tables/gen_crops.py
         com.more_recipes.even_more_recipes.util.GeneratedTreasure.init(); // tools/tables/gen_treasure.py
         com.more_recipes.even_more_recipes.util.TradeKit.init(); // what the crop and treasure tables trade
@@ -764,6 +765,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.fluids.power.FuelPower.init(); // Oil Expansion chat 9
         com.more_recipes.even_more_recipes.fluids.scale.RefineryControl.init(); // Oil Expansion chat 10
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
+        com.more_recipes.even_more_recipes.benchkit.BenchKit.init(); // tools/tables/gen_benches.py
         com.more_recipes.even_more_recipes.devicekit.DeviceKit.init(); // tools/tables/gen_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
         com.more_recipes.even_more_recipes.containerkit.ContainerKit.init(); // tools/tables/gen_containers.py

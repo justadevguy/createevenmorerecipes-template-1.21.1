@@ -1,6 +1,6 @@
 {
  "overflow_plate": {
-  "hash": "59c76c4b8098",
+  "hash": "966b7e0f5e2e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/attachments/overflow_plate_face.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/attachments/overflow_plate_side.png",
@@ -25,7 +25,7 @@
   ]
  },
  "void_plate": {
-  "hash": "7fccb80b3fd9",
+  "hash": "26733b7739c4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/attachments/void_plate_face.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/attachments/void_plate_side.png",
@@ -50,7 +50,7 @@
   ]
  },
  "low_level_plate": {
-  "hash": "7ef13bfdc792",
+  "hash": "8a50cef7a16e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/attachments/low_level_plate_face.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/attachments/low_level_plate_side.png",

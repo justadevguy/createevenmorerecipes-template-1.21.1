@@ -130,6 +130,8 @@ public final class DeviceCycle {
     private State check() {
         if (!ready.getAsBoolean())
             return State.IDLE;
+        if (owner instanceof Device device && device.parts().fittings.missing() != null)
+            return State.PAUSED;
         Level level = owner.getLevel();
         BlockPos pos = owner.getBlockPos();
         if (redstonePauses && level.hasNeighborSignal(pos))
@@ -160,10 +162,12 @@ public final class DeviceCycle {
             progress = 0;
         } else if (state == State.RUNNING) {
             float tier = WorkshopMachines.twinTier(owner.getBlockState().getBlock()).speedFactor();
-            progress += tier * (perRpm > 0 && owner instanceof KineticBlockEntity kinetic ? Math.abs(kinetic.getSpeed()) / perRpm : 1);
+            progress += tier * (owner instanceof Device device ? device.parts().fittings.speedFactor() : 1) * (perRpm > 0 && owner instanceof KineticBlockEntity kinetic ? Math.abs(kinetic.getSpeed()) / perRpm : 1);
             if (progress >= ticks) {
                 progress = 0;
                 done.run();
+                if (owner instanceof Device device)
+                    device.parts().fittings.used(1);
                 sync = true;
             } else {
                 sync |= owner.getLevel().getGameTime() % SYNC_TICKS == 0;

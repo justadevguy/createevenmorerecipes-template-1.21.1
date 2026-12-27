@@ -20,6 +20,12 @@ A line is (id, shape, source, texture, name[, options]):
            {"craft": (pattern, key[, count])}: a crafting recipe instead of stonecutting (`source` is then None)
            {"light": 15}, {"smoke": True} (smokes with air above), {"render": "cutout" | "translucent"} for see-through textures:
            these three for stock shapes and "boxes" only (bars are cutout by themselves)
+           {"blink": 20}: the first texture (a lamp's light) flashes, 20 ticks on and 20 off; {"blink": [4, 4, 4, 30]} on, off, on, off
+           for a double flash. Stock shapes and "boxes"; the block's "light" stays on.
+
+Patterns: any texture may end in "+name" or "+name:#rrggbb" (more than one is fine), with or without "@#...":
+rivets hazard stripes bands band frame grid checker slats tread dots chevron (patterns.py), e.g.
+  "minecraft:block/iron_block@#8a9098+rivets:#c8c8d0"   "minecraft:block/yellow_concrete+hazard:#202020"
 
 Example:
   ("slate_column", "pillar", "minecraft:andesite",
@@ -37,8 +43,10 @@ TOOLS = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOOLS), str(TOOLS / "fluids"), str(TOOLS / "workshop"), str(TOOLS / "tables"),
                 str(TOOLS / "decor")]
 import lang_add  # noqa: E402
+import patterns  # noqa: E402
 import tag_add  # noqa: E402
 import workshop_common as wc  # noqa: E402
+from PIL import Image  # noqa: E402
 from shapes import SHAPES as BOXES  # noqa: E402
 from tables_common import g, one  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
@@ -205,7 +213,7 @@ SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": N
           "wall": "WallBlock::new", "fence": "FenceBlock::new", "bars": "IronBarsBlock::new"}
 PLURAL = {"stairs": "stairs", "slab": "slabs", "wall": "walls", "fence": "fences"}
 SET = (("slab", "Slab"), ("stairs", "Stairs"), ("wall", "Wall"))
-OPTIONS = {"like", "tool", "craft", "light", "smoke", "render", "boxes", "turns"}
+OPTIONS = {"like", "tool", "craft", "light", "smoke", "render", "boxes", "turns", "blink"}
 MANIFEST = Path(__file__).resolve().parent / "manifest.json"
 JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/decor/GeneratedDecor.java"
 
@@ -221,18 +229,36 @@ def tag_file(kind, ns, name):
     return str(ROOT / "src/main/resources/data" / ns / "tags" / kind / (name + ".json"))
 
 
-def texture(spec, bid, suffix, files):
-    """The model's texture id for `spec`, writing the recoloured PNG if it asks for one."""
-    if "@" not in spec:
+def rgb(colour):
+    return tuple(int(colour.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def texture(spec, bid, suffix, files, blink=None):
+    """The model's texture id for `spec` ("ns:block/x[@#colour][+pattern[:#colour]]..."), writing the PNG if it asks for one."""
+    if "@" not in spec and "+" not in spec and blink is None:
         return spec
-    source, colour = spec.split("@")
+    base, *marks = spec.split("+")
+    source, colour = base.split("@") if "@" in base else (base, None)
     ns, path = source.split(":")
-    load = {"minecraft": wc.minecraft_texture, "create": wc.create_texture}[ns]
-    mid = tuple(int(colour.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
-    ramp = [(0.0, tuple(c * 45 // 100 for c in mid)), (0.5, mid), (1.0, tuple(c + (255 - c) * 40 // 100 for c in mid))]
+    load = {"minecraft": wc.minecraft_texture, "create": wc.create_texture,
+            MOD: lambda p: Image.open(ASSETS / "textures/block" / (p + ".png"))}[ns]
+    image = load(path)
+    if colour:
+        mid = rgb(colour)
+        image = wc.recolour(image, [(0.0, tuple(c * 45 // 100 for c in mid)), (0.5, mid), (1.0, tuple(c + (255 - c) * 40 // 100 for c in mid))])
+    for mark in marks:
+        pattern, _, paint = mark.partition(":")
+        if pattern not in patterns.PATTERNS:
+            sys.exit("%s: unknown pattern %r (%s)" % (bid, pattern, " ".join(patterns.PATTERNS)))
+        image = patterns.paint(image, pattern, rgb(paint or "#2a2c30"))
     name = "block/decor/" + bid + suffix
-    wc.save_texture(name, wc.recolour(load(path), ramp))
-    files.append(ASSETS / "textures" / (name + ".png"))
+    png = ASSETS / "textures" / (name + ".png")
+    wc.save_texture(name, patterns.blinking(image) if blink else image)
+    files.append(png)
+    if blink:
+        meta = png.parent / (png.name + ".mcmeta")
+        write_json(meta, patterns.animation(blink))
+        files.append(meta)
     return "%s:%s" % (MOD, name)
 
 
@@ -267,7 +293,7 @@ def lines():
             sys.exit("%s: unknown shape %r" % (bid, shape))
         if shape == "boxes" and (not opts.get("boxes") or opts.get("turns", "none") not in ("none", "facing", "axis")):
             sys.exit('%s: "boxes" needs the options "boxes" and "turns" (tools/decor/shapes.py)' % bid)
-        if set(opts) & {"light", "smoke", "render"} and (shape in SHAPES or shape == "set"):
+        if set(opts) & {"light", "smoke", "render", "blink"} and (shape in SHAPES or shape == "set"):
             sys.exit("%s: light, smoke and render are for stock shapes and boxes" % bid)
         if (source is None) != ("craft" in opts):
             sys.exit('%s: give a stonecutting source, or None and "craft"' % bid)
@@ -293,7 +319,7 @@ def block(bid, shape, source, tex, files, opts):
     item = ref
     if shape not in SHAPES:
         turns, boxes = boxed(shape, opts)
-        used = [texture(t, bid, "" if not n else "_%d" % n, files) for n, t in enumerate(tex.split("|"))]
+        used = [texture(t, bid, "" if not n else "_%d" % n, files, opts.get("blink") if not n else None) for n, t in enumerate(tex.split("|"))]
         more = {"render_type": "minecraft:" + opts["render"]} if "render" in opts else {}
         model("", "block", {"particle": used[0], **{str(n): t for n, t in enumerate(used)}},
               elements=[g.box(a, b, "#%d" % min(n, len(used) - 1)) for a, b, n in boxes], **more)

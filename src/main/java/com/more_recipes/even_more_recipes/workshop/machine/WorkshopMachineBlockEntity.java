@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.fitting.Fittings;
+import com.more_recipes.even_more_recipes.fitting.FittingState;
+import com.more_recipes.even_more_recipes.fitting.Fittable;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import java.util.ArrayList;
@@ -85,7 +88,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * {@link #speedMultiplier}, {@link #onRunsCompleted}.
  */
 public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<SingleRecipeInput, ?>> extends KineticBlockEntity
-    implements CompressedMachine, LubricatedMachine {
+    implements CompressedMachine, LubricatedMachine, Fittable {
 
     /** The speed at which a recipe's {@code processing_time} is its length in ticks. */
     public static final float REFERENCE_RPM = 16;
@@ -93,6 +96,13 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public static final int DEFAULT_TIME = 100;
 
     /** What the machine is doing (goggles, Display Sources). Synced to the client. */
+    public final FittingState fittings = new FittingState(this);
+
+    @Override
+    public FittingState fittings() {
+        return fittings;
+    }
+
     public enum State { IDLE, RUNNING, STALLED, TOO_SLOW, NO_POWER, NEEDS_HEAT, PAUSED }
 
     /** Heat-Hold Tuning Crystal: ticks a lost heat level still counts, from the scan that saw it drop. */
@@ -284,7 +294,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         // Verdant Tuning Crystal (organic machines), yield upgrades and Byproduct Recovery multiply, capped together at x1.5;
         // neither ever touches a recipe with a metal output.
         return Math.min(1.5f, (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
-            * upgrades.yieldFactor() * MachineBuffs.chanceFactor(this));
+            * upgrades.yieldFactor() * fittings.yieldFactor() * MachineBuffs.chanceFactor(this));
     }
 
     /** True if {@code stack} is an ingot, nugget, raw material, dust or plate (Verdant / Byproduct Recovery rule). */
@@ -392,7 +402,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
             case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
-            case PAUSED -> Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
+            case PAUSED -> fittings.missing() != null ? Fittings.needs(fittings.missing()).withStyle(ChatFormatting.RED)
+                : Component.translatable("createevenmorerecipes.workshop.status.paused").withStyle(ChatFormatting.AQUA);
         };
     }
 
@@ -521,7 +532,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             return State.STALLED;
         if (currentRecipe == null)
             return State.IDLE;
-        if (signalPaused)
+        if (signalPaused || fittings.missing() != null)
             return State.PAUSED;
         float speed = workingSpeed();
         if (speed == 0)
@@ -627,7 +638,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             setStalled(false);
             return;
         }
-        if (signalPaused)
+        if (signalPaused || fittings.missing() != null)
             return;
         float speed = workingSpeed();
         if (speed == 0 || speed < effectiveRequiredRpm())
@@ -638,7 +649,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         int time = processingTime(recipe);
         if (progress < time) {
-            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor()
+            progress = Math.min(time, progress + speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor() * fittings.speedFactor()
                 * Lubrications.speedFactor(this));
             // Keep the goggles' percentage roughly current.
             if (level.getGameTime() % 10 == 0)
@@ -652,6 +663,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             progress = 0;
             setStalled(false);
             onRunsCompleted(recipe, runs);
+            fittings.used(runs);
         } else {
             // Output is full: keep the progress and try again next tick.
             setStalled(true);
@@ -827,6 +839,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     @Override
     public void destroy() {
         super.destroy();
+        fittings.drop();
         for (ItemStack upgrade : upgrades.drops())
             net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
                 worldPosition.getZ() + 0.5, upgrade);
@@ -841,6 +854,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         compound.put("Inputs", inputInv.serializeNBT(registries));
         compound.put("Outputs", outputInv.serializeNBT(registries));
         upgrades.write(compound, registries);
+        fittings.write(compound, registries);
         if (inputTank != null)
             compound.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
         if (secondTank != null)
@@ -861,6 +875,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         readInventory(inputInv, compound.getCompound("Inputs"), registries);
         readInventory(outputInv, compound.getCompound("Outputs"), registries);
         upgrades.read(compound, registries);
+        fittings.read(compound, registries);
         if (inputTank != null)
             inputTank.readFromNBT(registries, compound.getCompound("InputTank"));
         if (secondTank != null)
@@ -899,6 +914,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         if (fluidHandler != null)
             containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         upgrades.addGoggleLines(tooltip);
+        fittings.goggles(tooltip);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

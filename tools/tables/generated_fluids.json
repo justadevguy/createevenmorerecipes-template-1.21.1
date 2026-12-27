@@ -1,6 +1,6 @@
 {
  "flocculant": {
-  "hash": "15f28a137775",
+  "hash": "421d34575abf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/flocculant_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/flocculant_bucket.json",
@@ -19,7 +19,7 @@
   ]
  },
  "blended_crude": {
-  "hash": "9d990b334910",
+  "hash": "903d21977c95",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/blended_crude_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/blended_crude_bucket.json"
@@ -45,7 +45,7 @@
   ]
  },
  "heavy_marine_diesel": {
-  "hash": "9e7076ff4ca6",
+  "hash": "2323010b6c3b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/heavy_marine_diesel_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/heavy_marine_diesel_bucket.json",
@@ -88,7 +88,7 @@
   ]
  },
  "high_pressure_water": {
-  "hash": "190225f89929",
+  "hash": "b450c4989060",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/high_pressure_water_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/high_pressure_water_bucket.json"
@@ -106,7 +106,7 @@
   ]
  },
  "abrasive_slurry": {
-  "hash": "3f51d1683d81",
+  "hash": "1e22b35d8518",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/abrasive_slurry_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/abrasive_slurry_bucket.json",
@@ -133,7 +133,7 @@
   ]
  },
  "quench_polymer": {
-  "hash": "aa6687b88c16",
+  "hash": "11f0243a188c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/quench_polymer_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/quench_polymer_bucket.json",

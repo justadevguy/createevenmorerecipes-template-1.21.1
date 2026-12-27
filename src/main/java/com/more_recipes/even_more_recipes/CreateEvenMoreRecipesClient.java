@@ -94,6 +94,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.water.client.WaterPower5Client.init(modEventBus); // Fluid Expansion V chat 3
         com.more_recipes.even_more_recipes.culinary.client.PantryClient.init(modEventBus); // Culinary: Pantry Cabinet screen, Display Case renderer
         com.more_recipes.even_more_recipes.culinary.client.ParlourClient.init(modEventBus); // Dessert Expansion: parlour and shop
+        com.more_recipes.even_more_recipes.benchkit.client.BenchClient.init(modEventBus); // tools/tables/gen_benches.py
         com.more_recipes.even_more_recipes.culinary.client.CulinaryStationClient.init(); // Culinary III: turning spit and skewers
         com.more_recipes.even_more_recipes.culinary2.dining.client.DiningClient.init(modEventBus); // Culinary II: Well Fed HUD, food groups, journal screen
         com.more_recipes.even_more_recipes.network.dispatch.client.DispatchClient.init(modEventBus); // Q14 Dispatch Core

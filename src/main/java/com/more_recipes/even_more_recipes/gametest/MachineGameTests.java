@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.gametest;
 
+import com.more_recipes.even_more_recipes.fitting.GeneratedFittings;
+import com.more_recipes.even_more_recipes.fitting.Fittings;
+import com.more_recipes.even_more_recipes.fitting.Fittable;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.gametest.SmokeGameTests.Problems;
 import com.more_recipes.even_more_recipes.extreme_burner.ExtremeBlazeBurnerBlock;
@@ -90,6 +93,13 @@ public class MachineGameTests {
                 helper.assertTrue(block instanceof EntityBlock entity
                     && entity.newBlockEntity(helper.absolutePos(REL), block.defaultBlockState()) instanceof WorkshopMachineBlockEntity<?>,
                     upgrade.getId() + " is only for " + machine + ", which takes no upgrades");
+            }
+        for (var fitting : GeneratedFittings.ITEMS)
+            for (String machine : fitting.get().machines()) {
+                Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, machine));
+                helper.assertTrue(block instanceof EntityBlock entity
+                    && entity.newBlockEntity(helper.absolutePos(REL), block.defaultBlockState()) instanceof Fittable takes
+                    && takes.fittings() != null, fitting.getId() + " fits " + machine + ", which takes no fittings");
             }
         helper.succeed();
     }
@@ -185,6 +195,7 @@ public class MachineGameTests {
         if (!(level.getBlockEntity(pos) instanceof WorkshopMachineBlockEntity<?> be))
             return "no block entity";
         prepare(be, recipe);
+        Fittings.fitRequired(be.fittings());
         int tools = inputCount(be);
         for (Ingredient ingredient : recipe.getIngredients()) {
             ItemStack stack = ingredient.getItems()[0].copy();
