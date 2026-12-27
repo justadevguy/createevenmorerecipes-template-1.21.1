@@ -21,7 +21,7 @@
 - Gulab jamun as built: `172-175`, 0.4 KB
 - Culinary III chat 1 as built (hands-on stations): `184-187`, 0.5 KB
 - Culinary III chat 2 as built (finishers and the restaurant): `194-197`, 0.4 KB
-- Food art kit (restyle chat 1): `205-207`, 1.0 KB
+- Food art kit (restyle chat 1): `205-207`, 1.2 KB
 <!-- /contents -->
 
 ## Chat plan (the saved plan lives in memory `culinary-plan`)
