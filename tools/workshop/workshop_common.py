@@ -142,17 +142,24 @@ def save_png(path, img, **options):
     img.save(path, **options)
 
 
-def _food_art_ids():
+def food_art_owns(path):
+    """Whether textures/<path>.png is written by tools/culinary/gen_food_art.py (icons of the food art table and the block
+    faces of foodblocks.py), so no other generator may write it."""
     culinary = str(Path(__file__).resolve().parent.parent / "culinary")
     if culinary not in sys.path:
         sys.path.append(culinary)
     from food_art_table import ART
-    return ART
+    if path.startswith("item/culinary/"):
+        return path[len("item/culinary/"):] in ART
+    if path.startswith("item/"):
+        return path in ART
+    import foodblocks
+    return path in foodblocks.paths()
 
 
 def save_texture(path, img):
-    """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing"). A food icon that the food art table
-    lists is left alone: tools/culinary/gen_food_art.py is its one writer."""
-    if path.startswith("item/culinary/") and path[len("item/culinary/"):] in _food_art_ids():
+    """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing"). A food texture that the food art kit
+    draws is left alone: tools/culinary/gen_food_art.py is its one writer."""
+    if food_art_owns(path):
         return
     save_png(TEXTURES / (path + ".png"), img)
