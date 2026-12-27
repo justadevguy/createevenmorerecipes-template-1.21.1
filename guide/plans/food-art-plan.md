@@ -18,7 +18,7 @@ Food art restyle, planned 2026-12-27. Goal: the mod's food looks in the style of
 
 21 features, sequential, each merged into main first; Sonnet medium for all.
 
-1. Chat 1 (Sonnet medium, the new framework): (1) art kit `tools/culinary/foodart.py`: pixel grids with palette slots, ramps with hue shift, shared wooden bowl, plate, jar and bottle bases, outline; (2) one art table (item id -> template, colours, garnish) with its generator, and the old generators skip the ids it owns, so each PNG has one writer; (3) `tools/food_sheet.py` (before/after contact sheets) and a check that fails on identical or unlisted food art; then redraw (4) soups, stews and curries, (5) plated meals and salads, (6) breads and loaves, (7) pies and tarts, (8) sandwiches, burgers, skewers and meats.
+1. Chat 1 (Sonnet medium, the new framework) DONE 2026-12-27: (1) art kit `tools/culinary/foodart.py`: pixel grids with palette slots, ramps with hue shift, shared wooden bowl, plate, jar and bottle bases, outline; (2) one art table (item id -> template, colours, garnish) with its generator, and the old generators skip the ids it owns, so each PNG has one writer; (3) `tools/food_sheet.py` (before/after contact sheets) and a check that fails on identical or unlisted food art; then redraw (4) soups, stews and curries, (5) plated meals and salads, (6) breads and loaves, (7) pies and tarts, (8) sandwiches, burgers, skewers and meats.
 2. Chat 2 (Sonnet medium): (9) cakes and cake slices, (10) pastries, cookies and doughnuts, (11) frozen desserts, (12) candy and chocolate, (13) world sweets, custards and puddings, (14) bottled drinks, mugs and boba, (15) jars, cans and preserves.
 3. Chat 3 (Sonnet medium): (16) ingredients, doughs, batters and spices, (17) produce and seeds, (18) food outside the culinary folder, (19) placed pies and cakes (top, side, cut face, bottom), (20) feasts and other servings blocks, (21) crop, bush and fruit tree stages.
 
@@ -34,4 +34,4 @@ Food art restyle, planned 2026-12-27. Goal: the mod's food looks in the style of
 
 **Why:** today many foods are the same blob, bar or plate with other colours, with single-pixel speckle and grey-white outlines that read poorly at inventory size.
 
-**How to apply:** `/chat food-art`. Chat 1 reads `guide/systems/culinary.md` heads and `tools/culinary/gen_foods.py` first, and takes `food-art-samples.py` as the reference for quality and palette.
+**How to apply:** `/chat food-art`. Chat 1 reads `guide/systems/culinary.md` heads and `tools/culinary/gen_foods.py` first, and used the sample sheet as the reference. As built: `guide/systems/culinary.md` "Food art kit"; chats 2 and 3 move ids from `food_art_pending.txt` into the table.

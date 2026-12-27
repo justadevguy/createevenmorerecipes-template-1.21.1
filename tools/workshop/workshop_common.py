@@ -12,6 +12,7 @@ textures/<path>.png. Ramps shared by the whole update are defined here so every 
 Needs Pillow for textures (models need only the standard library).
 """
 
+import sys
 import functools
 import json
 import zipfile
@@ -141,6 +142,17 @@ def save_png(path, img, **options):
     img.save(path, **options)
 
 
+def _food_art_ids():
+    culinary = str(Path(__file__).resolve().parent.parent / "culinary")
+    if culinary not in sys.path:
+        sys.path.append(culinary)
+    from food_art_table import ART
+    return ART
+
+
 def save_texture(path, img):
-    """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing")."""
+    """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing"). A food icon that the food art table
+    lists is left alone: tools/culinary/gen_food_art.py is its one writer."""
+    if path.startswith("item/culinary/") and path[len("item/culinary/"):] in _food_art_ids():
+        return
     save_png(TEXTURES / (path + ".png"), img)
