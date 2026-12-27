@@ -9,6 +9,13 @@
 - **Gravel supply** (`workshop/gravel/`, generator `tools/sifting/gen_gravel_supply.py`): see "Gravel supply (chat 4)".
 <!-- /tldr -->
 
+## Adding meshes and gravels (tables)
+
+New ones are one entry each in `tools/tables/meshes_table.py` / `sift_gravels_table.py` (format in their docstrings), then `gen_meshes.py` / `gen_sift_gravels.py`. The meshes and gravels described below stay hand-written.
+- A table mesh never adds a ladder column: it `reads` one rung and changes time, by-products, metals and sherds. With all metals its `mult` cannot pass 3.2 (4 nugget cap), so a better top mesh is faster, lasts longer and finds more by-products, or finds only some metals at a higher rate.
+- A table mesh or gravel reuses the Sifter, repair and gravel Ponder scenes. Not written: new mesh behaviour (coatings are the same four upkeep jobs for all), new ladder-only rules (lava is `"lava": True`), the hand-written JEI overview pages `sifter_meshes*`.
+- A gravel's source stone must be free: `check_recipe_conflicts` fails on a stone Create or another gravel already mills or crushes.
+
 ## Meshes (chat 1)
 
 Items in `Sifters` (all `MeshItem`, so Unbreaking, Mending and Trip Anvil repair work), trays in `SifterClient.trayFor`, tray textures and icons from `tools/workshop/gen_sifter.py`, recipes `recipe/crafting/<id>.json` (frame corners + plus-shaped wires).

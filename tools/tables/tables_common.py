@@ -287,6 +287,11 @@ def own_super(owned, uid, metal, textures):
     owned.lang_entries.update({k: known[k] for k in keys if k in known})  # an unchanged run keeps what that generator wrote
 
 
+def frozen(x):
+    """A manifest value as something hashable."""
+    return tuple(map(frozen, x)) if isinstance(x, list) else x
+
+
 class Owned:
     """What each line of a table wrote, kept in a manifest beside it, so a deleted or renamed line takes its files, tag entries
     and lang keys along. Use: new(id, line) per line, then file() / tag() / lang(), then finish()."""
@@ -337,7 +342,7 @@ class Owned:
 
     def finish(self):
         def every(entries, field):
-            return {tuple(x) if isinstance(x, list) else x for e in entries.values() for x in e.get(field, ())}
+            return {frozen(x) for e in entries.values() for x in e.get(field, ())}
         for f in every(self.old, "files") - every(self.new_entries, "files"):
             path = g.ROOT / f
             path.unlink(missing_ok=True)
@@ -348,7 +353,7 @@ class Owned:
         for path, container, name in every(self.old, "json") - every(self.new_entries, "json"):
             data = json.loads((g.ROOT / path).read_text(encoding="utf-8"))
             if isinstance(data[container], list):
-                data[container] = [n for n in data[container] if (tuple(n) if isinstance(n, list) else n) != name]
+                data[container] = [n for n in data[container] if frozen(n) != name]
             else:
                 data[container].pop(name, None)
             g.write_json(g.ROOT / path, data)
