@@ -1,6 +1,6 @@
 {
  "electrical_steel": {
-  "hash": "34e4beb70c52",
+  "hash": "079545c684f5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/electrical_steel_belt_funnel.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/electrical_steel_chute.json",
@@ -189,7 +189,7 @@
   ]
  },
  "weathering_steel": {
-  "hash": "e86a283e591b",
+  "hash": "8cb7544660fa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/weathering_steel_belt_funnel.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/weathering_steel_chute.json",
@@ -378,7 +378,7 @@
   ]
  },
  "armour_steel": {
-  "hash": "d8f732669119",
+  "hash": "57ee38b71a41",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/armour_steel_belt_funnel.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/armour_steel_chute.json",
@@ -567,7 +567,7 @@
   ]
  },
  "white_iron": {
-  "hash": "f3b788c792e2",
+  "hash": "482b996ab04e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/white_iron_belt_funnel.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/white_iron_chute.json",
@@ -756,7 +756,7 @@
   ]
  },
  "silal": {
-  "hash": "0878d2d4fd8b",
+  "hash": "0b98a09f693f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/silal_belt_funnel.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/silal_chute.json",

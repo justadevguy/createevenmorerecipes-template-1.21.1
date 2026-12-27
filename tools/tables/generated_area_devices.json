@@ -1,6 +1,6 @@
 {
  "water_monitor": {
-  "hash": "f55b68fc393a",
+  "hash": "e02095fc03e6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/water_monitor.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_water_monitor.json",
