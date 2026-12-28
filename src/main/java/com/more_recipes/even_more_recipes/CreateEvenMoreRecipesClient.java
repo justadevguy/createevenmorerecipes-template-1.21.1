@@ -236,6 +236,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.traps.client.TrapsClient.registerRenderers(event);
         CentrifugeClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.ruins.client.RuinsClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.mobkit.client.MobKitClient.registerRenderers(event);
         FlotationClient.registerRenderers(event);
         AutoclaveClient.registerRenderers(event);
         // Blaze head, rods and flame when Flywheel is off (BlazeBurnerRendererMixin picks the purple Ultra parts).

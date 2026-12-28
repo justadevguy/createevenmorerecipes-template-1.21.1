@@ -9,6 +9,8 @@ A line is (id, icon, parent, title, description[, options]):
            {"get": [...], "every": True}  to own all of them
            {"place": "block id"}          to place it
            {"effect": "minecraft:..."}    to have the effect
+           {"enter": "structure id" | "#tag" | [ids]}   to set foot in it (a list: in every one)
+           {"kill": "entity id" | "#tag" | [ids]}       to kill one (a list: one of each)
            {"frame": "goal" | "challenge"}, {"xp": 100} experience, {"hidden": True}
            {"background": "minecraft:textures/block/stone.png"}   needed for a root
 

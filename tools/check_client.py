@@ -16,6 +16,8 @@ shader. About 1-2 minutes. Needs a finished build first in a new clone (`python3
                   items whose blockstate, model or texture differs from origin/main) or a regex over ids. After a change that is
                   only in Java (a renderer, a visual) give the ids as a regex. Look at the pictures with Read
     --max N       with --world: at most this many blocks, and as many items (default 48)
+    --mobs REGEX  pictures of our mobs whose id matches, five to a picture (build/shots/scene-NN.png)
+    --structures REGEX  three pictures of each matching structure or trial/<room>: outside, upper half off, cut to head height
     --flywheel-off  with --world: the block pictures a second time with Flywheel off (blocks-flywheel-off-NN.png): the renderers
     --grep REGEX  print matching log lines afterwards (as in check_log.py)
 
@@ -35,6 +37,7 @@ Not seen with --world: running machines, multiblocks, other block states than th
 """
 
 import os
+import json
 import re
 import shutil
 import signal
@@ -107,12 +110,35 @@ def _changed_ids():
     return ({k[12:] for k in hot if k.startswith("blockstates/")}, {k[11:] for k in hot if k.startswith("model:item/")})
 
 
+def _mob_ids():
+    lang = json.loads((ASSETS / "lang/en_us.json").read_text(encoding="utf-8"))
+    skip = ("sapper_charge", "mob_lob")
+    return [k.split(".")[2] for k in lang if k.startswith("entity.%s." % MOD) and k.count(".") == 2 and k.split(".")[2] not in skip]
+
+
+def _structure_ids():
+    data = ROOT / "src/main/resources/data" / MOD
+    return [p.stem for p in (data / "worldgen/structure").glob("*.json")] + \
+        ["trial/" + p.stem for p in (data / "structure/trial").glob("*.nbt")]
+
+
+def _matching(argv, flag, ids):
+    regex = _arg(argv, flag, "")
+    found = sorted(i for i in ids if re.search(regex, i)) if regex else []
+    if regex and not found:
+        raise SystemExit("%s %s matches nothing of: %s" % (flag, regex, ", ".join(sorted(ids))))
+    return found
+
+
 def _write_shot_list(argv):
     """Write the list WorldShots reads; returns (list file, blocks, items)."""
-    what, most = _arg(argv, "--world", "changed"), int(_arg(argv, "--max", 48))
+    mobs, structures = _matching(argv, "--mobs", _mob_ids()), _matching(argv, "--structures", _structure_ids())
+    what, most = _arg(argv, "--world", "none" if mobs or structures else "changed"), int(_arg(argv, "--max", 48))
     all_blocks = {p.stem for p in (ASSETS / "blockstates").glob("*.json")}
     all_items = {p.stem for p in (ASSETS / "models/item").glob("*.json")}
-    if what == "changed":
+    if what == "none":
+        blocks, items = set(), set()
+    elif what == "changed":
         blocks, items = _changed_ids()
         blocks |= items & all_blocks  # a block drawn by its renderer: only its item model names the textures
     else:
@@ -129,8 +155,11 @@ def _write_shot_list(argv):
     shutil.rmtree(ROOT / "run/saves/createevenmorerecipes_shots", ignore_errors=True)  # WorldShots.WORLD, made by the last run
     path = folder / "list.txt"
     path.write_text("".join("block %s:%s\n" % (MOD, b) for b in blocks) + "".join("item %s:%s\n" % (MOD, i) for i in items)
+                    + "".join("mob %s:%s\n" % (MOD, m) for m in mobs) + "".join("structure %s:%s\n" % (MOD, s) for s in structures)
                     + ("flywheel_off\n" if "--flywheel-off" in argv else ""))
-    return path, blocks, items
+    scenes = ["mobs %s (left to right)" % ", ".join(mobs[i:i + 5]) for i in range(0, len(mobs), 5)]
+    scenes += ["%s: %s" % (s, view) for s in structures for view in ("outside", "upper half off", "cut to head height")]
+    return path, blocks, items, scenes
 
 
 def _report_shots(ctx, lines, blocks, items):
@@ -158,15 +187,16 @@ def _report_shots(ctx, lines, blocks, items):
 
 def run(ctx):
     argv = sys.argv[1:]
-    world = "--world" in argv
+    world = bool({"--world", "--mobs", "--structures"} & set(argv))
+    scenes = []
     timeout = int(_arg(argv, "--timeout", 600 if world else 400))
     shots = blocks = items = None
     if world:
-        shots, blocks, items = _write_shot_list(argv)
-        if not blocks and not items and _arg(argv, "--world", "changed") == "changed":
+        shots, blocks, items, scenes = _write_shot_list(argv)
+        if not blocks and not items and not scenes and _arg(argv, "--world", "changed") == "changed":
             print("no block or item looks different from origin/main: only loading the client (Java changed? --world REGEX)")
             world = False
-        elif not blocks and not items:
+        elif not blocks and not items and not scenes:
             ctx.error("client-shots", "--world %s matches no block or item" % _arg(argv, "--world", "changed"))
             return
     shot = Path(_arg(argv, "--shot", ROOT / "build" / "client.png"))
@@ -225,6 +255,12 @@ def run(ctx):
         ctx.error("client-timeout", "not loaded after %ds; last lines: %s" % (timeout, " | ".join(lines[-3:])[:400]))
     if world:
         _report_shots(ctx, lines, blocks, items)
+        text = "\n".join(lines)
+        for failed in re.findall(r"SHOTS (?:structure-fail|unknown mob) (\S+)", text):
+            ctx.error("client-shots", "%s could not be placed for its picture" % failed)
+        for n, what_is in enumerate(scenes):
+            shot_file = ROOT / "build/shots" / ("scene-%02d.png" % (n + 1))
+            print("%s%s: %s" % (rel(shot_file), "" if shot_file.exists() else " MISSING", what_is))
     import check_log
     check_log.run(ctx)
 

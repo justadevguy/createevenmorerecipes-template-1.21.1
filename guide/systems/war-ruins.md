@@ -3,6 +3,14 @@
 Custom enemies, five combat structures with trial spawners, rewards and the Warforged set. Plan: `guide/plans/archive/war-ruins-plan.md`. Java:
 `ruins/` (`Ruins` registers everything); entity textures, loot, entity type tags and text: `tools/ruins/gen_ruins.py`.
 
+## Templates for later content
+- **Enemies:** `tools/tables/enemies_table.py` (one entry each; `mobkit/`: `MobKit` registers, `MobPowers` runs the "does" list from events, `MobBases` the vanilla bases). The six enemies below are older, hand-written classes. A new power is `MobPowers.CUSTOM` or one more `case` there.
+- **Rooms:** `tools/tables/rooms.py` (the Builder's `room`, `corridor`, `arena`, `tower`, `yard`, furnishings).
+- **Trial chamber rooms:** `TRIAL_ROOMS` in `structures_table.py`; `ruins/TrialRooms` adds them to the vanilla pools when a server starts (no vanilla file replaced), so only new chambers get them. A piece in pool `hallway` needs `b.entrance(room)`.
+- **Weapons and tools:** `tools/tables/weapons_table.py` (`weaponkit/`).
+- **Advancements:** `{"enter": structure}` / `{"kill": entity}` in `advancements_table.py`.
+- **Pictures:** `python3 tools/check_client.py --mobs REGEX --structures REGEX` (rooms are `trial/<id>`).
+
 ## Enemies
 
 Six mobs, each extending its vanilla class, so AI, sounds and animations carry over. Spawn eggs only; no natural spawning.
@@ -21,7 +29,7 @@ None carries a TaCZ gun. All implement `RuinEnemy`: they cannot damage each othe
 
 `ruins/client/RuinsClient`: vanilla renderers with `textures/entity/ruins/`. `TowerShieldLayer` draws the Bulwark's shield
 (64x32 texture, box 14x22x2). The Squall Trooper keeps vanilla's wind and eye layers. `check_client --world` pictures
-blocks only, so entities need a temporary spawn in `WorldShots.place`.
+and `--mobs REGEX` pictures mobs (`gametest/StructureShots`).
 
 ## Ruins
 

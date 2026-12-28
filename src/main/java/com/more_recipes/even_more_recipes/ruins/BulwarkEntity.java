@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
  * A vindicator behind a tower shield: hits from the front bounce off. It turns slowly, so it can be flanked; it also opens its
  * guard for a moment after each swing, and an axe knocks the shield down for 5 seconds.
  */
-public class BulwarkEntity extends Vindicator implements RuinEnemy {
+public class BulwarkEntity extends Vindicator implements RuinEnemy, ShieldBearer {
     private static final EntityDataAccessor<Boolean> SHIELD_DOWN =
         SynchedEntityData.defineId(BulwarkEntity.class, EntityDataSerializers.BOOLEAN);
     private static final float TURN_PER_TICK = 5.0F;

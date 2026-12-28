@@ -144,6 +144,8 @@ Parallel and Routed machines, speeds, stress, chances and running several recipe
 
 ## Client load check (`check_client.py`)
 
+Mobs and structures: `--mobs REGEX` (five to a picture) and `--structures REGEX` (configured structures and `trial/<room>`: outside, upper half off, cut to head height), saved as `build/shots/scene-NN.png`.
+
 `python3 tools/check_client.py [--sable]` starts the real client on a virtual screen (Xvfb, software OpenGL; Linux, made for cloud
 sessions), waits for the title screen, saves `build/client.png`, stops the game and greps the log with `check_log`. It catches what a
 server never loads: client setup and client mixins, blockstates, models, atlases, shaders. 1-2 minutes. Not part of `check_all.py`.

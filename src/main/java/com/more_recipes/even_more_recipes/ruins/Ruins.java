@@ -98,6 +98,7 @@ public final class Ruins {
         modEventBus.addListener(Ruins::attributes);
         NeoForge.EVENT_BUS.addListener(Ruins::friendlyFire);
         NeoForge.EVENT_BUS.addListener(Ruins::effects);
+        NeoForge.EVENT_BUS.addListener(TrialRooms::onServerAboutToStart);
         NeoForge.EVENT_BUS.addListener(MireStalkerEntity::onArrowImpact);
     }
 
