@@ -14,6 +14,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
+import com.more_recipes.even_more_recipes.tacz.gadgets.Gadgets;
+import com.more_recipes.even_more_recipes.tacz.guns.GeneratedGunMods;
+import com.tacz.guns.api.item.IGun;
+import net.minecraft.world.item.ItemStack;
 
 /** What a special round does to the mob it hits (numbers in tools/tables/special_ammo_table.py). */
 public final class RoundEffects {
@@ -32,9 +36,22 @@ public final class RoundEffects {
             ? GeneratedGuns.ON_HIT.get(gun.getPath()) : null;
         if (ownHit != null)
             apply(event, ownHit, target, attacker);
+        if (attacker != null && heldGun(attacker.getMainHandItem(), gun)) {
+            for (String attachment : Gadgets.attachments(attacker.getMainHandItem())) {
+                GeneratedRounds.Round muzzle = GeneratedGunMods.ON_HIT.get(attachment);
+                if (muzzle != null)
+                    apply(event, muzzle, target, attacker);
+            }
+        }
     }
 
     /** What one round, or one hit of a gun with an effect of its own, does. */
+    /** True while the shooter still holds the gun that fired the bullet. */
+    private static boolean heldGun(ItemStack held, ResourceLocation gun) {
+        IGun iGun = IGun.getIGunOrNull(held);
+        return iGun != null && gun.equals(iGun.getGunId(held));
+    }
+
     private static void apply(EntityHurtByGunEvent.Pre event, GeneratedRounds.Round round, LivingEntity target,
                               @Nullable LivingEntity attacker) {
         boolean soft = round.unarmored() > 0 && target.getArmorValue() < 5;

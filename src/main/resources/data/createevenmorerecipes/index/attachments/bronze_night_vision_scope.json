@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_night_vision_scope.name",
+  "display": "createevenmorerecipes:bronze_night_vision_scope_display",
+  "data": "createevenmorerecipes:bronze_night_vision_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_night_vision_scope.desc",
+  "type": "scope",
+  "sort": 232
+}

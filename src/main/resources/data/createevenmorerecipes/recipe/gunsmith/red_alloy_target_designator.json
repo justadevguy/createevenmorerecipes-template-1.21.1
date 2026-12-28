@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/red_alloy"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/wires/red_alloy"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:glowstone_dust"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "laser",
+    "id": "createevenmorerecipes:red_alloy_target_designator"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/titanium_thermal_scope",
+  "model": "tacz:attachment/scope_reap_ir_geo",
+  "texture": "createevenmorerecipes:attachment/uv/titanium_thermal_scope",
+  "lod": {
+    "model": "tacz:attachment/lod/scope_reap_ir",
+    "texture": "tacz:attachment/lod/scope_reap_ir"
+  },
+  "zoom": [
+    2.5,
+    4
+  ],
+  "idle_scope_height_adjust": 0.5,
+  "scope": true,
+  "fov": 30,
+  "scope_lens": {
+    "distortion": 0,
+    "aberration": 0.007,
+    "edge_width": 0.35,
+    "vignette_strength": 1.0,
+    "vignette_width": 0.35,
+    "tint": "#70AEE8",
+    "tint_strength": 0.2,
+    "vision_mode": "THERMAL_WHITE_HOT",
+    "vision_gain": 3.0,
+    "vision_noise": 0.05
+  },
+  "sounds": {
+    "install": "tacz:attachments/scope_general_b",
+    "uninstall": "tacz:attachments/scope_general_b"
+  }
+}

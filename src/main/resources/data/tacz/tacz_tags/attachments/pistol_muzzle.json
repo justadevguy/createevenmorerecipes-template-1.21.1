@@ -6,5 +6,7 @@
   "createevenmorerecipes:hardened_suppressor",
   "createevenmorerecipes:titanium_monocore_suppressor",
   "createevenmorerecipes:cryosteel_whisper_suppressor",
-  "createevenmorerecipes:bronze_pistol_compensator"
+  "createevenmorerecipes:bronze_pistol_compensator",
+  "createevenmorerecipes:cryosteel_frost_muzzle",
+  "createevenmorerecipes:red_alloy_shock_muzzle"
 ]
