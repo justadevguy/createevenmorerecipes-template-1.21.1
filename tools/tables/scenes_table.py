@@ -249,4 +249,15 @@ SCENES = [
                ("show", (3, 1, 3)), ("text", (3, 1, 3), "A Centrifuge concentrates it, one level per spin. Essence skips levels in the Mixer.", "green"),
                ("show", (5, 1, 3)), ("show", (5, 3, 3)),
                ("text", (5, 3, 3), "A Spout fills Glass Bottles. Stronger extract gives a stronger Ominous Bottle.", "output")]},
+    # TaCZ attachments chat 3
+    {"id": "attachment_rack_keeping", "title": "Keeping attachments in an Attachment Rack", "for": ["attachment_rack"],
+     "build": {(2, 1, 2): ("attachment_rack", {"facing": "north"})},
+     "steps": [("show", (2, 1, 2)), ("wait", 10),
+               ("text", (2, 1, 2), "The Attachment Rack holds eighteen gun attachments and shows the first nine.", "green"),
+               ("text", (2, 1, 2), "Open it like a chest. Funnels, belts and arms fill and empty it.")]},
+    {"id": "attachment_rack_fitting", "title": "Fitting attachments with a Deployer", "for": ["attachment_rack"],
+     "build": {(2, 1, 2): "create:depot", (2, 3, 2): ("create:deployer", {"facing": "down", "axis_along_first": False})},
+     "steps": [("show", (2, 1, 2)), ("wait", 5), ("show", (2, 3, 2), "down"), ("wait", 10),
+               ("text", (2, 3, 2), "A Deployer holding an attachment fits it to a gun on a belt or depot below."),
+               ("text", (2, 1, 2), "The gun must take that attachment, and its slot must be empty.", "red")]},
 ]

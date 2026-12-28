@@ -56,4 +56,7 @@ STORAGE = [
      "only": "tacz:ammo", "tool": "axe", "code": ("tacz.ammobox", "AmmoCrateBlock", "AmmoCrateBlockEntity"),
      "craft": (["PPP", "IBI", "PPP"], {"P": "#minecraft:planks", "I": "create:iron_sheet", "B": "create:brass_casing"}),
      "info": "Holds TaCZ ammo, feeds Deployers next to it and fills an Ammo Box clicked on it."},
+    {"id": "attachment_rack", "slots": 18, "window": True, "limit": 1, "shape": "shelf", "shows": (3, 3), "look": ((96, 100, 108), (200, 160, 60)),
+     "only": "tacz:attachment", "craft": (["SBS", "S S", "SBS"], {"S": "create:iron_sheet", "B": "create:andesite_alloy"}),
+     "info": "Keeps eighteen gun attachments on show. A Deployer holding one fits it to a gun on a belt or depot."},
 ]

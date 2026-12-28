@@ -152,6 +152,32 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:overseers_stock\"}"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:sentinel_laser\"}"
+              }
+            }
+          ]
         }
       ]
     },

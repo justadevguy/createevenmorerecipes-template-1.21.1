@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cryosteel_8x_scope.name",
+  "display": "createevenmorerecipes:cryosteel_8x_scope_display",
+  "data": "createevenmorerecipes:cryosteel_8x_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.cryosteel_8x_scope.desc",
+  "type": "scope",
+  "sort": 246
+}

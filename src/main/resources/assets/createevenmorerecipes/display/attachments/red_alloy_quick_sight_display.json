@@ -1,0 +1,19 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/red_alloy_quick_sight",
+  "model": "tacz:attachment/sight_552_geo",
+  "texture": "createevenmorerecipes:attachment/uv/red_alloy_quick_sight",
+  "lod": {
+    "model": "tacz:attachment/lod/sight_552",
+    "texture": "tacz:attachment/lod/sight_552"
+  },
+  "zoom": [
+    1.5
+  ],
+  "scope": false,
+  "sight": true,
+  "fov": 35.0,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_c",
+    "uninstall": "tacz:attachments/scope_general_c"
+  }
+}

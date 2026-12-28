@@ -19,7 +19,11 @@ public final class GeneratedGunMods {
         Map.entry("designators", List.of("bronze_rangefinder", "red_alloy_target_designator")),
         Map.entry("optics", List.of("titanium_thermal_scope", "bronze_night_vision_scope")),
         Map.entry("salvage", List.of("red_alloy_magnet_grip", "bronze_brass_catcher")),
-        Map.entry("hit_muzzles", List.of("cryosteel_frost_muzzle", "red_alloy_shock_muzzle")));
+        Map.entry("hit_muzzles", List.of("cryosteel_frost_muzzle", "red_alloy_shock_muzzle")),
+        Map.entry("dot_sights", List.of("bronze_dot_sight", "steel_holo_sight", "red_alloy_quick_sight", "titanium_micro_dot")),
+        Map.entry("scopes", List.of("bronze_2x_scope", "titanium_2x_scope", "steel_4x_scope", "blazesteel_4x_scope", "hardened_steel_8x_scope", "cryosteel_8x_scope")),
+        Map.entry("lasers", List.of("bronze_green_laser", "red_alloy_red_laser", "steel_blue_laser", "titanium_violet_laser")),
+        Map.entry("finds", List.of("legion_marksman_scope", "warlord_reflex_sight", "sentinel_laser", "dreadnought_compensator", "overseers_stock")));
     /** Behaviour of a held gun's attachment, by attachment id. */
     public static final Map<String, String> GADGETS = Map.ofEntries(
         Map.entry("bronze_rangefinder", "rangefinder"),

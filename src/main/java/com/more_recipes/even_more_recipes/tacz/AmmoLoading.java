@@ -7,6 +7,7 @@ import com.simibubi.create.content.kinetics.deployer.DeployerRecipeSearchEvent;
 import com.tacz.guns.api.DefaultAssets;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.IAmmo;
+import com.tacz.guns.api.item.IAttachment;
 import com.tacz.guns.api.item.IAmmoBox;
 import com.more_recipes.even_more_recipes.tacz.ammobox.AmmoBoxItem;
 import com.tacz.guns.api.item.IGun;
@@ -14,10 +15,11 @@ import com.tacz.guns.config.sync.SyncConfig;
 import com.tacz.guns.util.AttachmentDataUtils;
 
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * Putting TaCZ ammo into guns and Ammo Boxes without a player: used by Deployers (on belts and Depots) and by
- * Deployers that fire guns (refilling the magazine from the ammo they keep).
+ * Deployers that fire guns (refilling the magazine from the ammo they keep). A held attachment is fitted to a gun.
  */
 public final class AmmoLoading {
 
@@ -27,7 +29,11 @@ public final class AmmoLoading {
      * Returns the number of rounds moved.
      */
     public static int load(ItemStack target, ItemStack ammo, boolean simulate) {
-        if (target.isEmpty() || ammo.isEmpty() || IAmmo.getIAmmoOrNull(ammo) == null)
+        if (target.isEmpty() || ammo.isEmpty())
+            return 0;
+        if (IAttachment.getIAttachmentOrNull(ammo) != null)
+            return fit(target, ammo, simulate);
+        if (IAmmo.getIAmmoOrNull(ammo) == null)
             return 0;
         IGun gun = IGun.getIGunOrNull(target);
         if (gun != null)
@@ -35,6 +41,25 @@ public final class AmmoLoading {
         if (target.getItem() instanceof IAmmoBox box)
             return fillBox(box, target, ammo, simulate);
         return 0;
+    }
+
+    /** Fits one attachment to a gun that takes it and has that slot free. Nothing is ever swapped out or lost. */
+    private static int fit(ItemStack gunStack, ItemStack attachment, boolean simulate) {
+        IGun gun = IGun.getIGunOrNull(gunStack);
+        var server = ServerLifecycleHooks.getCurrentServer();
+        if (gun == null || server == null || gun.hasAttachmentLock(gunStack) || !gun.allowAttachment(gunStack, attachment)
+                || !gun.allowAttachmentType(gunStack, IAttachment.getIAttachmentOrNull(attachment).getType(attachment)))
+            return 0;
+        var registries = server.registryAccess();
+        var type = IAttachment.getIAttachmentOrNull(attachment).getType(attachment);
+        if (!gun.getAttachment(registries, gunStack, type).isEmpty()
+                || !DefaultAssets.isEmptyAttachmentId(gun.getBuiltInAttachmentId(gunStack, type)))
+            return 0;
+        if (!simulate) {
+            gun.installAttachment(registries, gunStack, attachment.copyWithCount(1));
+            attachment.shrink(1);
+        }
+        return 1;
     }
 
     private static int loadGun(IGun gun, ItemStack gunStack, ItemStack ammo, boolean simulate) {

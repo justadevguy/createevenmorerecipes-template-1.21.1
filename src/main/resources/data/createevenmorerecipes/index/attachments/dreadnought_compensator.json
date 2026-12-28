@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.dreadnought_compensator.name",
+  "display": "createevenmorerecipes:dreadnought_compensator_display",
+  "data": "createevenmorerecipes:dreadnought_compensator_data",
+  "tooltip": "createevenmorerecipes.attachment.dreadnought_compensator.desc",
+  "type": "muzzle",
+  "sort": 254
+}

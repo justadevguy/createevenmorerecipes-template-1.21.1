@@ -360,6 +360,7 @@ public final class GeneratedMachineScenes {
         "omen_focus",
         "tempered_omen_focus",
         "omen_essence",
+        "attachment_rack",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -687,6 +688,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("ammo_crate_feeding", GeneratedMachineScenes::ammoCrateFeeding, tag);
         helper.forComponents(id("gloomroot"), id("gloom_pulp"), id("omen_focus"), id("tempered_omen_focus"), id("omen_essence"))
             .addStoryBoard("omen_line", GeneratedMachineScenes::omenLine, tag);
+        helper.forComponents(id("attachment_rack"))
+            .addStoryBoard("attachment_rack_keeping", GeneratedMachineScenes::attachmentRackKeeping, tag);
+        helper.forComponents(id("attachment_rack"))
+            .addStoryBoard("attachment_rack_fitting", GeneratedMachineScenes::attachmentRackFitting, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -8562,6 +8567,59 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(5, 3, 3)))
             .text("A Spout fills Glass Bottles. Stronger extract gives a stronger Ominous Bottle.");
         scene.idle(92);
+        scene.markAsFinished();
+    }
+
+    public static void attachmentRackKeeping(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("attachment_rack_keeping", "Keeping attachments in an Attachment Rack");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Attachment Rack holds eighteen gun attachments and shows the first nine.");
+        scene.idle(90);
+        scene.overlay().showText(71)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Open it like a chest. Funnels, belts and arms fill and empty it.");
+        scene.idle(81);
+        scene.markAsFinished();
+    }
+
+    public static void attachmentRackFitting(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("attachment_rack_fitting", "Fitting attachments with a Deployer");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(2, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("A Deployer holding an attachment fits it to a gun on a belt or depot below.");
+        scene.idle(90);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The gun must take that attachment, and its slot must be empty.");
+        scene.idle(79);
         scene.markAsFinished();
     }
 

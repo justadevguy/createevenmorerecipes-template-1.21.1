@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:spyglass"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:tinted_glass"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "scope",
+    "id": "createevenmorerecipes:steel_4x_scope"
+  }
+}

@@ -121,6 +121,19 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:warlord_reflex_sight\"}"
+              }
+            }
+          ]
         }
       ]
     },
