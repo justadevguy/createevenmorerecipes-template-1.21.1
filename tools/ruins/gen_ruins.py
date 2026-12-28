@@ -282,6 +282,7 @@ g.lang({
     "%s.war_drum.silent" % M: "This drum calls nobody", "%s.war_drum.fighting" % M: "The fight is already on",
     "%s.war_drum.peaceful" % M: "Nothing answers on Peaceful", "%s.war_drum.resting" % M: "The arena rests for another %s min",
     "%s.war_drum.wave" % M: "Wave %s of %s",
+    **g.tooltip("block.%s.war_drum" % M, "Strike it in the Proving Grounds to fight its waves."),
     **g.info("war_drum", "Strike the drum of a Proving Grounds to fight its waves. Clear them all for the prize; it rests for "
              "30 minutes after. Leave the arena for half a minute and the fight is off."),
     **g.info("warforged_plate", "Old war plate from the vaults and arenas of the ruins. Makes Warforged armor and the Warforged Cleaver."),

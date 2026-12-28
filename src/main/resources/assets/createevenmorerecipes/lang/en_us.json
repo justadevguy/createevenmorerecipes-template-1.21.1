@@ -29019,6 +29019,7 @@
   "createevenmorerecipes.info.item.foundry_trophy": "A keepsake from a Ruined Foundry: found in its war chest, or won from its drum. It cannot be crafted.",
   "createevenmorerecipes.info.item.proving_trophy": "A keepsake from the Proving Grounds: found in its war chest, or won from its drum. It cannot be crafted.",
   "createevenmorerecipes.info.item.citadel_trophy": "A keepsake from a Siege Citadel: found in its war chest, or won from its drum. It cannot be crafted.",
+  "block.createevenmorerecipes.war_drum.tooltip.summary": "Strike it in the Proving Grounds to fight its waves.",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",
