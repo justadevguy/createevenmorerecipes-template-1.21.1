@@ -9,9 +9,9 @@ An entry is a dict:
   slot    "rotor"          any word; a machine holds one part of each slot
   fits    ["kinetic_sifter", "water_monitor"]   the machines it goes into (their Compressed versions too)
   look    (shape, base RGB, accent RGB); shapes of items_table.py
-  craft   (pattern, key[, count]). Keep the gates: guide/rules.md
   info    what it is, in a sentence. Its numbers are added to the tooltip and JEI page
 Optional:
+  craft   (pattern, key[, count]). Keep the gates: guide/rules.md. Without one it is loot only
   uses    512              finished runs before it breaks (one run of a machine is one use); without it, it never wears out
   speed   1.25             the machine works 25% faster
   yield   1.2              by-products are 20% likelier (Workshop machines; never on a recipe that gives metal)
@@ -25,4 +25,10 @@ Example:
 By hand: an effect that is not one of these numbers.
 """
 
-FITTINGS = []
+FITTINGS = [
+    # Dread trials: loot only (the purple vault and the Dread Guardian)
+    {"id": "dread_rotor", "slot": "rotor", "fits": ["kinetic_sifter", "rotary_screen", "shaker_table", "drop_press"], "uses": 2048, "speed": 1.6,
+     "look": ("gear", (120, 72, 168), (232, 190, 255)), "info": "A rotor out of the Dread Sanctum, light and very fast."},
+    {"id": "dread_catalyst", "slot": "catalyst", "fits": ["kinetic_sifter", "rotary_screen", "shaker_table"], "uses": 1024, "yield": 1.25,
+     "look": ("powder", (140, 80, 200), (232, 190, 255)), "info": "A purple crystal charge that shakes more by-products loose."},
+]

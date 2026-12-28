@@ -260,6 +260,8 @@
     "createevenmorerecipes:riveted_steel_plate_stairs",
     "createevenmorerecipes:pressure_hull_stairs",
     "createevenmorerecipes:checkered_diner_tile_stairs",
-    "createevenmorerecipes:carbon_weave_panel_stairs"
+    "createevenmorerecipes:carbon_weave_panel_stairs",
+    "createevenmorerecipes:dreadstone_stairs",
+    "createevenmorerecipes:dread_bricks_stairs"
   ]
 }

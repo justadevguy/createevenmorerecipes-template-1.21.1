@@ -2107,5 +2107,165 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbon_tube_railing.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/carbon_tube_railing.json"
     ]
+  },
+  "dreadstone": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dreadstone.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dreadstone.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dreadstone.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dreadstone.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/dreadstone.json"
+    ]
+  },
+  "dreadstone_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dreadstone_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dreadstone_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dreadstone_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dreadstone_slab.json"
+    ]
+  },
+  "dreadstone_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dreadstone_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dreadstone_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dreadstone_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dreadstone_stairs.json"
+    ]
+  },
+  "dreadstone_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dreadstone_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dreadstone_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dreadstone_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dreadstone_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dreadstone_wall.json"
+    ]
+  },
+  "dread_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dread_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_bricks.json"
+    ]
+  },
+  "dread_bricks_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_bricks_slab.json"
+    ]
+  },
+  "dread_bricks_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_bricks_stairs.json"
+    ]
+  },
+  "dread_bricks_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_bricks_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_bricks_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_bricks_wall.json"
+    ]
+  },
+  "chiseled_dreadstone": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/chiseled_dreadstone.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/chiseled_dreadstone.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/chiseled_dreadstone.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chiseled_dreadstone.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/chiseled_dreadstone.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/chiseled_dreadstone.json"
+    ]
+  },
+  "dread_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dread_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dread_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_pillar.json"
+    ]
+  },
+  "dread_lantern": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dread_lantern.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dread_lantern_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_lantern.json"
+    ]
+  },
+  "dread_grate": {
+    "shape": "bars",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dread_grate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_grate_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_grate_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_grate_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_grate_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_grate_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dread_grate_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dread_grate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dread_grate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_grate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_grate.json"
+    ]
   }
 }

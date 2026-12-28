@@ -107,7 +107,11 @@ public final class DreadSwap {
     /** After the cooldown: back to the replaced vanilla spawner. A spawner placed by a structure has no original and stays. */
     public static void restoreSpawner(ServerLevel level, BlockPos pos) {
         BlockEntity dread = level.getBlockEntity(pos);
-        if (dread == null || !dread.hasData(Dread.ORIGINAL)) {
+        // Only a swap stores more than the mobs' spawn counter; a structure's spawner keeps its own config and starts a new count.
+        if (dread == null || !dread.hasData(Dread.ORIGINAL)
+            || dread.getData(Dread.ORIGINAL).getAllKeys().stream().allMatch("dread_spawned"::equals)) {
+            if (dread != null)
+                dread.removeData(Dread.ORIGINAL);
             level.setBlockAndUpdate(pos, level.getBlockState(pos).setValue(TrialSpawnerBlock.OMINOUS, true));
             return;
         }
