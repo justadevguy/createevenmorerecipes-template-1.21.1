@@ -131,7 +131,7 @@ ENEMIES = [
               "leaps and calls sentries."},
 # Frozen Vaults chat 2: the wing's inhabitants and the Rimewarden
     {"id": "rime_husk", "name": "Rime Husk", "base": "husk", "health": 28, "armor": 4, "egg": (0xbfe6f2, 0x4a6e8a),
-     "paint": {"body": ((58, 92, 116), (186, 222, 236)), "eyes": (200, 250, 255), "studs": (236, 250, 255)},
+     "paint": {"body": ((58, 92, 116), (186, 222, 236)), "legs": ((46, 66, 90), (120, 160, 184)), "eyes": (200, 250, 255), "studs": (236, 250, 255)},
      "does": [("chill", 3), ("on_hit", "minecraft:slowness", 3, 0)],
      "loot": [("minecraft:snowball", 0, 3), ("minecraft:ice", 0, 2)],
      "about": "A husk the cold kept. Its blows freeze you solid and slow you. Wear leather, or stand by a brazier."},

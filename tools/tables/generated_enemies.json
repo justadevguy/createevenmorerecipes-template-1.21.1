@@ -232,7 +232,7 @@
   ]
  },
  "rime_husk": {
-  "hash": "e48f5fded8cf",
+  "hash": "57ae08a22346",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rime_husk.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rime_husk.json",
