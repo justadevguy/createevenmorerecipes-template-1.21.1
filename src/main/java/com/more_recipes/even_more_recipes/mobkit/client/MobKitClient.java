@@ -17,6 +17,9 @@ import net.minecraft.client.renderer.entity.VindicatorRenderer;
 import net.minecraft.client.renderer.entity.ZombieRenderer;
 import net.minecraft.client.renderer.entity.layers.SkeletonClothingLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.entity.WolfRenderer;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
@@ -96,6 +99,14 @@ public final class MobKitClient {
                     renderer.addLayer(new TowerShieldLayer(renderer, texture(spec.id() + "_shield")));
                 return renderer;
             });
+            case "wolf" -> event.<Wolf>registerEntityRenderer(type(spec), context -> new WolfRenderer(context) {
+                @Override
+                public ResourceLocation getTextureLocation(Wolf entity) {
+                    return skin;
+                }
+            });
+            case "walker", "turret" -> event.<Mob>registerEntityRenderer(type(spec),
+                context -> new MachineModels.Renderer(context, spec.base().equals("walker"), skin));
             default -> event.<SpellcasterIllager>registerEntityRenderer(type(spec),
                 context -> new EvokerRenderer<SpellcasterIllager>(context) {
                     @Override

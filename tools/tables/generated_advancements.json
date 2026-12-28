@@ -372,5 +372,38 @@
    "advancements.createevenmorerecipes.dread.trophies.title",
    "advancements.createevenmorerecipes.dread.trophies.description"
   ]
+ },
+ "war_ruins_legion_sweep": {
+  "hash": "531085af836d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/legion_sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.legion_sweep.title",
+   "advancements.createevenmorerecipes.war_ruins.legion_sweep.description"
+  ]
+ },
+ "war_ruins_siege_walker": {
+  "hash": "247d77ce7d16",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_walker.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.siege_walker.title",
+   "advancements.createevenmorerecipes.war_ruins.siege_walker.description"
+  ]
+ },
+ "war_ruins_warlord": {
+  "hash": "d491f9af93db",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/warlord.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.warlord.title",
+   "advancements.createevenmorerecipes.war_ruins.warlord.description"
+  ]
  }
 }

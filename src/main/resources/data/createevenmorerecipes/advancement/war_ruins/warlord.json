@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:legion_warlord_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.warlord.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.warlord.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/legion_sweep",
+  "criteria": {
+    "legion_warlord": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:legion_warlord"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "legion_warlord"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

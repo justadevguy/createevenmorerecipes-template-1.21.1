@@ -3,10 +3,12 @@ Enemies, one entry each: run tools/tables/gen_enemies.py after editing. It write
 spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
 
   id, name, about (the JEI page: what it does and how to beat it)
-  base      "zombie" | "husk" | "skeleton" | "stray" | "bogged" | "spider" | "breeze" | "pillager" | "vindicator" | "caster"
-            It moves, fights and looks like that mob ("caster": an evoker that keeps its distance and only uses "does").
+  base      "zombie" | "husk" | "skeleton" | "stray" | "bogged" | "spider" | "breeze" | "pillager" | "vindicator" | "caster" | "wolf" |
+            "walker" | "turret"
+            It moves, fights and looks like that mob ("caster": an evoker that keeps its distance and only uses "does"; "walker": a big slow-turning war
+            machine; "turret": never moves, needs the "turret" power. Those two are painted with "body", "studs", "eyes").
   health; optional armor, speed, damage (0 or left out: the base's), knockback (resistance 0-1), scale, xp
-  holds     item id in its hand ("" for none). Left out: what the base usually carries
+  holds     item id in its hand ("" for none); a banner is worn on the head. Left out: what the base usually carries
   boss      "red" | "purple" | "white" | "yellow" | "green" | "blue" | "pink": a boss bar; never despawns
   egg       (shell colour, spot colour)
   paint     what to paint on the base's texture, colours as (r, g, b). All optional:
@@ -27,6 +29,13 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("enrage", health_share)                   once below that health: faster and stronger itself
     ("summon", entity id, count, cooldown)     calls help while few allies are near
     ("blink", cooldown) ("leap", cooldown)     teleports behind its target / jumps at it
+    ("mortar", radius, damage, cooldown)       marks the ground under its target, a shell lands 1.5 s later
+    ("beam", range, damage, cooldown)          aiming line for 2 s, then a heavy shot; not within 6 blocks
+    ("hook", range, cooldown)                  chains one player and drags them in
+    ("turret", range, damage, cooldown)        turns slowly and shoots what is in front of it
+    ("front_armor", front share, back share)   damage it takes from the front / side and from behind
+    ("below", health share, kind, values...)   another ticking power that only starts once that hurt (boss phases)
+      A pillager with "mortar" or "beam" keeps its distance instead of shooting its crossbow.
     ("shield",)                                vindicator only: stops hits from the front until it swings or an axe hits it
     ("resist", "projectile"|"fire"|"explosion"|"magic", share of the damage it still takes)
     ("thorns", damage)                         hurts whoever hits it in melee
@@ -42,4 +51,53 @@ Example:
 """
 
 ENEMIES = [
+    # War Ruins II chat 1: the Iron Legion
+    {"id": "legion_grenadier", "name": "Legion Grenadier", "base": "pillager", "health": 28, "holds": "minecraft:fire_charge",
+     "egg": (0x3b3f46, 0xe08a1e), "paint": {"body": ((28, 30, 34), (112, 116, 108)), "helmet": (70, 74, 82), "sash": (200, 110, 30)},
+     "does": [("mortar", 2.5, 9, 90)], "loot": [("minecraft:gunpowder", 0, 2), ("minecraft:emerald", 0, 1)],
+     "about": "Marks the ground where you stand, then drops a shell on it. Keep moving, and rush it: it cannot fire up close."},
+    {"id": "legion_marksman", "name": "Legion Marksman", "base": "pillager", "health": 22, "holds": "minecraft:spyglass",
+     "egg": (0x3b3f46, 0xd03028), "paint": {"body": ((24, 34, 28), (96, 118, 88)), "helmet": (60, 76, 56), "eyes": (230, 40, 30)},
+     "does": [("beam", 32, 14, 100)], "loot": [("minecraft:arrow", 1, 4), ("minecraft:emerald", 0, 1)],
+     "about": "A red line shows where it aims. Break line of sight or raise a shield. It cannot aim at anything close."},
+    {"id": "legion_hookman", "name": "Legion Hookman", "base": "vindicator", "health": 36, "armor": 4,
+     "holds": "minecraft:iron_hoe", "egg": (0x3b3f46, 0x8a8f99),
+     "paint": {"body": ((34, 28, 24), (124, 104, 84)), "belt": (130, 134, 142), "shoulders": (100, 104, 112)},
+     "does": [("hook", 16, 100)], "loot": [("minecraft:chain", 0, 2), ("minecraft:emerald", 0, 1)],
+     "about": "Throws a chain and drags you out of cover. Get behind a wall while the chain is drawn."},
+    {"id": "war_hound", "name": "War Hound", "base": "wolf", "health": 14, "speed": 0.36, "damage": 4,
+     "egg": (0x2c2c30, 0xb02822), "paint": {"body": ((14, 12, 14), (116, 92, 84)), "studs": (160, 40, 32)},
+     "does": [("leap", 50)], "loot": [("minecraft:bone", 0, 2), ("minecraft:leather", 0, 1)],
+     "about": "Fast, leaps, and hunts in packs. Fight them in a doorway."},
+    {"id": "standard_bearer", "name": "Standard Bearer", "base": "vindicator", "health": 44, "armor": 6,
+     "holds": "minecraft:red_banner", "egg": (0x8c2420, 0xd8b040),
+     "paint": {"body": ((60, 14, 14), (172, 52, 44)), "helmet": (200, 164, 60), "sash": (216, 176, 64)},
+     "does": [("buff", 12, "minecraft:strength", 0), ("buff", 12, "minecraft:resistance", 0), ("buff", 12, "minecraft:speed", 0)],
+     "loot": [("minecraft:emerald", 1, 3), ("createevenmorerecipes:rally_flask", 1, 1, 0.3)],
+     "about": "Every soldier near it hits harder, moves faster and takes less damage. Kill it first."},
+    {"id": "sentry_turret", "name": "Sentry Turret", "base": "turret", "health": 50, "armor": 8, "knockback": 1,
+     "egg": (0x5a5e66, 0xe03020), "paint": {"body": ((36, 38, 44), (128, 134, 144)), "eyes": (240, 60, 30)},
+     "does": [("turret", 20, 5, 12), ("front_armor", 0.3, 2.0), ("death_blast", 1.5)],
+     "loot": [("minecraft:redstone", 1, 3), ("minecraft:arrow", 2, 6)],
+     "about": "Deadly and armoured in front but slow to turn. Circle behind it: the vent on its back takes double damage."},
+    {"id": "siege_walker", "name": "Siege Walker", "base": "walker", "health": 300, "armor": 10, "speed": 0.22, "damage": 12,
+     "knockback": 1, "boss": "yellow", "egg": (0x40444c, 0xffa020),
+     "paint": {"body": ((30, 34, 30), (110, 122, 100)), "studs": (196, 160, 70), "eyes": (255, 150, 30)},
+     "does": [("front_armor", 0.35, 1.5), ("slam", 5, 10, 120), ("mortar", 3.5, 12, 100),
+              ("below", 0.5, "summon", "createevenmorerecipes:legion_grenadier", 2, 400), ("enrage", 0.25),
+              ("death_blast", 3)],
+     "loot": [("minecraft:emerald", 8, 16), ("createevenmorerecipes:warforged_plate", 1, 2),
+              ("createevenmorerecipes:field_dressing", 2, 4)],
+     "about": "A walking war machine. Its armour turns most hits; the glowing core on its back does not. It turns slowly."},
+    {"id": "legion_warlord", "name": "The Warlord", "base": "vindicator", "health": 350, "armor": 12, "damage": 9,
+     "knockback": 0.9, "scale": 1.4, "boss": "red", "holds": "minecraft:netherite_axe", "egg": (0x1c1c20, 0xd8b040),
+     "paint": {"body": ((14, 12, 16), (96, 30, 30)), "legs": ((16, 16, 20), (70, 70, 80)), "helmet": (216, 176, 64),
+               "sash": (216, 176, 64), "shoulders": (200, 164, 60), "eyes": (255, 70, 20), "studs": (230, 190, 80)},
+     "does": [("slam", 5, 9, 140), ("rally", 0.66), ("below", 0.66, "summon", "createevenmorerecipes:war_hound", 3, 300),
+              ("below", 0.66, "mortar", 3, 10, 120), ("below", 0.33, "leap", 60), ("below", 0.33, "hook", 16, 90),
+              ("enrage", 0.33)],
+     "loot": [("minecraft:emerald", 16, 32), ("createevenmorerecipes:warforged_plate", 2, 4),
+              ("minecraft:totem_of_undying", 1, 1)],
+     "about": "Commander of the Iron Legion, in three phases: the axe and ground slam, then hounds and shells, then a "
+              "frenzy of leaps and chains."},
 ]

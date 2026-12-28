@@ -25,6 +25,27 @@ None carries a TaCZ gun. All implement `RuinEnemy`: they cannot damage each othe
 | `field_artificer` | SpellcasterIllager (30 hp) | Every 8 s heals hostile mobs within 12 blocks 8 hp and gives Strength and Speed; alone, it weakens you |
 | `iron_marshal` | Vindicator (150 hp, 8 armor, 1.3x) | Boss bar, ground slam (7 damage, 4.5 blocks, every 8 s), rally below half health; never despawns |
 
+## The Iron Legion (War Ruins II chat 1)
+
+Eight table enemies (`enemies_table.py`), spawn eggs only until chat 2's battlefields spawn them.
+
+| Id | Base | What it does |
+|---|---|---|
+| `legion_grenadier` | pillager | Marks a 2.5 block ring, shell 1.5 s later (9 damage); keeps 7-16 blocks away |
+| `legion_marksman` | pillager | Red aiming line for 2 s, then 14 damage; cannot aim within 6 blocks or without sight |
+| `legion_hookman` | vindicator | Chain drawn for 0.75 s, then drags one player in (range 16) |
+| `war_hound` | wolf | Fast, leaps |
+| `standard_bearer` | vindicator | Strength, Resistance and Speed to allies within 12 |
+| `sentry_turret` | turret | Never moves; turns 3°/tick; 0.3x damage from the front, 2x from behind; bursts on death |
+| `siege_walker` | walker | Boss, 300 hp; 0.35x from front and sides, 1.5x from behind; slam, shells, calls Grenadiers below half |
+| `legion_warlord` | vindicator 1.4x | Boss, 350 hp; phases at 66% (rally, hounds, shells) and 33% (leaps, chains, enraged) |
+
+- New powers (`mobkit/MobAttacks`): `mortar`, `beam`, `hook`, `turret`, `front_armor`, `below` (boss phases).
+- New bases: `wolf` (`MobBases.Wolves`), `walker` and `turret` (own models in `mobkit/client/MachineModels`, painted by
+  `gen_enemies.machine`; the core box is at (0, 0) of the 128x64 texture and the sensor at (32, 0)).
+- None of them breaks blocks. Advancements: `war_ruins/legion_sweep`, `siege_walker`, `warlord`.
+- Not tried in a game: the fights, the telegraphs' timing and how the turret and walker look in motion.
+
 ## Rendering
 
 `ruins/client/RuinsClient`: vanilla renderers with `textures/entity/ruins/`. `TowerShieldLayer` draws the Bulwark's shield

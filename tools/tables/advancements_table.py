@@ -72,4 +72,11 @@ ADVANCEMENTS = [
     ('dread/ward', 'dread_ward', 'dread/key', 'Ward Off', 'Make a Dread Ward'),
     ('dread/trophies', 'dread_plinth', 'dread/guardian', 'Trophy Room', 'Own all three Dread trophies',
      {'get': ['guardian_skull', 'champion_sigil', 'sanctum_idol'], 'every': True, 'frame': 'goal'}),
+    # War Ruins II chat 1: the Iron Legion
+    ("war_ruins/legion_sweep", "legion_grenadier_spawn_egg", "war_ruins/root", "Know Your Enemy",
+     "Kill one of every Iron Legion soldier, hound and turret", {"kill": ["createevenmorerecipes:legion_grenadier", "createevenmorerecipes:legion_marksman", "createevenmorerecipes:legion_hookman", "createevenmorerecipes:war_hound", "createevenmorerecipes:standard_bearer", "createevenmorerecipes:sentry_turret"], "frame": "goal"}),
+    ("war_ruins/siege_walker", "siege_walker_spawn_egg", "war_ruins/legion_sweep", "Walker Down", "Destroy a Siege Walker",
+     {"kill": "createevenmorerecipes:siege_walker", "frame": "challenge", "xp": 100}),
+    ("war_ruins/warlord", "legion_warlord_spawn_egg", "war_ruins/legion_sweep", "Cut Off the Head", "Defeat the Warlord",
+     {"kill": "createevenmorerecipes:legion_warlord", "frame": "challenge", "xp": 100}),
 ]

@@ -1,0 +1,124 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:legion_grenadier_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.legion_sweep.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.legion_sweep.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/root",
+  "criteria": {
+    "legion_grenadier": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:legion_grenadier"
+            }
+          }
+        ]
+      }
+    },
+    "legion_marksman": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:legion_marksman"
+            }
+          }
+        ]
+      }
+    },
+    "legion_hookman": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:legion_hookman"
+            }
+          }
+        ]
+      }
+    },
+    "war_hound": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:war_hound"
+            }
+          }
+        ]
+      }
+    },
+    "standard_bearer": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:standard_bearer"
+            }
+          }
+        ]
+      }
+    },
+    "sentry_turret": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:sentry_turret"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "legion_grenadier"
+    ],
+    [
+      "legion_marksman"
+    ],
+    [
+      "legion_hookman"
+    ],
+    [
+      "war_hound"
+    ],
+    [
+      "standard_bearer"
+    ],
+    [
+      "sentry_turret"
+    ]
+  ]
+}
