@@ -141,4 +141,4 @@ One entry per gun, own ammo or attachment; the generator writes index, data, dis
 - Chat 3 (56 attachments): dot sights and 2x/4x/8x scopes (two tiers each), four coloured lasers (`display` replaces the `laser` block) and five loot-only finds (`recipe: None`, in `structures_table.py` vaults). Old scope data uses `ads_addend`; set it to None when giving `ads`.
 - A Deployer holding any TaCZ attachment fits it to a gun on a belt or Depot (`AmmoLoading.fit`): the gun must allow the attachment AND its slot type (`allowAttachment` alone says yes to lasers on guns without a laser slot), the slot must be empty, so nothing is lost.
 - The Attachment Rack is a `storage_table.py` entry (`only: "tacz:attachment"`). Advancements name one attachment as `"tacz:attachment@ns:id"` (`advancements_table.py`).
-- `machined_compensator` (armory) is accepted by no gun.
+- A new attachment needs a tag that guns reference (`muzzle`, `pistol_muzzle`, ...): `muzzle_compensator` alone is on no default gun.
