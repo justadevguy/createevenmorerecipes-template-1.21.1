@@ -89,3 +89,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **TaCZ expansion (3 chats, 2026-12-28):** `guide/systems/tacz.md`, plan in `archive/`: tiered ammo boxes, Bandolier and Ammo Crate, eight special rounds for every caliber with a switch key, 10 guns on the unused TaCZ models, Capacitor Rifle, Frost Needler, Arc Caster, Rivet Driver and 6 attachments. Not played in game.
 
 **War Ruins (3 chats, 2026-12-28):** `ruins/` (`guide/systems/war-ruins.md`, plan in `archive/war-ruins-plan.md`): six enemies, five ruins with trial spawners, War Drum wave arena, traps, decor, trophies, supply caches, thrown consumables, Warforged armor and cleaver. No ruin found or fought in game.
+
+**War Ruins II (3 chats, 2026-12-28):** `guide/systems/war-ruins.md`, plan in `archive/war-ruins-2-plan.md`: Iron Legion enemies and two bosses, six battlefields with the intel campaign, War Horn sieges in three sizes, War Banner, War Sentry, Grapnel Launcher, Officer's armor, Warlord Hammer, trophies, decor and war journals. Not played in game.
