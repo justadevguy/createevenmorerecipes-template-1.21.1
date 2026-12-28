@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.blazesteel_timeless_pistol.name",
+  "display": "createevenmorerecipes:blazesteel_timeless_pistol_display",
+  "data": "createevenmorerecipes:blazesteel_timeless_pistol_data",
+  "tooltip": "createevenmorerecipes.gun.blazesteel_timeless_pistol.desc",
+  "type": "pistol",
+  "item_type": "modern_kinetic",
+  "sort": 309
+}

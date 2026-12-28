@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cryosteel_dot_sight.name",
+  "display": "createevenmorerecipes:cryosteel_dot_sight_display",
+  "data": "createevenmorerecipes:cryosteel_dot_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.cryosteel_dot_sight.desc",
+  "type": "scope",
+  "sort": 151
+}

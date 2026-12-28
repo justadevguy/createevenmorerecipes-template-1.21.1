@@ -85,3 +85,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Food art restyle (3 chats, 2026-12-27):** `guide/systems/culinary.md` "Food art kit", plan in `archive/`: every food icon, placed food block and food crop redrawn in one hand pixelled style. Not played in game.
 
 **Dread (purple) trials (3 chats, 2026-12-28):** `dread/` (`guide/systems/purple-trials.md`, plan in `archive/purple-trials-plan.md`): purple spawner and vault swap, Dread Sanctum, Guardian, vault parts and trophies, Dreadite gear, TaCZ guns. No fight or gun checked in game.
+
+**TaCZ expansion (3 chats, 2026-12-28):** `guide/systems/tacz.md`, plan in `archive/`: tiered ammo boxes, Bandolier and Ammo Crate, eight special rounds for every caliber with a switch key, 10 guns on the unused TaCZ models, Capacitor Rifle, Frost Needler, Arc Caster, Rivet Driver and 6 attachments. Not played in game.

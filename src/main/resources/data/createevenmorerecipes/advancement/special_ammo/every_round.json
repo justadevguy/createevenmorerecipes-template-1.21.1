@@ -361,6 +361,21 @@
         ]
       }
     },
+    "hollow_point_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
     "armor_piercing_9mm": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -691,6 +706,21 @@
         ]
       }
     },
+    "armor_piercing_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
     "incendiary_9mm": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1016,6 +1046,21 @@
             ],
             "predicates": {
               "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_rivet\"}"
             }
           }
         ]
@@ -1381,6 +1426,21 @@
         ]
       }
     },
+    "cryo_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
     "shock_9mm": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1721,6 +1781,21 @@
             ],
             "predicates": {
               "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_rivet\"}"
             }
           }
         ]
@@ -2071,6 +2146,21 @@
         ]
       }
     },
+    "tracer_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
     "rubber_9mm": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2415,6 +2505,21 @@
           }
         ]
       }
+    },
+    "rubber_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_rivet\"}"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -2441,7 +2546,8 @@
       "hollow_point_45_70",
       "hollow_point_338",
       "hollow_point_50bmg",
-      "hollow_point_12g"
+      "hollow_point_12g",
+      "hollow_point_rivet"
     ],
     [
       "armor_piercing_9mm",
@@ -2465,7 +2571,8 @@
       "armor_piercing_45_70",
       "armor_piercing_338",
       "armor_piercing_50bmg",
-      "armor_piercing_12g"
+      "armor_piercing_12g",
+      "armor_piercing_rivet"
     ],
     [
       "incendiary_9mm",
@@ -2489,7 +2596,8 @@
       "incendiary_792x57",
       "incendiary_45_70",
       "incendiary_338",
-      "incendiary_50bmg"
+      "incendiary_50bmg",
+      "incendiary_rivet"
     ],
     [
       "dragons_breath_12g"
@@ -2517,7 +2625,8 @@
       "cryo_45_70",
       "cryo_338",
       "cryo_50bmg",
-      "cryo_12g"
+      "cryo_12g",
+      "cryo_rivet"
     ],
     [
       "shock_9mm",
@@ -2542,7 +2651,8 @@
       "shock_45_70",
       "shock_338",
       "shock_50bmg",
-      "shock_12g"
+      "shock_12g",
+      "shock_rivet"
     ],
     [
       "tracer_9mm",
@@ -2567,7 +2677,8 @@
       "tracer_45_70",
       "tracer_338",
       "tracer_50bmg",
-      "tracer_12g"
+      "tracer_12g",
+      "tracer_rivet"
     ],
     [
       "rubber_9mm",
@@ -2592,7 +2703,8 @@
       "rubber_45_70",
       "rubber_338",
       "rubber_50bmg",
-      "rubber_12g"
+      "rubber_12g",
+      "rubber_rivet"
     ]
   ]
 }

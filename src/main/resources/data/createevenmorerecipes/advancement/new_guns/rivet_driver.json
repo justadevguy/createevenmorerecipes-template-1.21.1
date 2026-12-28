@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rivet_gun"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.new_guns.rivet_driver.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.new_guns.rivet_driver.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:new_guns/root",
+  "criteria": {
+    "rivet_driver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:rivet_driver\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rivet_driver"
+    ]
+  ]
+}

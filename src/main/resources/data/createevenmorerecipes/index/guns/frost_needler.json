@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.frost_needler.name",
+  "display": "createevenmorerecipes:frost_needler_display",
+  "data": "createevenmorerecipes:frost_needler_data",
+  "tooltip": "createevenmorerecipes.gun.frost_needler.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 311
+}

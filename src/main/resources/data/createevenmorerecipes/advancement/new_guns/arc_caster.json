@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:red_alloy_wire"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.new_guns.arc_caster.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.new_guns.arc_caster.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:new_guns/root",
+  "criteria": {
+    "arc_caster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:arc_caster\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "arc_caster"
+    ]
+  ]
+}

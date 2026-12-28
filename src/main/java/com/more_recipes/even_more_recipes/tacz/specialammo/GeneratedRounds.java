@@ -13,8 +13,10 @@ public final class GeneratedRounds {
     public record Round(float damage, float unarmored, float armor, int pierce, int burnTicks, boolean tracer,
         float knockback, int freeze, float arcDamage, int arcReach, int arcTargets, List<Effect> effects) {}
 
-    public static final Set<String> CALIBERS = Set.of("9mm", "45acp", "46x30", "57x28", "357mag", "50ae", "500mag", "22wmr", "762x25", "545x39", "556x45", "58x42", "300blk", "762x39", "68x51fury", "308", "30_06", "762x54", "792x57", "45_70", "338", "50bmg", "12g");
+    public static final Set<String> CALIBERS = Set.of("9mm", "45acp", "46x30", "57x28", "357mag", "50ae", "500mag", "22wmr", "762x25", "545x39", "556x45", "58x42", "300blk", "762x39", "68x51fury", "308", "30_06", "762x54", "792x57", "45_70", "338", "50bmg", "12g", "rivet");
     public static final Map<String, String> LEGACY = Map.of("subsonic_9mm", "9mm", "incendiary_12g", "12g", "ap_556x45", "556x45");
+    /** Calibers that are our own ammo ids; the others are TaCZ's. */
+    public static final Set<String> OWN = Set.of("rivet");
     /** By type id, in table order (the order the switch key steps through). */
     public static final Map<String, Round> ROUNDS = new LinkedHashMap<>();
 

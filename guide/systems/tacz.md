@@ -120,3 +120,12 @@ Eight round types for every caliber (`tools/tables/special_ammo_table.py`, `gen_
 - **On hit** (`RoundEffects`, TaCZ's `EntityHurtByGunEvent.Pre`): damage multiplier, effects, freeze, shock arc (skips players, allies, pets).
 - TaCZ's `ignite_entity_time` is in ticks; the bullet mixin sets ticks itself (`burn` seconds x 20).
 - JEI: `SpecialAmmoInfo`, one info page per type. Advancements `special_ammo/{first_round,every_round}` match `tacz:ammo` by `AmmoId` custom data.
+
+## Guns table (`tools/tables/guns_table.py`, `gen_guns.py`, `tacz/guns/`)
+
+One entry per gun, own ammo or attachment; the generator writes index, data, display, recoloured textures, allowed attachments, Gun Smith Table recipe (tier materials of `gen_frontline.gun_materials` + `extra`), lang, advancements (`new_guns/`) and `GeneratedGuns` (JEI lists, on-hit effects). Run it before `gen_special_ammo.py`.
+
+- On hit: `freeze`, `arc`, `effects` on a gun line become a `GeneratedRounds.Round` that `RoundEffects` applies on top of the loaded round's.
+- `charge` is TaCZ's own `charging` gun data (`auto`: full charge fires, releasing cancels). No Java.
+- Own calibers (`rivet`) are listed in `special_ammo_table.OWN_CALIBERS` to get the special rounds; `GeneratedRounds.OWN` keeps their namespace.
+

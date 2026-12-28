@@ -1,6 +1,6 @@
 {
  "hollow_point": {
-  "hash": "da22891bf883",
+  "hash": "aa7e3dae50f7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/hollow_point_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hollow_point_9mm.png",
@@ -93,7 +93,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/hollow_point_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hollow_point_12g.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/hollow_point_12g_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hollow_point_12g.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hollow_point_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hollow_point_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hollow_point_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hollow_point_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hollow_point_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -121,11 +125,12 @@
    "createevenmorerecipes.ammo.hollow_point_45_70.name",
    "createevenmorerecipes.ammo.hollow_point_338.name",
    "createevenmorerecipes.ammo.hollow_point_50bmg.name",
-   "createevenmorerecipes.ammo.hollow_point_12g.name"
+   "createevenmorerecipes.ammo.hollow_point_12g.name",
+   "createevenmorerecipes.ammo.hollow_point_rivet.name"
   ]
  },
  "armor_piercing": {
-  "hash": "e64ba7fc89dc",
+  "hash": "d4a7160d86da",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/armor_piercing_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/armor_piercing_9mm.png",
@@ -214,7 +219,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/armor_piercing_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/armor_piercing_12g.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/armor_piercing_12g_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/armor_piercing_12g.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/armor_piercing_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/armor_piercing_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/armor_piercing_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/armor_piercing_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/armor_piercing_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -241,11 +250,12 @@
    "createevenmorerecipes.ammo.armor_piercing_45_70.name",
    "createevenmorerecipes.ammo.armor_piercing_338.name",
    "createevenmorerecipes.ammo.armor_piercing_50bmg.name",
-   "createevenmorerecipes.ammo.armor_piercing_12g.name"
+   "createevenmorerecipes.ammo.armor_piercing_12g.name",
+   "createevenmorerecipes.ammo.armor_piercing_rivet.name"
   ]
  },
  "incendiary": {
-  "hash": "77860f6e5578",
+  "hash": "690ff7d6af9e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/incendiary_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/incendiary_9mm.png",
@@ -334,7 +344,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/incendiary_50bmg.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/incendiary_50bmg.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/incendiary_50bmg_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/incendiary_50bmg.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/incendiary_50bmg.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/incendiary_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/incendiary_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/incendiary_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/incendiary_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -361,11 +375,12 @@
    "createevenmorerecipes.ammo.incendiary_792x57.name",
    "createevenmorerecipes.ammo.incendiary_45_70.name",
    "createevenmorerecipes.ammo.incendiary_338.name",
-   "createevenmorerecipes.ammo.incendiary_50bmg.name"
+   "createevenmorerecipes.ammo.incendiary_50bmg.name",
+   "createevenmorerecipes.ammo.incendiary_rivet.name"
   ]
  },
  "dragons_breath": {
-  "hash": "8f1e4d986155",
+  "hash": "7da43a78540b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/dragons_breath_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dragons_breath_12g.png",
@@ -380,7 +395,7 @@
   ]
  },
  "cryo": {
-  "hash": "8da921608b9f",
+  "hash": "009d899da7dc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/cryo_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/cryo_9mm.png",
@@ -473,7 +488,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/cryo_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/cryo_12g.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/cryo_12g_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/cryo_12g.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/cryo_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/cryo_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/cryo_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/cryo_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/cryo_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -501,11 +520,12 @@
    "createevenmorerecipes.ammo.cryo_45_70.name",
    "createevenmorerecipes.ammo.cryo_338.name",
    "createevenmorerecipes.ammo.cryo_50bmg.name",
-   "createevenmorerecipes.ammo.cryo_12g.name"
+   "createevenmorerecipes.ammo.cryo_12g.name",
+   "createevenmorerecipes.ammo.cryo_rivet.name"
   ]
  },
  "shock": {
-  "hash": "f3459376e37c",
+  "hash": "fd954b6803ac",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/shock_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/shock_9mm.png",
@@ -598,7 +618,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/shock_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/shock_12g.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/shock_12g_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/shock_12g.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/shock_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/shock_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/shock_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/shock_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/shock_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -626,11 +650,12 @@
    "createevenmorerecipes.ammo.shock_45_70.name",
    "createevenmorerecipes.ammo.shock_338.name",
    "createevenmorerecipes.ammo.shock_50bmg.name",
-   "createevenmorerecipes.ammo.shock_12g.name"
+   "createevenmorerecipes.ammo.shock_12g.name",
+   "createevenmorerecipes.ammo.shock_rivet.name"
   ]
  },
  "tracer": {
-  "hash": "9af24d998355",
+  "hash": "7aa5a5a584d4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/tracer_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/tracer_9mm.png",
@@ -723,7 +748,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/tracer_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/tracer_12g.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/tracer_12g_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/tracer_12g.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/tracer_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/tracer_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/tracer_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/tracer_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/tracer_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -751,11 +780,12 @@
    "createevenmorerecipes.ammo.tracer_45_70.name",
    "createevenmorerecipes.ammo.tracer_338.name",
    "createevenmorerecipes.ammo.tracer_50bmg.name",
-   "createevenmorerecipes.ammo.tracer_12g.name"
+   "createevenmorerecipes.ammo.tracer_12g.name",
+   "createevenmorerecipes.ammo.tracer_rivet.name"
   ]
  },
  "rubber": {
-  "hash": "8a9a12b4e998",
+  "hash": "a16010b4782a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/rubber_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/rubber_9mm.png",
@@ -848,7 +878,11 @@
    "src/main/resources/data/createevenmorerecipes/index/ammo/rubber_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/rubber_12g.png",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/rubber_12g_display.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/rubber_12g.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/rubber_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/rubber_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/rubber_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/rubber_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/rubber_rivet.json"
   ],
   "tags": [],
   "lang": [
@@ -876,11 +910,12 @@
    "createevenmorerecipes.ammo.rubber_45_70.name",
    "createevenmorerecipes.ammo.rubber_338.name",
    "createevenmorerecipes.ammo.rubber_50bmg.name",
-   "createevenmorerecipes.ammo.rubber_12g.name"
+   "createevenmorerecipes.ammo.rubber_12g.name",
+   "createevenmorerecipes.ammo.rubber_rivet.name"
   ]
  },
  "advancements": {
-  "hash": "832575402c82",
+  "hash": "ffe8b9300da5",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/first_round.json",
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/every_round.json"
