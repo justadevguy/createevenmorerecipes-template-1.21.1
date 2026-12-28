@@ -130,4 +130,9 @@ GEAR = [
     {"id": "thaw_tonic", "self": True, "kind": ("throw", 3), "does": ["warm", ("heal", 4), ("effect", "minecraft:fire_resistance", 20, 1)],
      "look": ("bomb", (222, 120, 50), (255, 210, 130)), "info": "Break it at your feet: you and everyone near thaw out.",
      "craft": ([" H ", "GBG", " G "], {"H": "minecraft:honey_bottle", "B": "minecraft:blaze_powder", "G": "minecraft:glass_pane"}, 2)},
+    # Frozen Vaults chat 4: the second boss's reward
+    {"id": "hoarfrost_cannon", "kind": ("spray", 10), "does": [("damage", 6), ("chill", 6), ("push", 0.6)],
+     "runs": ("uses", 500), "cooldown": 30, "look": ("pistol", (110, 170, 200), (220, 250, 255)),
+     "info": "A blast of hoarfrost down a line of ten blocks: it cuts, shoves and freezes everything in it.",
+     "craft": ([" PP", "EH ", "E  "], {"P": "#gated/plates/steel", "H": "hoarfrost_heart", "E": "everfrost_shard"}, 1)},
 ]

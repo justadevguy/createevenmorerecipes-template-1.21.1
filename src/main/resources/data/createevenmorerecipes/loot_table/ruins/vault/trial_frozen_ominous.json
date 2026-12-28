@@ -108,6 +108,16 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "createevenmorerecipes:ruins/chest/frost_bonus",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

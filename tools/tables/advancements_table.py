@@ -106,6 +106,12 @@ ADVANCEMENTS = [
     ("trial_rooms/rimebound", "rimebound_trophy", "trial_rooms/shard", "Unthawed", "Win the Frozen Gauntlet", {"frame": "goal"}),
     ("trial_rooms/rimewarden", "rimewarden_core", "trial_rooms/rime_key", "Spring Comes", "Defeat the Rimewarden",
      {"kill": "createevenmorerecipes:rimewarden", "frame": "challenge", "xp": 100}),
+    # Frozen Vaults chat 4
+    ("trial_rooms/deep_key", "deep_vault_key", "trial_rooms/rimewarden", "Deeper Still", "Make a Deep Vault Key"),
+    ("trial_rooms/hoarfrost_engine", "hoarfrost_heart", "trial_rooms/deep_key", "Shut It Down", "Defeat the Hoarfrost Engine",
+     {"kill": "createevenmorerecipes:hoarfrost_engine", "frame": "challenge", "xp": 150}),
+    ("trial_rooms/hoarfrost_cannon", "hoarfrost_cannon", "trial_rooms/hoarfrost_engine", "Winter in Your Hands",
+     "Build a Hoarfrost Cannon", {"frame": "goal"}),
     # Trial Chambers expansion chat 3
     ("trial_rooms/archivist", "archivist_trophy", "trial_rooms/root", "Overdue", "Recover the Archivist Trophy from an Archive"),
     ("trial_rooms/broodkeeper", "broodkeeper_trophy", "trial_rooms/root", "Mind the Pens", "Recover the Broodkeeper Trophy from a Menagerie"),

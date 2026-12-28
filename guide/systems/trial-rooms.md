@@ -70,7 +70,7 @@ All eight appeared in 200 test-generated chambers (chat 1; weights of the big ro
 
 ## Frozen Vaults (chat 1)
 
-The iced-over wing (plan: `guide/plans/frozen-vaults-plan.md`). The **Frost Gate** (`frost_gate`, hallway, weight 80) has three
+The iced-over wing (plan: `guide/plans/archive/frozen-vaults-plan.md`). The **Frost Gate** (`frost_gate`, hallway, weight 80) has three
 exits into pools of our own, so the wing is one linked piece under one weight. A `TRIAL_ROOMS` entry whose `pool` has a
 namespace goes into that pool (`worldgen/template_pool/frozen_vaults/*.json`, written by `gen_structures.py`), `POOL_FALLBACKS`
 says what a pool ends in, and `b.way_on(room, side, pool)` leads into it (side `s`, `e` or `w`). Children are placed only if
@@ -101,7 +101,7 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
 | `rime_husk`, `icebound_sentry`, `frost_weaver`, `sleet_breeze` | `enemies_table.py`, in the frozen rooms' `trial_*` loadouts |
 | `frozen_gauntlet` | pool `frozen_vaults/gauntlet`, behind the Glacier Galleries: four waves, `rimebound_trophy` |
 | `thaw_puzzle` | pool `frozen_vaults/puzzle`, behind the Frozen Cistern: four `thaw_crystal`s, seal wall, two vaults |
-| `rimewarden_hall` | hallway, weight 40: a lever that takes a `rime_key`, six braziers |
+| `rimewarden_hall` | hallway, weight 60: a lever that takes a `rime_key`, six braziers |
 
 - Enemy powers added for them (`mobkit/MobPowers`): `("chill", seconds)` (every hit, shots too), `("web", range, cooldown)`,
   `("nova", range, damage, cooldown)`: after 2 s, everyone in range is hurt and frozen unless a lit Rime Brazier within 5
@@ -129,6 +129,24 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
 - `ruins/FrostGear`: tag `grips_ice` (cleats, Rimeweave boots) lowers ice to stone friction through `LivingEntityIceGripMixin`;
   a warming food thaws the eater and keeps a player thawed for 30 s.
 
+## Frozen Vaults (chat 4): the deep vault and the second boss
+
+| Room (hallway) | Weight | What is in it |
+|---|---|---|
+| `buried_engine` | 30 | three `frost_engine_lever`s (`ruins/EngineLeverBlock`: the last pull lights braziers, melts seals within 14), two vaults behind seals |
+| `frozen_archive` | 30 | ice-bound stacks, a gallery up a ladder; Chart to the Frozen Vaults in its chests |
+| `hoarfrost_barracks` | 30 | bunks, powder snow, a vent, two spawners |
+| `deep_vault` | 60 | antechamber, then the Hoarfrost Engine's hall: a lever that takes a `deep_vault_key` |
+
+- Key: `rimewarden_core` + four `rime_key_shard`. Boss `hoarfrost_engine` (`enemies_table.py`, base `walker`): beam, then
+  turret and mortar, then nova and sentries. Drops `hoarfrost_heart`, which makes the `hoarfrost_cannon` (`gear_table.py`).
+- `ruins/frost_chart` (`gen_structures.py`): a map to an unvisited trial chamber. It cannot aim at the wing: only structures
+  can be located.
+- Every ominous frozen vault also rolls `ruins/chest/frost_bonus`. The boot test turns each frozen room's spawners Dread.
+- Frequency in 300 test-generated chambers: Frost Gate 71, whole wing 28, Rimewarden's Hall 46, Deep Vault 44, the other new
+  rooms 24 to 44.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
-brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand.
+brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
+Hoarfrost Engine fight and the cannon were not tried by hand.

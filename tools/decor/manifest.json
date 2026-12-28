@@ -2691,6 +2691,16 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rimebound_trophy.json"
     ]
   },
+  "hoarfrost_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoarfrost_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hoarfrost_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hoarfrost_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoarfrost_trophy.json"
+    ]
+  },
   "rimewarden_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

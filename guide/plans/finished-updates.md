@@ -86,6 +86,8 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 
 **Dread (purple) trials (3 chats, 2026-12-28):** `dread/` (`guide/systems/purple-trials.md`, plan in `archive/purple-trials-plan.md`): purple spawner and vault swap, Dread Sanctum, Guardian, vault parts and trophies, Dreadite gear, TaCZ guns. No fight or gun checked in game.
 
+**Frozen Vaults (4 chats, 2026-12-28):** Trial Chambers Expansion II (`guide/systems/trial-rooms.md`, plan in `archive/frozen-vaults-plan.md`): frozen wing behind the Frost Gate, two bosses, frost mobs, cold gear and decor. Fights, puzzles and ice walking never tried by hand.
+
 **TaCZ attachments (3 chats, 2026-12-28):** `guide/systems/tacz.md`, plan in `archive/`: attachment table, ammo kits, bayonets, suppressors, gadgets, sights, scopes, lasers, loot-only finds, Deployer fitting, Attachment Rack. Nothing seen on a gun in game.
 
 **TaCZ expansion (3 chats, 2026-12-28):** `guide/systems/tacz.md`, plan in `archive/`: tiered ammo boxes, Bandolier and Ammo Crate, eight special rounds for every caliber with a switch key, 10 guns on the unused TaCZ models, Capacitor Rifle, Frost Needler, Arc Caster, Rivet Driver and 6 attachments. Not played in game.

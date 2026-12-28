@@ -120,6 +120,12 @@ LOADOUTS = {
     "trial_puzzle": {"normal": [("frost_weaver", 2), ("rime_husk", 2), ("icebound_sentry", 1)],
                      "ominous": [("frost_weaver", 2), ("rime_husk", 2), ("icebound_sentry", 2), ("sleet_breeze", 1)],
                      "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_engine": {"normal": [("rime_husk", 3), ("icebound_sentry", 2)],
+                     "ominous": [("rime_husk", 3), ("icebound_sentry", 3), ("sleet_breeze", 1)], "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_rime_archive": {"normal": [("stray", 3), ("frost_weaver", 2)],
+                           "ominous": [("stray", 3), ("frost_weaver", 2), ("sleet_breeze", 2)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_barracks": {"normal": [("stray", 2), ("rime_husk", 3), ("icebound_sentry", 1)],
+                       "ominous": [("rime_husk", 3), ("icebound_sentry", 3), ("stray", 2)], "total": 6, "at_once": 2, "reward": "trial"},
     "trial_wind": {"normal": [("gale_shade", 1), ("breeze", 1)], "ominous": [("gale_shade", 2), ("breeze", 1)], "total": 2, "at_once": 1, "per_player": 1,
                    "reward": "trial"},
     "trial_hall": {"normal": [("copper_sentry", 1), ("gale_shade", 1), ("stray", 2), ("skeleton", 3), ("spider", 2)],
@@ -138,6 +144,7 @@ LOADOUTS = {
 
 MAP = "createevenmorerecipes:ruins/field_map"
 CHART = "createevenmorerecipes:ruins/chamber_chart"
+FROST_CHART = "createevenmorerecipes:ruins/frost_chart"
 _SIGHT = "tacz:attachment@createevenmorerecipes:overseers_optic"
 _MUZZLE = "tacz:attachment@createevenmorerecipes:gale_muzzle"
 _PIECE = "createevenmorerecipes:overseer_key_fragment"
@@ -175,7 +182,15 @@ CHESTS = {
                          "minecraft:flint_and_steel"),
     "trial_frost": (4, [("cooked_salmon", 2, 5, 5), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("snowball", 4, 12, 3),
                         ("blue_ice", 1, 4, 2), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_PIECE, 1, 1, 1), (_SHARD, 1, 1, 4),
-                        (_EVER, 1, 1, 2), (_THAW, 1, 2, 2), (_ICE_BOMB, 1, 3, 2), ("createevenmorerecipes:ginger_snap", 2, 4, 3)]),
+                        (_EVER, 1, 1, 2), (_THAW, 1, 2, 2), (_ICE_BOMB, 1, 3, 2), ("createevenmorerecipes:ginger_snap", 2, 4, 3), (FROST_CHART, 1, 1, 1)]),
+    "trial_rime_archive": (5, [("paper", 3, 8, 6), ("book", 1, 4, 5), ("book+enchant", 1, 1, 4), ("experience_bottle", 2, 4, 3),
+                               ("emerald", 2, 5, 4), (FROST_CHART, 1, 1, 5), (_SHARD, 1, 2, 4), (_TABLET, 1, 1, 1), (_EVER, 1, 2, 3)]),
+    "trial_barracks": (4, [("cooked_salmon", 2, 5, 5), ("arrow", 6, 16, 5), ("emerald", 2, 4, 3), ("name_tag", 1, 1, 1),
+                           (_SHARD, 1, 2, 4), (_THAW, 1, 2, 3), (_ICE_BOMB, 1, 3, 3), (FROST_CHART, 1, 1, 1),
+                           ("createevenmorerecipes:ember_dumpling", 2, 4, 3)]),
+    # an extra roll for every ominous frozen vault
+    "frost_bonus": (1, [(_EVER, 2, 5, 6), (_TABLET, 1, 1, 1), (_AMBER, 1, 3, 3), ("diamond", 1, 3, 3), (_SHARD, 2, 3, 3),
+                        (FROST_CHART, 1, 1, 2), ("golden_apple", 1, 2, 2)]),
     "trial_reliquary": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("diamond", 1, 2, 2), ("golden_apple", 1, 2, 3),
                             ("enchanted_golden_apple", 1, 1, 1),
                             (_SHARD, 1, 2, 6), (_EVER, 1, 2, 4), (_AMBER, 1, 2, 3)]),
@@ -219,7 +234,7 @@ VAULTS = {
                          (_EVER, 1, 3, 6), (_AMBER, 1, 2, 3), (_THAW, 1, 3, 3), (_ICE_BOMB, 2, 4, 3), (_SHARD, 1, 2, 3)]),
     "trial_frozen_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
                                  ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), (_EVER, 2, 4, 7), (_TABLET, 1, 1, 2),
-                                 (_AMBER, 2, 3, 3)]),
+                                 (_AMBER, 2, 3, 3)], "table:createevenmorerecipes:ruins/chest/frost_bonus"),
     "camp": (4, [("emerald", 4, 10, 6), ("experience_bottle", 3, 8, 5), ("golden_carrot", 3, 6, 4), ("name_tag", 1, 1, 2),
                  ("book+enchant", 1, 1, 4), ("wind_charge", 4, 8, 3), (PLATE, 1, 2, 4), (_RALLY, 1, 2, 2),
                  ("music_disc_otherside", 1, 1, 1)], TROPHY % "watchtower"),
@@ -278,6 +293,13 @@ ARENAS = {"gauntlet": {
     "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
                    ("diamond", 1, 3, 3), ("enchanted_golden_apple", 1, 1, 1), (_TONIC, 2, 3, 3)],
                "createevenmorerecipes:rimewarden_trophy"),
+}, "hoarfrost_engine": {
+    # the deep vault: its lever takes a Deep Vault Key
+    "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:deep_vault_key",
+    "waves": [[("hoarfrost_engine", 1)]],
+    "reward": (7, [("emerald", 10, 20, 6), ("experience_bottle", 10, 18, 5), ("golden_apple", 2, 4, 4), ("book+enchant", 1, 2, 7),
+                   ("diamond", 2, 4, 3), ("enchanted_golden_apple", 1, 1, 1), (_EVER, 3, 6, 4), (_TABLET, 1, 1, 2),
+                   (FROST_CHART, 1, 1, 1)], "createevenmorerecipes:hoarfrost_trophy"),
 }, "proving": {
     "waves": [
         [("pillager", 3), ("zombie", 2)],
@@ -1549,6 +1571,129 @@ def rimewarden_hall(b):
     b.chest(1, y, 1, "south", "trial_frost_gate")
 
 
+def buried_engine(b):
+    r = b.room(0, 0, 21, 21, h=12, theme="frost")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # the engine: a frozen drum of copper and iron in the middle, three levers round it
+    b.fill((8, y, 9), (12, y + 2, 13), "waxed_weathered_copper|waxed_oxidized_copper|packed_ice")
+    b.fill((9, y + 3, 10), (11, y + 4, 12), "copper_grate|waxed_oxidized_copper_grate")
+    for x, z in ((8, 9), (12, 9), (8, 13), (12, 13)):
+        b.column(x, z, y, r.y + r.h - 2, "iron_bars[east=false,west=false,north=false,south=false]")
+    for x in (2, 18):
+        for z in range(3, 19, 3):
+            b.column(x, z, y, r.y + r.h - 2, "waxed_oxidized_copper")
+    for x, z in ((4, 5), (16, 5), (10, 16)):
+        b.put(x, y, z, "createevenmorerecipes:frost_engine_lever[pulled=false]")
+    for x, z in ((6, 11), (14, 11)):
+        b.put(x, y, z, _BRAZIER)
+    # the seals over the side stores
+    for x1, x2 in ((1, 4), (16, 19)):
+        b.fill((x1, y, 17), (x2, y + 3, 17), _SEAL)
+    b.fill((5, y, 17), (5, y + 3, 19), "polished_tuff")
+    b.fill((15, y, 17), (15, y + 3, 19), "polished_tuff")
+    b.fill((1, y + 4, 17), (5, y + 4, 19), "polished_tuff")
+    b.fill((15, y + 4, 17), (19, y + 4, 19), "polished_tuff")
+    for x, z in ((10, 6), (6, 15), (14, 15)):
+        b.trap(x, r.y + 1, z, "ruin_frost_plate")
+    r.lights()
+    b.spawner(6, y, 8, "trial_engine")
+    b.spawner(14, y, 8, "trial_engine")
+    b.vault(2, y, 19, "north", "trial_frozen")
+    b.vault(18, y, 19, "north", "trial_frozen_ominous")
+    b.chest(3, y, 19, "north", "trial_reliquary")
+
+
+def frozen_archive(b):
+    r = b.room(0, 0, 17, 21, h=11, theme="frost")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    shelf = "bookshelf|bookshelf|chiseled_bookshelf|packed_ice"
+    for z in (5, 9, 13):
+        for x1, x2 in ((3, 6), (10, 13)):
+            b.fill((x1, y, z), (x2, y + 2, z), shelf)
+            for x in range(x1, x2 + 1):
+                if b.chance(x, y + 3, z) < 0.4:
+                    b.put(x, y + 3, z, "snow[layers=2]|snow[layers=3]")
+    # a gallery along the far wall, up a ladder
+    deck = y + 3
+    b.fill((1, deck, 17), (15, deck, 19), "polished_tuff")
+    b.ladder(1, 16, y, deck, "north")
+    for x in (5, 11):
+        b.column(x, 17, y, deck - 1, "blue_ice")
+    for x in (8,):
+        b.put(x, y, 2, "lectern[facing=south]")
+    b.put(8, y, 11, _BRAZIER)
+    b.trap(8, 8, 9, "ruin_icicle_drop", "down")
+    b.put(8, 9, 9, "packed_ice")
+    r.lights()
+    b.spawner(8, y, 15, "trial_rime_archive")
+    b.chest(2, deck + 1, 19, "north", "trial_rime_archive")
+    b.chest(14, deck + 1, 19, "north", "trial_rime_archive")
+    b.vault(8, deck + 1, 19, "north", "trial_frozen")
+
+
+def hoarfrost_barracks(b):
+    r = b.room(0, 0, 17, 21, h=8, theme="frost")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # bunks down both walls, drifted over
+    for z in (3, 7, 11, 15):
+        for head, foot in ((1, 2), (15, 14)):
+            b.put(head, y, z, "white_wool")
+            b.put(foot, y, z, "light_blue_wool|blue_wool")
+            b.put(head, y, z + 1, "snow[layers=2]|snow[layers=4]|air")
+            b.put(foot, y, z + 1, "spruce_slab[type=bottom]")
+    b.fill((6, y, 9), (10, y, 11), "spruce_slab[type=top]")
+    for x, z in ((8, 5), (8, 15)):
+        b.put(x, y, z, _BRAZIER)
+    for x, z in ((5, 13), (11, 7)):
+        b.put(x, r.y + 1, z, "powder_snow")
+    b.trap(1, y, 18, "ruin_rime_vent", "east")
+    r.lights()
+    b.spawner(5, y, 9, "trial_barracks")
+    b.spawner(11, y, 13, "trial_barracks")
+    b.barrel(2, y, 19, "trial_barracks")
+    b.chest(14, y, 19, "north", "trial_barracks")
+    b.vault(15, y, 18, "west", "trial_frozen")
+
+
+def deep_vault(b):
+    # the antechamber, then the engine hall behind it; the boss wakes only to a Deep Vault Key
+    r = b.room(0, 0, 21, 13, h=9, theme="frost")
+    hall = b.room(0, 12, 21, 23, h=12, theme="frost")
+    b.entrance(r)
+    y = r.feet
+    b.fill((8, y, 12), (12, y + 3, 12), "air")
+    for x in (7, 13):
+        b.column(x, 11, y, y + 4, "blue_ice")
+    b.fill((7, y + 5, 11), (13, y + 5, 11), "blue_ice|packed_ice")
+    for x in (4, 16):
+        b.put(x, y, 6, _BRAZIER)
+    b.trap(10, r.y + 1, 8, "ruin_frost_plate")
+    r.lights()
+    b.vault(1, y, 9, "east", "trial_frozen")
+    b.vault(19, y, 9, "west", "trial_frozen_ominous")
+    b.chest(1, y, 2, "east", "trial_reliquary")
+    b.barrel(19, y, 2, "trial_frost")
+    for x, z in ((4, 17), (16, 17), (4, 24), (16, 24), (6, 30), (14, 30)):
+        b.put(x, y, z, _BRAZIER)
+    for x in (3, 17):
+        for z in (15, 31):
+            b.column(x, z, y, hall.y + hall.h - 2, "waxed_oxidized_copper|blue_ice")
+    for x in range(1, 20):
+        for z in range(13, 34):
+            if 7.5 <= ((x - 10) ** 2 + (z - 23) ** 2) ** 0.5 < 8.5:
+                b.put(x, hall.y + 1, z, "createevenmorerecipes:frost_quartz_bricks")
+    b.fill((8, y, 32), (12, y + 1, 33), "waxed_weathered_copper|packed_ice")
+    b.fill((9, y + 2, 33), (11, y + 5, 33), "copper_grate|blue_ice")
+    hall.lights()
+    b.drum(10, y, 23, "hoarfrost_engine")
+
+
 # a branch of the wing whose room does not fit ends in the alcove
 POOL_FALLBACKS = {_VAULTS_POOL + b: _VAULTS_POOL + "end" for b in ("galleries", "cistern", "reliquary", "gauntlet", "puzzle")}
 
@@ -1559,7 +1704,11 @@ TRIAL_ROOMS = [
     {"id": "icebound_reliquary", "size": (13, 7, 15), "weight": 1, "pool": _VAULTS_POOL + "reliquary", "build": icebound_reliquary},
     {"id": "frozen_gauntlet", "size": (21, 10, 21), "weight": 1, "pool": _VAULTS_POOL + "gauntlet", "build": frozen_gauntlet},
     {"id": "thaw_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _VAULTS_POOL + "puzzle", "build": thaw_puzzle},
-    {"id": "rimewarden_hall", "size": (21, 12, 21), "weight": 40, "build": rimewarden_hall},
+    {"id": "rimewarden_hall", "size": (21, 12, 21), "weight": 60, "build": rimewarden_hall},
+    {"id": "buried_engine", "size": (21, 12, 21), "weight": 30, "build": buried_engine},
+    {"id": "frozen_archive", "size": (17, 11, 21), "weight": 30, "build": frozen_archive},
+    {"id": "hoarfrost_barracks", "size": (17, 8, 21), "weight": 30, "build": hoarfrost_barracks},
+    {"id": "deep_vault", "size": (21, 12, 35), "weight": 60, "build": deep_vault},
     {"id": "frost_alcove", "size": (7, 7, 5), "weight": 1, "pool": _VAULTS_POOL + "end", "build": frost_alcove},
     {"id": "snowdrift_passage", "size": (11, 7, 17), "weight": 6, "build": snowdrift_passage},
     {"id": "ice_bridge", "size": (11, 11, 21), "weight": 6, "build": ice_bridge},

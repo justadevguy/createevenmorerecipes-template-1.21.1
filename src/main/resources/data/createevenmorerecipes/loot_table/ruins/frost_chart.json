@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "functions": [
+            {
+              "function": "minecraft:exploration_map",
+              "destination": "minecraft:on_trial_chambers_maps",
+              "decoration": "minecraft:red_x",
+              "zoom": 2,
+              "skip_existing_chunks": true,
+              "search_radius": 80
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "createevenmorerecipes.ruins.frost_chart"
+              },
+              "target": "item_name"
+            },
+            {
+              "function": "minecraft:set_lore",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "translate": "createevenmorerecipes.ruins.frost_chart.lore"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

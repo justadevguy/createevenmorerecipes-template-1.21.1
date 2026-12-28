@@ -450,6 +450,29 @@ g.lang({
              "Lighting it also melts Rime Seals within 4 blocks."),
 })
 
+# ---- Frozen Vaults chat 4: the levers of the Buried Engine ---------------------------------------------------------------
+for pulled in (False, True):
+    handle = ([7, 6, 2], [9, 8, 9]) if pulled else ([7, 8, 7], [9, 15, 9])
+    g.write_model("block/frost_engine_lever" + ("_pulled" if pulled else ""), {
+        "parent": "minecraft:block/block", "textures": {
+            "base": "minecraft:block/oxidized_copper" if not pulled else "minecraft:block/copper_block",
+            "iron": "minecraft:block/iron_block", "grip": "minecraft:block/blue_ice",
+            "particle": "minecraft:block/oxidized_copper"},
+        "elements": [part([3, 0, 3], [13, 6, 13], "base"), part(*handle, "iron"),
+                     part([6, 5, 1], [10, 9, 3], "grip") if pulled else part([6, 14, 6], [10, 16, 10], "grip")]})
+g.write_json(g.ASSETS / "blockstates/frost_engine_lever.json", {"variants": {
+    "pulled=%s" % str(p).lower(): {"model": "%s:block/frost_engine_lever%s" % (M, "_pulled" if p else "")} for p in (False, True)}})
+g.block_item("frost_engine_lever", "%s:block/frost_engine_lever" % M)
+g.write_json(g.DATA / "loot_table/blocks/frost_engine_lever.json", {"type": "minecraft:block", "pools": []})
+g.tag("minecraft:block/mineable/pickaxe", ["frost_engine_lever"])
+g.lang({
+    "block.%s.frost_engine_lever" % M: "Frost Engine Lever",
+    "%s.engine_lever.more" % M: "The engine groans: %s more", "%s.engine_lever.thawed" % M: "The engine turns over and the ice gives",
+    **g.tooltip("block.%s.frost_engine_lever" % M, "Pull every lever of a Buried Engine to thaw it."),
+    **g.info("frost_engine_lever", "In a Buried Engine room, pull all the levers: the braziers light and the Rime Seals over "
+             "the side stores melt."),
+})
+
 # ---- Frozen Vaults chat 2: the Thaw Puzzle, the Rimewarden ------------------------------------------------------------
 cluster = g.minecraft_texture("block/amethyst_cluster").convert("RGBA")
 for thawed, tone in ((False, (150, 214, 255)), (True, (255, 176, 84))):
@@ -480,7 +503,8 @@ g.lang({
     **g.info("rime_key_shard", "Found in the chests of the Frozen Vaults and won in the Frozen Gauntlet. Four make a Rime Key."),
     **g.info("rime_key", "Hold it and pull the lever of the Rimewarden's Hall, a rare frozen room inside new trial chambers. The key "
              "is spent; if everyone leaves, the fight is off and the key comes back."),
-    **g.info("rimewarden_core", "Dropped by the Rimewarden. Keep it: the deep vaults want it."),
+    **g.info("rimewarden_core", "Dropped by the Rimewarden. Craft it with four Rime Key Shards into a Deep Vault Key."),
+    **g.info("hoarfrost_trophy", "Won at the lever of a Deep Vault, one for each fighter. It cannot be crafted."),
     **g.info("rimebound_trophy", "Won at the lever of a Frozen Gauntlet, one for each fighter. It cannot be crafted."),
     **g.info("rimewarden_trophy", "Won at the lever of the Rimewarden's Hall, one for each fighter. It cannot be crafted."),
 })

@@ -1277,6 +1277,31 @@
    "item.createevenmorerecipes.rimewarden_core.tooltip.summary"
   ]
  },
+ "deep_vault_key": {
+  "hash": "2159ccd8aa40",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/deep_vault_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/deep_vault_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/deep_vault_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.deep_vault_key",
+   "item.createevenmorerecipes.deep_vault_key.tooltip.summary"
+  ]
+ },
+ "hoarfrost_heart": {
+  "hash": "ec4023bf5e02",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/hoarfrost_heart.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hoarfrost_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.hoarfrost_heart",
+   "item.createevenmorerecipes.hoarfrost_heart.tooltip.summary"
+  ]
+ },
  "gloom_pulp": {
   "hash": "18b5b49f2507",
   "files": [

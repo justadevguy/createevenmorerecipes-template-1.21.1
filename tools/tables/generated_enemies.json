@@ -334,5 +334,24 @@
    "item.createevenmorerecipes.rimewarden_spawn_egg",
    "createevenmorerecipes.info.item.rimewarden_spawn_egg"
   ]
+ },
+ "hoarfrost_engine": {
+  "hash": "cac5fd07e0ba",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hoarfrost_engine.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hoarfrost_engine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hoarfrost_engine_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:hoarfrost_engine"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hoarfrost_engine",
+   "item.createevenmorerecipes.hoarfrost_engine_spawn_egg",
+   "createevenmorerecipes.info.item.hoarfrost_engine_spawn_egg"
+  ]
  }
 }

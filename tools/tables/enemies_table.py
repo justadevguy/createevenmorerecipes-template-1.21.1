@@ -162,4 +162,17 @@ ENEMIES = [
               ("minecraft:totem_of_undying", 1, 1, 0.25)],
      "about": "Keeper of the Frozen Vaults, woken with a Rime Key. Light the braziers: stand by one when it draws breath, or "
               "the cold takes you. It later calls husks and drops ice from above, then leaps and calls sentries."},
+    # Frozen Vaults chat 4: the second boss
+    {"id": "hoarfrost_engine", "name": "The Hoarfrost Engine", "base": "walker", "health": 420, "armor": 12, "speed": 0.2,
+     "damage": 11, "knockback": 1, "boss": "white", "egg": (0x2a3c52, 0x9ff0ff),
+     "paint": {"body": ((28, 44, 64), (128, 170, 196)), "studs": (214, 244, 255), "eyes": (110, 250, 255)},
+     "does": [("front_armor", 0.45, 1.5), ("chill", 4), ("slam", 5, 10, 130), ("beam", 32, 12, 120),
+              ("below", 0.66, "turret", 24, 6, 14), ("below", 0.66, "mortar", 3, 9, 110),
+              ("below", 0.33, "nova", 14, 9, 260), ("below", 0.33, "summon", "createevenmorerecipes:icebound_sentry", 2, 500),
+              ("enrage", 0.25), ("death_blast", 3)],
+     "loot": [("createevenmorerecipes:hoarfrost_heart", 1, 2), ("minecraft:emerald", 16, 28),
+              ("minecraft:totem_of_undying", 1, 1, 0.5)],
+     "about": "A war machine the ice kept, woken with a Deep Vault Key. Its front turns blows: get behind it. Break sight when "
+              "the red line shows. Hurt, it turns a turret on you and drops shells; near death it breathes cold, so keep a "
+              "brazier lit."},
 ]

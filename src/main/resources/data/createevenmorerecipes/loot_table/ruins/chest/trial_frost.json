@@ -168,6 +168,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "createevenmorerecipes:ruins/frost_chart",
+          "weight": 1
         }
       ]
     }

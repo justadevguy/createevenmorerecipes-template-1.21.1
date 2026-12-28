@@ -29,7 +29,13 @@ public final class FrozenVaults {
             .sound(SoundType.AMETHYST_CLUSTER).lightLevel(state -> state.getValue(ThawCrystalBlock.THAWED) ? 12 : 4)
             .noOcclusion().noLootTable());
 
+    /** The levers of a Buried Engine. */
+    public static final DeferredBlock<EngineLeverBlock> ENGINE_LEVER = CreateEvenMoreRecipes.BLOCKS.registerBlock("frost_engine_lever",
+        EngineLeverBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(50.0F, 1200.0F)
+            .sound(SoundType.METAL).noOcclusion().noLootTable());
+
     static {
+        CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ENGINE_LEVER);
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(THAW_CRYSTAL);
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(THIN_RIME_ICE);
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(RIME_SEAL);
@@ -43,6 +49,6 @@ public final class FrozenVaults {
     }
 
     public static List<Item> tabItems() {
-        return List.of(THIN_RIME_ICE.asItem(), RIME_SEAL.asItem(), RIME_BRAZIER.asItem(), THAW_CRYSTAL.asItem());
+        return List.of(THIN_RIME_ICE.asItem(), RIME_SEAL.asItem(), RIME_BRAZIER.asItem(), THAW_CRYSTAL.asItem(), ENGINE_LEVER.asItem());
     }
 }

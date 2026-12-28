@@ -191,6 +191,11 @@ ITEMS = [
     ("rime_key", "minecraft:item/trial_key@#8fd8f4", ("shaped", ["FF", "FF"], {"F": "rime_key_shard"}, 1),
      {"tip": "Wakes _the Rimewarden_ at the lever of their hall.", "stack": 16}),
     ("rimewarden_core", ("gear", (150, 214, 240), (236, 252, 255)), [], {"tip": "Taken from _the Rimewarden_. It never thaws.", "fireproof": True}),
+    ("deep_vault_key", "minecraft:item/ominous_trial_key@#8fd8f4",
+     ("shaped", [" S ", "SCS", " S "], {"S": "rime_key_shard", "C": "rimewarden_core"}, 1),
+     {"tip": "Wakes _the Hoarfrost Engine_ in the Deep Vault.", "stack": 16}),
+    ("hoarfrost_heart", ("gear", (190, 236, 252), (255, 255, 255)), [],
+     {"tip": "Torn from _the Hoarfrost Engine_. The Hoarfrost Cannon is built around it.", "fireproof": True}),
     # Bad Omen chat 1
     ("gloom_pulp", ("lump", (108, 72, 124)), ("create:milling", ["gloomroot"], 2, {"also": ["25% gloom_pulp"]}),
      {"tip": "Milled _Gloomroot_. Mixed into _Omen Extract_."}),

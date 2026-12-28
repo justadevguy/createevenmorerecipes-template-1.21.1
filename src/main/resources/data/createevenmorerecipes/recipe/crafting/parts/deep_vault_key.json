@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:rime_key_shard"
+    },
+    "C": {
+      "item": "createevenmorerecipes:rimewarden_core"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:deep_vault_key"
+  }
+}

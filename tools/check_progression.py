@@ -56,6 +56,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
+    MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
     MOD + ":dreadite_shard",
     # Worldgen / mining / oilworks

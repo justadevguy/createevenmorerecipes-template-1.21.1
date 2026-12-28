@@ -571,6 +571,39 @@
    "advancements.createevenmorerecipes.trial_rooms.rimewarden.description"
   ]
  },
+ "trial_rooms_deep_key": {
+  "hash": "06e25df170a6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/deep_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.deep_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.deep_key.description"
+  ]
+ },
+ "trial_rooms_hoarfrost_engine": {
+  "hash": "a0bac689719c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/hoarfrost_engine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_engine.title",
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_engine.description"
+  ]
+ },
+ "trial_rooms_hoarfrost_cannon": {
+  "hash": "7acf5b87e45f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/hoarfrost_cannon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_cannon.title",
+   "advancements.createevenmorerecipes.trial_rooms.hoarfrost_cannon.description"
+  ]
+ },
  "trial_rooms_archivist": {
   "hash": "5feb0f59041e",
   "files": [
