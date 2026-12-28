@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.red_alloy_magnet_grip.name",
+  "display": "createevenmorerecipes:red_alloy_magnet_grip_display",
+  "data": "createevenmorerecipes:red_alloy_magnet_grip_data",
+  "tooltip": "createevenmorerecipes.attachment.red_alloy_magnet_grip.desc",
+  "type": "grip",
+  "sort": 233
+}
