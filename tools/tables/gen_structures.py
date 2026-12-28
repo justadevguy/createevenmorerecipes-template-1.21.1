@@ -157,6 +157,8 @@ def loot_entry(item, low, high, weight):
     functions = []
     if item in (MAP, CHART):
         return {"type": "minecraft:loot_table", "value": item, "weight": weight}
+    if item.startswith("table:"):
+        return {"type": "minecraft:loot_table", "value": item[6:], "weight": weight}
     if item.endswith("+enchant"):
         item = item.split("+")[0]
         functions.append({"function": "minecraft:enchant_randomly"})

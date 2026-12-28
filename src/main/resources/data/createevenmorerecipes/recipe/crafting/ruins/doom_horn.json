@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IHI",
+    "IMI"
+  ],
+  "key": {
+    "I": {
+      "item": "createevenmorerecipes:legion_insignia"
+    },
+    "H": {
+      "item": "createevenmorerecipes:siege_horn"
+    },
+    "M": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:doom_horn"
+  }
+}

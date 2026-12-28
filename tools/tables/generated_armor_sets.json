@@ -384,5 +384,72 @@
    "item.createevenmorerecipes.warforged_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.warforged_boots"
   ]
+ },
+ "legion_officer": {
+  "hash": "6de3112989d9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/legion_officer_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_officer_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/legion_officer_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/legion_officer_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_officer_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/legion_officer_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/legion_officer_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_officer_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/legion_officer_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/legion_officer_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_officer_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/legion_officer_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:legion_officer_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:legion_officer_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:legion_officer_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:legion_officer_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.legion_officer_helmet",
+   "item.createevenmorerecipes.legion_officer_helmet.tooltip.summary",
+   "item.createevenmorerecipes.legion_officer_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.legion_officer_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.legion_officer_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.legion_officer_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.legion_officer_helmet",
+   "item.createevenmorerecipes.legion_officer_chestplate",
+   "item.createevenmorerecipes.legion_officer_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.legion_officer_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.legion_officer_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.legion_officer_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.legion_officer_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.legion_officer_chestplate",
+   "item.createevenmorerecipes.legion_officer_leggings",
+   "item.createevenmorerecipes.legion_officer_leggings.tooltip.summary",
+   "item.createevenmorerecipes.legion_officer_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.legion_officer_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.legion_officer_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.legion_officer_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.legion_officer_leggings",
+   "item.createevenmorerecipes.legion_officer_boots",
+   "item.createevenmorerecipes.legion_officer_boots.tooltip.summary",
+   "item.createevenmorerecipes.legion_officer_boots.tooltip.condition1",
+   "item.createevenmorerecipes.legion_officer_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.legion_officer_boots.tooltip.condition2",
+   "item.createevenmorerecipes.legion_officer_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.legion_officer_boots"
+  ]
  }
 }

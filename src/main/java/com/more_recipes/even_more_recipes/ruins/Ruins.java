@@ -61,6 +61,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import com.more_recipes.even_more_recipes.util.device.DeviceBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /** War Ruins (chat 1): the six enemies, their spawn eggs and the few rules they share. Art, loot and text: tools/ruins. */
 public final class Ruins {
@@ -109,6 +111,35 @@ public final class Ruins {
     public static final BlockKit<SiegeMortarBlock, SiegeMortarBlockEntity> SIEGE_MORTAR = BlockKit.block("siege_mortar", SiegeMortarBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(6.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable())
         .entity(SiegeMortarBlockEntity::new).tab();
+    // War Ruins II chat 3: sieges at home and their rewards
+    public static final DeferredBlock<WarHornBlock> WAR_HORN = horn("war_horn", 0);
+    public static final DeferredBlock<WarHornBlock> SIEGE_HORN = horn("siege_horn", 1);
+    public static final DeferredBlock<WarHornBlock> DOOM_HORN = horn("doom_horn", 2);
+    private static final DeferredRegister<BlockEntityType<?>> HORN_ENTITIES =
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CreateEvenMoreRecipes.MODID);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SiegeHornBlockEntity>> HORN_ENTITY =
+        HORN_ENTITIES.register("war_horn", () -> BlockEntityType.Builder
+            .of(SiegeHornBlockEntity::new, WAR_HORN.get(), SIEGE_HORN.get(), DOOM_HORN.get()).build(null));
+
+    public static final DeferredBlock<WarBannerBlock> WAR_BANNER = CreateEvenMoreRecipes.BLOCKS.registerBlock("war_banner",
+        WarBannerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+    public static final DeferredItem<BlockItem> WAR_BANNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(WAR_BANNER);
+
+    public static final BlockKit<DeviceBlock<WarSentryBlockEntity>, WarSentryBlockEntity> WAR_SENTRY = BlockKit.block("war_sentry",
+            p -> new DeviceBlock<>(p, WarSentryBlockEntity.class, () -> Ruins.WAR_SENTRY.type()),
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion())
+        .entity(WarSentryBlockEntity::new).device().tab();
+
+    public static final DeferredHolder<Item, GrapnelItem> GRAPNEL = ITEMS.register("grapnel_launcher",
+        () -> new GrapnelItem(new Item.Properties().durability(384)));
+
+    private static DeferredBlock<WarHornBlock> horn(String id, int tier) {
+        DeferredBlock<WarHornBlock> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id, p -> new WarHornBlock(p, tier),
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(3.0F, 6.0F).sound(SoundType.COPPER).noOcclusion());
+        CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
     public static final DeferredRegister.Blocks PLAIN_BLOCKS = DeferredRegister.createBlocks(CreateEvenMoreRecipes.MODID);
     public static final DeferredBlock<AmmoDumpBlock> AMMO_DUMP = PLAIN_BLOCKS.registerBlock("ammo_dump", AmmoDumpBlock::new,
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(3.0F, 3.0F).sound(SoundType.WOOD).noLootTable());
@@ -143,6 +174,8 @@ public final class Ruins {
         ENTITIES.register(modEventBus);
         PLAIN_BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        HORN_ENTITIES.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(SiegeHornBlockEntity::trample);
         NeoForge.EVENT_BUS.addListener(Ruins::readDossier);
         modEventBus.addListener(Ruins::attributes);
         NeoForge.EVENT_BUS.addListener(Ruins::friendlyFire);
@@ -152,7 +185,8 @@ public final class Ruins {
     }
 
     public static List<Item> tabItems() {
-        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get())).toList();
+        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get(), WAR_HORN.asItem(), SIEGE_HORN.asItem(), DOOM_HORN.asItem(),
+            WAR_BANNER_ITEM.get(), GRAPNEL.get())).toList();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

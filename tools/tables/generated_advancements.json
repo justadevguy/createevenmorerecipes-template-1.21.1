@@ -406,6 +406,61 @@
    "advancements.createevenmorerecipes.war_ruins.warlord.description"
   ]
  },
+ "war_ruins_call_to_arms": {
+  "hash": "7965bb35eb0e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/call_to_arms.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.call_to_arms.title",
+   "advancements.createevenmorerecipes.war_ruins.call_to_arms.description"
+  ]
+ },
+ "war_ruins_skirmish_held": {
+  "hash": "b97ea329cb6c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/skirmish_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.skirmish_held.title",
+   "advancements.createevenmorerecipes.war_ruins.skirmish_held.description"
+  ]
+ },
+ "war_ruins_siege_held": {
+  "hash": "2feb8c6f5c79",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.siege_held.title",
+   "advancements.createevenmorerecipes.war_ruins.siege_held.description"
+  ]
+ },
+ "war_ruins_great_siege_held": {
+  "hash": "65b46b337a11",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/great_siege_held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.great_siege_held.title",
+   "advancements.createevenmorerecipes.war_ruins.great_siege_held.description"
+  ]
+ },
+ "war_ruins_war_sentry": {
+  "hash": "7e07e56f3932",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_sentry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.war_sentry.title",
+   "advancements.createevenmorerecipes.war_ruins.war_sentry.description"
+  ]
+ },
  "trial_rooms_root": {
   "hash": "378e7913ef3f",
   "files": [

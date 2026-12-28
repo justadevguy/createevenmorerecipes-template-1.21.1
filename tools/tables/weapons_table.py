@@ -20,6 +20,10 @@ Example:
 """
 
 SETS = [
+    # War Ruins II chat 3
+    {"set": "warlord", "name": "Warlord", "material": "warlord_sigil", "pieces": ["hammer"], "durability": 1800, "speed": 7.0, "bonus": 5.0,
+     "enchant": 16, "colours": ((110, 24, 24), (232, 188, 72)), "on_hit": [("lifesteal", 2), ("knockback", 0.8)],
+     "about": "The Warlord's own maul. Every blow gives a heart back."},
     # Trial Chambers expansion chat 2
     {"set": "gale", "name": "Gale", "material": "overseer_core", "pieces": ["hammer"], "durability": 900, "speed": 6.0, "bonus": 3.0,
      "enchant": 14, "colours": ((70, 140, 150), (196, 240, 232)), "on_hit": [("knockback", 1.6)],

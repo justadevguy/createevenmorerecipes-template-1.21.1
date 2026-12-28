@@ -160,6 +160,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "createevenmorerecipes:ruins/war_journal",
+          "weight": 4
         }
       ]
     },
