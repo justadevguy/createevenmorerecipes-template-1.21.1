@@ -23,7 +23,14 @@ public final class FrozenVaults {
         RimeBrazierBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.TUFF_BRICKS)
             .lightLevel(state -> state.getValue(RimeBrazierBlock.LIT) ? 14 : 0).noOcclusion());
 
+    /** The lamps of the Thaw Puzzle. */
+    public static final DeferredBlock<ThawCrystalBlock> THAW_CRYSTAL = CreateEvenMoreRecipes.BLOCKS.registerBlock("thaw_crystal",
+        ThawCrystalBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(50.0F, 1200.0F)
+            .sound(SoundType.AMETHYST_CLUSTER).lightLevel(state -> state.getValue(ThawCrystalBlock.THAWED) ? 12 : 4)
+            .noOcclusion().noLootTable());
+
     static {
+        CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(THAW_CRYSTAL);
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(THIN_RIME_ICE);
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(RIME_SEAL);
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(RIME_BRAZIER);
@@ -36,6 +43,6 @@ public final class FrozenVaults {
     }
 
     public static List<Item> tabItems() {
-        return List.of(THIN_RIME_ICE.asItem(), RIME_SEAL.asItem(), RIME_BRAZIER.asItem());
+        return List.of(THIN_RIME_ICE.asItem(), RIME_SEAL.asItem(), RIME_BRAZIER.asItem(), THAW_CRYSTAL.asItem());
     }
 }

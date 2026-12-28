@@ -6,16 +6,20 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.ruins.FrozenVaults;
+import com.more_recipes.even_more_recipes.ruins.RimeBrazierBlock;
 import com.more_recipes.even_more_recipes.ruins.RuinEnemy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.BossEvent;
@@ -41,7 +45,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -63,6 +70,7 @@ public final class MobPowers {
     public static final Map<String, java.util.function.BiConsumer<Mob, MobSpec.Power>> CUSTOM = new HashMap<>();
     private static final String KEY = "createevenmorerecipes:";
     private static final int WINDUP = 20;
+    private static final int NOVA_WARNING = 40;
     private static final Map<Mob, ServerBossEvent> BARS = new WeakHashMap<>();
 
     /** An explosion of ours: it spares the side that made it and hits for less than its size says. */
@@ -262,6 +270,17 @@ public final class MobPowers {
                     mob.hurtMarked = true;
                 }
             }
+            case "web" -> { // range, cooldown: a cobweb where its target stands
+                if (count(mob, "web") <= 0 && target != null && near(mob, target, power.d(0)) && mob.hasLineOfSight(target)) {
+                    wait(mob, "web", power.i(1));
+                    BlockPos at = target.blockPosition();
+                    if (level.getBlockState(at).isAir() && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                        level.setBlockAndUpdate(at, Blocks.COBWEB.defaultBlockState());
+                        mob.playSound(SoundEvents.SPIDER_AMBIENT, 1.5F, 0.5F);
+                    }
+                }
+            }
+            case "nova" -> nova(level, mob, power, target);
             case "mortar" -> MobAttacks.mortar(level, mob, power);
             case "beam" -> MobAttacks.beam(level, mob, power);
             case "hook" -> MobAttacks.hook(level, mob, power);
@@ -273,6 +292,47 @@ public final class MobPowers {
             case "custom" -> CUSTOM.getOrDefault(power.s(0), (m, p) -> { }).accept(mob, power);
             default -> { } // the others answer to damage, death or arrows
         }
+    }
+
+    /** A wave of cold after a warning: range, damage, cooldown. A lit Rime Brazier shelters from it, and gutters out doing so. */
+    private static void nova(ServerLevel level, Mob mob, MobSpec.Power power, LivingEntity target) {
+        if (mob.getPersistentData().getInt(KEY + "frost") > 0) {
+            level.sendParticles(ParticleTypes.SNOWFLAKE, mob.getX(), mob.getY() + 1.5, mob.getZ(), 6, 1.5, 1.0, 1.5, 0.05);
+            if (count(mob, "frost") > 0)
+                return;
+            mob.playSound(SoundEvents.PLAYER_HURT_FREEZE, 3.0F, 0.5F);
+            level.sendParticles(ParticleTypes.SNOWFLAKE, mob.getX(), mob.getY() + 1, mob.getZ(), 200, 4.0, 1.0, 4.0, 0.3);
+            for (ServerPlayer player : players(level, mob, power.d(0)))
+                if (!shelter(level, player.blockPosition()) && player.hurt(mob.damageSources().freeze(), (float) power.d(1)))
+                    chill(player, 5);
+        } else if (count(mob, "nova") <= 0 && target != null && near(mob, target, power.d(0))) {
+            wait(mob, "nova", power.i(2));
+            wait(mob, "frost", NOVA_WARNING);
+            mob.playSound(SoundEvents.BREEZE_INHALE, 3.0F, 0.4F);
+            for (ServerPlayer player : players(level, mob, power.d(0)))
+                player.displayClientMessage(Component.translatable("createevenmorerecipes.rime_nova"), true);
+        }
+    }
+
+    /** Whether a lit brazier warms this spot; the one that does goes out. */
+    private static boolean shelter(ServerLevel level, BlockPos pos) {
+        int reach = RimeBrazierBlock.WARMTH;
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-reach, -2, -reach), pos.offset(reach, 2, reach))) {
+            BlockState state = level.getBlockState(at);
+            if (state.is(FrozenVaults.RIME_BRAZIER.get()) && state.getValue(RimeBrazierBlock.LIT)
+                && at.distSqr(pos) <= reach * reach) {
+                level.setBlockAndUpdate(at, state.setValue(RimeBrazierBlock.LIT, false));
+                level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Freezes it solid for that long, as powder snow would; leather armor protects. */
+    public static void chill(LivingEntity entity, int seconds) {
+        if (entity.canFreeze()) // frost thaws by 2 a tick
+            entity.setTicksFrozen(Math.max(entity.getTicksFrozen(), entity.getTicksRequiredToFreeze() + seconds * 40));
     }
 
     static void lob(Mob mob, LivingEntity target, MobSpec.Power power) {
@@ -374,7 +434,12 @@ public final class MobPowers {
     static void onDamaged(LivingDamageEvent.Post event) {
         Entity by = event.getSource().getEntity();
         MobSpec spec = by == null ? null : specOf(by);
-        if (spec == null || event.getSource().getDirectEntity() != by)
+        if (spec == null)
+            return;
+        MobSpec.Power frost = spec.power("chill"); // seconds: its shots and wind charges chill as well as its blows
+        if (frost != null && !event.getSource().is(DamageTypeTags.IS_FREEZING))
+            chill(event.getEntity(), frost.i(0));
+        if (event.getSource().getDirectEntity() != by)
             return;
         Mob mob = (Mob) by;
         for (MobSpec.Power power : spec.powers()) {

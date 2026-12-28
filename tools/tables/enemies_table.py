@@ -21,6 +21,9 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("lob", "blast", power, cooldown)          throws a charge that bursts (never breaks blocks); a pillager needs "holds"
     ("lob", "cloud:minecraft:poison", radius, cooldown)   ... or leaves a cloud of an effect
     ("arrows", "minecraft:slowness")           its arrows leave a small cloud where they land (bow and crossbow bases)
+    ("chill", seconds)                         its hits, shots included, freeze solid as powder snow does (leather protects)
+    ("web", range, cooldown)                   a cobweb appears where its target stands
+    ("nova", range, damage, cooldown)          2 s warning, then a wave of cold; a lit Rime Brazier shelters and gutters out
     ("on_hit", effect, seconds, level)         its melee hits give an effect (level 0 is I)
     ("lifesteal", share)                       heals this share of the damage it does
     ("buff", radius, effect, level)            gives nearby enemies an effect every 5 seconds
@@ -126,4 +129,37 @@ ENEMIES = [
      "loot": [("createevenmorerecipes:overseer_core", 1, 2), ("minecraft:emerald", 12, 24), ("minecraft:totem_of_undying", 1, 1, 0.25)],
      "about": "Master of the chambers, woken with an Overseer Key. Slams and pulls, then calls crawlers and throws poison, then "
               "leaps and calls sentries."},
+# Frozen Vaults chat 2: the wing's inhabitants and the Rimewarden
+    {"id": "rime_husk", "name": "Rime Husk", "base": "husk", "health": 28, "armor": 4, "egg": (0xbfe6f2, 0x4a6e8a),
+     "paint": {"body": ((58, 92, 116), (186, 222, 236)), "eyes": (200, 250, 255), "studs": (236, 250, 255)},
+     "does": [("chill", 3), ("on_hit", "minecraft:slowness", 3, 0)],
+     "loot": [("minecraft:snowball", 0, 3), ("minecraft:ice", 0, 2)],
+     "about": "A husk the cold kept. Its blows freeze you solid and slow you. Wear leather, or stand by a brazier."},
+    {"id": "icebound_sentry", "name": "Icebound Sentry", "base": "vindicator", "health": 34, "armor": 8,
+     "holds": "minecraft:iron_axe", "egg": (0x8fb8d0, 0x2c4a66),
+     "paint": {"body": ((38, 66, 92), (134, 184, 208)), "helmet": (196, 232, 244), "shoulders": (170, 214, 232),
+               "studs": (232, 250, 255), "eyes": (150, 235, 255)},
+     "does": [("shield",), ("chill", 3), ("resist", "projectile", 0.4)],
+     "loot": [("minecraft:emerald", 0, 2), ("minecraft:blue_ice", 0, 1, 0.3)],
+     "about": "A guard frozen at its post. It stops hits from the front until it swings, and its axe freezes."},
+    {"id": "frost_weaver", "name": "Frost Weaver", "base": "spider", "health": 22, "armor": 2, "egg": (0xd8f2fa, 0x5a86a8),
+     "paint": {"body": ((96, 132, 156), (214, 242, 250)), "studs": (250, 254, 255)},
+     "does": [("web", 12, 140), ("chill", 2)], "loot": [("minecraft:string", 0, 3), ("minecraft:snowball", 0, 2)],
+     "about": "Spins a web where you stand, then comes for you. Cut free with a sword; its bite freezes."},
+    {"id": "sleet_breeze", "name": "Sleet Breeze", "base": "breeze", "health": 30, "egg": (0xe4f6fc, 0x6a9cc4),
+     "paint": {"body": ((70, 110, 150), (220, 244, 252)), "studs": (246, 254, 255)},
+     "does": [("chill", 4)], "loot": [("minecraft:wind_charge", 0, 3), ("minecraft:breeze_rod", 0, 1, 0.3)],
+     "about": "Its wind charges carry sleet that freezes whoever they hit. It turns arrows away: get in close."},
+    {"id": "rimewarden", "name": "The Rimewarden", "base": "vindicator", "health": 360, "armor": 10, "damage": 9,
+     "knockback": 0.9, "scale": 1.6, "boss": "blue", "holds": "minecraft:diamond_axe", "egg": (0x1f4a66, 0xaee6f8),
+     "paint": {"body": ((26, 54, 84), (122, 180, 212)), "legs": ((40, 60, 80), (110, 150, 176)), "helmet": (210, 244, 255),
+               "sash": (130, 220, 245), "shoulders": (188, 232, 248), "eyes": (120, 255, 255), "studs": (240, 252, 255)},
+     "does": [("chill", 3), ("slam", 5, 8, 130), ("nova", 14, 8, 280),
+              ("below", 0.66, "summon", "createevenmorerecipes:rime_husk", 3, 320), ("below", 0.66, "mortar", 2.5, 7, 100),
+              ("below", 0.33, "leap", 70), ("below", 0.33, "summon", "createevenmorerecipes:icebound_sentry", 2, 500),
+              ("enrage", 0.25), ("death_blast", 2)],
+     "loot": [("createevenmorerecipes:rimewarden_core", 1, 2), ("minecraft:emerald", 12, 24),
+              ("minecraft:totem_of_undying", 1, 1, 0.25)],
+     "about": "Keeper of the Frozen Vaults, woken with a Rime Key. Light the braziers: stand by one when it draws breath, or "
+              "the cold takes you. It later calls husks and drops ice from above, then leaps and calls sentries."},
 ]

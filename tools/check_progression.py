@@ -53,6 +53,8 @@ OWN_NATURAL_SOURCES = {
     MOD + ":warforged_plate", MOD + ":legion_insignia", MOD + ":warlord_sigil",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)
     MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
+    MOD + ":rime_key_shard",  # Frozen Vaults: loot only
+    MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
     MOD + ":dreadite_shard",
     # Worldgen / mining / oilworks

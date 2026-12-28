@@ -3,12 +3,14 @@
     "createevenmorerecipes:bulwark",
     "createevenmorerecipes:copper_sentry",
     "createevenmorerecipes:field_artificer",
+    "createevenmorerecipes:icebound_sentry",
     "createevenmorerecipes:iron_marshal",
     "createevenmorerecipes:legion_grenadier",
     "createevenmorerecipes:legion_hookman",
     "createevenmorerecipes:legion_marksman",
     "createevenmorerecipes:legion_warlord",
     "createevenmorerecipes:overseer",
+    "createevenmorerecipes:rimewarden",
     "createevenmorerecipes:sapper",
     "createevenmorerecipes:standard_bearer"
   ]

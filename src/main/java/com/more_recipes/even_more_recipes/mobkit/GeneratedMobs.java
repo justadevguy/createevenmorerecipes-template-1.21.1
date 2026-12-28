@@ -29,7 +29,17 @@ public final class GeneratedMobs {
         new MobSpec("gale_shade", "stray", 0x9FC4D0, 0x35506A, 24.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:bow", null,
             List.of(MobSpec.p("arrows", "minecraft:levitation"), MobSpec.p("blink", 140))),
         new MobSpec("overseer", "vindicator", 0x2F5D50, 0xE0884E, 320.0, 10.0, 0.0, 9.0, 0.9, 1.5, 40, "minecraft:netherite_axe", BossEvent.BossBarColor.GREEN,
-            List.of(MobSpec.p("slam", 5, 9, 130), MobSpec.p("pull", 12, 160), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rust_crawler", 3, 300), MobSpec.p("below", 0.66D, "lob", "cloud:minecraft:poison", 2.5D, 110), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:copper_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))));
+            List.of(MobSpec.p("slam", 5, 9, 130), MobSpec.p("pull", 12, 160), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rust_crawler", 3, 300), MobSpec.p("below", 0.66D, "lob", "cloud:minecraft:poison", 2.5D, 110), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:copper_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))),
+        new MobSpec("rime_husk", "husk", 0xBFE6F2, 0x4A6E8A, 28.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("chill", 3), MobSpec.p("on_hit", "minecraft:slowness", 3, 0))),
+        new MobSpec("icebound_sentry", "vindicator", 0x8FB8D0, 0x2C4A66, 34.0, 8.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_axe", null,
+            List.of(MobSpec.p("shield"), MobSpec.p("chill", 3), MobSpec.p("resist", "projectile", 0.4D))),
+        new MobSpec("frost_weaver", "spider", 0xD8F2FA, 0x5A86A8, 22.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("web", 12, 140), MobSpec.p("chill", 2))),
+        new MobSpec("sleet_breeze", "breeze", 0xE4F6FC, 0x6A9CC4, 30.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("chill", 4))),
+        new MobSpec("rimewarden", "vindicator", 0x1F4A66, 0xAEE6F8, 360.0, 10.0, 0.0, 9.0, 0.9, 1.6, 40, "minecraft:diamond_axe", BossEvent.BossBarColor.BLUE,
+            List.of(MobSpec.p("chill", 3), MobSpec.p("slam", 5, 8, 130), MobSpec.p("nova", 14, 8, 280), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rime_husk", 3, 320), MobSpec.p("below", 0.66D, "mortar", 2.5D, 7, 100), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))));
 
     private GeneratedMobs() {
     }

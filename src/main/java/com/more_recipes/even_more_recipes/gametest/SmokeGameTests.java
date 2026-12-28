@@ -1002,13 +1002,14 @@ public class SmokeGameTests {
      */
     @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
     public static void theFrozenVaultsGenerateBehindTheirGate(GameTestHelper helper) {
+        List<String> deep = List.of("frozen_gauntlet", "thaw_puzzle", "rimewarden_hall");
         ServerLevel level = helper.getLevel();
         Structure chambers = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
             .getOrThrow(BuiltinStructures.TRIAL_CHAMBERS);
         var generator = level.getChunkSource().getGenerator();
         Map<String, Integer> found = new TreeMap<>();
         int gates = 0, whole = 0, tried = 0;
-        while (tried < 400 && whole < 3) {
+        while (tried < 400 && (whole < 3 || !found.keySet().containsAll(deep))) {
             StructureStart start = chambers.generate(level.registryAccess(), generator, generator.getBiomeSource(),
                 level.getChunkSource().randomState(), level.getStructureManager(), 7919L * ++tried, new ChunkPos(tried * 64, 0), 0,
                 level, biome -> true);
@@ -1016,7 +1017,7 @@ public class SmokeGameTests {
             for (StructurePiece piece : start.getPieces()) {
                 String element = piece instanceof PoolElementStructurePiece p ? p.getElement().toString() : "";
                 for (String room : new String[] {"frost_gate", "glacier_galleries", "frozen_cistern", "icebound_reliquary",
-                    "frost_alcove", "snowdrift_passage", "ice_bridge"}) {
+                    "frost_alcove", "snowdrift_passage", "ice_bridge", "frozen_gauntlet", "thaw_puzzle", "rimewarden_hall"}) {
                     if (element.contains("trial/" + room)) {
                         rooms.add(room);
                     }
@@ -1027,7 +1028,7 @@ public class SmokeGameTests {
             whole += rooms.containsAll(List.of("glacier_galleries", "frozen_cistern", "icebound_reliquary")) ? 1 : 0;
         }
         CreateEvenMoreRecipes.LOGGER.info("[frozen vaults] {} chambers: {} with a whole wing, rooms {}", tried, whole, found);
-        if (whole == 0 || !found.containsKey("snowdrift_passage") || !found.containsKey("ice_bridge")) {
+        if (whole == 0 || !found.keySet().containsAll(deep) || !found.containsKey("snowdrift_passage") || !found.containsKey("ice_bridge")) {
             helper.fail(tried + " chambers, " + gates + " with a Frost Gate, none whole or a hallway room missing: " + found);
         }
         helper.succeed();

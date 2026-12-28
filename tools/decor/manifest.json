@@ -2681,6 +2681,26 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/forgehand_trophy.json"
     ]
   },
+  "rimebound_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rimebound_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rimebound_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rimebound_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rimebound_trophy.json"
+    ]
+  },
+  "rimewarden_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rimewarden_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rimewarden_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rimewarden_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rimewarden_trophy.json"
+    ]
+  },
   "overseer_trophy": {
     "shape": "statue",
     "tool": "pickaxe",
