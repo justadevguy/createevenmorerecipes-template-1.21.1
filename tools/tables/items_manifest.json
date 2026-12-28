@@ -1180,7 +1180,7 @@
   ]
  },
  "legion_insignia": {
-  "hash": "f4e2aed744cc",
+  "hash": "2879a3de9767",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/legion_insignia.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/legion_insignia.json"
@@ -1192,7 +1192,7 @@
   ]
  },
  "warlord_sigil": {
-  "hash": "42bd593dc4fa",
+  "hash": "b0c8c0eca71b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warlord_sigil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_sigil.json"

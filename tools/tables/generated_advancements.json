@@ -407,7 +407,7 @@
   ]
  },
  "war_ruins_call_to_arms": {
-  "hash": "f9d5e2bde26e",
+  "hash": "7965bb35eb0e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/call_to_arms.json"
   ],
@@ -418,7 +418,7 @@
   ]
  },
  "war_ruins_skirmish_held": {
-  "hash": "3c306a4cf811",
+  "hash": "b97ea329cb6c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/skirmish_held.json"
   ],
@@ -429,7 +429,7 @@
   ]
  },
  "war_ruins_siege_held": {
-  "hash": "f48e37a0104a",
+  "hash": "2feb8c6f5c79",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_held.json"
   ],
@@ -440,7 +440,7 @@
   ]
  },
  "war_ruins_great_siege_held": {
-  "hash": "175f4aa70611",
+  "hash": "65b46b337a11",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/great_siege_held.json"
   ],
@@ -451,7 +451,7 @@
   ]
  },
  "war_ruins_war_sentry": {
-  "hash": "3bdf526ad1c3",
+  "hash": "7e07e56f3932",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_sentry.json"
   ],

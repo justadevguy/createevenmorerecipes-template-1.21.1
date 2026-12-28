@@ -136,7 +136,7 @@
   ]
  },
  "legion_warlord": {
-  "hash": "e1d1658a8500",
+  "hash": "844469ebc106",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_warlord.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_warlord.json",
