@@ -89,6 +89,7 @@ import com.more_recipes.even_more_recipes.ruins.TrialRooms;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import com.more_recipes.even_more_recipes.ruins.AlarmBellBlockEntity;
 
 /**
  * Permanent runtime smoke tests: they run the mod's own code in a real server world, which the static
@@ -959,6 +960,12 @@ public class SmokeGameTests {
                         drum.waves().forEach(wave -> wave.stream().filter(mob -> EntityType.byString(mob).isEmpty())
                             .forEach(mob -> p.add(id + " drum", "no entity " + mob)));
                         checkLootTable(p, level, id + " drum", ResourceLocation.parse(drum.reward()));
+                    } else if (be instanceof AlarmBellBlockEntity bell) {
+                        if (bell.mobs().isEmpty()) {
+                            p.add(id + " bell", "calls nobody");
+                        }
+                        bell.mobs().stream().filter(mob -> EntityType.byString(mob).isEmpty())
+                            .forEach(mob -> p.add(id + " bell", "no entity " + mob));
                     } else if (be instanceof VaultBlockEntity) {
                         CompoundTag config = be.saveWithoutMetadata(level.registryAccess()).getCompound("config");
                         checkLootTable(p, level, id + " vault", ResourceLocation.parse(config.getString("loot_table")));

@@ -171,4 +171,12 @@ ITEMS = [
     ("dreadite_shard", ("crystal", (132, 72, 196), (232, 190, 255)), [], {"tip": "Found in _Dread Vaults_. Four make a _Dreadite Ingot_."}),
     # War Ruins chat 3: only from the ruins
     ("warforged_plate", ("plate", (86, 78, 74), (176, 62, 44)), [], {"tip": "Old war plate. Found only in ruins.", "stack": 64}),
+    # War Ruins II: the Iron Legion campaign (intel from the battlefields' war chests)
+    ("intel_flight_log", ("sheet", (196, 172, 120)), [], {"name": "Flight Log", "tip": "Legion intel from the _Crashed Dreadnought_.", "stack": 16}),
+    ("intel_manifest", ("sheet", (150, 178, 190)), [], {"name": "Cargo Manifest", "tip": "Legion intel from the _Drowned Dock_.", "stack": 16}),
+    ("intel_firing_orders", ("sheet", (190, 130, 100)), [], {"name": "Firing Orders", "tip": "Legion intel from the _Artillery Fort_.", "stack": 16}),
+    ("intel_timetable", ("sheet", (160, 160, 168)), [], {"name": "Troop Timetable", "tip": "Legion intel from the _Rail Depot_.", "stack": 16}),
+    ("intel_dispatch", ("sheet", (170, 70, 60)), [], {"name": "Sealed Dispatch", "tip": "Legion intel from the _Nether Siege Camp_.", "stack": 16}),
+    ("war_dossier", ("plate", (108, 84, 60), (196, 40, 36)), ("shapeless", ["intel_flight_log", "intel_manifest", "intel_firing_orders", "intel_timetable", "intel_dispatch"], 1),
+     {"name": "War Dossier", "tip": "Read it to draw the map to the _Warlord's Stronghold_.", "stack": 1}),
 ]

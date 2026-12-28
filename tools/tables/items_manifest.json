@@ -1105,5 +1105,78 @@
    "item.createevenmorerecipes.warforged_plate",
    "item.createevenmorerecipes.warforged_plate.tooltip.summary"
   ]
+ },
+ "intel_flight_log": {
+  "hash": "352b09723426",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_flight_log.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/intel_flight_log.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.intel_flight_log",
+   "item.createevenmorerecipes.intel_flight_log.tooltip.summary"
+  ]
+ },
+ "intel_manifest": {
+  "hash": "1851551d1db0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_manifest.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/intel_manifest.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.intel_manifest",
+   "item.createevenmorerecipes.intel_manifest.tooltip.summary"
+  ]
+ },
+ "intel_firing_orders": {
+  "hash": "e2a97e36bc34",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_firing_orders.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/intel_firing_orders.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.intel_firing_orders",
+   "item.createevenmorerecipes.intel_firing_orders.tooltip.summary"
+  ]
+ },
+ "intel_timetable": {
+  "hash": "e6b6e2351d7f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_timetable.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/intel_timetable.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.intel_timetable",
+   "item.createevenmorerecipes.intel_timetable.tooltip.summary"
+  ]
+ },
+ "intel_dispatch": {
+  "hash": "af1dc1f6ac84",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_dispatch.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/intel_dispatch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.intel_dispatch",
+   "item.createevenmorerecipes.intel_dispatch.tooltip.summary"
+  ]
+ },
+ "war_dossier": {
+  "hash": "32b7515ac6ac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_dossier.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_dossier.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/war_dossier.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_dossier",
+   "item.createevenmorerecipes.war_dossier.tooltip.summary"
+  ]
  }
 }

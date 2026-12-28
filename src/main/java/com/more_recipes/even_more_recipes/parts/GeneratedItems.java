@@ -91,6 +91,12 @@ public final class GeneratedItems {
         add("war_chest_key", new Item.Properties());
         add("dreadite_shard", new Item.Properties());
         add("warforged_plate", new Item.Properties().stacksTo(64));
+        add("intel_flight_log", new Item.Properties().stacksTo(16));
+        add("intel_manifest", new Item.Properties().stacksTo(16));
+        add("intel_firing_orders", new Item.Properties().stacksTo(16));
+        add("intel_timetable", new Item.Properties().stacksTo(16));
+        add("intel_dispatch", new Item.Properties().stacksTo(16));
+        add("war_dossier", new Item.Properties().stacksTo(1));
     }
 
     private GeneratedItems() {}

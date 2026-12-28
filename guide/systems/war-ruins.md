@@ -27,7 +27,7 @@ None carries a TaCZ gun. All implement `RuinEnemy`: they cannot damage each othe
 
 ## The Iron Legion (War Ruins II chat 1)
 
-Eight table enemies (`enemies_table.py`), spawn eggs only until chat 2's battlefields spawn them.
+Eight table enemies (`enemies_table.py`): spawn eggs, and the battlefields' spawners.
 
 | Id | Base | What it does |
 |---|---|---|
@@ -45,6 +45,33 @@ Eight table enemies (`enemies_table.py`), spawn eggs only until chat 2's battlef
   `gen_enemies.machine`; the core box is at (0, 0) of the 128x64 texture and the sensor at (32, 0)).
 - None of them breaks blocks. Advancements: `war_ruins/legion_sweep`, `siege_walker`, `warlord`.
 - Not tried in a game: the fights, the telegraphs' timing and how the turret and walker look in motion.
+
+## Battlefields (War Ruins II chat 2)
+
+Six more entries of `structures_table.py` (`"group": "battle"`), spawning the Iron Legion.
+
+| Id | Where | Fight and objectives | Intel in its war chest |
+|---|---|---|---|
+| `crashed_dreadnought` | surface 47x23 | hold, mid and deck spawners; alarm bell, dumps | `intel_flight_log` |
+| `drowned_dock` | `"where": "sea"` (floor 5 under the water, oceans) | warehouse and pier spawners; mortar on the gunboat, bell | `intel_manifest` |
+| `artillery_fort` | mountains and hills | Siege Walker boss, three mortars, magazine, bell | `intel_firing_orders` |
+| `rail_depot` | underground y -28 to 8 | platform and train spawners; mortar on the engine | `intel_timetable` |
+| `nether_siege_camp` | `"where": "nether"` (y 38-70) | hounds, blazes, wither skeletons; mortar, bell | `intel_dispatch` |
+| `warlord_stronghold` | rare, 47x47 | the Warlord (never scales), two mortars, two bells, dumps | two war chests with plates |
+
+- **Campaign:** the five intel items (`items_table.py`, loot only) make a `war_dossier`; right-clicking it
+  (`Ruins.readDossier`) rolls `loot_table/ruins/stronghold_map.json` and is used up only if a map came out (Overworld).
+  The Nether camp and the Stronghold are not on Field Maps (`"own_map"`).
+- **Alarm bell** (`legion_alarm_bell`): with a survival player within 16, two soldiers every 15 s, at most 4 alive and 8 in
+  all, then 30 minutes of silence. Its soldiers are the structure's `b.bell(x, y, z, mobs)`. Breaking it stops it.
+- **Siege mortar** (`siege_mortar`): shells a survival player in the open (sees the sky) 7-40 blocks away, 8 damage in a
+  2.5 ring, 1.5 s warning, every 5 s. Shares `MobAttacks.ring` / `land` with the Grenadier.
+- **Ammo dump** (`ammo_dump`): Flint and Steel, Fire Charge or a projectile; 3 s fuse, lights dumps within 6 blocks, explodes
+  with no block damage, drops `ruins/chest/dump`.
+- Objective block art, models and text: `tools/ruins/gen_ruins.py`. Advancements (bell, mortar, dump, dossier, every
+  battlefield) come from `gen_structures.py`.
+- Not tried in a game: finding the places, the fights, mortar and bell pacing, the dossier map, and whether TaCZ bullets
+  light a dump.
 
 ## Rendering
 
