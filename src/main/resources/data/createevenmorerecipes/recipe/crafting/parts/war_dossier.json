@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:intel_flight_log"
+    },
+    {
+      "item": "createevenmorerecipes:intel_manifest"
+    },
+    {
+      "item": "createevenmorerecipes:intel_firing_orders"
+    },
+    {
+      "item": "createevenmorerecipes:intel_timetable"
+    },
+    {
+      "item": "createevenmorerecipes:intel_dispatch"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:war_dossier"
+  }
+}

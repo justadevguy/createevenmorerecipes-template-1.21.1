@@ -42,6 +42,25 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.minecraft.world.item.Tier;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** War Ruins (chat 1): the six enemies, their spawn eggs and the few rules they share. Art, loot and text: tools/ruins. */
 public final class Ruins {
@@ -84,6 +103,18 @@ public final class Ruins {
 
     public static final DeferredItem<BlockItem> BULB_LOCK_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(BULB_LOCK);
 
+    public static final BlockKit<AlarmBellBlock, AlarmBellBlockEntity> ALARM_BELL = BlockKit.block("legion_alarm_bell", AlarmBellBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(4.0F, 6.0F).sound(SoundType.ANVIL).noOcclusion().noLootTable())
+        .entity(AlarmBellBlockEntity::new).tab();
+    public static final BlockKit<SiegeMortarBlock, SiegeMortarBlockEntity> SIEGE_MORTAR = BlockKit.block("siege_mortar", SiegeMortarBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(6.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable())
+        .entity(SiegeMortarBlockEntity::new).tab();
+    public static final DeferredRegister.Blocks PLAIN_BLOCKS = DeferredRegister.createBlocks(CreateEvenMoreRecipes.MODID);
+    public static final DeferredBlock<AmmoDumpBlock> AMMO_DUMP = PLAIN_BLOCKS.registerBlock("ammo_dump", AmmoDumpBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(3.0F, 3.0F).sound(SoundType.WOOD).noLootTable());
+    public static final DeferredHolder<Item, BlockItem> AMMO_DUMP_ITEM = ITEMS.register("ammo_dump",
+        () -> new BlockItem(AMMO_DUMP.get(), new Item.Properties()));
+
     /** Diamond-grade, repaired with the plates the ruins give. */
     public static final Tier WARFORGED = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1900, 8.0F, 3.0F, 14,
         () -> Ingredient.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "warforged_plate"))));
@@ -110,7 +141,9 @@ public final class Ruins {
 
     public static void register(IEventBus modEventBus) {
         ENTITIES.register(modEventBus);
+        PLAIN_BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(Ruins::readDossier);
         modEventBus.addListener(Ruins::attributes);
         NeoForge.EVENT_BUS.addListener(Ruins::friendlyFire);
         NeoForge.EVENT_BUS.addListener(Ruins::effects);
@@ -119,7 +152,7 @@ public final class Ruins {
     }
 
     public static List<Item> tabItems() {
-        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), BULB_LOCK_ITEM.get())).toList();
+        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get())).toList();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
@@ -145,5 +178,57 @@ public final class Ruins {
         if (effect != null && event.getEntity() instanceof RuinEnemy
             && (effect.is(MobEffects.POISON) || effect.is(MobEffects.CONFUSION)))
             event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+
+    /** Awards an advancement whose criterion only code can meet. */
+    static void award(ServerPlayer player, String path) {
+        AdvancementHolder advancement = player.server.getAdvancements()
+            .get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, path));
+        if (advancement != null)
+            advancement.value().criteria().keySet().forEach(criterion -> player.getAdvancements().award(advancement, criterion));
+    }
+
+    /** The nearest living survival player between min and max blocks of a block, or null. */
+    static ServerPlayer nearestSurvivor(ServerLevel level, BlockPos pos, double min, double max) {
+        Vec3 centre = SableCompat.toGlobal(level, pos, Vec3.atCenterOf(pos));
+        ServerPlayer best = null;
+        double closest = max * max;
+        for (ServerPlayer player : level.players()) {
+            if (!player.isAlive() || player.isCreative() || player.isSpectator())
+                continue;
+            double distance = SableCompat.distanceSqr(level, player.position(), centre);
+            if (distance >= min * min && distance <= closest) {
+                best = player;
+                closest = distance;
+            }
+        }
+        return best;
+    }
+
+    /** The five intel pieces make a War Dossier; reading it draws the map to the Warlord's Stronghold. */
+    private static void readDossier(PlayerInteractEvent.RightClickItem event) {
+        ItemStack dossier = event.getItemStack();
+        if (!BuiltInRegistries.ITEM.getKey(dossier.getItem()).equals(
+                ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "war_dossier")))
+            return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        if (!(event.getEntity() instanceof ServerPlayer player) || !(event.getLevel() instanceof ServerLevel level))
+            return;
+        LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "ruins/stronghold_map")));
+        LootParams params = new LootParams.Builder(level)
+            .withParameter(LootContextParams.ORIGIN, player.position()).create(LootContextParamSets.CHEST);
+        List<ItemStack> maps = table.getRandomItems(params).stream().filter(stack -> stack.is(Items.FILLED_MAP)).toList();
+        if (maps.isEmpty()) {
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.ruins.no_stronghold"), true);
+            return;
+        }
+        dossier.consume(1, player);
+        maps.forEach(map -> {
+            if (!player.addItem(map))
+                player.drop(map, false);
+        });
+        level.playSound(null, player.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 }

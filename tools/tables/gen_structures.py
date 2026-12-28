@@ -100,6 +100,17 @@ class Builder(RoomKit, Structure):
             nbt["key"] = entry["key"]
         self.put(x, y, z, block, nbt=nbt)
 
+    def bell(self, x, y, z, mobs):
+        """A Legion alarm bell that calls these mobs while players are near."""
+        self.put(x, y, z, "%s:legion_alarm_bell" % M,
+                 nbt={"id": "%s:legion_alarm_bell" % M, "mobs": [mob_id(m) for m in mobs]})
+
+    def mortar(self, x, y, z):
+        self.put(x, y, z, "%s:siege_mortar" % M, nbt={"id": "%s:siege_mortar" % M})
+
+    def dump(self, x, y, z):
+        self.put(x, y, z, "%s:ammo_dump[lit=false]" % M)
+
     def trap(self, x, y, z, kind, facing="up"):
         self.put(x, y, z, "%s:%s[facing=%s,powered=false]" % (M, kind, facing))
 
@@ -169,10 +180,10 @@ CHAMBER_FINDS = [("chamber_chart/" + t.rsplit("/", 1)[-1], t, chance, CHART) for
     ("chamber_attachments", "chests/trial_chambers/reward_ominous", 0.1, "%s:ruins/chamber_attachments" % M)]
 
 
-def chest_table(rolls, items, trophy=None):
+def chest_table(rolls, items, *always):
     pools = [{"rolls": rolls, "entries": [loot_entry(*i) for i in items]}]
-    if trophy:  # always one
-        pools.append({"rolls": 1, "entries": [loot_entry(trophy, 1, 1, 1)]})
+    for item in always:  # one of each, every time
+        pools.append({"rolls": 1, "entries": [loot_entry(item, 1, 1, 1)]})
     return {"type": "minecraft:chest", "pools": pools}
 
 
@@ -181,6 +192,14 @@ def reward_table(items, key_chance):
     if key_chance < 1:
         key["conditions"] = [{"condition": "minecraft:random_chance", "chance": key_chance}]
     return {"type": "minecraft:chest", "pools": [{"rolls": 2, "entries": [loot_entry(*i) for i in items]}, key]}
+
+
+def map_table(tag, name, radius):
+    return {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:map", "functions": [
+            {"function": "minecraft:exploration_map", "destination": tag, "decoration": "minecraft:red_x", "zoom": 2,
+             "skip_existing_chunks": False, "search_radius": radius},
+            {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.%s" % (M, name)}, "target": "item_name"}]}]}]}
 
 
 def location_criterion(where):
@@ -225,9 +244,11 @@ def ruin(owned, e):
                                   "processors": "minecraft:empty", "projection": "rigid"}}]})
     structure = {"type": "minecraft:jigsaw", "biomes": "#%s:has_structure/%s" % (M, uid), "spawn_overrides": {},
                  "start_pool": ref + "/start", "size": 1, "max_distance_from_center": 80, "use_expansion_hack": False}
-    if e["where"] == "underground":
+    if e["where"] in ("underground", "nether"):
         low, high = e["heights"]
-        structure.update(step="underground_structures", terrain_adaptation="encapsulate", start_height={
+        nether = e["where"] == "nether"  # no heightmap there: it would find the bedrock roof
+        structure.update(step="surface_structures" if nether else "underground_structures",
+                         terrain_adaptation="none" if nether else "encapsulate", start_height={
             "type": "minecraft:uniform", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}})
     else:
         structure.update(step="surface_structures", terrain_adaptation="beard_thin" if e["where"] == "surface" else "none",
@@ -244,7 +265,8 @@ def ruin(owned, e):
 
 
 def shared(owned):
-    owned.new("shared", (LOADOUTS, CHESTS, VAULTS, REWARDS, ARENAS, ADVANCEMENT_ROOT, MAP_FINDS, [e["id"] for e in STRUCTURES]), None)
+    mapped = ["%s:%s" % (M, e["id"]) for e in STRUCTURES if not e.get("own_map")]
+    owned.new("shared", ("counter_battery", LOADOUTS, CHESTS, VAULTS, REWARDS, ARENAS, ADVANCEMENT_ROOT, MAP_FINDS, [(e["id"], e.get("group")) for e in STRUCTURES], mapped), None)
     loot = g.DATA / "loot_table/ruins"
     for name, table in CHESTS.items():
         write(owned, loot / ("chest/%s.json" % name), chest_table(*table))
@@ -256,12 +278,11 @@ def shared(owned):
         for tier, reward in tiers.items():
             write(owned, loot / ("spawner/%s_%s.json" % (name, tier)), reward_table(*reward))
     tag = "%s:war_ruins" % M
-    write(owned, g.DATA / "tags/worldgen/structure/war_ruins.json", {"values": ["%s:%s" % (M, e["id"]) for e in STRUCTURES]})
-    write(owned, loot / "field_map.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
-        "type": "minecraft:item", "name": "minecraft:map", "functions": [
-            {"function": "minecraft:exploration_map", "destination": tag, "decoration": "minecraft:red_x", "zoom": 2,
-             "skip_existing_chunks": False, "search_radius": 60},
-            {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.field_map" % M}, "target": "item_name"}]}]}]})
+    write(owned, g.DATA / "tags/worldgen/structure/war_ruins.json", {"values": mapped})
+    write(owned, loot / "field_map.json", map_table(tag, "field_map", 60))
+    # the War Dossier (Ruins.readDossier) draws the one map to the finale
+    write(owned, g.DATA / "tags/worldgen/structure/warlord_stronghold.json", {"values": ["%s:warlord_stronghold" % M]})
+    write(owned, loot / "stronghold_map.json", map_table("%s:warlord_stronghold" % M, "stronghold_map", 100))
     for table, chance in MAP_FINDS:
         name = "ruin_map/" + table.rsplit("/", 1)[-1]
         write(owned, g.DATA / ("loot_modifiers/%s.json" % name), {"type": "neoforge:add_table", "conditions": [
@@ -286,16 +307,30 @@ def shared(owned):
                     [["found"]], background="minecraft:textures/block/deepslate_tiles.png")
     add_advancement(owned, "war_ruins/war_chest_key", KEY, root, "Under Lock", "Take a War Chest Key from a beaten spawner",
                     {"done": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [KEY]}]}}}, [["done"]])
-    add_advancement(owned, "war_ruins/all_ruins", "minecraft:map", root, "Old Battlefields", "Set foot in every kind of ruin",
-                    {e["id"]: location_criterion("%s:%s" % (M, e["id"])) for e in STRUCTURES},
-                    [[e["id"]] for e in STRUCTURES], frame="challenge")
+    for path, icon, title, text, group in (
+            ("all_ruins", "minecraft:map", "Old Battlefields", "Set foot in every kind of ruin", None),
+            ("all_battlefields", "minecraft:iron_sword", "War Tourist", "Set foot on every battlefield of the Iron Legion", "battle")):
+        ids = [e["id"] for e in STRUCTURES if e.get("group") == group]
+        add_advancement(owned, "war_ruins/" + path, icon, root, title, text,
+                        {i: location_criterion("%s:%s" % (M, i)) for i in ids}, [[i] for i in ids], frame="challenge")
+    add_advancement(owned, "war_ruins/war_dossier", "%s:war_dossier" % M, root, "Know Your Enemy",
+                    "Put the five pieces of Legion intel together",
+                    {"done": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["%s:war_dossier" % M]}]}}},
+                    [["done"]], frame="goal")
+    for path, icon, title, text in (
+            ("silence", "%s:legion_alarm_bell" % M, "Silence", "Break a Legion alarm bell before it calls the whole army"),
+            ("counter_battery", "%s:siege_mortar" % M, "Counter-Battery", "Break a Legion siege mortar"),
+            ("sabotage", "%s:ammo_dump" % M, "Sabotage", "Blow up a Legion ammo dump")):
+        add_advancement(owned, "war_ruins/" + path, icon, root, title, text,
+                        {"done": {"trigger": "minecraft:impossible"}}, [["done"]])
     add_advancement(owned, "war_ruins/arena_champion", "%s:war_drum" % M, root, "Last One Standing",
                     "Win every wave of a Proving Grounds", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
                     frame="challenge")
     add_advancement(owned, "war_ruins/gauntlet_champion", "%s:gauntlet_lever" % M, root, "Pull and Pray",
                     "Clear a Gauntlet Arena in a trial chamber", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
                     frame="challenge")
-    owned.lang({"%s.ruins.field_map" % M: "Field Map",
+    owned.lang({"%s.ruins.field_map" % M: "Field Map", "%s.ruins.stronghold_map" % M: "Stronghold Map",
+                "%s.ruins.no_stronghold" % M: "The dossier only makes sense in the Overworld",
                 "%s.ruins.chamber_chart" % M: "Chamber Chart",
                 **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
                          "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "
