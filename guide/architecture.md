@@ -93,3 +93,7 @@ Copy-pasted families were folded into helpers; each machine still keeps **its ow
 
 ## JEI
 `compat/jei/`: `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories. Per-system categories and info pages are listed in each system guide. New info pages need no Java: `AutoInfoJEI` gives every own item with a lang key `createevenmorerecipes.info.item.<id>` a page (a `compressed_` / `supercompressed_` item without a key shows the plain one's).
+
+## Commands
+
+`command/LocateStructureCommand`: `/cemr locate structure <id|#tag> [n]` (also under `/createevenmorerecipes`), the n-th closest structure, n 1-10, permission level 2 like `/locate`. Own search: every placement region ring by ring (at most 100 rings) until nothing further out can beat the n-th hit, ranked by horizontal distance, so #1 can be closer than what vanilla `/locate` reports (vanilla stops at the first ring with a hit). It blocks the server thread while searching (a mansion at n 10 took 9 s). Registered on `RegisterCommandsEvent`; no game test (the test world generates no structures): check with a dedicated server and RCON.
