@@ -4,6 +4,10 @@
     "createevenmorerecipes:trench_bunker",
     "createevenmorerecipes:ruined_foundry",
     "createevenmorerecipes:proving_grounds",
-    "createevenmorerecipes:siege_citadel"
+    "createevenmorerecipes:siege_citadel",
+    "createevenmorerecipes:crashed_dreadnought",
+    "createevenmorerecipes:drowned_dock",
+    "createevenmorerecipes:artillery_fort",
+    "createevenmorerecipes:rail_depot"
   ]
 }

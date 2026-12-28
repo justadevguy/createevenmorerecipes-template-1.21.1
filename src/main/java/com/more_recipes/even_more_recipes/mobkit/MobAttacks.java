@@ -17,12 +17,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 
 /**
  * The telegraphed powers of the enemy table: "mortar" (a marked spot), "beam" (an aiming line), "hook" (a chain) and
  * "turret". Each warns first, so it can be dodged. State is kept in the mob's persistent data.
  */
-final class MobAttacks {
+public final class MobAttacks {
     private static final String KEY = "createevenmorerecipes:";
     private static final ParticleOptions AIM = new DustParticleOptions(new Vector3f(1.0F, 0.15F, 0.1F), 0.6F);
     private static final ParticleOptions MARK = new DustParticleOptions(new Vector3f(1.0F, 0.55F, 0.05F), 1.2F);
@@ -62,6 +64,23 @@ final class MobAttacks {
         return entity.position().add(0, entity.getBbHeight() * 0.6, 0);
     }
 
+    /** The marked circle where a shell will land. */
+    public static void ring(ServerLevel level, Vec3 spot, double radius) {
+        for (int i = 0; i < 20; i++) {
+            double a = i * Math.PI / 10;
+            level.sendParticles(MARK, spot.x + Math.cos(a) * radius, spot.y + 0.1, spot.z + Math.sin(a) * radius, 1, 0, 0, 0, 0);
+        }
+    }
+
+    /** A shell bursting: hurts survival players in the circle, breaks nothing. */
+    public static void land(ServerLevel level, Vec3 spot, double radius, float damage, DamageSource source, SoundSource sound) {
+        level.sendParticles(ParticleTypes.EXPLOSION, spot.x, spot.y + 0.5, spot.z, 5, radius / 3, 0.2, radius / 3, 0);
+        level.playSound(null, spot.x, spot.y, spot.z, SoundEvents.GENERIC_EXPLODE.value(), sound, 1.5F, 1.1F);
+        for (ServerPlayer player : level.players())
+            if (!player.isCreative() && !player.isSpectator() && SableCompat.distanceSqr(level, spot, player.position()) <= radius * radius)
+                player.hurt(source, damage);
+    }
+
     /** radius, damage, cooldown: a ring marks where the target stands; 1.5 s later a shell lands there. */
     static void mortar(ServerLevel level, Mob mob, MobSpec.Power power) {
         CompoundTag data = mob.getPersistentData();
@@ -71,18 +90,9 @@ final class MobAttacks {
             Vec3 spot = new Vec3(data.getDouble(KEY + "shellX"), data.getDouble(KEY + "shellY"), data.getDouble(KEY + "shellZ"));
             int left = down(data, "shell");
             if (left % 5 == 0)
-                for (int i = 0; i < 20; i++) {
-                    double a = i * Math.PI / 10;
-                    level.sendParticles(MARK, spot.x + Math.cos(a) * radius, spot.y + 0.1, spot.z + Math.sin(a) * radius, 1, 0, 0, 0, 0);
-                }
-            if (left == 0) {
-                level.sendParticles(ParticleTypes.EXPLOSION, spot.x, spot.y + 0.5, spot.z, 5, radius / 3, 0.2, radius / 3, 0);
-                level.playSound(null, spot.x, spot.y, spot.z, SoundEvents.GENERIC_EXPLODE.value(), mob.getSoundSource(), 1.5F, 1.1F);
-                for (ServerPlayer player : level.players())
-                    if (!player.isCreative() && !player.isSpectator()
-                        && SableCompat.distanceSqr(level, spot, player.position()) <= radius * radius)
-                        player.hurt(mob.damageSources().explosion(mob, mob), (float) power.d(1));
-            }
+                ring(level, spot, radius);
+            if (left == 0)
+                land(level, spot, radius, (float) power.d(1), mob.damageSources().explosion(mob, mob), mob.getSoundSource());
         } else if (down(data, "mortar") <= 0 && within(mob, target, 4, 28)) {
             data.putInt(KEY + "mortar", power.i(2));
             data.putInt(KEY + "shell", 30);
