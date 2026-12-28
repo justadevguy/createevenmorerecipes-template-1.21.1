@@ -3,6 +3,11 @@
     "createevenmorerecipes:bulwark",
     "createevenmorerecipes:field_artificer",
     "createevenmorerecipes:iron_marshal",
-    "createevenmorerecipes:sapper"
+    "createevenmorerecipes:legion_grenadier",
+    "createevenmorerecipes:legion_hookman",
+    "createevenmorerecipes:legion_marksman",
+    "createevenmorerecipes:legion_warlord",
+    "createevenmorerecipes:sapper",
+    "createevenmorerecipes:standard_bearer"
   ]
 }

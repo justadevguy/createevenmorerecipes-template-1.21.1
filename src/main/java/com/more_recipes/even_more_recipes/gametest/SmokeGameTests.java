@@ -1015,7 +1015,8 @@ public class SmokeGameTests {
             Entity entity = type.get().spawn(helper.getLevel(), helper.absolutePos(REL), MobSpawnType.TRIGGERED);
             if (entity instanceof Mob mob) {
                 String holds = MobKit.spec(type.get()).holds();
-                if (!holds.isEmpty() && !BuiltInRegistries.ITEM.getKey(mob.getMainHandItem().getItem()).toString().equals(holds)) {
+                if (!holds.isEmpty() && java.util.stream.Stream.of(mob.getMainHandItem(), mob.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)) // a banner is worn
+                    .noneMatch(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(holds))) {
                     p.add(id, "does not hold " + holds);
                 }
                 spawned.add(mob);

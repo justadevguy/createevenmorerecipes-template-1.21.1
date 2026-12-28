@@ -1,5 +1,7 @@
 {
   "values": [
+    "createevenmorerecipes:sentry_turret",
+    "createevenmorerecipes:siege_walker",
     "createevenmorerecipes:squall_trooper"
   ]
 }

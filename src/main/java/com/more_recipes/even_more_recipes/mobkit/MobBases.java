@@ -1,5 +1,25 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import java.util.EnumSet;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import com.more_recipes.even_more_recipes.ruins.ShieldBearer;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -9,7 +29,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -124,7 +143,10 @@ public final class MobBases {
         protected void registerGoals() {
             super.registerGoals();
             MobSpec spec = MobKit.spec(getType());
-            if (spec != null && spec.power("lob") != null && !spec.holds().equals("minecraft:crossbow")) {
+            if (spec != null && (spec.power("mortar") != null || spec.power("beam") != null)) {
+                goalSelector.removeAllGoals(goal -> goal instanceof RangedCrossbowAttackGoal);
+                goalSelector.addGoal(3, new KeepRange(this));
+            } else if (spec != null && spec.power("lob") != null && !spec.holds().equals("minecraft:crossbow")) {
                 goalSelector.removeAllGoals(goal -> goal instanceof RangedCrossbowAttackGoal);
                 goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0, spec.power("lob").i(2), 12.0F));
             }
@@ -141,6 +163,12 @@ public final class MobBases {
 
         @Override
         public boolean canJoinRaid() {
+            return false;
+        }
+
+        /** No random raid captains: the head slot is the table's. */
+        @Override
+        public boolean canBeLeader() {
             return false;
         }
     }
@@ -171,6 +199,181 @@ public final class MobBases {
         @Override
         public boolean canJoinRaid() {
             return false;
+        }
+
+        /** No random raid captains: the head slot is the table's. */
+        @Override
+        public boolean canBeLeader() {
+            return false;
+        }
+    }
+
+    /** For a shooter without a crossbow: stays 7 to 16 blocks from its target and keeps it in sight. */
+    private static final class KeepRange extends Goal {
+        private final PathfinderMob mob;
+
+        KeepRange(PathfinderMob mob) {
+            this.mob = mob;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return mob.getTarget() != null && mob.getTarget().isAlive();
+        }
+
+        @Override
+        public void stop() {
+            mob.setAggressive(false);
+            mob.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity target = mob.getTarget();
+            if (target == null)
+                return;
+            mob.setAggressive(true);
+            mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
+            if (mob.tickCount % 10 != 0)
+                return;
+            double distance = SableCompat.distanceSqr(mob.level(), mob.position(), target.position());
+            if (distance > 16 * 16 || !mob.hasLineOfSight(target)) {
+                mob.getNavigation().moveTo(target, 1.0);
+            } else if (distance < 7 * 7) {
+                Vec3 away = DefaultRandomPos.getPosAway(mob, 12, 5, target.position());
+                if (away != null)
+                    mob.getNavigation().moveTo(away.x, away.y, away.z, 1.1);
+            } else {
+                mob.getNavigation().stop();
+            }
+        }
+    }
+
+    /** A wolf that is never anything but hostile: no taming, breeding or anger timers. */
+    public static class Wolves extends Wolf implements TableMob, Enemy {
+        public Wolves(EntityType<? extends Wolf> type, Level level) {
+            super(type, level);
+        }
+
+        @Override
+        protected void registerGoals() {
+            goalSelector.addGoal(1, new FloatGoal(this));
+            goalSelector.addGoal(4, new LeapAtTargetGoal(this, 0.4F));
+            goalSelector.addGoal(5, new MeleeAttackGoal(this, 1.2, true));
+            goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 1.0));
+            goalSelector.addGoal(10, new LookAtPlayerGoal(this, Player.class, 8.0F));
+            targetSelector.addGoal(3, new HurtByTargetGoal(this, Raider.class).setAlertOthers());
+            targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        }
+
+        @Override
+        public float getTailAngle() {
+            return 1.54F;
+        }
+
+        @Override
+        public InteractionResult mobInteract(Player player, InteractionHand hand) {
+            return InteractionResult.PASS;
+        }
+
+        @Override
+        public boolean isFood(ItemStack stack) {
+            return false;
+        }
+
+        @Override
+        public boolean canBeLeashed() {
+            return false;
+        }
+
+        @Override
+        protected void applyTamingSideEffects() {
+        }
+
+        @Override
+        public float getWalkTargetValue(BlockPos pos, LevelReader level) {
+            return 0.0F;
+        }
+
+        @Override
+        public boolean removeWhenFarAway(double distance) {
+            return true;
+        }
+
+        @Override
+        protected boolean shouldDespawnInPeaceful() {
+            return true;
+        }
+    }
+
+    /** A war machine that walks: it turns slowly, so its back can be reached. */
+    public static class Walkers extends Monster implements TableMob {
+        public Walkers(EntityType<? extends Walkers> type, Level level) {
+            super(type, level);
+        }
+
+        @Override
+        protected void registerGoals() {
+            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
+            goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.8));
+            goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 16.0F));
+            targetSelector.addGoal(1, new HurtByTargetGoal(this, Raider.class));
+            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        }
+
+        @Override
+        public void tick() {
+            float before = yBodyRot;
+            super.tick();
+            yBodyRot = Mth.approachDegrees(before, yBodyRot, 3.0F);
+        }
+
+        @Override
+        protected SoundEvent getHurtSound(DamageSource source) {
+            return SoundEvents.IRON_GOLEM_HURT;
+        }
+
+        @Override
+        protected SoundEvent getDeathSound() {
+            return SoundEvents.IRON_GOLEM_DEATH;
+        }
+
+        @Override
+        protected void playStepSound(BlockPos pos, BlockState state) {
+            playSound(SoundEvents.IRON_GOLEM_STEP, 1.0F, 0.8F);
+        }
+    }
+
+    /** A gun on a post: it never moves; the "turret" power aims and fires it. */
+    public static class Turrets extends Monster implements TableMob {
+        public Turrets(EntityType<? extends Turrets> type, Level level) {
+            super(type, level);
+        }
+
+        @Override
+        protected void registerGoals() {
+            targetSelector.addGoal(1, new HurtByTargetGoal(this, Raider.class));
+            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        }
+
+        @Override
+        public boolean isPushable() {
+            return false;
+        }
+
+        @Override
+        protected void pushEntities() {
+        }
+
+        @Override
+        protected SoundEvent getHurtSound(DamageSource source) {
+            return SoundEvents.IRON_GOLEM_HURT;
+        }
+
+        @Override
+        protected SoundEvent getDeathSound() {
+            return SoundEvents.IRON_GOLEM_DEATH;
         }
     }
 

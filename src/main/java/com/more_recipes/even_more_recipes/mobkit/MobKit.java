@@ -9,6 +9,8 @@ import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -81,6 +83,9 @@ public final class MobKit {
             case "pillager" -> of(MobBases.Pillagers::new, 0.6F, 1.95F);
             case "vindicator" -> of(MobBases.Vindicators::new, 0.6F, 1.95F);
             case "caster" -> of(MobBases.Casters::new, 0.6F, 1.95F);
+            case "wolf" -> of(MobBases.Wolves::new, 0.6F, 0.85F);
+            case "walker" -> of(MobBases.Walkers::new, 1.8F, 2.6F);
+            case "turret" -> of(MobBases.Turrets::new, 0.9F, 1.3F);
             default -> throw new IllegalArgumentException(base);
         };
     }
@@ -124,6 +129,8 @@ public final class MobKit {
                 case "breeze" -> Breeze.createAttributes();
                 case "pillager" -> Pillager.createAttributes();
                 case "vindicator" -> Vindicator.createAttributes();
+                case "wolf" -> Wolf.createAttributes();
+                case "walker", "turret" -> Monster.createMonsterAttributes();
                 default -> Evoker.createAttributes();
             };
             builder.add(Attributes.MAX_HEALTH, spec.health()).add(Attributes.ARMOR, spec.armor())
