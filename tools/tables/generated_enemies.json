@@ -1,6 +1,6 @@
 {
  "legion_grenadier": {
-  "hash": "f1c637e6ec2e",
+  "hash": "bfd04e85e52e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_grenadier.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_grenadier.json",
@@ -23,7 +23,7 @@
   ]
  },
  "legion_marksman": {
-  "hash": "b6c7824fa002",
+  "hash": "6d739614559c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_marksman.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_marksman.json",
@@ -46,7 +46,7 @@
   ]
  },
  "legion_hookman": {
-  "hash": "452cd0962297",
+  "hash": "c2af1b808e27",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_hookman.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_hookman.json",
@@ -65,7 +65,7 @@
   ]
  },
  "war_hound": {
-  "hash": "9d3d149af411",
+  "hash": "c342ff69dfa2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_hound.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_hound.json",
@@ -79,7 +79,7 @@
   ]
  },
  "standard_bearer": {
-  "hash": "f85edcce66ee",
+  "hash": "504468a39289",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/standard_bearer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/standard_bearer.json",
@@ -98,7 +98,7 @@
   ]
  },
  "sentry_turret": {
-  "hash": "f747fb3bdb6a",
+  "hash": "d4f81738df46",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sentry_turret.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/sentry_turret.json",
@@ -117,7 +117,7 @@
   ]
  },
  "siege_walker": {
-  "hash": "ed7d29335603",
+  "hash": "e07e60b40775",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_walker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_walker.json",
@@ -136,7 +136,7 @@
   ]
  },
  "legion_warlord": {
-  "hash": "844469ebc106",
+  "hash": "145f7ba59d92",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_warlord.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_warlord.json",
@@ -155,7 +155,7 @@
   ]
  },
  "copper_sentry": {
-  "hash": "7d0bcc3cf04a",
+  "hash": "28b5323bedc3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry_shield.png",
@@ -175,7 +175,7 @@
   ]
  },
  "rust_crawler": {
-  "hash": "edecaec9bd95",
+  "hash": "63278f8ba518",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rust_crawler.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rust_crawler.json",
@@ -194,7 +194,7 @@
   ]
  },
  "gale_shade": {
-  "hash": "b6b5df7267f3",
+  "hash": "7fe54cb06fcb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/gale_shade.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/gale_shade.json",
@@ -213,7 +213,7 @@
   ]
  },
  "overseer": {
-  "hash": "dff6d9dd8010",
+  "hash": "1dd368c98e15",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/overseer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/overseer.json",

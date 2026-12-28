@@ -1,5 +1,12 @@
 package com.more_recipes.even_more_recipes.gametest;
 
+import java.util.TreeMap;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.ChunkPos;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -987,6 +994,43 @@ public class SmokeGameTests {
             p.add("structures", "no templates found");
         }
         p.finish(helper, checked);
+    }
+
+    /**
+     * Trial chambers are generated (not placed) until one holds the Frost Gate with all three branches of the Frozen Vaults
+     * behind it: the wing is a jigsaw of our own pools hung on a room of a vanilla pool, and it can silently stop at the gate.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
+    public static void theFrozenVaultsGenerateBehindTheirGate(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Structure chambers = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            .getOrThrow(BuiltinStructures.TRIAL_CHAMBERS);
+        var generator = level.getChunkSource().getGenerator();
+        Map<String, Integer> found = new TreeMap<>();
+        int gates = 0, whole = 0, tried = 0;
+        while (tried < 400 && whole < 3) {
+            StructureStart start = chambers.generate(level.registryAccess(), generator, generator.getBiomeSource(),
+                level.getChunkSource().randomState(), level.getStructureManager(), 7919L * ++tried, new ChunkPos(tried * 64, 0), 0,
+                level, biome -> true);
+            Set<String> rooms = new HashSet<>();
+            for (StructurePiece piece : start.getPieces()) {
+                String element = piece instanceof PoolElementStructurePiece p ? p.getElement().toString() : "";
+                for (String room : new String[] {"frost_gate", "glacier_galleries", "frozen_cistern", "icebound_reliquary",
+                    "frost_alcove", "snowdrift_passage", "ice_bridge"}) {
+                    if (element.contains("trial/" + room)) {
+                        rooms.add(room);
+                    }
+                }
+            }
+            rooms.forEach(room -> found.merge(room, 1, Integer::sum));
+            gates += rooms.contains("frost_gate") ? 1 : 0;
+            whole += rooms.containsAll(List.of("glacier_galleries", "frozen_cistern", "icebound_reliquary")) ? 1 : 0;
+        }
+        CreateEvenMoreRecipes.LOGGER.info("[frozen vaults] {} chambers: {} with a whole wing, rooms {}", tried, whole, found);
+        if (whole == 0 || !found.containsKey("snowdrift_passage") || !found.containsKey("ice_bridge")) {
+            helper.fail(tried + " chambers, " + gates + " with a Frost Gate, none whole or a hallway room missing: " + found);
+        }
+        helper.succeed();
     }
 
     private static void checkSpawnerConfig(Problems p, ServerLevel level, String what, CompoundTag config) {

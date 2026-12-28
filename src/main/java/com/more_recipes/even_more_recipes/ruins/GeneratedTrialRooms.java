@@ -5,6 +5,9 @@ import java.util.List;
 /** Written by tools/tables/gen_structures.py from TRIAL_ROOMS; do not edit. */
 public final class GeneratedTrialRooms {
     public static final List<TrialRooms.Room> ROOMS = List.of(
+        new TrialRooms.Room("frost_gate", "minecraft:trial_chambers/hallway", 80),
+        new TrialRooms.Room("snowdrift_passage", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("ice_bridge", "minecraft:trial_chambers/hallway", 6),
         new TrialRooms.Room("copper_gearworks", "minecraft:trial_chambers/hallway", 60),
         new TrialRooms.Room("flooded_cistern", "minecraft:trial_chambers/hallway", 80),
         new TrialRooms.Room("wind_shaft", "minecraft:trial_chambers/hallway", 60),

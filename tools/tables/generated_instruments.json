@@ -1,6 +1,6 @@
 {
  "water_level_dial": {
-  "hash": "9ab2d07a1256",
+  "hash": "8d13a149d8f3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/instruments/water_level_dial.png",
    "src/main/resources/assets/createevenmorerecipes/models/block/water_level_dial/block.json",

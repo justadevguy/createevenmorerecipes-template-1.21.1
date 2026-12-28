@@ -9,7 +9,7 @@ An entry is a dict:
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds  ("push", 1.0)  ("pull", 0.5)  ("effect", "minecraft:slowness", 5, 1)
             seconds and level  ("omen", 600) Bad Omen for that many seconds to players,
             of the level of the omen extract in "fluid" (nothing is used with nobody to give it to)  "douse" puts out burning entities and fires  "clear" removes lingering clouds (gas, smoke, potions)
-            World changes: "snow" lays snow layers  "freeze" still water to ice  "thaw" melts snow and ice  "warm" unfreezes entities
+            World changes: "snow" lays snow layers  "freeze" still water to ice  "thaw" melts snow and ice  "warm" unfreezes entities  ("chill", 4) fully frozen for 4 seconds
             ("convert", "minecraft:cobblestone" or "#ns:tag", "minecraft:gravel", 0.25)  (never give it ore: rules.md "No infinite metal")
   look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel
   craft     (pattern, key) of the plain block. Keep the gates: guide/rules.md
@@ -66,6 +66,16 @@ DEVICES = [
     {"id": "ruin_updraft", "area": ("beam", 14, 1), "does": [("effect", "minecraft:levitation", 1, 4), ("effect", "minecraft:slow_falling", 8, 1)],
      "when": "near", "spares": "mobs", "every": 5, "particle": "minecraft:small_gust", "look": ("steel", (150, 200, 210)),
      "ruin": True, "ponder": False, "info": "An old wind fan that lifts whoever steps over it, and lets them down softly."},
+    # Frozen Vaults chat 1: the Rime Traps of the frozen wing
+    {"id": "ruin_rime_vent", "area": ("beam", 6, 1), "does": [("damage", 2), ("chill", 4)], "when": "near", "spares": "mobs", "every": 30,
+     "particle": "minecraft:snowflake", "look": ("steel", (170, 220, 245)), "ruin": True, "ponder": False,
+     "info": "An old rime vent that breathes frost at whoever steps in front of it."},
+    {"id": "ruin_icicle_drop", "area": ("beam", 7, 1), "does": [("damage", 6), ("chill", 2)], "when": "near", "spares": "mobs", "every": 50,
+     "particle": "minecraft:item_snowball", "look": ("steel", (120, 180, 240)), "ruin": True, "ponder": False,
+     "info": "Icicles that break loose over whoever walks beneath."},
+    {"id": "ruin_frost_plate", "area": ("around", 1), "does": [("chill", 6), ("effect", "minecraft:slowness", 3, 2)], "when": "near",
+     "spares": "mobs", "every": 30, "particle": "minecraft:snowflake", "look": ("cryosteel", (150, 230, 250)), "ruin": True,
+     "ponder": False, "info": "A plate that freezes the feet of whoever comes close."},
     # Bad Omen chat 2
     {"id": "omen_censer", "area": ("around", 6), "does": [("omen", 600)], "when": "signal", "every": 40, "look": ("bronze", (132, 82, 172)),
      "fluid": ("#createevenmorerecipes:omen_extracts", 2000, 100), "particle": "minecraft:witch", "compressed": True,

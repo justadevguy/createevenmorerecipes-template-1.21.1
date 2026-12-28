@@ -1,6 +1,6 @@
 {
  "bandolier": {
-  "hash": "7098b2b29de1",
+  "hash": "dc2b7f6b49c9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/bandolier.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/bandolier.json",
@@ -19,7 +19,7 @@
   ]
  },
  "bronze_ammo_box": {
-  "hash": "742b1cf94500",
+  "hash": "fd2e363590ee",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/bronze_ammo_box.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/bronze_ammo_box.json",
@@ -38,7 +38,7 @@
   ]
  },
  "steel_ammo_box": {
-  "hash": "78ba7b09605c",
+  "hash": "afb60e35712a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/steel_ammo_box.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/steel_ammo_box.json",
@@ -57,7 +57,7 @@
   ]
  },
  "tool_steel_ammo_box": {
-  "hash": "247f220b8cfe",
+  "hash": "50909e3e7ae7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/tool_steel_ammo_box.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/tool_steel_ammo_box.json",
@@ -76,7 +76,7 @@
   ]
  },
  "titanium_ammo_box": {
-  "hash": "156e733fe207",
+  "hash": "ad62e8269088",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/titanium_ammo_box.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/titanium_ammo_box.json",
@@ -95,7 +95,7 @@
   ]
  },
  "blazesteel_ammo_box": {
-  "hash": "82d3bcc72716",
+  "hash": "36ebc32a179e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/blazesteel_ammo_box.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/blazesteel_ammo_box.json",
@@ -114,7 +114,7 @@
   ]
  },
  "cryosteel_ammo_box": {
-  "hash": "51e83f00a074",
+  "hash": "6ca264dd224b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/cryosteel_ammo_box.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/cryosteel_ammo_box.json",

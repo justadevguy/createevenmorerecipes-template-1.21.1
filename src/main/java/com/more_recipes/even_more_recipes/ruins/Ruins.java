@@ -171,6 +171,7 @@ public final class Ruins {
     }
 
     public static void register(IEventBus modEventBus) {
+        FrozenVaults.init();
         ENTITIES.register(modEventBus);
         PLAIN_BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
@@ -185,7 +186,7 @@ public final class Ruins {
     }
 
     public static List<Item> tabItems() {
-        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get(), WAR_HORN.asItem(), SIEGE_HORN.asItem(), DOOM_HORN.asItem(),
+        return Stream.concat(Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), FrozenVaults.tabItems().stream()), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get(), WAR_HORN.asItem(), SIEGE_HORN.asItem(), DOOM_HORN.asItem(),
             WAR_BANNER_ITEM.get(), GRAPNEL.get())).toList();
     }
 
