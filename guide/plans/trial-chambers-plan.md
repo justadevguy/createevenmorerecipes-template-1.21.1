@@ -13,14 +13,13 @@ Drafted 2026-12-28. Names can change.
 
 - Create-flavoured copper and tuff theme.
 - A rare boss wing with its own boss and key.
-- 16 features in 2 chats; the third chat below is a stretch goal only.
+- 24 features in 3 chats. Build the whole update: each chat starts once the one before it is merged.
 - Building starts after the token-saving templates are merged, so use any new template that fits.
 
 ## Features and chats
 1. Chat 1 (Sonnet medium, rooms, 8): (1) adding our pieces to the vanilla jigsaw pools, plus a test command or boot test that places each piece; (2) Copper Gearworks chamber (trap presses, catwalks); (3) Flooded Cistern chamber (bridges, drowned and bogged waves); (4) Wind Shaft chamber (vertical breeze fight, updraft fans); (5) Gauntlet Arena chamber (pull a lever, fight waves, one reward per player); (6) hidden treasury subroom behind cracked bricks; (7) trapped crossing and parkour hallway subrooms; (8) copper bulb puzzle vault subroom.
 2. Chat 2 (Sonnet medium, inhabitants and rewards, 8): (9) three new mobs (copper sentry, rust crawler, gale shade); (10) Overseer's Wing, a rare boss room; (11) the Overseer boss and a key pieced together from fragments found in the new rooms; (12) trial gear (a gale hammer, a grapple or wind boots, a copper shield); (13) consumables; (14) trophies for plinths; (15) a copper and tuff decor set; (16) advancements and JEI info pages.
-
-Stretch (a possible chat 3): Archive, Menagerie and Forge rooms, a new atrium variant, a second set of hallway subrooms, a locator chart, two TaCZ attachments in vault loot.
+3. Chat 3 (Sonnet medium, more places and rewards, 8): (17) Archive chamber; (18) Menagerie chamber (spider and silverfish nests); (19) Forge chamber; (20) a new atrium variant; (21) a second set of hallway subrooms; (22) a locator chart to the Overseer's Wing or a chamber; (23) two TaCZ attachments in vault loot; (24) advancements, JEI pages and guide polish for the new content.
 
 ## How it fits the Dread trials
 - New rooms use normal trial spawners and vaults with normal and ominous configs, so Dread Omen and Dread Keys work in them with no extra code (`DreadSwap` reads block entities near the player).
