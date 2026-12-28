@@ -93,6 +93,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "createevenmorerecipes:ruins/chamber_chart",
+          "weight": 2
         }
       ]
     }

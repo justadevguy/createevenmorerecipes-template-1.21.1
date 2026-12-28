@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
 from gen_ponder_structures import Byte, Double, Float, Int, Structure
-from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, TRIAL_ROOMS,
+from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, TRIAL_ROOMS,
                               VAULTS)
 from enemies_table import ENEMIES
 from rooms import RoomKit
@@ -155,8 +155,8 @@ def ejects(reward, tier):
 
 def loot_entry(item, low, high, weight):
     functions = []
-    if item == MAP:
-        return {"type": "minecraft:loot_table", "value": MAP, "weight": weight}
+    if item in (MAP, CHART):
+        return {"type": "minecraft:loot_table", "value": item, "weight": weight}
     if item.endswith("+enchant"):
         item = item.split("+")[0]
         functions.append({"function": "minecraft:enchant_randomly"})
@@ -164,13 +164,20 @@ def loot_entry(item, low, high, weight):
         item, kind = item.split("@")
         key = {"tacz:ammo": "AmmoId", "tacz:attachment": "AttachmentId"}[item]
         functions.append({"function": "minecraft:set_components",
-                          "components": {"minecraft:custom_data": '{%s:"tacz:%s"}' % (key, kind)}})
+                          "components": {"minecraft:custom_data": '{%s:"%s"}' % (key, kind if ":" in kind else "tacz:" + kind)}})
     if high > 1:
         functions.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": low, "max": high}})
     out = {"type": "minecraft:item", "name": item if ":" in item else "minecraft:" + item, "weight": weight}
     if functions:
         out["functions"] = functions
     return out
+
+
+_SIGHT, _MUZZLE = ("tacz:attachment@%s:%s" % (M, n) for n in ("overseers_optic", "gale_muzzle"))
+CHAMBER_FINDS = [("chamber_chart/" + t.rsplit("/", 1)[-1], t, chance, CHART) for t, chance in (
+    ("chests/village/village_cartographer", 0.35), ("chests/stronghold_library", 0.25), ("chests/abandoned_mineshaft", 0.12),
+    ("chests/simple_dungeon", 0.1))] + [
+    ("chamber_attachments", "chests/trial_chambers/reward_ominous", 0.1, "%s:ruins/chamber_attachments" % M)]
 
 
 def chest_table(rolls, items, *always):
@@ -282,6 +289,19 @@ def shared(owned):
             {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:" + table},
             {"condition": "minecraft:random_chance", "chance": chance}], "table": MAP})
         owned.json(LOOT_LIST, "entries", g.ref(name))
+    # a map to a chamber nobody has been to yet: the new rooms only join chambers generated from now on
+    write(owned, loot / "chamber_chart.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:map", "functions": [
+            {"function": "minecraft:exploration_map", "destination": "minecraft:on_trial_chambers_maps",
+             "decoration": "minecraft:trial_chambers", "zoom": 2, "skip_existing_chunks": True, "search_radius": 60},
+            {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.chamber_chart" % M}, "target": "item_name"}]}]}]})
+    write(owned, loot / "chamber_attachments.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
+        loot_entry(_SIGHT, 1, 1, 1), loot_entry(_MUZZLE, 1, 1, 1)]}]})
+    for name, table, chance, gives in CHAMBER_FINDS:
+        write(owned, g.DATA / ("loot_modifiers/%s.json" % name), {"type": "neoforge:add_table", "conditions": [
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:" + table},
+            {"condition": "minecraft:random_chance", "chance": chance}], "table": gives})
+        owned.json(LOOT_LIST, "entries", g.ref(name))
     root, title, text = ADVANCEMENT_ROOT
     add_advancement(owned, root, "minecraft:filled_map", None, title, text, {"found": location_criterion("#" + tag)},
                     [["found"]], background="minecraft:textures/block/deepslate_tiles.png")
@@ -311,6 +331,7 @@ def shared(owned):
                     frame="challenge")
     owned.lang({"%s.ruins.field_map" % M: "Field Map", "%s.ruins.stronghold_map" % M: "Stronghold Map",
                 "%s.ruins.no_stronghold" % M: "The dossier only makes sense in the Overworld",
+                "%s.ruins.chamber_chart" % M: "Chamber Chart",
                 **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
                          "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "
                          "cartographer houses lead to the ruins.")})

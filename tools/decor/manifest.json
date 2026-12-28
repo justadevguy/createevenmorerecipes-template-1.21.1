@@ -2651,6 +2651,36 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/copper_pipework.json"
     ]
   },
+  "archivist_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/archivist_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/archivist_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/archivist_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/archivist_trophy.json"
+    ]
+  },
+  "broodkeeper_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/broodkeeper_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/broodkeeper_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/broodkeeper_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/broodkeeper_trophy.json"
+    ]
+  },
+  "forgehand_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/forgehand_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/forgehand_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/forgehand_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/forgehand_trophy.json"
+    ]
+  },
   "overseer_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

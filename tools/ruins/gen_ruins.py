@@ -326,6 +326,9 @@ g.lang({
     **g.info("overseer_key", "Hold it and pull the lever of the Overseer's Wing, a rare room inside new trial chambers. The key is "
              "spent; if everyone leaves, the fight is off and the key comes back."),
     **g.info("overseer_core", "Dropped by the Overseer. Makes the Gale Hammer and Wind Boots."),
+    **g.info("archivist_trophy", "Sometimes left in a chest of the Archive, a room inside new trial chambers. It cannot be crafted."),
+    **g.info("broodkeeper_trophy", "Sometimes left in a chest of the Menagerie, a room inside new trial chambers. It cannot be crafted."),
+    **g.info("forgehand_trophy", "Sometimes left in a chest of the Forge, a room inside new trial chambers. It cannot be crafted."),
     **g.info("overseer_trophy", "Won at the lever of the Overseer's Wing, one for each fighter. It cannot be crafted."),
     **g.info("copper_sentry_trophy", "A rare drop of the Copper Sentry. It cannot be crafted."),
     **g.info("gale_shade_trophy", "A rare drop of the Gale Shade. It cannot be crafted."),

@@ -88,6 +88,13 @@ ADVANCEMENTS = [
     ("trial_rooms/overseer", "overseer_core", "trial_rooms/key", "Dismissed", "Defeat the Overseer",
      {"kill": "createevenmorerecipes:overseer", "frame": "challenge", "xp": 100}),
     ("trial_rooms/gale_hammer", "gale_hammer", "trial_rooms/overseer", "Hammer of the Gale", "Forge a Gale Hammer", {"frame": "goal"}),
+    # Trial Chambers expansion chat 3
+    ("trial_rooms/archivist", "archivist_trophy", "trial_rooms/root", "Overdue", "Recover the Archivist Trophy from an Archive"),
+    ("trial_rooms/broodkeeper", "broodkeeper_trophy", "trial_rooms/root", "Mind the Pens", "Recover the Broodkeeper Trophy from a Menagerie"),
+    ("trial_rooms/forgehand", "forgehand_trophy", "trial_rooms/root", "Still Warm", "Recover the Forgehand Trophy from a Forge"),
+    ("trial_rooms/curator", "forgehand_trophy", "trial_rooms/forgehand", "Curator", "Own all three chamber trophies",
+     {"get": ["createevenmorerecipes:archivist_trophy", "createevenmorerecipes:broodkeeper_trophy",
+              "createevenmorerecipes:forgehand_trophy"], "every": True, "frame": "challenge"}),
     # Bad Omen chat 1
     ('omen/root', 'gloomroot', None, 'Bad Seeds', 'Find Gloomroot near a pillager outpost', {'background': 'minecraft:textures/block/dark_oak_planks.png', 'get': ['gloomroot', 'gloomroot_seeds']}),
     ('omen/pulp', 'gloom_pulp', 'omen/root', 'Bitter Mash', 'Mill Gloomroot into Gloom Pulp'),

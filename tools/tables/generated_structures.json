@@ -1,6 +1,6 @@
 {
  "shared": {
-  "hash": "1ca7312171c2",
+  "hash": "41a4e9f65de5",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/camp.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trench.json",
@@ -12,6 +12,10 @@
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_wind.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_hall.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_treasury.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_archive.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_menagerie.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_forge.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_charts.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/ammo_cache.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/battle.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/dump.json",
@@ -42,6 +46,13 @@
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/pillager_outpost.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/village_cartographer.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/simple_dungeon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chamber_chart.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chamber_attachments.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/chamber_chart/village_cartographer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/chamber_chart/stronghold_library.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/chamber_chart/abandoned_mineshaft.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/chamber_chart/simple_dungeon.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/chamber_attachments.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/root.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_chest_key.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/all_ruins.json",
@@ -78,6 +89,7 @@
    "createevenmorerecipes.ruins.field_map",
    "createevenmorerecipes.ruins.stronghold_map",
    "createevenmorerecipes.ruins.no_stronghold",
+   "createevenmorerecipes.ruins.chamber_chart",
    "createevenmorerecipes.info.item.war_chest_key"
   ],
   "json": [
@@ -95,6 +107,31 @@
     "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
     "entries",
     "createevenmorerecipes:ruin_map/simple_dungeon"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:chamber_chart/village_cartographer"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:chamber_chart/stronghold_library"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:chamber_chart/abandoned_mineshaft"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:chamber_chart/simple_dungeon"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:chamber_attachments"
    ]
   ]
  },
@@ -342,6 +379,70 @@
   "hash": "be893f797cd1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/overseer_wing.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_archive": {
+  "hash": "45b64fa6f380",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/archive.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_menagerie": {
+  "hash": "c23967fded27",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/menagerie.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_forge": {
+  "hash": "6035f1c14ace",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/forge.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_flame_gallery": {
+  "hash": "230c3f5800bc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/flame_gallery.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_gas_cellar": {
+  "hash": "790d1b8f0160",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/gas_cellar.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_web_tunnel": {
+  "hash": "5f4168c406ca",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/web_tunnel.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_chart_room": {
+  "hash": "a3cf7e5d9339",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/chart_room.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_copper_atrium": {
+  "hash": "b35dbb175839",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/copper_atrium.nbt"
   ],
   "tags": [],
   "lang": []
