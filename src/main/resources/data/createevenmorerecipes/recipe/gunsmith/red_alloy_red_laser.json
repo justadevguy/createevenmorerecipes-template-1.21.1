@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/red_alloy"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:redstone_block"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:glass_pane"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "laser",
+    "id": "createevenmorerecipes:red_alloy_red_laser"
+  }
+}

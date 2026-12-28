@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.steel_blue_laser.name",
+  "display": "createevenmorerecipes:steel_blue_laser_display",
+  "data": "createevenmorerecipes:steel_blue_laser_data",
+  "tooltip": "createevenmorerecipes.attachment.steel_blue_laser.desc",
+  "type": "laser",
+  "sort": 249
+}

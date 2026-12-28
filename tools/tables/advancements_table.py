@@ -3,7 +3,7 @@ Advancements, one line each: run tools/tables/gen_advancements.py after editing.
 
 A line is (id, icon, parent, title, description[, options]):
   id       "sifting/first_relic": the update's folder and a name. "sifting/root" with parent None starts a tab of its own
-  icon     item or block id (a bare one is ours)
+  icon     item or block id (a bare one is ours); "tacz:attachment@ns:id" (also in "get") is one TaCZ attachment
   parent   id of the advancement before it
   options  {"get": [items or "#tags"]}    to own one of them (default: the icon)
            {"get": [...], "every": True}  to own all of them
@@ -129,4 +129,17 @@ ADVANCEMENTS = [
     ('omen/antidote', 'omen_antidote', 'omen/bottle', 'Second Thoughts', 'Brew an Omen Antidote'),
     ('omen/marked', 'minecraft:ominous_bottle', 'omen/bottle', 'Asking for It', 'Carry Bad Omen', {'effect': 'minecraft:bad_omen'}),
     ('omen/shrine', 'ominous_idol', 'omen/bottle', 'Unwholesome Decor', 'Carve an Ominous Idol'),
+    # TaCZ attachments chat 3
+    ("tacz_mods/root", "tacz:attachment@createevenmorerecipes:bronze_dot_sight", None, "Gunsmith's Bench", "Get a TaCZ attachment",
+     {"get": ["tacz:attachment"], "background": "minecraft:textures/block/smooth_stone.png"}),
+    ("tacz_mods/dot", "tacz:attachment@createevenmorerecipes:steel_holo_sight", "tacz_mods/root", "Red Dot", "Get one of the dot sights",
+     {'get': ['tacz:attachment@createevenmorerecipes:bronze_dot_sight', 'tacz:attachment@createevenmorerecipes:steel_holo_sight', 'tacz:attachment@createevenmorerecipes:red_alloy_quick_sight', 'tacz:attachment@createevenmorerecipes:titanium_micro_dot']}),
+    ("tacz_mods/eagle_eye", "tacz:attachment@createevenmorerecipes:cryosteel_8x_scope", "tacz_mods/dot", "Eagle Eye", "Get an 8x scope",
+     {'get': ['tacz:attachment@createevenmorerecipes:hardened_steel_8x_scope', 'tacz:attachment@createevenmorerecipes:cryosteel_8x_scope'], 'frame': 'goal'}),
+    ("tacz_mods/light_show", "tacz:attachment@createevenmorerecipes:titanium_violet_laser", "tacz_mods/root", "Light Show", "Own all four coloured lasers",
+     {'get': ['tacz:attachment@createevenmorerecipes:bronze_green_laser', 'tacz:attachment@createevenmorerecipes:red_alloy_red_laser', 'tacz:attachment@createevenmorerecipes:steel_blue_laser', 'tacz:attachment@createevenmorerecipes:titanium_violet_laser'], 'every': True, 'frame': 'goal'}),
+    ("tacz_mods/rare_find", "tacz:attachment@createevenmorerecipes:warlord_reflex_sight", "tacz_mods/root", "Not for Sale", "Find an attachment that cannot be made",
+     {'get': ['tacz:attachment@createevenmorerecipes:legion_marksman_scope', 'tacz:attachment@createevenmorerecipes:warlord_reflex_sight', 'tacz:attachment@createevenmorerecipes:sentinel_laser', 'tacz:attachment@createevenmorerecipes:dreadnought_compensator', 'tacz:attachment@createevenmorerecipes:overseers_stock'], 'frame': 'goal'}),
+    ("tacz_mods/rack", "attachment_rack", "tacz_mods/root", "A Place for Everything", "Place an Attachment Rack",
+     {"place": "attachment_rack"}),
 ]

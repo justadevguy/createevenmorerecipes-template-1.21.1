@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.sentinel_laser.name",
+  "display": "createevenmorerecipes:sentinel_laser_display",
+  "data": "createevenmorerecipes:sentinel_laser_data",
+  "tooltip": "createevenmorerecipes.attachment.sentinel_laser.desc",
+  "type": "laser",
+  "sort": 253
+}

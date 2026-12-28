@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/bronze"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:glass_pane"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "scope",
+    "id": "createevenmorerecipes:bronze_dot_sight"
+  }
+}

@@ -34,5 +34,17 @@
   "createevenmorerecipes:titanium_holo_sight",
   "createevenmorerecipes:overseers_optic",
   "createevenmorerecipes:titanium_thermal_scope",
-  "createevenmorerecipes:bronze_night_vision_scope"
+  "createevenmorerecipes:bronze_night_vision_scope",
+  "createevenmorerecipes:bronze_dot_sight",
+  "createevenmorerecipes:steel_holo_sight",
+  "createevenmorerecipes:red_alloy_quick_sight",
+  "createevenmorerecipes:titanium_micro_dot",
+  "createevenmorerecipes:bronze_2x_scope",
+  "createevenmorerecipes:titanium_2x_scope",
+  "createevenmorerecipes:steel_4x_scope",
+  "createevenmorerecipes:blazesteel_4x_scope",
+  "createevenmorerecipes:hardened_steel_8x_scope",
+  "createevenmorerecipes:cryosteel_8x_scope",
+  "createevenmorerecipes:legion_marksman_scope",
+  "createevenmorerecipes:warlord_reflex_sight"
 ]
