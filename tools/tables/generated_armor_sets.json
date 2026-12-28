@@ -1,6 +1,6 @@
 {
  "armour_steel": {
-  "hash": "59fedb0edacd",
+  "hash": "fb86594dd8b7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_2.png",
@@ -59,7 +59,7 @@
   ]
  },
  "welder": {
-  "hash": "161c9f32f8a6",
+  "hash": "9cae9a3c9a10",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_2.png",
@@ -126,7 +126,7 @@
   ]
  },
  "rigger": {
-  "hash": "c0d9924bd57b",
+  "hash": "313098b67971",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_2.png",
@@ -193,7 +193,7 @@
   ]
  },
  "carbon_composite": {
-  "hash": "24ca5d9c53f9",
+  "hash": "8c5e2f8b1f26",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_2.png",
@@ -252,7 +252,7 @@
   ]
  },
  "dreadite": {
-  "hash": "8e73fa928e6b",
+  "hash": "ad3897af305c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_2.png",
@@ -319,7 +319,7 @@
   ]
  },
  "warforged": {
-  "hash": "ca27d5ca16a9",
+  "hash": "8071f0951884",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_2.png",
@@ -386,7 +386,7 @@
   ]
  },
  "legion_officer": {
-  "hash": "6de3112989d9",
+  "hash": "2f142ce05dd8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_2.png",
