@@ -1,0 +1,21 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:omen_extract",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:ominous_bottle",
+      "components": {
+        "minecraft:ominous_bottle_amplifier": 0
+      }
+    }
+  ]
+}

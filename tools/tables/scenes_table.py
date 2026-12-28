@@ -239,4 +239,14 @@ SCENES = [
      "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "The Ammo Crate stores rounds. Put them in by hand, hopper or funnel.", "input"),
                ("show", (3, 1, 2)), ("text", (3, 1, 2), "Each second it pushes rounds into a Deployer that touches it.", "output"),
                ("text", (2, 1, 2), "Right click with an Ammo Box to fill the box from the crate.", "green")]},
+    # Bad Omen chat 1
+    {"id": "omen_line", "title": "Making Ominous Bottles", "size": 7,
+     "for": ["gloomroot", "gloom_pulp", "omen_focus", "tempered_omen_focus", "omen_essence"],
+     "build": {(1, 1, 3): "create:blaze_burner", (1, 2, 3): "create:basin", (1, 4, 3): "create:mechanical_mixer",
+               (3, 1, 3): "centrifuge", (5, 1, 3): "create:depot", (5, 3, 3): "create:spout"},
+     "steps": [("show", (1, 1, 3)), ("show", (1, 2, 3)), ("show", (1, 4, 3)), ("spin", (1, 4, 3), 64),
+               ("text", (1, 2, 3), "Heated, a Mixer turns Gloom Pulp, water and an Omen Focus into Omen Extract.", "input"),
+               ("show", (3, 1, 3)), ("text", (3, 1, 3), "A Centrifuge concentrates it, one level per spin. Essence skips levels in the Mixer.", "green"),
+               ("show", (5, 1, 3)), ("show", (5, 3, 3)),
+               ("text", (5, 3, 3), "A Spout fills Glass Bottles. Stronger extract gives a stronger Ominous Bottle.", "output")]},
 ]

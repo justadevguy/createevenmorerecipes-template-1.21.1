@@ -95,4 +95,12 @@ ADVANCEMENTS = [
     ("trial_rooms/curator", "forgehand_trophy", "trial_rooms/forgehand", "Curator", "Own all three chamber trophies",
      {"get": ["createevenmorerecipes:archivist_trophy", "createevenmorerecipes:broodkeeper_trophy",
               "createevenmorerecipes:forgehand_trophy"], "every": True, "frame": "challenge"}),
+    # Bad Omen chat 1
+    ('omen/root', 'gloomroot', None, 'Bad Seeds', 'Find Gloomroot near a pillager outpost', {'background': 'minecraft:textures/block/dark_oak_planks.png', 'get': ['gloomroot', 'gloomroot_seeds']}),
+    ('omen/pulp', 'gloom_pulp', 'omen/root', 'Bitter Mash', 'Mill Gloomroot into Gloom Pulp'),
+    ('omen/extract', 'omen_extract_bucket', 'omen/pulp', 'Distilled Dread', 'Mix Omen Extract over a Blaze Burner'),
+    ('omen/bottle', 'minecraft:ominous_bottle', 'omen/extract', 'Bottled Trouble', 'Get an Ominous Bottle'),
+    ('omen/dire', 'dire_omen_extract_bucket', 'omen/bottle', 'The Worst Omen', 'Concentrate the extract all the way to level V', {'frame': 'challenge', 'xp': 100}),
+    ('omen/collector', 'omen_collector', 'omen/root', 'Harvesting Fear', 'Place an Omen Collector', {'place': 'omen_collector'}),
+    ('omen/essence', 'omen_essence', 'omen/collector', 'Raw Menace', 'Collect Omen Essence', {'frame': 'goal', 'xp': 50}),
 ]

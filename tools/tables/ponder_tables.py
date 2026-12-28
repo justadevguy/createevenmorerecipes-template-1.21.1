@@ -142,6 +142,9 @@ def farm(e):
         soil = e["works"][1]
         build[(3, 0, 2)] = "minecraft:farmland" if soil.startswith("#") else soil
         steps += [("click", (2, 1, 2), "minecraft:wheat_seeds"), ("text", (3, 0, 2), "It plants its seeds on free spots above this soil.", "green")]
+    elif kind == "raiders":
+        steps += [("text", (2, 1, 2), "Every illager in reach gives its product from time to time.", "green"),
+                  ("text", (2, 1, 2), "A raid captain, with its banner, gives several times as much.", "green")]
     else:
         steps += [("text", (2, 1, 2), "Every adult in reach gives its product from time to time.", "green")]
     steps.append(("text", (2, 1, 2), "A shaft drives it from below; a faster one reaches further."))

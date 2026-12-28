@@ -355,6 +355,11 @@ public final class GeneratedMachineScenes {
         "dread_vault",
         "dread_chart",
         "ammo_crate",
+        "gloomroot",
+        "gloom_pulp",
+        "omen_focus",
+        "tempered_omen_focus",
+        "omen_essence",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -367,6 +372,8 @@ public final class GeneratedMachineScenes {
         "water_main",
         "water_main_port",
         "water_level_dial",
+        "omen_collector",
+        "compressed_omen_collector",
         "trunk_station",
         "water_monitor",
         "compressed_water_monitor",
@@ -674,6 +681,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("dread_sanctum", GeneratedMachineScenes::dreadSanctum, tag);
         helper.forComponents(id("ammo_crate"))
             .addStoryBoard("ammo_crate_feeding", GeneratedMachineScenes::ammoCrateFeeding, tag);
+        helper.forComponents(id("gloomroot"), id("gloom_pulp"), id("omen_focus"), id("tempered_omen_focus"), id("omen_essence"))
+            .addStoryBoard("omen_line", GeneratedMachineScenes::omenLine, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -698,6 +707,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("water_main", GeneratedMachineScenes::waterMain, tag);
         helper.forComponents(id("water_level_dial"))
             .addStoryBoard("water_level_dial", GeneratedMachineScenes::waterLevelDial, tag);
+        helper.forComponents(id("omen_collector"), id("compressed_omen_collector"))
+            .addStoryBoard("omen_collector", GeneratedMachineScenes::omenCollector, tag);
         helper.forComponents(id("trunk_station"))
             .addStoryBoard("trunk_station", GeneratedMachineScenes::trunkStation, tag);
         helper.forComponents(id("water_monitor"), id("compressed_water_monitor"))
@@ -8497,6 +8508,49 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void omenLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("omen_line", "Making Ominous Bottles");
+        scene.configureBasePlate(0, 0, 7);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 2, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 4, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(1, 4, 3), 64);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 2, 3)))
+            .text("Heated, a Mixer turns Gloom Pulp, water and an Omen Focus into Omen Extract.");
+        scene.idle(90);
+        scene.world().showSection(util.select().position(3, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 3)))
+            .text("A Centrifuge concentrates it, one level per spin. Essence skips levels in the Mixer.");
+        scene.idle(97);
+        scene.world().showSection(util.select().position(5, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(5, 3, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(5, 3, 3)))
+            .text("A Spout fills Glass Bottles. Stronger extract gives a stronger Ominous Bottle.");
+        scene.idle(92);
+        scene.markAsFinished();
+    }
+
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -8868,6 +8922,44 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
             .text("It drives a comparator, goggles and Display Links.");
         scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void omenCollector(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("omen_collector", "Farming with the Omen Collector");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(2, 0, 2, 2, 1, 2), 64);
+        scene.overlay().showText(103)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Draws Omen Essence out of illagers in reach without hurting them. Raid captains give four times as much.");
+        scene.idle(113);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Every illager in reach gives its product from time to time.");
+        scene.idle(77);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A raid captain, with its banner, gives several times as much.");
+        scene.idle(78);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A shaft drives it from below; a faster one reaches further.");
+        scene.idle(77);
         scene.markAsFinished();
     }
 

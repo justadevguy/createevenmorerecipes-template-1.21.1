@@ -36,6 +36,10 @@ CROPS = [
     {"id": "taro", "grows": "crop", "seed": "taro", "gives": "taro", "height": 12,
      "look": ("bulb", (60, 140, 90), (150, 122, 168), "bulb"), "wild": {"in": "minecraft:swamp", "one_in": 16},
      "trades": [("farmer", 2, "buys", 20, 1), ("wanderer", 1, "sells", 2, 1)], "info": "A purple root, pounded into taro paste."},
+    # Bad Omen chat 1
+    {"id": "gloomroot", "grows": "crop", "seed": "gloomroot_seeds", "gives": "gloomroot", "height": 13,
+     "look": ("bulb", (62, 82, 78), (104, 62, 124), "bulb"), "wild": {"in": "#minecraft:has_structure/pillager_outpost", "one_in": 14},
+     "trades": [("wanderer", 1, "sells", 2, 1)], "info": "A bitter root that grows wild around pillager outposts. Mill it into Gloom Pulp."},
 ]
 
 # For tools/culinary/culinary_table.py: the food and seed tags are written whole
