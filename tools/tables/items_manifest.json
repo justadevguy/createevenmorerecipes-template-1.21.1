@@ -1106,43 +1106,6 @@
    "item.createevenmorerecipes.warforged_plate.tooltip.summary"
   ]
  },
- "overseer_key_fragment": {
-  "hash": "b040390c04e0",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_key_fragment.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_key_fragment.json"
-  ],
-  "tags": [],
-  "lang": [
-   "item.createevenmorerecipes.overseer_key_fragment",
-   "item.createevenmorerecipes.overseer_key_fragment.tooltip.summary"
-  ]
- },
- "overseer_key": {
-  "hash": "0f2b3ee48b83",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_key.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_key.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/overseer_key.json"
-  ],
-  "tags": [],
-  "lang": [
-   "item.createevenmorerecipes.overseer_key",
-   "item.createevenmorerecipes.overseer_key.tooltip.summary"
-  ]
- },
- "overseer_core": {
-  "hash": "fe240a481449",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_core.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_core.json"
-  ],
-  "tags": [],
-  "lang": [
-   "item.createevenmorerecipes.overseer_core",
-   "item.createevenmorerecipes.overseer_core.tooltip.summary"
-  ]
- },
  "intel_flight_log": {
   "hash": "352b09723426",
   "files": [
@@ -1214,6 +1177,43 @@
   "lang": [
    "item.createevenmorerecipes.war_dossier",
    "item.createevenmorerecipes.war_dossier.tooltip.summary"
+  ]
+ },
+ "overseer_key_fragment": {
+  "hash": "b040390c04e0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_key_fragment.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_key_fragment.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.overseer_key_fragment",
+   "item.createevenmorerecipes.overseer_key_fragment.tooltip.summary"
+  ]
+ },
+ "overseer_key": {
+  "hash": "0f2b3ee48b83",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/overseer_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.overseer_key",
+   "item.createevenmorerecipes.overseer_key.tooltip.summary"
+  ]
+ },
+ "overseer_core": {
+  "hash": "fe240a481449",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_core.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_core.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.overseer_core",
+   "item.createevenmorerecipes.overseer_core.tooltip.summary"
   ]
  }
 }
