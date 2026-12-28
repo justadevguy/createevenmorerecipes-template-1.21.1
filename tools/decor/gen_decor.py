@@ -243,6 +243,14 @@ BLOCKS = [
     ("copper_pipework", "railing", "minecraft:copper_block", "minecraft:block/copper_block|minecraft:block/oxidized_copper", "Copper Pipework"),
     ("overseer_trophy", "statue", None, "minecraft:block/oxidized_copper|minecraft:block/gold_block", "Overseer Trophy", {"found": True}),
     ("copper_sentry_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/polished_tuff", "Copper Sentry Trophy", {"found": True}),
+    # War Ruins II chat 3: siege trophies and camp decor
+    ("skirmish_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/spruce_planks", "Skirmish Trophy", {"found": True}),
+    ("siege_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/stone_bricks", "Siege Trophy", {"found": True}),
+    ("great_siege_trophy", "statue", None, "minecraft:block/redstone_block|minecraft:block/polished_blackstone", "Great Siege Trophy", {"found": True}),
+    ("legion_crate", "cube", "minecraft:barrel", "minecraft:block/barrel_side@#4a5240+band:#a03028", "Legion Crate", {"like": "OAK_PLANKS", "tool": "axe"}),
+    ("legion_plating", "set", "minecraft:iron_block", "minecraft:block/iron_block@#4a4448+rivets:#c8a03c", "Legion Plating"),
+    ("war_map_table", "table", "minecraft:cartography_table", "minecraft:block/dark_oak_planks|minecraft:block/stripped_dark_oak_log", "War Map Table", {"like": "OAK_PLANKS", "tool": "axe"}),
+    ("war_memorial", "plinth", "minecraft:stone", "minecraft:block/polished_deepslate|minecraft:block/gold_block", "War Memorial"),
     ("gale_shade_trophy", "statue", None, "minecraft:block/packed_ice|minecraft:block/chiseled_tuff", "Gale Shade Trophy", {"found": True}),
 ]
 

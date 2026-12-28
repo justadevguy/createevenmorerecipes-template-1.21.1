@@ -79,6 +79,14 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:siege_walker", "frame": "challenge", "xp": 100}),
     ("war_ruins/warlord", "legion_warlord_spawn_egg", "war_ruins/legion_sweep", "Cut Off the Head", "Defeat the Warlord",
      {"kill": "createevenmorerecipes:legion_warlord", "frame": "challenge", "xp": 100}),
+    # War Ruins II chat 3: sieges at home
+    ("war_ruins/call_to_arms", "war_horn", "war_ruins/root", "Call to Arms", "Make a War Horn"),
+    ("war_ruins/skirmish_held", "skirmish_trophy", "war_ruins/call_to_arms", "Doorstep Skirmish", "Hold a skirmish at your own base",
+     {"frame": "goal"}),
+    ("war_ruins/siege_held", "siege_trophy", "war_ruins/skirmish_held", "Under Siege", "Hold a siege", {"frame": "goal"}),
+    ("war_ruins/great_siege_held", "great_siege_trophy", "war_ruins/siege_held", "Not One Step Back", "Hold a great siege",
+     {"frame": "challenge", "xp": 200}),
+    ("war_ruins/war_sentry", "war_sentry", "war_ruins/call_to_arms", "Standing Watch", "Make a War Sentry"),
     # Trial Chambers expansion chat 2
     ("trial_rooms/root", "overseer_key_fragment", None, "Deeper Chambers", "Find a piece of the Overseer's key",
      {"background": "minecraft:textures/block/tuff_bricks.png"}),

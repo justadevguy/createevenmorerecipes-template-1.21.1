@@ -55,13 +55,13 @@ import net.minecraft.world.phys.Vec3;
 public class WarDrumBlockEntity extends SmartBlockEntity {
     private static final int REACH = 32, LEASH = 48, GIVE_UP = 600, PAUSE = 60, COOLDOWN = 36000, STEP = 10;
 
-    private final List<List<String>> waves = new ArrayList<>();
-    private final List<UUID> alive = new ArrayList<>();
-    private String reward = "";
+    protected final List<List<String>> waves = new ArrayList<>();
+    protected final List<UUID> alive = new ArrayList<>();
+    protected String reward = "";
     private int wave, delay, absent, size;
     private boolean perPlayer, paid;
-    private String key = ""; // an item the drum takes before it starts (the boss wing)
-    private long readyAt;
+    protected String key = ""; // an item the drum takes before it starts (the boss wing)
+    protected long readyAt;
     private final ServerBossEvent bar =
         new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
 
@@ -138,14 +138,14 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             end(server);
             return;
         }
-        if (!server.areEntitiesLoaded(ChunkPos.asLong(worldPosition)))
+        if (!ready(server))
             return;
         for (UUID id : List.copyOf(alive)) {
             Entity mob = server.getEntity(id);
             if (mob == null || !mob.isAlive())
                 alive.remove(id);
-            else if (SableCompat.distanceSqr(server, mob.position(), Vec3.atCenterOf(worldPosition)) > LEASH * LEASH)
-                mob.teleportTo(worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5);
+            else
+                watch(server, mob, near);
         }
         bar.setProgress(size == 0 ? 0 : (float) alive.size() / size);
         if (!alive.isEmpty())
@@ -160,7 +160,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     private List<ServerPlayer> nearby(ServerLevel server) {
         Vec3 centre = SableCompat.toGlobal(server, worldPosition, Vec3.atCenterOf(worldPosition));
-        return server.getPlayers(p -> p.isAlive() && !p.isSpectator() && SableCompat.distanceSqr(server, p.position(), centre) <= REACH * REACH);
+        return server.getPlayers(p -> p.isAlive() && !p.isSpectator() && SableCompat.distanceSqr(server, p.position(), centre) <= reach() * reach());
     }
 
     private Item keyItem() {
@@ -185,6 +185,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             Entity mob = type.spawn(server, spot(server, type), MobSpawnType.EVENT);
             if (mob instanceof Mob living) {
                 living.setPersistenceRequired();
+                joined(server, living);
                 alive.add(mob.getUUID());
                 server.sendParticles(ParticleTypes.POOF, mob.getX(), mob.getY() + 1, mob.getZ(), 12, 0.4, 0.6, 0.4, 0.02);
             }
@@ -196,7 +197,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     }
 
     /** A free place on the arena floor, 5 to 10 blocks out; above the drum if there is none. */
-    private BlockPos spot(ServerLevel server, EntityType<?> type) {
+    protected BlockPos spot(ServerLevel server, EntityType<?> type) {
         RandomSource random = server.getRandom();
         for (int attempt = 0; attempt < 40; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2, out = 5 + random.nextDouble() * 5;
@@ -213,7 +214,32 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         return worldPosition.above();
     }
 
+    // What the War Horn (SiegeHornBlockEntity) does differently.
+    protected int reach() {
+        return REACH;
+    }
+
+    protected boolean ready(ServerLevel server) {
+        return server.areEntitiesLoaded(ChunkPos.asLong(worldPosition));
+    }
+
+    protected void joined(ServerLevel server, Mob mob) {}
+
+    protected void watch(ServerLevel server, Entity mob, List<ServerPlayer> near) {
+        if (SableCompat.distanceSqr(server, mob.position(), Vec3.atCenterOf(worldPosition)) > LEASH * LEASH)
+            mob.teleportTo(worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5);
+    }
+
+    /** Winning counts for the arena advancement. */
+    protected boolean champion() {
+        return true;
+    }
+
+    /** The fight ended, won or not. */
+    protected void over(ServerLevel server) {}
+
     private void win(ServerLevel server, List<ServerPlayer> near) {
+        over(server);
         wave = 0;
         paid = false;
         readyAt = server.getGameTime() + COOLDOWN;
@@ -223,7 +249,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(reward)));
         AdvancementHolder advancement = server.getServer().getAdvancements().get(ResourceLocation.fromNamespaceAndPath(
             CreateEvenMoreRecipes.MODID, perPlayer ? "war_ruins/gauntlet_champion" : "war_ruins/arena_champion"));
-        if (advancement != null && key.isEmpty()) // the boss wing has its own kill advancement
+        if (advancement != null && key.isEmpty() && champion()) // the boss wing has its own kill advancement
             near.forEach(player -> player.getAdvancements().award(advancement, "won"));
         LootParams params = new LootParams.Builder(server)
             .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition)).create(LootContextParamSets.CHEST);
@@ -240,6 +266,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     /** Calls the fight off: the mobs of the wave leave. */
     private void end(ServerLevel server) {
+        over(server);
         for (UUID id : alive) {
             Entity mob = server.getEntity(id);
             if (mob != null)

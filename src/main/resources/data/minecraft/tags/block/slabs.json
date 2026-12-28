@@ -257,7 +257,8 @@
     "createevenmorerecipes:dreadite_plating_slab",
     "createevenmorerecipes:scorched_brick_slab",
     "createevenmorerecipes:rusted_plating_slab",
-    "createevenmorerecipes:sandbags_slab",
-    "createevenmorerecipes:verdigris_tile_slab"
+    "createevenmorerecipes:verdigris_tile_slab",
+    "createevenmorerecipes:legion_plating_slab",
+    "createevenmorerecipes:sandbags_slab"
   ]
 }

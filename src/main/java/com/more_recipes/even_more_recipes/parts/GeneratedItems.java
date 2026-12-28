@@ -97,6 +97,8 @@ public final class GeneratedItems {
         add("intel_timetable", new Item.Properties().stacksTo(16));
         add("intel_dispatch", new Item.Properties().stacksTo(16));
         add("war_dossier", new Item.Properties().stacksTo(1));
+        add("legion_insignia", new Item.Properties());
+        add("warlord_sigil", new Item.Properties().stacksTo(16));
         add("overseer_key_fragment", new Item.Properties());
         add("overseer_key", new Item.Properties().stacksTo(16));
         add("overseer_core", new Item.Properties().fireResistant());

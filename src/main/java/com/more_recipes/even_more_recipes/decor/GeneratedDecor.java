@@ -439,6 +439,34 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
+        shaped("skirmish_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("siege_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("great_siege_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        add("legion_crate", Block::new, Blocks.OAK_PLANKS);
+        add("legion_plating", Block::new, Blocks.ANDESITE);
+        add("legion_plating_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("legion_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("legion_plating_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("war_map_table", BoxDecorBlock::new, Blocks.OAK_PLANKS, 0, false,
+            new double[] {0, 13, 0, 16, 16, 16},
+            new double[] {6, 2, 6, 10, 13, 10},
+            new double[] {3, 0, 3, 13, 2, 13});
+        shaped("war_memorial", BoxDecorBlock::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 0, 1, 15, 3, 15},
+            new double[] {3, 3, 3, 13, 13, 13},
+            new double[] {1, 13, 1, 15, 16, 15});
         shaped("gale_shade_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
             new double[] {2, 0, 2, 14, 3, 14},
             new double[] {5, 3, 6, 11, 8, 10},

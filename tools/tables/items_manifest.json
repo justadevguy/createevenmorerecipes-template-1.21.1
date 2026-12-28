@@ -1179,6 +1179,30 @@
    "item.createevenmorerecipes.war_dossier.tooltip.summary"
   ]
  },
+ "legion_insignia": {
+  "hash": "f4e2aed744cc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/legion_insignia.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_insignia.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.legion_insignia",
+   "item.createevenmorerecipes.legion_insignia.tooltip.summary"
+  ]
+ },
+ "warlord_sigil": {
+  "hash": "42bd593dc4fa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warlord_sigil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warlord_sigil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warlord_sigil",
+   "item.createevenmorerecipes.warlord_sigil.tooltip.summary"
+  ]
+ },
  "overseer_key_fragment": {
   "hash": "b040390c04e0",
   "files": [

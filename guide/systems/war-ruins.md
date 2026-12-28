@@ -73,6 +73,24 @@ Six more entries of `structures_table.py` (`"group": "battle"`), spawning the Ir
 - Not tried in a game: finding the places, the fights, mortar and bell pacing, the dossier map, and whether TaCZ bullets
   light a dump.
 
+## Sieges and rewards (War Ruins II chat 3)
+
+- **War Horns** (`war_horn`, `siege_horn`, `doom_horn`): `ruins/SiegeHornBlockEntity extends WarDrumBlockEntity`, one block entity
+  type for the three. Waves are in `wavesOf(tier)` (3, 4 and 5 waves; the great siege ends with a Siege Walker and an Iron
+  Marshal). Attackers spawn on standable ground 18-26 blocks out, get follow range 64 and walk to the horn. Each carries
+  `cemr_siege` (the horn's position); `MobPowers.summon` copies it, so summoned help is removed when the fight ends. They
+  cannot trample farmland. 30 minute cooldown per player and per horn; called off on Peaceful, after 30 s with nobody within
+  56 blocks, or by breaking the horn.
+- **War Banner:** Strength and Resistance to players and tamed pets within 12, on a 2 s scheduled tick.
+- **War Sentry:** a `SmartDevice` with three TaCZ ammo slots; every 10 ticks shoots the nearest `Enemy` in sight within 20
+  (5 / 8 / 12 damage by calibre; redstone holds fire).
+- **Grapnel Launcher:** `GrapnelItem`; the client moves the player, the server only resets fall distance.
+- **Spoils:** `loot_table/ruins/siege/{skirmish,siege,great}` (Legion Insignia, a trophy each, supplies; no ore, metal or gems).
+  Insignia craft the bigger horns, the banner and Officer's armor (`legion_officer`); the Warlord's Sigil makes the
+  Warlord Hammer. War journals (`ruins/war_journal`, written books) come from sieges and battlefield war chests.
+- Blocks, art, recipes, text and spoils: `tools/ruins/gen_sieges.py`; decor and trophies are `gen_decor` lines.
+- Not tried in a game: the sieges' difficulty, mobs' pathing to a walled base, the grapnel's feel, the new models.
+
 ## Rendering
 
 `ruins/client/RuinsClient`: vanilla renderers with `textures/entity/ruins/`. `TowerShieldLayer` draws the Bulwark's shield

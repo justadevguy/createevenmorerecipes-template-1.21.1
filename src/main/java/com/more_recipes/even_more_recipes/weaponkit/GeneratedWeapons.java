@@ -5,6 +5,9 @@ import java.util.List;
 /** Written by tools/tables/gen_weapons.py from weapons_table.py; do not edit. */
 final class GeneratedWeapons {
     static final List<WeaponSpec> SETS = List.of(
+        new WeaponSpec("warlord", "createevenmorerecipes:warlord_sigil", 1800, 7.0F, 5.0F, 16, "diamond", false,
+            List.of("hammer"),
+            List.of(WeaponSpec.h("lifesteal", 2), WeaponSpec.h("knockback", 0.8))),
         new WeaponSpec("gale", "createevenmorerecipes:overseer_core", 900, 6.0F, 3.0F, 14, "diamond", false,
             List.of("hammer"),
             List.of(WeaponSpec.h("knockback", 1.6))),

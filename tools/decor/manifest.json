@@ -2671,6 +2671,122 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/copper_sentry_trophy.json"
     ]
   },
+  "skirmish_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/skirmish_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/skirmish_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/skirmish_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/skirmish_trophy.json"
+    ]
+  },
+  "siege_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/siege_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/siege_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/siege_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/siege_trophy.json"
+    ]
+  },
+  "great_siege_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/great_siege_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/great_siege_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/great_siege_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/great_siege_trophy.json"
+    ]
+  },
+  "legion_crate": {
+    "shape": "cube",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/legion_crate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_crate.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/legion_crate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/legion_crate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_crate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/legion_crate.json"
+    ]
+  },
+  "legion_plating": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/legion_plating.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/legion_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/legion_plating.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_plating.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/legion_plating.json"
+    ]
+  },
+  "legion_plating_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/legion_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/legion_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/legion_plating_slab.json"
+    ]
+  },
+  "legion_plating_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/legion_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/legion_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/legion_plating_stairs.json"
+    ]
+  },
+  "legion_plating_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/legion_plating_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/legion_plating_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/legion_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/legion_plating_wall.json"
+    ]
+  },
+  "war_map_table": {
+    "shape": "table",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/war_map_table.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/war_map_table.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/war_map_table.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_map_table.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/war_map_table.json"
+    ]
+  },
+  "war_memorial": {
+    "shape": "plinth",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/war_memorial.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/war_memorial.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/war_memorial.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_memorial.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/war_memorial.json"
+    ]
+  },
   "gale_shade_trophy": {
     "shape": "statue",
     "tool": "pickaxe",
