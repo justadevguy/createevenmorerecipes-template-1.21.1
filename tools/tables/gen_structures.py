@@ -270,6 +270,9 @@ def shared(owned):
     add_advancement(owned, "war_ruins/arena_champion", "%s:war_drum" % M, root, "Last One Standing",
                     "Win every wave of a Proving Grounds", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
                     frame="challenge")
+    add_advancement(owned, "war_ruins/gauntlet_champion", "%s:gauntlet_lever" % M, root, "Pull and Pray",
+                    "Clear a Gauntlet Arena in a trial chamber", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
+                    frame="challenge")
     owned.lang({"%s.ruins.field_map" % M: "Field Map",
                 **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
                          "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "

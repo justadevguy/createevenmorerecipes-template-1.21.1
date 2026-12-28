@@ -286,6 +286,7 @@ g.lang({
     "block.%s.gauntlet_lever" % M: "Gauntlet Lever", "block.%s.bulb_lock" % M: "Bulb Lock",
     "%s.bulb_lock.wrong" % M: "The lamps do not match", "%s.bulb_lock.open" % M: "The bars give way",
     "%s.bulb_lock.done" % M: "The vault is already open",
+    **g.tooltip("block.%s.gauntlet_lever" % M, "Pull it in a Gauntlet Arena to fight its waves."),
     **g.info("gauntlet_lever", "Pull the lever of a Gauntlet Arena to fight its waves. Every fighter left standing near it gets their "
              "own prize; then it rests for 30 minutes."),
     **g.info("bulb_lock", "Set the lamps with their buttons until they match the lamps above, then use the lock."),

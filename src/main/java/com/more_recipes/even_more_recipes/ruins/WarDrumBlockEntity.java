@@ -197,6 +197,10 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         server.playSound(null, worldPosition, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.0F, 1.0F);
         LootTable table = server.getServer().reloadableRegistries()
             .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(reward)));
+        AdvancementHolder advancement = server.getServer().getAdvancements().get(ResourceLocation.fromNamespaceAndPath(
+            CreateEvenMoreRecipes.MODID, perPlayer ? "war_ruins/gauntlet_champion" : "war_ruins/arena_champion"));
+        if (advancement != null)
+            near.forEach(player -> player.getAdvancements().award(advancement, "won"));
         LootParams params = new LootParams.Builder(server)
             .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition)).create(LootContextParamSets.CHEST);
         if (perPlayer) { // the gauntlet: a roll for each fighter, straight to them
@@ -208,10 +212,6 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             return;
         }
         table.getRandomItems(params).forEach(stack -> Block.popResource(server, worldPosition.above(), stack));
-        AdvancementHolder advancement = server.getServer().getAdvancements()
-            .get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "war_ruins/arena_champion"));
-        if (advancement != null)
-            near.forEach(player -> player.getAdvancements().award(advancement, "won"));
     }
 
     /** Calls the fight off: the mobs of the wave leave. */
