@@ -1,6 +1,6 @@
 {
  "shared": {
-  "hash": "5784a59edeff",
+  "hash": "631805ac958b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/camp.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trench.json",
@@ -9,6 +9,9 @@
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/citadel.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_works.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_cistern.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_frost_gate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_frost.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_reliquary.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_wind.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_hall.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_treasury.json",
@@ -311,6 +314,62 @@
    "advancements.createevenmorerecipes.war_ruins.warlord_stronghold.description"
   ]
  },
+ "trial_frost_gate": {
+  "hash": "38d1091a1265",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/frost_gate.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_glacier_galleries": {
+  "hash": "a483d9e0877f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/glacier_galleries.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_frozen_cistern": {
+  "hash": "074145d51cbb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/frozen_cistern.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_icebound_reliquary": {
+  "hash": "960d2bab4892",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/icebound_reliquary.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_frost_alcove": {
+  "hash": "57e81f523bd6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/frost_alcove.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_snowdrift_passage": {
+  "hash": "2ff2936421ec",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/snowdrift_passage.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_ice_bridge": {
+  "hash": "eebdac1b6339",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/ice_bridge.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
  "trial_copper_gearworks": {
   "hash": "4ac8602b371d",
   "files": [
@@ -442,7 +501,11 @@
  "trial_copper_atrium": {
   "hash": "a4461d9c6245",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/structure/trial/copper_atrium.nbt"
+   "src/main/resources/data/createevenmorerecipes/structure/trial/copper_atrium.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json"
   ],
   "tags": [],
   "lang": []

@@ -19,7 +19,8 @@ STRUCTURES: one dict per ruin:
 TRIAL_ROOMS: rooms added to the vanilla trial chambers (new chambers only), one dict each:
   id, size, build (as above; b.entrance(room) on the room at z 0, b.way_on(room) if the chamber goes on behind it),
   weight   against the vanilla pieces of the pool (hallway: a chamber is 150, a plain hallway piece 1 to 10)
-  pool     "hallway" (default), or e.g. "chamber/addon" with its own b.jigsaw(...)
+  pool     "hallway" (default), or e.g. "chamber/addon" with its own b.jigsaw(...); "ns:path" is a pool of our own, written as
+           worldgen JSON (POOL_FALLBACKS: what it ends in), which b.way_on(room, side, pool) of another room leads into
   Example:
     def guard_post(b):
         r = b.room(0, 0, 11, 11, theme="trial")
@@ -110,6 +111,12 @@ LOADOUTS = {
                     "ominous": [("copper_sentry", 2), ("rust_crawler", 2), ("husk", 3), ("skeleton", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
     "trial_cistern": {"normal": [("rust_crawler", 1), ("drowned", 4), ("bogged", 2)],
                       "ominous": [("rust_crawler", 2), ("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_frost_gate": {"normal": [("stray", 3), ("skeleton", 2), ("zombie", 1)],
+                         "ominous": [("stray", 3), ("bogged", 2), ("skeleton", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_glacier": {"normal": [("stray", 3), ("spider", 1), ("gale_shade", 1)],
+                      "ominous": [("stray", 3), ("spider", 2), ("gale_shade", 2)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_frozen_cistern": {"normal": [("drowned", 4), ("stray", 1)], "ominous": [("drowned", 4), ("bogged", 2)],
+                             "total": 4, "at_once": 2, "reward": "trial"},
     "trial_wind": {"normal": [("gale_shade", 1), ("breeze", 1)], "ominous": [("gale_shade", 2), ("breeze", 1)], "total": 2, "at_once": 1, "per_player": 1,
                    "reward": "trial"},
     "trial_hall": {"normal": [("copper_sentry", 1), ("gale_shade", 1), ("stray", 2), ("skeleton", 3), ("spider", 2)],
@@ -157,6 +164,12 @@ CHESTS = {
                         (_BOMB, 1, 2, 2)]),
     "trial_cistern": (5, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("nautilus_shell", 1, 1, 1),
                           ("golden_carrot", 2, 4, 3), ("experience_bottle", 1, 3, 2), (_PIECE, 1, 1, 3), (_TONIC, 1, 2, 2)]),
+    "trial_frost_gate": (4, [("bread", 2, 4, 5), ("cooked_salmon", 2, 4, 4), ("arrow", 6, 12, 4), ("snowball", 4, 12, 3)],
+                         "minecraft:flint_and_steel"),
+    "trial_frost": (4, [("cooked_salmon", 2, 5, 5), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("snowball", 4, 12, 3),
+                        ("blue_ice", 1, 4, 2), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_PIECE, 1, 1, 1)]),
+    "trial_reliquary": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("diamond", 1, 2, 2), ("golden_apple", 1, 2, 3),
+                            ("enchanted_golden_apple", 1, 1, 1)]),
     "trial_wind": (5, [("wind_charge", 4, 10, 6), ("emerald", 3, 6, 4), ("experience_bottle", 2, 4, 3), ("breeze_rod", 1, 2, 2),
                        ("golden_apple", 1, 1, 1), (_PIECE, 1, 1, 3), (_GALE, 1, 2, 2)]),
     "trial_hall": (4, [("bread", 2, 4, 5), ("arrow", 6, 12, 5), ("cooked_beef", 2, 4, 4), ("emerald", 1, 3, 4),
@@ -1288,7 +1301,170 @@ def chart_room(b):
     b.chest(2, y, 4, "east", "trial_charts")
 
 
+# ---- the Frozen Vaults: the Frost Gate (a hallway room) and the wing behind it, in pools of our own ----------------------
+
+_VAULTS_POOL = "createevenmorerecipes:frozen_vaults/"
+_THIN = "createevenmorerecipes:thin_rime_ice"
+_SEAL = "createevenmorerecipes:rime_seal"
+_BRAZIER = "createevenmorerecipes:rime_brazier[lit=false]"
+
+
+def frost_gate(b):
+    r = b.room(0, 0, 21, 21, h=9, theme="frost")
+    b.entrance(r)
+    b.way_on(r, "s", _VAULTS_POOL + "galleries")
+    b.way_on(r, "e", _VAULTS_POOL + "cistern")
+    b.way_on(r, "w", _VAULTS_POOL + "reliquary")
+    y = r.feet
+    # the gate itself: an arch of blue ice across the hall
+    for x in (6, 14):
+        b.column(x, 7, y, y + 4, "blue_ice")
+    b.fill((6, y + 5, 7), (14, y + 5, 7), "blue_ice|packed_ice|blue_ice")
+    for x in (7, 13):
+        b.put(x, y + 4, 7, "packed_ice")
+    for x, z in ((8, 10), (12, 10)):
+        b.put(x, y, z, _BRAZIER)
+    for x, z in ((10, 9), (7, 14), (13, 14)):
+        b.trap(x, r.y + 1, z, "ruin_frost_plate")
+    r.lights()
+    r.spawner("trial_frost_gate", -5, 4).spawner("trial_frost_gate", 5, 4)
+    r.chest("trial_frost_gate", "nw")
+    b.vault(19, y, 2, "west", "trial")
+
+
+def glacier_galleries(b):
+    r = b.room(0, 0, 21, 21, h=17, theme="frost", deck=4)
+    y = r.y
+    b.fill((1, y + 2, 1), (19, y + 3, 19), "powder_snow")
+    b.entrance(r)
+    b.way_on(r)
+    deck = y + 5  # ledge blocks; you stand one above
+    b.fill((7, deck, 1), (13, deck, 3), "packed_ice")
+    b.fill((7, deck, 17), (13, deck, 19), "packed_ice")
+    for x, z in ((10, 6), (7, 8), (10, 10), (13, 12), (10, 14)):  # slippery stepping stones
+        b.column(x, z, y + 2, deck, "blue_ice")
+    for x, z in ((10, 10), (13, 12)):  # icicles over them
+        b.column(x, z, 12, 15, "packed_ice")
+        b.trap(x, 11, z, "ruin_icicle_drop", "down")
+    # the west gallery: up the slope of ice to a vault
+    for x, z, top in ((5, 10, deck), (3, 11, deck + 1)):
+        b.column(x, z, y + 2, top, "blue_ice")
+    b.fill((1, deck + 2, 13), (4, deck + 2, 16), "packed_ice")
+    # the east gallery: a ledge with the spawner
+    b.fill((15, deck, 5), (19, deck, 9), "packed_ice")
+    # ladders out of the snow, up to each end
+    for z, facing, at in ((4, "south", 9), (16, "north", 11)):
+        for yy in range(y + 2, deck + 1):
+            b.put(at, yy, z, "ladder[facing=%s]" % facing)
+    r.lights()
+    b.spawner(17, deck + 1, 7, "trial_glacier")
+    b.vault(2, deck + 3, 15, "east", "trial")
+    b.chest(18, deck + 1, 5, "west", "trial_frost")
+
+
+def frozen_cistern(b):
+    r = b.room(0, 0, 21, 21, h=13, theme="frost", deck=4)
+    y = r.y
+    deck = y + 5
+    b.fill((1, y + 2, 1), (19, y + 4, 19), "water")
+    b.fill((1, deck, 1), (19, deck, 19), _THIN)
+    b.entrance(r)
+    b.way_on(r)
+    b.fill((8, deck, 1), (12, deck, 2), "polished_tuff")
+    b.fill((8, deck, 18), (12, deck, 19), "polished_tuff")
+    # a crooked line of sound ice across, and two islands out on the thin
+    for x, z in ((10, z) for z in range(3, 7)):
+        b.put(x, deck, z, "packed_ice")
+    b.fill((6, deck, 7), (10, deck, 7), "packed_ice")
+    b.fill((6, deck, 8), (6, deck, 12), "packed_ice")
+    b.fill((6, deck, 12), (14, deck, 12), "packed_ice")
+    b.fill((14, deck, 13), (14, deck, 15), "packed_ice")
+    b.fill((10, deck, 15), (14, deck, 15), "packed_ice")
+    b.fill((10, deck, 16), (10, deck, 17), "packed_ice")
+    for x1 in (2, 16):
+        b.fill((x1, deck, 9), (x1 + 2, deck, 11), "polished_tuff")
+    # ways out of the water
+    for x, facing in ((1, "east"), (19, "west")):
+        for yy in range(y + 2, deck + 1):
+            b.put(x, yy, 5, "ladder[facing=%s,waterlogged=%s]" % (facing, "true" if yy < deck else "false"))
+    for x, z in ((4, 4), (16, 4), (4, 16), (16, 16)):
+        b.column(x, z, y + 2, 11, "createevenmorerecipes:frost_quartz_pillar")
+    r.lights()
+    b.spawner(5, y + 2, 14, "trial_frozen_cistern")
+    b.spawner(15, y + 2, 6, "trial_frozen_cistern")
+    b.vault(2, deck + 1, 10, "east", "trial")
+    b.vault(18, deck + 1, 10, "west", "trial_ominous")
+    b.chest(3, deck + 1, 9, "south", "trial_frost")
+
+
+def icebound_reliquary(b):
+    r = b.room(0, 0, 13, 15, theme="frost")
+    b.entrance(r)
+    y = r.feet
+    b.fill((1, y, 9), (11, r.y + r.h - 2, 9), _SEAL)
+    for x in (3, 9):
+        b.put(x, y, 7, _BRAZIER)
+    b.trap(6, r.y + 1, 5, "ruin_frost_plate")
+    r.lights()
+    b.vault(3, y, 13, "north", "trial")
+    b.vault(9, y, 13, "north", "trial_ominous")
+    b.chest(6, y, 13, "north", "trial_reliquary")
+
+
+def frost_alcove(b):
+    """The end of a branch with no room for more."""
+    r = b.room(0, 0, 7, 5, theme="frost")
+    b.entrance(r)
+    b.put(1, r.feet, 3, _BRAZIER)
+    b.barrel(5, r.feet, 3, "trial_frost")
+    b.put(3, r.y + r.h - 1, 2, "createevenmorerecipes:frost_quartz_block")
+
+
+def snowdrift_passage(b):
+    r = b.room(0, 0, 11, 17, theme="frost")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x, z in ((3, 3), (4, 3), (4, 4), (7, 7), (6, 7), (7, 8), (3, 11), (3, 12), (4, 12), (6, 13)):
+        b.put(x, r.y + 1, z, "powder_snow")
+    for x, z in ((1, 2), (2, 7), (9, 4), (8, 11), (1, 14), (9, 14)):
+        b.put(x, y, z, "snow[layers=2]|snow[layers=4]|snow[layers=6]")
+    for z, x, facing in ((5, 1, "east"), (10, 9, "west")):
+        b.trap(x, y, z, "ruin_rime_vent", facing)
+    b.put(9, y, 8, _BRAZIER)
+    r.lights()
+    b.chest(1, y, 15, "north", "trial_frost")
+
+
+def ice_bridge(b):
+    r = b.room(0, 0, 11, 21, h=11, theme="frost", deck=3)
+    b.entrance(r)
+    b.way_on(r)
+    ledge = r.feet - 1
+    b.fill((1, r.y + 2, 1), (9, r.y + 2, 19), "powder_snow")
+    for z1, z2 in ((1, 3), (17, 19)):
+        b.fill((1, r.y + 2, z1), (9, ledge, z2), "tuff_bricks")
+    b.fill((5, ledge, 4), (5, ledge, 16), "blue_ice")
+    for z in (8, 12):
+        b.put(5, 9, z, "packed_ice")
+        b.trap(5, 8, z, "ruin_icicle_drop", "down")
+    b.ladder(1, 4, r.y + 2, ledge, "south")
+    r.lights()
+    b.chest(8, r.feet, 19, "north", "trial_frost")
+    b.spawner(5, r.feet, 18, "trial_glacier")
+
+
+# a branch of the wing whose room does not fit ends in the alcove
+POOL_FALLBACKS = {_VAULTS_POOL + b: _VAULTS_POOL + "end" for b in ("galleries", "cistern", "reliquary")}
+
 TRIAL_ROOMS = [
+    {"id": "frost_gate", "size": (21, 9, 21), "weight": 80, "build": frost_gate},
+    {"id": "glacier_galleries", "size": (21, 17, 21), "weight": 1, "pool": _VAULTS_POOL + "galleries", "build": glacier_galleries},
+    {"id": "frozen_cistern", "size": (21, 13, 21), "weight": 1, "pool": _VAULTS_POOL + "cistern", "build": frozen_cistern},
+    {"id": "icebound_reliquary", "size": (13, 7, 15), "weight": 1, "pool": _VAULTS_POOL + "reliquary", "build": icebound_reliquary},
+    {"id": "frost_alcove", "size": (7, 7, 5), "weight": 1, "pool": _VAULTS_POOL + "end", "build": frost_alcove},
+    {"id": "snowdrift_passage", "size": (11, 7, 17), "weight": 6, "build": snowdrift_passage},
+    {"id": "ice_bridge", "size": (11, 11, 21), "weight": 6, "build": ice_bridge},
     {"id": "copper_gearworks", "size": (21, 10, 21), "weight": 60, "build": gearworks},
     {"id": "flooded_cistern", "size": (21, 13, 21), "weight": 80, "build": cistern},
     {"id": "wind_shaft", "size": (17, 22, 17), "weight": 60, "build": wind_shaft},

@@ -68,5 +68,32 @@ All eight appeared in 200 test-generated chambers (chat 1; weights of the big ro
 - In 300 test-generated chambers (chat 3) every room appeared: archive 26, menagerie 32, forge 28, overseer_wing 23
   (weight raised to 40), copper_atrium 163.
 
+## Frozen Vaults (chat 1)
+
+The iced-over wing (plan: `guide/plans/frozen-vaults-plan.md`). The **Frost Gate** (`frost_gate`, hallway, weight 80) has three
+exits into pools of our own, so the wing is one linked piece under one weight. A `TRIAL_ROOMS` entry whose `pool` has a
+namespace goes into that pool (`worldgen/template_pool/frozen_vaults/*.json`, written by `gen_structures.py`), `POOL_FALLBACKS`
+says what a pool ends in, and `b.way_on(room, side, pool)` leads into it (side `s`, `e` or `w`). Children are placed only if
+they fit, so keep a branch's room no wider than the gate's side (21) or the branches collide.
+
+| Room | Where | What is in it |
+|---|---|---|
+| `frost_gate` | hallway, 80 | arch of blue ice, two braziers, frost plates, two spawners |
+| `glacier_galleries` | south exit | powder snow pit, blue ice stepping stones, icicle drops, a gallery vault |
+| `frozen_cistern` | east exit | thin ice over water with one sound path, drowned below |
+| `icebound_reliquary` | west exit | two vaults behind Rime Seals; the braziers melt them |
+| `frost_alcove` | a branch that does not fit | brazier and barrel |
+| `snowdrift_passage`, `ice_bridge` | hallway, 6 each | subrooms that show ice without the gate |
+
+- Blocks (`ruins/FrozenVaults`): `thin_rime_ice` breaks to water 12 ticks after a player steps on it without sneaking;
+  `rime_seal` is obsidian-hard ice; `rime_brazier` (flint and steel; crafted from campfire, tuff bricks, Frost Quartz) thaws
+  players within 5 blocks each second, and lighting it melts seals within 4 blocks and the seals touching those. A seal put
+  beside a brazier that is already lit does not melt.
+- Rime Traps are area devices (`ruin_rime_vent`, `ruin_icicle_drop`, `ruin_frost_plate`) with the `("chill", seconds)`
+  action: the target is fully frozen (powder snow rules) for that long; leather armour protects.
+- Test `theFrozenVaultsGenerateBehindTheirGate` generates (does not place) trial chambers until three hold the whole wing.
+  First run: 25 chambers, 7 with a gate, 3 whole.
+
 ## Not tried in a game
-The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures.
+The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
+brazier and seals, and the traps' feel were not tried by hand.

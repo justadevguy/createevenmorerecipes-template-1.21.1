@@ -33,6 +33,10 @@ THEMES = {
     "trial": {"floor": "tuff_bricks", "wall": "tuff_bricks", "trim": "chiseled_tuff_bricks", "roof": "polished_tuff",
               "pillar": "waxed_copper_block", "light": "waxed_copper_bulb[lit=true,powered=false]",
               "surface": "waxed_oxidized_cut_copper"},
+    "frost": {"floor": "tuff_bricks|tuff_bricks|packed_ice", "surface": "packed_ice",
+              "wall": "tuff_bricks|tuff_bricks|polished_tuff|createevenmorerecipes:frost_quartz_bricks",
+              "trim": "createevenmorerecipes:frost_quartz_block", "roof": "polished_tuff|tuff_bricks",
+              "pillar": "createevenmorerecipes:frost_quartz_pillar", "light": "soul_lantern[hanging=true]"},
 }
 OPPOSITE = {"n": "south", "s": "north", "e": "west", "w": "east"}
 
@@ -215,7 +219,8 @@ class RoomKit:
         room.door("n")
         self.jigsaw(room.cx, room.feet + 1, room.z1, "north_up", name="in_connector")
 
-    def way_on(self, room):
-        """A way out of a trial chamber room's south wall: the chamber goes on from there."""
-        room.door("s")
-        self.jigsaw(room.cx, room.feet + 1, room.z2, "south_up", target="in_connector", pool="trial_chambers/hallway")
+    def way_on(self, room, side="s", pool="trial_chambers/hallway"):
+        """A way out of a trial chamber room: the chamber (or, with a pool of ours, our own wing) goes on from there."""
+        room.door(side)
+        x, z = {"s": (room.cx, room.z2), "e": (room.x2, room.cz), "w": (room.x1, room.cz)}[side]
+        self.jigsaw(x, room.feet + 1, z, OPPOSITE[{"s": "n", "e": "w", "w": "e"}[side]] + "_up", target="in_connector", pool=pool)

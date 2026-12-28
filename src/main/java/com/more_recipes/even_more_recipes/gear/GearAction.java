@@ -139,6 +139,17 @@ public interface GearAction {
         };
     }
 
+    /** Freezes what can freeze, as powder snow does: fully frozen for this long, and hurt by it. */
+    static GearAction chill(int seconds) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                if (target.canFreeze()) // frost thaws by 2 a tick
+                    target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + seconds * 40));
+            }
+        };
+    }
+
     /** Turns a block ({@code from}: an id or "#tag") into another, {@code chance} of the time; blocks holding things are left alone. */
     static GearAction convert(String from, String to, float chance) {
         TagKey<Block> tag = from.startsWith("#") ? TagKey.create(Registries.BLOCK, ResourceLocation.parse(from.substring(1))) : null;

@@ -32,6 +32,15 @@ public final class GeneratedAreaDevices {
         AreaKit.device("ruin_updraft", AreaDeviceSpec.beam(14, 1)
                 .does(GearAction.effect("minecraft:levitation", 1, 3))
                 .does(GearAction.effect("minecraft:slow_falling", 8, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(5).particle("minecraft:small_gust"), false, MapColor.METAL);
+        AreaKit.device("ruin_rime_vent", AreaDeviceSpec.beam(6, 1)
+                .does(GearAction.damage(2f))
+                .does(GearAction.chill(4)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:snowflake"), false, MapColor.METAL);
+        AreaKit.device("ruin_icicle_drop", AreaDeviceSpec.beam(7, 1)
+                .does(GearAction.damage(6f))
+                .does(GearAction.chill(2)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(50).particle("minecraft:item_snowball"), false, MapColor.METAL);
+        AreaKit.device("ruin_frost_plate", AreaDeviceSpec.around(1)
+                .does(GearAction.chill(6))
+                .does(GearAction.effect("minecraft:slowness", 3, 1)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:snowflake"), false, MapColor.METAL);
         AreaKit.device("omen_censer", AreaDeviceSpec.around(6).omen(600).when(AreaDeviceSpec.Trigger.SIGNAL).every(40).fluid("#createevenmorerecipes:omen_extracts", 2000, 100).particle("minecraft:witch"), true, MapColor.METAL);
     }
 }
