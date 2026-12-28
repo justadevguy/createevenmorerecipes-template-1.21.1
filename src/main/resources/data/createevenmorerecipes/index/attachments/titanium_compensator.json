@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_compensator.name",
+  "display": "createevenmorerecipes:titanium_compensator_display",
+  "data": "createevenmorerecipes:titanium_compensator_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_compensator.desc",
+  "type": "muzzle",
+  "sort": 213
+}

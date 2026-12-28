@@ -15,5 +15,9 @@
   "tacz:grip_cqr",
   "createevenmorerecipes:bronze_vertical_grip",
   "createevenmorerecipes:steel_angled_grip",
-  "createevenmorerecipes:bronze_saddle_grip"
+  "createevenmorerecipes:bronze_saddle_grip",
+  "createevenmorerecipes:bronze_hand_stop",
+  "createevenmorerecipes:hardened_hand_stop",
+  "createevenmorerecipes:tool_steel_stubby_grip",
+  "createevenmorerecipes:titanium_vertical_grip"
 ]

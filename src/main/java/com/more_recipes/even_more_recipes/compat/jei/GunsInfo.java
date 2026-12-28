@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.tacz.guns.GeneratedGunMods;
 import com.more_recipes.even_more_recipes.tacz.guns.GeneratedGuns;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.builder.AttachmentItemBuilder;
@@ -12,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-/** JEI info pages of the guns and attachments of guns_table.py. */
+/** JEI info pages of the guns and attachments of guns_table.py and gun_mods_table.py. */
 final class GunsInfo {
     static void register(IRecipeRegistration registration) {
         info(registration, guns(GeneratedGuns.PLAIN), "new_models");
@@ -22,6 +23,10 @@ final class GunsInfo {
             .filter(id -> TimelessAPI.getCommonAttachmentIndex(id).isPresent())
             .map(id -> AttachmentItemBuilder.create().setId(id).build())
             .toList(), "attachments");
+        GeneratedGunMods.PAGES.forEach((page, names) -> info(registration, names.stream().map(GunsInfo::id)
+            .filter(id -> TimelessAPI.getCommonAttachmentIndex(id).isPresent())
+            .map(id -> AttachmentItemBuilder.create().setId(id).build())
+            .toList(), "mods." + page));
     }
 
     private static ResourceLocation id(String path) {

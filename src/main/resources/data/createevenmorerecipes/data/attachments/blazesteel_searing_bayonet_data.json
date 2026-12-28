@@ -1,0 +1,22 @@
+{
+  "weight": 0.4,
+  "ads": {
+    "addend": 0.03
+  },
+  "melee": {
+    "distance": 2,
+    "range_angle": 45,
+    "cooldown": 0,
+    "damage": 9,
+    "knockback": 0.4,
+    "prep": 0.1,
+    "effects": [
+      {
+        "id": "minecraft:wither",
+        "time": 4,
+        "amplifier": 1,
+        "hide_particles": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.overpressure_ammo_kit.name",
+  "display": "createevenmorerecipes:overpressure_ammo_kit_display",
+  "data": "createevenmorerecipes:overpressure_ammo_kit_data",
+  "tooltip": "createevenmorerecipes.attachment.overpressure_ammo_kit.desc",
+  "type": "extended_mag",
+  "sort": 201
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cast_iron_drum_mag.name",
+  "display": "createevenmorerecipes:cast_iron_drum_mag_display",
+  "data": "createevenmorerecipes:cast_iron_drum_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.cast_iron_drum_mag.desc",
+  "type": "extended_mag",
+  "sort": 217
+}

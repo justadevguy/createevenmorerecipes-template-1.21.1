@@ -3,5 +3,9 @@
   "tacz:muzzle_silencer_ptilopsis",
   "tacz:muzzle_silencer_wraith",
   "createevenmorerecipes:tool_steel_suppressor",
-  "createevenmorerecipes:armory_suppressor"
+  "createevenmorerecipes:armory_suppressor",
+  "createevenmorerecipes:bronze_muffler",
+  "createevenmorerecipes:hardened_suppressor",
+  "createevenmorerecipes:titanium_monocore_suppressor",
+  "createevenmorerecipes:cryosteel_whisper_suppressor"
 ]

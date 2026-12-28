@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_light_mag.name",
+  "display": "createevenmorerecipes:titanium_light_mag_display",
+  "data": "createevenmorerecipes:titanium_light_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_light_mag.desc",
+  "type": "extended_mag",
+  "sort": 219
+}

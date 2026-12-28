@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_sniper_mag.name",
+  "display": "createevenmorerecipes:titanium_sniper_mag_display",
+  "data": "createevenmorerecipes:titanium_sniper_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_sniper_mag.desc",
+  "type": "extended_mag",
+  "sort": 221
+}

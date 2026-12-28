@@ -129,3 +129,10 @@ One entry per gun, own ammo or attachment; the generator writes index, data, dis
 - `charge` is TaCZ's own `charging` gun data (`auto`: full charge fires, releasing cancels). No Java.
 - Own calibers (`rivet`) are listed in `special_ammo_table.OWN_CALIBERS` to get the special rounds; `GeneratedRounds.OWN` keeps their namespace.
 
+## Attachment table (`tools/tables/gun_mods_table.py`, `gen_gun_mods.py`)
+
+- One entry per attachment: base TaCZ attachment (model, slot and data), palette, JEI page, recipe (None: loot only), TaCZ tags, data keys that replace the base's, optional melee and effects (format in the table's docstring). Writes the pack index/data/display, tinted textures, gunsmith recipe, the union-merged `data/tacz/tacz_tags/attachments/` tags, lang and `tacz/guns/GeneratedGunMods` (JEI pages, `compat/jei/GunsInfo`).
+- Ammo kits sit in the magazine slot and give no extended magazine level. Match, overpressure and subsonic are in `ammo_mod` + `ammo_mod_no_he`; they never touch pierce, armour ignore or fire (special ammo owns those). The slug kit is in `ammo_mod_slug`, which TaCZ's `intrinsic/slug` tag turns into one projectile, and `ammo_mod_shotgun_exclusive` (shotguns' allow lists).
+- Bayonets are in `bayonet_ar`/`ak`/`other` and `muzzle`, so any rifle with a muzzle slot takes them. Melee effect `time` is in seconds.
+- 29 attachments (chat 1 of `guide/plans/tacz-attachments-plan.md`): 4 kits, 4 bayonets, 4 suppressors, 5 muzzle devices, 5 magazines, 3 stocks, 4 grips.
+

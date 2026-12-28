@@ -1,0 +1,9 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/hardened_hand_stop",
+  "model": "tacz:attachment/grip_se_5",
+  "texture": "createevenmorerecipes:attachment/uv/hardened_hand_stop",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

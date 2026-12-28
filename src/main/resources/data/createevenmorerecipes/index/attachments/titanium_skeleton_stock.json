@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_skeleton_stock.name",
+  "display": "createevenmorerecipes:titanium_skeleton_stock_display",
+  "data": "createevenmorerecipes:titanium_skeleton_stock_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_skeleton_stock.desc",
+  "type": "stock",
+  "sort": 222
+}
