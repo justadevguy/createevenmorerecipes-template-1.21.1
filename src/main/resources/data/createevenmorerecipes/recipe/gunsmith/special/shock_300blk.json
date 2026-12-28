@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:rifle_cartridge_pack"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/wires/red_alloy"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "ifp_rifle_cartridges",
+    "id": "createevenmorerecipes:shock_300blk",
+    "count": 45
+  }
+}

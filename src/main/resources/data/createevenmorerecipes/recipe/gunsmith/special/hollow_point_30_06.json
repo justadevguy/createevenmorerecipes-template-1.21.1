@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:magnum_cartridge_pack"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "c:plates/copper"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "lc_specialized",
+    "id": "createevenmorerecipes:hollow_point_30_06",
+    "count": 32
+  }
+}

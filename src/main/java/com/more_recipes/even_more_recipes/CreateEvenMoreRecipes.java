@@ -832,6 +832,9 @@ public class CreateEvenMoreRecipes {
         NeoForge.EVENT_BUS.register(this);
         // Deployers holding TaCZ ammo load it into guns and Ammo Boxes on belts and Depots.
         NeoForge.EVENT_BUS.addListener(AmmoLoading::onDeployerRecipeSearch);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,
+            com.more_recipes.even_more_recipes.tacz.specialammo.RoundEffects::onHurt);
+        modEventBus.addListener(com.more_recipes.even_more_recipes.tacz.specialammo.SwitchAmmo::register);
         NeoForge.EVENT_BUS.addListener(RoutedDeploying::onDeployerRecipeSearch);
 
         // Register the item to a creative tab

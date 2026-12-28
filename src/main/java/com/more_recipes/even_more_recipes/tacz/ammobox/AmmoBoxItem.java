@@ -10,6 +10,8 @@ import com.tacz.guns.api.item.IAmmo;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.api.item.builder.AmmoItemBuilder;
 import com.tacz.guns.api.item.nbt.AmmoBoxItemDataAccessor;
+import com.more_recipes.even_more_recipes.tacz.specialammo.SpecialAmmo;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -161,13 +163,23 @@ public class AmmoBoxItem extends Item implements AmmoBoxItemDataAccessor {
         return calibers(box).stream().anyMatch(caliber -> caliber.id().equals(ammoId));
     }
 
+    /** The kinds of ammo in the box, the active one first. */
+    public List<ResourceLocation> ammoIds(ItemStack box) {
+        return calibers(box).stream().map(Caliber::id).toList();
+    }
+
     @Override
     public boolean isAmmoBoxOfGun(ItemStack gun, ItemStack box) {
-        IGun iGun = IGun.getIGunOrNull(gun);
-        if (iGun == null)
+        if (IGun.getIGunOrNull(gun) == null)
             return false;
-        return TimelessAPI.getCommonGunIndex(iGun.getGunId(gun))
-            .map(index -> select(box, index.getGunData().getAmmoId())).orElse(false);
+        // The picked round first, then the one already in the gun, then whatever else fits.
+        List<ResourceLocation> fit = ammoIds(box).stream().filter(id -> SpecialAmmo.fits(gun, id)).toList();
+        if (fit.isEmpty())
+            return false;
+        ResourceLocation pick = SpecialAmmo.selected(gun);
+        if (pick == null || !fit.contains(pick))
+            pick = fit.contains(SpecialAmmo.loaded(gun)) ? SpecialAmmo.loaded(gun) : fit.get(0);
+        return select(box, pick);
     }
 
     /**

@@ -43,7 +43,13 @@ def item_like_ref_ok(ctx, ident):
             or ident in ctx.blockstates())
 
 
+def tacz_ammo(ident):
+    """An ammo id of our gun pack: TaCZ ammo is one item, told apart by its index file."""
+    return (DATA / "index/ammo" / (ident.split(":")[-1] + ".json")).is_file()
+
+
 def check_refs(ctx, path, data):
+    ammo = data.get("result", {}).get("id") if isinstance(data.get("result"), dict) and data["result"].get("type") == "ammo" else None
     for p, node in walk(data):
         if "neoforge:conditions" in p:
             continue
@@ -54,7 +60,7 @@ def check_refs(ctx, path, data):
             key = p[-1]
             if key == "tag" or node.startswith("#"):
                 continue  # tags: checked with their parent dict below
-            if not item_like_ref_ok(ctx, ident):
+            if not item_like_ref_ok(ctx, ident) and not (node == ammo and tacz_ammo(ident)):
                 ctx.error("recipe-ref", "%s -> %s does not exist (no item model, blockstate, fluid or registered name)"
                           % ("/".join(str(x) for x in p), node), file=path)
         elif isinstance(node, dict) and isinstance(node.get("tag"), str):

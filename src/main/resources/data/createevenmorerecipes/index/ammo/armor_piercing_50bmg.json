@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.armor_piercing_50bmg.name",
+  "display": "createevenmorerecipes:armor_piercing_50bmg_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.armor_piercing.desc",
+  "sort": 261
+}

@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.incendiary_22wmr.name",
+  "display": "createevenmorerecipes:incendiary_22wmr_display",
+  "stack_size": 64,
+  "tooltip": "createevenmorerecipes.ammo.round.incendiary.desc",
+  "sort": 287
+}

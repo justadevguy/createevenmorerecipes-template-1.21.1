@@ -82,6 +82,7 @@ public class CreateEvenMoreRecipesClient {
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
         modEventBus.addListener(NozzlesClient::registerParticles);
+        modEventBus.addListener(com.more_recipes.even_more_recipes.tacz.specialammo.SwitchAmmoClient::registerKeys);
         // Ore refining slurries: tinted fluid textures
         OreProcessingClient.register(modEventBus);
         // Blazesteel: Molten Blaze's tinted fluid textures

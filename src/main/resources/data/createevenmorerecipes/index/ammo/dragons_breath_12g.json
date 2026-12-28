@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.dragons_breath_12g.name",
+  "display": "createevenmorerecipes:dragons_breath_12g_display",
+  "stack_size": 36,
+  "tooltip": "createevenmorerecipes.ammo.round.dragons_breath.desc",
+  "sort": 342
+}
