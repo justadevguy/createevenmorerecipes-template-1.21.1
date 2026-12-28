@@ -30,7 +30,7 @@ FLUIDS = [
     ('geothermal_brine', 'WATERY', 'A87050', 'P,C1', 450, -1, 'Geothermal Brine', 'Geothermal Well (liquid field)', 'Heat Exchanger (Heated, no other fuel), Water Treatment Tower'),
     ('geothermal_steam', 'GAS', 'E4ECF0', '', 400, -1, 'Geothermal Steam', 'Geothermal Well (dry steam field)', 'Water Treatment Tower (Condensate)'),
     ('fumarole_gas', 'GAS', 'C8C890', 'C1,T', 0, -1, 'Fumarole Gas', 'Geothermal Well (sour steam field)', 'Water Treatment Tower (Hydrogen Sulfide, Carbon Dioxide)'),
-    ('hot_spring_water', 'WATERY', '6CC8D8', 'P', 330, -1, 'Hot Spring Water', 'Hot Spring (world feature)', 'Spa Bath, bucket'),
+    ('hot_spring_water', 'WATERY', '6CC8D8', 'P', 330, -1, 'Hot Spring Water', 'Hot Spring (world), Water Treatment Tower (Warm Water + Salt, heated)', 'Spa Bath, Heat Pump (heat source)'),
     ('thermal_mud', 'OILY', '7C6850', 'P,V4', 320, -1, 'Thermal Mud', 'Hot Spring (mud pot)', 'Spa Bath (mud pack)'),
     # --- Chat 2: Exotic Chemistry (fluorine, superacids, ozone, syngas) ---
     ('hydrofluoric_acid', 'WATERY', 'D8F0C8', 'P,C2,T', 0, -1, 'Hydrofluoric Acid', 'Chemical Reactor (Fluorite + Sulfuric Acid), Scrubber Tower (Fumarole Gas)', 'Electrolyzer (Fluorine), Titanium Chemical Reactor (R-22, Fluorosulfuric Acid, HF alkylation)'),

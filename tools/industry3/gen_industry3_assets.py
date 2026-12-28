@@ -331,6 +331,7 @@ RECIPES = [
     ("water_treatment_tower", "chill_water", it("minecraft:ice", 2), fl(M + "soft_water", 1000), [fo(M + "chilled_water", 1000)], "none", 200, 1, 1),
     ("water_treatment_tower", "condensate_polish", [], fl(M + "condensate", 1000), [fo(M + "distilled_water", 950)], "none", 300, 1, 0),
     ("water_treatment_tower", "steam_condensing", [], fl(M + "geothermal_steam", 2000), [fo(M + "condensate", 1000)], "none", 200, 1, 0),
+    ("water_treatment_tower", "mineralize_hot_spring", it(SALT), fl(M + "warm_water", 1000), [fo(M + "hot_spring_water", 1000)], "heated", 300, 1, 0),
     ("water_treatment_tower", "fumarole_scrub", [], fl(M + "fumarole_gas", 1000), [fo(M + "hydrogen_sulfide", 300), fo(M + "carbon_dioxide", 400)], "none", 300, 2, 1),
     ("water_treatment_tower", "brine_flash", [], fl(M + "geothermal_brine", 1000), [fo(M + "spent_brine", 700), fo(M + "silica_sol", 150)], "none", 300, 2, 1),
     ("water_treatment_tower", "silica_to_glass", [], fl(M + "silica_sol", 1000), [out("minecraft:glass", 2)], "heated", 300, 2, 0),
