@@ -1,0 +1,136 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.all_battlefields.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.all_battlefields.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crashed_dreadnought": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:crashed_dreadnought"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "drowned_dock": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:drowned_dock"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "artillery_fort": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:artillery_fort"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rail_depot": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:rail_depot"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "nether_siege_camp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:nether_siege_camp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "warlord_stronghold": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:warlord_stronghold"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crashed_dreadnought"
+    ],
+    [
+      "drowned_dock"
+    ],
+    [
+      "artillery_fort"
+    ],
+    [
+      "rail_depot"
+    ],
+    [
+      "nether_siege_camp"
+    ],
+    [
+      "warlord_stronghold"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}

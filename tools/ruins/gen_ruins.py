@@ -335,3 +335,52 @@ g.lang({k: v for ruin, name in (("watchtower", "a Watchtower Camp"), ("trench", 
                               ("proving", "the Proving Grounds"), ("citadel", "a Siege Citadel"))
         for k, v in g.info(ruin + "_trophy", "A keepsake from %s: found in its war chest, or won from its drum. It cannot be crafted."
                            % name).items()})
+
+
+# ---- War Ruins II objectives: alarm bell, siege mortar, ammo dump -----------------------------------------------------
+def legion(base, rows):
+    img = Image.new("RGBA", (16, 16), base + (255,))
+    for y, colour in rows:
+        g.rect(img, 0, y, 16, y + 2, colour + (255,))
+    return img
+
+
+g.save_texture("block/legion_bell", legion((196, 156, 64), ((2, (232, 198, 100)), (12, (140, 104, 40)))))
+g.save_texture("block/legion_post", legion((58, 44, 34), ((0, (90, 92, 100)), (14, (90, 92, 100)))))
+g.save_texture("block/siege_mortar", legion((64, 68, 76), ((1, (112, 118, 128)), (9, (150, 52, 40)))))
+dump = legion((88, 94, 56), ((0, (50, 52, 34)), (14, (50, 52, 34))))
+for x in range(16):  # hazard stripe
+    for y in range(6, 10):
+        dump.putpixel((x, y), (224, 180, 40, 255) if (x + y) // 3 % 2 else (40, 38, 34, 255))
+g.save_texture("block/ammo_dump", dump)
+
+
+def element(a, b, texture):
+    return {"from": a, "to": b, "faces": {f: {"texture": "#" + texture} for f in ("north", "south", "east", "west", "up", "down")}}
+
+
+BOXES = {
+    "legion_alarm_bell": ({"post": "legion_post", "bell": "legion_bell"}, [
+        element([2, 0, 7], [4, 16, 9], "post"), element([12, 0, 7], [14, 16, 9], "post"), element([2, 14, 7], [14, 16, 9], "post"),
+        element([5, 4, 5], [11, 13, 11], "bell"), element([4, 3, 4], [12, 6, 12], "bell"), element([7, 13, 7], [9, 14, 9], "post")]),
+    "siege_mortar": ({"tube": "siege_mortar", "base": "legion_post"}, [
+        element([1, 0, 1], [15, 3, 15], "base"), element([3, 3, 6], [5, 8, 10], "base"), element([11, 3, 6], [13, 8, 10], "base"),
+        element([5, 3, 5], [11, 12, 11], "tube")]),
+}
+for block, (textures, elements) in BOXES.items():
+    refs = {k: "%s:block/%s" % (M, v) for k, v in textures.items()}
+    g.write_model("block/" + block, {"parent": "minecraft:block/block", "textures": {**refs, "particle": next(iter(refs.values()))},
+                                     "elements": elements})
+    g.write_json(g.ASSETS / ("blockstates/%s.json" % block), {"variants": {"": {"model": "%s:block/%s" % (M, block)}}})
+g.write_model("block/ammo_dump", {"parent": "minecraft:block/cube_all", "textures": {"all": "%s:block/ammo_dump" % M}})
+g.write_json(g.ASSETS / "blockstates/ammo_dump.json", {"variants": {"": {"model": "%s:block/ammo_dump" % M}}})
+for block in ("legion_alarm_bell", "siege_mortar", "ammo_dump"):
+    g.block_item(block, "%s:block/%s" % (M, block))
+    g.write_json(g.DATA / ("loot_table/blocks/%s.json" % block), {"type": "minecraft:block", "pools": []})
+g.tag("minecraft:block/mineable/pickaxe", ["legion_alarm_bell", "siege_mortar"])
+g.tag("minecraft:block/mineable/axe", ["ammo_dump"])
+g.lang({k: v for block, name, text in (
+    ("legion_alarm_bell", "Legion Alarm Bell", "Calls soldiers while players are near. Break it to stop the reinforcements."),
+    ("siege_mortar", "Siege Mortar", "Shells players in the open, 7 to 40 blocks away. Get under a roof, or get close and break it."),
+    ("ammo_dump", "Ammo Dump", "Light it with Flint and Steel or shoot it, then run. It hurts all around it and breaks no blocks."))
+    for k, v in {"block.%s.%s" % (M, block): name, **g.info(block, text), **g.tooltip("block.%s.%s" % (M, block), text)}.items()})
