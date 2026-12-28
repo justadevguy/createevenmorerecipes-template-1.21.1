@@ -49,7 +49,7 @@
   ]
  },
  "watchtower_camp": {
-  "hash": "a421e4bddf76",
+  "hash": "36b03f660b69",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/watchtower_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/watchtower_camp/start.json",
@@ -65,7 +65,7 @@
   ]
  },
  "trench_bunker": {
-  "hash": "5ec4df236ce5",
+  "hash": "90106247988a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trench_bunker/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/trench_bunker/start.json",
@@ -81,7 +81,7 @@
   ]
  },
  "ruined_foundry": {
-  "hash": "0733228a7073",
+  "hash": "f524e3b5f232",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/ruined_foundry/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ruined_foundry/start.json",
