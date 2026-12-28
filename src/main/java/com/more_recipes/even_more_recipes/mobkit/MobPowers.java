@@ -36,6 +36,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Explosion;
@@ -99,8 +100,9 @@ public final class MobPowers {
         mob.ejectPassengers();
         ItemStack held = spec.holds().isEmpty() ? ItemStack.EMPTY
             : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.holds())));
-        mob.setItemSlot(EquipmentSlot.MAINHAND, held);
-        mob.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        EquipmentSlot slot = held.getItem() instanceof BannerItem ? EquipmentSlot.HEAD : EquipmentSlot.MAINHAND;
+        mob.setItemSlot(slot, held);
+        mob.setDropChance(slot, 0.0F);
         mob.setHealth(mob.getMaxHealth());
     }
 
@@ -260,6 +262,14 @@ public final class MobPowers {
                     mob.hurtMarked = true;
                 }
             }
+            case "mortar" -> MobAttacks.mortar(level, mob, power);
+            case "beam" -> MobAttacks.beam(level, mob, power);
+            case "hook" -> MobAttacks.hook(level, mob, power);
+            case "turret" -> MobAttacks.turret(level, mob, power);
+            case "below" -> { // health share, then another power: it only runs once the mob is that hurt
+                if (mob.getHealth() < mob.getMaxHealth() * power.d(0))
+                    tick(level, mob, new MobSpec.Power(power.s(1), power.args().subList(2, power.args().size())));
+            }
             case "custom" -> CUSTOM.getOrDefault(power.s(0), (m, p) -> { }).accept(mob, power);
             default -> { } // the others answer to damage, death or arrows
         }
@@ -321,6 +331,14 @@ public final class MobPowers {
                 };
                 if (matches)
                     event.setAmount(event.getAmount() * (float) power.d(1));
+            } else if (power.kind().equals("front_armor")) { // share kept from the front, share from behind
+                Vec3 from = source.getEntity() != null ? source.getEntity().position() : source.getSourcePosition();
+                if (from != null && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+                    Vec3 toSource = from.subtract(mob.position()).multiply(1, 0, 1).normalize();
+                    boolean behind = Vec3.directionFromRotation(0, mob.yBodyRot).dot(toSource) < -0.3;
+                    event.setAmount(event.getAmount() * (float) power.d(behind ? 1 : 0));
+                    mob.playSound(behind ? SoundEvents.IRON_GOLEM_DAMAGE : SoundEvents.ANVIL_PLACE, 0.6F, behind ? 1.0F : 1.8F);
+                }
             } else if (power.kind().equals("shield") && mob instanceof MobBases.Vindicators shield) {
                 block(shield, source, event);
             } else if (power.kind().equals("thorns") && source.getDirectEntity() instanceof LivingEntity attacker

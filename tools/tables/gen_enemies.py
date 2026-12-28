@@ -19,15 +19,17 @@ HOLDS = {"pillager": "minecraft:crossbow", "vindicator": "minecraft:iron_axe", "
 TEXTURES = {"zombie": "entity/zombie/zombie", "husk": "entity/zombie/husk", "skeleton": "entity/skeleton/skeleton",
             "stray": "entity/skeleton/stray", "bogged": "entity/skeleton/bogged", "spider": "entity/spider/spider",
             "breeze": "entity/breeze/breeze", "pillager": "entity/illager/pillager", "vindicator": "entity/illager/vindicator",
-            "caster": "entity/illager/evoker"}
+            "caster": "entity/illager/evoker", "wolf": "entity/wolf/wolf_angry",
+            "walker": None, "turret": None}
 ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illager_friends"], "caster": ["illager_friends"],
                "zombie": ["zombies"], "husk": ["zombies"], "skeleton": ["skeletons"], "stray": ["skeletons"],
                "bogged": ["skeletons"], "spider": ["arthropod"],
-               "breeze": ["deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"]}
+               "breeze": ["deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"],
+               "wolf": [], "walker": ["fall_damage_immune"], "turret": ["fall_damage_immune"]}
 # power name -> the types of its values
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
-          "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s"}
+          "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s"}
 KEYS = {"id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
         "egg", "paint", "loot", "does"}
 PAINT = {"body", "legs", "helmet", "chest", "belt", "sash", "shoulders", "boots", "eyes", "studs"}
@@ -78,7 +80,35 @@ def speckle(img, colour, seed):
                 pixels[x, y] = (*colour, pixels[x, y][3])
 
 
+def machine(uid, p):
+    """A walker or turret (MachineModels): riveted plates, a glowing core box at (0, 0) and a sensor box at (32, 0)."""
+    from PIL import Image
+    dark, light = p.get("body", ((40, 42, 48), (130, 134, 142)))
+    plate = tuple((a + b) // 2 for a, b in zip(dark, light))
+    img = Image.new("RGBA", (128, 64), (*plate, 255))
+    pixels = img.load()
+    for x in range(128):
+        for y in range(64):
+            noise = zlib.crc32(b"%d,%d,%s" % (x, y, uid.encode())) % 17 - 8
+            colour = tuple(max(0, min(255, c + noise)) for c in plate)
+            if x % 11 == 0 or y % 9 == 0:
+                colour = dark
+            elif x % 11 == 1 or y % 9 == 1:
+                colour = light
+            elif x % 11 == 3 and y % 9 == 3:
+                colour = p.get("studs", light)
+            pixels[x, y] = (*colour, 255)
+    glow = p.get("eyes", (255, 140, 30))
+    for x, y, w, h in ((0, 0, 24, 12), (32, 0, 14, 3)):
+        g.rect(img, x, y, x + w, y + h, glow)
+        for i in range(x, x + w, 3):
+            g.rect(img, i, y, i + 1, y + h, g.shade(glow, 0.6))
+    return img
+
+
 def paint(uid, base, p):
+    if TEXTURES[base] is None:
+        return machine(uid, p)
     img = g.minecraft_texture(TEXTURES[base]).convert("RGBA")
     parts = boxes(base)
     if parts is None:
@@ -143,6 +173,22 @@ def shield_texture(p):
     return img
 
 
+def check_power(e, power):
+    kind, args = power[0], power[1:]
+    if kind == "below":
+        if len(args) < 2 or args[1] in ("below", "shield", "resist", "front_armor", "thorns", "on_hit", "lifesteal",
+                                         "arrows", "death_blast", "death_spawn"):
+            sys.exit("%s: ('below', share, ticking power...) got %r" % (e["id"], power))
+        check_power(e, args[1:])
+        return
+    types = POWERS.get(kind)
+    if types is None or len(args) != len(types) or not all(
+            isinstance(a, str) if t == "s" else isinstance(a, int if t == "i" else (int, float)) for a, t in zip(args, types)):
+        sys.exit("%s: bad power %r (see enemies_table.py)" % (e["id"], power))
+    if kind == "shield" and e["base"] != "vindicator":
+        sys.exit("%s: only a vindicator carries the shield" % e["id"])
+
+
 def check(e):
     uid = e["id"]
     bad = set(e) - KEYS
@@ -153,13 +199,7 @@ def check(e):
     if set(e.get("paint", {})) - PAINT:
         sys.exit("%s: paint takes %s" % (uid, sorted(PAINT)))
     for power in e.get("does", []):
-        kind, args = power[0], power[1:]
-        types = POWERS.get(kind)
-        if types is None or len(args) != len(types) or not all(
-                isinstance(a, str) if t == "s" else isinstance(a, int if t == "i" else (int, float)) for a, t in zip(args, types)):
-            sys.exit("%s: bad power %r (see enemies_table.py)" % (uid, power))
-        if kind == "shield" and e["base"] != "vindicator":
-            sys.exit("%s: only a vindicator carries the shield" % uid)
+        check_power(e, power)
 
 
 def java_value(v):

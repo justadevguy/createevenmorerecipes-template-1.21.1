@@ -5,7 +5,23 @@ import net.minecraft.world.BossEvent;
 
 /** Written by tools/tables/gen_enemies.py from enemies_table.py; do not edit. */
 public final class GeneratedMobs {
-    public static final List<MobSpec> MOBS = List.of();
+    public static final List<MobSpec> MOBS = List.of(
+        new MobSpec("legion_grenadier", "pillager", 0x3B3F46, 0xE08A1E, 28.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:fire_charge", null,
+            List.of(MobSpec.p("mortar", 2.5D, 9, 90))),
+        new MobSpec("legion_marksman", "pillager", 0x3B3F46, 0xD03028, 22.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:spyglass", null,
+            List.of(MobSpec.p("beam", 32, 14, 100))),
+        new MobSpec("legion_hookman", "vindicator", 0x3B3F46, 0x8A8F99, 36.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_hoe", null,
+            List.of(MobSpec.p("hook", 16, 100))),
+        new MobSpec("war_hound", "wolf", 0x2C2C30, 0xB02822, 14.0, 0.0, 0.36, 4.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("leap", 50))),
+        new MobSpec("standard_bearer", "vindicator", 0x8C2420, 0xD8B040, 44.0, 6.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:red_banner", null,
+            List.of(MobSpec.p("buff", 12, "minecraft:strength", 0), MobSpec.p("buff", 12, "minecraft:resistance", 0), MobSpec.p("buff", 12, "minecraft:speed", 0))),
+        new MobSpec("sentry_turret", "turret", 0x5A5E66, 0xE03020, 50.0, 8.0, 0.0, 0.0, 1.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("turret", 20, 5, 12), MobSpec.p("front_armor", 0.3D, 2.0D), MobSpec.p("death_blast", 1.5D))),
+        new MobSpec("siege_walker", "walker", 0x40444C, 0xFFA020, 300.0, 10.0, 0.22, 12.0, 1.0, 1.0, 40, "", BossEvent.BossBarColor.YELLOW,
+            List.of(MobSpec.p("front_armor", 0.35D, 1.5D), MobSpec.p("slam", 5, 10, 120), MobSpec.p("mortar", 3.5D, 12, 100), MobSpec.p("below", 0.5D, "summon", "createevenmorerecipes:legion_grenadier", 2, 400), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 3))),
+        new MobSpec("legion_warlord", "vindicator", 0x1C1C20, 0xD8B040, 350.0, 12.0, 0.0, 9.0, 0.9, 1.4, 40, "minecraft:netherite_axe", BossEvent.BossBarColor.RED,
+            List.of(MobSpec.p("slam", 5, 9, 140), MobSpec.p("rally", 0.66D), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:war_hound", 3, 300), MobSpec.p("below", 0.66D, "mortar", 3, 10, 120), MobSpec.p("below", 0.33D, "leap", 60), MobSpec.p("below", 0.33D, "hook", 16, 90), MobSpec.p("enrage", 0.33D))));
 
     private GeneratedMobs() {
     }
