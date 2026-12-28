@@ -60,4 +60,8 @@ ADVANCEMENTS = [
     # Small Parts chat 1
     ('small_parts/moving_parts', 'create:propeller', 'fabrication/stamping_press', 'Moving Parts', 'Own a Propeller, a Whisk and a Brass Hand',
      {'get': ['create:propeller', 'create:whisk', 'create:brass_hand'], 'every': True}),
+    # Dread trials
+    ('dread/root', 'bottle_of_dread', None, 'Dread', 'Brew a Bottle of Dread from the spoils of an ominous trial', {'background': 'minecraft:textures/block/tuff_bricks.png'}),
+    ('dread/omen', 'dread_trial_spawner', 'dread/root', 'Marked', 'Carry the Dread Omen into a trial chamber', {'effect': 'createevenmorerecipes:dread_omen'}),
+    ('dread/key', 'dread_key', 'dread/omen', 'Purple Key', 'Win a Dread Key from a Dread trial', {'frame': 'goal', 'xp': 100}),
 ]

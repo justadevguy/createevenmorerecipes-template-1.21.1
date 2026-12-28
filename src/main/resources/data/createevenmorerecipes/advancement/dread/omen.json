@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dread_trial_spawner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.omen.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.omen.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "createevenmorerecipes:dread_omen": {}
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

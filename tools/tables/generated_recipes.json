@@ -438,5 +438,13 @@
   ],
   "tags": [],
   "lang": []
+ },
+ "shapeless_bottle_of_dread": {
+  "hash": "bff0584d0d94",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/bottle_of_dread.json"
+  ],
+  "tags": [],
+  "lang": []
  }
 }
