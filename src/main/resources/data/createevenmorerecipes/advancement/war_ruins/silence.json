@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:legion_alarm_bell"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.silence.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.silence.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}
