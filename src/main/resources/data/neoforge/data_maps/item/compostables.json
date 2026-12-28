@@ -251,6 +251,12 @@
     },
     "createevenmorerecipes:taro": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:gloomroot_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:gloomroot": {
+      "chance": 0.5
     }
   }
 }

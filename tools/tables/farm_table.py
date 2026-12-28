@@ -6,6 +6,8 @@ An entry is a dict:
   id      "wool_comber"
   works   one of
             ("animals", ["minecraft:sheep"], ["minecraft:string"])   every adult in reach gives these, once every `every` ticks
+            ("raiders", ["minecraft:pillager"], ["omen_essence"], ["4x omen_essence"])   as "animals", and a raid captain
+                                                                    gives the third list instead
             ("harvest", "#minecraft:crops")     blocks or a "#tag": ripe ones (highest "age") give their drops and start over
             ("stalks", "minecraft:sugar_cane")  cuts what stands on its own kind, the lowest block stays
             ("plant", "minecraft:farmland")     plants the seeds put into it on free spots above this soil
@@ -26,4 +28,10 @@ Example:
 """
 
 FARMS = [
+    # Bad Omen chat 1
+    {"id": "omen_collector", "works": ("raiders", ["minecraft:pillager", "minecraft:vindicator", "minecraft:evoker", "minecraft:illusioner"],
+                                      ["omen_essence"], ["4x omen_essence"]), "every": 2400, "look": ("hood", (116, 70, 148)), "metal": "bronze",
+     "craft": (["PHP", "PMP", "CKC"], {"P": "#c:plates/brass", "H": "minecraft:amethyst_shard", "M": "create:precision_mechanism",
+                                       "C": "create:andesite_casing", "K": "create:shaft"}),
+     "info": "Draws Omen Essence out of illagers in reach without hurting them. Raid captains give four times as much."},
 ]

@@ -103,5 +103,62 @@
     "createevenmorerecipes:taro"
    ]
   ]
+ },
+ "gloomroot": {
+  "hash": "30c827e85aca",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage0.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage1.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage1.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage2.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage3.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage3.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/gloomroot_seeds.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloomroot_seeds.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/crops/gloomroot.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloomroot.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/gloomroot_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gloomroot_plant.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/wild_gloomroot_plant.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wild_gloomroot_plant.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/configured_feature/wild_gloomroot.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/placed_feature/wild_gloomroot.json",
+   "src/main/resources/data/createevenmorerecipes/neoforge/biome_modifier/wild_gloomroot.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/crops",
+    "createevenmorerecipes:gloomroot_plant"
+   ],
+   [
+    "minecraft:block/maintains_farmland",
+    "createevenmorerecipes:gloomroot_plant"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.gloomroot_plant",
+   "item.createevenmorerecipes.gloomroot",
+   "item.createevenmorerecipes.gloomroot_seeds",
+   "item.createevenmorerecipes.gloomroot_seeds.tooltip.summary",
+   "item.createevenmorerecipes.gloomroot_seeds.tooltip.condition1",
+   "item.createevenmorerecipes.gloomroot_seeds.tooltip.behaviour1",
+   "block.createevenmorerecipes.wild_gloomroot_plant",
+   "createevenmorerecipes.info.item.gloomroot",
+   "createevenmorerecipes.info.item.gloomroot_seeds"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:gloomroot_seeds"
+   ],
+   [
+    "src/main/resources/data/neoforge/data_maps/item/compostables.json",
+    "values",
+    "createevenmorerecipes:gloomroot"
+   ]
+  ]
  }
 }
