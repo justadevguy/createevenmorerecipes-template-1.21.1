@@ -137,7 +137,7 @@ def location_criterion(where):
         "condition": "minecraft:entity_properties", "entity": "this", "predicate": {"location": {"structures": where}}}]}}
 
 
-def advancement(path, icon, parent, title, text, criteria, requirements, frame="task", background=None):
+def trigger_advancement(path, icon, parent, title, text, criteria, requirements, frame="task", background=None):
     key = "advancements.%s.%s." % (M, path.replace("/", "."))
     display = {"icon": {"id": g.ref(icon) if ":" in icon else icon}, "title": {"translate": key + "title"},
                "description": {"translate": key + "description"}, "frame": frame, "show_toast": True,
@@ -156,7 +156,7 @@ def write(owned, path, value):
 
 
 def add_advancement(owned, path, *args, **kwargs):
-    data, text = advancement(path, *args, **kwargs)
+    data, text = trigger_advancement(path, *args, **kwargs)
     write(owned, g.DATA / ("advancement/%s.json" % path), data)
     owned.lang(text)
 
