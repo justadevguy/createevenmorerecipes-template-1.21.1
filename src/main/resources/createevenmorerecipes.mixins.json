@@ -146,7 +146,8 @@
     "PackagerBlockEntityTrackingMixin",
     "PackagerUnwrapTrackingMixin",
     "PackageItemTrackingMixin",
-    "RepackagerTrackingMixin"
+    "RepackagerTrackingMixin",
+    "TaczReloadSpeedMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

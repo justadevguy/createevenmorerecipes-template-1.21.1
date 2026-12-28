@@ -22,6 +22,7 @@ Optional:
   tool      "pickaxe" (default) or "axe"
   name      shown name (default: the id in words)
   map       MapColor constant (default METAL)
+  code      own behaviour: (package under ours, block class extending StorageBlock, entity class extending StorageBlockEntity)
   ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
@@ -47,4 +48,8 @@ STORAGE = [
     {"id": "sheet_locker", "slots": 27, "window": True, "shape": "case", "shows": (2, 2), "look": ("steel", (110, 130, 150)),
      "craft": (["TCT", "T T", "TCT"], {"T": "createevenmorerecipes:stainless_trim", "C": "createevenmorerecipes:steel_channel"}),
      "info": "A tall glazed locker that opens like a chest."},
+    {"id": "ammo_crate", "slots": 27, "window": True, "shape": "crate", "shows": (3, 3), "look": ((86, 94, 52), (200, 160, 60)),
+     "only": "tacz:ammo", "tool": "axe", "code": ("tacz.ammobox", "AmmoCrateBlock", "AmmoCrateBlockEntity"),
+     "craft": (["PPP", "IBI", "PPP"], {"P": "#minecraft:planks", "I": "create:iron_sheet", "B": "create:brass_casing"}),
+     "info": "Holds TaCZ ammo, feeds Deployers next to it and fills an Ammo Box clicked on it."},
 ]

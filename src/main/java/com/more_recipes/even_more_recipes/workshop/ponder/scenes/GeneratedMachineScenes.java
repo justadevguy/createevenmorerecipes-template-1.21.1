@@ -370,6 +370,7 @@ public final class GeneratedMachineScenes {
         "offcut_bin",
         "parts_bin",
         "sheet_locker",
+        "ammo_crate",
         "low_tank_alarm",
         "full_tank_alarm",
         "yield_monitor",
@@ -698,6 +699,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("parts_bin", GeneratedMachineScenes::partsBin, tag);
         helper.forComponents(id("sheet_locker"))
             .addStoryBoard("sheet_locker", GeneratedMachineScenes::sheetLocker, tag);
+        helper.forComponents(id("ammo_crate"))
+            .addStoryBoard("ammo_crate", GeneratedMachineScenes::ammoCrate, tag);
         helper.forComponents(id("low_tank_alarm"))
             .addStoryBoard("low_tank_alarm", GeneratedMachineScenes::lowTankAlarm, AllCreatePonderTags.REDSTONE, tag);
         helper.forComponents(id("full_tank_alarm"))
@@ -8987,6 +8990,39 @@ public final class GeneratedMachineScenes {
             .text("A tall glazed locker that opens like a chest.");
         scene.idle(70);
         scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:iron_ingot", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Click it to open it: it holds 27 stacks.");
+        scene.idle(70);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Funnels, belts and arms work with it, and a comparator reads how full it is.");
+        scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void ammoCrate(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("ammo_crate", "Storing with the Ammo Crate");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Holds TaCZ ammo, feeds Deployers next to it and fills an Ammo Box clicked on it.");
+        scene.idle(94);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("tacz:ammo", 1));
         scene.idle(50);
         scene.overlay().showText(60)
             .attachKeyFrame()

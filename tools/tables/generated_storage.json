@@ -1,6 +1,6 @@
 {
  "museum_case": {
-  "hash": "e60f0ceab2d4",
+  "hash": "961eb289c318",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_front.png",
@@ -25,7 +25,7 @@
   ]
  },
  "museum_plinth": {
-  "hash": "dfdfc254f983",
+  "hash": "c153fa90876f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_front.png",
@@ -50,7 +50,7 @@
   ]
  },
  "offcut_bin": {
-  "hash": "bc62a3502b89",
+  "hash": "51ce631b3058",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_front.png",
@@ -75,7 +75,7 @@
   ]
  },
  "parts_bin": {
-  "hash": "700efb07de64",
+  "hash": "bbb22ccfe0f9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_front.png",
@@ -100,7 +100,7 @@
   ]
  },
  "sheet_locker": {
-  "hash": "d534c6eccabd",
+  "hash": "2519e4b9adb6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_front.png",
@@ -122,6 +122,31 @@
    "block.createevenmorerecipes.sheet_locker.tooltip.condition1",
    "block.createevenmorerecipes.sheet_locker.tooltip.behaviour1",
    "createevenmorerecipes.info.item.sheet_locker"
+  ]
+ },
+ "ammo_crate": {
+  "hash": "f8858a0986a8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/ammo_crate_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/ammo_crate_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ammo_crate/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ammo_crate.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ammo_crate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ammo_crate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/ammo_crate.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:ammo_crate"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ammo_crate",
+   "block.createevenmorerecipes.ammo_crate.tooltip.summary",
+   "block.createevenmorerecipes.ammo_crate.tooltip.condition1",
+   "block.createevenmorerecipes.ammo_crate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ammo_crate"
   ]
  }
 }
