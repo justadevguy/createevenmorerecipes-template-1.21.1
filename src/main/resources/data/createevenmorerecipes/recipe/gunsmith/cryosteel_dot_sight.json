@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/ingots/cryosteel"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:optic_lens"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "scope",
+    "id": "createevenmorerecipes:cryosteel_dot_sight"
+  }
+}

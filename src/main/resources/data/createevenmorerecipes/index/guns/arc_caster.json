@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.arc_caster.name",
+  "display": "createevenmorerecipes:arc_caster_display",
+  "data": "createevenmorerecipes:arc_caster_data",
+  "tooltip": "createevenmorerecipes.gun.arc_caster.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 312
+}

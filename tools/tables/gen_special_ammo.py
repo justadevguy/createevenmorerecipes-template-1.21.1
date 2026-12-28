@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-from special_ammo_table import CALIBERS, LEGACY, ROUNDS  # noqa: E402
+from special_ammo_table import CALIBERS, LEGACY, OWN_CALIBERS, ROUNDS  # noqa: E402
 from tables_common import Owned, check_keys, g, write_text  # noqa: E402
 
 from PIL import Image, ImageDraw  # noqa: E402
@@ -30,8 +30,10 @@ def jar_json(jar, path):
     return json.loads(re.sub(r"(?m)^\s*//.*$", "", jar.read(PACK + path).decode("utf-8-sig")))
 
 
-def icon(jar, slot, color, dest):
-    with jar.open(PACK + "assets/tacz/textures/%s.png" % slot.split(":", 1)[1]) as f:
+def icon(jar, slot, color, dest, assets):
+    space, path = slot.split(":", 1)
+    with (jar.open(PACK + "assets/tacz/textures/%s.png" % path) if space == "tacz"
+          else open(assets / ("textures/%s.png" % path), "rb")) as f:
         img = Image.open(f).convert("RGBA")
     w, h = img.size
     out = Image.new("RGBA", img.size)
@@ -67,14 +69,18 @@ def main():
             if cal not in e.get("only", CALIBERS) or cal in e.get("skip", []):
                 continue
             aid = "%s_%s" % (rid, cal)
-            base = jar_json(jar, "data/tacz/index/ammo/%s.json" % cal)
-            disp = jar_json(jar, "assets/tacz/display/ammo/%s_display.json" % cal)
+            if cal in OWN_CALIBERS:
+                base = json.loads((data / ("index/ammo/%s.json" % cal)).read_text(encoding="utf-8"))
+                disp = json.loads((assets / ("display/ammo/%s_display.json" % cal)).read_text(encoding="utf-8"))
+            else:
+                base = jar_json(jar, "data/tacz/index/ammo/%s.json" % cal)
+                disp = jar_json(jar, "assets/tacz/display/ammo/%s_display.json" % cal)
             std = json.loads((g.RECIPES / ("gunsmith/%s.json" % cal)).read_text(encoding="utf-8"))
             index = data / ("index/ammo/%s.json" % aid)
             g.write_json(index, {"name": "%s.ammo.%s.name" % (M, aid), "display": "%s:%s_display" % (M, aid),
                                  "stack_size": base.get("stack_size", 60), "tooltip": desc_key, "sort": 200 + n * 40 + c})
             tex = assets / ("textures/ammo/slot/%s.png" % aid)
-            icon(jar, disp["slot"], e["color"], tex)
+            icon(jar, disp["slot"], e["color"], tex, assets)
             disp["slot"] = "%s:ammo/slot/%s" % (M, aid)
             disp["tracer_color"] = "#%02X%02X%02X" % e["color"]
             display = assets / ("display/ammo/%s_display.json" % aid)
@@ -85,7 +91,7 @@ def main():
                                   "result": {"type": "ammo", "group": std["result"]["group"], "id": "%s:%s" % (M, aid),
                                              "count": std["result"]["count"]}})
             owned.file(index, tex, display, recipe)
-            label = re.sub("§.", "", names["tacz.ammo.%s.name" % cal]).replace(" AP Bullet", "").replace(" Bullet", "")
+            label = OWN_CALIBERS.get(cal) or re.sub("§.", "", names["tacz.ammo.%s.name" % cal]).replace(" AP Bullet", "").replace(" Bullet", "")
             lang["%s.ammo.%s.name" % (M, aid)] = "%s %s" % (label.strip(), e["name"])
             made[rid].append(aid)
         owned.lang(lang)
@@ -145,6 +151,8 @@ public final class GeneratedRounds {
 
     public static final Set<String> CALIBERS = Set.of(%s);
     public static final Map<String, String> LEGACY = Map.of(%s);
+    /** Calibers that are our own ammo ids; the others are TaCZ's. */
+    public static final Set<String> OWN = Set.of(%s);
     /** By type id, in table order (the order the switch key steps through). */
     public static final Map<String, Round> ROUNDS = new LinkedHashMap<>();
 
@@ -157,7 +165,7 @@ public final class GeneratedRounds {
 
     private GeneratedRounds() {}
 }
-""" % (java(CALIBERS), java(x for pair in LEGACY.items() for x in pair), rows.replace("GeneratedRounds.Effect", "Effect")))
+""" % (java(CALIBERS), java(x for pair in LEGACY.items() for x in pair), java(OWN_CALIBERS), rows.replace("GeneratedRounds.Effect", "Effect")))
     print("%d round types, %d rounds, %d removed" % (len(ROUNDS), sum(map(len, made.values())), owned.finish()))
 
 

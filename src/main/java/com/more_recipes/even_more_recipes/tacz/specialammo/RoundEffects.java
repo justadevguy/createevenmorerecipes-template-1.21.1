@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.tacz.specialammo;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.tacz.guns.GeneratedGuns;
 import org.jetbrains.annotations.Nullable;
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
 import com.tacz.guns.entity.EntityKineticBullet;
@@ -19,12 +21,24 @@ public final class RoundEffects {
     public static void onHurt(EntityHurtByGunEvent.Pre event) {
         if (!event.getLogicalSide().isServer() || !(event.getBullet() instanceof EntityKineticBullet bullet))
             return;
-        GeneratedRounds.Round round = SpecialAmmo.round(bullet.getAmmoId());
-        if (round == null || !(event.getHurtEntity() instanceof LivingEntity target))
+        if (!(event.getHurtEntity() instanceof LivingEntity target))
             return;
+        LivingEntity attacker = event.getAttacker();
+        GeneratedRounds.Round round = SpecialAmmo.round(bullet.getAmmoId());
+        if (round != null)
+            apply(event, round, target, attacker);
+        ResourceLocation gun = event.getGunId();
+        GeneratedRounds.Round ownHit = gun.getNamespace().equals(CreateEvenMoreRecipes.MODID)
+            ? GeneratedGuns.ON_HIT.get(gun.getPath()) : null;
+        if (ownHit != null)
+            apply(event, ownHit, target, attacker);
+    }
+
+    /** What one round, or one hit of a gun with an effect of its own, does. */
+    private static void apply(EntityHurtByGunEvent.Pre event, GeneratedRounds.Round round, LivingEntity target,
+                              @Nullable LivingEntity attacker) {
         boolean soft = round.unarmored() > 0 && target.getArmorValue() < 5;
         event.setBaseAmount(event.getBaseAmount() * (soft ? round.unarmored() : round.damage()));
-        LivingEntity attacker = event.getAttacker();
         for (GeneratedRounds.Effect effect : round.effects())
             BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.withDefaultNamespace(effect.id()))
                 .ifPresent(holder -> target.addEffect(new MobEffectInstance(holder, effect.ticks(), effect.amplifier()), attacker));

@@ -1,0 +1,29 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:bronze_rivets"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "tag": "c:gunpowders"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:blaze_powder"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "pd_cartridges",
+    "id": "createevenmorerecipes:incendiary_rivet",
+    "count": 32
+  }
+}

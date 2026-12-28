@@ -5,7 +5,8 @@
     "*/kinetic/KineticTier.java"
   ],
   "tpl-jei-info": [
-    "*/compat/jei/SpecialAmmoInfo.java"
+    "*/compat/jei/SpecialAmmoInfo.java",
+    "*/compat/jei/GunsInfo.java"
   ],
   "bus-hook-uncalled": [
     "IronWorksJEI.registerCategories",

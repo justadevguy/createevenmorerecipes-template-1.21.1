@@ -56,8 +56,11 @@ public final class SpecialAmmo {
     /** The standard round this one is a variant of; itself if it is not a variant. */
     public static ResourceLocation caliber(ResourceLocation ammo) {
         String type = type(ammo);
-        if (type != null)
-            return ResourceLocation.fromNamespaceAndPath("tacz", ammo.getPath().substring(type.length() + 1));
+        if (type != null) {
+            String own = ammo.getPath().substring(type.length() + 1);
+            return ResourceLocation.fromNamespaceAndPath(
+                GeneratedRounds.OWN.contains(own) ? CreateEvenMoreRecipes.MODID : "tacz", own);
+        }
         if (ammo.getNamespace().equals(CreateEvenMoreRecipes.MODID)) {
             String caliber = GeneratedRounds.LEGACY.get(ammo.getPath());
             if (caliber != null)

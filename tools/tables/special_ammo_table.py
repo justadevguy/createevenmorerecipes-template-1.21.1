@@ -16,7 +16,10 @@ A new caliber is one line in CALIBERS. A new behaviour needs tacz/specialammo/Ro
 """
 
 CALIBERS = ["9mm", "45acp", "46x30", "57x28", "357mag", "50ae", "500mag", "22wmr", "762x25", "545x39", "556x45", "58x42",
-            "300blk", "762x39", "68x51fury", "308", "30_06", "762x54", "792x57", "45_70", "338", "50bmg", "12g"]
+            "300blk", "762x39", "68x51fury", "308", "30_06", "762x54", "792x57", "45_70", "338", "50bmg", "12g", "rivet"]
+
+# Calibers that are our own ammo (guns_table.AMMO), not TaCZ's: id -> name. Run gen_guns.py first.
+OWN_CALIBERS = {"rivet": "Rivet"}
 
 # Older one-gun rounds, now loadable by any gun of the caliber too: ammo id -> caliber
 LEGACY = {"subsonic_9mm": "9mm", "incendiary_12g": "12g", "ap_556x45": "556x45"}

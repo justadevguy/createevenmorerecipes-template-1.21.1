@@ -234,4 +234,9 @@ SCENES = [
                ("text", (2, 1, 2), "A Dread Chart maps the way to a Sanctum, buried deep underground."),
                ("text", (0, 1, 0), "Four spawners there are always purple.", "red"),
                ("text", (2, 1, 2), "The Dread Guardian stands watch over the vaults.", "red")]},
+    {"id": "ammo_crate_feeding", "title": "Feeding Deployers and filling boxes", "for": ["ammo_crate"],
+     "build": {(2, 1, 2): ("ammo_crate", {"facing": "north"}), (3, 1, 2): ("create:deployer", {"facing": "west"})},
+     "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "The Ammo Crate stores rounds. Put them in by hand, hopper or funnel.", "input"),
+               ("show", (3, 1, 2)), ("text", (3, 1, 2), "Each second it pushes rounds into a Deployer that touches it.", "output"),
+               ("text", (2, 1, 2), "Right click with an Ammo Box to fill the box from the crate.", "green")]},
 ]
