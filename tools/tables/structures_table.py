@@ -114,9 +114,22 @@ LOADOUTS = {
                    "reward": "trial"},
     "trial_hall": {"normal": [("copper_sentry", 1), ("gale_shade", 1), ("stray", 2), ("skeleton", 3), ("spider", 2)],
                    "ominous": [("copper_sentry", 2), ("gale_shade", 1), ("stray", 3), ("bogged", 2), ("spider", 2)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_archive": {"normal": [("skeleton", 3), ("stray", 2), ("gale_shade", 1)],
+                      "ominous": [("stray", 3), ("gale_shade", 2), ("copper_sentry", 1)], "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_nest": {"normal": [("spider", 3), ("cave_spider", 2)],
+                   "ominous": [("spider", 2), ("cave_spider", 4), ("bogged", 1)], "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_burrow": {"normal": [("silverfish", 4), ("rust_crawler", 2)],
+                     "ominous": [("silverfish", 3), ("rust_crawler", 4)], "total": 8, "at_once": 3, "reward": "trial"},
+    "trial_forge": {"normal": [("husk", 3), ("blaze", 2), ("copper_sentry", 1)],
+                    "ominous": [("husk", 2), ("blaze", 3), ("copper_sentry", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_atrium": {"normal": [("copper_sentry", 2), ("breeze", 1), ("skeleton", 3), ("zombie", 2)],
+                     "ominous": [("copper_sentry", 3), ("breeze", 1), ("gale_shade", 2), ("stray", 2)], "total": 8, "at_once": 3, "reward": "trial"},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
+CHART = "createevenmorerecipes:ruins/chamber_chart"
+_SIGHT = "tacz:attachment@createevenmorerecipes:overseers_optic"
+_MUZZLE = "tacz:attachment@createevenmorerecipes:gale_muzzle"
 _PIECE = "createevenmorerecipes:overseer_key_fragment"
 _GALE, _BOMB, _TONIC = ("createevenmorerecipes:gale_flask", "createevenmorerecipes:verdigris_bomb",
                        "createevenmorerecipes:copper_tonic")
@@ -127,7 +140,7 @@ _ATTACHMENTS = ["sight_uh1", "sight_rmr_dot", "grip_vertical_military", "laser_c
                 "scope_retro_2x", "muzzle_silencer_ursus", "stock_tactical_ar"]
 # Supplies only: no ore, no metal, nothing that skips a gate.
 CHESTS = {
-    "camp": (5, [("bread", 2, 5, 8), ("arrow", 4, 12, 8), ("gunpowder", 1, 4, 5), ("leather", 2, 4, 4), ("emerald", 1, 3, 3),
+    "camp": (5, [("bread", 2, 5, 8), ("arrow", 4, 12, 8), ("gunpowder", 1, 4, 5), ("leather", 2, 4, 4), ("emerald", 1, 3, 3), (CHART, 1, 1, 1),
                  ("torch", 4, 8, 4), ("cooked_porkchop", 1, 3, 4), (_DRESS, 1, 2, 3), (MAP, 1, 1, 2)]),
     "trench": (6, [("arrow", 6, 16, 8), ("gunpowder", 2, 6, 6), ("cooked_beef", 2, 4, 5), ("bone", 2, 5, 4), ("spyglass", 1, 1, 1),
                    ("emerald", 2, 4, 3), ("tnt", 1, 2, 2), ("name_tag", 1, 1, 1), (_FRAG, 1, 3, 3), (_DRESS, 1, 2, 3), (MAP, 1, 1, 2)]),
@@ -149,7 +162,18 @@ CHESTS = {
     "trial_hall": (4, [("bread", 2, 4, 5), ("arrow", 6, 12, 5), ("cooked_beef", 2, 4, 4), ("emerald", 1, 3, 4),
                        ("wind_charge", 2, 4, 2), (_PIECE, 1, 1, 2), (_TONIC, 1, 1, 1)]),
     "trial_treasury": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("name_tag", 1, 1, 2),
-                           ("book+enchant", 1, 1, 3), ("ender_pearl", 1, 3, 2), (_PIECE, 1, 2, 6)]),
+                           ("book+enchant", 1, 1, 3), ("ender_pearl", 1, 3, 2), (_PIECE, 1, 2, 6), (CHART, 1, 1, 2)]),
+    "trial_archive": (5, [("book", 2, 5, 6), ("paper", 3, 9, 5), ("book+enchant", 1, 1, 3), ("experience_bottle", 2, 4, 3),
+                          ("emerald", 2, 4, 4), ("candle", 1, 3, 2), (_PIECE, 1, 1, 3), (CHART, 1, 1, 3),
+                          ("createevenmorerecipes:archivist_trophy", 1, 1, 1)]),
+    "trial_menagerie": (5, [("string", 3, 8, 6), ("spider_eye", 1, 4, 4), ("lead", 1, 2, 3), ("name_tag", 1, 1, 1),
+                            ("bone", 2, 6, 4), ("emerald", 2, 4, 3), ("cooked_chicken", 2, 4, 3), (_PIECE, 1, 1, 3),
+                            (_TONIC, 1, 2, 2), ("createevenmorerecipes:broodkeeper_trophy", 1, 1, 1)]),
+    "trial_forge": (5, [("coal", 4, 12, 6), ("blaze_powder", 1, 4, 3), ("magma_cream", 1, 3, 3), ("gunpowder", 2, 6, 3),
+                        ("flint", 2, 6, 3), ("emerald", 2, 5, 4), ("cooked_beef", 2, 4, 3), ("fire_charge", 2, 5, 2),
+                        (_PIECE, 1, 1, 3), (_BOMB, 1, 2, 2), ("createevenmorerecipes:forgehand_trophy", 1, 1, 1)]),
+    "trial_charts": (3, [("paper", 3, 8, 5), ("compass", 1, 1, 2), ("spyglass", 1, 1, 1), ("emerald", 1, 4, 3),
+                         ("bread", 2, 4, 3), (CHART, 1, 1, 8)]),
     # TaCZ rounds and simple attachments (no rockets or grenades), in the supply caches of every ruin
     "ammo_cache": (5, [("tacz:ammo@9mm", 12, 30, 8), ("tacz:ammo@45acp", 10, 24, 6), ("tacz:ammo@556x45", 12, 30, 7),
                        ("tacz:ammo@762x39", 12, 30, 6), ("tacz:ammo@12g", 6, 16, 5), ("tacz:ammo@308", 6, 12, 3),
@@ -183,7 +207,8 @@ VAULTS = {
         ("nether_siege", "dispatch"))},
     "stronghold": (9, _BATTLE_VAULT + [("totem_of_undying", 1, 1, 3), ("enchanted_golden_apple", 1, 1, 2)], PLATE),
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
-                           ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5)]),
+                           ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5), (_SIGHT, 1, 1, 2),
+                           (_MUZZLE, 1, 1, 2)]),
 }
 ARENAS = {"gauntlet": {
     "block": "gauntlet_lever", "per_player": True,
@@ -200,7 +225,8 @@ ARENAS = {"gauntlet": {
     "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:overseer_key",
     "waves": [[("overseer", 1)]],
     "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
-                   ("diamond", 1, 3, 3), (_GALE, 2, 3, 3), (_TONIC, 2, 3, 3), (_BOMB, 2, 3, 3)],
+                   ("diamond", 1, 3, 3), (_GALE, 2, 3, 3), (_TONIC, 2, 3, 3), (_BOMB, 2, 3, 3),
+                   (_SIGHT, 1, 1, 3), (_MUZZLE, 1, 1, 3)],
                "createevenmorerecipes:overseer_trophy"),
 }, "proving": {
     "waves": [
@@ -1048,6 +1074,219 @@ def overseer_wing(b):
     b.barrel(22, y, 2, "trial_works")
 
 
+def archive(b):
+    r = b.room(0, 0, 21, 21, h=11, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # the stacks: rows of shelves either side of the middle aisle
+    shelf = "bookshelf|bookshelf|bookshelf|chiseled_bookshelf"
+    for z in (4, 8, 12, 16):
+        for x1, x2 in ((5, 8), (12, 15)):
+            b.fill((x1, y, z), (x2, y + 2, z), shelf)
+            for x in range(x1, x2 + 1):
+                if b.chance(x, y + 3, z) < 0.35:
+                    b.put(x, y + 3, z, "cobweb")
+    # a gallery down both long walls, a ladder up to each
+    deck = y + 3
+    for x1, x2, edge, post, facing in ((1, 3, 3, 4, "east"), (17, 19, 17, 16, "west")):
+        b.fill((x1, deck, 1), (x2, deck, 19), "waxed_cut_copper")
+        for z in (1, 7, 13, 19):
+            b.column(edge, z, y, deck - 1, "waxed_copper_block")
+        for z in range(1, 20):
+            if z != 2:
+                b.put(edge, deck + 1, z, "iron_bars[north=true,south=true]")
+        b.column(edge, 2, y, deck - 1, "waxed_copper_block")
+        b.ladder(post, 2, y, deck, facing)
+    b.vault(1, deck + 1, 16, "east", "trial")
+    b.vault(19, deck + 1, 16, "west", "trial_ominous")
+    b.chest(1, deck + 1, 7, "east", "trial_archive")
+    b.chest(19, deck + 1, 7, "west", "trial_archive")
+    b.put(8, y, 19, "lectern[facing=north]")
+    b.put(12, y, 19, "lectern[facing=north]")
+    r.lights()
+    for z in (6, 14):
+        b.put(10, 10, z, "createevenmorerecipes:gale_lamp")
+    b.spawner(10, y, 6, "trial_archive")
+    b.spawner(10, y, 14, "trial_archive")
+
+
+def menagerie(b):
+    r = b.room(0, 0, 21, 21, h=9, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    pens = {(1, 1): "trial_nest", (14, 1): "trial_burrow", (1, 14): "trial_burrow", (14, 14): "trial_nest"}
+    for (px, pz), loadout in pens.items():
+        inner_x = px + 6 if px == 1 else px - 1
+        inner_z = pz + 6 if pz == 1 else pz - 1
+        for yy in range(y, y + 4):
+            for x in range(px, px + 6):
+                if not (yy < y + 3 and x in (px + 2, px + 3)):
+                    b.put(x, yy, inner_z, "iron_bars[east=true,west=true]")
+            for z in range(pz, pz + 6):
+                b.put(inner_x, yy, z, "iron_bars[north=true,south=true]")
+            b.put(inner_x, yy, inner_z, "waxed_copper_block")
+        for x in range(px, px + 6):
+            for z in range(pz, pz + 6):
+                roll = b.chance(x, y, z)
+                if loadout == "trial_nest":
+                    b.put(x, r.y + 1, z, "moss_block|tuff_bricks")
+                    if roll < 0.18:
+                        b.put(x, y + int(roll * 100) % 4, z, "cobweb")
+                else:
+                    b.put(x, r.y + 1, z, "infested_deepslate|tuff|tuff")
+                    if roll < 0.12:
+                        b.put(x, y, z, "infested_cobblestone|cobblestone")
+        b.spawner(px + 3, y, pz + 3, loadout)
+    b.vault(19, y, 2, "west", "trial")
+    b.vault(1, y, 18, "east", "trial_ominous")
+    b.chest(1, y, 2, "east", "trial_menagerie")
+    b.chest(19, y, 18, "west", "trial_menagerie")
+    r.lights()
+    for x, z in ((10, 6), (10, 14), (6, 10), (14, 10)):
+        b.put(x, 8, z, "createevenmorerecipes:gale_lamp")
+
+
+def forge(b):
+    r = b.room(0, 0, 23, 21, h=10, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # two casting channels with a crossing in the middle
+    for x in (6, 16):
+        for z in range(3, 18):
+            if z not in (9, 10, 11):
+                b.put(x, r.y + 1, z, "lava")
+    # furnace banks and their chimneys along the side walls
+    for z in (4, 7, 13, 16):
+        for x, facing in ((1, "east"), (21, "west")):
+            b.put(x, y, z, "blast_furnace[facing=%s,lit=false]" % facing)
+            b.column(x, z, y + 1, 8, "tuff_brick_wall")
+    for x, z in ((9, 10), (13, 10)):
+        b.put(x, y, z, "anvil[facing=north]")
+    for x, z in ((3, 6), (3, 14), (19, 6), (19, 14), (11, 14)):
+        b.trap(x, r.y + 1, z, "ruin_flame_vent")
+    b.put(9, y, 19, "smithing_table")
+    b.put(13, y, 19, "cauldron")
+    r.lights()
+    for x in (6, 16):
+        b.put(x, 9, 10, "createevenmorerecipes:gale_lamp")
+    b.spawner(4, y, 10, "trial_forge")
+    b.spawner(18, y, 10, "trial_forge")
+    b.vault(1, y, 10, "east", "trial")
+    b.vault(21, y, 10, "west", "trial_ominous")
+    b.chest(2, y, 19, "north", "trial_forge")
+    b.barrel(20, y, 19, "trial_forge")
+
+
+def atrium(b):
+    """In place of vanilla's atrium: walk in on the floor, leave from the balcony."""
+    r = b.room(0, 0, 25, 25, h=18, theme="trial")
+    r.door("n")
+    b.jigsaw(r.cx, r.y + 1, 0, "north_up", name="atrium", final="tuff_bricks")
+    y, deck = r.feet, 8
+    # stairs up the west wall
+    for i in range(7):
+        z = 5 + i
+        if i:
+            b.fill((1, y, z), (3, y + i - 1, z), "tuff_bricks")
+        b.fill((1, y + i, z), (3, y + i, z), "tuff_brick_stairs[facing=south]")
+    # balconies: west from the stair head, south, east
+    for a, c in (((1, 12), (4, 23)), ((5, 19), (19, 23)), ((20, 12), (23, 23))):
+        b.fill((a[0], deck, a[1]), (c[0], deck, c[1]), "waxed_oxidized_cut_copper")
+    rail = deck + 1
+    for z in range(12, 19):
+        b.put(4, rail, z, "iron_bars[north=true,south=true]")
+        b.put(20, rail, z, "iron_bars[north=true,south=true]")
+    for x in range(5, 20):
+        b.put(x, rail, 19, "iron_bars[east=true,west=true]")
+    for x in range(21, 24):
+        b.put(x, rail, 12, "iron_bars[east=true,west=true]")
+    for x in (4, 20):
+        for z in (12, 19):
+            b.column(x, z, y, deck - 1, "waxed_copper_block|waxed_chiseled_copper")
+    # the way on, from the south balcony
+    for x in (11, 12, 13):
+        for yy in range(rail, rail + 3):
+            b.put(x, yy, 24, "air")
+    b.jigsaw(r.cx, deck, 24, "south_up", target="entrance", pool="trial_chambers/corridor", final="tuff_bricks")
+    # a great copper column with gale lamps in the middle of the hall
+    b.fill((11, y, 9), (13, 16, 11), "waxed_oxidized_copper|createevenmorerecipes:verdigris_column|waxed_copper_block")
+    for yy in (5, 10, 15):
+        for x, z in ((12, 9), (12, 11), (11, 10), (13, 10)):
+            b.put(x, yy, z, "createevenmorerecipes:gale_lamp")
+    # cog reliefs on the north and east walls
+    for cx in (5, 19):
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (2, 2), (-2, 2), (2, -2), (-2, -2)):
+            b.put(cx + dx, 10 + dy, 0, "createevenmorerecipes:copper_cog_panel")
+    r.lights()
+    for x in (2, 22):
+        b.put(x, y + 3, 2, "createevenmorerecipes:gale_lamp")
+    b.spawner(7, y, 15, "trial_atrium")
+    b.spawner(17, y, 15, "trial_atrium")
+    b.vault(23, rail, 17, "west", "trial_ominous")
+    b.vault(23, rail, 21, "west", "trial")
+    b.chest(1, rail, 21, "east", "trial_treasury")
+    b.barrel(22, y, 2, "trial_works")
+
+
+def flame_gallery(b):
+    r = b.room(0, 0, 11, 19, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for i, z in enumerate((4, 7, 10, 13)):
+        for x in ((2, 3, 4, 5, 6) if i % 2 == 0 else (4, 5, 6, 7, 8)):
+            b.trap(x, r.y + 1, z, "ruin_flame_vent")
+    r.lights()
+    b.chest(1, y, 17, "north", "trial_forge")
+
+
+def gas_cellar(b):
+    r = b.room(0, 0, 13, 13, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x, z in ((3, 4), (9, 4), (6, 6), (3, 9), (9, 9)):
+        b.trap(x, r.y + 1, z, "ruin_gas_vent")
+    for x in (1, 11):
+        for z in (3, 4, 8, 9):
+            b.put(x, y, z, "barrel[facing=up,open=false]|composter|decorated_pot|air")
+    r.lights()
+    b.barrel(1, y, 11, "trial_works")
+    b.chest(11, y, 11, "north", "trial_cistern")
+
+
+def web_tunnel(b):
+    r = b.room(0, 0, 9, 17, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x in range(1, 8):
+        for z in range(3, 15):
+            for dy in range(3):
+                if b.chance(x, y + dy, z) < (0.3 if x in (1, 2, 6, 7) else 0.07):
+                    b.put(x, y + dy, z, "cobweb")
+    r.lights()
+    b.spawner(2, y, 8, "trial_nest")
+    b.chest(7, y, 8, "west", "trial_menagerie")
+
+
+def chart_room(b):
+    r = b.room(0, 0, 11, 11, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    b.put(2, y, 5, "cartography_table")
+    b.put(8, y, 5, "lectern[facing=west]")
+    for z in (2, 3, 7, 8):
+        b.column(1, z, y, y + 1, "bookshelf")
+        b.column(9, z, y, y + 1, "bookshelf")
+    r.lights()
+    b.chest(2, y, 4, "east", "trial_charts")
+
+
 TRIAL_ROOMS = [
     {"id": "copper_gearworks", "size": (21, 10, 21), "weight": 60, "build": gearworks},
     {"id": "flooded_cistern", "size": (21, 13, 21), "weight": 80, "build": cistern},
@@ -1057,5 +1296,14 @@ TRIAL_ROOMS = [
     {"id": "trapped_crossing", "size": (11, 7, 17), "weight": 6, "build": crossing},
     {"id": "parkour_hallway", "size": (11, 11, 21), "weight": 8, "build": parkour},
     {"id": "bulb_vault", "size": (15, 7, 13), "weight": 6, "build": bulb_vault},
-    {"id": "overseer_wing", "size": (25, 12, 25), "weight": 30, "build": overseer_wing},
+    {"id": "overseer_wing", "size": (25, 12, 25), "weight": 40, "build": overseer_wing},
+    {"id": "archive", "size": (21, 11, 21), "weight": 40, "build": archive},
+    {"id": "menagerie", "size": (21, 9, 21), "weight": 40, "build": menagerie},
+    {"id": "forge", "size": (23, 10, 21), "weight": 40, "build": forge},
+    {"id": "flame_gallery", "size": (11, 7, 19), "weight": 6, "build": flame_gallery},
+    {"id": "gas_cellar", "size": (13, 7, 13), "weight": 5, "build": gas_cellar},
+    {"id": "web_tunnel", "size": (9, 7, 17), "weight": 6, "build": web_tunnel},
+    {"id": "chart_room", "size": (11, 7, 11), "weight": 5, "build": chart_room},
+    # in place of vanilla's atrium, which weighs 1 among the corridor pieces
+    {"id": "copper_atrium", "size": (25, 18, 25), "weight": 1, "pool": "corridor", "build": atrium},
 ]

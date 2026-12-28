@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/gale_muzzle",
+  "model": "tacz:attachment/muzzle_brake_cyclone_d2_geo",
+  "texture": "createevenmorerecipes:attachment/uv/gale_muzzle",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  },
+  "muzzle_flash_offset": 3
+}

@@ -460,5 +460,49 @@
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.title",
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description"
   ]
+ },
+ "trial_rooms_archivist": {
+  "hash": "c8e1ab251534",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/archivist.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.archivist.title",
+   "advancements.createevenmorerecipes.trial_rooms.archivist.description"
+  ]
+ },
+ "trial_rooms_broodkeeper": {
+  "hash": "09371fbbbbb2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/broodkeeper.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.broodkeeper.title",
+   "advancements.createevenmorerecipes.trial_rooms.broodkeeper.description"
+  ]
+ },
+ "trial_rooms_forgehand": {
+  "hash": "45950c9274b3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgehand.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forgehand.title",
+   "advancements.createevenmorerecipes.trial_rooms.forgehand.description"
+  ]
+ },
+ "trial_rooms_curator": {
+  "hash": "b14c5dd46b6c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/curator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.curator.title",
+   "advancements.createevenmorerecipes.trial_rooms.curator.description"
+  ]
  }
 }
