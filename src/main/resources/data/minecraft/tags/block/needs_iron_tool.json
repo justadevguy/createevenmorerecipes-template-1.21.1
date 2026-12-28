@@ -456,6 +456,20 @@
     "createevenmorerecipes:white_iron_filtered_chute",
     "createevenmorerecipes:white_iron_funnel",
     "createevenmorerecipes:white_iron_tunnel",
-    "createevenmorerecipes:white_iron_vault"
+    "createevenmorerecipes:white_iron_vault",
+    "createevenmorerecipes:dreadite_bars",
+    "createevenmorerecipes:dreadite_casing",
+    "createevenmorerecipes:dreadite_catwalk",
+    "createevenmorerecipes:dreadite_catwalk_stairs",
+    "createevenmorerecipes:dreadite_door",
+    "createevenmorerecipes:dreadite_encased_cogwheel",
+    "createevenmorerecipes:dreadite_encased_large_cogwheel",
+    "createevenmorerecipes:dreadite_encased_shaft",
+    "createevenmorerecipes:dreadite_grating",
+    "createevenmorerecipes:dreadite_lamp",
+    "createevenmorerecipes:dreadite_plating",
+    "createevenmorerecipes:dreadite_plating_slab",
+    "createevenmorerecipes:dreadite_plating_stairs",
+    "createevenmorerecipes:dreadite_plating_wall"
   ]
 }

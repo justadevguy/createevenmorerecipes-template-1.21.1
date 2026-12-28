@@ -29,6 +29,20 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import java.util.List;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.SimpleTier;
+import net.minecraft.world.item.Tier;
 
 /**
  * Dread (purple) trials, the third trial difficulty. A Dread Omen (from a Bottle of Dread) turns a vanilla trial spawner purple when the
@@ -74,6 +88,33 @@ public final class Dread {
     public static final DeferredItem<DeferredSpawnEggItem> GUARDIAN_EGG = CreateEvenMoreRecipes.ITEMS.register("dread_guardian_spawn_egg",
         () -> new DeferredSpawnEggItem(GUARDIAN, 0x1a0a2a, 0x9040d0, new Item.Properties()));
 
+    public static final DeferredItem<DreadWardItem> WARD = CreateEvenMoreRecipes.ITEMS.register("dread_ward",
+        () -> new DreadWardItem(new Item.Properties().stacksTo(16)));
+
+    /** Netherite-level, faster and longer lasting; repaired with Dreadite. */
+    public static final Tier DREADITE = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2400, 10.0F, 4.5F, 18,
+        () -> Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gated/ingots/dreadite"))));
+
+    public static final DeferredItem<SwordItem> SWORD = CreateEvenMoreRecipes.ITEMS.register("dreadite_sword",
+        () -> new SwordItem(DREADITE, new Item.Properties().fireResistant()
+            .attributes(SwordItem.createAttributes(DREADITE, 3, -2.4F))) {
+            @Override
+            public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+                target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), attacker);
+                return super.hurtEnemy(stack, target, attacker);
+            }
+        });
+    public static final DeferredItem<PickaxeItem> PICKAXE = CreateEvenMoreRecipes.ITEMS.register("dreadite_pickaxe",
+        () -> new PickaxeItem(DREADITE, new Item.Properties().fireResistant()
+            .attributes(PickaxeItem.createAttributes(DREADITE, 1.0F, -2.8F))));
+    public static final DeferredItem<AxeItem> AXE = CreateEvenMoreRecipes.ITEMS.register("dreadite_axe",
+        () -> new AxeItem(DREADITE, new Item.Properties().fireResistant().attributes(AxeItem.createAttributes(DREADITE, 5.0F, -3.0F))));
+    public static final DeferredItem<ShovelItem> SHOVEL = CreateEvenMoreRecipes.ITEMS.register("dreadite_shovel",
+        () -> new ShovelItem(DREADITE, new Item.Properties().fireResistant()
+            .attributes(ShovelItem.createAttributes(DREADITE, 1.5F, -3.0F))));
+    public static final DeferredItem<HoeItem> HOE = CreateEvenMoreRecipes.ITEMS.register("dreadite_hoe",
+        () -> new HoeItem(DREADITE, new Item.Properties().fireResistant().attributes(HoeItem.createAttributes(DREADITE, -4.0F, 0.0F))));
+
     private Dread() {}
 
     public static void register(IEventBus modEventBus) {
@@ -89,7 +130,7 @@ public final class Dread {
     }
 
     public static List<Item> tabItems() {
-        return List.of(BOTTLE.get(), CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
+        return List.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
     }
 
     public static ResourceKey<LootTable> loot(String name) {

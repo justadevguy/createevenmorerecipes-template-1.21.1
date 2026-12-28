@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:dreadite_catwalk"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dreadite_catwalk_stairs"
+  }
+}

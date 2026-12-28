@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.dread_12g.name",
+  "display": "createevenmorerecipes:dread_12g_display",
+  "stack_size": 36,
+  "tooltip": "createevenmorerecipes.ammo.dread_12g.desc",
+  "sort": 201
+}

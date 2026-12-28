@@ -1,6 +1,6 @@
 # Dread (purple) trials
 
-A third trial difficulty above ominous. Plan: `guide/plans/purple-trials-plan.md`. Java: `dread/`; art, models, loot and text:
+A third trial difficulty above ominous. Plan: `guide/plans/archive/purple-trials-plan.md`. Java: `dread/`; art, models, loot and text:
 `tools/dread/gen_dread.py`, the structure by `tools/dread/gen_sanctum.py`; the key, trophies, plinth, vault parts, scenes and
 advancements are table lines.
 
@@ -46,6 +46,17 @@ Guardian Skull, 2-3 Dread Keys, two vault parts.
 Loot-only fittings (Dread Rotor, Dread Catalyst) and upgrades (Dread Gearset, Dread Lens): table entries without `craft`. Trophies
 (`#createevenmorerecipes:dread_trophies`): Guardian Skull, Champion Sigil, Sanctum Idol; the Dread Plinth shows one.
 Decor: `dreadstone`, `dread_bricks` sets, chiseled, pillar, lantern, grate (`gen_decor.py`).
+
+## Dreadite (chat 3)
+
+`dreadite_shard` is loot only (vault: 2-4 each open, Guardian: 6-10); four craft a Dreadite Ingot, and no recipe makes more
+(`check_progression.py` counts the shard as a natural source). The metal and its building blocks are a `metals_table.py` line,
+the armor set (magic damage -60%, no wither or darkness) an `armor_sets_table.py` line. Tools (netherite level, 2400 uses, the
+sword withers) and the `DreadWardItem` are in `dread/`; the Ward takes one random modifier off the Dread mob it is used on.
+
+TaCZ (`tools/dread/gen_dread_guns.py`, run after `gen_frontline.py`): Dread Longrifle (m700) and Dread Scattergun (m870), each
+with its own round (`dread_30_06`, `dread_12g`, also in the vault loot), and the Dread Scope, Suppressor and Choke.
+`DreadGunEvents`: anything the two guns hit withers for 4 s.
 
 ## Limits
 

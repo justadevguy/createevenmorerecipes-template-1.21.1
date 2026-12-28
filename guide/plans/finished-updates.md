@@ -83,3 +83,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Small Parts (2 chats, 2026-12-26 to 2026-12-27):** `guide/systems/small-parts.md`, plan in `archive/`: more ways to get shafts, cogwheels, electron tubes and other Create parts: recipes on existing machines, the Gear Bench and Tube Works, salvaging, trades, loot and JEI pages. Not played in game.
 
 **Food art restyle (3 chats, 2026-12-27):** `guide/systems/culinary.md` "Food art kit", plan in `archive/`: every food icon, placed food block and food crop redrawn in one hand pixelled style. Not played in game.
+
+**Dread (purple) trials (3 chats, 2026-12-28):** `dread/` (`guide/systems/purple-trials.md`, plan in `archive/purple-trials-plan.md`): purple spawner and vault swap, Dread Sanctum, Guardian, vault parts and trophies, Dreadite gear, TaCZ guns. No fight or gun checked in game.

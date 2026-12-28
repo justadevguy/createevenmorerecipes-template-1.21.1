@@ -1069,5 +1069,17 @@
    "item.createevenmorerecipes.sanctum_idol",
    "item.createevenmorerecipes.sanctum_idol.tooltip.summary"
   ]
+ },
+ "dreadite_shard": {
+  "hash": "48f52807a55e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/dreadite_shard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dreadite_shard",
+   "item.createevenmorerecipes.dreadite_shard.tooltip.summary"
+  ]
  }
 }
