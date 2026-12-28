@@ -169,4 +169,6 @@ ITEMS = [
     ("war_chest_key", "minecraft:item/trial_key@#b9803c", [], {"name": "War Chest Key", "tip": "Opens a _War Chest_ in a ruin."}),
     # Dread trials chat 3: from the Dread vault and Guardian only; four make a Dreadite Ingot
     ("dreadite_shard", ("crystal", (132, 72, 196), (232, 190, 255)), [], {"tip": "Found in _Dread Vaults_. Four make a _Dreadite Ingot_."}),
+    # War Ruins chat 3: only from the ruins
+    ("warforged_plate", ("plate", (86, 78, 74), (176, 62, 44)), [], {"tip": "Old war plate. Found only in ruins.", "stack": 64}),
 ]

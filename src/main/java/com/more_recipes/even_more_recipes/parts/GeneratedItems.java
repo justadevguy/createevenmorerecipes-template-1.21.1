@@ -90,6 +90,7 @@ public final class GeneratedItems {
         add("sanctum_idol", new Item.Properties());
         add("war_chest_key", new Item.Properties());
         add("dreadite_shard", new Item.Properties());
+        add("warforged_plate", new Item.Properties().stacksTo(64));
     }
 
     private GeneratedItems() {}

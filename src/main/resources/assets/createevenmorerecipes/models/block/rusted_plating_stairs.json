@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/rusted_plating",
+    "side": "createevenmorerecipes:block/decor/rusted_plating",
+    "top": "createevenmorerecipes:block/decor/rusted_plating"
+  }
+}

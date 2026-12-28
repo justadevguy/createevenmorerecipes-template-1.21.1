@@ -317,5 +317,72 @@
    "item.createevenmorerecipes.dreadite_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.dreadite_boots"
   ]
+ },
+ "warforged": {
+  "hash": "efd8e442d3c0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/warforged_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warforged_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/warforged_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/warforged_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warforged_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/warforged_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/warforged_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warforged_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/warforged_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/warforged_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warforged_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/warforged_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:warforged_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:warforged_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:warforged_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:warforged_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.warforged_helmet",
+   "item.createevenmorerecipes.warforged_helmet.tooltip.summary",
+   "item.createevenmorerecipes.warforged_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.warforged_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.warforged_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.warforged_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.warforged_helmet",
+   "item.createevenmorerecipes.warforged_chestplate",
+   "item.createevenmorerecipes.warforged_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.warforged_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.warforged_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.warforged_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.warforged_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.warforged_chestplate",
+   "item.createevenmorerecipes.warforged_leggings",
+   "item.createevenmorerecipes.warforged_leggings.tooltip.summary",
+   "item.createevenmorerecipes.warforged_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.warforged_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.warforged_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.warforged_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.warforged_leggings",
+   "item.createevenmorerecipes.warforged_boots",
+   "item.createevenmorerecipes.warforged_boots.tooltip.summary",
+   "item.createevenmorerecipes.warforged_boots.tooltip.condition1",
+   "item.createevenmorerecipes.warforged_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.warforged_boots.tooltip.condition2",
+   "item.createevenmorerecipes.warforged_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.warforged_boots"
+  ]
  }
 }

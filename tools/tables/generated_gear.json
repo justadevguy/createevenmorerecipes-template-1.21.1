@@ -105,5 +105,69 @@
    "item.createevenmorerecipes.carbon_glider.tooltip.behaviour1",
    "createevenmorerecipes.info.item.carbon_glider"
   ]
+ },
+ "frag_charge": {
+  "hash": "0e4ec5630a24",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/frag_charge.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/frag_charge.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/frag_charge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.frag_charge",
+   "item.createevenmorerecipes.frag_charge.tooltip.summary",
+   "item.createevenmorerecipes.frag_charge.tooltip.condition1",
+   "item.createevenmorerecipes.frag_charge.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.frag_charge"
+  ]
+ },
+ "flash_charge": {
+  "hash": "9e468f65f74f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/flash_charge.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flash_charge.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/flash_charge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flash_charge",
+   "item.createevenmorerecipes.flash_charge.tooltip.summary",
+   "item.createevenmorerecipes.flash_charge.tooltip.condition1",
+   "item.createevenmorerecipes.flash_charge.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.flash_charge"
+  ]
+ },
+ "rally_flask": {
+  "hash": "b9dbb05e3d69",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/rally_flask.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rally_flask.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/rally_flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rally_flask",
+   "item.createevenmorerecipes.rally_flask.tooltip.summary",
+   "item.createevenmorerecipes.rally_flask.tooltip.condition1",
+   "item.createevenmorerecipes.rally_flask.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.rally_flask"
+  ]
+ },
+ "field_dressing": {
+  "hash": "eee4f64929db",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/field_dressing.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/field_dressing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/field_dressing.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.field_dressing",
+   "item.createevenmorerecipes.field_dressing.tooltip.summary",
+   "item.createevenmorerecipes.field_dressing.tooltip.condition1",
+   "item.createevenmorerecipes.field_dressing.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.field_dressing"
+  ]
  }
 }

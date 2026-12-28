@@ -254,6 +254,9 @@
     "createevenmorerecipes:carbon_weave_panel_slab",
     "createevenmorerecipes:dreadstone_slab",
     "createevenmorerecipes:dread_bricks_slab",
-    "createevenmorerecipes:dreadite_plating_slab"
+    "createevenmorerecipes:dreadite_plating_slab",
+    "createevenmorerecipes:scorched_brick_slab",
+    "createevenmorerecipes:rusted_plating_slab",
+    "createevenmorerecipes:sandbags_slab"
   ]
 }

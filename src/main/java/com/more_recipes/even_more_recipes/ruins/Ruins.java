@@ -25,6 +25,20 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.more_recipes.even_more_recipes.util.BlockKit;
+import java.util.stream.Stream;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.common.SimpleTier;
+import net.minecraft.world.item.Tier;
 
 /** War Ruins (chat 1): the six enemies, their spawn eggs and the few rules they share. Art, loot and text: tools/ruins. */
 public final class Ruins {
@@ -49,6 +63,24 @@ public final class Ruins {
         () -> EntityType.Builder.<SapperCharge>of(SapperCharge::new, MobCategory.MISC).sized(0.25F, 0.25F)
             .clientTrackingRange(4).updateInterval(10).build("sapper_charge"));
 
+    /** The centre of a wave arena; only ruins give it waves. */
+    public static final BlockKit<WarDrumBlock, WarDrumBlockEntity> WAR_DRUM = BlockKit.block("war_drum", WarDrumBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(50.0F, 1200.0F).sound(SoundType.WOOD).noLootTable())
+        .entity(WarDrumBlockEntity::new).tab();
+
+    /** Diamond-grade, repaired with the plates the ruins give. */
+    public static final Tier WARFORGED = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1900, 8.0F, 3.0F, 14,
+        () -> Ingredient.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "warforged_plate"))));
+    public static final DeferredHolder<Item, SwordItem> CLEAVER = ITEMS.register("warforged_cleaver",
+        () -> new SwordItem(WARFORGED, new Item.Properties().attributes(SwordItem.createAttributes(WARFORGED, 5, -3.0F))) {
+            @Override
+            public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1), attacker);
+                target.knockback(0.6, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
+                return super.hurtEnemy(stack, target, attacker);
+            }
+        });
+
     private Ruins() {
     }
 
@@ -70,7 +102,7 @@ public final class Ruins {
     }
 
     public static List<Item> tabItems() {
-        return EGGS.stream().<Item>map(DeferredHolder::get).toList();
+        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get())).toList();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

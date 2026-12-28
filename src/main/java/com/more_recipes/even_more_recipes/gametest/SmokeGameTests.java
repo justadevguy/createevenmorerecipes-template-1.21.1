@@ -82,6 +82,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import com.more_recipes.even_more_recipes.ruins.WarDrumBlockEntity;
 
 /**
  * Permanent runtime smoke tests: they run the mod's own code in a real server world, which the static
@@ -945,6 +946,13 @@ public class SmokeGameTests {
                         }
                     } else if (be instanceof RandomizableContainerBlockEntity chest && chest.getLootTable() != null) {
                         checkLootTable(p, level, id.toString(), chest.getLootTable().location());
+                    } else if (be instanceof WarDrumBlockEntity drum) {
+                        if (drum.waveCount() == 0) {
+                            p.add(id + " drum", "no waves");
+                        }
+                        drum.waves().forEach(wave -> wave.stream().filter(mob -> EntityType.byString(mob).isEmpty())
+                            .forEach(mob -> p.add(id + " drum", "no entity " + mob)));
+                        checkLootTable(p, level, id + " drum", ResourceLocation.parse(drum.reward()));
                     } else if (be instanceof VaultBlockEntity) {
                         CompoundTag config = be.saveWithoutMetadata(level.registryAccess()).getCompound("config");
                         checkLootTable(p, level, id + " vault", ResourceLocation.parse(config.getString("loot_table")));

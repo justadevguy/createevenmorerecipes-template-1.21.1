@@ -2,6 +2,8 @@
   "values": [
     "createevenmorerecipes:watchtower_camp",
     "createevenmorerecipes:trench_bunker",
-    "createevenmorerecipes:ruined_foundry"
+    "createevenmorerecipes:ruined_foundry",
+    "createevenmorerecipes:proving_grounds",
+    "createevenmorerecipes:siege_citadel"
   ]
 }

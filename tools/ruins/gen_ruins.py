@@ -228,3 +228,67 @@ for key, name in NAMES.items():
     text.update(g.info(key + "_spawn_egg", ABOUT[key]))
     g.write_json(g.ASSETS / ("models/item/%s_spawn_egg.json" % key), {"parent": "minecraft:item/template_spawn_egg"})
 g.lang(text)
+
+# ---- War drum (the Proving Grounds) and Warforged Cleaver --------------------------------------------------------------
+def drum_side():
+    img = Image.new("RGBA", (16, 16), (92, 58, 34, 255))
+    for x in range(0, 16, 4):
+        g.rect(img, x, 0, x + 1, 16, (68, 42, 24, 255))
+    for y in (0, 13):
+        g.rect(img, 0, y, 16, y + 3, (74, 76, 84, 255))
+        for x in range(1, 16, 4):
+            g.rect(img, x, y + 1, x + 1, y + 2, (170, 172, 180, 255))
+    for i in range(16):  # the lacing
+        y = 3 + (i % 8 if i % 8 < 5 else 8 - i % 8) * 2
+        g.rect(img, i, min(y, 12), i + 1, min(y, 12) + 1, (206, 180, 130, 255))
+    return img
+
+
+def drum_top():
+    img = Image.new("RGBA", (16, 16), (74, 76, 84, 255))
+    for y in range(16):
+        for x in range(16):
+            d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+            if d < 49:
+                img.putpixel((x, y), (150, 46, 38, 255) if d < 6 else (214, 190, 146, 255) if d > 16 or d < 12 else (120, 90, 60, 255))
+    return img
+
+
+for part, img in (("side", drum_side()), ("top", drum_top())):
+    g.save_texture("block/war_drum_%s" % part, img)
+g.write_model("block/war_drum", {"parent": "minecraft:block/cube_column",
+                                 "textures": {"side": "%s:block/war_drum_side" % M, "end": "%s:block/war_drum_top" % M}})
+g.write_json(g.ASSETS / "blockstates/war_drum.json", {"variants": {"": {"model": "%s:block/war_drum" % M}}})
+g.block_item("war_drum", "%s:block/war_drum" % M)
+g.tag("minecraft:block/mineable/axe", ["war_drum"])
+g.write_json(g.DATA / "loot_table/blocks/war_drum.json", {"type": "minecraft:block", "pools": []})  # never taken
+
+cleaver = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+for i in range(4):  # grip
+    g.rect(cleaver, 2 + i, 13 - i, 4 + i, 15 - i, (60, 40, 30, 255))
+for i in range(7):  # broad blade
+    g.rect(cleaver, 6 + i, 7 - i, 8 + i, 11 - i, (96, 102, 112, 255))
+    g.rect(cleaver, 6 + i, 6 - i, 7 + i, 8 - i, (186, 192, 204, 255))
+    g.rect(cleaver, 8 + i, 9 - i, 9 + i, 11 - i, (150, 52, 40, 255))
+g.rect(cleaver, 4, 9, 7, 13, (170, 130, 60, 255))
+g.save_texture("item/warforged_cleaver", cleaver)
+g.write_json(g.ASSETS / "models/item/warforged_cleaver.json",
+             {"parent": "minecraft:item/handheld", "textures": {"layer0": "%s:item/warforged_cleaver" % M}})
+g.shaped("crafting/ruins/warforged_cleaver", ["PP", "PP", " S"],
+         {"P": "%s:warforged_plate" % M, "S": "minecraft:stick"}, "warforged_cleaver", category="equipment")
+g.tag("minecraft:item/swords", ["warforged_cleaver"])
+g.lang({
+    "block.%s.war_drum" % M: "War Drum", "item.%s.warforged_cleaver" % M: "Warforged Cleaver",
+    "%s.war_drum.silent" % M: "This drum calls nobody", "%s.war_drum.fighting" % M: "The fight is already on",
+    "%s.war_drum.peaceful" % M: "Nothing answers on Peaceful", "%s.war_drum.resting" % M: "The arena rests for another %s min",
+    "%s.war_drum.wave" % M: "Wave %s of %s",
+    **g.info("war_drum", "Strike the drum of a Proving Grounds to fight its waves. Clear them all for the prize; it rests for "
+             "30 minutes after. Leave the arena for half a minute and the fight is off."),
+    **g.info("warforged_plate", "Old war plate from the vaults and arenas of the ruins. Makes Warforged armor and the Warforged Cleaver."),
+    **g.info("warforged_cleaver", "A heavy blade forged from Warforged Plates: hits slow and drive back."),
+})
+
+g.lang({k: v for ruin, name in (("watchtower", "a Watchtower Camp"), ("trench", "a Trench Bunker"), ("foundry", "a Ruined Foundry"),
+                              ("proving", "the Proving Grounds"), ("citadel", "a Siege Citadel"))
+        for k, v in g.info(ruin + "_trophy", "A keepsake from %s: found in its war chest, or won from its drum. It cannot be crafted."
+                           % name).items()})

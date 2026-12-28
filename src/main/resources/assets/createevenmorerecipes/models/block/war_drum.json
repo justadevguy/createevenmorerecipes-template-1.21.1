@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "createevenmorerecipes:block/war_drum_side",
+    "end": "createevenmorerecipes:block/war_drum_top"
+  }
+}

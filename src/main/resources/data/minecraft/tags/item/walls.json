@@ -64,6 +64,9 @@
     "createevenmorerecipes:checkered_diner_tile_wall",
     "createevenmorerecipes:carbon_weave_panel_wall",
     "createevenmorerecipes:dreadstone_wall",
-    "createevenmorerecipes:dread_bricks_wall"
+    "createevenmorerecipes:dread_bricks_wall",
+    "createevenmorerecipes:scorched_brick_wall",
+    "createevenmorerecipes:rusted_plating_wall",
+    "createevenmorerecipes:sandbags_wall"
   ]
 }

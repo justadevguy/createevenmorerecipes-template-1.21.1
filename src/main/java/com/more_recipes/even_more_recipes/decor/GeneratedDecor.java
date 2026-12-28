@@ -354,6 +354,63 @@ public final class GeneratedDecor {
             new double[] {4, 0, 4, 12, 1, 12},
             new double[] {7, 11, 7, 9, 16, 9});
         add("dread_grate", IronBarsBlock::new, Blocks.ANDESITE);
+        add("scorched_brick", Block::new, Blocks.ANDESITE);
+        add("scorched_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("scorched_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("scorched_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("rusted_plating", Block::new, Blocks.ANDESITE);
+        add("rusted_plating_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("rusted_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("rusted_plating_wall", WallBlock::new, Blocks.ANDESITE);
+        add("sandbags", Block::new, Blocks.ANDESITE);
+        add("sandbags_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("sandbags_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("sandbags_wall", WallBlock::new, Blocks.ANDESITE);
+        add("war_crate", Block::new, Blocks.OAK_PLANKS);
+        shaped("spent_shells", BoxDecorBlock::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 7, 12, 7},
+            new double[] {2, 0, 9, 7, 12, 14},
+            new double[] {9, 0, 2, 14, 12, 7},
+            new double[] {9, 0, 9, 14, 12, 14},
+            new double[] {3.5, 12, 3.5, 5.5, 15, 5.5},
+            new double[] {3.5, 12, 10.5, 5.5, 15, 12.5},
+            new double[] {10.5, 12, 3.5, 12.5, 15, 5.5},
+            new double[] {10.5, 12, 10.5, 12.5, 15, 12.5});
+        shaped("war_brazier", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("ruin_railing", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 14, 2, 16, 16},
+            new double[] {14, 0, 14, 16, 16, 16},
+            new double[] {2, 14, 14, 14, 16, 16},
+            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        shaped("watchtower_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("trench_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("foundry_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("proving_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("citadel_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
     }
 
     private GeneratedDecor() {}

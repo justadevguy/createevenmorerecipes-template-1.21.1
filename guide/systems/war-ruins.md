@@ -1,6 +1,6 @@
 # War Ruins
 
-Custom enemies now, five combat structures with trial spawners later. Plan: `guide/plans/war-ruins-plan.md`. Java:
+Custom enemies, five combat structures with trial spawners, rewards and the Warforged set. Plan: `guide/plans/archive/war-ruins-plan.md`. Java:
 `ruins/` (`Ruins` registers everything); entity textures, loot, entity type tags and text: `tools/ruins/gen_ruins.py`.
 
 ## Enemies
@@ -34,6 +34,8 @@ advancement and the shared loot, field map and War Chest text. A new ruin is one
 | `watchtower_camp` | surface | camp yard, tower lookout (easy) | 1 |
 | `trench_bunker` | floor 6 below ground, open trench | two trench, one bunker (ranged) | 1 |
 | `ruined_foundry` | y -36 to -8, sealed hall with lava channels and magma | four (melee, Artificer, Squall Trooper) | 2 |
+| `proving_grounds` | surface, walled arena with a War Drum | one gate guard | 1 |
+| `siege_citadel` | surface 47x47, two wings, a keep | five, one of them the Iron Marshal (never scales with players) | 3 |
 
 - Vanilla trial spawners (30 min cooldown, ominous with Bad Omen, ominous mobs wear trial chamber armor). Every potential has
   `custom_spawn_rules` with all light levels, or pillagers would not spawn beside a lamp.
@@ -45,6 +47,21 @@ advancement and the shared loot, field map and War Chest text. A new ruin is one
   Vanilla omits `ominous_config` from a saved spawner when it equals the normal one.
 - Not tried in a game: finding one in a world, the spawner fights and the walk through.
 
-## For chat 3
+## War Drum (Proving Grounds)
 
-Proving Grounds and Siege Citadel are new entries; `iron_marshal` is in no loadout yet. A template is at most 48 blocks a side.
+`ruins/WarDrumBlock(Entity)`: right-click starts five waves stored in its block entity (`ARENAS` in the structures table,
+`Builder.drum`). Next wave 3 s after the last mob dies; 30 s with no player within 32 blocks or Peaceful ends the fight and
+removes the mobs. Winning drops the arena loot table, awards `war_ruins/arena_champion`, then the drum rests 30 minutes.
+Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has no waves.
+
+## Traps, decor, rewards
+
+- Traps are `area_devices_table.py` entries with `"ruin": True` (`ruin_flame_vent`, `ruin_dart_slot`, `ruin_spike_plate`,
+  `ruin_gas_vent`): no recipe, no drop, spare mobs, work when a player is near. Placed with `Builder.trap`.
+- Decor and one trophy per ruin are `gen_decor` lines (`"found": True` = no recipe). The trophy is the guaranteed third part
+  of that ruin's `VAULTS` entry (the Proving Grounds': of its arena reward).
+- `ammo_cache` barrels: TaCZ rounds and simple attachments (no rockets or grenades). Loot items `tacz:ammo@9mm`.
+- Consumables: `frag_charge`, `flash_charge`, `rally_flask`, `field_dressing` (`gear_table.py`, craftable and looted).
+- Warforged: `warforged_plate` (loot only; listed in `check_progression.OWN_NATURAL_SOURCES`), armor set
+  (`armor_sets_table.py`) and `warforged_cleaver` (`Ruins.java`, `gen_ruins.py`).
+- Not tried in a game: finding the new ruins, the trap placement and the look of the layouts.

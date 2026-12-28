@@ -2267,5 +2267,260 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_grate.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_grate.json"
     ]
+  },
+  "scorched_brick": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/scorched_brick.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/scorched_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/scorched_brick.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/scorched_brick.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/scorched_brick.json"
+    ]
+  },
+  "scorched_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/scorched_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/scorched_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/scorched_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/scorched_brick_slab.json"
+    ]
+  },
+  "scorched_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/scorched_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/scorched_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/scorched_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/scorched_brick_stairs.json"
+    ]
+  },
+  "scorched_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/scorched_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/scorched_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/scorched_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/scorched_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/scorched_brick_wall.json"
+    ]
+  },
+  "rusted_plating": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/rusted_plating.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rusted_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rusted_plating.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rusted_plating.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rusted_plating.json"
+    ]
+  },
+  "rusted_plating_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rusted_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rusted_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rusted_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rusted_plating_slab.json"
+    ]
+  },
+  "rusted_plating_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rusted_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rusted_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rusted_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rusted_plating_stairs.json"
+    ]
+  },
+  "rusted_plating_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rusted_plating_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rusted_plating_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rusted_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rusted_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rusted_plating_wall.json"
+    ]
+  },
+  "sandbags": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sandbags.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sandbags.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sandbags.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sandbags.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sandbags.json"
+    ]
+  },
+  "sandbags_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sandbags_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sandbags_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sandbags_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sandbags_slab.json"
+    ]
+  },
+  "sandbags_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sandbags_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sandbags_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sandbags_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sandbags_stairs.json"
+    ]
+  },
+  "sandbags_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sandbags_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sandbags_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sandbags_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sandbags_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sandbags_wall.json"
+    ]
+  },
+  "war_crate": {
+    "shape": "cube",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/war_crate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/war_crate.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/war_crate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/war_crate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_crate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/war_crate.json"
+    ]
+  },
+  "spent_shells": {
+    "shape": "cylinders",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/spent_shells.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/spent_shells_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/spent_shells.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/spent_shells.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/spent_shells.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/spent_shells.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/spent_shells.json"
+    ]
+  },
+  "war_brazier": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/war_brazier.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/war_brazier.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/war_brazier.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/war_brazier.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_brazier.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/war_brazier.json"
+    ]
+  },
+  "ruin_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/ruin_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ruin_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ruin_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ruin_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ruin_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ruin_railing.json"
+    ]
+  },
+  "watchtower_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/watchtower_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/watchtower_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/watchtower_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/watchtower_trophy.json"
+    ]
+  },
+  "trench_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/trench_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/trench_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/trench_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/trench_trophy.json"
+    ]
+  },
+  "foundry_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/foundry_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_trophy.json"
+    ]
+  },
+  "proving_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/proving_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/proving_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/proving_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/proving_trophy.json"
+    ]
+  },
+  "citadel_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/citadel_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/citadel_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/citadel_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/citadel_trophy.json"
+    ]
   }
 }

@@ -26,6 +26,7 @@ Optional:
   name      shown name (default: the id in words)
   mechanism of the Compressed recipe (default "thermal_mechanism")
   map       MapColor constant (default METAL)
+  ruin      True: a trap of the ruins: no craft, drops nothing when broken, no Compressed
   ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
@@ -44,4 +45,17 @@ DEVICES = [
      "info": "A water cannon on a post: puts out fires and drives back anything in its way.",
      "craft": (["PNP", "PMP", " S "], {"P": "#createevenmorerecipes:gated/plates/steel", "N": "create:nozzle", "S": "create:fluid_pipe",
                                        "M": "createevenmorerecipes:thermal_mechanism"})},
+    # War Ruins chat 3: live traps of the ruins. They spare mobs, and breaking one destroys it.
+    {"id": "ruin_flame_vent", "area": ("beam", 5, 1), "does": [("burn", 4), ("damage", 2)], "when": "near", "spares": "mobs", "every": 30,
+     "particle": "minecraft:flame", "look": ("cast_iron", (220, 110, 40)), "ruin": True, "ponder": False,
+     "info": "An old flame vent that still burns whoever steps in front of it."},
+    {"id": "ruin_dart_slot", "area": ("beam", 8, 1), "does": [("damage", 3), ("effect", "minecraft:poison", 4, 1)], "when": "near",
+     "spares": "mobs", "every": 40, "particle": "minecraft:crit", "look": ("bronze", (90, 130, 70)), "ruin": True, "ponder": False,
+     "info": "A slot in the wall that spits poisoned darts down a passage."},
+    {"id": "ruin_spike_plate", "area": ("around", 1), "does": [("damage", 4), ("effect", "minecraft:slowness", 2, 3)], "when": "near",
+     "spares": "mobs", "every": 30, "particle": "minecraft:crit", "look": ("steel", (170, 60, 50)), "ruin": True, "ponder": False,
+     "info": "Rusted spikes that spring up at whoever comes close."},
+    {"id": "ruin_gas_vent", "area": ("around", 3), "does": [("effect", "minecraft:poison", 4, 1), ("effect", "minecraft:nausea", 6, 1)],
+     "when": "near", "spares": "mobs", "every": 80, "particle": "minecraft:sneeze", "look": ("cast_iron", (140, 170, 60)),
+     "ruin": True, "ponder": False, "info": "A leaking canister of old war gas."},
 ]

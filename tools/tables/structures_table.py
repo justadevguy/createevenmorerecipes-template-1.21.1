@@ -1,9 +1,11 @@
 """
 Ruins: structures with trial spawners, vaults, chests and field maps. Run tools/tables/gen_structures.py after editing.
 
-LOADOUTS[name] = spawner config. "normal" / "ominous": [(mob, weight)] (a bare id is vanilla, a mob of ours is its id in MODS).
+LOADOUTS[name] = spawner config ("reward": which REWARDS, default "ruin"; "per_player": extra mobs per player, default 2). "normal" / "ominous": [(mob, weight)] (a bare id is vanilla, a mob of ours is its id in MODS).
   "total", "at_once": mobs per wave and at a time (ominous: "ominous_total", "ominous_at_once", default +50%).
-CHESTS[name] = (rolls, [(item, min, max, weight)]) a chest or barrel table. VAULTS[name]: same, a war chest (opened with KEY).
+CHESTS[name] = (rolls, [(item, min, max, weight)]) a chest or barrel table. VAULTS[name]: same, a war chest (opened with KEY),
+  with an optional third part: an item it always gives (the ruin's trophy). TaCZ: "tacz:ammo@9mm", "tacz:attachment@sight_uh1".
+ARENAS[name] = {"waves": [[(mob, count)], ...], "reward": as VAULTS} what a war drum (Builder.drum) fights and pays.
 REWARDS[name] = {"normal": (items, key chance), "ominous": (items, key chance)} what a beaten spawner throws out.
 STRUCTURES: one dict per ruin:
   id, name, about (the advancement line), icon
@@ -15,7 +17,8 @@ STRUCTURES: one dict per ruin:
            so say "air" where the inside has to be empty.
 
 Builder: put(x,y,z,block) fill((x1,y1,z1),(x2,y2,z2),block) walls(a,b,block) (four sides only) column(x,z,y1,y2,block)
-ladder(x,z,y1,y2,facing) spawner(x,y,z,loadout) chest(x,y,z,facing,table) barrel(x,y,z,table) vault(x,y,z,facing,table).
+ladder(x,z,y1,y2,facing) spawner(x,y,z,loadout) chest(x,y,z,facing,table) barrel(x,y,z,table) vault(x,y,z,facing,table)
+drum(x,y,z,arena) trap(x,y,z,kind,facing) (a ruin trap of area_devices_table.py; "up" if left out).
 A block is "stone" or "stone|mossy_cobblestone" (a fixed pseudo-random mix, ruined look) with "[axis=y,lit=true]" states.
 """
 
@@ -38,32 +41,77 @@ LOADOUTS = {
                       "ominous": [("sapper", 2), ("squall_trooper", 1), ("field_artificer", 1), ("breeze", 2)], "total": 8, "at_once": 3},
     "foundry_vault": {"normal": [("bulwark", 2), ("squall_trooper", 1), ("field_artificer", 1), ("vindicator", 3)],
                       "ominous": [("bulwark", 2), ("squall_trooper", 2), ("field_artificer", 2), ("sapper", 2)], "total": 8, "at_once": 3},
+    "proving_gate": {"normal": [("pillager", 4), ("vindicator", 2), ("sapper", 1)],
+                     "ominous": [("vindicator", 2), ("sapper", 2), ("bulwark", 2)], "total": 6, "at_once": 2},
+    "citadel_yard": {"normal": [("pillager", 4), ("vindicator", 2), ("sapper", 2), ("zombie", 1)],
+                     "ominous": [("bulwark", 2), ("sapper", 2), ("vindicator", 3), ("field_artificer", 1)], "total": 10, "at_once": 3},
+    "citadel_barracks": {"normal": [("vindicator", 3), ("husk", 2), ("bulwark", 2), ("mire_stalker", 2)],
+                         "ominous": [("bulwark", 3), ("mire_stalker", 2), ("field_artificer", 1), ("vindicator", 2)],
+                         "total": 8, "at_once": 3},
+    "citadel_armory": {"normal": [("sapper", 3), ("pillager", 3), ("breeze", 1), ("bogged", 2)],
+                       "ominous": [("sapper", 2), ("squall_trooper", 1), ("mire_stalker", 2), ("breeze", 2)], "total": 8, "at_once": 3},
+    "citadel_hall": {"normal": [("bulwark", 2), ("field_artificer", 1), ("squall_trooper", 1), ("vindicator", 2)],
+                     "ominous": [("bulwark", 3), ("field_artificer", 2), ("squall_trooper", 2)], "total": 8, "at_once": 3},
+    "citadel_marshal": {"normal": [("iron_marshal", 1)], "ominous": [("iron_marshal", 1)], "total": 1, "at_once": 1,
+                        "ominous_total": 1, "ominous_at_once": 1, "per_player": 0, "reward": "marshal"},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
+PLATE = "createevenmorerecipes:warforged_plate"
+TROPHY = "createevenmorerecipes:%s_trophy"
+_FRAG, _FLASH, _RALLY, _DRESS = ("createevenmorerecipes:" + n for n in ("frag_charge", "flash_charge", "rally_flask", "field_dressing"))
+_ATTACHMENTS = ["sight_uh1", "sight_rmr_dot", "grip_vertical_military", "laser_compact", "extended_mag_1", "muzzle_brake_pioneer",
+                "scope_retro_2x", "muzzle_silencer_ursus", "stock_tactical_ar"]
 # Supplies only: no ore, no metal, nothing that skips a gate.
 CHESTS = {
     "camp": (5, [("bread", 2, 5, 8), ("arrow", 4, 12, 8), ("gunpowder", 1, 4, 5), ("leather", 2, 4, 4), ("emerald", 1, 3, 3),
-                 ("torch", 4, 8, 4), ("cooked_porkchop", 1, 3, 4), (MAP, 1, 1, 2)]),
+                 ("torch", 4, 8, 4), ("cooked_porkchop", 1, 3, 4), (_DRESS, 1, 2, 3), (MAP, 1, 1, 2)]),
     "trench": (6, [("arrow", 6, 16, 8), ("gunpowder", 2, 6, 6), ("cooked_beef", 2, 4, 5), ("bone", 2, 5, 4), ("spyglass", 1, 1, 1),
-                   ("emerald", 2, 4, 3), ("tnt", 1, 2, 2), ("name_tag", 1, 1, 1), (MAP, 1, 1, 2)]),
+                   ("emerald", 2, 4, 3), ("tnt", 1, 2, 2), ("name_tag", 1, 1, 1), (_FRAG, 1, 3, 3), (_DRESS, 1, 2, 3), (MAP, 1, 1, 2)]),
     "foundry": (6, [("coal", 4, 12, 6), ("gunpowder", 2, 6, 5), ("blaze_powder", 1, 3, 3), ("magma_cream", 1, 3, 3),
                     ("golden_carrot", 2, 4, 3), ("emerald", 2, 6, 4), ("experience_bottle", 2, 5, 3), ("saddle", 1, 1, 1),
-                    (MAP, 1, 1, 2)]),
+                    (_FLASH, 1, 2, 3), (PLATE, 1, 1, 1), (MAP, 1, 1, 2)]),
+    "proving": (5, [("bread", 2, 5, 6), ("cooked_beef", 2, 5, 5), ("arrow", 8, 20, 6), ("emerald", 2, 5, 4), (_FRAG, 1, 3, 4),
+                    (_FLASH, 1, 2, 4), (_DRESS, 1, 3, 4), (_RALLY, 1, 1, 2), (MAP, 1, 1, 2)]),
+    "citadel": (6, [("cooked_porkchop", 2, 6, 5), ("arrow", 8, 24, 6), ("emerald", 3, 8, 5), ("golden_carrot", 2, 5, 4),
+                    ("experience_bottle", 3, 6, 3), (_DRESS, 1, 3, 4), (_RALLY, 1, 2, 3), (PLATE, 1, 2, 3), (MAP, 1, 1, 1)]),
+    # TaCZ rounds and simple attachments (no rockets or grenades), in the supply caches of every ruin
+    "ammo_cache": (5, [("tacz:ammo@9mm", 12, 30, 8), ("tacz:ammo@45acp", 10, 24, 6), ("tacz:ammo@556x45", 12, 30, 7),
+                       ("tacz:ammo@762x39", 12, 30, 6), ("tacz:ammo@12g", 6, 16, 5), ("tacz:ammo@308", 6, 12, 3),
+                       ("gunpowder", 2, 6, 4), (_FRAG, 1, 2, 2)] + [("tacz:attachment@" + a, 1, 1, 1) for a in _ATTACHMENTS]),
 }
 VAULTS = {
     "camp": (4, [("emerald", 4, 10, 6), ("experience_bottle", 3, 8, 5), ("golden_carrot", 3, 6, 4), ("name_tag", 1, 1, 2),
-                 ("book+enchant", 1, 1, 4), ("wind_charge", 4, 8, 3), ("music_disc_otherside", 1, 1, 1)]),
+                 ("book+enchant", 1, 1, 4), ("wind_charge", 4, 8, 3), (PLATE, 1, 2, 4), (_RALLY, 1, 2, 2),
+                 ("music_disc_otherside", 1, 1, 1)], TROPHY % "watchtower"),
     "trench": (5, [("emerald", 6, 14, 6), ("experience_bottle", 4, 10, 5), ("golden_apple", 1, 2, 3), ("ender_pearl", 2, 4, 3),
-                   ("book+enchant", 1, 1, 6), ("tnt", 2, 5, 3), ("spyglass", 1, 1, 1), ("music_disc_pigstep", 1, 1, 1)]),
+                   ("book+enchant", 1, 1, 6), ("tnt", 2, 5, 3), (PLATE, 2, 3, 5), ("tacz:attachment@sight_uh1", 1, 1, 2),
+                   ("spyglass", 1, 1, 1), ("music_disc_pigstep", 1, 1, 1)], TROPHY % "trench"),
     "foundry": (6, [("emerald", 8, 18, 6), ("experience_bottle", 6, 14, 5), ("golden_apple", 1, 3, 4), ("ender_pearl", 2, 5, 3),
-                    ("book+enchant", 1, 2, 7), ("totem_of_undying", 1, 1, 1), ("saddle", 1, 1, 1), ("heart_of_the_sea", 1, 1, 1)]),
+                    ("book+enchant", 1, 2, 7), (PLATE, 2, 4, 6), ("totem_of_undying", 1, 1, 1), ("saddle", 1, 1, 1),
+                    ("heart_of_the_sea", 1, 1, 1)], TROPHY % "foundry"),
+    "citadel": (7, [("emerald", 10, 22, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 2, 4, 4), ("book+enchant", 1, 2, 7),
+                    (PLATE, 3, 6, 8), ("diamond", 1, 3, 2), ("totem_of_undying", 1, 1, 2), ("enchanted_golden_apple", 1, 1, 1),
+                    (_RALLY, 2, 3, 3)], TROPHY % "citadel"),
 }
+ARENAS = {"proving": {
+    "waves": [
+        [("pillager", 3), ("zombie", 2)],
+        [("vindicator", 2), ("sapper", 2), ("skeleton", 2)],
+        [("bulwark", 2), ("mire_stalker", 2), ("pillager", 2)],
+        [("squall_trooper", 1), ("breeze", 1), ("field_artificer", 1), ("vindicator", 3)],
+        [("bulwark", 2), ("sapper", 2), ("field_artificer", 2), ("vindicator", 2), ("squall_trooper", 1)],
+    ],
+    "reward": (8, [("emerald", 6, 14, 6), ("experience_bottle", 6, 12, 5), ("golden_apple", 1, 2, 4), ("book+enchant", 1, 1, 5),
+                   (PLATE, 2, 4, 8), ("tacz:ammo@556x45", 20, 40, 4), (_RALLY, 1, 2, 3), (_DRESS, 2, 4, 3)], TROPHY % "proving"),
+}}
 _SUPPLIES = [("bread", 2, 4, 5), ("arrow", 4, 10, 5), ("cooked_beef", 1, 3, 4), ("gunpowder", 1, 3, 3), ("emerald", 1, 3, 3),
-             ("experience_bottle", 1, 2, 2)]
+             ("experience_bottle", 1, 2, 2), (_DRESS, 1, 1, 2), (_FRAG, 1, 2, 2)]
 _OMINOUS = [("golden_carrot", 3, 6, 4), ("emerald", 3, 8, 5), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 1, 2),
-            ("ender_pearl", 1, 2, 2)]
-REWARDS = {"ruin": {"normal": (_SUPPLIES, 0.4), "ominous": (_OMINOUS, 1.0)}}
+            ("ender_pearl", 1, 2, 2), (PLATE, 1, 1, 2)]
+_MARSHAL = [("emerald", 8, 16, 4), ("golden_apple", 1, 2, 3), (PLATE, 2, 4, 6), (_RALLY, 1, 2, 2), ("experience_bottle", 8, 14, 3)]
+REWARDS = {"ruin": {"normal": (_SUPPLIES, 0.4), "ominous": (_OMINOUS, 1.0)},
+           "marshal": {"normal": (_MARSHAL, 1.0), "ominous": (_MARSHAL, 1.0)}}
 
 
 # ---- layouts ----------------------------------------------------------------------------------------------------------
@@ -116,6 +164,10 @@ def watchtower(b):
     b.put(cx, 1, cz + 3, "campfire[lit=true]")
     for dx, dz in ((-2, 2), (2, 4), (-2, 5)):
         b.put(cx + dx, 1, cz + dz, "spruce_log[axis=x]|hay_block[axis=y]")
+    b.barrel(tx + 2, 1, tz + 1, "ammo_cache")
+    for x, z in ((cx - 4, cz + 4), (cx - 3, cz + 4), (cx + 6, cz + 1)):
+        b.put(x, 1, z, "createevenmorerecipes:war_crate|createevenmorerecipes:sandbags")
+    b.put(cx + 4, 1, cz + 6, "createevenmorerecipes:war_brazier")
     b.spawner(cx, 1, cz + 6, "camp_yard")
     b.spawner(cx + 1, 10, tz + 3, "camp_lookout")
 
@@ -131,7 +183,7 @@ def bunker(b):
     b.fill((1, 1, 2), (W - 2, 1, 2), "mud_bricks")
     for x in range(1, W - 1, 3):
         b.column(x, 1, 1, top, "stripped_spruce_log[axis=y]")
-    b.fill((0, top + 1, 1), (W - 1, top + 1, 1), "mud_bricks|mud_brick_slab[type=bottom]|air")  # sandbags
+    b.fill((0, top + 1, 1), (W - 1, top + 1, 1), "createevenmorerecipes:sandbags|createevenmorerecipes:sandbags_slab[type=bottom]|air")
     b.fill((0, top + 1, 2), (W - 1, 9, 6), "air")
     for step in range(5):  # down from the surface at the west end
         x = 1 + step
@@ -160,6 +212,11 @@ def bunker(b):
     b.vault(W - 6, 1, D - 2, "north", "trench")
     b.put(W - 8, 1, D - 2, "lectern[facing=north]")
     b.put(W - 4, 1, 8, "cartography_table")
+    b.barrel(W - 9, 1, D - 2, "ammo_cache")
+    b.put(3, 1, D - 2, "createevenmorerecipes:war_crate")
+    b.put(W - 3, 1, 9, "createevenmorerecipes:spent_shells")
+    b.trap(2, 1, 12, "ruin_dart_slot", "east")
+    b.trap(W // 2 - 6, 0, 4, "ruin_spike_plate")
     b.spawner(W // 2, 1, 4, "trench_line")
     b.spawner(11, 1, 11, "trench_bunker")
     b.spawner(W - 7, 1, 10, "trench_line")
@@ -210,10 +267,143 @@ def foundry(b):
     b.chest(cx, 3, 1, "south", "foundry")
     b.chest(2, 2, D - 2, "north", "foundry")
     b.barrel(W - 3, 2, D - 2, "foundry")
+    b.barrel(2, 2, 2, "ammo_cache")
+    b.trap(0, 2, 9, "ruin_flame_vent", "east")
+    b.trap(W - 1, 2, 23, "ruin_flame_vent", "west")
+    b.trap(cx, 1, D // 2, "ruin_gas_vent")
+    for x, z in ((3, 5), (W - 4, D - 6)):
+        b.put(x, 2, z, "createevenmorerecipes:rusted_plating")
     b.spawner(cx, 2, D - 6, "foundry_floor")
     b.spawner(4, 2, 17, "foundry_forge")
     b.spawner(W - 5, 2, 17, "foundry_forge")
     b.spawner(cx, 2, 8, "foundry_vault")
+
+
+def proving(b):
+    W, H, D = b.size
+    cx, cz = W // 2, D // 2
+    for x in range(W):
+        for z in range(D):
+            d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
+            if d > cx + 0.3:
+                continue
+            gate = abs(x - cx) <= 2
+            b.put(x, 0, z, "coarse_dirt|coarse_dirt|sand|gravel" if d <= 12 else "createevenmorerecipes:scorched_brick|cobblestone")
+            b.column(x, z, 1, H - 1, "air")
+            if gate:
+                continue
+            if 12 < d <= 13:  # the arena wall
+                b.column(x, z, 1, 4, "createevenmorerecipes:scorched_brick|createevenmorerecipes:scorched_brick|mossy_stone_bricks")
+                b.put(x, 5, z, "createevenmorerecipes:sandbags|createevenmorerecipes:sandbags_slab[type=bottom]")
+            elif 13 < d <= 14:  # stands, stepping down outward
+                b.column(x, z, 1, 3, "cobblestone|mossy_cobblestone")
+            elif d > 14:
+                b.column(x, z, 1, 1 + int(b.chance(x, 3, z) * 2), "cobblestone|mossy_cobblestone")
+    for dx, dz in ((0, -12), (9, -9), (-9, -9), (12, 0), (-12, 0), (9, 9), (-9, 9)):
+        b.column(cx + dx, cz + dz, 1, 5, "createevenmorerecipes:scorched_brick")
+        b.put(cx + dx, 6, cz + dz, "createevenmorerecipes:war_brazier")
+    for x in (cx - 3, cx + 3):  # gate posts
+        for z in (cz - 12, cz + 12):
+            b.column(x, z, 1, 6, "createevenmorerecipes:rusted_plating")
+    b.fill((cx - 2, 0, cz - 2), (cx + 2, 0, cz + 2), "createevenmorerecipes:rusted_plating")
+    b.drum(cx, 1, cz, "proving")
+    b.vault(cx, 1, cz - 14, "south", "camp")
+    b.chest(cx - 2, 1, cz - 14, "south", "proving")
+    b.barrel(cx + 2, 1, cz - 14, "ammo_cache")
+    b.put(cx - 4, 1, cz + 14, "createevenmorerecipes:war_crate")
+    b.barrel(cx - 3, 1, cz + 14, "ammo_cache")
+    b.trap(cx - 3, 2, cz + 11, "ruin_flame_vent", "east")
+    b.spawner(cx, 1, cz + 14, "proving_gate")
+
+
+def citadel(b):
+    W, H, D = b.size
+    cx = W // 2
+    brick = "createevenmorerecipes:scorched_brick|stone_bricks|stone_bricks|cracked_stone_bricks|mossy_stone_bricks"
+    wing = "stone_bricks|stone_bricks|mossy_stone_bricks|cracked_stone_bricks"
+    floor = "cobblestone|cobblestone|mossy_cobblestone|coarse_dirt|gravel"
+    b.fill((0, 0, 0), (W - 1, 0, D - 1), floor)
+    b.fill((1, 1, 1), (W - 2, H - 1, D - 2), "air")
+    # curtain wall with a walk on top, merlons, and a south gate
+    for inset in (1, 2):
+        b.walls((inset, 1, inset), (W - 1 - inset, 6, D - 1 - inset), brick)
+    for x in range(1, W - 1, 2):
+        b.put(x, 7, 1, brick)
+        b.put(x, 7, D - 2, brick)
+    for z in range(1, D - 1, 2):
+        b.put(1, 7, z, brick)
+        b.put(W - 2, 7, z, brick)
+    b.fill((cx - 2, 1, D - 3), (cx + 2, 4, D - 2), "air")
+    for x in (cx - 4, cx + 3):
+        b.fill((x, 1, D - 4), (x + 1, 10, D - 1), "createevenmorerecipes:rusted_plating")
+        b.put(x + (1 if x < cx else 0), 11, D - 2, "createevenmorerecipes:war_brazier")
+    # corner towers
+    for tx in (0, W - 7):
+        for tz in (0, D - 7):
+            b.walls((tx, 1, tz), (tx + 6, 12, tz + 6), brick)
+            b.fill((tx + 1, 1, tz + 1), (tx + 5, 11, tz + 5), "air")
+            b.fill((tx, 12, tz), (tx + 6, 12, tz + 6), "createevenmorerecipes:scorched_brick")
+            for x, z in ((tx, tz), (tx + 6, tz), (tx, tz + 6), (tx + 6, tz + 6)):
+                b.put(x, 13, z, "createevenmorerecipes:war_brazier")
+            door_x = tx + 6 if tx == 0 else tx
+            b.fill((door_x, 1, tz + 3), (door_x, 3, tz + 3), "air")
+    b.barrel(2, 1, 2, "ammo_cache")
+    b.chest(W - 3, 1, 3, "west", "citadel")
+    b.barrel(2, 1, D - 3, "ammo_cache")
+    b.barrel(W - 3, 1, D - 3, "proving")
+    # the barracks (west) and the armory (east)
+    for x0, door, inner in ((4, 15, 14), (31, 31, 32)):
+        b.walls((x0, 1, 23), (x0 + 11, 5, 38), wing)
+        b.fill((x0, 6, 23), (x0 + 11, 6, 38), "dark_oak_slab[type=bottom]|createevenmorerecipes:rusted_plating_slab[type=bottom]")
+        b.fill((door, 1, 29), (door, 3, 31), "air")
+        b.put(x0 + 5, 5, 30, "soul_lantern[hanging=true]")
+    for z in (25, 28, 33, 36):  # bunks
+        b.put(5, 1, z, "brown_wool")
+        b.put(6, 1, z, "white_wool|brown_wool")
+    b.chest(8, 1, 37, "north", "citadel")
+    b.chest(10, 1, 24, "south", "citadel")
+    b.spawner(9, 1, 30, "citadel_barracks")
+    for z in (25, 27, 34, 36):
+        b.put(41, 1, z, "createevenmorerecipes:war_crate")
+        b.put(41, 2, z, "createevenmorerecipes:spent_shells|air")
+    b.barrel(33, 1, 24, "ammo_cache")
+    b.barrel(33, 1, 37, "ammo_cache")
+    b.vault(40, 1, 31, "west", "trench")
+    b.trap(31, 2, 34, "ruin_dart_slot", "east")
+    b.spawner(37, 1, 30, "citadel_armory")
+    # the yard
+    for x, z in ((19, 36), (27, 36), (19, 26), (27, 26)):
+        b.column(x, z, 1, 3, "createevenmorerecipes:rusted_plating_wall[up=true]")
+        b.put(x, 4, z, "createevenmorerecipes:war_brazier")
+    for x in range(cx - 6, cx + 7, 4):
+        b.put(x, 1, 33, "createevenmorerecipes:sandbags")
+        b.put(x + 1, 1, 33, "createevenmorerecipes:sandbags")
+    b.trap(cx - 1, 0, 40, "ruin_spike_plate")
+    b.trap(cx + 1, 0, 40, "ruin_spike_plate")
+    b.spawner(cx, 1, 30, "citadel_yard")
+    # the keep: an antechamber with traps, then the hall where the Marshal waits
+    b.walls((9, 1, 4), (W - 10, 9, 20), brick)
+    b.fill((9, 10, 4), (W - 10, 10, 20), "createevenmorerecipes:scorched_brick")
+    b.fill((10, 0, 5), (W - 11, 0, 19), "polished_deepslate|deepslate_tiles")
+    b.fill((cx - 1, 1, 20), (cx + 1, 4, 20), "air")
+    b.walls((10, 1, 14), (W - 11, 9, 14), brick)
+    b.fill((cx - 1, 1, 14), (cx + 1, 4, 14), "air")
+    b.trap(9, 2, 17, "ruin_flame_vent", "east")
+    b.trap(W - 10, 2, 17, "ruin_flame_vent", "west")
+    b.trap(cx, 0, 17, "ruin_gas_vent")
+    for x in (13, W - 14):
+        for z in (7, 11):
+            b.column(x, z, 1, 9, "polished_basalt[axis=y]")
+            b.put(x + (1 if x < cx else -1), 6, z, "soul_lantern[hanging=false]")
+            b.put(x + (1 if x < cx else -1), 5, z, "createevenmorerecipes:rusted_plating")
+    b.fill((cx - 4, 0, 5), (cx + 4, 0, 6), "createevenmorerecipes:rusted_plating")
+    b.put(cx, 1, 5, "createevenmorerecipes:war_brazier")
+    b.vault(cx - 3, 1, 5, "south", "citadel")
+    b.vault(cx + 3, 1, 5, "south", "citadel")
+    b.chest(11, 1, 5, "south", "citadel")
+    b.barrel(W - 12, 1, 5, "ammo_cache")
+    b.spawner(cx, 1, 9, "citadel_marshal")
+    b.spawner(cx - 7, 1, 17, "citadel_hall")
 
 
 _SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
@@ -229,4 +419,10 @@ STRUCTURES = [
     {"id": "ruined_foundry", "name": "Ruined Foundry", "about": "Find the foundry under the ground", "icon": "blackstone",
      "where": "underground", "heights": (-36, -8), "size": (27, 12, 31), "spacing": 44, "separation": 18, "salt": 339845027,
      "biomes": ["#minecraft:is_overworld"], "build": foundry},
+    {"id": "proving_grounds", "name": "Proving Grounds", "about": "Find the arena where soldiers were tested", "icon": "goat_horn",
+     "where": "surface", "depth": 1, "size": (31, 12, 31), "spacing": 48, "separation": 20, "salt": 902714553,
+     "biomes": _SURFACE, "build": proving},
+    {"id": "siege_citadel", "name": "Siege Citadel", "about": "Find the citadel the Iron Marshal holds", "icon": "crossbow",
+     "where": "surface", "depth": 1, "size": (47, 16, 47), "spacing": 64, "separation": 28, "salt": 447120938,
+     "biomes": _SURFACE, "build": citadel},
 ]
