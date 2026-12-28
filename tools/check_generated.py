@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reruns every generator (tools/**/gen_*.py) in a throwaway copy of the repo and fails on any difference.
 
-Usage (repo root, standard library only):  python3 tools/check_generated.py [--script <substr>] [--jobs N] [--keep] [--only s] [--no-warn]
+Usage (repo root, standard library only):  python3 tools/check_generated.py [--script <substr>] [--shard I/N] [--jobs N] [--keep] [--only s] [--no-warn]
 
 guide/generated-files.md promises that a generator run leaves `git status` clean. This checks it for each generator on its
 own, without touching your working tree: it copies tools/, guide/, gradle.properties and src/main/{resources,java} (one APFS
@@ -26,7 +26,8 @@ Errors:
   gen-fail    a generator exits non-zero (its own rule checks, such as the yield cap and the gates, exit 1 on a violation)
   gen-new     a generator creates a file that is not in the working tree (run it and commit, or the file is stale output)
 
---script limits the run to generators whose path contains the substring; --jobs 1 runs one at a time; --keep leaves the copy
+--script limits the run to generators whose path contains the substring; --shard I/N runs every N-th generator, starting at the
+I-th, so that N runs with I = 1..N cover each one exactly once (CI runs the halves on two runners); --jobs 1 runs one at a time; --keep leaves the copy
 (path printed). Every run also saves which files each generator writes to build/generated_files.json: tools/which_gen.py answers
 from it. CHECK_GENERATED_TIMING=1 prints where the time goes and which generators were rerun.
 """
@@ -289,6 +290,14 @@ def check(plan, jobs, seconds, keep=False, timing=False):
                 drop_copy(c)
 
 
+def shard_of(plan, spec):
+    """Part I of N ("I/N") of `plan`: every N-th script from the I-th. A bad spec raises, so that no run silently checks nothing."""
+    m = re.fullmatch(r"(\d+)/(\d+)", spec)
+    if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
+        raise SystemExit("--shard wants I/N with 1 <= I <= N, not %r" % spec)
+    return plan[int(m.group(1)) - 1::int(m.group(2))]
+
+
 def missing_setup():
     """[(what, command that makes it)] of the files outside the repo's tracked tree that generators read and this machine lacks."""
     caches = Path.home() / ".gradle/caches"
@@ -326,6 +335,8 @@ def run(ctx):
         if s not in scripts:
             ctx.error("gen-fail", "tools/generators.json names %s, which does not exist" % s)
     plan = [s for s in scripts if s not in manifest.get("skip", {}) and (not only_script or only_script in s)]
+    if "--shard" in argv:
+        plan = shard_of(plan, argv[argv.index("--shard") + 1])
     try:
         seconds = json.loads(SECONDS.read_text())
     except (OSError, ValueError):
