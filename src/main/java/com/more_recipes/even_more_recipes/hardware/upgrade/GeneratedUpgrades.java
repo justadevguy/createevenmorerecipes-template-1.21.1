@@ -28,6 +28,8 @@ public final class GeneratedUpgrades {
         upgrade("balanced_flywheel_kit", MachineUpgradeItem.Kind.FLYWHEEL, 1f, 0.9f, 0, false, 1f, 0f, 1f);
         upgrade("balanced_spindle_kit", MachineUpgradeItem.Kind.MOTOR, 2.0f, 1.0f, 0, false, 1f, 0f, 1f);
         upgrade("calibrated_gearset", MachineUpgradeItem.Kind.GEARSET, 2.6f, 0.95f, 0, false, 1f, 0f, 1f);
+        upgrade("dread_gearset", MachineUpgradeItem.Kind.GEARSET, 2.2f, 0.75f, 0, false, 1f, 0f, 1f);
+        upgrade("dread_lens", MachineUpgradeItem.Kind.LENS, 1f, 1f, 0, false, 1f, 0f, 1.25f);
         // </table>
     }
 

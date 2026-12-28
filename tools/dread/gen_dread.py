@@ -66,6 +66,12 @@ g.flat_item("bottle_of_dread", "%s:item/bottle_of_dread" % M)
 g.save_texture("mob_effect/dread_omen", g.recolour(g.minecraft_texture("mob_effect/trial_omen"), PURPLE))
 
 
+g.save_texture("item/dread_chart", g.recolour(g.minecraft_texture("item/map"), PURPLE))
+g.flat_item("dread_chart", "%s:item/dread_chart" % M)
+g.save_texture("entity/dread_guardian", g.recolour(g.minecraft_texture("entity/skeleton/wither_skeleton"), PURPLE))
+g.write_json(g.ASSETS / "models/item/dread_guardian_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+g.shapeless("crafting/dread_chart", ["minecraft:ominous_trial_key", "minecraft:map"], "dread_chart")
+
 # ---- Loot ------------------------------------------------------------------------------------------------------------
 def item(name, weight=1, count=None, functions=()):
     entry = {"type": "minecraft:item", "name": name if ":" in name else "%s:%s" % (M, name), "weight": weight}
@@ -90,14 +96,29 @@ def enchanted(levels):
 
 table("spawner_reward", "minecraft:chest", (1, [
     item("dread_key", 4), item("minecraft:emerald", 3, (3, 8)), item("minecraft:golden_carrot", 3, (2, 5)),
-    item("minecraft:diamond", 2, (1, 2)), item("minecraft:ominous_bottle", 1)]))
+    item("minecraft:diamond", 2, (1, 2)), item("minecraft:ominous_bottle", 1), item("dread_chart", 1)]))
 
 table("vault", "minecraft:vault", ({"type": "minecraft:uniform", "min": 3, "max": 5}, [
     item("minecraft:diamond", 4, (2, 4)), item("minecraft:emerald_block", 3, (1, 3)), item("minecraft:golden_apple", 3, (1, 3)),
     item("minecraft:book", 3, functions=[enchanted(30)]), item("minecraft:diamond_sword", 1, functions=[enchanted(30)]),
     item("minecraft:diamond_pickaxe", 1, functions=[enchanted(30)]), item("minecraft:diamond_chestplate", 1, functions=[enchanted(30)]),
     item("minecraft:enchanted_golden_apple", 1), item("minecraft:heavy_core", 1)]),
-    (1, [item("minecraft:totem_of_undying", 1), {"type": "minecraft:empty", "weight": 4}]))
+    (1, [item("minecraft:totem_of_undying", 1), {"type": "minecraft:empty", "weight": 4}]),
+    # Machine parts and upgrades found only here (fittings_table.py, upgrades_table.py), and the trophies
+    (1, [item(part, 2) for part in ("dread_rotor", "dread_catalyst", "dread_gearset", "dread_lens")]
+     + [{"type": "minecraft:empty", "weight": 4}]),
+    (1, [item("champion_sigil", 2), item("sanctum_idol", 1), {"type": "minecraft:empty", "weight": 9}]))
+
+table("guardian", "minecraft:entity", (1, [item("guardian_skull")]), (1, [item("dread_key", count=(2, 3))]),
+      (2, [item(part) for part in ("dread_rotor", "dread_catalyst", "dread_gearset", "dread_lens")]))
+g.write_json(g.DATA / "loot_table/entities/dread_guardian.json",
+             json.loads((g.DATA / "loot_table/dread/guardian.json").read_text()))
+(g.DATA / "loot_table/dread/guardian.json").unlink()
+
+table("sanctum_chest", "minecraft:chest", ({"type": "minecraft:uniform", "min": 4, "max": 7}, [
+    item("minecraft:emerald", 4, (2, 6)), item("minecraft:golden_apple", 2, (1, 2)), item("minecraft:ominous_bottle", 2),
+    item("minecraft:ominous_trial_key", 1), item("minecraft:arrow", 3, (6, 16)), item("minecraft:golden_carrot", 3, (3, 7)),
+    item("minecraft:book", 2, functions=[enchanted(30)]), item("minecraft:amethyst_shard", 3, (2, 6))]))
 
 
 def potion(effect, ticks, amplifier=0):
@@ -147,6 +168,17 @@ text.update(g.info("dread_trial_spawner", "A trial spawner under the Dread Omen.
                    "and a guaranteed Dread Key."))
 text.update(g.info("dread_vault", "An ominous vault turns into a Dread Vault while a player holding a Dread Key is within 8 blocks. "
                    "Each player can open it once."))
+text.update({
+    "item.%s.dread_chart" % M: "Dread Chart",
+    "item.%s.dread_guardian_spawn_egg" % M: "Dread Guardian Spawn Egg",
+    "entity.%s.dread_guardian" % M: "Dread Guardian",
+    "%s.dread.chart.map" % M: "Sanctum Map",
+    "%s.dread.chart.none" % M: "No Dread Sanctum within reach",
+})
+text.update(g.info("dread_chart", "An Ominous Trial Key and an empty Map. Use it for a map to the nearest Dread Sanctum, a buried hall "
+                   "with four Dread spawners, two Dread vaults and the Dread Guardian."))
+text.update(g.info("guardian_skull", "Dropped by the Dread Guardian of a Dread Sanctum. It has 300 health, slams everyone within 6 blocks "
+                   "every 6 seconds and calls three skeletons at two thirds and one third of its health."))
 g.lang(text)
 
 # Like the vanilla spawner and vault, breaking one gives nothing

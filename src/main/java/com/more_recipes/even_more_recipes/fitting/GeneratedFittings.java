@@ -18,6 +18,8 @@ public final class GeneratedFittings {
     /** Registers everything; called once by {@link Fittings#register}. */
     static void init() {
         // <table>
+        fitting("dread_rotor", "rotor", 2048, 1.6f, 1f, false, "kinetic_sifter", "rotary_screen", "shaker_table", "drop_press");
+        fitting("dread_catalyst", "catalyst", 1024, 1f, 1.25f, false, "kinetic_sifter", "rotary_screen", "shaker_table");
         // </table>
     }
 

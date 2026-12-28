@@ -1,6 +1,6 @@
 {
  "vibration_motor": {
-  "hash": "d311c176b079",
+  "hash": "fee6896111d6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/vibration_motor.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/vibration_motor.json",
@@ -18,7 +18,7 @@
   ]
  },
  "stainless_kit": {
-  "hash": "eea628b6c284",
+  "hash": "8dcffa74748c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/stainless_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/stainless_kit.json",
@@ -36,7 +36,7 @@
   ]
  },
  "electrical_lens_kit": {
-  "hash": "3d1907345da2",
+  "hash": "7e90e3d1dd4e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/electrical_lens_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/electrical_lens_kit.json",
@@ -54,7 +54,7 @@
   ]
  },
  "weathering_seal_kit": {
-  "hash": "998ec1498207",
+  "hash": "ecf4f6dd45ad",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/weathering_seal_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/weathering_seal_kit.json",
@@ -72,7 +72,7 @@
   ]
  },
  "armour_flywheel_kit": {
-  "hash": "c8ec2325dce4",
+  "hash": "3d93578e38fc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/armour_flywheel_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/armour_flywheel_kit.json",
@@ -90,7 +90,7 @@
   ]
  },
  "white_iron_gear_kit": {
-  "hash": "b27a4f376719",
+  "hash": "bb20bf7b5cc7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/white_iron_gear_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/white_iron_gear_kit.json",
@@ -108,7 +108,7 @@
   ]
  },
  "silal_bearing_kit": {
-  "hash": "806fb4b2069c",
+  "hash": "3ef1daa18053",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/silal_bearing_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/silal_bearing_kit.json",
@@ -126,7 +126,7 @@
   ]
  },
  "precision_bearing_kit": {
-  "hash": "c2671b625084",
+  "hash": "0d6524612a6a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/precision_bearing_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/precision_bearing_kit.json",
@@ -144,7 +144,7 @@
   ]
  },
  "balanced_flywheel_kit": {
-  "hash": "268d96f996c7",
+  "hash": "982fa746926e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/balanced_flywheel_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/balanced_flywheel_kit.json",
@@ -162,7 +162,7 @@
   ]
  },
  "balanced_spindle_kit": {
-  "hash": "30da9369ad25",
+  "hash": "b65392244788",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/balanced_spindle_kit.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/balanced_spindle_kit.json",
@@ -180,7 +180,7 @@
   ]
  },
  "calibrated_gearset": {
-  "hash": "34f819b76c45",
+  "hash": "99daf1e2e1f6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/calibrated_gearset.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/calibrated_gearset.json",
@@ -195,6 +195,40 @@
    "item.createevenmorerecipes.calibrated_gearset.tooltip.condition2",
    "item.createevenmorerecipes.calibrated_gearset.tooltip.behaviour2",
    "createevenmorerecipes.info.item.calibrated_gearset"
+  ]
+ },
+ "dread_gearset": {
+  "hash": "04e410aa0c26",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_gearset.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_gearset.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_gearset",
+   "item.createevenmorerecipes.dread_gearset.tooltip.summary",
+   "item.createevenmorerecipes.dread_gearset.tooltip.condition1",
+   "item.createevenmorerecipes.dread_gearset.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_gearset.tooltip.condition2",
+   "item.createevenmorerecipes.dread_gearset.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_gearset"
+  ]
+ },
+ "dread_lens": {
+  "hash": "e5cd62f903d4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/dread_lens.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_lens.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_lens",
+   "item.createevenmorerecipes.dread_lens.tooltip.summary",
+   "item.createevenmorerecipes.dread_lens.tooltip.condition1",
+   "item.createevenmorerecipes.dread_lens.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_lens.tooltip.condition2",
+   "item.createevenmorerecipes.dread_lens.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_lens"
   ]
  }
 }

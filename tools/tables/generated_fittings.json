@@ -1,0 +1,38 @@
+{
+ "dread_rotor": {
+  "hash": "810377b4e88a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fittings/dread_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_rotor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.fitting.slot.rotor",
+   "item.createevenmorerecipes.dread_rotor",
+   "item.createevenmorerecipes.dread_rotor.tooltip.summary",
+   "item.createevenmorerecipes.dread_rotor.tooltip.condition1",
+   "item.createevenmorerecipes.dread_rotor.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_rotor.tooltip.condition2",
+   "item.createevenmorerecipes.dread_rotor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_rotor"
+  ]
+ },
+ "dread_catalyst": {
+  "hash": "cf411da6f029",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fittings/dread_catalyst.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_catalyst.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.fitting.slot.catalyst",
+   "item.createevenmorerecipes.dread_catalyst",
+   "item.createevenmorerecipes.dread_catalyst.tooltip.summary",
+   "item.createevenmorerecipes.dread_catalyst.tooltip.condition1",
+   "item.createevenmorerecipes.dread_catalyst.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_catalyst.tooltip.condition2",
+   "item.createevenmorerecipes.dread_catalyst.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_catalyst"
+  ]
+ }
+}

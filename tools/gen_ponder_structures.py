@@ -52,6 +52,10 @@ class Float(float):
     pass
 
 
+class Double(float):
+    pass
+
+
 def _name(s):
     b = s.encode("utf-8")
     return struct.pack(">H", len(b)) + b
@@ -64,6 +68,8 @@ def _tag_id(v):
         return 3
     if isinstance(v, bool):
         return 1
+    if isinstance(v, Double):
+        return 6
     if isinstance(v, (Float, float)):
         return 5
     if isinstance(v, str):
@@ -83,6 +89,8 @@ def _payload(v):
         return struct.pack(">i", int(v))
     if t == 5:
         return struct.pack(">f", float(v))
+    if t == 6:
+        return struct.pack(">d", float(v))
     if t == 8:
         return _name(v)
     if t == 9:

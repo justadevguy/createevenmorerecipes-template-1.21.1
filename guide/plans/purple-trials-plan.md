@@ -21,7 +21,7 @@ Agreed 2026-12-28. "Dread" is the purple difficulty.
 
 ## Features and chats
 1. Chat 1 DONE 2026-12-28 (Sonnet medium, core fight, 8): (1) Bottle of Dread + Dread Omen effect; (2) Dread Spawner: swaps in for a vanilla spawner, purple textures and particles; (3) bigger waves with better-geared mobs; (4) random modifiers (shielded, explosive, swift, vampiric, splitting); (5) mini-boss with boss bar; (6) Dread Key + Dread Vault; (7) purple hazards dropped during the fight; (8) advancements and JEI info pages.
-2. Chat 2 (Sonnet medium, structure and Create rewards, 7): (9) Dread Sanctum worldgen structure; (10) its decor block set; (11) a locator item; (12) final guardian boss in the Sanctum; (13) machine upgrades and wearing parts from the vault; (14) trophies and display plinths; (15) Ponder scenes.
+2. Chat 2 DONE 2026-12-28 (Sonnet medium, structure and Create rewards, 7): (9) Dread Sanctum worldgen structure; (10) its decor block set; (11) a locator item; (12) final guardian boss in the Sanctum; (13) machine upgrades and wearing parts from the vault; (14) trophies and display plinths; (15) Ponder scenes.
 3. Chat 3 (Sonnet medium, gear and TaCZ, 7): (16) Dreadite material and building blocks; (17) Dreadite tools; (18) Dreadite armor with set bonus; (19) two TaCZ guns; (20) special ammo; (21) attachments; (22) Dread Ward, a consumable that cancels one modifier.
 
 ## Build notes (VERIFY first in chat 1)
@@ -34,6 +34,11 @@ Agreed 2026-12-28. "Dread" is the purple difficulty.
 
 ## Built in chat 1
 `dread/` (see `guide/systems/purple-trials.md`): no mixins; Dread blocks are vanilla subclasses on the vanilla block entity types. Chat 2 structures can place `dread_trial_spawner` and `dread_vault` directly (no original data, so they stay purple); add rewards to `loot_table/dread/vault` in `tools/dread/gen_dread.py`.
+
+## Built in chat 2
+`tools/dread/gen_sanctum.py` (Sanctum template and worldgen), `DreadGuardian`, `DreadChartItem`; vault parts and upgrades are table
+lines without `craft` (loot only); trophies are `items_table.py` lines tagged `dread_trophies`. Chat 3 adds its gear to the vault
+table in `gen_dread.py`.
 
 ## Extras to fold in per chat
 Sable check, lang, guide page `guide/systems/purple-trials.md` (chat 1), smoke test with `-Pwith_sable=true` for any mixin.
