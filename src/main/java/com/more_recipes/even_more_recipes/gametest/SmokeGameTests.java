@@ -13,6 +13,16 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
+import net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -898,5 +908,84 @@ public class SmokeGameTests {
             });
         }
         p.finish(helper, targets.size());
+    }
+
+    // ---- structures ---------------------------------------------------------------------------------------------
+
+    /**
+     * Every structure template of ours (the ruins of structures_table.py and the Dread Sanctum) is placed: its trial
+     * spawners keep their mob lists (a config that fails to parse silently becomes empty), every mob exists, and every
+     * chest, spawner reward and vault names a loot table that exists.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
+    public static void everyRuinPlacesWithItsSpawnersAndLoot(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Problems p = new Problems("structures");
+        List<ResourceLocation> templates = level.getStructureManager().listTemplates()
+            .filter(id -> own(id) && id.getPath().contains("/")).sorted().toList();
+        BlockPos origin = helper.absolutePos(REL);
+        int checked = 0;
+        for (ResourceLocation id : templates) {
+            BlockPos at = new BlockPos(origin.getX() + 2000, 150, origin.getZ() + 2000 * ++checked);
+            p.attempt(id.toString(), () -> {
+                StructureTemplate template = level.getStructureManager().get(id).orElseThrow();
+                template.placeInWorld(level, at, at, new StructurePlaceSettings().setIgnoreEntities(true), level.random, 2);
+                Vec3i size = template.getSize();
+                int spawners = 0;
+                for (BlockPos pos : BlockPos.betweenClosed(at, at.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
+                    BlockEntity be = level.getBlockEntity(pos);
+                    if (be instanceof TrialSpawnerBlockEntity) {
+                        spawners++;
+                        CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
+                        for (String key : new String[] {"normal_config", "ominous_config"}) {
+                            // Vanilla leaves ominous_config out when it equals the normal one.
+                            if (key.equals("normal_config") || tag.contains(key)) {
+                                checkSpawnerConfig(p, level, id + " " + key, tag.getCompound(key));
+                            }
+                        }
+                    } else if (be instanceof RandomizableContainerBlockEntity chest && chest.getLootTable() != null) {
+                        checkLootTable(p, level, id.toString(), chest.getLootTable().location());
+                    } else if (be instanceof VaultBlockEntity) {
+                        CompoundTag config = be.saveWithoutMetadata(level.registryAccess()).getCompound("config");
+                        checkLootTable(p, level, id + " vault", ResourceLocation.parse(config.getString("loot_table")));
+                        String key = config.getCompound("key_item").getString("id");
+                        if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(key))) {
+                            p.add(id + " vault", "no key item " + key);
+                        }
+                    }
+                }
+                if (spawners == 0) {
+                    p.add(id.toString(), "no trial spawner");
+                }
+            });
+        }
+        if (templates.isEmpty()) {
+            p.add("structures", "no templates found");
+        }
+        p.finish(helper, checked);
+    }
+
+    private static void checkSpawnerConfig(Problems p, ServerLevel level, String what, CompoundTag config) {
+        ListTag potentials = config.getList("spawn_potentials", Tag.TAG_COMPOUND);
+        if (potentials.isEmpty()) {
+            p.add(what, "no spawn potentials (did the config fail to parse?)");
+        }
+        for (int i = 0; i < potentials.size(); i++) {
+            String mob = potentials.getCompound(i).getCompound("data").getCompound("entity").getString("id");
+            if (EntityType.byString(mob).isEmpty()) {
+                p.add(what, "no entity " + mob);
+            }
+        }
+        ListTag rewards = config.getList("loot_tables_to_eject", Tag.TAG_COMPOUND);
+        for (int i = 0; i < rewards.size(); i++) {
+            checkLootTable(p, level, what, ResourceLocation.parse(rewards.getCompound(i).getString("data")));
+        }
+    }
+
+    private static void checkLootTable(Problems p, ServerLevel level, String what, ResourceLocation table) {
+        ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, table);
+        if (level.getServer().reloadableRegistries().getLootTable(key) == LootTable.EMPTY) {
+            p.add(what, "no loot table " + table);
+        }
     }
 }

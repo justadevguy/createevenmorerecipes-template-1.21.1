@@ -37,6 +37,9 @@
     "createevenmorerecipes:find/create_whisk_0",
     "createevenmorerecipes:find/create_whisk_1",
     "createevenmorerecipes:find/create_brass_hand_0",
-    "createevenmorerecipes:find/create_brass_hand_1"
+    "createevenmorerecipes:find/create_brass_hand_1",
+    "createevenmorerecipes:ruin_map/pillager_outpost",
+    "createevenmorerecipes:ruin_map/village_cartographer",
+    "createevenmorerecipes:ruin_map/simple_dungeon"
   ]
 }

@@ -1,0 +1,99 @@
+{
+ "shared": {
+  "hash": "fb3eefcf3340",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/camp.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/foundry.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/camp.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/foundry.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/spawner/ruin_normal.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/spawner/ruin_ominous.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/structure/war_ruins.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/field_map.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/pillager_outpost.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/village_cartographer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/simple_dungeon.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/root.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_chest_key.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/all_ruins.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.root.title",
+   "advancements.createevenmorerecipes.war_ruins.root.description",
+   "advancements.createevenmorerecipes.war_ruins.war_chest_key.title",
+   "advancements.createevenmorerecipes.war_ruins.war_chest_key.description",
+   "advancements.createevenmorerecipes.war_ruins.all_ruins.title",
+   "advancements.createevenmorerecipes.war_ruins.all_ruins.description",
+   "createevenmorerecipes.ruins.field_map",
+   "createevenmorerecipes.info.item.war_chest_key"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ruin_map/pillager_outpost"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ruin_map/village_cartographer"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ruin_map/simple_dungeon"
+   ]
+  ]
+ },
+ "watchtower_camp": {
+  "hash": "7409ad7a85d3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/watchtower_camp/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/watchtower_camp/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/watchtower_camp.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/watchtower_camp.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/watchtower_camp.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/watchtower_camp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.watchtower_camp.title",
+   "advancements.createevenmorerecipes.war_ruins.watchtower_camp.description"
+  ]
+ },
+ "trench_bunker": {
+  "hash": "5a621244b70b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trench_bunker/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/trench_bunker/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/trench_bunker.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/trench_bunker.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/trench_bunker.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/trench_bunker.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.trench_bunker.title",
+   "advancements.createevenmorerecipes.war_ruins.trench_bunker.description"
+  ]
+ },
+ "ruined_foundry": {
+  "hash": "4ee07645dd74",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/ruined_foundry/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ruined_foundry/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/ruined_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/ruined_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/ruined_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/ruined_foundry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.ruined_foundry.title",
+   "advancements.createevenmorerecipes.war_ruins.ruined_foundry.description"
+  ]
+ }
+}

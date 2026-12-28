@@ -1,0 +1,244 @@
+"""Ruins from structures_table.py: run `python3 tools/tables/gen_structures.py` after editing the table.
+
+Writes per ruin: the structure template (NBT), worldgen JSON (template pool, jigsaw structure, its own structure set kept off
+trial chambers, biome tag), an advancement and lang; once: chest / vault / spawner reward loot, the field map (a map to the
+nearest ruin of the table, also found in a few vanilla chests) and the advancements' root. The boot test
+everyRuinPlacesWithItsSpawnersAndLoot places every template. A deleted entry removes what it wrote (generated_structures.json).
+"""
+import gzip
+import sys
+import zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
+import genlib as g
+from gen_ponder_structures import Double, Float, Int, Structure
+from structures_table import (ADVANCEMENT_ROOT, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, VAULTS)
+from tables_common import Owned
+
+M = g.MOD
+LOOT_LIST = g.RES_DATA / "neoforge/loot_modifiers/global_loot_modifiers.json"
+MAP_FINDS = [("chests/pillager_outpost", 0.5), ("chests/village/village_cartographer", 0.35), ("chests/simple_dungeon", 0.2)]
+
+
+def mob_id(name):
+    return "%s:%s" % (M, name) if name in MODS else "minecraft:" + name
+
+
+class Builder(Structure):
+    """A template without the Ponder base plate: untouched cells keep the world's block."""
+
+    def __init__(self, name, size):
+        super().__init__(name, *size)
+        self.cells.clear()
+
+    def chance(self, x, y, z):
+        return zlib.crc32(b"%d,%d,%d" % (x, y, z)) / 2 ** 32
+
+    def put(self, x, y, z, block, nbt=None):
+        choices = block.split("|")
+        spec = choices[int(self.chance(x, y, z) * len(choices))]
+        name, _, states = spec.partition("[")
+        props = dict(pair.split("=") for pair in states.rstrip("]").split(",")) if states else {}
+        super().put(x, y, z, name, nbt, **props)
+
+    def fill(self, a, b, block):
+        for x in range(a[0], b[0] + 1):
+            for y in range(a[1], b[1] + 1):
+                for z in range(a[2], b[2] + 1):
+                    self.put(x, y, z, block)
+
+    def walls(self, a, b, block):
+        for x in range(a[0], b[0] + 1):
+            for y in range(a[1], b[1] + 1):
+                for z in range(a[2], b[2] + 1):
+                    if x in (a[0], b[0]) or z in (a[2], b[2]):
+                        self.put(x, y, z, block)
+
+    def column(self, x, z, y1, y2, block):
+        self.fill((x, y1, z), (x, y2, z), block)
+
+    def ladder(self, x, z, y1, y2, facing):
+        for y in range(y1, y2 + 1):
+            self.put(x, y, z, "ladder[facing=%s]" % facing)
+
+    def chest(self, x, y, z, facing, table):
+        self.put(x, y, z, "chest[facing=%s]" % facing,
+                 nbt={"id": "minecraft:chest", "LootTable": "%s:ruins/chest/%s" % (M, table)})
+
+    def barrel(self, x, y, z, table):
+        self.put(x, y, z, "barrel[facing=up]", nbt={"id": "minecraft:barrel", "LootTable": "%s:ruins/chest/%s" % (M, table)})
+
+    def vault(self, x, y, z, facing, table):
+        self.put(x, y, z, "vault[facing=%s,ominous=false,vault_state=inactive]" % facing, nbt={
+            "id": "minecraft:vault", "config": {
+                "loot_table": "%s:ruins/vault/%s" % (M, table), "key_item": {"id": KEY, "count": Int(1)},
+                "activation_range": Double(4), "deactivation_range": Double(4.5)}})
+
+    def spawner(self, x, y, z, loadout):
+        self.put(x, y, z, "trial_spawner[ominous=false,trial_spawner_state=waiting_for_players]", nbt={
+            "id": "minecraft:trial_spawner", "normal_config": config(loadout, False),
+            "ominous_config": config(loadout, True), "required_player_range": Int(14), "target_cooldown_length": Int(36000)})
+
+
+def config(name, ominous):
+    entry = LOADOUTS[name]
+    total, at_once = entry["total"], entry["at_once"]
+    if ominous:
+        total, at_once = entry.get("ominous_total", total * 3 // 2), entry.get("ominous_at_once", at_once + 1)
+    light = {"min_inclusive": Int(0), "max_inclusive": Int(15)}  # pillagers would refuse to spawn beside a lamp
+
+    def potential(mob, weight):
+        data = {"entity": {"id": mob_id(mob)}, "custom_spawn_rules": {"block_light_limit": light, "sky_light_limit": light}}
+        if ominous:
+            data["equipment"] = {"loot_table": "minecraft:equipment/trial_chamber", "slot_drop_chances": Float(0)}
+        return {"data": data, "weight": Int(weight)}
+
+    tier = "ominous" if ominous else "normal"
+    out = {"spawn_range": Int(4), "total_mobs": Float(total), "simultaneous_mobs": Float(at_once),
+           "total_mobs_added_per_player": Float(2), "simultaneous_mobs_added_per_player": Float(1),
+           "ticks_between_spawn": Int(30), "spawn_potentials": [potential(*p) for p in entry[tier]],
+           "loot_tables_to_eject": [{"data": "%s:ruins/spawner/ruin_%s" % (M, tier), "weight": Int(1)}]}
+    if ominous:
+        out["items_to_drop_when_ominous"] = "minecraft:spawners/trial_chamber/items_to_drop_when_ominous"
+    return out
+
+
+def loot_entry(item, low, high, weight):
+    functions = []
+    if item == MAP:
+        return {"type": "minecraft:loot_table", "value": MAP, "weight": weight}
+    if item.endswith("+enchant"):
+        item = item.split("+")[0]
+        functions.append({"function": "minecraft:enchant_randomly"})
+    if high > 1:
+        functions.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": low, "max": high}})
+    out = {"type": "minecraft:item", "name": item if ":" in item else "minecraft:" + item, "weight": weight}
+    if functions:
+        out["functions"] = functions
+    return out
+
+
+def chest_table(rolls, items):
+    return {"type": "minecraft:chest", "pools": [{"rolls": rolls, "entries": [loot_entry(*i) for i in items]}]}
+
+
+def reward_table(items, key_chance):
+    key = {"rolls": 1, "entries": [{"type": "minecraft:item", "name": KEY}]}
+    if key_chance < 1:
+        key["conditions"] = [{"condition": "minecraft:random_chance", "chance": key_chance}]
+    return {"type": "minecraft:chest", "pools": [{"rolls": 2, "entries": [loot_entry(*i) for i in items]}, key]}
+
+
+def location_criterion(where):
+    return {"trigger": "minecraft:location", "conditions": {"player": [{
+        "condition": "minecraft:entity_properties", "entity": "this", "predicate": {"location": {"structures": where}}}]}}
+
+
+def advancement(path, icon, parent, title, text, criteria, requirements, frame="task", background=None):
+    key = "advancements.%s.%s." % (M, path.replace("/", "."))
+    display = {"icon": {"id": g.ref(icon) if ":" in icon else icon}, "title": {"translate": key + "title"},
+               "description": {"translate": key + "description"}, "frame": frame, "show_toast": True,
+               "announce_to_chat": parent is not None, "hidden": False}
+    out = {"display": display, "criteria": criteria, "requirements": requirements}
+    if parent:
+        out["parent"] = "%s:%s" % (M, parent)
+    else:
+        display["background"] = background
+    return out, {key + "title": title, key + "description": text}
+
+
+def write(owned, path, value):
+    g.write_json(path, value)
+    owned.file(path)
+
+
+def add_advancement(owned, path, *args, **kwargs):
+    data, text = advancement(path, *args, **kwargs)
+    write(owned, g.DATA / ("advancement/%s.json" % path), data)
+    owned.lang(text)
+
+
+def ruin(owned, e):
+    uid, ref = e["id"], "%s:%s" % (M, e["id"])
+    owned.new(uid, (e, e["build"].__code__.co_code, repr(e["build"].__code__.co_consts)), None)
+    b = Builder(uid, e["size"])
+    e["build"](b)
+    template = g.DATA / ("structure/%s/main.nbt" % uid)
+    template.parent.mkdir(parents=True, exist_ok=True)
+    template.write_bytes(gzip.compress(b.encode(), mtime=0))
+    owned.file(template)
+    worldgen = g.DATA / "worldgen"
+    write(owned, worldgen / ("template_pool/%s/start.json" % uid), {"fallback": "minecraft:empty", "elements": [
+        {"weight": 1, "element": {"element_type": "minecraft:single_pool_element", "location": ref + "/main",
+                                  "processors": "minecraft:empty", "projection": "rigid"}}]})
+    structure = {"type": "minecraft:jigsaw", "biomes": "#%s:has_structure/%s" % (M, uid), "spawn_overrides": {},
+                 "start_pool": ref + "/start", "size": 1, "max_distance_from_center": 80, "use_expansion_hack": False}
+    if e["where"] == "underground":
+        low, high = e["heights"]
+        structure.update(step="underground_structures", terrain_adaptation="encapsulate", start_height={
+            "type": "minecraft:uniform", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}})
+    else:
+        structure.update(step="surface_structures", terrain_adaptation="beard_thin" if e["where"] == "surface" else "none",
+                         start_height={"absolute": -e["depth"]}, project_start_to_heightmap="WORLD_SURFACE_WG")
+    write(owned, worldgen / ("structure/%s.json" % uid), structure)
+    write(owned, worldgen / ("structure_set/%s.json" % uid), {
+        "structures": [{"structure": ref, "weight": 1}],
+        "placement": {"type": "minecraft:random_spread", "spacing": e["spacing"], "separation": e["separation"],
+                      "salt": e["salt"], "exclusion_zone": {"other_set": "minecraft:trial_chambers", "chunk_count": 6}}})
+    write(owned, g.DATA / ("tags/worldgen/biome/has_structure/%s.json" % uid), {"values": e["biomes"]})
+    root = ADVANCEMENT_ROOT[0]
+    add_advancement(owned, "war_ruins/" + uid, "minecraft:" + e["icon"], root, e["name"], e["about"],
+                    {"found": location_criterion(ref)}, [["found"]], frame="goal")
+
+
+def shared(owned):
+    owned.new("shared", (LOADOUTS, CHESTS, VAULTS, REWARDS, ADVANCEMENT_ROOT, MAP_FINDS, [e["id"] for e in STRUCTURES]), None)
+    loot = g.DATA / "loot_table/ruins"
+    for name, table in CHESTS.items():
+        write(owned, loot / ("chest/%s.json" % name), chest_table(*table))
+    for name, table in VAULTS.items():
+        write(owned, loot / ("vault/%s.json" % name), chest_table(*table))
+    for name, tiers in REWARDS.items():
+        for tier, reward in tiers.items():
+            write(owned, loot / ("spawner/%s_%s.json" % (name, tier)), reward_table(*reward))
+    tag = "%s:war_ruins" % M
+    write(owned, g.DATA / "tags/worldgen/structure/war_ruins.json", {"values": ["%s:%s" % (M, e["id"]) for e in STRUCTURES]})
+    write(owned, loot / "field_map.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:map", "functions": [
+            {"function": "minecraft:exploration_map", "destination": tag, "decoration": "minecraft:red_x", "zoom": 2,
+             "skip_existing_chunks": False, "search_radius": 60},
+            {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.field_map" % M}, "target": "item_name"}]}]}]})
+    for table, chance in MAP_FINDS:
+        name = "ruin_map/" + table.rsplit("/", 1)[-1]
+        write(owned, g.DATA / ("loot_modifiers/%s.json" % name), {"type": "neoforge:add_table", "conditions": [
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:" + table},
+            {"condition": "minecraft:random_chance", "chance": chance}], "table": MAP})
+        owned.json(LOOT_LIST, "entries", g.ref(name))
+    root, title, text = ADVANCEMENT_ROOT
+    add_advancement(owned, root, "minecraft:filled_map", None, title, text, {"found": location_criterion("#" + tag)},
+                    [["found"]], background="minecraft:textures/block/deepslate_tiles.png")
+    add_advancement(owned, "war_ruins/war_chest_key", KEY, root, "Under Lock", "Take a War Chest Key from a beaten spawner",
+                    {"done": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [KEY]}]}}}, [["done"]])
+    add_advancement(owned, "war_ruins/all_ruins", "minecraft:map", root, "Old Battlefields", "Set foot in every kind of ruin",
+                    {e["id"]: location_criterion("%s:%s" % (M, e["id"])) for e in STRUCTURES},
+                    [[e["id"]] for e in STRUCTURES], frame="challenge")
+    owned.lang({"%s.ruins.field_map" % M: "Field Map",
+                **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
+                         "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "
+                         "cartographer houses lead to the ruins.")})
+
+
+def main():
+    owned = Owned(HERE / "generated_structures.json", __file__, HERE.parent / "gen_ponder_structures.py")
+    shared(owned)
+    for e in STRUCTURES:
+        ruin(owned, e)
+    gone = owned.finish()
+    print("%d ruins, %d removed" % (len(STRUCTURES), gone))
+
+
+if __name__ == "__main__":
+    main()

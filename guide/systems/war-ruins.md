@@ -23,6 +23,28 @@ None carries a TaCZ gun. All implement `RuinEnemy`: they cannot damage each othe
 (64x32 texture, box 14x22x2). The Squall Trooper keeps vanilla's wind and eye layers. `check_client --world` pictures
 blocks only, so entities need a temporary spawn in `WorldShots.place`.
 
-## For chat 2
+## Ruins
 
-Loot is in `loot_table/entities/` (supplies only, no ore or metal). Spawner configs name the ids above. No advancements yet.
+`tools/tables/structures_table.py` + `gen_structures.py`: one entry per ruin (size, placement, biomes, a `build(b)` layout
+function), spawner loadouts, chest / vault / reward loot. The generator writes the NBT template, worldgen JSON, biome tag,
+advancement and the shared loot, field map and War Chest text. A new ruin is one entry plus its layout.
+
+| Id | Where | Spawners | Vaults |
+|---|---|---|---|
+| `watchtower_camp` | surface | camp yard, tower lookout (easy) | 1 |
+| `trench_bunker` | floor 6 below ground, open trench | two trench, one bunker (ranged) | 1 |
+| `ruined_foundry` | y -36 to -8, sealed hall with lava channels and magma | four (melee, Artificer, Squall Trooper) | 2 |
+
+- Vanilla trial spawners (30 min cooldown, ominous with Bad Omen, ominous mobs wear trial chamber armor). Every potential has
+  `custom_spawn_rules` with all light levels, or pillagers would not spawn beside a lamp.
+- War Chests are vanilla vaults keyed to `war_chest_key` (spawner reward: 40%, ominous always). Once per player each.
+- Field maps: an `exploration_map` loot function to the tag `war_ruins`; in ruin chests, pillager outposts (50%),
+  cartographer houses (35%) and dungeons (20%).
+- One structure set each, kept 6 chunks off trial chambers. Only new chunks get ruins.
+- Boot test `everyRuinPlacesWithItsSpawnersAndLoot` places every `<id>/main` template and checks mobs, loot tables and keys.
+  Vanilla omits `ominous_config` from a saved spawner when it equals the normal one.
+- Not tried in a game: finding one in a world, the spawner fights and the walk through.
+
+## For chat 3
+
+Proving Grounds and Siege Citadel are new entries; `iron_marshal` is in no loadout yet. A template is at most 48 blocks a side.

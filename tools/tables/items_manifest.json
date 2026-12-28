@@ -1069,5 +1069,17 @@
    "item.createevenmorerecipes.sanctum_idol",
    "item.createevenmorerecipes.sanctum_idol.tooltip.summary"
   ]
+ },
+ "war_chest_key": {
+  "hash": "3a43117cff38",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_chest_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_chest_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_chest_key",
+   "item.createevenmorerecipes.war_chest_key.tooltip.summary"
+  ]
  }
 }
