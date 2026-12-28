@@ -310,6 +310,8 @@ public final class MobPowers {
             BlockPos at = by.blockPosition().offset(by.getRandom().nextInt(5) - 2, 0, by.getRandom().nextInt(5) - 2);
             if (type.spawn(level, at, MobSpawnType.MOB_SUMMONED) instanceof Mob helper) {
                 helper.setTarget(by.getTarget());
+                if (by.getPersistentData().contains("cemr_siege"))
+                    helper.getPersistentData().putLong("cemr_siege", by.getPersistentData().getLong("cemr_siege"));
                 level.sendParticles(ParticleTypes.POOF, helper.getX(), helper.getY() + 1, helper.getZ(), 8, 0.3, 0.5, 0.3, 0);
             }
         }

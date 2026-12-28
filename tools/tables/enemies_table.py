@@ -97,7 +97,7 @@ ENEMIES = [
               ("below", 0.66, "mortar", 3, 10, 120), ("below", 0.33, "leap", 60), ("below", 0.33, "hook", 16, 90),
               ("enrage", 0.33)],
      "loot": [("minecraft:emerald", 16, 32), ("createevenmorerecipes:warforged_plate", 2, 4),
-              ("minecraft:totem_of_undying", 1, 1)],
+              ("minecraft:totem_of_undying", 1, 1), ("createevenmorerecipes:warlord_sigil", 1, 1)],
      "about": "Commander of the Iron Legion, in three phases: the axe and ground slam, then hounds and shells, then a "
               "frenzy of leaps and chains."},
     # Trial Chambers expansion chat 2: the chambers' inhabitants and the Overseer

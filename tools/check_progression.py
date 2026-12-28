@@ -50,7 +50,7 @@ OWN_NATURAL_SOURCES = {
     # Pyro chat 1: caught by the Ash Pan from burning fuel (AshPanBlockEntity), not by a recipe
     MOD + ":soot",
     *(MOD + ":intel_" + n for n in ("flight_log", "manifest", "firing_orders", "timetable", "dispatch")),  # War Ruins II vaults
-    MOD + ":warforged_plate",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
+    MOD + ":warforged_plate", MOD + ":legion_insignia", MOD + ":warlord_sigil",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)
     MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)

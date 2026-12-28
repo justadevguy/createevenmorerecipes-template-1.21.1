@@ -162,6 +162,11 @@
           ]
         },
         {
+          "type": "minecraft:loot_table",
+          "value": "createevenmorerecipes:ruins/war_journal",
+          "weight": 4
+        },
+        {
           "type": "minecraft:item",
           "name": "minecraft:totem_of_undying",
           "weight": 3

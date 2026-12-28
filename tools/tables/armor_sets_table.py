@@ -56,4 +56,10 @@ ARMOR_SETS = [
      "resists": [("#minecraft:is_projectile", 0.5), ("#minecraft:is_explosion", 0.5)], "blocks": ["minecraft:weakness"],
      "does": [("effect", "minecraft:strength", 15, 1)],
      "info": "Old soldiers' plate from the ruins: it turns shot and blasts, and the whole set lends strength."},
+    # War Ruins II chat 3: the spoils of sieges
+    {"id": "legion_officer", "name": "Officer's", "points": (3, 7, 6, 3), "durability": 34, "look": ("141416", "34303A", "8A2A28", "D8B040"),
+     "tough": 2.0, "knockback": 0.05, "repair": "legion_insignia", "craft": {"P": "legion_insignia"},
+     "resists": [("#minecraft:is_fire", 0.4), ("#minecraft:is_fall", 0.5)], "blocks": ["minecraft:slowness"],
+     "does": [("effect", "minecraft:speed", 15, 1)],
+     "info": "A Legion officer's coat and helm: light on the feet, hard to burn, and nothing slows the wearer."},
 ]

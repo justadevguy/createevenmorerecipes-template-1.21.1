@@ -188,7 +188,8 @@ CHESTS = {
 _INTEL = "createevenmorerecipes:intel_%s"
 _BATTLE_VAULT = [("emerald", 8, 18, 6), ("experience_bottle", 6, 12, 5), ("golden_apple", 1, 3, 4), ("ender_pearl", 2, 4, 3),
                  ("book+enchant", 1, 2, 6), (PLATE, 3, 5, 6), (_RALLY, 1, 2, 3), ("tacz:attachment@scope_retro_2x", 1, 1, 2),
-                 ("tacz:ammo@308", 12, 24, 3), ("diamond", 1, 2, 1)]
+                 ("tacz:ammo@308", 12, 24, 3), ("diamond", 1, 2, 1),
+                 ("table:createevenmorerecipes:ruins/war_journal", 1, 1, 4)]
 VAULTS = {
     "camp": (4, [("emerald", 4, 10, 6), ("experience_bottle", 3, 8, 5), ("golden_carrot", 3, 6, 4), ("name_tag", 1, 1, 2),
                  ("book+enchant", 1, 1, 4), ("wind_charge", 4, 8, 3), (PLATE, 1, 2, 4), (_RALLY, 1, 2, 2),

@@ -267,9 +267,10 @@
     "createevenmorerecipes:dreadite_plating_stairs",
     "createevenmorerecipes:scorched_brick_stairs",
     "createevenmorerecipes:rusted_plating_stairs",
-    "createevenmorerecipes:sandbags_stairs",
     "createevenmorerecipes:verdigris_tile_stairs",
     "createevenmorerecipes:ominous_masonry_stairs",
-    "createevenmorerecipes:ominous_tile_stairs"
+    "createevenmorerecipes:ominous_tile_stairs",
+    "createevenmorerecipes:legion_plating_stairs",
+    "createevenmorerecipes:sandbags_stairs"
   ]
 }

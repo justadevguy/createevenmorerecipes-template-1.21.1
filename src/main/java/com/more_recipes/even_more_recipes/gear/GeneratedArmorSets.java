@@ -30,6 +30,11 @@ public final class GeneratedArmorSets {
             .resists("#minecraft:is_explosion", 0.5f)
             .blocks("minecraft:weakness")
                 .does(GearAction.effect("minecraft:strength", 15, 0)));
+        ArmorSetKit.set("legion_officer", ArmorSetSpec.of(3, 7, 6, 3, 34, "createevenmorerecipes:legion_insignia").tough(2.0f, 0.05f)
+            .resists("#minecraft:is_fire", 0.4f)
+            .resists("#minecraft:is_fall", 0.5f)
+            .blocks("minecraft:slowness")
+                .does(GearAction.effect("minecraft:speed", 15, 0)));
         // </table>
     }
 }

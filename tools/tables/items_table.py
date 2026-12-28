@@ -179,6 +179,9 @@ ITEMS = [
     ("intel_dispatch", ("sheet", (170, 70, 60)), [], {"name": "Sealed Dispatch", "tip": "Legion intel from the _Nether Siege Camp_.", "stack": 16}),
     ("war_dossier", ("plate", (108, 84, 60), (196, 40, 36)), ("shapeless", ["intel_flight_log", "intel_manifest", "intel_firing_orders", "intel_timetable", "intel_dispatch"], 1),
      {"name": "War Dossier", "tip": "Read it to draw the map to the _Warlord's Stronghold_.", "stack": 1}),
+    # War Ruins II chat 3: siege spoils (loot only)
+    ("legion_insignia", ("plate", (60, 56, 64), (216, 176, 64)), [], {"name": "Legion Insignia", "tip": "Spoils of a siege you called."}),
+    ("warlord_sigil", ("plate", (120, 30, 28), (240, 196, 80)), [], {"name": "Warlord's Sigil", "tip": "The Warlord's seal.", "stack": 16}),
     # Trial Chambers expansion chat 2
     ("overseer_key_fragment", ("chip", (188, 108, 76), (110, 200, 170)), [], {"tip": "A piece of the _Overseer's_ key. Found in the new trial chamber rooms."}),
     ("overseer_key", "minecraft:item/trial_key@#4fae90", ("shaped", ["FF", "FF"], {"F": "overseer_key_fragment"}, 1),

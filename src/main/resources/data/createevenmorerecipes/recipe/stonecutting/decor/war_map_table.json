@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:cartography_table"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:war_map_table"
+  }
+}
