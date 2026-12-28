@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/red_alloy_shock_bayonet",
+  "model": "tacz:attachment/bayonet_6h3_geo",
+  "texture": "createevenmorerecipes:attachment/uv/red_alloy_shock_bayonet",
+  "show_muzzle": true,
+  "sounds": {
+    "install": "tacz:attachments/bayonet_install",
+    "uninstall": "tacz:attachments/bayonet_uninstall"
+  }
+}

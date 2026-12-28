@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_pistol_compensator.name",
+  "display": "createevenmorerecipes:bronze_pistol_compensator_display",
+  "data": "createevenmorerecipes:bronze_pistol_compensator_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_pistol_compensator.desc",
+  "type": "muzzle",
+  "sort": 214
+}

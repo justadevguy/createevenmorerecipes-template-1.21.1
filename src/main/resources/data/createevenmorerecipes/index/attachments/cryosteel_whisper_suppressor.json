@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cryosteel_whisper_suppressor.name",
+  "display": "createevenmorerecipes:cryosteel_whisper_suppressor_display",
+  "data": "createevenmorerecipes:cryosteel_whisper_suppressor_data",
+  "tooltip": "createevenmorerecipes.attachment.cryosteel_whisper_suppressor.desc",
+  "type": "muzzle",
+  "sort": 211
+}

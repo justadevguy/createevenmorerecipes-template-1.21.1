@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_muffler.name",
+  "display": "createevenmorerecipes:bronze_muffler_display",
+  "data": "createevenmorerecipes:bronze_muffler_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_muffler.desc",
+  "type": "muzzle",
+  "sort": 208
+}

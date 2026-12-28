@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/bronze"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/springs/spring_steel"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "extended_mag",
+    "id": "createevenmorerecipes:bronze_quickdraw_mag"
+  }
+}

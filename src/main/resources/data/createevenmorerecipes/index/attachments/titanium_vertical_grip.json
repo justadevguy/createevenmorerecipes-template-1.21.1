@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_vertical_grip.name",
+  "display": "createevenmorerecipes:titanium_vertical_grip_display",
+  "data": "createevenmorerecipes:titanium_vertical_grip_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_vertical_grip.desc",
+  "type": "grip",
+  "sort": 228
+}

@@ -1,0 +1,9 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/tool_steel_stubby_grip",
+  "model": "tacz:attachment/grip_td",
+  "texture": "createevenmorerecipes:attachment/uv/tool_steel_stubby_grip",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

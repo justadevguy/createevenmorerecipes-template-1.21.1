@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/hardened_suppressor",
+  "model": "tacz:attachment/muzzle_silencer_ursus_geo",
+  "texture": "createevenmorerecipes:attachment/uv/hardened_suppressor",
+  "sounds": {
+    "install": "tacz:attachments/muzzle_general",
+    "uninstall": "tacz:attachments/muzzle_general"
+  },
+  "muzzle_flash_offset": 9
+}

@@ -1,0 +1,471 @@
+{
+ "match_ammo_kit": {
+  "hash": "f67214b796af",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/match_ammo_kit.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/match_ammo_kit_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/match_ammo_kit_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/match_ammo_kit.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/match_ammo_kit.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.match_ammo_kit.name",
+   "createevenmorerecipes.attachment.match_ammo_kit.desc"
+  ]
+ },
+ "overpressure_ammo_kit": {
+  "hash": "eb397c683689",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/overpressure_ammo_kit.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/overpressure_ammo_kit_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/overpressure_ammo_kit_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/overpressure_ammo_kit.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/overpressure_ammo_kit.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.overpressure_ammo_kit.name",
+   "createevenmorerecipes.attachment.overpressure_ammo_kit.desc"
+  ]
+ },
+ "subsonic_ammo_kit": {
+  "hash": "f6083ada1d5e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/subsonic_ammo_kit.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/subsonic_ammo_kit_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/subsonic_ammo_kit_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/subsonic_ammo_kit.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/subsonic_ammo_kit.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.subsonic_ammo_kit.name",
+   "createevenmorerecipes.attachment.subsonic_ammo_kit.desc"
+  ]
+ },
+ "slug_ammo_kit": {
+  "hash": "823d32d199c4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/slug_ammo_kit.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/slug_ammo_kit_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/slug_ammo_kit_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/slug_ammo_kit.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/slug_ammo_kit.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.slug_ammo_kit.name",
+   "createevenmorerecipes.attachment.slug_ammo_kit.desc"
+  ]
+ },
+ "bronze_barbed_bayonet": {
+  "hash": "64f09fcc8a54",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_barbed_bayonet.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_barbed_bayonet_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/bronze_barbed_bayonet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/bronze_barbed_bayonet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/bronze_barbed_bayonet.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/bronze_barbed_bayonet.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.bronze_barbed_bayonet.name",
+   "createevenmorerecipes.attachment.bronze_barbed_bayonet.desc"
+  ]
+ },
+ "red_alloy_shock_bayonet": {
+  "hash": "de0456553fbb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/red_alloy_shock_bayonet.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/red_alloy_shock_bayonet_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/red_alloy_shock_bayonet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/red_alloy_shock_bayonet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/red_alloy_shock_bayonet.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/red_alloy_shock_bayonet.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.red_alloy_shock_bayonet.name",
+   "createevenmorerecipes.attachment.red_alloy_shock_bayonet.desc"
+  ]
+ },
+ "blazesteel_searing_bayonet": {
+  "hash": "eb6b7486dd81",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/blazesteel_searing_bayonet.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/blazesteel_searing_bayonet_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/blazesteel_searing_bayonet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/blazesteel_searing_bayonet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/blazesteel_searing_bayonet.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/blazesteel_searing_bayonet.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.blazesteel_searing_bayonet.name",
+   "createevenmorerecipes.attachment.blazesteel_searing_bayonet.desc"
+  ]
+ },
+ "cryosteel_rime_bayonet": {
+  "hash": "9900a33aa2f7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/cryosteel_rime_bayonet.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/cryosteel_rime_bayonet_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/cryosteel_rime_bayonet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/cryosteel_rime_bayonet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/cryosteel_rime_bayonet.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/cryosteel_rime_bayonet.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.cryosteel_rime_bayonet.name",
+   "createevenmorerecipes.attachment.cryosteel_rime_bayonet.desc"
+  ]
+ },
+ "bronze_muffler": {
+  "hash": "36d56ba78a64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_muffler.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_muffler_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/bronze_muffler_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/bronze_muffler.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/bronze_muffler.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/bronze_muffler.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.bronze_muffler.name",
+   "createevenmorerecipes.attachment.bronze_muffler.desc"
+  ]
+ },
+ "hardened_suppressor": {
+  "hash": "e2f0670386ce",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/hardened_suppressor.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/hardened_suppressor_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/hardened_suppressor_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/hardened_suppressor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/hardened_suppressor.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/hardened_suppressor.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.hardened_suppressor.name",
+   "createevenmorerecipes.attachment.hardened_suppressor.desc"
+  ]
+ },
+ "titanium_monocore_suppressor": {
+  "hash": "337a55879a44",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_monocore_suppressor.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_monocore_suppressor_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_monocore_suppressor_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_monocore_suppressor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/titanium_monocore_suppressor.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_monocore_suppressor.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_monocore_suppressor.name",
+   "createevenmorerecipes.attachment.titanium_monocore_suppressor.desc"
+  ]
+ },
+ "cryosteel_whisper_suppressor": {
+  "hash": "dc90ea0acafd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/cryosteel_whisper_suppressor.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/cryosteel_whisper_suppressor_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/cryosteel_whisper_suppressor_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/cryosteel_whisper_suppressor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/cryosteel_whisper_suppressor.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/cryosteel_whisper_suppressor.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.cryosteel_whisper_suppressor.name",
+   "createevenmorerecipes.attachment.cryosteel_whisper_suppressor.desc"
+  ]
+ },
+ "hardened_muzzle_brake": {
+  "hash": "b5889ccbd467",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/hardened_muzzle_brake.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/hardened_muzzle_brake_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/hardened_muzzle_brake_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/hardened_muzzle_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/hardened_muzzle_brake.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/hardened_muzzle_brake.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.hardened_muzzle_brake.name",
+   "createevenmorerecipes.attachment.hardened_muzzle_brake.desc"
+  ]
+ },
+ "titanium_compensator": {
+  "hash": "1fc2a13a0db4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_compensator.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_compensator_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_compensator_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_compensator.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/titanium_compensator.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_compensator.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_compensator.name",
+   "createevenmorerecipes.attachment.titanium_compensator.desc"
+  ]
+ },
+ "bronze_pistol_compensator": {
+  "hash": "444034fad34c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_pistol_compensator.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_pistol_compensator_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/bronze_pistol_compensator_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/bronze_pistol_compensator.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/bronze_pistol_compensator.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/bronze_pistol_compensator.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.bronze_pistol_compensator.name",
+   "createevenmorerecipes.attachment.bronze_pistol_compensator.desc"
+  ]
+ },
+ "bronze_skeet_choke": {
+  "hash": "eea9011a13ff",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_skeet_choke.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_skeet_choke_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/bronze_skeet_choke_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/bronze_skeet_choke.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/bronze_skeet_choke.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/bronze_skeet_choke.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.bronze_skeet_choke.name",
+   "createevenmorerecipes.attachment.bronze_skeet_choke.desc"
+  ]
+ },
+ "titanium_full_choke": {
+  "hash": "237fb7dac86b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_full_choke.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_full_choke_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_full_choke_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_full_choke.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/titanium_full_choke.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_full_choke.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_full_choke.name",
+   "createevenmorerecipes.attachment.titanium_full_choke.desc"
+  ]
+ },
+ "cast_iron_drum_mag": {
+  "hash": "503a9ac28098",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/cast_iron_drum_mag.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/cast_iron_drum_mag_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/cast_iron_drum_mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/cast_iron_drum_mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/cast_iron_drum_mag.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.cast_iron_drum_mag.name",
+   "createevenmorerecipes.attachment.cast_iron_drum_mag.desc"
+  ]
+ },
+ "bronze_quickdraw_mag": {
+  "hash": "a4ab79a6e603",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_quickdraw_mag.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_quickdraw_mag_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/bronze_quickdraw_mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/bronze_quickdraw_mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/bronze_quickdraw_mag.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.bronze_quickdraw_mag.name",
+   "createevenmorerecipes.attachment.bronze_quickdraw_mag.desc"
+  ]
+ },
+ "titanium_light_mag": {
+  "hash": "ddf35f160613",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_light_mag.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_light_mag_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_light_mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_light_mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_light_mag.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_light_mag.name",
+   "createevenmorerecipes.attachment.titanium_light_mag.desc"
+  ]
+ },
+ "hardened_shotgun_mag": {
+  "hash": "eacbb63f1b08",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/hardened_shotgun_mag.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/hardened_shotgun_mag_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/hardened_shotgun_mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/hardened_shotgun_mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/hardened_shotgun_mag.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.hardened_shotgun_mag.name",
+   "createevenmorerecipes.attachment.hardened_shotgun_mag.desc"
+  ]
+ },
+ "titanium_sniper_mag": {
+  "hash": "a03fa559ebbe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_sniper_mag.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_sniper_mag_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_sniper_mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_sniper_mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_sniper_mag.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_sniper_mag.name",
+   "createevenmorerecipes.attachment.titanium_sniper_mag.desc"
+  ]
+ },
+ "titanium_skeleton_stock": {
+  "hash": "782b39351227",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_skeleton_stock.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_skeleton_stock_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_skeleton_stock_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_skeleton_stock.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/titanium_skeleton_stock.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_skeleton_stock.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_skeleton_stock.name",
+   "createevenmorerecipes.attachment.titanium_skeleton_stock.desc"
+  ]
+ },
+ "cast_iron_bulwark_stock": {
+  "hash": "3c81ba8881c4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/cast_iron_bulwark_stock.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/cast_iron_bulwark_stock_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/cast_iron_bulwark_stock_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/cast_iron_bulwark_stock.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/cast_iron_bulwark_stock.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/cast_iron_bulwark_stock.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.cast_iron_bulwark_stock.name",
+   "createevenmorerecipes.attachment.cast_iron_bulwark_stock.desc"
+  ]
+ },
+ "tool_steel_marksman_stock": {
+  "hash": "14afebdfa1ef",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/tool_steel_marksman_stock.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/tool_steel_marksman_stock_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/tool_steel_marksman_stock_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/tool_steel_marksman_stock.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/tool_steel_marksman_stock.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/tool_steel_marksman_stock.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.tool_steel_marksman_stock.name",
+   "createevenmorerecipes.attachment.tool_steel_marksman_stock.desc"
+  ]
+ },
+ "bronze_hand_stop": {
+  "hash": "c85580032e53",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_hand_stop.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_hand_stop_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/bronze_hand_stop_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/bronze_hand_stop.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/bronze_hand_stop.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/bronze_hand_stop.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.bronze_hand_stop.name",
+   "createevenmorerecipes.attachment.bronze_hand_stop.desc"
+  ]
+ },
+ "hardened_hand_stop": {
+  "hash": "c9e62767ef8f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/hardened_hand_stop.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/hardened_hand_stop_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/hardened_hand_stop_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/hardened_hand_stop.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/hardened_hand_stop.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/hardened_hand_stop.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.hardened_hand_stop.name",
+   "createevenmorerecipes.attachment.hardened_hand_stop.desc"
+  ]
+ },
+ "tool_steel_stubby_grip": {
+  "hash": "cae5f9250a23",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/tool_steel_stubby_grip.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/tool_steel_stubby_grip_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/tool_steel_stubby_grip_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/tool_steel_stubby_grip.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/tool_steel_stubby_grip.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/tool_steel_stubby_grip.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.tool_steel_stubby_grip.name",
+   "createevenmorerecipes.attachment.tool_steel_stubby_grip.desc"
+  ]
+ },
+ "titanium_vertical_grip": {
+  "hash": "b510aebb1430",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_vertical_grip.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_vertical_grip_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/titanium_vertical_grip_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/titanium_vertical_grip.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/titanium_vertical_grip.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/titanium_vertical_grip.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.titanium_vertical_grip.name",
+   "createevenmorerecipes.attachment.titanium_vertical_grip.desc"
+  ]
+ },
+ "pages": {
+  "hash": "037175e6dec9",
+  "files": [],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.info.gun.mods.kits",
+   "createevenmorerecipes.info.gun.mods.bayonets",
+   "createevenmorerecipes.info.gun.mods.suppressors",
+   "createevenmorerecipes.info.gun.mods.muzzles",
+   "createevenmorerecipes.info.gun.mods.mags",
+   "createevenmorerecipes.info.gun.mods.stocks",
+   "createevenmorerecipes.info.gun.mods.grips"
+  ]
+ }
+}

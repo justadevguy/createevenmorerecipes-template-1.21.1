@@ -1,0 +1,28 @@
+{
+  "weight": 0.4,
+  "ads": {
+    "addend": 0.03
+  },
+  "melee": {
+    "distance": 2,
+    "range_angle": 45,
+    "cooldown": 0,
+    "damage": 6,
+    "knockback": 0.4,
+    "prep": 0.1,
+    "effects": [
+      {
+        "id": "minecraft:slowness",
+        "time": 1,
+        "amplifier": 3,
+        "hide_particles": false
+      },
+      {
+        "id": "minecraft:glowing",
+        "time": 5,
+        "amplifier": 0,
+        "hide_particles": false
+      }
+    ]
+  }
+}

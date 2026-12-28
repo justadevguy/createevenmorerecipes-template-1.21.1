@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.blazesteel_searing_bayonet.name",
+  "display": "createevenmorerecipes:blazesteel_searing_bayonet_display",
+  "data": "createevenmorerecipes:blazesteel_searing_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.blazesteel_searing_bayonet.desc",
+  "type": "muzzle",
+  "sort": 206
+}

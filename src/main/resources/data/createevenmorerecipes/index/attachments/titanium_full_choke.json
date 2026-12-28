@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_full_choke.name",
+  "display": "createevenmorerecipes:titanium_full_choke_display",
+  "data": "createevenmorerecipes:titanium_full_choke_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_full_choke.desc",
+  "type": "muzzle",
+  "sort": 216
+}
