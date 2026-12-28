@@ -1,6 +1,6 @@
 {
  "museum_case": {
-  "hash": "961eb289c318",
+  "hash": "31b141f99f88",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_front.png",
@@ -25,7 +25,7 @@
   ]
  },
  "museum_plinth": {
-  "hash": "c153fa90876f",
+  "hash": "9702e2f3307e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_front.png",
@@ -50,7 +50,7 @@
   ]
  },
  "offcut_bin": {
-  "hash": "51ce631b3058",
+  "hash": "6d1e386bd970",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_front.png",
@@ -75,7 +75,7 @@
   ]
  },
  "parts_bin": {
-  "hash": "bbb22ccfe0f9",
+  "hash": "ee2867e99f1b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_front.png",
@@ -100,7 +100,7 @@
   ]
  },
  "sheet_locker": {
-  "hash": "2519e4b9adb6",
+  "hash": "9874c27c4391",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_front.png",
@@ -125,7 +125,7 @@
   ]
  },
  "dread_plinth": {
-  "hash": "80ec8555310d",
+  "hash": "a4083da3da50",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/dread_plinth_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/dread_plinth_front.png",
@@ -150,7 +150,7 @@
   ]
  },
  "ammo_crate": {
-  "hash": "f8858a0986a8",
+  "hash": "07f432650833",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/ammo_crate_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/ammo_crate_front.png",
