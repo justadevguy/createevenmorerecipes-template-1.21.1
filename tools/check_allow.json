@@ -4,6 +4,9 @@
     "*/workshop/machine/kit/RowKit.java",
     "*/kinetic/KineticTier.java"
   ],
+  "tpl-jei-info": [
+    "*/compat/jei/SpecialAmmoInfo.java"
+  ],
   "bus-hook-uncalled": [
     "IronWorksJEI.registerCategories",
     "IronWorksJEI.registerRecipes"
