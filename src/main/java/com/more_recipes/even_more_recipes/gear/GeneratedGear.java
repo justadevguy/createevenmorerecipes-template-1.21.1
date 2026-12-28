@@ -40,5 +40,19 @@ public final class GeneratedGear {
         GearKit.gear("field_dressing", GearSpec.thrown(2)
                 .does(GearAction.heal(8f))
                 .does(GearAction.effect("minecraft:regeneration", 10, 1)));
+        GearKit.gear("gale_flask", GearSpec.thrown(3)
+                .does(GearAction.effect("minecraft:speed", 20, 1))
+                .does(GearAction.effect("minecraft:jump_boost", 20, 1))
+                .does(GearAction.effect("minecraft:slow_falling", 20, 0)));
+        GearKit.gear("verdigris_bomb", GearSpec.thrown(3)
+                .does(GearAction.damage(6f))
+                .does(GearAction.effect("minecraft:weakness", 10, 0))
+                .does(GearAction.effect("minecraft:slowness", 8, 1)));
+        GearKit.gear("copper_tonic", GearSpec.thrown(2)
+                .does(GearAction.heal(6f))
+                .does(GearAction.effect("minecraft:absorption", 45, 1)));
+        GearKit.gear("wind_boots", GearSpec.worn(EquipmentSlot.FEET).uses(900)
+                .does(GearAction.effect("minecraft:jump_boost", 15, 1))
+                .does(GearAction.effect("minecraft:speed", 15, 0)));
     }
 }

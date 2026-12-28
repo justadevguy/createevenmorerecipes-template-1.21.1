@@ -66,17 +66,20 @@ LOADOUTS = {
     "citadel_marshal": {"normal": [("iron_marshal", 1)], "ominous": [("iron_marshal", 1)], "total": 1, "at_once": 1,
                         "ominous_total": 1, "ominous_at_once": 1, "per_player": 0, "reward": "marshal"},
     # vanilla trial chamber rooms: spawners pay like vanilla's ("reward": "trial")
-    "trial_works": {"normal": [("zombie", 3), ("husk", 2), ("skeleton", 2)],
-                    "ominous": [("husk", 3), ("skeleton", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
-    "trial_cistern": {"normal": [("drowned", 4), ("bogged", 2)],
-                      "ominous": [("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 6, "at_once": 2, "reward": "trial"},
-    "trial_wind": {"normal": [("breeze", 1)], "ominous": [("breeze", 1)], "total": 2, "at_once": 1, "per_player": 1,
+    "trial_works": {"normal": [("copper_sentry", 1), ("rust_crawler", 2), ("zombie", 3), ("husk", 2), ("skeleton", 2)],
+                    "ominous": [("copper_sentry", 2), ("rust_crawler", 2), ("husk", 3), ("skeleton", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_cistern": {"normal": [("rust_crawler", 1), ("drowned", 4), ("bogged", 2)],
+                      "ominous": [("rust_crawler", 2), ("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_wind": {"normal": [("gale_shade", 1), ("breeze", 1)], "ominous": [("gale_shade", 2), ("breeze", 1)], "total": 2, "at_once": 1, "per_player": 1,
                    "reward": "trial"},
-    "trial_hall": {"normal": [("stray", 2), ("skeleton", 3), ("spider", 2)],
-                   "ominous": [("stray", 3), ("bogged", 2), ("spider", 2)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_hall": {"normal": [("copper_sentry", 1), ("gale_shade", 1), ("stray", 2), ("skeleton", 3), ("spider", 2)],
+                   "ominous": [("copper_sentry", 2), ("gale_shade", 1), ("stray", 3), ("bogged", 2), ("spider", 2)], "total": 4, "at_once": 2, "reward": "trial"},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
+_PIECE = "createevenmorerecipes:overseer_key_fragment"
+_GALE, _BOMB, _TONIC = ("createevenmorerecipes:gale_flask", "createevenmorerecipes:verdigris_bomb",
+                       "createevenmorerecipes:copper_tonic")
 PLATE = "createevenmorerecipes:warforged_plate"
 TROPHY = "createevenmorerecipes:%s_trophy"
 _FRAG, _FLASH, _RALLY, _DRESS = ("createevenmorerecipes:" + n for n in ("frag_charge", "flash_charge", "rally_flask", "field_dressing"))
@@ -97,15 +100,16 @@ CHESTS = {
                     ("experience_bottle", 3, 6, 3), (_DRESS, 1, 3, 4), (_RALLY, 1, 2, 3), (PLATE, 1, 2, 3), (MAP, 1, 1, 1)]),
     # Trial chamber rooms. Supplies only, like the ruins.
     "trial_works": (5, [("bread", 2, 4, 5), ("arrow", 6, 14, 6), ("gunpowder", 2, 5, 4), ("emerald", 1, 4, 4), ("wind_charge", 2, 6, 3),
-                        ("golden_carrot", 2, 4, 3), ("breeze_rod", 1, 2, 1), ("create:shaft", 4, 8, 2)]),
+                        ("golden_carrot", 2, 4, 3), ("breeze_rod", 1, 2, 1), ("create:shaft", 4, 8, 2), (_PIECE, 1, 1, 3),
+                        (_BOMB, 1, 2, 2)]),
     "trial_cistern": (5, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("nautilus_shell", 1, 1, 1),
-                          ("golden_carrot", 2, 4, 3), ("experience_bottle", 1, 3, 2)]),
+                          ("golden_carrot", 2, 4, 3), ("experience_bottle", 1, 3, 2), (_PIECE, 1, 1, 3), (_TONIC, 1, 2, 2)]),
     "trial_wind": (5, [("wind_charge", 4, 10, 6), ("emerald", 3, 6, 4), ("experience_bottle", 2, 4, 3), ("breeze_rod", 1, 2, 2),
-                       ("golden_apple", 1, 1, 1)]),
+                       ("golden_apple", 1, 1, 1), (_PIECE, 1, 1, 3), (_GALE, 1, 2, 2)]),
     "trial_hall": (4, [("bread", 2, 4, 5), ("arrow", 6, 12, 5), ("cooked_beef", 2, 4, 4), ("emerald", 1, 3, 4),
-                       ("wind_charge", 2, 4, 2)]),
+                       ("wind_charge", 2, 4, 2), (_PIECE, 1, 1, 2), (_TONIC, 1, 1, 1)]),
     "trial_treasury": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("name_tag", 1, 1, 2),
-                           ("book+enchant", 1, 1, 3), ("ender_pearl", 1, 3, 2)]),
+                           ("book+enchant", 1, 1, 3), ("ender_pearl", 1, 3, 2), (_PIECE, 1, 2, 6)]),
     # TaCZ rounds and simple attachments (no rockets or grenades), in the supply caches of every ruin
     "ammo_cache": (5, [("tacz:ammo@9mm", 12, 30, 8), ("tacz:ammo@45acp", 10, 24, 6), ("tacz:ammo@556x45", 12, 30, 7),
                        ("tacz:ammo@762x39", 12, 30, 6), ("tacz:ammo@12g", 6, 16, 5), ("tacz:ammo@308", 6, 12, 3),
@@ -125,7 +129,7 @@ VAULTS = {
                     (PLATE, 3, 6, 8), ("diamond", 1, 3, 2), ("totem_of_undying", 1, 1, 2), ("enchanted_golden_apple", 1, 1, 1),
                     (_RALLY, 2, 3, 3)], TROPHY % "citadel"),
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
-                           ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3)]),
+                           ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5)]),
 }
 ARENAS = {"gauntlet": {
     "block": "gauntlet_lever", "per_player": True,
@@ -136,7 +140,14 @@ ARENAS = {"gauntlet": {
         [("breeze", 1), ("bogged", 2), ("pillager", 2)],
     ],
     "reward": (5, [("emerald", 3, 8, 6), ("experience_bottle", 3, 8, 5), ("golden_apple", 1, 1, 3), ("wind_charge", 3, 8, 4),
-                   ("golden_carrot", 2, 5, 3), ("book+enchant", 1, 1, 4)]),
+                   ("golden_carrot", 2, 5, 3), ("book+enchant", 1, 1, 4), (_PIECE, 1, 2, 5)]),
+}, "overseer": {
+    # the boss wing: its lever takes an Overseer Key
+    "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:overseer_key",
+    "waves": [[("overseer", 1)]],
+    "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
+                   ("diamond", 1, 3, 3), (_GALE, 2, 3, 3), (_TONIC, 2, 3, 3), (_BOMB, 2, 3, 3)],
+               "createevenmorerecipes:overseer_trophy"),
 }, "proving": {
     "waves": [
         [("pillager", 3), ("zombie", 2)],
@@ -631,6 +642,30 @@ def bulb_vault(b):
     b.chest(13, y, 2, "west", "trial_treasury")
 
 
+def overseer_wing(b):
+    r = b.room(0, 0, 25, 25, h=12, theme="trial")
+    b.entrance(r)
+    y = r.feet
+    for x in (5, 19):
+        for z in (5, 12, 19):
+            b.column(x, z, y, 9, "waxed_oxidized_copper|createevenmorerecipes:verdigris_column")
+    # the Overseer's ring, then the lever that wakes it
+    for x in range(1, 24):
+        for z in range(1, 24):
+            if 9.5 <= ((x - 12) ** 2 + (z - 12) ** 2) ** 0.5 < 10.5:
+                b.put(x, r.y + 1, z, "createevenmorerecipes:verdigris_tile")
+    # a throne of copper against the far wall
+    b.fill((9, y, 22), (15, y, 23), "waxed_cut_copper")
+    b.fill((11, y + 1, 23), (13, y + 4, 23), "createevenmorerecipes:copper_cog_panel")
+    r.lights()
+    for x in (6, 12, 18):
+        for z in (6, 18):
+            b.put(x, 11, z, "createevenmorerecipes:gale_lamp")
+    b.drum(12, y, 12, "overseer")
+    b.chest(2, y, 2, "south", "trial_treasury")
+    b.barrel(22, y, 2, "trial_works")
+
+
 TRIAL_ROOMS = [
     {"id": "copper_gearworks", "size": (21, 10, 21), "weight": 60, "build": gearworks},
     {"id": "flooded_cistern", "size": (21, 13, 21), "weight": 80, "build": cistern},
@@ -640,4 +675,5 @@ TRIAL_ROOMS = [
     {"id": "trapped_crossing", "size": (11, 7, 17), "weight": 6, "build": crossing},
     {"id": "parkour_hallway", "size": (11, 11, 21), "weight": 8, "build": parkour},
     {"id": "bulb_vault", "size": (15, 7, 13), "weight": 6, "build": bulb_vault},
+    {"id": "overseer_wing", "size": (25, 12, 25), "weight": 30, "build": overseer_wing},
 ]

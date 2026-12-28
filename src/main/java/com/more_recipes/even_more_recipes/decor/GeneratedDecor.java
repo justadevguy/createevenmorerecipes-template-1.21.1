@@ -412,6 +412,38 @@ public final class GeneratedDecor {
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
         add("cracked_tuff_bricks", Block::new, Blocks.ANDESITE);
+        add("verdigris_tile", Block::new, Blocks.ANDESITE);
+        add("verdigris_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("verdigris_tile_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("verdigris_tile_wall", WallBlock::new, Blocks.ANDESITE);
+        add("verdigris_column", RotatedPillarBlock::new, Blocks.ANDESITE);
+        add("copper_cog_panel", Block::new, Blocks.ANDESITE);
+        add("riveted_tuff", Block::new, Blocks.ANDESITE);
+        shaped("gale_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("copper_pipework", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 14, 2, 16, 16},
+            new double[] {14, 0, 14, 16, 16, 16},
+            new double[] {2, 14, 14, 14, 16, 16},
+            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        shaped("overseer_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("copper_sentry_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("gale_shade_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
     }
 
     private GeneratedDecor() {}

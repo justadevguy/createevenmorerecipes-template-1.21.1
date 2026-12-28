@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "createevenmorerecipes:block/verdigris_column_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "createevenmorerecipes:block/verdigris_column"
+    },
+    "axis=z": {
+      "model": "createevenmorerecipes:block/verdigris_column_horizontal",
+      "x": 90
+    }
+  }
+}

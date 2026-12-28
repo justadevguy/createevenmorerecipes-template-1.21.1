@@ -171,4 +171,9 @@ ITEMS = [
     ("dreadite_shard", ("crystal", (132, 72, 196), (232, 190, 255)), [], {"tip": "Found in _Dread Vaults_. Four make a _Dreadite Ingot_."}),
     # War Ruins chat 3: only from the ruins
     ("warforged_plate", ("plate", (86, 78, 74), (176, 62, 44)), [], {"tip": "Old war plate. Found only in ruins.", "stack": 64}),
+    # Trial Chambers expansion chat 2
+    ("overseer_key_fragment", ("chip", (188, 108, 76), (110, 200, 170)), [], {"tip": "A piece of the _Overseer's_ key. Found in the new trial chamber rooms."}),
+    ("overseer_key", "minecraft:item/trial_key@#4fae90", ("shaped", ["FF", "FF"], {"F": "overseer_key_fragment"}, 1),
+     {"tip": "Wakes _the Overseer_ at the lever of their wing.", "stack": 16}),
+    ("overseer_core", ("gear", (110, 200, 170), (222, 132, 88)), [], {"tip": "Taken from _the Overseer_. Trial gear is built around it.", "fireproof": True}),
 ]

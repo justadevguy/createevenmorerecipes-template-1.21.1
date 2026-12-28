@@ -79,4 +79,13 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:siege_walker", "frame": "challenge", "xp": 100}),
     ("war_ruins/warlord", "legion_warlord_spawn_egg", "war_ruins/legion_sweep", "Cut Off the Head", "Defeat the Warlord",
      {"kill": "createevenmorerecipes:legion_warlord", "frame": "challenge", "xp": 100}),
+    # Trial Chambers expansion chat 2
+    ("trial_rooms/root", "overseer_key_fragment", None, "Deeper Chambers", "Find a piece of the Overseer's key",
+     {"background": "minecraft:textures/block/tuff_bricks.png"}),
+    ("trial_rooms/key", "overseer_key", "trial_rooms/root", "Four Pieces", "Put an Overseer Key together"),
+    ("trial_rooms/inhabitants", "copper_sentry_spawn_egg", "trial_rooms/root", "Who Lives Here", "Kill a Copper Sentry, a Rust Crawler and a Gale Shade",
+     {"kill": ["createevenmorerecipes:copper_sentry", "createevenmorerecipes:rust_crawler", "createevenmorerecipes:gale_shade"], "frame": "goal"}),
+    ("trial_rooms/overseer", "overseer_core", "trial_rooms/key", "Dismissed", "Defeat the Overseer",
+     {"kill": "createevenmorerecipes:overseer", "frame": "challenge", "xp": 100}),
+    ("trial_rooms/gale_hammer", "gale_hammer", "trial_rooms/overseer", "Hammer of the Gale", "Forge a Gale Hammer", {"frame": "goal"}),
 ]

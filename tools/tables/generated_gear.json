@@ -169,5 +169,71 @@
    "item.createevenmorerecipes.field_dressing.tooltip.behaviour1",
    "createevenmorerecipes.info.item.field_dressing"
   ]
+ },
+ "gale_flask": {
+  "hash": "b434fdedd926",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/gale_flask.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gale_flask.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/gale_flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.gale_flask",
+   "item.createevenmorerecipes.gale_flask.tooltip.summary",
+   "item.createevenmorerecipes.gale_flask.tooltip.condition1",
+   "item.createevenmorerecipes.gale_flask.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.gale_flask"
+  ]
+ },
+ "verdigris_bomb": {
+  "hash": "8e6571728913",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/verdigris_bomb.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_bomb.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/verdigris_bomb.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.verdigris_bomb",
+   "item.createevenmorerecipes.verdigris_bomb.tooltip.summary",
+   "item.createevenmorerecipes.verdigris_bomb.tooltip.condition1",
+   "item.createevenmorerecipes.verdigris_bomb.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.verdigris_bomb"
+  ]
+ },
+ "copper_tonic": {
+  "hash": "ede10713679b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/copper_tonic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_tonic.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/copper_tonic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.copper_tonic",
+   "item.createevenmorerecipes.copper_tonic.tooltip.summary",
+   "item.createevenmorerecipes.copper_tonic.tooltip.condition1",
+   "item.createevenmorerecipes.copper_tonic.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.copper_tonic"
+  ]
+ },
+ "wind_boots": {
+  "hash": "a05ca0a27d01",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/wind_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/wind_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/wind_boots.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.wind_boots",
+   "item.createevenmorerecipes.wind_boots.tooltip.summary",
+   "item.createevenmorerecipes.wind_boots.tooltip.condition1",
+   "item.createevenmorerecipes.wind_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.wind_boots.tooltip.condition2",
+   "item.createevenmorerecipes.wind_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.wind_boots"
+  ]
  }
 }
