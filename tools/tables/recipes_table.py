@@ -95,4 +95,6 @@ RECIPES = [
     ("mechanical_crafting", "bulk_cogwheels", (["SPSP", "PSPS", "SPSP", "PSPS"], {"S": "create:shaft", "P": "#minecraft:planks"}), "10x create:cogwheel"),
     ("mechanical_crafting", "bulk_large_cogwheels", (["CPCP", "PCPC"], {"C": "create:cogwheel", "P": "#minecraft:planks"}), "5x create:large_cogwheel"),
     ("mechanical_crafting", "bulk_electron_tubes", (["QQQQ", "NNNN", "QQQQ", "NNNN"], {"Q": "create:polished_rose_quartz", "N": "#c:plates/iron"}), "10x create:electron_tube"),
+    # Dread trials: only things an ominous trial gives
+    ("shapeless", "bottle_of_dread", ["minecraft:ominous_bottle", "minecraft:ominous_trial_key"], "bottle_of_dread"),
 ]

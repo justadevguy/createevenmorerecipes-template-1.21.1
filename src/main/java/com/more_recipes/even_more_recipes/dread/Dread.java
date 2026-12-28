@@ -1,0 +1,92 @@
+package com.more_recipes.even_more_recipes.dread;
+
+import java.util.function.Supplier;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import java.util.List;
+
+/**
+ * Dread (purple) trials, the third trial difficulty. A Dread Omen (from a Bottle of Dread) turns a vanilla trial spawner purple when the
+ * holder walks up; a held Dread Key does the same for ominous vaults. The purple blocks are subclasses of the vanilla ones added to the
+ * vanilla block entity types, so vanilla's spawner and vault logic (waves, omens, rewards, rendering) runs unchanged.
+ * See guide/systems/purple-trials.md.
+ */
+public final class Dread {
+
+    /** Dread Omen length: 30 minutes. */
+    public static final int OMEN_TICKS = 36000;
+
+    private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, CreateEvenMoreRecipes.MODID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+        DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, CreateEvenMoreRecipes.MODID);
+
+    public static final DeferredHolder<MobEffect, DreadOmenEffect> OMEN = EFFECTS.register("dread_omen", DreadOmenEffect::new);
+
+    /** The vanilla block entity data of the block a Dread block replaced (on the Dread spawner and vault). */
+    public static final Supplier<AttachmentType<CompoundTag>> ORIGINAL = ATTACHMENTS.register("dread_original",
+        () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).build());
+    /** The Dread vault's looted players, kept on the vanilla vault while it is not purple. */
+    public static final Supplier<AttachmentType<CompoundTag>> VAULT_MEMORY = ATTACHMENTS.register("dread_vault_memory",
+        () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).build());
+
+    public static final DeferredBlock<DreadSpawnerBlock> SPAWNER = CreateEvenMoreRecipes.BLOCKS.register("dread_trial_spawner",
+        () -> new DreadSpawnerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TRIAL_SPAWNER)));
+    public static final DeferredBlock<DreadVaultBlock> VAULT = CreateEvenMoreRecipes.BLOCKS.register("dread_vault",
+        () -> new DreadVaultBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT)));
+    public static final DeferredItem<BlockItem> SPAWNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SPAWNER);
+    public static final DeferredItem<BlockItem> VAULT_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(VAULT);
+    public static final DeferredItem<DreadBottleItem> BOTTLE = CreateEvenMoreRecipes.ITEMS.register("bottle_of_dread",
+        () -> new DreadBottleItem(new Item.Properties().stacksTo(16)));
+
+    private Dread() {}
+
+    public static void register(IEventBus modEventBus) {
+        EFFECTS.register(modEventBus);
+        ATTACHMENTS.register(modEventBus);
+        modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) -> {
+            event.modify(BlockEntityType.TRIAL_SPAWNER, SPAWNER.get());
+            event.modify(BlockEntityType.VAULT, VAULT.get());
+        });
+    }
+
+    public static List<Item> tabItems() {
+        return List.of(BOTTLE.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get());
+    }
+
+    public static ResourceKey<LootTable> loot(String name) {
+        return ResourceKey.create(Registries.LOOT_TABLE,
+            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "dread/" + name));
+    }
+
+    /** The key item of the Dread vault (plain item from tools/tables/items_table.py). */
+    public static Item key() {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "dread_key"));
+    }
+
+    public static class DreadOmenEffect extends MobEffect {
+        public DreadOmenEffect() {
+            super(MobEffectCategory.NEUTRAL, 0x8A2BE2);
+        }
+    }
+}
