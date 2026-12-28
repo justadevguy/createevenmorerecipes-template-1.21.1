@@ -22,6 +22,8 @@ READS = {"vibration": "the wear of the rotor in the turbine it is placed against
          "cold": "the cold of the Cold Plate it is placed against", "running": "whether the machine it is placed against runs",
          "light": "the light in front of it", "players": "players within %d blocks", "monsters": "monsters within %d blocks",
          "dropped_items": "items on the ground within %d blocks", "weather": "rain and thunder",
+         "omen": "the strongest omen of a player within %d blocks (3 a level)",
+         "raid": "the raid around it (1, then 2 a wave)",
          "time": "the time of day (0 sunrise, 4 noon, 8 sunset, 12 midnight)"}
 BODY = [((3, 3, 0), (13, 13, 3), "#side"), ((4, 4, 3), (12, 12, 12), "#drum"), ((6, 6, 12), (10, 10, 14), "#lamp")]
 
@@ -74,17 +76,30 @@ def assets(owned, e):
 
 
 def java():
-    rows = "".join('        sensor("%s", SensorReading.%s, Output.%s, %d, %d, %d, %d);\n' % (
-        e["id"], e["reads"].upper(), *output(e), max(2, e.get("interval", 10)), e.get("range", 8)) for e in SENSORS)
+    rows = "".join('        sensor("%s", SensorReading.%s, Output.%s, %d, %d, %d, %d, %s);\n' % (
+        e["id"], e["reads"].upper(), *output(e), max(2, e.get("interval", 10)), e.get("range", 8),
+        '() -> BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("%s"))' % e["sound"] if "sound" in e else "null") for e in SENSORS)
+    rows += "".join('        DisplayKit.attach(OmenReadout.%s, sensors.get("%s"));\n' % (e["display"].upper(), e["id"])
+                    for e in SENSORS if "display" in e)
     return """package com.more_recipes.even_more_recipes.workshop.sensor;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.Block;
+import java.util.function.Supplier;
 
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.util.DisplayKit;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.sensor.SensorBlock.Output;
 
@@ -92,16 +107,20 @@ import com.more_recipes.even_more_recipes.workshop.sensor.SensorBlock.Output;
 public final class GeneratedSensors {
 
     public static final List<ItemLike> ITEMS = new ArrayList<>();
+    private static final Map<String, Supplier<Block>> sensors = new HashMap<>();
 
     static {
 %s    }
 
     private GeneratedSensors() {}
 
-    private static void sensor(String id, SensorReading reading, Output output, int threshold, int ticks, int interval, int range) {
-        SensorBlock.Spec spec = new SensorBlock.Spec(reading, output, threshold, ticks, interval, range);
-        ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
-            properties -> new SensorBlock(properties, spec), WorkshopMachines.properties(MapColor.METAL))));
+    private static void sensor(String id, SensorReading reading, Output output, int threshold, int ticks, int interval, int range,
+                               Supplier<SoundEvent> sound) {
+        SensorBlock.Spec spec = new SensorBlock.Spec(reading, output, threshold, ticks, interval, range, sound);
+        DeferredBlock<Block> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
+            properties -> new SensorBlock(properties, spec), WorkshopMachines.properties(MapColor.METAL));
+        sensors.put(id, block::get);
+        ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block));
     }
 
     /** Loading the class registers everything above. */
@@ -113,7 +132,7 @@ public final class GeneratedSensors {
 def main():
     owned = Owned(HERE / "generated_sensors.json", __file__, g.TOOLS / "art.py")
     for e in SENSORS:
-        check_keys(e, {"id", "reads", "gives", "look", "craft", "info"}, {"name", "range", "interval", "ponder"})
+        check_keys(e, {"id", "reads", "gives", "look", "craft", "info"}, {"name", "range", "interval", "ponder", "sound", "display"})
         uid, key, name = e["id"], "block.%s.%s" % (g.MOD, e["id"]), e.get("name", title(e["id"]))
         if e["look"][0] not in METALS or e["reads"] not in READS:
             sys.exit("%s: metals are %s; it reads %s" % (uid, " ".join(METALS), " ".join(READS)))

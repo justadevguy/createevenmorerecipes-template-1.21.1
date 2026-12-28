@@ -1,6 +1,6 @@
 {
  "water_monitor": {
-  "hash": "0a2086523059",
+  "hash": "544598454f76",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/water_monitor.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_water_monitor.json",
@@ -43,7 +43,7 @@
   ]
  },
  "ruin_flame_vent": {
-  "hash": "0b3c23d60960",
+  "hash": "e8b091b33e7f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_vent_drum.png",
@@ -68,7 +68,7 @@
   ]
  },
  "ruin_dart_slot": {
-  "hash": "9b997123643a",
+  "hash": "b4381ec9595b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_dart_slot_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_dart_slot_drum.png",
@@ -93,7 +93,7 @@
   ]
  },
  "ruin_spike_plate": {
-  "hash": "ab18d86c722d",
+  "hash": "4afcf9ee556f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_spike_plate_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_spike_plate_drum.png",
@@ -118,7 +118,7 @@
   ]
  },
  "ruin_gas_vent": {
-  "hash": "2a6d760cb553",
+  "hash": "0935c7e44919",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_gas_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_gas_vent_drum.png",
@@ -143,7 +143,7 @@
   ]
  },
  "ruin_press": {
-  "hash": "75f6d2a03cd0",
+  "hash": "9cb84ff176db",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_drum.png",
@@ -168,7 +168,7 @@
   ]
  },
  "ruin_updraft": {
-  "hash": "d1edb8e592e6",
+  "hash": "e0132f9e0159",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_drum.png",
@@ -190,6 +190,49 @@
    "block.createevenmorerecipes.ruin_updraft.tooltip.condition1",
    "block.createevenmorerecipes.ruin_updraft.tooltip.behaviour1",
    "createevenmorerecipes.info.item.ruin_updraft"
+  ]
+ },
+ "omen_censer": {
+  "hash": "6403dfe3f1fe",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/omen_censer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_omen_censer.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/omen_censer_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/omen_censer_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/omen_censer_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/omen_censer/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/omen_censer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/omen_censer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/omen_censer.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_omen_censer_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_omen_censer_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_omen_censer_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_omen_censer/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_omen_censer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_omen_censer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_omen_censer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:omen_censer"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_omen_censer"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.omen_censer",
+   "block.createevenmorerecipes.omen_censer.tooltip.summary",
+   "block.createevenmorerecipes.omen_censer.tooltip.condition1",
+   "block.createevenmorerecipes.omen_censer.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.omen_censer",
+   "block.createevenmorerecipes.compressed_omen_censer",
+   "block.createevenmorerecipes.compressed_omen_censer.tooltip.summary",
+   "block.createevenmorerecipes.compressed_omen_censer.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_omen_censer.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_omen_censer"
   ]
  }
 }

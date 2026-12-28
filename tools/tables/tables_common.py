@@ -191,7 +191,7 @@ def trade_words(trades):
         for who, level, what, count, emeralds in trades)
 
 
-DOES = {"damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3, "snow": 0, "freeze": 0, "thaw": 0, "warm": 0, "convert": 3}  # a GearAction and how many numbers it takes
+DOES = {"cure": 1, "omen": 1, "damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3, "snow": 0, "freeze": 0, "thaw": 0, "warm": 0, "convert": 3}  # a GearAction and how many numbers it takes
 
 
 def check_actions(uid, does):
@@ -206,7 +206,11 @@ def check_actions(uid, does):
 def action_code(does):
     code = ""
     for name, *args in does:
-        if name == "effect":
+        if name == "omen":  # not a GearAction: area devices write it themselves
+            sys.exit('"omen" is for area devices')
+        if name == "cure":
+            args = ['"%s"' % args[0]]
+        elif name == "effect":
             args = ['"%s"' % args[0], str(args[1]), str(args[2] - 1)]
         elif name == "convert":
             args = ['"%s"' % args[0], '"%s"' % args[1], "%sf" % args[2]]
@@ -218,9 +222,13 @@ def action_code(does):
 
 def action_words(does, known):
     def one_of(name, *args):
+        if name == "cure":
+            return "takes off %s" % known.get("effect.%s" % args[0].replace(":", "."), title(args[0].split(":")[-1]))
+        if name == "omen":
+            return "gives players Bad Omen for %d minutes, of the level of the omen extract in it" % (args[0] // 60)
         if name == "effect":
             what = known.get("effect.%s" % fluid_id(args[0]).replace(":", "."), title(args[0].split(":")[-1]))
-            return "gives %s%s for %d seconds" % (what, " " + "I" * args[2] if 1 < args[2] < 4 else "", args[1])
+            return "gives %s%s for %d seconds" % (what, " " + ("II", "III", "IV", "V")[args[2] - 2] if 1 < args[2] <= 5 else "", args[1])
         if name == "convert":
             return "turns %s into %s" % tuple(said(a, known) for a in args[:2])
         return {"snow": "lays snow", "freeze": "freezes water", "thaw": "melts snow and ice", "warm": "takes the frost off anyone freezing",

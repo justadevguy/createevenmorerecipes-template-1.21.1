@@ -459,6 +459,27 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
+        add("ominous_masonry", Block::new, Blocks.ANDESITE);
+        add("ominous_masonry_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("ominous_masonry_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("ominous_masonry_wall", WallBlock::new, Blocks.ANDESITE);
+        add("ominous_tile", Block::new, Blocks.ANDESITE);
+        add("ominous_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("ominous_tile_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("ominous_tile_wall", WallBlock::new, Blocks.ANDESITE);
+        add("chiseled_ominous_masonry", Block::new, Blocks.ANDESITE);
+        add("ominous_column", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("ominous_lantern", BoxDecorBlock::new, Blocks.ANDESITE, 12, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        add("ominous_bars", IronBarsBlock::new, Blocks.ANDESITE);
+        shaped("ominous_idol", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
     }
 
     private GeneratedDecor() {}

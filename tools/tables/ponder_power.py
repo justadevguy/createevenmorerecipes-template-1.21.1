@@ -102,6 +102,8 @@ WATCH = {
     "dropped_items": "It counts the dropped items within %d blocks.",
     "weather": "It reads the weather: 7 rain, 15 thunderstorm.",
     "yield": "It reads the Sifter it is placed against: the nuggets found in the last minute.",
+    "omen": "It reads the strongest omen of a player within %d blocks: 3 a level.",
+    "raid": "It reads the raid around it: 1 before the first wave, then 2 a wave.",
     "time": "It reads the time of day: 0 at sunrise, 4 at noon, 8 at sunset, 12 at midnight.",
 }
 

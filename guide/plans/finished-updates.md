@@ -91,3 +91,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **War Ruins (3 chats, 2026-12-28):** `ruins/` (`guide/systems/war-ruins.md`, plan in `archive/war-ruins-plan.md`): six enemies, five ruins with trial spawners, War Drum wave arena, traps, decor, trophies, supply caches, thrown consumables, Warforged armor and cleaver. No ruin found or fought in game.
 
 **Trial Chambers (3 chats, 2026-12-28):** `guide/systems/trial-rooms.md`, plan in `archive/trial-chambers-plan.md`: 16 new pieces inside new vanilla trial chambers (rooms, hallway subrooms, a copper atrium, the Overseer's Wing), three mobs and a boss, trial gear, consumables, copper decor, trophies, Chamber Chart, two loot-only TaCZ attachments. No room walked or fought in game.
+
+**Bad Omen (2 chats, 2026-12-28):** `guide/systems/bad-omen.md`, plan in `archive/bad-omen-plan.md`: renewable Ominous Bottles I-V from a crop and an illager route, then the Omen Censer, Omen Sensor, Raid Siren, omen flasks and tonic, antidote and ominous decor. Not played in game.
