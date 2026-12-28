@@ -65,7 +65,9 @@
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/counter_battery.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/sabotage.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/arena_champion.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/gauntlet_champion.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/gauntlet_champion.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/frozen_gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/rimewarden.json"
   ],
   "tags": [],
   "lang": [
@@ -346,6 +348,30 @@
   "tags": [],
   "lang": []
  },
+ "trial_frozen_gauntlet": {
+  "hash": "febccf2a809b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/frozen_gauntlet.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_thaw_puzzle": {
+  "hash": "0474e284af6e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/thaw_puzzle.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_rimewarden_hall": {
+  "hash": "97ae63a27462",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/rimewarden_hall.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
  "trial_frost_alcove": {
   "hash": "a79091bc66d7",
   "files": [
@@ -505,7 +531,9 @@
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
-   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json"
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json"
   ],
   "tags": [],
   "lang": []

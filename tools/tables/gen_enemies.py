@@ -29,7 +29,8 @@ ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illag
 # power name -> the types of its values
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
-          "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s"}
+          "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s",
+          "chill": "i", "web": "ni", "nova": "nni"}
 KEYS = {"id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
         "egg", "paint", "loot", "does"}
 PAINT = {"body", "legs", "helmet", "chest", "belt", "sash", "shoulders", "boots", "eyes", "studs"}

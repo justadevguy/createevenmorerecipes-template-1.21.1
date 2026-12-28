@@ -516,6 +516,61 @@
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description"
   ]
  },
+ "trial_rooms_shard": {
+  "hash": "8522d753e543",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.shard.description"
+  ]
+ },
+ "trial_rooms_rime_key": {
+  "hash": "fc82d395a7c6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rime_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rime_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.rime_key.description"
+  ]
+ },
+ "trial_rooms_frozen_folk": {
+  "hash": "fa76701de769",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/frozen_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.frozen_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.frozen_folk.description"
+  ]
+ },
+ "trial_rooms_rimebound": {
+  "hash": "d6dacd965677",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimebound.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimebound.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimebound.description"
+  ]
+ },
+ "trial_rooms_rimewarden": {
+  "hash": "ab050d3f172b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimewarden.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimewarden.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimewarden.description"
+  ]
+ },
  "trial_rooms_archivist": {
   "hash": "5feb0f59041e",
   "files": [

@@ -111,12 +111,15 @@ LOADOUTS = {
                     "ominous": [("copper_sentry", 2), ("rust_crawler", 2), ("husk", 3), ("skeleton", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
     "trial_cistern": {"normal": [("rust_crawler", 1), ("drowned", 4), ("bogged", 2)],
                       "ominous": [("rust_crawler", 2), ("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 6, "at_once": 2, "reward": "trial"},
-    "trial_frost_gate": {"normal": [("stray", 3), ("skeleton", 2), ("zombie", 1)],
-                         "ominous": [("stray", 3), ("bogged", 2), ("skeleton", 1)], "total": 4, "at_once": 2, "reward": "trial"},
-    "trial_glacier": {"normal": [("stray", 3), ("spider", 1), ("gale_shade", 1)],
-                      "ominous": [("stray", 3), ("spider", 2), ("gale_shade", 2)], "total": 4, "at_once": 2, "reward": "trial"},
-    "trial_frozen_cistern": {"normal": [("drowned", 4), ("stray", 1)], "ominous": [("drowned", 4), ("bogged", 2)],
+    "trial_frost_gate": {"normal": [("stray", 3), ("skeleton", 2), ("rime_husk", 2)],
+                         "ominous": [("stray", 3), ("rime_husk", 2), ("icebound_sentry", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_glacier": {"normal": [("stray", 2), ("frost_weaver", 2), ("sleet_breeze", 1)],
+                      "ominous": [("stray", 2), ("frost_weaver", 3), ("sleet_breeze", 2)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_frozen_cistern": {"normal": [("drowned", 4), ("rime_husk", 1)], "ominous": [("drowned", 4), ("icebound_sentry", 2)],
                              "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_puzzle": {"normal": [("frost_weaver", 2), ("rime_husk", 2), ("icebound_sentry", 1)],
+                     "ominous": [("frost_weaver", 2), ("rime_husk", 2), ("icebound_sentry", 2), ("sleet_breeze", 1)],
+                     "total": 4, "at_once": 2, "reward": "trial"},
     "trial_wind": {"normal": [("gale_shade", 1), ("breeze", 1)], "ominous": [("gale_shade", 2), ("breeze", 1)], "total": 2, "at_once": 1, "per_player": 1,
                    "reward": "trial"},
     "trial_hall": {"normal": [("copper_sentry", 1), ("gale_shade", 1), ("stray", 2), ("skeleton", 3), ("spider", 2)],
@@ -138,6 +141,7 @@ CHART = "createevenmorerecipes:ruins/chamber_chart"
 _SIGHT = "tacz:attachment@createevenmorerecipes:overseers_optic"
 _MUZZLE = "tacz:attachment@createevenmorerecipes:gale_muzzle"
 _PIECE = "createevenmorerecipes:overseer_key_fragment"
+_SHARD = "createevenmorerecipes:rime_key_shard"
 _GALE, _BOMB, _TONIC = ("createevenmorerecipes:gale_flask", "createevenmorerecipes:verdigris_bomb",
                        "createevenmorerecipes:copper_tonic")
 PLATE = "createevenmorerecipes:warforged_plate"
@@ -164,12 +168,13 @@ CHESTS = {
                         (_BOMB, 1, 2, 2)]),
     "trial_cistern": (5, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("nautilus_shell", 1, 1, 1),
                           ("golden_carrot", 2, 4, 3), ("experience_bottle", 1, 3, 2), (_PIECE, 1, 1, 3), (_TONIC, 1, 2, 2)]),
-    "trial_frost_gate": (4, [("bread", 2, 4, 5), ("cooked_salmon", 2, 4, 4), ("arrow", 6, 12, 4), ("snowball", 4, 12, 3)],
+    "trial_frost_gate": (4, [("bread", 2, 4, 5), ("cooked_salmon", 2, 4, 4), ("arrow", 6, 12, 4), ("snowball", 4, 12, 3), (_SHARD, 1, 1, 3)],
                          "minecraft:flint_and_steel"),
     "trial_frost": (4, [("cooked_salmon", 2, 5, 5), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("snowball", 4, 12, 3),
-                        ("blue_ice", 1, 4, 2), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_PIECE, 1, 1, 1)]),
+                        ("blue_ice", 1, 4, 2), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_PIECE, 1, 1, 1), (_SHARD, 1, 1, 4)]),
     "trial_reliquary": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("diamond", 1, 2, 2), ("golden_apple", 1, 2, 3),
-                            ("enchanted_golden_apple", 1, 1, 1)]),
+                            ("enchanted_golden_apple", 1, 1, 1),
+                            (_SHARD, 1, 2, 6)]),
     "trial_wind": (5, [("wind_charge", 4, 10, 6), ("emerald", 3, 6, 4), ("experience_bottle", 2, 4, 3), ("breeze_rod", 1, 2, 2),
                        ("golden_apple", 1, 1, 1), (_PIECE, 1, 1, 3), (_GALE, 1, 2, 2)]),
     "trial_hall": (4, [("bread", 2, 4, 5), ("arrow", 6, 12, 5), ("cooked_beef", 2, 4, 4), ("emerald", 1, 3, 4),
@@ -246,6 +251,23 @@ ARENAS = {"gauntlet": {
                    (_SIGHT, 1, 1, 3), (_MUZZLE, 1, 1, 3),
                    ("tacz:attachment@createevenmorerecipes:overseers_stock", 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 2)],
                "createevenmorerecipes:overseer_trophy"),
+}, "frozen_gauntlet": {
+    "block": "gauntlet_lever", "per_player": True,
+    "waves": [
+        [("rime_husk", 4)],
+        [("frost_weaver", 3), ("stray", 2)],
+        [("icebound_sentry", 2), ("rime_husk", 3)],
+        [("sleet_breeze", 2), ("icebound_sentry", 2), ("frost_weaver", 2)],
+    ],
+    "reward": (5, [("emerald", 3, 8, 6), ("experience_bottle", 3, 8, 5), ("golden_apple", 1, 1, 3), ("blue_ice", 2, 6, 2),
+                   ("book+enchant", 1, 1, 4), (_SHARD, 1, 2, 6)], "createevenmorerecipes:rimebound_trophy"),
+}, "rimewarden": {
+    # the boss hall: its lever takes a Rime Key
+    "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:rime_key",
+    "waves": [[("rimewarden", 1)]],
+    "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
+                   ("diamond", 1, 3, 3), ("enchanted_golden_apple", 1, 1, 1), (_TONIC, 2, 3, 3)],
+               "createevenmorerecipes:rimewarden_trophy"),
 }, "proving": {
     "waves": [
         [("pillager", 3), ("zombie", 2)],
@@ -1341,7 +1363,7 @@ def glacier_galleries(b):
     y = r.y
     b.fill((1, y + 2, 1), (19, y + 3, 19), "powder_snow")
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, pool=_VAULTS_POOL + "gauntlet")
     deck = y + 5  # ledge blocks; you stand one above
     b.fill((7, deck, 1), (13, deck, 3), "packed_ice")
     b.fill((7, deck, 17), (13, deck, 19), "packed_ice")
@@ -1373,7 +1395,7 @@ def frozen_cistern(b):
     b.fill((1, y + 2, 1), (19, y + 4, 19), "water")
     b.fill((1, deck, 1), (19, deck, 19), _THIN)
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, pool=_VAULTS_POOL + "puzzle")
     b.fill((8, deck, 1), (12, deck, 2), "polished_tuff")
     b.fill((8, deck, 18), (12, deck, 19), "polished_tuff")
     # a crooked line of sound ice across, and two islands out on the thin
@@ -1458,14 +1480,76 @@ def ice_bridge(b):
     b.spawner(5, r.feet, 18, "trial_glacier")
 
 
+def frozen_gauntlet(b):
+    r = b.room(0, 0, 21, 21, h=10, theme="frost")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x in (4, 16):
+        for z in (4, 16):
+            b.column(x, z, y, r.y + r.h - 2, "blue_ice")
+    for x, z in ((6, 10), (14, 10)):
+        b.put(x, y, z, _BRAZIER)
+    for x in range(1, 20):
+        for z in range(1, 20):
+            if 6.5 <= ((x - 10) ** 2 + (z - 10) ** 2) ** 0.5 < 7.5:
+                b.put(x, r.y + 1, z, "blue_ice")
+    r.lights()
+    b.drum(10, y, 10, "frozen_gauntlet")
+    r.chest("trial_frost", "nw")
+
+
+def thaw_puzzle(b):
+    r = b.room(0, 0, 17, 19, h=8, theme="frost")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # heat them from the shallowest drift to the deepest: each drift stands as high as its crystal's turn
+    for x, z, order in ((2, 4, 3), (14, 4, 1), (2, 8, 2), (14, 8, 4)):
+        b.put(x, y, z, "createevenmorerecipes:thaw_crystal[order=%d,thawed=false]" % order)
+        wall = 1 if x < 8 else 15
+        b.fill((wall, y, z), (wall, y + order - 1, z), "snow_block")
+    b.fill((1, y, 13), (15, r.y + r.h - 2, 13), _SEAL)
+    b.put(8, y, 3, _BRAZIER)
+    r.lights()
+    b.spawner(8, y, 8, "trial_puzzle")
+    b.vault(2, y, 16, "east", "trial")
+    b.vault(14, y, 16, "west", "trial_ominous")
+    b.chest(2, y, 17, "north", "trial_reliquary")
+
+
+def rimewarden_hall(b):
+    r = b.room(0, 0, 21, 21, h=12, theme="frost")
+    b.entrance(r)
+    y = r.feet
+    for x, z in ((4, 6), (16, 6), (4, 11), (16, 11), (6, 16), (14, 16)):
+        b.put(x, y, z, _BRAZIER)
+    for x in (3, 17):
+        for z in (3, 17):
+            b.column(x, z, y, r.y + r.h - 2, "blue_ice|packed_ice")
+    for x in range(1, 20):
+        for z in range(1, 20):
+            if 7.5 <= ((x - 10) ** 2 + (z - 11) ** 2) ** 0.5 < 8.5:
+                b.put(x, r.y + 1, z, "createevenmorerecipes:frost_quartz_bricks")
+    # a throne of ice against the far wall
+    b.fill((7, y, 18), (13, y, 19), "packed_ice")
+    b.fill((9, y + 1, 19), (11, y + 4, 19), "blue_ice")
+    r.lights()
+    b.drum(10, y, 11, "rimewarden")
+    b.chest(1, y, 1, "south", "trial_frost_gate")
+
+
 # a branch of the wing whose room does not fit ends in the alcove
-POOL_FALLBACKS = {_VAULTS_POOL + b: _VAULTS_POOL + "end" for b in ("galleries", "cistern", "reliquary")}
+POOL_FALLBACKS = {_VAULTS_POOL + b: _VAULTS_POOL + "end" for b in ("galleries", "cistern", "reliquary", "gauntlet", "puzzle")}
 
 TRIAL_ROOMS = [
     {"id": "frost_gate", "size": (21, 9, 21), "weight": 80, "build": frost_gate},
     {"id": "glacier_galleries", "size": (21, 17, 21), "weight": 1, "pool": _VAULTS_POOL + "galleries", "build": glacier_galleries},
     {"id": "frozen_cistern", "size": (21, 13, 21), "weight": 1, "pool": _VAULTS_POOL + "cistern", "build": frozen_cistern},
     {"id": "icebound_reliquary", "size": (13, 7, 15), "weight": 1, "pool": _VAULTS_POOL + "reliquary", "build": icebound_reliquary},
+    {"id": "frozen_gauntlet", "size": (21, 10, 21), "weight": 1, "pool": _VAULTS_POOL + "gauntlet", "build": frozen_gauntlet},
+    {"id": "thaw_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _VAULTS_POOL + "puzzle", "build": thaw_puzzle},
+    {"id": "rimewarden_hall", "size": (21, 12, 21), "weight": 40, "build": rimewarden_hall},
     {"id": "frost_alcove", "size": (7, 7, 5), "weight": 1, "pool": _VAULTS_POOL + "end", "build": frost_alcove},
     {"id": "snowdrift_passage", "size": (11, 7, 17), "weight": 6, "build": snowdrift_passage},
     {"id": "ice_bridge", "size": (11, 11, 21), "weight": 6, "build": ice_bridge},

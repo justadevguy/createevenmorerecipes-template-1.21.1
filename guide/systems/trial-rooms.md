@@ -94,6 +94,24 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
 - Test `theFrozenVaultsGenerateBehindTheirGate` generates (does not place) trial chambers until three hold the whole wing.
   First run: 25 chambers, 7 with a gate, 3 whole.
 
+## Frozen Vaults (chat 2): inhabitants and the Rimewarden
+
+| What | Where it is |
+|---|---|
+| `rime_husk`, `icebound_sentry`, `frost_weaver`, `sleet_breeze` | `enemies_table.py`, in the frozen rooms' `trial_*` loadouts |
+| `frozen_gauntlet` | pool `frozen_vaults/gauntlet`, behind the Glacier Galleries: four waves, `rimebound_trophy` |
+| `thaw_puzzle` | pool `frozen_vaults/puzzle`, behind the Frozen Cistern: four `thaw_crystal`s, seal wall, two vaults |
+| `rimewarden_hall` | hallway, weight 40: a lever that takes a `rime_key`, six braziers |
+
+- Enemy powers added for them (`mobkit/MobPowers`): `("chill", seconds)` (every hit, shots too), `("web", range, cooldown)`,
+  `("nova", range, damage, cooldown)`: after 2 s, everyone in range is hurt and frozen unless a lit Rime Brazier within 5
+  blocks shelters them, and that brazier goes out.
+- `thaw_crystal` (`ruins/ThawCrystalBlock`): state `order` 1-4; fire in order, shown by the height of the snow drift beside
+  each. A wrong one refreezes all and chills. The last one melts Rime Seals within 12 blocks. No block entity.
+- Key: four `rime_key_shard` (frozen chests, the gauntlet) craft a `rime_key`. `rimewarden_core` drops from the boss (used by
+  the chat 4 deep vault). The hall is a hallway room of its own, not behind the gate, so the boss does not depend on a deep
+  jigsaw chain.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
-brazier and seals, and the traps' feel were not tried by hand.
+brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand.
