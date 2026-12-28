@@ -1,0 +1,22 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/bronze"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:smokeless_powder"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "extended_mag",
+    "id": "createevenmorerecipes:match_ammo_kit"
+  }
+}

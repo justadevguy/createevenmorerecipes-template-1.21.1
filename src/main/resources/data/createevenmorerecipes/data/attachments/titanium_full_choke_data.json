@@ -1,0 +1,48 @@
+{
+  "weight": 0.3,
+  "smoke_directions": [
+    {
+      "plane_angle": 30,
+      "out_angle": 0
+    },
+    {
+      "plane_angle": -30,
+      "out_angle": 0
+    },
+    {
+      "plane_angle": 150,
+      "out_angle": 0
+    },
+    {
+      "plane_angle": -150,
+      "out_angle": 0
+    }
+  ],
+  "smoke_spread_angle": 15,
+  "ads": {
+    "addend": 0.05
+  },
+  "inaccuracy": {
+    "multiplier": 0.4
+  },
+  "aim_inaccuracy": {
+    "multiplier": 0.4
+  },
+  "sneak_inaccuracy": {
+    "multiplier": 0.4
+  },
+  "lie_inaccuracy": {
+    "multiplier": 0.4
+  },
+  "recoil": {
+    "pitch": {
+      "multiplier": 1.1
+    },
+    "yaw": {
+      "multiplier": 1.1
+    }
+  },
+  "effective_range": {
+    "multiplier": 1.3
+  }
+}

@@ -1,0 +1,206 @@
+"""TaCZ attachments, one entry each. Run tools/tables/gen_gun_mods.py after editing. Needs TaCZ's default pack in run/tacz.
+
+MODS entry:
+  id, name, desc   ids are lowercase; desc is the tooltip
+  base             TaCZ attachment id: model, slot (the attachment type) and the data it starts from
+  color            palette name (gen_frontline.PAL, plus "frost")
+  page             key of PAGES: the JEI info page it is listed on
+  recipe           [(ingredient, count)] "ns:item" or "#tag" at the Gun Smith Table, or None (loot only)
+  tags             TaCZ attachment tags (which guns take it); () lists it on our own guns' allow lists only
+  data             keys of TaCZ's attachment data that replace the base's (weight, ads, recoil, silence, ...); None removes a key
+  melee            optional melee data of the attachment (distance, range_angle, cooldown, damage, knockback, prep)
+  effects          with melee: [(mob effect, seconds, level)]
+"""
+
+_P = "#createevenmorerecipes:gated/"
+_M = "createevenmorerecipes:"
+
+
+def p(metal, n=1):
+    return (_P + "plates/" + metal, n)
+
+
+def rod(metal, n=1):
+    return (_P + "rods/" + metal, n)
+
+
+def bush(metal, n=1):
+    return (_P + "bushings/" + metal, n)
+
+
+def x(v):
+    return {"multiplier": v}
+
+
+def add(v):
+    return {"addend": v}
+
+
+def recoil(pitch, yaw):
+    return {"pitch": x(pitch), "yaw": x(yaw)}
+
+
+def silence(reduction):
+    return {"distance_addend": -reduction, "use_silence_sound": True}
+
+
+KIT = ("ammo_mod", "ammo_mod_no_he")
+BAYONET = ("bayonet_ar", "bayonet_ak", "bayonet_other", "muzzle")
+SILENCER = ("muzzle_silencer", "muzzle", "pistol_silencer", "pistol_muzzle")
+BRAKE = ("muzzle_brake", "muzzle")
+# a kit sits in the magazine slot, so it gives no extra rounds; TaCZ's own kits also carry an extended magazine level
+NO_MAG = {"extended_mag_level": None, "pierce": None, "armor_ignore": None, "ignite": None}
+
+PAGES = {
+    "kits": "Ammo kits go in the magazine slot, so a gun with a kit has no extended magazine. Match: tighter and faster, "
+            "more head damage. Overpressure: 30% more damage but harder to control. Subsonic: quiet and slow, 15% less "
+            "damage, little recoil. Slug: a shotgun fires one solid slug.",
+    "bayonets": "Bayonets hang under the muzzle and strike in melee. Bronze poisons, Red Alloy stuns, Blazesteel withers, "
+                "Cryosteel chills and weakens.",
+    "suppressors": "Suppressors quieten a gun. Higher tiers are quieter, weigh less and cost less range and accuracy.",
+    "muzzles": "Brakes cut recoil, compensators tighten aim from the hip and chokes narrow a shotgun's spread.",
+    "mags": "Drum magazines hold the most but aim slowly. Quick-draw magazines aim faster. Light magazines weigh almost "
+            "nothing. Shotguns and sniper rifles have their own.",
+    "stocks": "Light stocks aim fast, heavy stocks soak recoil and hit hard in melee, marksman stocks steady aimed shots.",
+    "grips": "Foregrips tame recoil. Hand stops and stubby grips aim faster and move lighter.",
+}
+
+MODS = [
+    # ---- ammo kits (magazine slot)
+    {"id": "match_ammo_kit", "name": "Match Ammo Kit", "desc": "Hand-loaded rounds: accurate and fast.",
+     "base": "ammo_mod_fmj", "color": "bronze", "page": "kits", "tags": KIT,
+     "recipe": [p("bronze", 2), (_M + "smokeless_powder", 4)],
+     "data": {**NO_MAG, "damage": x(1.0), "inaccuracy": x(0.75), "aim_inaccuracy": x(0.6), "ammo_speed": x(1.15),
+              "head_shot": add(0.25), "weight": 0.3}},
+    {"id": "overpressure_ammo_kit", "name": "Overpressure Ammo Kit", "desc": "Hot loads: more damage, more kick.",
+     "base": "ammo_mod_overpressure_recoil", "color": "red_alloy", "page": "kits", "tags": KIT,
+     "recipe": [p("steel", 2), (_M + "smokeless_powder", 8)],
+     "data": {**NO_MAG, "damage": x(1.3), "ammo_speed": x(1.1), "recoil": recoil(1.3, 1.25), "inaccuracy": x(1.25),
+              "aim_inaccuracy": x(1.25), "knockback": x(1.5), "weight": 0.3}},
+    {"id": "subsonic_ammo_kit", "name": "Subsonic Ammo Kit", "desc": "Slow, quiet loads with a soft kick.",
+     "base": "ammo_mod_hp", "color": "cast_iron", "page": "kits", "tags": KIT,
+     "recipe": [p("cast_iron", 2), ("minecraft:gunpowder", 4)],
+     "data": {**NO_MAG, "damage": x(0.85), "ammo_speed": x(0.6), "recoil": recoil(0.75, 0.75), "silence": silence(20),
+              "weight": 0.3}},
+    {"id": "slug_ammo_kit", "name": "Slug Ammo Kit", "desc": "Turns a shotgun blast into one solid slug.",
+     "base": "ammo_mod_slug", "color": "tool_steel", "page": "kits", "tags": ("ammo_mod_slug", "ammo_mod_shotgun_exclusive"),
+     "recipe": [p("tool_steel", 2), (_M + "smokeless_powder", 6)],
+     "data": {**NO_MAG, "damage": x(0.8), "inaccuracy": x(0.5), "aim_inaccuracy": x(0.15), "ammo_speed": x(1.15),
+              "weight": 0.3}},
+    # ---- effect bayonets
+    {"id": "bronze_barbed_bayonet", "name": "Barbed Bronze Bayonet", "desc": "Hooked blade that poisons.",
+     "base": "bayonet_m9", "color": "bronze", "page": "bayonets", "tags": BAYONET,
+     "recipe": [p("bronze", 2), rod("wrought_iron")], "data": {"weight": 0.35},
+     "melee": {"distance": 2, "range_angle": 45, "cooldown": 0, "damage": 6, "knockback": 0.4, "prep": 0.1},
+     "effects": [("minecraft:poison", 4, 1)]},
+    {"id": "red_alloy_shock_bayonet", "name": "Red-Alloy Shock Bayonet", "desc": "Live blade that stuns on a hit.",
+     "base": "bayonet_6h3", "color": "red_alloy", "page": "bayonets", "tags": BAYONET,
+     "recipe": [p("red_alloy", 2), (_P + "wires/red_alloy", 2), rod("steel")], "data": {"weight": 0.4},
+     "melee": {"distance": 2, "range_angle": 45, "cooldown": 0, "damage": 6, "knockback": 0.4, "prep": 0.1},
+     "effects": [("minecraft:slowness", 1, 4), ("minecraft:glowing", 5, 1)]},
+    {"id": "blazesteel_searing_bayonet", "name": "Blazesteel Searing Bayonet", "desc": "A hot blade that leaves wounds festering.",
+     "base": "bayonet_m9", "color": "blazesteel", "page": "bayonets", "tags": BAYONET,
+     "recipe": [p("blazesteel", 2), rod("blazesteel")], "data": {"weight": 0.4},
+     "melee": {"distance": 2, "range_angle": 45, "cooldown": 0, "damage": 9, "knockback": 0.4, "prep": 0.1},
+     "effects": [("minecraft:wither", 4, 2)]},
+    {"id": "cryosteel_rime_bayonet", "name": "Cryosteel Rime Bayonet", "desc": "Frozen blade that slows and saps.",
+     "base": "bayonet_6h3", "color": "frost", "page": "bayonets", "tags": BAYONET,
+     "recipe": [p("cryosteel", 2), rod("cryosteel")], "data": {"weight": 0.35},
+     "melee": {"distance": 2.5, "range_angle": 45, "cooldown": 0, "damage": 9, "knockback": 0.6, "prep": 0.1},
+     "effects": [("minecraft:slowness", 4, 3), ("minecraft:weakness", 4, 2)]},
+    # ---- suppressor tiers
+    {"id": "bronze_muffler", "name": "Bronze Muffler", "desc": "A simple can that takes the edge off the shot.",
+     "base": "muzzle_silencer_ptilopsis", "color": "bronze", "page": "suppressors", "tags": SILENCER,
+     "recipe": [p("bronze", 3), bush("bronze")],
+     "data": {"weight": 0.4, "ads": add(0.04), "inaccuracy": x(1.15), "effective_range": x(0.75), "silence": silence(12)}},
+    {"id": "hardened_suppressor", "name": "Hardened Suppressor", "desc": "Thick hardened baffles that last and hush.",
+     "base": "muzzle_silencer_ursus", "color": "hardened_steel", "page": "suppressors", "tags": SILENCER,
+     "recipe": [p("hardened_steel", 3), bush("tool_steel", 2)],
+     "data": {"weight": 0.5, "ads": add(0.05), "inaccuracy": x(1.0), "effective_range": x(0.95), "silence": silence(26),
+              "recoil": recoil(0.85, 0.85)}},
+    {"id": "titanium_monocore_suppressor", "name": "Titanium Monocore Suppressor", "desc": "Featherweight one-piece baffle core.",
+     "base": "muzzle_silencer_phantom_s1", "color": "titanium", "page": "suppressors", "tags": SILENCER,
+     "recipe": [p("titanium_carbide", 3), bush("titanium_carbide", 2)],
+     "data": {"weight": 0.15, "ads": add(0.02), "inaccuracy": x(0.95), "effective_range": x(1.1), "silence": silence(28), "rpm": None,
+              "recoil": recoil(0.85, 0.85)}},
+    {"id": "cryosteel_whisper_suppressor", "name": "Cryosteel Whisper Suppressor", "desc": "Cold steel that swallows the sound.",
+     "base": "muzzle_silencer_knight_qd", "color": "frost", "page": "suppressors", "tags": SILENCER,
+     "recipe": [p("cryosteel", 3), bush("cryosteel", 2)],
+     "data": {"weight": 0.25, "ads": add(0.03), "inaccuracy": x(0.85), "effective_range": x(1.25), "silence": silence(36),
+              "head_shot": add(0.2), "recoil": recoil(0.75, 0.8)}},
+    # ---- brakes, compensators, chokes
+    {"id": "hardened_muzzle_brake", "name": "Hardened Muzzle Brake", "desc": "Heavy brake for big kicks.",
+     "base": "muzzle_brake_pioneer", "color": "hardened_steel", "page": "muzzles", "tags": BRAKE,
+     "recipe": [p("hardened_steel", 2), bush("tool_steel")],
+     "data": {"weight": 0.45, "ads": add(0.035), "inaccuracy": x(1.1), "recoil": recoil(0.65, 0.7)}},
+    {"id": "titanium_compensator", "name": "Titanium Compensator", "desc": "Light compensator for hip fire.",
+     "base": "muzzle_compensator_trident", "color": "titanium", "page": "muzzles", "tags": ("muzzle_compensator", "muzzle"),
+     "recipe": [p("titanium_carbide", 2), bush("titanium_carbide")],
+     "data": {"weight": 0.05, "ads": add(0.0), "inaccuracy": x(0.7), "recoil": recoil(0.9, 0.55)}},
+    {"id": "bronze_pistol_compensator", "name": "Bronze Pistol Compensator", "desc": "Keeps a sidearm on target.",
+     "base": "muzzle_brake_timeless50", "color": "bronze", "page": "muzzles", "tags": ("pistol_compensator", "pistol_muzzle"),
+     "recipe": [p("bronze", 2), bush("bronze")],
+     "data": {"weight": 0.15, "ads": add(0.015), "recoil": recoil(0.8, 0.75), "inaccuracy": x(0.9)}},
+    {"id": "bronze_skeet_choke", "name": "Bronze Skeet Choke", "desc": "Light choke: a tighter spread, hardly any kick.",
+     "base": "muzzle_choke_sg", "color": "bronze", "page": "muzzles", "tags": ("muzzle_shotgun",),
+     "recipe": [p("bronze", 2), bush("bronze")],
+     "data": {"weight": 0.2, "ads": add(0.02), "inaccuracy": x(0.8), "aim_inaccuracy": x(0.8), "sneak_inaccuracy": x(0.8),
+              "lie_inaccuracy": x(0.8), "recoil": recoil(1.0, 1.0)}},
+    {"id": "titanium_full_choke", "name": "Titanium Full Choke", "desc": "The tightest choke: a narrow, long-reaching spread.",
+     "base": "muzzle_choke_sg", "color": "titanium", "page": "muzzles", "tags": ("muzzle_shotgun",),
+     "recipe": [p("titanium_carbide", 2), bush("titanium_carbide")],
+     "data": {"weight": 0.3, "ads": add(0.05), "inaccuracy": x(0.4), "aim_inaccuracy": x(0.4), "sneak_inaccuracy": x(0.4),
+              "lie_inaccuracy": x(0.4), "effective_range": x(1.3), "recoil": recoil(1.1, 1.1)}},
+    # ---- magazines
+    {"id": "cast_iron_drum_mag", "name": "Cast Iron Drum Magazine", "desc": "Holds the most rounds, slow to bring up.",
+     "base": "extended_mag_3", "color": "cast_iron", "page": "mags", "tags": ("extended_mag",),
+     "recipe": [p("cast_iron", 3), (_P + "springs/spring_steel", 2)],
+     "data": {"weight": 1.3, "ads": add(0.09), "extended_mag_level": 3}},
+    {"id": "bronze_quickdraw_mag", "name": "Bronze Quick-Draw Magazine", "desc": "A flared well for faster handling.",
+     "base": "extended_mag_1", "color": "bronze", "page": "mags", "tags": ("extended_mag", "light_extended_mag"),
+     "recipe": [p("bronze", 2), (_P + "springs/spring_steel", 1)],
+     "data": {"weight": -0.1, "ads": add(-0.04), "extended_mag_level": 1}},
+    {"id": "titanium_light_mag", "name": "Titanium Light Magazine", "desc": "More rounds for almost no weight.",
+     "base": "extended_mag_2", "color": "titanium", "page": "mags", "tags": ("extended_mag", "light_extended_mag"),
+     "recipe": [p("titanium_carbide", 2), (_P + "springs/spring_steel", 2)],
+     "data": {"weight": 0.0, "ads": add(-0.01), "extended_mag_level": 2}},
+    {"id": "hardened_shotgun_mag", "name": "Hardened Shell Tube", "desc": "The longest shell tube.",
+     "base": "shotgun_extended_mag_3", "color": "hardened_steel", "page": "mags", "tags": ("shotgun_extended_mag",),
+     "recipe": [p("hardened_steel", 2), rod("tool_steel", 2)],
+     "data": {"weight": 0.5, "ads": add(0.02), "extended_mag_level": 3}},
+    {"id": "titanium_sniper_mag", "name": "Titanium Sniper Magazine", "desc": "A deep, light box for a marksman's rifle.",
+     "base": "sniper_extended_mag_3", "color": "titanium", "page": "mags", "tags": ("sniper_extended_mag",),
+     "recipe": [p("titanium_carbide", 3), rod("titanium_carbide")],
+     "data": {"weight": 0.5, "ads": add(0.035), "extended_mag_level": 3}},
+    # ---- stocks
+    {"id": "titanium_skeleton_stock", "name": "Titanium Skeleton Stock", "desc": "Barely there: aims and moves fast.",
+     "base": "stock_ripstock", "color": "titanium", "page": "stocks", "tags": ("stock",),
+     "recipe": [p("titanium_carbide", 1), rod("titanium_carbide", 2)],
+     "data": {"weight": -0.4, "ads": add(-0.035), "aim_inaccuracy": x(1.1), "recoil": recoil(0.95, 0.95)}},
+    {"id": "cast_iron_bulwark_stock", "name": "Cast Iron Bulwark Stock", "desc": "Heavy, steady, and a fine club.",
+     "base": "stock_heavy_ctr", "color": "cast_iron", "page": "stocks", "tags": ("stock",),
+     "recipe": [p("cast_iron", 4), rod("steel", 2)],
+     "data": {"weight": 1.6, "ads": add(0.07), "recoil": recoil(0.6, 0.55)},
+     "melee": {"distance": 2, "range_angle": 40, "cooldown": 0.3, "damage": 9, "knockback": 1.0, "prep": 0.2}},
+    {"id": "tool_steel_marksman_stock", "name": "Tool-Steel Marksman Stock", "desc": "Cheek weld for long shots.",
+     "base": "stock_psg", "color": "tool_steel", "page": "stocks", "tags": ("stock_sniper", "stock"),
+     "recipe": [p("tool_steel", 3), rod("tool_steel")],
+     "data": {"weight": 0.7, "ads": add(0.04), "aim_inaccuracy": x(0.65), "head_shot": add(0.2), "recoil": recoil(0.8, 0.75)}},
+    # ---- foregrips and hand stops
+    {"id": "bronze_hand_stop", "name": "Bronze Hand Stop", "desc": "A small stop that lets you aim quickly.",
+     "base": "grip_magpul_afg", "color": "bronze", "page": "grips", "tags": ("grip_afg", "grip"),
+     "recipe": [p("bronze", 1), rod("wrought_iron")],
+     "data": {"weight": -0.1, "ads": add(-0.02), "recoil": recoil(1.0, 0.9)}},
+    {"id": "hardened_hand_stop", "name": "Hardened Hand Stop", "desc": "A firm stop that stops the muzzle wandering.",
+     "base": "grip_se_5", "color": "hardened_steel", "page": "grips", "tags": ("grip_afg", "grip"),
+     "recipe": [p("hardened_steel", 2), rod("tool_steel")],
+     "data": {"weight": 0.1, "ads": add(-0.015), "recoil": recoil(0.9, 0.65), "inaccuracy": x(0.85)}},
+    {"id": "tool_steel_stubby_grip", "name": "Tool-Steel Stubby Grip", "desc": "Short grip for hip fire on the move.",
+     "base": "grip_td", "color": "tool_steel", "page": "grips", "tags": ("grip_vertical", "grip"),
+     "recipe": [p("tool_steel", 2), bush("tool_steel")],
+     "data": {"weight": 0.05, "inaccuracy": x(0.7), "aim_inaccuracy": x(0.85), "recoil": recoil(0.9, 0.9)}},
+    {"id": "titanium_vertical_grip", "name": "Titanium Vertical Grip", "desc": "Light grip that holds the muzzle down.",
+     "base": "grip_vertical_talon", "color": "titanium", "page": "grips", "tags": ("grip_vertical", "grip"),
+     "recipe": [p("titanium_carbide", 2), bush("titanium_carbide")],
+     "data": {"weight": 0.1, "aim_inaccuracy": x(0.75), "recoil": recoil(0.65, 0.85)}},
+]

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_quickdraw_mag.name",
+  "display": "createevenmorerecipes:bronze_quickdraw_mag_display",
+  "data": "createevenmorerecipes:bronze_quickdraw_mag_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_quickdraw_mag.desc",
+  "type": "extended_mag",
+  "sort": 218
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_barbed_bayonet.name",
+  "display": "createevenmorerecipes:bronze_barbed_bayonet_display",
+  "data": "createevenmorerecipes:bronze_barbed_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_barbed_bayonet.desc",
+  "type": "muzzle",
+  "sort": 204
+}

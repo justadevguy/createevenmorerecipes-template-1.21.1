@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.subsonic_ammo_kit.name",
+  "display": "createevenmorerecipes:subsonic_ammo_kit_display",
+  "data": "createevenmorerecipes:subsonic_ammo_kit_data",
+  "tooltip": "createevenmorerecipes.attachment.subsonic_ammo_kit.desc",
+  "type": "extended_mag",
+  "sort": 202
+}

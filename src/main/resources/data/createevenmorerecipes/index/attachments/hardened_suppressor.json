@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.hardened_suppressor.name",
+  "display": "createevenmorerecipes:hardened_suppressor_display",
+  "data": "createevenmorerecipes:hardened_suppressor_data",
+  "tooltip": "createevenmorerecipes.attachment.hardened_suppressor.desc",
+  "type": "muzzle",
+  "sort": 209
+}

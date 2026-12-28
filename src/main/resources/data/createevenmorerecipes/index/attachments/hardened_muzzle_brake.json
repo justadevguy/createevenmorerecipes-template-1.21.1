@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.hardened_muzzle_brake.name",
+  "display": "createevenmorerecipes:hardened_muzzle_brake_display",
+  "data": "createevenmorerecipes:hardened_muzzle_brake_data",
+  "tooltip": "createevenmorerecipes.attachment.hardened_muzzle_brake.desc",
+  "type": "muzzle",
+  "sort": 212
+}

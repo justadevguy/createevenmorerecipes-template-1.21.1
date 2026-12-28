@@ -1,0 +1,10 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/bronze_muffler",
+  "model": "tacz:attachment/muzzle_silencer_ptilopsis_geo",
+  "texture": "createevenmorerecipes:attachment/uv/bronze_muffler",
+  "sounds": {
+    "install": "tacz:attachments/muzzle_general",
+    "uninstall": "tacz:attachments/muzzle_general"
+  },
+  "muzzle_flash_offset": 7.5
+}

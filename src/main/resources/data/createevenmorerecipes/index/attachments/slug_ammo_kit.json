@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.slug_ammo_kit.name",
+  "display": "createevenmorerecipes:slug_ammo_kit_display",
+  "data": "createevenmorerecipes:slug_ammo_kit_data",
+  "tooltip": "createevenmorerecipes.attachment.slug_ammo_kit.desc",
+  "type": "extended_mag",
+  "sort": 203
+}

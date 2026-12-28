@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_skeet_choke.name",
+  "display": "createevenmorerecipes:bronze_skeet_choke_display",
+  "data": "createevenmorerecipes:bronze_skeet_choke_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_skeet_choke.desc",
+  "type": "muzzle",
+  "sort": 215
+}

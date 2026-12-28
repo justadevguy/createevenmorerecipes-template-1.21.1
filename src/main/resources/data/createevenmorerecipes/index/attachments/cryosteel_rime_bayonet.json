@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.cryosteel_rime_bayonet.name",
+  "display": "createevenmorerecipes:cryosteel_rime_bayonet_display",
+  "data": "createevenmorerecipes:cryosteel_rime_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.cryosteel_rime_bayonet.desc",
+  "type": "muzzle",
+  "sort": 207
+}
