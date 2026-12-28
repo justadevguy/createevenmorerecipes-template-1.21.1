@@ -367,5 +367,23 @@
    "item.createevenmorerecipes.thaw_tonic.tooltip.behaviour1",
    "createevenmorerecipes.info.item.thaw_tonic"
   ]
+ },
+ "hoarfrost_cannon": {
+  "hash": "917c1f0a4dbd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/hoarfrost_cannon.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hoarfrost_cannon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/hoarfrost_cannon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.hoarfrost_cannon",
+   "item.createevenmorerecipes.hoarfrost_cannon.tooltip.summary",
+   "item.createevenmorerecipes.hoarfrost_cannon.tooltip.condition1",
+   "item.createevenmorerecipes.hoarfrost_cannon.tooltip.behaviour1",
+   "item.createevenmorerecipes.hoarfrost_cannon.tooltip.condition2",
+   "item.createevenmorerecipes.hoarfrost_cannon.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.hoarfrost_cannon"
+  ]
  }
 }

@@ -77,5 +77,9 @@ public final class GeneratedGear {
                 .does(GearAction.warm())
                 .does(GearAction.heal(4f))
                 .does(GearAction.effect("minecraft:fire_resistance", 20, 0)));
+        GearKit.gear("hoarfrost_cannon", GearSpec.spray(10).uses(500).cooldown(30)
+                .does(GearAction.damage(6f))
+                .does(GearAction.chill(6))
+                .does(GearAction.push(0.6)));
     }
 }

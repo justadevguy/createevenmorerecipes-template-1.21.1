@@ -6,7 +6,11 @@ import java.util.List;
 public final class GeneratedTrialRooms {
     public static final List<TrialRooms.Room> ROOMS = List.of(
         new TrialRooms.Room("frost_gate", "minecraft:trial_chambers/hallway", 80),
-        new TrialRooms.Room("rimewarden_hall", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("rimewarden_hall", "minecraft:trial_chambers/hallway", 60),
+        new TrialRooms.Room("buried_engine", "minecraft:trial_chambers/hallway", 30),
+        new TrialRooms.Room("frozen_archive", "minecraft:trial_chambers/hallway", 30),
+        new TrialRooms.Room("hoarfrost_barracks", "minecraft:trial_chambers/hallway", 30),
+        new TrialRooms.Room("deep_vault", "minecraft:trial_chambers/hallway", 60),
         new TrialRooms.Room("snowdrift_passage", "minecraft:trial_chambers/hallway", 6),
         new TrialRooms.Room("ice_bridge", "minecraft:trial_chambers/hallway", 6),
         new TrialRooms.Room("copper_gearworks", "minecraft:trial_chambers/hallway", 60),

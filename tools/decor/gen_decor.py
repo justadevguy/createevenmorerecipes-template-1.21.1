@@ -245,6 +245,7 @@ BLOCKS = [
     ("broodkeeper_trophy", "statue", None, "minecraft:block/moss_block|minecraft:block/deepslate_bricks", "Broodkeeper Trophy", {"found": True}),
     ("forgehand_trophy", "statue", None, "minecraft:block/magma|minecraft:block/copper_block", "Forgehand Trophy", {"found": True}),
     ("rimebound_trophy", "statue", None, "minecraft:block/packed_ice|minecraft:block/polished_tuff", "Rimebound Trophy", {"found": True}),
+    ("hoarfrost_trophy", "statue", None, "minecraft:block/blue_ice|minecraft:block/oxidized_copper", "Hoarfrost Trophy", {"found": True}),
     ("rimewarden_trophy", "statue", None, "minecraft:block/blue_ice|minecraft:block/tuff_bricks", "Rimewarden Trophy", {"found": True}),
     ("overseer_trophy", "statue", None, "minecraft:block/oxidized_copper|minecraft:block/gold_block", "Overseer Trophy", {"found": True}),
     ("copper_sentry_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/polished_tuff", "Copper Sentry Trophy", {"found": True}),

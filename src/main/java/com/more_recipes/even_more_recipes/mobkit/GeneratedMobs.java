@@ -39,7 +39,9 @@ public final class GeneratedMobs {
         new MobSpec("sleet_breeze", "breeze", 0xE4F6FC, 0x6A9CC4, 30.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
             List.of(MobSpec.p("chill", 4))),
         new MobSpec("rimewarden", "vindicator", 0x1F4A66, 0xAEE6F8, 360.0, 10.0, 0.0, 9.0, 0.9, 1.6, 40, "minecraft:diamond_axe", BossEvent.BossBarColor.BLUE,
-            List.of(MobSpec.p("chill", 3), MobSpec.p("slam", 5, 8, 130), MobSpec.p("nova", 14, 8, 280), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rime_husk", 3, 320), MobSpec.p("below", 0.66D, "mortar", 2.5D, 7, 100), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))));
+            List.of(MobSpec.p("chill", 3), MobSpec.p("slam", 5, 8, 130), MobSpec.p("nova", 14, 8, 280), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rime_husk", 3, 320), MobSpec.p("below", 0.66D, "mortar", 2.5D, 7, 100), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))),
+        new MobSpec("hoarfrost_engine", "walker", 0x2A3C52, 0x9FF0FF, 420.0, 12.0, 0.2, 11.0, 1.0, 1.0, 40, "", BossEvent.BossBarColor.WHITE,
+            List.of(MobSpec.p("front_armor", 0.45D, 1.5D), MobSpec.p("chill", 4), MobSpec.p("slam", 5, 10, 130), MobSpec.p("beam", 32, 12, 120), MobSpec.p("below", 0.66D, "turret", 24, 6, 14), MobSpec.p("below", 0.66D, "mortar", 3, 9, 110), MobSpec.p("below", 0.33D, "nova", 14, 9, 260), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 3))));
 
     private GeneratedMobs() {
     }

@@ -91,6 +91,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import com.more_recipes.even_more_recipes.ruins.WarDrumBlockEntity;
 import com.more_recipes.even_more_recipes.mobkit.MobKit;
+import com.more_recipes.even_more_recipes.dread.DreadSwap;
 import com.more_recipes.even_more_recipes.ruins.GeneratedTrialRooms;
 import com.more_recipes.even_more_recipes.ruins.TrialRooms;
 import net.minecraft.world.entity.Entity;
@@ -927,6 +928,9 @@ public class SmokeGameTests {
 
     // ---- structures ---------------------------------------------------------------------------------------------
 
+    private static final List<String> FROZEN_ROOMS = List.of("frost_gate", "glacier_galleries", "frozen_cistern", "frozen_gauntlet",
+        "thaw_puzzle", "snowdrift_passage", "ice_bridge", "buried_engine", "frozen_archive", "hoarfrost_barracks", "deep_vault", "snowdrift_passage", "ice_bridge");
+
     /**
      * Every structure template of ours (the ruins of structures_table.py and the Dread Sanctum) is placed: its trial
      * spawners keep their mob lists (a config that fails to parse silently becomes empty), every mob exists, and every
@@ -951,6 +955,15 @@ public class SmokeGameTests {
                     BlockEntity be = level.getBlockEntity(pos);
                     if (be instanceof TrialSpawnerBlockEntity) {
                         spawners++;
+                        CompoundTag saved = be.saveWithoutMetadata(level.registryAccess());
+                        if (FROZEN_ROOMS.stream().anyMatch(room -> id.getPath().equals("trial/" + room))) {
+                            if (!DreadSwap.corruptSpawner(level, pos.immutable())) {
+                                p.add(id.toString(), "a spawner a Dread trial cannot take over");
+                            }
+                            level.setBlockAndUpdate(pos, Blocks.TRIAL_SPAWNER.defaultBlockState());
+                            be = level.getBlockEntity(pos);
+                            be.loadWithComponents(saved, level.registryAccess());
+                        }
                         CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
                         for (String key : new String[] {"normal_config", "ominous_config"}) {
                             // Vanilla leaves ominous_config out when it equals the normal one.
@@ -1002,7 +1015,8 @@ public class SmokeGameTests {
      */
     @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
     public static void theFrozenVaultsGenerateBehindTheirGate(GameTestHelper helper) {
-        List<String> deep = List.of("frozen_gauntlet", "thaw_puzzle", "rimewarden_hall");
+        List<String> deep = List.of("frozen_gauntlet", "thaw_puzzle", "rimewarden_hall", "buried_engine", "frozen_archive",
+            "hoarfrost_barracks", "deep_vault", "snowdrift_passage", "ice_bridge");
         ServerLevel level = helper.getLevel();
         Structure chambers = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
             .getOrThrow(BuiltinStructures.TRIAL_CHAMBERS);
@@ -1017,7 +1031,8 @@ public class SmokeGameTests {
             for (StructurePiece piece : start.getPieces()) {
                 String element = piece instanceof PoolElementStructurePiece p ? p.getElement().toString() : "";
                 for (String room : new String[] {"frost_gate", "glacier_galleries", "frozen_cistern", "icebound_reliquary",
-                    "frost_alcove", "snowdrift_passage", "ice_bridge", "frozen_gauntlet", "thaw_puzzle", "rimewarden_hall"}) {
+                    "frost_alcove", "snowdrift_passage", "ice_bridge", "frozen_gauntlet", "thaw_puzzle", "rimewarden_hall",
+                    "buried_engine", "frozen_archive", "hoarfrost_barracks", "deep_vault"}) {
                     if (element.contains("trial/" + room)) {
                         rooms.add(room);
                     }
@@ -1028,8 +1043,8 @@ public class SmokeGameTests {
             whole += rooms.containsAll(List.of("glacier_galleries", "frozen_cistern", "icebound_reliquary")) ? 1 : 0;
         }
         CreateEvenMoreRecipes.LOGGER.info("[frozen vaults] {} chambers: {} with a whole wing, rooms {}", tried, whole, found);
-        if (whole == 0 || !found.keySet().containsAll(deep) || !found.containsKey("snowdrift_passage") || !found.containsKey("ice_bridge")) {
-            helper.fail(tried + " chambers, " + gates + " with a Frost Gate, none whole or a hallway room missing: " + found);
+        if (whole == 0 || !found.keySet().containsAll(deep)) {
+            helper.fail(tried + " chambers, " + gates + " with a Frost Gate, " + whole + " whole, or a room missing: " + found);
         }
         helper.succeed();
     }
