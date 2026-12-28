@@ -1,0 +1,135 @@
+{
+ "bandolier": {
+  "hash": "7785af0efbb2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/bandolier.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bandolier.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/bandolier.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/bandolier.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.bandolier",
+   "item.createevenmorerecipes.bandolier.tooltip.summary",
+   "item.createevenmorerecipes.bandolier.tooltip.condition1",
+   "item.createevenmorerecipes.bandolier.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.bandolier",
+   "advancements.createevenmorerecipes.ammo_box.bandolier.title",
+   "advancements.createevenmorerecipes.ammo_box.bandolier.description"
+  ]
+ },
+ "bronze_ammo_box": {
+  "hash": "46c49f8cee42",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/bronze_ammo_box.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bronze_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/bronze_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/bronze_ammo_box.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.bronze_ammo_box",
+   "item.createevenmorerecipes.bronze_ammo_box.tooltip.summary",
+   "item.createevenmorerecipes.bronze_ammo_box.tooltip.condition1",
+   "item.createevenmorerecipes.bronze_ammo_box.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.bronze_ammo_box",
+   "advancements.createevenmorerecipes.ammo_box.bronze_ammo_box.title",
+   "advancements.createevenmorerecipes.ammo_box.bronze_ammo_box.description"
+  ]
+ },
+ "steel_ammo_box": {
+  "hash": "0cf41853536a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/steel_ammo_box.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/steel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/steel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/steel_ammo_box.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.steel_ammo_box",
+   "item.createevenmorerecipes.steel_ammo_box.tooltip.summary",
+   "item.createevenmorerecipes.steel_ammo_box.tooltip.condition1",
+   "item.createevenmorerecipes.steel_ammo_box.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.steel_ammo_box",
+   "advancements.createevenmorerecipes.ammo_box.steel_ammo_box.title",
+   "advancements.createevenmorerecipes.ammo_box.steel_ammo_box.description"
+  ]
+ },
+ "tool_steel_ammo_box": {
+  "hash": "261cafc5750a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/tool_steel_ammo_box.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tool_steel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/tool_steel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/tool_steel_ammo_box.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.tool_steel_ammo_box",
+   "item.createevenmorerecipes.tool_steel_ammo_box.tooltip.summary",
+   "item.createevenmorerecipes.tool_steel_ammo_box.tooltip.condition1",
+   "item.createevenmorerecipes.tool_steel_ammo_box.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.tool_steel_ammo_box",
+   "advancements.createevenmorerecipes.ammo_box.tool_steel_ammo_box.title",
+   "advancements.createevenmorerecipes.ammo_box.tool_steel_ammo_box.description"
+  ]
+ },
+ "titanium_ammo_box": {
+  "hash": "dbe458fd68cf",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/titanium_ammo_box.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/titanium_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/titanium_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/titanium_ammo_box.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.titanium_ammo_box",
+   "item.createevenmorerecipes.titanium_ammo_box.tooltip.summary",
+   "item.createevenmorerecipes.titanium_ammo_box.tooltip.condition1",
+   "item.createevenmorerecipes.titanium_ammo_box.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.titanium_ammo_box",
+   "advancements.createevenmorerecipes.ammo_box.titanium_ammo_box.title",
+   "advancements.createevenmorerecipes.ammo_box.titanium_ammo_box.description"
+  ]
+ },
+ "blazesteel_ammo_box": {
+  "hash": "da1c3e7e9bc8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/blazesteel_ammo_box.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/blazesteel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/blazesteel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/blazesteel_ammo_box.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.blazesteel_ammo_box",
+   "item.createevenmorerecipes.blazesteel_ammo_box.tooltip.summary",
+   "item.createevenmorerecipes.blazesteel_ammo_box.tooltip.condition1",
+   "item.createevenmorerecipes.blazesteel_ammo_box.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.blazesteel_ammo_box",
+   "advancements.createevenmorerecipes.ammo_box.blazesteel_ammo_box.title",
+   "advancements.createevenmorerecipes.ammo_box.blazesteel_ammo_box.description"
+  ]
+ },
+ "cryosteel_ammo_box": {
+  "hash": "c29340a0d18d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/ammo_box/cryosteel_ammo_box.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cryosteel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/ammo_box/cryosteel_ammo_box.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/ammo_box/cryosteel_ammo_box.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.cryosteel_ammo_box",
+   "item.createevenmorerecipes.cryosteel_ammo_box.tooltip.summary",
+   "item.createevenmorerecipes.cryosteel_ammo_box.tooltip.condition1",
+   "item.createevenmorerecipes.cryosteel_ammo_box.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.cryosteel_ammo_box",
+   "advancements.createevenmorerecipes.ammo_box.cryosteel_ammo_box.title",
+   "advancements.createevenmorerecipes.ammo_box.cryosteel_ammo_box.description"
+  ]
+ }
+}

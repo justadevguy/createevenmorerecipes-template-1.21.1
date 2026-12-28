@@ -1,0 +1,230 @@
+"""War Ruins enemies: their entity textures (vanilla layouts recoloured, plus armor and kit painted on the UV faces), loot,
+entity type tags and text. Run after editing: python3 tools/ruins/gen_ruins.py. Java: src/.../ruins/."""
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import genlib as g
+
+M = g.MOD
+
+
+def faces(u, v, w, h, d):
+    """The texture rectangles (x, y, width, height) of a model box of w*h*d pixels at texOffs(u, v)."""
+    return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "side": (u, v + d, d, h), "front": (u + d, v + d, w, h),
+            "other": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+
+# IllagerModel boxes (64x64)
+HEAD, BODY, ROBE = faces(0, 0, 8, 10, 8), faces(16, 20, 8, 12, 6), faces(0, 38, 8, 20, 6)
+CROSSED = [faces(44, 22, 4, 8, 4), faces(40, 38, 8, 4, 4)]
+LEG, ARM = faces(0, 22, 4, 12, 4), faces(40, 46, 4, 12, 4)
+SIDES = ("side", "front", "other", "back")
+
+
+def ramp(dark, light):
+    return [(0.0, dark), (1.0, light)]
+
+
+def tint(img, box, colours):
+    """Recolours the drawn pixels of every face of a box; box is a faces() dict or a list of them."""
+    for one in box if isinstance(box, list) else [box]:
+        for x, y, w, h in one.values():
+            part = img.crop((x, y, x + w, y + h))
+            if part.getbbox():
+                img.paste(g.recolour(part, colours), (x, y))
+
+
+def band(img, box, top, height, colour, on=SIDES, edge=True):
+    """A strap or plate `height` pixels tall, `top` pixels down the named side faces, with a darker lower edge."""
+    for name in on:
+        x, y, w, h = box[name]
+        g.rect(img, x, y + top, x + w, y + top + height, colour)
+        if edge and height > 1:
+            g.rect(img, x, y + top + height - 1, x + w, y + top + height, g.shade(colour, 0.65))
+
+
+def dots(img, box, face, points, colour):
+    x, y, _, _ = box[face]
+    for dx, dy in points:
+        g.rect(img, x + dx, y + dy, x + dx + 1, y + dy + 1, colour)
+
+
+def helmet(img, colour, rows=4):
+    x, y, w, h = HEAD["top"]
+    g.rect(img, x, y, x + w, y + h, colour)
+    band(img, HEAD, 0, rows, colour)
+    for face in ("side", "other", "back"):
+        band(img, HEAD, rows, 1, g.shade(colour, 0.65), on=(face,), edge=False)
+
+
+def illager(source, cloth, trousers):
+    img = g.minecraft_texture("entity/illager/" + source).convert("RGBA")
+    tint(img, [BODY, ROBE, ARM] + CROSSED, ramp(*cloth))
+    tint(img, LEG, ramp(*trousers))
+    return img
+
+
+def save(name, img):
+    g.save_texture("entity/ruins/" + name, img)
+
+
+# ---- Sapper: brown leathers, hazard sash, goggles on a cap ------------------------------------------------------------
+img = illager("pillager", ((40, 26, 14), (150, 108, 62)), ((28, 24, 20), (92, 80, 64)))
+helmet(img, (92, 62, 34), 3)
+band(img, HEAD, 2, 2, (40, 36, 34), on=("front", "side", "other"))
+dots(img, HEAD, "front", [(1, 2), (2, 2), (5, 2), (6, 2)], (255, 190, 40))
+for face in ("front", "back"):
+    x, y, w, h = BODY[face]
+    for i in range(w):
+        yy = y + 1 + i
+        g.rect(img, x + i, yy, x + i + 1, yy + 2, (232, 170, 24) if i % 2 else (30, 28, 26))
+band(img, BODY, 9, 2, (60, 40, 22))
+dots(img, BODY, "front", [(1, 9), (3, 9), (5, 9)], (196, 40, 30))
+save("sapper", img)
+
+# ---- Bulwark: dark plate with a red sash -----------------------------------------------------------------------------
+img = illager("vindicator", ((34, 38, 46), (128, 138, 152)), ((24, 26, 30), (90, 96, 106)))
+helmet(img, (96, 104, 118), 4)
+band(img, HEAD, 4, 3, (96, 104, 118), on=("side", "other"))
+band(img, BODY, 0, 5, (110, 120, 134))
+band(img, BODY, 8, 2, (146, 34, 30))
+dots(img, BODY, "front", [(1, 1), (6, 1), (1, 3), (6, 3)], (200, 208, 218))
+band(img, ARM, 0, 3, (118, 128, 142))
+band(img, LEG, 8, 4, (70, 76, 86))
+save("bulwark", img)
+
+# ---- Iron Marshal: black plate, gold trim, red crest -----------------------------------------------------------------
+img = illager("vindicator", ((12, 12, 16), (74, 72, 82)), ((10, 10, 12), (56, 54, 60)))
+GOLD, RED = (214, 170, 52), (170, 28, 28)
+helmet(img, (40, 40, 48), 4)
+band(img, HEAD, 3, 1, GOLD, edge=False)
+x, y, w, h = HEAD["top"]
+g.rect(img, x + 3, y, x + 5, y + h, RED)
+band(img, HEAD, 0, 4, RED, on=("front",))
+band(img, HEAD, 3, 1, GOLD, on=("front",), edge=False)
+band(img, BODY, 0, 6, (52, 52, 62))
+band(img, BODY, 0, 1, GOLD, edge=False)
+band(img, BODY, 9, 2, GOLD)
+dots(img, BODY, "front", [(3, 2), (4, 2), (2, 3), (3, 3), (4, 3), (5, 3), (3, 4), (4, 4)], RED)
+band(img, ARM, 0, 4, (52, 52, 62))
+band(img, ARM, 3, 1, GOLD, edge=False)
+band(img, LEG, 9, 3, (44, 44, 52))
+band(img, ROBE, 17, 2, RED)
+save("iron_marshal", img)
+
+# ---- Field Artificer: green coat, leather apron, brass goggles -------------------------------------------------------
+img = illager("evoker", ((14, 46, 40), (78, 142, 112)), ((34, 28, 22), (106, 86, 60)))
+BRASS = (214, 164, 78)
+band(img, HEAD, 1, 2, (70, 50, 30), on=("front", "side", "other", "back"))
+dots(img, HEAD, "front", [(1, 1), (2, 1), (1, 2), (2, 2), (5, 1), (6, 1), (5, 2), (6, 2)], BRASS)
+dots(img, HEAD, "front", [(2, 2), (5, 2)], (90, 220, 230))
+for name, box in (("body", BODY), ("robe", ROBE)):
+    x, y, w, h = box["front"]
+    g.rect(img, x + 1, y + (3 if name == "body" else 0), x + w - 1, y + (h if name == "body" else 14), (128, 86, 46))
+band(img, BODY, 9, 2, (70, 46, 26))
+dots(img, BODY, "front", [(2, 9), (4, 9), (6, 9)], BRASS)
+save("field_artificer", img)
+
+# ---- Mire Stalker: black-green bones, a camouflage wrap ---------------------------------------------------------------
+img = g.minecraft_texture("entity/skeleton/bogged").convert("RGBA")
+save("mire_stalker", g.recolour(img, [(0.0, (16, 22, 12)), (0.55, (66, 82, 44)), (1.0, (164, 178, 108))]))
+img = g.recolour(g.minecraft_texture("entity/skeleton/bogged_overlay").convert("RGBA"),
+                 [(0.0, (14, 24, 10)), (0.6, (60, 92, 30)), (1.0, (156, 204, 62))])
+pixels = img.load()
+for x in range(img.width):
+    for y in range(img.height):
+        if pixels[x, y][3] and (x * 7 + y * 13) % 11 == 0:
+            pixels[x, y] = (88, 66, 34, pixels[x, y][3])
+save("mire_stalker_overlay", img)
+
+# ---- Squall Trooper: a breeze in riveted steel-blue plate -------------------------------------------------------------
+img = g.recolour(g.minecraft_texture("entity/breeze/breeze").convert("RGBA"),
+                 [(0.0, (22, 28, 42)), (0.55, (84, 104, 134)), (1.0, (188, 208, 232))])
+pixels = img.load()
+for x in range(img.width):
+    for y in range(img.height):
+        if pixels[x, y][3] and x % 4 == 1 and y % 5 == 2:
+            pixels[x, y] = (226, 190, 90, pixels[x, y][3])
+save("squall_trooper", img)
+
+# ---- The Bulwark's tower shield (64x32, box 14x22x2 at 0,0) -----------------------------------------------------------
+img = Image.new("RGBA", (64, 32))
+SHIELD = faces(0, 0, 14, 22, 2)
+for x, y, w, h in SHIELD.values():
+    g.rect(img, x, y, x + w, y + h, (70, 76, 88))
+for name in ("front", "back"):
+    x, y, w, h = SHIELD[name]
+    g.rect(img, x, y, x + w, y + h, (150, 158, 172))
+    g.rect(img, x + 1, y + 1, x + w - 1, y + h - 1, (78, 86, 100))
+    for dx in (2, w - 3):
+        for dy in (2, h // 2, h - 3):
+            g.rect(img, x + dx, y + dy, x + dx + 1, y + dy + 1, (206, 212, 222))
+x, y, w, h = SHIELD["front"]
+for row in (6, 11):  # two chevrons
+    for i in range(5):
+        g.rect(img, x + 2 + i, y + row + i, x + 3 + i, y + row + 2 + i, (150, 36, 32))
+        g.rect(img, x + w - 3 - i, y + row + i, x + w - 2 - i, y + row + 2 + i, (150, 36, 32))
+save("tower_shield", img)
+
+
+# ---- Loot: supplies only, never ore or metal --------------------------------------------------------------------------
+def pool(item, low, high, looting=True, chance=None, player=False):
+    functions = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": low, "max": high}}]
+    if looting:
+        functions.append({"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+                          "count": {"type": "minecraft:uniform", "min": 0, "max": 1}})
+    data = {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "functions": functions}]}
+    conditions = []
+    if player or chance:
+        conditions.append({"condition": "minecraft:killed_by_player"})
+    if chance:
+        conditions.append({"condition": "minecraft:random_chance", "chance": chance})
+    if conditions:
+        data["conditions"] = conditions
+    return data
+
+
+LOOT = {
+    "sapper": [pool("minecraft:gunpowder", 0, 2), pool("minecraft:emerald", 1, 1, chance=0.25)],
+    "bulwark": [pool("minecraft:emerald", 0, 2), pool("minecraft:leather", 0, 2)],
+    "mire_stalker": [pool("minecraft:bone", 0, 2), pool("minecraft:arrow", 0, 2), pool("minecraft:slime_ball", 0, 1)],
+    "squall_trooper": [pool("minecraft:breeze_rod", 1, 2, player=True)],
+    "field_artificer": [pool("minecraft:emerald", 0, 2), pool("minecraft:glowstone_dust", 0, 3), pool("minecraft:redstone", 0, 3)],
+    "iron_marshal": [pool("minecraft:emerald", 12, 20), pool("minecraft:golden_apple", 1, 2, looting=False),
+                     pool("minecraft:totem_of_undying", 1, 1, looting=False, player=True)],
+}
+for name, pools in LOOT.items():
+    g.write_json(g.DATA / ("loot_table/entities/%s.json" % name), {"type": "minecraft:entity", "pools": pools})
+
+# ---- Tags -------------------------------------------------------------------------------------------------------------
+ILLAGERS = ["sapper", "bulwark", "field_artificer", "iron_marshal"]
+g.tag("minecraft:entity_type/illager_friends", ILLAGERS)
+g.tag("minecraft:entity_type/skeletons", ["mire_stalker"])
+for path in ("deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"):
+    g.tag("minecraft:entity_type/" + path, ["squall_trooper"])
+
+# ---- Text -------------------------------------------------------------------------------------------------------------
+NAMES = {"sapper": "Sapper", "bulwark": "Bulwark", "mire_stalker": "Mire Stalker", "squall_trooper": "Squall Trooper",
+         "field_artificer": "Field Artificer", "iron_marshal": "Iron Marshal"}
+ABOUT = {
+    "sapper": "A pillager that lobs charges with a short fuse. They hurt, but never break blocks. Step away from where one lands.",
+    "bulwark": "Its tower shield stops anything from the front. It turns slowly: get behind it, strike right after it swings, "
+               "or hit the shield with an axe to knock it down for 5 seconds.",
+    "mire_stalker": "A bogged whose arrows burst into a small cloud of poison and slowness where they land.",
+    "squall_trooper": "An armoured breeze. Every few seconds it winds up a gust that drags players within 12 blocks toward it. "
+                      "Break line of sight while it inhales.",
+    "field_artificer": "An illager engineer. It keeps its distance and every few seconds heals the mobs around it and makes "
+                       "them stronger and faster. Kill it first.",
+    "iron_marshal": "A champion with 150 health and a boss bar. It slams the ground next to you, and below half health "
+                    "sounds a rally that strengthens nearby mobs.",
+}
+text = {"entity.%s.sapper_charge" % M: "Sapper Charge"}
+for key, name in NAMES.items():
+    text["entity.%s.%s" % (M, key)] = name
+    text["item.%s.%s_spawn_egg" % (M, key)] = name + " Spawn Egg"
+    text.update(g.info(key + "_spawn_egg", ABOUT[key]))
+    g.write_json(g.ASSETS / ("models/item/%s_spawn_egg.json" % key), {"parent": "minecraft:item/template_spawn_egg"})
+g.lang(text)

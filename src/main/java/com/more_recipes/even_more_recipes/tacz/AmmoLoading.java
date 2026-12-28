@@ -7,6 +7,7 @@ import com.tacz.guns.api.DefaultAssets;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.IAmmo;
 import com.tacz.guns.api.item.IAmmoBox;
+import com.more_recipes.even_more_recipes.tacz.ammobox.AmmoBoxItem;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.config.sync.SyncConfig;
 import com.tacz.guns.util.AttachmentDataUtils;
@@ -60,6 +61,12 @@ public final class AmmoLoading {
         if (box.isCreative(boxStack) || box.isAllTypeCreative(boxStack))
             return 0;
         var ammoId = IAmmo.getIAmmoOrNull(ammo).getAmmoId(ammo);
+        if (box instanceof AmmoBoxItem tiered) { // several calibers, its own capacity
+            int moved = tiered.insert(boxStack, ammoId, ammo.getCount(), simulate);
+            if (!simulate)
+                ammo.shrink(moved);
+            return moved;
+        }
         var boxAmmo = box.getAmmoId(boxStack);
         boolean empty = boxAmmo.equals(DefaultAssets.EMPTY_AMMO_ID) || box.getAmmoCount(boxStack) <= 0;
         if (!empty && !boxAmmo.equals(ammoId))

@@ -298,3 +298,4 @@ Every file listed here is written by a script: never hand-edit it. Edit the scri
 - `tools/recipe_variants.py`: the signature item of each crafting recipe that would otherwise share a grid with another. Not run by
   hand after a generator: the generators of the listed recipes import it and it reapplies its table when they exit.
 - Dread trials: `python3 tools/dread/gen_dread.py` writes the Dread spawner and vault blockstates and `models/block/dread/` (vanilla's ominous ones with a tint index), their item models, `dread_omen` and `bottle_of_dread` art, `loot_table/dread/`, the two empty block loot tables, the pickaxe tag entries and the Dread names and JEI info lang.
+- War Ruins enemies: `python3 tools/ruins/gen_ruins.py` writes `textures/entity/ruins/`, their loot tables, spawn egg item models, entity type tags and names/JEI text (textures are recoloured vanilla layouts).

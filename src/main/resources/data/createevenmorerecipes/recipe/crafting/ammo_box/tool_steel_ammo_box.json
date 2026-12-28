@@ -1,0 +1,24 @@
+{
+  "type": "createevenmorerecipes:ammo_box_upgrade",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/tool_steel"
+    },
+    "B": {
+      "item": "createevenmorerecipes:steel_ammo_box"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tool_steel_ammo_box"
+  }
+}
