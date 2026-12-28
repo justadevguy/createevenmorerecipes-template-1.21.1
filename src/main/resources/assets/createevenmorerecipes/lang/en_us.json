@@ -29269,6 +29269,8 @@
   "advancements.createevenmorerecipes.omen.collector.description": "Place an Omen Collector",
   "advancements.createevenmorerecipes.omen.essence.title": "Raw Menace",
   "advancements.createevenmorerecipes.omen.essence.description": "Collect Omen Essence",
+  "createevenmorerecipes.command.locate.success": "#%s closest %s is at %s (%s blocks away)",
+  "createevenmorerecipes.command.locate.too_few": "Only found %s of %s in search range",
   "block.createevenmorerecipes.omen_censer": "Omen Censer",
   "block.createevenmorerecipes.omen_censer.tooltip.summary": "Burns omen extract to mark everyone near with Bad Omen, ready for a raid or an ominous trial.",
   "block.createevenmorerecipes.omen_censer.tooltip.condition1": "When working",
