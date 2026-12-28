@@ -261,6 +261,7 @@
     "createevenmorerecipes:ominous_masonry_slab",
     "createevenmorerecipes:ominous_tile_slab",
     "createevenmorerecipes:legion_plating_slab",
-    "createevenmorerecipes:sandbags_slab"
+    "createevenmorerecipes:sandbags_slab",
+    "createevenmorerecipes:hoar_tile_slab"
   ]
 }

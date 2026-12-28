@@ -768,5 +768,60 @@
    "advancements.createevenmorerecipes.omen.shrine.title",
    "advancements.createevenmorerecipes.omen.shrine.description"
   ]
+ },
+ "trial_rooms_everfrost": {
+  "hash": "76d5a56908b8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/everfrost.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.everfrost.title",
+   "advancements.createevenmorerecipes.trial_rooms.everfrost.description"
+  ]
+ },
+ "trial_rooms_rimebreaker": {
+  "hash": "5e6bd4da56f4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimebreaker.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimebreaker.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimebreaker.description"
+  ]
+ },
+ "trial_rooms_rimeweave": {
+  "hash": "a3f00a7874c4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimeweave.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.rimeweave.title",
+   "advancements.createevenmorerecipes.trial_rooms.rimeweave.description"
+  ]
+ },
+ "trial_rooms_flask": {
+  "hash": "aa6318a3d596",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.flask.title",
+   "advancements.createevenmorerecipes.trial_rooms.flask.description"
+  ]
+ },
+ "trial_rooms_tablet": {
+  "hash": "6d551381984e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tablet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tablet.title",
+   "advancements.createevenmorerecipes.trial_rooms.tablet.description"
+  ]
  }
 }

@@ -62,4 +62,9 @@ ARMOR_SETS = [
      "resists": [("#minecraft:is_fire", 0.4), ("#minecraft:is_fall", 0.5)], "blocks": ["minecraft:slowness"],
      "does": [("effect", "minecraft:speed", 15, 1)],
      "info": "A Legion officer's coat and helm: light on the feet, hard to burn, and nothing slows the wearer."},
+    # Frozen Vaults chat 3
+    {"id": "rime", "name": "Rimeweave", "points": (3, 7, 5, 3), "durability": 26, "look": ("1E2E46", "3E6890", "8CC0DC", "E4F8FF"),
+     "tough": 1.0, "enchant": 12, "repair": "everfrost_shard", "craft": {"P": "minecraft:leather", "C": "everfrost_shard"},
+     "resists": [("#minecraft:is_freezing", 0.6)], "does": ["warm"],
+     "info": "Lined with Everfrost, which holds the cold outside: a full set cannot freeze, and its boots grip ice."},
 ]

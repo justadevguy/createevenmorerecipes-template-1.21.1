@@ -4,6 +4,7 @@
   "package": "com.more_recipes.even_more_recipes.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "LivingEntityIceGripMixin",
     "FireBlockFirebreakMixin",
     "AbstractChassisBlockMixin",
     "ChuteLinkMixin",

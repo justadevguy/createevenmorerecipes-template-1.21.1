@@ -35,6 +35,9 @@ public final class GeneratedArmorSets {
             .resists("#minecraft:is_fall", 0.5f)
             .blocks("minecraft:slowness")
                 .does(GearAction.effect("minecraft:speed", 15, 0)));
+        ArmorSetKit.set("rime", ArmorSetSpec.of(3, 7, 5, 3, 26, "createevenmorerecipes:everfrost_shard").tough(1.0f, 0f).enchant(12)
+            .resists("#minecraft:is_freezing", 0.6f)
+                .does(GearAction.warm()));
         // </table>
     }
 }

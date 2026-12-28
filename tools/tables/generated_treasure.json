@@ -242,6 +242,87 @@
    ]
   ]
  },
+ "everfrost_shard": {
+  "hash": "391f3b3a863b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/everfrost_shard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/everfrost_shard.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/everfrost_shard_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/everfrost_shard_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.everfrost_shard",
+   "item.createevenmorerecipes.everfrost_shard.tooltip.summary",
+   "item.createevenmorerecipes.everfrost_shard.tooltip.condition1",
+   "item.createevenmorerecipes.everfrost_shard.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.everfrost_shard"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/everfrost_shard_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/everfrost_shard_1"
+   ]
+  ]
+ },
+ "rime_amber": {
+  "hash": "63f450ea9a15",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/rime_amber.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_amber.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/rime_amber_0.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/rime_amber_1.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rime_amber",
+   "item.createevenmorerecipes.rime_amber.tooltip.summary",
+   "item.createevenmorerecipes.rime_amber.tooltip.condition1",
+   "item.createevenmorerecipes.rime_amber.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.rime_amber"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/rime_amber_0"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/rime_amber_1"
+   ]
+  ]
+ },
+ "frostbound_tablet": {
+  "hash": "574b84338685",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/frostbound_tablet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/frostbound_tablet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/frostbound_tablet_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.frostbound_tablet",
+   "item.createevenmorerecipes.frostbound_tablet.tooltip.summary",
+   "item.createevenmorerecipes.frostbound_tablet.tooltip.condition1",
+   "item.createevenmorerecipes.frostbound_tablet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.frostbound_tablet"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/frostbound_tablet_0"
+   ]
+  ]
+ },
  "create_shaft": {
   "hash": "9a8db48b4466",
   "files": [

@@ -120,6 +120,10 @@ public final class WeaponKit {
                     hit.i(1) * 20, hit.i(2)), attacker);
                 case "knockback" -> target.knockback(hit.d(0), attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
                 case "fire" -> target.igniteForSeconds(hit.i(0));
+                case "chill" -> { // seconds fully frozen (frost thaws by 2 a tick)
+                    if (target.canFreeze())
+                        target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + hit.i(0) * 40));
+                }
                 case "lifesteal" -> attacker.heal((float) hit.d(0));
                 case "bonus" -> { // "#entity tag", extra damage
                     if (target.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(hit.s(0).substring(1))))) {

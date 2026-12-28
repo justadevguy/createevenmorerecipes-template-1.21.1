@@ -214,6 +214,7 @@
     "createevenmorerecipes:ominous_masonry_stairs",
     "createevenmorerecipes:ominous_tile_stairs",
     "createevenmorerecipes:legion_plating_stairs",
-    "createevenmorerecipes:sandbags_stairs"
+    "createevenmorerecipes:sandbags_stairs",
+    "createevenmorerecipes:hoar_tile_stairs"
   ]
 }

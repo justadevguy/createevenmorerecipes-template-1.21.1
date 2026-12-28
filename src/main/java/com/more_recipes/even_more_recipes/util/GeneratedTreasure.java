@@ -30,6 +30,11 @@ public final class GeneratedTreasure {
         find("rune_tablet", Rarity.EPIC, 64);
         find("crusted_relic", Rarity.COMMON, 64);
         find("map_corner", Rarity.UNCOMMON, 64);
+        find("everfrost_shard", Rarity.RARE, 64);
+        find("rime_amber", Rarity.UNCOMMON, 64);
+        TradeKit.buys("minecraft:cleric", 3, "createevenmorerecipes:rime_amber", 1, 5);
+        find("frostbound_tablet", Rarity.EPIC, 64);
+        TradeKit.buys("minecraft:librarian", 4, "createevenmorerecipes:frostbound_tablet", 1, 20);
         TradeKit.sells("minecraft:toolsmith", 1, "create:shaft", 8, 1);
         TradeKit.sells("wanderer", 1, "create:shaft", 6, 1);
         TradeKit.sells("minecraft:toolsmith", 2, "create:cogwheel", 6, 1);

@@ -129,4 +129,13 @@ ADVANCEMENTS = [
     ('omen/antidote', 'omen_antidote', 'omen/bottle', 'Second Thoughts', 'Brew an Omen Antidote'),
     ('omen/marked', 'minecraft:ominous_bottle', 'omen/bottle', 'Asking for It', 'Carry Bad Omen', {'effect': 'minecraft:bad_omen'}),
     ('omen/shrine', 'ominous_idol', 'omen/bottle', 'Unwholesome Decor', 'Carve an Ominous Idol'),
+    # Frozen Vaults chat 3
+    ("trial_rooms/everfrost", "everfrost_shard", "trial_rooms/shard", "Never Melts", "Find an Everfrost Shard"),
+    ("trial_rooms/rimebreaker", "rimebreaker_hammer", "trial_rooms/everfrost", "Rimebreaker", "Forge the Rimebreaker", {"frame": "goal"}),
+    ("trial_rooms/rimeweave", "rime_chestplate", "trial_rooms/everfrost", "Warm to the Bone", "Own all four pieces of Rimeweave armour",
+     {"get": ["createevenmorerecipes:rime_helmet", "createevenmorerecipes:rime_chestplate", "createevenmorerecipes:rime_leggings",
+              "createevenmorerecipes:rime_boots"], "every": True, "frame": "goal"}),
+    ("trial_rooms/flask", "thermal_flask", "trial_rooms/root", "Hot Drink", "Make a Thermal Flask"),
+    ("trial_rooms/tablet", "frostbound_tablet", "trial_rooms/everfrost", "The Wardens' Log", "Recover a Frostbound Tablet",
+     {"frame": "challenge", "xp": 100}),
 ]

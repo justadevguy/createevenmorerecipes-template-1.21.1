@@ -78,7 +78,7 @@ class Builder(RoomKit, Structure):
 
     def vault(self, x, y, z, facing, table):
         """table: a key of VAULTS (War Chest Key); "trial_..." of VAULTS (Trial Key); "trial" / "trial_ominous": vanilla's own."""
-        ominous = table == "trial_ominous"
+        ominous = table.endswith("_ominous")
         key, loot = KEY, "%s:ruins/vault/%s" % (M, table)
         if table.startswith("trial"):
             key = "minecraft:ominous_trial_key" if ominous else "minecraft:trial_key"

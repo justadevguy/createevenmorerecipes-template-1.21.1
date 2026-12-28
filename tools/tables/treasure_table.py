@@ -58,6 +58,16 @@ TREASURE = [
      "found": [("sift", "gravel", 0.008), ("sift", "sand", 0.008), ("sift", "dirt", 0.006)], "info": "Something old under a crust. An Appraisal Bench cleans it."},
     {"id": "map_corner", "rarity": "uncommon", "look": ("tablet", (212, 188, 140), (150, 110, 70)),
      "found": [("sift", "sand", 0.002), ("sift", "red_sand", 0.002), ("chest", "shipwreck_map", 0.4, 2)], "info": "A torn corner of a map. Four make a Treasure Map."},
+    # Frozen Vaults chat 3
+    {"id": "everfrost_shard", "name": "Everfrost Shard", "rarity": "rare", "look": ("crystal", (150, 206, 238), (232, 250, 255)),
+     "found": [("chest", "igloo_chest", 0.5, 2), ("chest", "ancient_city_ice_box", 0.4, 2)],
+     "info": "Ice that never melts, from the Frozen Vaults and other cold places. The Rimebreaker, Rimeweave armour and cleats use it."},
+    {"id": "rime_amber", "name": "Rime Amber", "rarity": "uncommon", "look": ("coin", (214, 150, 60), (255, 222, 140)),
+     "found": [("chest", "igloo_chest", 0.3, 1), ("dig", "trail_ruins_rare", 0.05)],
+     "trades": [("cleric", 3, "buys", 1, 5)], "info": "A drop of resin that froze with a fly in it. Clerics pay well."},
+    {"id": "frostbound_tablet", "name": "Frostbound Tablet", "rarity": "epic", "look": ("tablet", (120, 160, 190), (220, 244, 255)),
+     "found": [("chest", "ancient_city_ice_box", 0.1, 1)], "trades": [("librarian", 4, "buys", 1, 20)],
+     "info": "The log of the wardens who sealed the vaults. It is found best in a Frozen Vaults ominous vault."},
 ]
 
 SPARES = [

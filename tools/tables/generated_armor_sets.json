@@ -451,5 +451,72 @@
    "item.createevenmorerecipes.legion_officer_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.legion_officer_boots"
   ]
+ },
+ "rime": {
+  "hash": "e51e872ac61a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rime_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rime_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rime_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rime_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rime_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rime_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rime_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rime_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:rime_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:rime_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:rime_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:rime_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.rime_helmet",
+   "item.createevenmorerecipes.rime_helmet.tooltip.summary",
+   "item.createevenmorerecipes.rime_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.rime_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.rime_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.rime_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rime_helmet",
+   "item.createevenmorerecipes.rime_chestplate",
+   "item.createevenmorerecipes.rime_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.rime_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.rime_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.rime_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.rime_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rime_chestplate",
+   "item.createevenmorerecipes.rime_leggings",
+   "item.createevenmorerecipes.rime_leggings.tooltip.summary",
+   "item.createevenmorerecipes.rime_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.rime_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.rime_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.rime_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rime_leggings",
+   "item.createevenmorerecipes.rime_boots",
+   "item.createevenmorerecipes.rime_boots.tooltip.summary",
+   "item.createevenmorerecipes.rime_boots.tooltip.condition1",
+   "item.createevenmorerecipes.rime_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.rime_boots.tooltip.condition2",
+   "item.createevenmorerecipes.rime_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rime_boots"
+  ]
  }
 }

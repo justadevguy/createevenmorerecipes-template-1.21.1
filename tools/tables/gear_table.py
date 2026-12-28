@@ -17,7 +17,7 @@ An entry is a dict:
                        ("effect", "minecraft:slowness", 10, 1)   seconds, level from 1. Worn: 15 seconds or more, else it flickers
   runs      ("uses", 250)                   durability; worn gear takes one a second
             ("fluid", "diesel", 2000, 25)   fluid or tag, tank mB, mB a use; filled by a Spout or by clicking a tank
-            not for "throw"; left out: it never wears out
+            not for "throw"; a "drink" with a fluid is a flask that is refilled, not used up; left out: it never wears out
   look      (shape, base RGB, accent RGB); shapes: pistol nozzle handle bomb mask vest boots, or any of items_table.py
   craft     (pattern, key[, count]). Keep the gates: guide/rules.md
   info      what it is for, in a sentence. What it does and runs on is added to the tooltip and JEI page
@@ -116,4 +116,18 @@ GEAR = [
      "does": [("cure", "minecraft:bad_omen"), ("cure", "minecraft:raid_omen"), ("cure", "minecraft:trial_omen")],
      "look": ("handle", (230, 226, 210), (110, 200, 120)), "info": "Clears Bad Omen before you walk into a village.",
      "craft": (["BHB", " C "], {"B": "minecraft:glass_bottle", "H": "minecraft:honey_bottle", "C": "minecraft:golden_carrot"}, 2)},
+    # Frozen Vaults chat 3
+    {"id": "rime_cleats", "kind": ("wear", "feet"), "does": [("effect", "minecraft:speed", 15, 1)], "runs": ("uses", 3600),
+     "look": ("boots", (150, 176, 196), (236, 246, 255)), "info": "Spikes under the soles: ice is as sure to walk on as stone.",
+     "craft": (["L L", "NEN"], {"L": "minecraft:leather", "N": "minecraft:iron_nugget", "E": "everfrost_shard"}, 1)},
+    {"id": "thermal_flask", "kind": "drink", "does": ["warm", ("heal", 4), ("effect", "minecraft:regeneration", 5, 1)],
+     "runs": ("fluid", "createevenmorerecipes:broth", 1000, 250), "look": ("can", (120, 128, 140), (220, 120, 60)),
+     "info": "Keeps broth hot. A swig takes the frost off you.",
+     "craft": ([" I ", "IWI", " I "], {"I": "minecraft:iron_ingot", "W": "#minecraft:wool"}, 1)},
+    {"id": "icicle_bomb", "kind": ("throw", 3), "does": [("damage", 8), ("chill", 6)],
+     "look": ("bomb", (130, 180, 220), (240, 250, 255)), "info": "A burst of ice needles: it cuts and freezes what is near. It breaks no blocks.",
+     "craft": ([" G ", "GIG", " P "], {"G": "minecraft:glass_pane", "I": "minecraft:packed_ice", "P": "minecraft:gunpowder"}, 4)},
+    {"id": "thaw_tonic", "self": True, "kind": ("throw", 3), "does": ["warm", ("heal", 4), ("effect", "minecraft:fire_resistance", 20, 1)],
+     "look": ("bomb", (222, 120, 50), (255, 210, 130)), "info": "Break it at your feet: you and everyone near thaw out.",
+     "craft": ([" H ", "GBG", " G "], {"H": "minecraft:honey_bottle", "B": "minecraft:blaze_powder", "G": "minecraft:glass_pane"}, 2)},
 ]

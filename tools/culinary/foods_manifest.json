@@ -1417,5 +1417,38 @@
     "lang": [
       "item.createevenmorerecipes.surf_and_turf"
     ]
+  },
+  "ginger_snap": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/ginger_snap.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ginger_snap.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/ginger_snap.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.ginger_snap",
+      "item.createevenmorerecipes.ginger_snap.tooltip.summary"
+    ]
+  },
+  "pepper_pasty": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/pepper_pasty.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pepper_pasty.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/pepper_pasty.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.pepper_pasty",
+      "item.createevenmorerecipes.pepper_pasty.tooltip.summary"
+    ]
+  },
+  "ember_dumpling": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/ember_dumpling.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ember_dumpling.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/ember_dumpling.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.ember_dumpling",
+      "item.createevenmorerecipes.ember_dumpling.tooltip.summary"
+    ]
   }
 }

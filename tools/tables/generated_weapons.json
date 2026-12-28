@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "a4b0d7dceb3c",
+  "hash": "bbd4d635bc82",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "5631dd1aa804",
+  "hash": "c5dc3848c44c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "bf8671b9d5e6",
+  "hash": "6821c0af1250",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -51,6 +51,25 @@
    "item.createevenmorerecipes.copper_shield",
    "item.createevenmorerecipes.copper_shield.tooltip.summary",
    "createevenmorerecipes.info.item.copper_shield"
+  ]
+ },
+ "rimebreaker_hammer": {
+  "hash": "7cae5b69875e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/rimebreaker_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:rimebreaker_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.rimebreaker_hammer",
+   "item.createevenmorerecipes.rimebreaker_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.rimebreaker_hammer"
   ]
  }
 }

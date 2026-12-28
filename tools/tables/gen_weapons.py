@@ -16,7 +16,7 @@ M = g.MOD
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/weaponkit/GeneratedWeapons.java"
 KEYS = {"set", "name", "material", "pieces", "durability", "speed", "bonus", "enchant", "colours", "mines", "fireproof",
         "stick", "craft", "on_hit", "about"}
-HITS = {"effect": "sii", "knockback": "n", "fire": "i", "lifesteal": "n", "bonus": "sn"}
+HITS = {"effect": "sii", "knockback": "n", "fire": "i", "chill": "i", "lifesteal": "n", "bonus": "sn"}
 # piece -> (recipe pattern: M material, S stick), item tags
 PIECES = {"hammer": ([" M ", " S ", " S "], ["swords"]), "shield": (["MSM", "MMM", " M "], []),
           "sword": (["M", "M", "S"], ["swords"]), "cleaver": (["MM", "MM", " S"], ["swords"]), "dagger": (["M", "S"], ["swords"]),

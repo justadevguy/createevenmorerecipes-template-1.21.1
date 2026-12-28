@@ -112,6 +112,23 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
   the chat 4 deep vault). The hall is a hallway room of its own, not behind the gate, so the boss does not depend on a deep
   jigsaw chain.
 
+## Frozen Vaults (chat 3): gear and loot
+
+| What | Where it is | Notes |
+|---|---|---|
+| `everfrost_shard` | treasure table (igloo, ancient city ice box) and frozen chests and vaults | the material of everything below; loot only |
+| `rimebreaker_hammer` | `weapons_table.py` | `("chill", 5)` on hit (a new weapons-table hit), bonus on fire creatures |
+| Rimeweave armour (`rime_*`) | `armor_sets_table.py` | full set: `warm` once a second, so no freezing; boots grip ice |
+| `rime_cleats`, `thermal_flask`, `icicle_bomb`, `thaw_tonic` | `gear_table.py` | the flask is a `drink` with a fluid: refilled with Broth, not used up |
+| `ginger_snap`, `pepper_pasty`, `ember_dumpling` | `foods_table.py` | tag `warming_foods` (also soups, broth, coffee) |
+| `rime_amber`, `frostbound_tablet` | `treasure_table.py` | rare finds |
+| `hoar_tile` set, `carved_hoarstone`, `icicle_lamp`, `frosted_grate` | `decor/gen_decor.py` | hoar tile is in the `frost` wall mix |
+
+- Frozen rooms use their own vaults, `VAULTS["trial_frozen"]` and `["trial_frozen_ominous"]` (a name ending `_ominous` takes an
+  Ominous Trial Key).
+- `ruins/FrostGear`: tag `grips_ice` (cleats, Rimeweave boots) lowers ice to stone friction through `LivingEntityIceGripMixin`;
+  a warming food thaws the eater and keeps a player thawed for 30 s.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
-brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand.
+brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand.

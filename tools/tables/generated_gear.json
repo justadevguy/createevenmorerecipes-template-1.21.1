@@ -1,6 +1,6 @@
 {
  "riveting_hammer": {
-  "hash": "5828f61aa03e",
+  "hash": "854a1af2edbf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/riveting_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/riveting_hammer.json",
@@ -18,7 +18,7 @@
   ]
  },
  "pressure_washer": {
-  "hash": "8399a84c62c8",
+  "hash": "b2187845e6d4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/pressure_washer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pressure_washer.json",
@@ -36,7 +36,7 @@
   ]
  },
  "washer_backpack": {
-  "hash": "cb5bba1bd11c",
+  "hash": "0c904137c26b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/washer_backpack.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/washer_backpack.json",
@@ -54,7 +54,7 @@
   ]
  },
  "surface_diving_helmet": {
-  "hash": "cd2ff09f325e",
+  "hash": "e5e17aef0850",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/surface_diving_helmet.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/surface_diving_helmet.json",
@@ -72,7 +72,7 @@
   ]
  },
  "diving_flippers": {
-  "hash": "e3bea43c74d7",
+  "hash": "8ae1a82fae49",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/diving_flippers.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/diving_flippers.json",
@@ -90,7 +90,7 @@
   ]
  },
  "carbon_glider": {
-  "hash": "84104777e2a1",
+  "hash": "ad5e84950a2d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/carbon_glider.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_glider.json",
@@ -107,7 +107,7 @@
   ]
  },
  "frag_charge": {
-  "hash": "1eb5772ce013",
+  "hash": "51c7f12b20ec",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/frag_charge.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/frag_charge.json",
@@ -123,7 +123,7 @@
   ]
  },
  "flash_charge": {
-  "hash": "fa0f7aebf7ce",
+  "hash": "7765d9991da1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/flash_charge.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/flash_charge.json",
@@ -139,7 +139,7 @@
   ]
  },
  "rally_flask": {
-  "hash": "3148e474788e",
+  "hash": "fb150d2aecbe",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/rally_flask.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rally_flask.json",
@@ -155,7 +155,7 @@
   ]
  },
  "field_dressing": {
-  "hash": "5b3c9c3f786d",
+  "hash": "a86853884ae3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/field_dressing.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/field_dressing.json",
@@ -171,7 +171,7 @@
   ]
  },
  "gale_flask": {
-  "hash": "9ab353640b3e",
+  "hash": "7968595548a1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/gale_flask.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_flask.json",
@@ -187,7 +187,7 @@
   ]
  },
  "verdigris_bomb": {
-  "hash": "3411188bccb9",
+  "hash": "d1c12f9947aa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/verdigris_bomb.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_bomb.json",
@@ -203,7 +203,7 @@
   ]
  },
  "copper_tonic": {
-  "hash": "0fae9a3764c0",
+  "hash": "1d00412f5c71",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/copper_tonic.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_tonic.json",
@@ -219,7 +219,7 @@
   ]
  },
  "wind_boots": {
-  "hash": "46a0ef3d6ca8",
+  "hash": "7dc16171a62f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/wind_boots.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/wind_boots.json",
@@ -237,7 +237,7 @@
   ]
  },
  "omen_flask": {
-  "hash": "db79e80469bf",
+  "hash": "b9ccc916e2e0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/omen_flask.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/omen_flask.json",
@@ -253,7 +253,7 @@
   ]
  },
  "dire_omen_flask": {
-  "hash": "402a2b0ad7d1",
+  "hash": "ba72e4c3e041",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/dire_omen_flask.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dire_omen_flask.json",
@@ -269,7 +269,7 @@
   ]
  },
  "lingering_omen_tonic": {
-  "hash": "788ce2f87e51",
+  "hash": "46ac7d21009a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/lingering_omen_tonic.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/lingering_omen_tonic.json",
@@ -285,7 +285,7 @@
   ]
  },
  "omen_antidote": {
-  "hash": "399e3bda98a8",
+  "hash": "ccc0f9508536",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gear/omen_antidote.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/omen_antidote.json",
@@ -298,6 +298,74 @@
    "item.createevenmorerecipes.omen_antidote.tooltip.condition1",
    "item.createevenmorerecipes.omen_antidote.tooltip.behaviour1",
    "createevenmorerecipes.info.item.omen_antidote"
+  ]
+ },
+ "rime_cleats": {
+  "hash": "a0a0095f51a2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/rime_cleats.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rime_cleats.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/rime_cleats.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rime_cleats",
+   "item.createevenmorerecipes.rime_cleats.tooltip.summary",
+   "item.createevenmorerecipes.rime_cleats.tooltip.condition1",
+   "item.createevenmorerecipes.rime_cleats.tooltip.behaviour1",
+   "item.createevenmorerecipes.rime_cleats.tooltip.condition2",
+   "item.createevenmorerecipes.rime_cleats.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rime_cleats"
+  ]
+ },
+ "thermal_flask": {
+  "hash": "661e9bd47ccd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/thermal_flask.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/thermal_flask.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/thermal_flask.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.thermal_flask",
+   "item.createevenmorerecipes.thermal_flask.tooltip.summary",
+   "item.createevenmorerecipes.thermal_flask.tooltip.condition1",
+   "item.createevenmorerecipes.thermal_flask.tooltip.behaviour1",
+   "item.createevenmorerecipes.thermal_flask.tooltip.condition2",
+   "item.createevenmorerecipes.thermal_flask.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.thermal_flask"
+  ]
+ },
+ "icicle_bomb": {
+  "hash": "8a21c2e9ace6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/icicle_bomb.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/icicle_bomb.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/icicle_bomb.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.icicle_bomb",
+   "item.createevenmorerecipes.icicle_bomb.tooltip.summary",
+   "item.createevenmorerecipes.icicle_bomb.tooltip.condition1",
+   "item.createevenmorerecipes.icicle_bomb.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.icicle_bomb"
+  ]
+ },
+ "thaw_tonic": {
+  "hash": "ba875838b802",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/thaw_tonic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/thaw_tonic.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/thaw_tonic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.thaw_tonic",
+   "item.createevenmorerecipes.thaw_tonic.tooltip.summary",
+   "item.createevenmorerecipes.thaw_tonic.tooltip.condition1",
+   "item.createevenmorerecipes.thaw_tonic.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.thaw_tonic"
   ]
  }
 }
