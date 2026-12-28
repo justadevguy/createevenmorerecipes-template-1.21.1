@@ -144,6 +144,8 @@ _PIECE = "createevenmorerecipes:overseer_key_fragment"
 _SHARD = "createevenmorerecipes:rime_key_shard"
 _GALE, _BOMB, _TONIC = ("createevenmorerecipes:gale_flask", "createevenmorerecipes:verdigris_bomb",
                        "createevenmorerecipes:copper_tonic")
+_EVER, _AMBER, _TABLET, _THAW, _ICE_BOMB = ("createevenmorerecipes:" + n for n in
+                                             ("everfrost_shard", "rime_amber", "frostbound_tablet", "thaw_tonic", "icicle_bomb"))
 PLATE = "createevenmorerecipes:warforged_plate"
 TROPHY = "createevenmorerecipes:%s_trophy"
 _FRAG, _FLASH, _RALLY, _DRESS = ("createevenmorerecipes:" + n for n in ("frag_charge", "flash_charge", "rally_flask", "field_dressing"))
@@ -168,13 +170,15 @@ CHESTS = {
                         (_BOMB, 1, 2, 2)]),
     "trial_cistern": (5, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("nautilus_shell", 1, 1, 1),
                           ("golden_carrot", 2, 4, 3), ("experience_bottle", 1, 3, 2), (_PIECE, 1, 1, 3), (_TONIC, 1, 2, 2)]),
-    "trial_frost_gate": (4, [("bread", 2, 4, 5), ("cooked_salmon", 2, 4, 4), ("arrow", 6, 12, 4), ("snowball", 4, 12, 3), (_SHARD, 1, 1, 3)],
+    "trial_frost_gate": (4, [("bread", 2, 4, 5), ("cooked_salmon", 2, 4, 4), ("arrow", 6, 12, 4), ("snowball", 4, 12, 3), (_SHARD, 1, 1, 3), (_THAW, 1, 2, 2),
+                          ("createevenmorerecipes:pepper_pasty", 1, 3, 3)],
                          "minecraft:flint_and_steel"),
     "trial_frost": (4, [("cooked_salmon", 2, 5, 5), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("snowball", 4, 12, 3),
-                        ("blue_ice", 1, 4, 2), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_PIECE, 1, 1, 1), (_SHARD, 1, 1, 4)]),
+                        ("blue_ice", 1, 4, 2), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_PIECE, 1, 1, 1), (_SHARD, 1, 1, 4),
+                        (_EVER, 1, 1, 2), (_THAW, 1, 2, 2), (_ICE_BOMB, 1, 3, 2), ("createevenmorerecipes:ginger_snap", 2, 4, 3)]),
     "trial_reliquary": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("diamond", 1, 2, 2), ("golden_apple", 1, 2, 3),
                             ("enchanted_golden_apple", 1, 1, 1),
-                            (_SHARD, 1, 2, 6)]),
+                            (_SHARD, 1, 2, 6), (_EVER, 1, 2, 4), (_AMBER, 1, 2, 3)]),
     "trial_wind": (5, [("wind_charge", 4, 10, 6), ("emerald", 3, 6, 4), ("experience_bottle", 2, 4, 3), ("breeze_rod", 1, 2, 2),
                        ("golden_apple", 1, 1, 1), (_PIECE, 1, 1, 3), (_GALE, 1, 2, 2)]),
     "trial_hall": (4, [("bread", 2, 4, 5), ("arrow", 6, 12, 5), ("cooked_beef", 2, 4, 4), ("emerald", 1, 3, 4),
@@ -210,6 +214,12 @@ _BATTLE_VAULT = [("emerald", 8, 18, 6), ("experience_bottle", 6, 12, 5), ("golde
                  ("tacz:ammo@308", 12, 24, 3), ("diamond", 1, 2, 1),
                  ("table:createevenmorerecipes:ruins/war_journal", 1, 1, 4)]
 VAULTS = {
+    # the Frozen Vaults' own vaults (Trial Key / Ominous Trial Key)
+    "trial_frozen": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
+                         (_EVER, 1, 3, 6), (_AMBER, 1, 2, 3), (_THAW, 1, 3, 3), (_ICE_BOMB, 2, 4, 3), (_SHARD, 1, 2, 3)]),
+    "trial_frozen_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
+                                 ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), (_EVER, 2, 4, 7), (_TABLET, 1, 1, 2),
+                                 (_AMBER, 2, 3, 3)]),
     "camp": (4, [("emerald", 4, 10, 6), ("experience_bottle", 3, 8, 5), ("golden_carrot", 3, 6, 4), ("name_tag", 1, 1, 2),
                  ("book+enchant", 1, 1, 4), ("wind_charge", 4, 8, 3), (PLATE, 1, 2, 4), (_RALLY, 1, 2, 2),
                  ("music_disc_otherside", 1, 1, 1)], TROPHY % "watchtower"),
@@ -1355,7 +1365,7 @@ def frost_gate(b):
     r.lights()
     r.spawner("trial_frost_gate", -5, 4).spawner("trial_frost_gate", 5, 4)
     r.chest("trial_frost_gate", "nw")
-    b.vault(19, y, 2, "west", "trial")
+    b.vault(19, y, 2, "west", "trial_frozen")
 
 
 def glacier_galleries(b):
@@ -1384,7 +1394,7 @@ def glacier_galleries(b):
             b.put(at, yy, z, "ladder[facing=%s]" % facing)
     r.lights()
     b.spawner(17, deck + 1, 7, "trial_glacier")
-    b.vault(2, deck + 3, 15, "east", "trial")
+    b.vault(2, deck + 3, 15, "east", "trial_frozen")
     b.chest(18, deck + 1, 5, "west", "trial_frost")
 
 
@@ -1418,8 +1428,8 @@ def frozen_cistern(b):
     r.lights()
     b.spawner(5, y + 2, 14, "trial_frozen_cistern")
     b.spawner(15, y + 2, 6, "trial_frozen_cistern")
-    b.vault(2, deck + 1, 10, "east", "trial")
-    b.vault(18, deck + 1, 10, "west", "trial_ominous")
+    b.vault(2, deck + 1, 10, "east", "trial_frozen")
+    b.vault(18, deck + 1, 10, "west", "trial_frozen_ominous")
     b.chest(3, deck + 1, 9, "south", "trial_frost")
 
 
@@ -1432,8 +1442,8 @@ def icebound_reliquary(b):
         b.put(x, y, 7, _BRAZIER)
     b.trap(6, r.y + 1, 5, "ruin_frost_plate")
     r.lights()
-    b.vault(3, y, 13, "north", "trial")
-    b.vault(9, y, 13, "north", "trial_ominous")
+    b.vault(3, y, 13, "north", "trial_frozen")
+    b.vault(9, y, 13, "north", "trial_frozen_ominous")
     b.chest(6, y, 13, "north", "trial_reliquary")
 
 
@@ -1513,8 +1523,8 @@ def thaw_puzzle(b):
     b.put(8, y, 3, _BRAZIER)
     r.lights()
     b.spawner(8, y, 8, "trial_puzzle")
-    b.vault(2, y, 16, "east", "trial")
-    b.vault(14, y, 16, "west", "trial_ominous")
+    b.vault(2, y, 16, "east", "trial_frozen")
+    b.vault(14, y, 16, "west", "trial_frozen_ominous")
     b.chest(2, y, 17, "north", "trial_reliquary")
 
 

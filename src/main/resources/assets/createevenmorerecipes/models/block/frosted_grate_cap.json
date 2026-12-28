@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_cap",
+  "textures": {
+    "particle": "createevenmorerecipes:block/decor/frosted_grate",
+    "bars": "createevenmorerecipes:block/decor/frosted_grate",
+    "edge": "createevenmorerecipes:block/decor/frosted_grate"
+  },
+  "render_type": "minecraft:cutout"
+}

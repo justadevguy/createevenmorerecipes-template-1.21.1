@@ -50,7 +50,7 @@ public class GearItem extends Item {
     protected final GearSpec spec;
 
     public GearItem(Properties properties, GearSpec spec) {
-        super(spec.use == GearSpec.Use.THROW || spec.use == GearSpec.Use.DRINK ? properties.stacksTo(16)
+        super(spec.use == GearSpec.Use.THROW || spec.use == GearSpec.Use.DRINK && spec.fluid == null ? properties.stacksTo(16)
             : spec.fluid == null && spec.uses > 0 ? properties.durability(spec.uses) : properties.stacksTo(1));
         this.spec = spec;
     }
@@ -163,8 +163,12 @@ public class GearItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (spec.use == GearSpec.Use.DRINK)
-            return ItemUtils.startUsingInstantly(level, player, hand);
+        if (spec.use == GearSpec.Use.DRINK) {
+            if (ready(stack, player))
+                return ItemUtils.startUsingInstantly(level, player, hand);
+            empty(level, player);
+            return InteractionResultHolder.fail(stack);
+        }
         if (spec.use != GearSpec.Use.SPRAY && spec.use != GearSpec.Use.THROW)
             return InteractionResultHolder.pass(stack);
         if (!ready(stack, player)) {
@@ -204,6 +208,11 @@ public class GearItem extends Item {
             return super.finishUsingItem(stack, level, user);
         if (level instanceof ServerLevel server)
             spec.actions.forEach(action -> action.entity(server, user, user, user.position()));
+        if (spec.fluid != null) { // a flask: a swig from its tank, the item stays
+            if (!level.isClientSide)
+                spend(stack, user, EquipmentSlot.MAINHAND);
+            return stack;
+        }
         ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
         if (user instanceof Player player)
             return ItemUtils.createFilledResult(stack, player, bottle);

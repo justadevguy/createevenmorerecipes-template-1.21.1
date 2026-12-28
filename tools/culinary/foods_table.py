@@ -226,6 +226,13 @@ FOODS = [
     ('fry_platter', (16, 0.8), ('fries', (214, 150, 50), (248, 200, 80), (250, 240, 200)), [('dish_plating', ['dinner_plate', 'schnitzel', 'tempura_fish', 'cheese_sticks', 'french_fries'], 1, {'time': 60})], {'name': 'Golden Fry Platter', 'groups': 'protein,grain,dairy'}),
     ('bistro_platter', (19, 1.0), ('fillet', (130, 60, 48), (232, 196, 104), (100, 140, 60)), [('dish_plating', ['dinner_plate', 'sous_vide_steak', 'potato_gratin', 'french_onion_soup', 'garlic_bread'], 1, {'time': 60})], {'groups': 'protein,vegetable,dairy'}),
     ('surf_and_turf', (18, 1.0), ('fillet', (150, 66, 48), (240, 132, 96), (246, 220, 90)), [('dish_plating', ['dinner_plate', 'sous_vide_steak', 'sous_vide_salmon', 'potato_gratin', 'lemon'], 1, {'time': 60})], {'groups': 'protein'}),
+    # Frozen Vaults chat 3: warming foods (tag warming_foods)
+    ("ginger_snap", (4, 0.5), ("ring", (190, 120, 56), (226, 164, 90), (250, 236, 210)),
+     ("baking", ["create:wheat_flour", "minecraft:sugar", "minecraft:blaze_powder"], 4, {"time": 160, "heat": "heated"}), {"tip": "Warming: eating it takes the frost off you and keeps it off for half a minute."}),
+    ("pepper_pasty", (8, 0.7), ("swirl", (196, 122, 52), (232, 170, 90), (200, 50, 30)),
+     ("baking", ["create:dough", "minecraft:cooked_beef", "minecraft:blaze_powder"], 2, {"time": 200, "heat": "heated"}), {"tip": "Warming: eating it takes the frost off you and keeps it off for half a minute."}),
+    ("ember_dumpling", (6, 0.8), ("blob", (226, 150, 80), (250, 196, 120), (230, 80, 30)),
+     ("shapeless", ["create:dough", "minecraft:carrot", "minecraft:magma_cream"], 2), {"tip": "Warming: eating it takes the frost off you and keeps it off for half a minute."}),
 ]
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]

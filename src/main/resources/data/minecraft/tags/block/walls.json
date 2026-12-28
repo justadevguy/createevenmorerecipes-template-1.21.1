@@ -107,6 +107,7 @@
     "createevenmorerecipes:ominous_masonry_wall",
     "createevenmorerecipes:ominous_tile_wall",
     "createevenmorerecipes:legion_plating_wall",
-    "createevenmorerecipes:sandbags_wall"
+    "createevenmorerecipes:sandbags_wall",
+    "createevenmorerecipes:hoar_tile_wall"
   ]
 }

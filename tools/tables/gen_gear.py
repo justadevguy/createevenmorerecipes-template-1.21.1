@@ -72,8 +72,8 @@ def check(e):
         sys.exit('%s: a tank only has "runs": ("fluid", id, tank, mB a second)' % uid)
     if kind == "tool" and (not e.get("changes") or "does" in e) or kind not in ("tool", "tank") and (not e.get("does") or "changes" in e):
         sys.exit('%s: a tool has "changes", the other kinds have "does"' % uid)
-    if kind in ("throw", "drink") and "runs" in e:
-        sys.exit("%s: a thrown item or drink is used up, it has no \"runs\"" % uid)
+    if "runs" in e and (kind == "throw" or kind == "drink" and e["runs"][0] != "fluid"):
+        sys.exit("%s: a thrown item is used up, and a drink only runs on a fluid (a flask)" % uid)
     if "self" in e and kind != "throw":
         sys.exit("%s: \"self\" is for thrown items" % uid)
     does = check_actions(uid, e.get("does", ()))

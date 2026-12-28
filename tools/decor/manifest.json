@@ -2847,6 +2847,102 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gale_shade_trophy.json"
     ]
   },
+  "hoar_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hoar_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hoar_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hoar_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoar_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hoar_tile.json"
+    ]
+  },
+  "hoar_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hoar_tile_slab.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hoar_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hoar_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoar_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hoar_tile_slab.json"
+    ]
+  },
+  "hoar_tile_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hoar_tile_stairs.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hoar_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hoar_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoar_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hoar_tile_stairs.json"
+    ]
+  },
+  "hoar_tile_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hoar_tile_wall.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hoar_tile_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hoar_tile_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hoar_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoar_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hoar_tile_wall.json"
+    ]
+  },
+  "carved_hoarstone": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/carved_hoarstone.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carved_hoarstone.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/carved_hoarstone.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/carved_hoarstone.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carved_hoarstone.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/carved_hoarstone.json"
+    ]
+  },
+  "icicle_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/icicle_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/icicle_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/icicle_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/icicle_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/icicle_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/icicle_lamp.json"
+    ]
+  },
+  "frosted_grate": {
+    "shape": "bars",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/frosted_grate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/frosted_grate_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/frosted_grate_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/frosted_grate_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/frosted_grate_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/frosted_grate_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/frosted_grate_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/frosted_grate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/frosted_grate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/frosted_grate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/frosted_grate.json"
+    ]
+  },
   "ominous_masonry": {
     "shape": "cube",
     "tool": "pickaxe",

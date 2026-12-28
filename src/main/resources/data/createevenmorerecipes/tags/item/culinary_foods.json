@@ -455,6 +455,9 @@
     "createevenmorerecipes:tex_mex_platter",
     "createevenmorerecipes:fry_platter",
     "createevenmorerecipes:bistro_platter",
-    "createevenmorerecipes:surf_and_turf"
+    "createevenmorerecipes:surf_and_turf",
+    "createevenmorerecipes:ginger_snap",
+    "createevenmorerecipes:pepper_pasty",
+    "createevenmorerecipes:ember_dumpling"
   ]
 }

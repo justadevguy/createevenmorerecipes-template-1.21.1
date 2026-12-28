@@ -9,7 +9,7 @@ Melee weapons and tool sets, one entry each: run tools/tables/gen_weapons.py aft
   durability, speed (mining), bonus (added attack damage), enchant (enchantability)
   colours   (dark, light) of the head, (r, g, b)
   optional  mines "iron" | "diamond" (default) | "netherite"; fireproof; stick (the handle item); craft False (loot only)
-  on_hit    ("effect", effect id, seconds, level) ("knockback", strength) ("fire", seconds) ("lifesteal", health)
+  on_hit    ("effect", effect id, seconds, level) ("knockback", strength) ("fire", seconds) ("chill", seconds: frozen solid) ("lifesteal", health)
             ("bonus", "#entity type tag", extra damage)
   about     the JEI page and the tooltip line
 
@@ -31,4 +31,9 @@ SETS = [
     {"set": "copper", "name": "Copper", "material": "#c:ingots/copper", "pieces": ["shield"], "durability": 500, "speed": 1.0, "bonus": 0.0,
      "enchant": 14, "colours": ((138, 74, 50), (222, 132, 88)), "on_hit": [],
      "about": "A shield of hammered copper. Lasts longer than an iron-bound one."},
+    # Frozen Vaults chat 3
+    {"set": "rimebreaker", "name": "Rimebreaker", "material": "everfrost_shard", "pieces": ["hammer"], "durability": 1100, "speed": 6.0,
+     "bonus": 3.5, "enchant": 14, "colours": ((74, 120, 168), (208, 240, 255)),
+     "on_hit": [("chill", 5), ("bonus", "#minecraft:freeze_hurts_extra_types", 5.0)],
+     "about": "Freezes what it hits solid, and shatters creatures of fire."},
 ]

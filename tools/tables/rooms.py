@@ -34,7 +34,7 @@ THEMES = {
               "pillar": "waxed_copper_block", "light": "waxed_copper_bulb[lit=true,powered=false]",
               "surface": "waxed_oxidized_cut_copper"},
     "frost": {"floor": "tuff_bricks|tuff_bricks|packed_ice", "surface": "packed_ice",
-              "wall": "tuff_bricks|tuff_bricks|polished_tuff|createevenmorerecipes:frost_quartz_bricks",
+              "wall": "tuff_bricks|tuff_bricks|polished_tuff|createevenmorerecipes:frost_quartz_bricks|createevenmorerecipes:hoar_tile",
               "trim": "createevenmorerecipes:frost_quartz_block", "roof": "polished_tuff|tuff_bricks",
               "pillar": "createevenmorerecipes:frost_quartz_pillar", "light": "soul_lantern[hanging=true]"},
 }

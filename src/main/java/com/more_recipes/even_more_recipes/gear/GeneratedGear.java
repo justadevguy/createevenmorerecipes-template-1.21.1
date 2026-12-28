@@ -64,5 +64,18 @@ public final class GeneratedGear {
                 .does(GearAction.cure("minecraft:bad_omen"))
                 .does(GearAction.cure("minecraft:raid_omen"))
                 .does(GearAction.cure("minecraft:trial_omen")));
+        GearKit.gear("rime_cleats", GearSpec.worn(EquipmentSlot.FEET).uses(3600)
+                .does(GearAction.effect("minecraft:speed", 15, 0)));
+        GearKit.gear("thermal_flask", GearSpec.drink().fluid("createevenmorerecipes:broth", 1000, 250)
+                .does(GearAction.warm())
+                .does(GearAction.heal(4f))
+                .does(GearAction.effect("minecraft:regeneration", 5, 0)));
+        GearKit.gear("icicle_bomb", GearSpec.thrown(3)
+                .does(GearAction.damage(8f))
+                .does(GearAction.chill(6)));
+        GearKit.gear("thaw_tonic", GearSpec.thrown(3).self()
+                .does(GearAction.warm())
+                .does(GearAction.heal(4f))
+                .does(GearAction.effect("minecraft:fire_resistance", 20, 0)));
     }
 }

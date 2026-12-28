@@ -45,6 +45,11 @@
     "createevenmorerecipes:chamber_chart/stronghold_library",
     "createevenmorerecipes:chamber_chart/abandoned_mineshaft",
     "createevenmorerecipes:chamber_chart/simple_dungeon",
-    "createevenmorerecipes:chamber_attachments"
+    "createevenmorerecipes:chamber_attachments",
+    "createevenmorerecipes:find/everfrost_shard_0",
+    "createevenmorerecipes:find/everfrost_shard_1",
+    "createevenmorerecipes:find/rime_amber_0",
+    "createevenmorerecipes:find/rime_amber_1",
+    "createevenmorerecipes:find/frostbound_tablet_0"
   ]
 }

@@ -258,6 +258,11 @@ BLOCKS = [
     ("war_memorial", "plinth", "minecraft:stone", "minecraft:block/polished_deepslate|minecraft:block/gold_block", "War Memorial"),
     ("gale_shade_trophy", "statue", None, "minecraft:block/packed_ice|minecraft:block/chiseled_tuff", "Gale Shade Trophy", {"found": True}),
     # Bad Omen chat 2: the ominous set, deepslate and raider cloth colours
+    # Frozen Vaults chat 3: frost stone, lamps and grates
+    ("hoar_tile", "set", "minecraft:packed_ice", "minecraft:block/packed_ice+grid:#5a86b4", "Hoar Tile"),
+    ("carved_hoarstone", "cube", "minecraft:tuff", "minecraft:block/chiseled_tuff@#a9c6d8", "Carved Hoarstone"),
+    ("icicle_lamp", "lamp", "minecraft:packed_ice", "minecraft:block/sea_lantern@#bfe8ff|minecraft:block/blue_ice", "Icicle Lamp", {"light": 14}),
+    ("frosted_grate", "bars", "minecraft:iron_block", "minecraft:block/iron_bars@#bcd8ee", "Frosted Grate"),
     ("ominous_masonry", "set", None, "minecraft:block/deepslate_bricks@#4a6a66", "Ominous Masonry",
      {"craft": (["DDD", "DGD", "DDD"], {"D": "minecraft:deepslate_bricks", "G": "createevenmorerecipes:gloom_pulp"}, 8)}),
     ("ominous_tile", "set", "createevenmorerecipes:ominous_masonry", "minecraft:block/deepslate_tiles@#55486e", "Ominous Tile"),

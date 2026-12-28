@@ -51,6 +51,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":soot",
     *(MOD + ":intel_" + n for n in ("flight_log", "manifest", "firing_orders", "timetable", "dispatch")),  # War Ruins II vaults
     MOD + ":warforged_plate", MOD + ":legion_insignia", MOD + ":warlord_sigil",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
+    MOD + ":everfrost_shard",  # Frozen Vaults: loot only
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)
     MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only

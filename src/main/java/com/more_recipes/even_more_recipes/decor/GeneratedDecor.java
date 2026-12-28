@@ -497,6 +497,17 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
+        add("hoar_tile", Block::new, Blocks.ANDESITE);
+        add("hoar_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("hoar_tile_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("hoar_tile_wall", WallBlock::new, Blocks.ANDESITE);
+        add("carved_hoarstone", Block::new, Blocks.ANDESITE);
+        shaped("icicle_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 14, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        add("frosted_grate", IronBarsBlock::new, Blocks.ANDESITE);
         add("ominous_masonry", Block::new, Blocks.ANDESITE);
         add("ominous_masonry_slab", SlabBlock::new, Blocks.ANDESITE);
         add("ominous_masonry_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
