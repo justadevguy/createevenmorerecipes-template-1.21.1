@@ -22,7 +22,7 @@ Agreed 2026-12-28. "Dread" is the purple difficulty.
 ## Features and chats
 1. Chat 1 DONE 2026-12-28 (Sonnet medium, core fight, 8): (1) Bottle of Dread + Dread Omen effect; (2) Dread Spawner: swaps in for a vanilla spawner, purple textures and particles; (3) bigger waves with better-geared mobs; (4) random modifiers (shielded, explosive, swift, vampiric, splitting); (5) mini-boss with boss bar; (6) Dread Key + Dread Vault; (7) purple hazards dropped during the fight; (8) advancements and JEI info pages.
 2. Chat 2 DONE 2026-12-28 (Sonnet medium, structure and Create rewards, 7): (9) Dread Sanctum worldgen structure; (10) its decor block set; (11) a locator item; (12) final guardian boss in the Sanctum; (13) machine upgrades and wearing parts from the vault; (14) trophies and display plinths; (15) Ponder scenes.
-3. Chat 3 (Sonnet medium, gear and TaCZ, 7): (16) Dreadite material and building blocks; (17) Dreadite tools; (18) Dreadite armor with set bonus; (19) two TaCZ guns; (20) special ammo; (21) attachments; (22) Dread Ward, a consumable that cancels one modifier.
+3. Chat 3 DONE 2026-12-28 (Sonnet medium, gear and TaCZ, 7): (16) Dreadite material and building blocks; (17) Dreadite tools; (18) Dreadite armor with set bonus; (19) two TaCZ guns; (20) special ammo; (21) attachments; (22) Dread Ward, a consumable that cancels one modifier.
 
 ## Build notes (VERIFY first in chat 1)
 - Vanilla ominous is a boolean (`TrialSpawner.isOminous`, `VaultBlock.OMINOUS`) with `normal_config` / `ominous_config`. Do not add a third state: swap the block for our subclass that reuses vanilla `TrialSpawner` logic, storing the original block entity data. Check `BlockEntityTypeAddBlocksEvent`, the omen check in `TrialSpawnerState`, and the client textures/particles. Mixins only if this fails.
@@ -39,6 +39,10 @@ Agreed 2026-12-28. "Dread" is the purple difficulty.
 `tools/dread/gen_sanctum.py` (Sanctum template and worldgen), `DreadGuardian`, `DreadChartItem`; vault parts and upgrades are table
 lines without `craft` (loot only); trophies are `items_table.py` lines tagged `dread_trophies`. Chat 3 adds its gear to the vault
 table in `gen_dread.py`.
+
+## Built in chat 3
+Dreadite (`metals_table.py`, `armor_sets_table.py`), tools and Dread Ward in `dread/`, `tools/dread/gen_dread_guns.py` (2 guns,
+2 rounds, 3 attachments). Deviation: each gun takes only its own Dread round (any-gun ammo is the TaCZ expansion plan).
 
 ## Extras to fold in per chat
 Sable check, lang, guide page `guide/systems/purple-trials.md` (chat 1), smoke test with `-Pwith_sable=true` for any mixin.

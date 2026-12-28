@@ -262,6 +262,8 @@
     "createevenmorerecipes:checkered_diner_tile_stairs",
     "createevenmorerecipes:carbon_weave_panel_stairs",
     "createevenmorerecipes:dreadstone_stairs",
-    "createevenmorerecipes:dread_bricks_stairs"
+    "createevenmorerecipes:dread_bricks_stairs",
+    "createevenmorerecipes:dreadite_catwalk_stairs",
+    "createevenmorerecipes:dreadite_plating_stairs"
   ]
 }

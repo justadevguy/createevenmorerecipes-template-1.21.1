@@ -21,6 +21,10 @@ public final class GeneratedArmorSets {
         ArmorSetKit.set("carbon_composite", ArmorSetSpec.of(3, 8, 6, 3, 38, "createevenmorerecipes:carbon_composite_sheet").tough(3.0f, 0.05f)
             .resists("#minecraft:is_projectile", 0.5f)
             .resists("#minecraft:is_fall", 0.4f));
+        ArmorSetKit.set("dreadite", ArmorSetSpec.of(3, 8, 6, 3, 40, "#createevenmorerecipes:gated/ingots/dreadite").tough(3.0f, 0.1f).enchant(18)
+            .resists("#minecraft:witch_resistant_to", 0.6f)
+            .blocks("minecraft:wither")
+            .blocks("minecraft:darkness"));
         // </table>
     }
 }

@@ -44,4 +44,10 @@ ARMOR_SETS = [
      "repair": "carbon_composite_sheet", "craft": {"P": "carbon_composite_sheet", "C": "carbon_cloth"},
      "resists": [("#minecraft:is_projectile", 0.5), ("#minecraft:is_fall", 0.4)],
      "info": "Light, stiff composite armour that turns shot and takes a landing."},
+    # Dread trials chat 3
+    {"id": "dreadite", "points": (3, 8, 6, 3), "durability": 40, "look": ("1E0A30", "54288C", "9C48D8", "E8BEFF"), "tough": 3.0,
+     "knockback": 0.1, "enchant": 18, "repair": "#createevenmorerecipes:gated/ingots/dreadite",
+     "craft": {"P": "#createevenmorerecipes:gated/ingots/dreadite"},
+     "resists": [("#minecraft:witch_resistant_to", 0.6)], "blocks": ["minecraft:wither", "minecraft:darkness"],
+     "info": "Purple armor from the Dread trials that shrugs off magic, wither and darkness."},
 ]

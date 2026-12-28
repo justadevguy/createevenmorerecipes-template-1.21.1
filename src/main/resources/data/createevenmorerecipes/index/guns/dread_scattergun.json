@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.dread_scattergun.name",
+  "display": "createevenmorerecipes:dread_scattergun_display",
+  "data": "createevenmorerecipes:dread_scattergun_data",
+  "tooltip": "createevenmorerecipes.gun.dread_scattergun.desc",
+  "type": "shotgun",
+  "item_type": "modern_kinetic",
+  "sort": 301
+}

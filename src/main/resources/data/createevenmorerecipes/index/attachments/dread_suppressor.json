@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.dread_suppressor.name",
+  "display": "createevenmorerecipes:dread_suppressor_display",
+  "data": "createevenmorerecipes:dread_suppressor_data",
+  "tooltip": "createevenmorerecipes.attachment.dread_suppressor.desc",
+  "type": "muzzle",
+  "sort": 201
+}

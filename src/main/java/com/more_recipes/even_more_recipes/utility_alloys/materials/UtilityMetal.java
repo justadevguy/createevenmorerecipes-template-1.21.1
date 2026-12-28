@@ -37,6 +37,7 @@ public enum UtilityMetal {
     SILAL("silal", "Silal", 0xFF7A5E58, 6.0f, 8.0f, MapColor.TERRACOTTA_BROWN),
     // Appended by tools/tables/gen_metals.py from metals_table.py: never edit between the marks.
     // <table>
+    DREADITE("dreadite", "Dreadite", 0xFF9C48D8, 7f, 12f, MapColor.COLOR_PURPLE),
     // </table>
     ;
 

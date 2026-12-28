@@ -88,6 +88,7 @@ public final class GeneratedItems {
         add("guardian_skull", new Item.Properties().stacksTo(16));
         add("champion_sigil", new Item.Properties());
         add("sanctum_idol", new Item.Properties());
+        add("dreadite_shard", new Item.Properties());
     }
 
     private GeneratedItems() {}

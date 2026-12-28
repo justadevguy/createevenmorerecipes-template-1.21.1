@@ -97,4 +97,11 @@ RECIPES = [
     ("mechanical_crafting", "bulk_electron_tubes", (["QQQQ", "NNNN", "QQQQ", "NNNN"], {"Q": "create:polished_rose_quartz", "N": "#c:plates/iron"}), "10x create:electron_tube"),
     # Dread trials: only things an ominous trial gives
     ("shapeless", "bottle_of_dread", ["minecraft:ominous_bottle", "minecraft:ominous_trial_key"], "bottle_of_dread"),
+    # Dread trials chat 3: Dreadite tools and the Dread Ward
+    ("shaped", "dreadite_sword", (["D", "D", "S"], {"D": "#createevenmorerecipes:gated/ingots/dreadite", "S": "minecraft:stick"}), "dreadite_sword"),
+    ("shaped", "dreadite_pickaxe", (["DDD", " S ", " S "], {"D": "#createevenmorerecipes:gated/ingots/dreadite", "S": "minecraft:stick"}), "dreadite_pickaxe"),
+    ("shaped", "dreadite_axe", (["DD", "DS", " S"], {"D": "#createevenmorerecipes:gated/ingots/dreadite", "S": "minecraft:stick"}), "dreadite_axe"),
+    ("shaped", "dreadite_shovel", (["D", "S", "S"], {"D": "#createevenmorerecipes:gated/ingots/dreadite", "S": "minecraft:stick"}), "dreadite_shovel"),
+    ("shaped", "dreadite_hoe", (["DD", " S", " S"], {"D": "#createevenmorerecipes:gated/ingots/dreadite", "S": "minecraft:stick"}), "dreadite_hoe"),
+    ("shapeless", "dread_ward", ["#createevenmorerecipes:gated/nuggets/dreadite", "minecraft:amethyst_shard", "minecraft:golden_carrot"], "2x dread_ward"),
 ]

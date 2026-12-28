@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "createevenmorerecipes:dreadite_plating"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:dreadite_plating_stairs"
+  }
+}

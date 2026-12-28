@@ -165,4 +165,6 @@ ITEMS = [
     ("guardian_skull", ("mask", (120, 72, 168), (232, 190, 255)), [], {"tip": "A trophy of the _Dread Guardian_.", "stack": 16, "tags": ["createevenmorerecipes:dread_trophies"]}),
     ("champion_sigil", ("disc", (132, 72, 196), (232, 190, 255)), [], {"tip": "A trophy of a _Dread champion_.", "tags": ["createevenmorerecipes:dread_trophies"]}),
     ("sanctum_idol", "minecraft:item/totem_of_undying@#9040d0", [], {"tip": "A rare trophy from the _Dread Vault_.", "tags": ["createevenmorerecipes:dread_trophies"]}),
+    # Dread trials chat 3: from the Dread vault and Guardian only; four make a Dreadite Ingot
+    ("dreadite_shard", ("crystal", (132, 72, 196), (232, 190, 255)), [], {"tip": "Found in _Dread Vaults_. Four make a _Dreadite Ingot_."}),
 ]

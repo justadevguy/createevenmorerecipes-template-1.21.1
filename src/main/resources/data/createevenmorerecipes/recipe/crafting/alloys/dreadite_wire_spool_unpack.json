@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dreadite_wire_spool"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:dreadite_wire",
+    "count": 9
+  }
+}
