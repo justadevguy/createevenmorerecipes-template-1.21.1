@@ -9,13 +9,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,7 +26,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -34,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.ItemAbilities;
 
 /**
- * A brazier against the cold: lit with flint and steel (or a fire charge), it takes the frost off everyone near it, and
+ * A brazier against the cold: lit with flint and steel (or a fire charge), it takes the frost off every player near it, and
  * lighting it melts the Rime Seals around.
  */
 public class RimeBrazierBlock extends Block {
@@ -109,8 +108,9 @@ public class RimeBrazierBlock extends Block {
         if (!state.getValue(LIT))
             return;
         Vec3 centre = SableCompat.toGlobal(level, pos, pos.getCenter());
-        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(WARMTH)))
-            entity.setTicksFrozen(0);
+        for (ServerPlayer player : level.players())
+            if (SableCompat.distanceSqr(level, player.position(), centre) <= WARMTH * WARMTH)
+                player.setTicksFrozen(0);
         level.scheduleTick(pos, this, 20);
     }
 

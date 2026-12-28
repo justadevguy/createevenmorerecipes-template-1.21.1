@@ -442,10 +442,10 @@ g.lang({
     "block.%s.rime_brazier" % M: "Rime Brazier",
     **g.tooltip("block.%s.thin_rime_ice" % M, "Gives way underfoot. Sneak across it."),
     **g.tooltip("block.%s.rime_seal" % M, "Light a Rime Brazier beside it to melt it."),
-    **g.tooltip("block.%s.rime_brazier" % M, "Light it to take the frost off everyone near."),
+    **g.tooltip("block.%s.rime_brazier" % M, "Light it to take the frost off players near."),
     **g.info("thin_rime_ice", "The ice over a Frozen Cistern. It gives way under anyone who does not sneak across it."),
     **g.info("rime_seal", "Ice that seals an Icebound Reliquary. Pickaxes barely scratch it: light a Rime Brazier within 4 blocks "
              "and it melts."),
-    **g.info("rime_brazier", "Light it with Flint and Steel or a Fire Charge. Everyone within 5 blocks thaws out and cannot freeze. "
+    **g.info("rime_brazier", "Light it with Flint and Steel or a Fire Charge. Players within 5 blocks thaw out and cannot freeze. "
              "Lighting it also melts Rime Seals within 4 blocks."),
 })

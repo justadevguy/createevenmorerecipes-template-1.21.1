@@ -87,7 +87,7 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
 
 - Blocks (`ruins/FrozenVaults`): `thin_rime_ice` breaks to water 12 ticks after a player steps on it without sneaking;
   `rime_seal` is obsidian-hard ice; `rime_brazier` (flint and steel; crafted from campfire, tuff bricks, Frost Quartz) thaws
-  everyone within 5 blocks each second, and lighting it melts seals within 4 blocks and the seals touching those. A seal put
+  players within 5 blocks each second, and lighting it melts seals within 4 blocks and the seals touching those. A seal put
   beside a brazier that is already lit does not melt.
 - Rime Traps are area devices (`ruin_rime_vent`, `ruin_icicle_drop`, `ruin_frost_plate`) with the `("chill", seconds)`
   action: the target is fully frozen (powder snow rules) for that long; leather armour protects.
