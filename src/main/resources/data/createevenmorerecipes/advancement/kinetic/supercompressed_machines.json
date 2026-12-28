@@ -1556,6 +1556,16 @@
         ]
       }
     },
+    "supercompressed_omen_collector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_omen_collector"
+          }
+        ]
+      }
+    },
     "supercompressed_optics_bench": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2653,6 +2663,7 @@
       "supercompressed_noble_gas_adsorber",
       "supercompressed_noodle_bar",
       "supercompressed_noodle_press",
+      "supercompressed_omen_collector",
       "supercompressed_optics_bench",
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",

@@ -116,6 +116,13 @@ from crops_table import CROPS as TABLE_CROPS  # noqa: E402
 for _c in TABLE_CROPS:
     OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c["seed"], _c["gives"]))
 
+# Farm machines of tools/tables/farm_table.py that gather from mobs give their products without a recipe.
+from farm_table import FARMS  # noqa: E402
+for _f in FARMS:
+    if _f["works"][0] in ("animals", "raiders"):
+        OWN_NATURAL_SOURCES.update(MOD + ":" + _i.rpartition("x ")[2] for _list in _f["works"][2:] for _i in _list
+                                   if ":" not in _i)
+
 for _m in TABLE_METALS:  # ores of tools/tables/metals_table.py
     if "ore" in _m:
         OWN_NATURAL_SOURCES.update(MOD + ":" + _i % _m["id"] for _i in ("%s_ore", "deepslate_%s_ore", "raw_%s"))

@@ -176,4 +176,14 @@ ITEMS = [
     ("overseer_key", "minecraft:item/trial_key@#4fae90", ("shaped", ["FF", "FF"], {"F": "overseer_key_fragment"}, 1),
      {"tip": "Wakes _the Overseer_ at the lever of their wing.", "stack": 16}),
     ("overseer_core", ("gear", (110, 200, 170), (222, 132, 88)), [], {"tip": "Taken from _the Overseer_. Trial gear is built around it.", "fireproof": True}),
+    # Bad Omen chat 1
+    ("gloom_pulp", ("lump", (108, 72, 124)), ("create:milling", ["gloomroot"], 2, {"also": ["25% gloom_pulp"]}),
+     {"tip": "Milled _Gloomroot_. Mixed into _Omen Extract_."}),
+    ("omen_focus", ("ring", (128, 96, 176)), ("shaped", [" A ", "APA", " A "], {"A": "minecraft:amethyst_shard", "P": "create:precision_mechanism"}, 1),
+     {"tip": "Steadies the mix of _Omen Extract_. Usually comes back out.", "stack": 16}),
+    ("tempered_omen_focus", ("ring", (196, 112, 64)),
+     ("shaped", [" S ", "SFS", " T "], {"S": "#c:plates/brass", "F": "omen_focus", "T": "thermal_mechanism"}, 1),
+     {"tip": "Lets _Omen Essence_ jump two levels. Usually comes back out.", "stack": 16, "gate": "thermal"}),
+    ("omen_essence", ("crystal", (84, 44, 108), (150, 232, 200)), [],
+     {"tip": "Drawn from illagers by an _Omen Collector_."}),
 ]

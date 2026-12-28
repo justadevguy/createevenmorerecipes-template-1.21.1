@@ -1,0 +1,17 @@
+{
+  "type": "createevenmorerecipes:centrifuging",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:deep_omen_extract",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:grim_omen_extract",
+      "amount": 250
+    }
+  ]
+}

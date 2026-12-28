@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gloomroot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gloom_pulp",
+      "count": 2
+    },
+    {
+      "id": "createevenmorerecipes:gloom_pulp",
+      "chance": 0.25
+    }
+  ]
+}

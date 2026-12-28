@@ -460,5 +460,82 @@
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.title",
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description"
   ]
+ },
+ "omen_root": {
+  "hash": "189c03c7e824",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.root.title",
+   "advancements.createevenmorerecipes.omen.root.description"
+  ]
+ },
+ "omen_pulp": {
+  "hash": "36753f2ba5ab",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/pulp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.pulp.title",
+   "advancements.createevenmorerecipes.omen.pulp.description"
+  ]
+ },
+ "omen_extract": {
+  "hash": "85a58bf6dc64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/extract.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.extract.title",
+   "advancements.createevenmorerecipes.omen.extract.description"
+  ]
+ },
+ "omen_bottle": {
+  "hash": "f887819761f1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/bottle.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.bottle.title",
+   "advancements.createevenmorerecipes.omen.bottle.description"
+  ]
+ },
+ "omen_dire": {
+  "hash": "cb65fce1513f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/dire.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.dire.title",
+   "advancements.createevenmorerecipes.omen.dire.description"
+  ]
+ },
+ "omen_collector": {
+  "hash": "930c54f7f150",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/collector.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.collector.title",
+   "advancements.createevenmorerecipes.omen.collector.description"
+  ]
+ },
+ "omen_essence": {
+  "hash": "619f4ba151d3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/essence.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.essence.title",
+   "advancements.createevenmorerecipes.omen.essence.description"
+  ]
  }
 }

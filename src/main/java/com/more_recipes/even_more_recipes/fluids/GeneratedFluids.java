@@ -9,6 +9,11 @@ public final class GeneratedFluids {
     public static final ExpansionFluid HIGH_PRESSURE_WATER = ExpansionFluids.def("high_pressure_water:WATERY:BFE4F5");
     public static final ExpansionFluid ABRASIVE_SLURRY = ExpansionFluids.def("abrasive_slurry:WATERY:8C7458:V2");
     public static final ExpansionFluid QUENCH_POLYMER = ExpansionFluids.def("quench_polymer:WATERY:7FD0B0");
+    public static final ExpansionFluid OMEN_EXTRACT = ExpansionFluids.def("omen_extract:WATERY:3D6A62");
+    public static final ExpansionFluid DARK_OMEN_EXTRACT = ExpansionFluids.def("dark_omen_extract:WATERY:355466");
+    public static final ExpansionFluid DEEP_OMEN_EXTRACT = ExpansionFluids.def("deep_omen_extract:WATERY:3A3E6C");
+    public static final ExpansionFluid GRIM_OMEN_EXTRACT = ExpansionFluids.def("grim_omen_extract:WATERY:46286A");
+    public static final ExpansionFluid DIRE_OMEN_EXTRACT = ExpansionFluids.def("dire_omen_extract:WATERY:55125A");
 
     private GeneratedFluids() {}
 
