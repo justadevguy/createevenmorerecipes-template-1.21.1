@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dread_plinth"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.trophies.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.trophies.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/guardian",
+  "criteria": {
+    "guardian_skull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:guardian_skull"
+            ]
+          }
+        ]
+      }
+    },
+    "champion_sigil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:champion_sigil"
+            ]
+          }
+        ]
+      }
+    },
+    "sanctum_idol": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sanctum_idol"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "guardian_skull"
+    ],
+    [
+      "champion_sigil"
+    ],
+    [
+      "sanctum_idol"
+    ]
+  ]
+}

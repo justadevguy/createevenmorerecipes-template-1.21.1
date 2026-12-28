@@ -17,7 +17,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.bus.api.IEventBus;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -59,11 +63,25 @@ public final class Dread {
     public static final DeferredItem<DreadBottleItem> BOTTLE = CreateEvenMoreRecipes.ITEMS.register("bottle_of_dread",
         () -> new DreadBottleItem(new Item.Properties().stacksTo(16)));
 
+    public static final DeferredItem<DreadChartItem> CHART = CreateEvenMoreRecipes.ITEMS.register("dread_chart",
+        () -> new DreadChartItem(new Item.Properties().stacksTo(16)));
+
+    private static final DeferredRegister<EntityType<?>> ENTITIES =
+        DeferredRegister.create(Registries.ENTITY_TYPE, CreateEvenMoreRecipes.MODID);
+    public static final DeferredHolder<EntityType<?>, EntityType<DreadGuardian>> GUARDIAN = ENTITIES.register("dread_guardian",
+        () -> EntityType.Builder.<DreadGuardian>of(DreadGuardian::new, MobCategory.MONSTER).sized(0.7F, 2.4F).fireImmune()
+            .clientTrackingRange(10).build("dread_guardian"));
+    public static final DeferredItem<DeferredSpawnEggItem> GUARDIAN_EGG = CreateEvenMoreRecipes.ITEMS.register("dread_guardian_spawn_egg",
+        () -> new DeferredSpawnEggItem(GUARDIAN, 0x1a0a2a, 0x9040d0, new Item.Properties()));
+
     private Dread() {}
 
     public static void register(IEventBus modEventBus) {
         EFFECTS.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
+        ENTITIES.register(modEventBus);
+        modEventBus.addListener((EntityAttributeCreationEvent event) ->
+            event.put(GUARDIAN.get(), DreadGuardian.attributes().build()));
         modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) -> {
             event.modify(BlockEntityType.TRIAL_SPAWNER, SPAWNER.get());
             event.modify(BlockEntityType.VAULT, VAULT.get());
@@ -71,7 +89,7 @@ public final class Dread {
     }
 
     public static List<Item> tabItems() {
-        return List.of(BOTTLE.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get());
+        return List.of(BOTTLE.get(), CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
     }
 
     public static ResourceKey<LootTable> loot(String name) {

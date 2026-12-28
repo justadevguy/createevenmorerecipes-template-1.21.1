@@ -1,7 +1,8 @@
 # Dread (purple) trials
 
 A third trial difficulty above ominous. Plan: `guide/plans/purple-trials-plan.md`. Java: `dread/`; art, models, loot and text:
-`tools/dread/gen_dread.py`; the key, the bottle recipe and the advancements are table lines.
+`tools/dread/gen_dread.py`, the structure by `tools/dread/gen_sanctum.py`; the key, trophies, plinth, vault parts, scenes and
+advancements are table lines.
 
 ## Start
 
@@ -28,6 +29,23 @@ where the old spawner gave one), `loot_table/dread/hazards` as the ominous item 
 (cancels 3 hits), explosive (power 2, no block damage), swift (+35% speed), vampiric (heals half its damage), splitting (two
 half-health copies, not tracked by the spawner). Mob number `total / 2 + 1` is the champion: 4x health, +60% damage, 1.25x size,
 two modifiers, boss bar within 40 blocks, drops a Dread Key.
+
+## Dread Sanctum
+
+A single-template jigsaw structure (29x11x29, buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from
+trial chambers): four Dread spawners (config written by `gen_sanctum.py`, no original, so they stay purple and restart their champion
+count after each cooldown), two Dread vaults, three chests (`dread/sanctum_chest`) and the **Dread Guardian**. No entrance: players
+dig in. The **Dread Chart** (Ominous Trial Key + Map, or the Dread spawner's reward) turns into an explorer map to the nearest one.
+
+`DreadGuardian` (a `WitherSkeleton` subclass with its own entity type and purple skin): 300 health, 9 attack, boss bar, slam every
+6 s (6 damage + Wither within 6 blocks), three modified skeletons at 2/3 and 1/3 health. Drops (`loot_table/entities/dread_guardian`):
+Guardian Skull, 2-3 Dread Keys, two vault parts.
+
+## Vault rewards
+
+Loot-only fittings (Dread Rotor, Dread Catalyst) and upgrades (Dread Gearset, Dread Lens): table entries without `craft`. Trophies
+(`#createevenmorerecipes:dread_trophies`): Guardian Skull, Champion Sigil, Sanctum Idol; the Dread Plinth shows one.
+Decor: `dreadstone`, `dread_bricks` sets, chiseled, pillar, lantern, grate (`gen_decor.py`).
 
 ## Limits
 

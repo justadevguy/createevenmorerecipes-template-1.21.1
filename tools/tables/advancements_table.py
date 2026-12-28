@@ -64,4 +64,8 @@ ADVANCEMENTS = [
     ('dread/root', 'bottle_of_dread', None, 'Dread', 'Brew a Bottle of Dread from the spoils of an ominous trial', {'background': 'minecraft:textures/block/tuff_bricks.png'}),
     ('dread/omen', 'dread_trial_spawner', 'dread/root', 'Marked', 'Carry the Dread Omen into a trial chamber', {'effect': 'createevenmorerecipes:dread_omen'}),
     ('dread/key', 'dread_key', 'dread/omen', 'Purple Key', 'Win a Dread Key from a Dread trial', {'frame': 'goal', 'xp': 100}),
+    ('dread/chart', 'dread_chart', 'dread/key', 'X Marks the Spot', 'Get a Dread Chart to a Dread Sanctum'),
+    ('dread/guardian', 'guardian_skull', 'dread/chart', 'Guardian Down', 'Take the skull of the Dread Guardian', {'frame': 'challenge', 'xp': 200}),
+    ('dread/trophies', 'dread_plinth', 'dread/guardian', 'Trophy Room', 'Own all three Dread trophies',
+     {'get': ['guardian_skull', 'champion_sigil', 'sanctum_idol'], 'every': True, 'frame': 'goal'}),
 ]

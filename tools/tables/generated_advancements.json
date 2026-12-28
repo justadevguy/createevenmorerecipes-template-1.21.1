@@ -317,5 +317,38 @@
    "advancements.createevenmorerecipes.dread.key.title",
    "advancements.createevenmorerecipes.dread.key.description"
   ]
+ },
+ "dread_chart": {
+  "hash": "c2ecf56d8aa2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.chart.title",
+   "advancements.createevenmorerecipes.dread.chart.description"
+  ]
+ },
+ "dread_guardian": {
+  "hash": "017eb19f6d19",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/guardian.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.guardian.title",
+   "advancements.createevenmorerecipes.dread.guardian.description"
+  ]
+ },
+ "dread_trophies": {
+  "hash": "e145a56cb769",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/trophies.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.trophies.title",
+   "advancements.createevenmorerecipes.dread.trophies.description"
+  ]
  }
 }

@@ -207,6 +207,16 @@ BLOCKS = [
     # Industry V chat 4
     ("carbon_weave_panel", "set", None, "minecraft:block/black_wool@#262a36", "Carbon Weave Panel", {"craft": (["PP", "PP"], {"P": "createevenmorerecipes:carbon_composite_sheet"}, 8)}),
     ("carbon_tube_railing", "railing", "createevenmorerecipes:carbon_weave_panel", "minecraft:block/black_wool@#262a36|minecraft:block/iron_block@#8a8f99", "Carbon Tube Railing"),
+    # Dread trials: the stonework of the Dread Sanctum
+    ("dreadstone", "set", None, "minecraft:block/polished_tuff@#6a4a8c", "Dreadstone",
+     {"craft": (["TTT", "TAT", "TTT"], {"T": "minecraft:tuff", "A": "minecraft:amethyst_shard"}, 8)}),
+    ("dread_bricks", "set", "createevenmorerecipes:dreadstone", "minecraft:block/tuff_bricks@#6a4a8c", "Dread Bricks"),
+    ("chiseled_dreadstone", "cube", "createevenmorerecipes:dreadstone", "minecraft:block/chiseled_tuff@#7a52a0", "Chiseled Dreadstone"),
+    ("dread_pillar", "pillar", "createevenmorerecipes:dreadstone",
+     "minecraft:block/quartz_pillar@#6a4a8c|minecraft:block/quartz_pillar_top@#6a4a8c", "Dread Pillar"),
+    ("dread_lantern", "lamp", "createevenmorerecipes:dreadstone", "minecraft:block/shroomlight@#c890ff|minecraft:block/tuff_bricks@#6a4a8c", "Dread Lantern",
+     {"light": 14}),
+    ("dread_grate", "bars", "createevenmorerecipes:dreadstone", "minecraft:block/iron_bars@#8a62b8", "Dread Grate"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

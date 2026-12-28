@@ -17,7 +17,7 @@ NUMBERS = {"speed": (0.25, 3), "stress": (0.25, 4), "needs": (0.1, 2), "cap": (1
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "slot", "look", "craft", "info"}, {"only", "name", "pulls", *NUMBERS})
+    check_keys(e, {"id", "slot", "look", "info"}, {"craft", "only", "name", "pulls", *NUMBERS})
     if e["slot"] not in SLOTS:
         sys.exit("%s: slots are %s" % (uid, " ".join(SLOTS)))
     for key, (low, high) in NUMBERS.items():
@@ -68,10 +68,11 @@ def main():
             e.get("cap", 0), e.get("yield", 1), "".join(', "%s"' % m for m in e.get("only", ()))))
         g.save_texture(TEX + uid, g.item_shape(*e["look"]))
         g.flat_item(uid, "%s:%s%s" % (g.MOD, TEX, uid))
-        pattern, keys, *count = e["craft"]
-        g.shaped("crafting/upgrades/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid, *count)
-        owned.file(g.ASSETS / ("textures/%s%s.png" % (TEX, uid)), g.ASSETS / ("models/item/%s.json" % uid),
-                   g.RECIPES / ("crafting/upgrades/%s.json" % uid))
+        owned.file(g.ASSETS / ("textures/%s%s.png" % (TEX, uid)), g.ASSETS / ("models/item/%s.json" % uid))
+        if "craft" in e:  # without one it comes from loot
+            pattern, keys, *count = e["craft"]
+            g.shaped("crafting/upgrades/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid, *count)
+            owned.file(g.RECIPES / ("crafting/upgrades/%s.json" % uid))
         what, where = words(e, known)
         owned.lang({key: e.get("name", title(uid)), **g.tooltip(key, e["info"], ("When fitted", what), ("Fitting", where)),
                     **g.info(uid, " ".join((e["info"], what, where)))})

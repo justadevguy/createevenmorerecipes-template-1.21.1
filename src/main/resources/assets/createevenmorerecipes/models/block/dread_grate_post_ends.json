@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_post_ends",
+  "textures": {
+    "particle": "createevenmorerecipes:block/decor/dread_grate",
+    "bars": "createevenmorerecipes:block/decor/dread_grate",
+    "edge": "createevenmorerecipes:block/decor/dread_grate"
+  },
+  "render_type": "minecraft:cutout"
+}

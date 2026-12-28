@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "createevenmorerecipes:block/decor/dread_pillar_end",
+    "side": "createevenmorerecipes:block/decor/dread_pillar_side"
+  }
+}
