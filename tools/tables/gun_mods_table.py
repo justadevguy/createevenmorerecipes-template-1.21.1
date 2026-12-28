@@ -10,6 +10,11 @@ MODS entry:
   data             keys of TaCZ's attachment data that replace the base's (weight, ads, recoil, silence, ...); None removes a key
   melee            optional melee data of the attachment (distance, range_angle, cooldown, damage, knockback, prep)
   effects          with melee: [(mob effect, seconds, level)]
+  gadget           optional behaviour while the gun is held (tacz/gadgets/Gadgets): rangefinder, designator, magnet, brass
+  hit              optional effect of a shot that hits: {"freeze": ticks, "arc": (damage, reach, targets),
+                   "effects": [(vanilla effect path, seconds, level)]}
+  vision           optional scope vision mode, TaCZ's own: NIGHT_VISION_GREEN / _WHITE, THERMAL_WHITE_HOT / _BLACK_HOT / _IRONBOW
+  display          keys of TaCZ's attachment display that replace the base's
 """
 
 _P = "#createevenmorerecipes:gated/"
@@ -48,6 +53,12 @@ KIT = ("ammo_mod", "ammo_mod_no_he")
 BAYONET = ("bayonet_ar", "bayonet_ak", "bayonet_other", "muzzle")
 SILENCER = ("muzzle_silencer", "muzzle", "pistol_silencer", "pistol_muzzle")
 BRAKE = ("muzzle_brake", "muzzle")
+LASER = ("ar_laser", "pistol_laser")
+SCOPE = ("scope_scope", "scope")
+HIT_MUZZLE = ("muzzle_brake", "muzzle", "pistol_brake", "pistol_muzzle")
+# a laser slot item without a visible beam
+NO_BEAM = {"default_color": "0x000000", "can_edit": False, "length": 0, "width": 0, "third_person_length": 0,
+           "third_person_width": 0}
 # a kit sits in the magazine slot, so it gives no extra rounds; TaCZ's own kits also carry an extended magazine level
 NO_MAG = {"extended_mag_level": None, "pierce": None, "armor_ignore": None, "ignite": None}
 
@@ -63,6 +74,12 @@ PAGES = {
             "nothing. Shotguns and sniper rifles have their own.",
     "stocks": "Light stocks aim fast, heavy stocks soak recoil and hit hard in melee, marksman stocks steady aimed shots.",
     "grips": "Foregrips tame recoil. Hand stops and stubby grips aim faster and move lighter.",
+    "designators": "Both fit the laser slot and work while you aim. The rangefinder shows the distance to what you look at, "
+                   "up to 256 blocks. The designator makes the mob in your sights glow for everyone, up to 128 blocks.",
+    "optics": "The thermal scope shows mobs as bright shapes. The night-vision scope brightens the dark through its lens.",
+    "salvage": "A magnet grip pulls drops within 6 blocks while you hold the gun; sneak to stop it. A brass catcher hands "
+               "back cartridge casings as you fire: about one casing for every two you spent.",
+    "hit_muzzles": "A frost muzzle chills and slows what a shot hits. A shock muzzle stuns it and arcs to two mobs nearby.",
 }
 
 MODS = [
@@ -203,4 +220,38 @@ MODS = [
      "base": "grip_vertical_talon", "color": "titanium", "page": "grips", "tags": ("grip_vertical", "grip"),
      "recipe": [p("titanium_carbide", 2), bush("titanium_carbide")],
      "data": {"weight": 0.1, "aim_inaccuracy": x(0.75), "recoil": recoil(0.65, 0.85)}},
+    # ---- gadgets (laser slot)
+    {"id": "bronze_rangefinder", "name": "Bronze Rangefinder", "desc": "Shows the distance to your target while aiming.",
+     "base": "laser_peq15", "color": "bronze", "page": "designators", "tags": LASER, "gadget": "rangefinder",
+     "recipe": [p("bronze", 2), ("create:precision_mechanism", 1), ("minecraft:amethyst_shard", 2)], "data": {}},
+    {"id": "red_alloy_target_designator", "name": "Red-Alloy Target Designator", "desc": "The mob you aim at glows.",
+     "base": "laser_lopro", "color": "red_alloy", "page": "designators", "tags": LASER, "gadget": "designator",
+     "recipe": [p("red_alloy", 2), (_P + "wires/red_alloy", 2), ("minecraft:glowstone_dust", 4)], "data": {}},
+    # ---- vision scopes
+    {"id": "titanium_thermal_scope", "name": "Titanium Thermal Scope", "desc": "Sees body heat.",
+     "base": "scope_reap_ir", "color": "titanium", "page": "optics", "tags": SCOPE, "vision": "THERMAL_WHITE_HOT",
+     "recipe": [p("titanium_carbide", 2), (_M + "thermal_mechanism", 1), ("minecraft:tinted_glass", 2)], "data": {}},
+    {"id": "bronze_night_vision_scope", "name": "Bronze Night-Vision Scope", "desc": "Turns night into a green day.",
+     "base": "scope_acog_ta31", "color": "bronze", "page": "optics", "tags": SCOPE, "vision": "NIGHT_VISION_GREEN",
+     "recipe": [p("bronze", 3), ("minecraft:golden_carrot", 2), ("minecraft:tinted_glass", 2)], "data": {}},
+    # ---- salvage
+    {"id": "red_alloy_magnet_grip", "name": "Red-Alloy Magnet Grip", "desc": "Pulls in drops while you hold the gun.",
+     "base": "grip_vertical_military", "color": "red_alloy", "page": "salvage", "tags": ("grip_vertical", "grip"),
+     "gadget": "magnet", "recipe": [p("red_alloy", 2), (_P + "wires/red_alloy", 4), p("steel", 1)],
+     "data": {"weight": 0.6, "ads": add(0.03)}},
+    {"id": "bronze_brass_catcher", "name": "Bronze Brass Catcher", "desc": "Saves some of your casings.",
+     "base": "laser_peq6", "color": "bronze", "page": "salvage", "tags": LASER, "gadget": "brass",
+     "display": {"laser": NO_BEAM}, "recipe": [p("bronze", 3), ("create:brass_funnel", 1), ("minecraft:leather", 2)],
+     "data": {"weight": 0.2, "ads": add(0.01)}},
+    # ---- on-hit muzzles
+    {"id": "cryosteel_frost_muzzle", "name": "Cryosteel Frost Muzzle", "desc": "Every hit chills.",
+     "base": "muzzle_brake_pioneer", "color": "frost", "page": "hit_muzzles", "tags": HIT_MUZZLE,
+     "hit": {"freeze": 140, "effects": [("slowness", 3, 2)]},
+     "recipe": [p("cryosteel", 2), bush("cryosteel"), ("minecraft:blue_ice", 2)],
+     "data": {"weight": 0.45, "ads": add(0.03)}},
+    {"id": "red_alloy_shock_muzzle", "name": "Red-Alloy Shock Muzzle", "desc": "Hits stun and arc to nearby mobs.",
+     "base": "muzzle_compensator_trident", "color": "shock", "page": "hit_muzzles", "tags": HIT_MUZZLE,
+     "hit": {"arc": (2.0, 4, 2), "effects": [("slowness", 1, 3)]},
+     "recipe": [p("red_alloy", 3), (_P + "wires/red_alloy", 4), rod("steel")],
+     "data": {"weight": 0.45, "ads": add(0.035)}},
 ]

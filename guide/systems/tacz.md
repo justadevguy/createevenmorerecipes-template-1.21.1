@@ -135,4 +135,7 @@ One entry per gun, own ammo or attachment; the generator writes index, data, dis
 - Ammo kits sit in the magazine slot and give no extended magazine level. Match, overpressure and subsonic are in `ammo_mod` + `ammo_mod_no_he`; they never touch pierce, armour ignore or fire (special ammo owns those). The slug kit is in `ammo_mod_slug`, which TaCZ's `intrinsic/slug` tag turns into one projectile, and `ammo_mod_shotgun_exclusive` (shotguns' allow lists).
 - Bayonets are in `bayonet_ar`/`ak`/`other` and `muzzle`, so any rifle with a muzzle slot takes them. Melee effect `time` is in seconds.
 - 29 attachments (chat 1 of `guide/plans/tacz-attachments-plan.md`): 4 kits, 4 bayonets, 4 suppressors, 5 muzzle devices, 5 magazines, 3 stocks, 4 grips.
+- Chat 2 (37 attachments): `gadget` (rangefinder, designator, magnet, brass) runs server side from `tacz/gadgets/Gadgets` (main hand, every 4 ticks or on `GunFireEvent`); `hit` muzzles go through `RoundEffects`; `vision` sets TaCZ's own scope vision mode (thermal, night vision), so it needs no Java. Rangefinder, designator and catcher share the laser slot; the catcher's beam is zeroed.
+- Brass catcher: per shot it gives the casing with chance 0.5 / rounds per casing (`CASINGS`, read from the Gun Smith Table recipes), so it returns about half and can never make metal.
+- A gun still decides what it takes: AK47 has no laser or grip slot, the M870 takes none of chat 2's.
 

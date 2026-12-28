@@ -836,6 +836,8 @@ public class CreateEvenMoreRecipes {
         NeoForge.EVENT_BUS.addListener(AmmoLoading::onDeployerRecipeSearch);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,
             com.more_recipes.even_more_recipes.tacz.specialammo.RoundEffects::onHurt);
+        NeoForge.EVENT_BUS.addListener(com.more_recipes.even_more_recipes.tacz.gadgets.Gadgets::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(com.more_recipes.even_more_recipes.tacz.gadgets.Gadgets::onFire);
         modEventBus.addListener(com.more_recipes.even_more_recipes.tacz.specialammo.SwitchAmmo::register);
         NeoForge.EVENT_BUS.addListener(RoutedDeploying::onDeployerRecipeSearch);
         NeoForge.EVENT_BUS.addListener(com.more_recipes.even_more_recipes.command.LocateStructureCommand::register);

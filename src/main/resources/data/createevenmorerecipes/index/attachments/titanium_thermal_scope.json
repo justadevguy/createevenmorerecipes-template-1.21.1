@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.titanium_thermal_scope.name",
+  "display": "createevenmorerecipes:titanium_thermal_scope_display",
+  "data": "createevenmorerecipes:titanium_thermal_scope_data",
+  "tooltip": "createevenmorerecipes.attachment.titanium_thermal_scope.desc",
+  "type": "scope",
+  "sort": 231
+}
