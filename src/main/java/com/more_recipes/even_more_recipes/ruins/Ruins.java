@@ -25,6 +25,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraft.world.item.BlockItem;
 import com.more_recipes.even_more_recipes.util.BlockKit;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -68,6 +71,19 @@ public final class Ruins {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(50.0F, 1200.0F).sound(SoundType.WOOD).noLootTable())
         .entity(WarDrumBlockEntity::new).tab();
 
+    /** The drum of a Gauntlet Arena: a lever; its waves pay every fighter. */
+    public static final BlockKit<GauntletLeverBlock, WarDrumBlockEntity> GAUNTLET_LEVER = BlockKit.block("gauntlet_lever",
+            GauntletLeverBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(50.0F, 1200.0F)
+                .sound(SoundType.COPPER).noOcclusion().noLootTable())
+        .entity(WarDrumBlockEntity::new).tab();
+
+    /** The lock of a Copper Bulb Vault: opens the bars when the lamps match. */
+    public static final DeferredBlock<BulbLockBlock> BULB_LOCK = CreateEvenMoreRecipes.BLOCKS.registerBlock("bulb_lock",
+        BulbLockBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(50.0F, 1200.0F).sound(SoundType.COPPER).noLootTable());
+
+    public static final DeferredItem<BlockItem> BULB_LOCK_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(BULB_LOCK);
+
     /** Diamond-grade, repaired with the plates the ruins give. */
     public static final Tier WARFORGED = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1900, 8.0F, 3.0F, 14,
         () -> Ingredient.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "warforged_plate"))));
@@ -103,7 +119,7 @@ public final class Ruins {
     }
 
     public static List<Item> tabItems() {
-        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get())).toList();
+        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), BULB_LOCK_ITEM.get())).toList();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

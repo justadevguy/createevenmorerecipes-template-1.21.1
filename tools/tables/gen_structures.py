@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
-from gen_ponder_structures import Double, Float, Int, Structure
+from gen_ponder_structures import Byte, Double, Float, Int, Structure
 from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, TRIAL_ROOMS,
                               VAULTS)
 from enemies_table import ENEMIES
@@ -77,15 +77,26 @@ class Builder(RoomKit, Structure):
         self.put(x, y, z, "barrel[facing=up]", nbt={"id": "minecraft:barrel", "LootTable": "%s:ruins/chest/%s" % (M, table)})
 
     def vault(self, x, y, z, facing, table):
-        self.put(x, y, z, "vault[facing=%s,ominous=false,vault_state=inactive]" % facing, nbt={
+        """table: a key of VAULTS (War Chest Key); "trial_..." of VAULTS (Trial Key); "trial" / "trial_ominous": vanilla's own."""
+        ominous = table == "trial_ominous"
+        key, loot = KEY, "%s:ruins/vault/%s" % (M, table)
+        if table.startswith("trial"):
+            key = "minecraft:ominous_trial_key" if ominous else "minecraft:trial_key"
+            if table in ("trial", "trial_ominous"):
+                loot = "minecraft:chests/trial_chambers/reward" + ("_ominous" if ominous else "")
+        self.put(x, y, z, "vault[facing=%s,ominous=%s,vault_state=inactive]" % (facing, "true" if ominous else "false"), nbt={
             "id": "minecraft:vault", "config": {
-                "loot_table": "%s:ruins/vault/%s" % (M, table), "key_item": {"id": KEY, "count": Int(1)},
+                "loot_table": loot, "key_item": {"id": key, "count": Int(1)},
                 "activation_range": Double(4), "deactivation_range": Double(4.5)}})
 
     def drum(self, x, y, z, arena):
-        waves = [[mob_id(mob) for mob, n in wave for _ in range(n)] for wave in ARENAS[arena]["waves"]]
-        self.put(x, y, z, "%s:war_drum" % M, nbt={"id": "%s:war_drum" % M, "waves": waves,
-                                                   "reward": "%s:ruins/arena/%s" % (M, arena)})
+        entry = ARENAS[arena]
+        block = "%s:%s" % (M, entry.get("block", "war_drum"))
+        waves = [[mob_id(mob) for mob, n in wave for _ in range(n)] for wave in entry["waves"]]
+        nbt = {"id": block, "waves": waves, "reward": "%s:ruins/arena/%s" % (M, arena)}
+        if entry.get("per_player"):
+            nbt["per_player"] = Byte(1)
+        self.put(x, y, z, block, nbt=nbt)
 
     def trap(self, x, y, z, kind, facing="up"):
         self.put(x, y, z, "%s:%s[facing=%s,powered=false]" % (M, kind, facing))
@@ -114,10 +125,19 @@ def config(name, ominous):
            "total_mobs_added_per_player": Float(entry.get("per_player", 2)),
            "simultaneous_mobs_added_per_player": Float(min(1, entry.get("per_player", 2))),
            "ticks_between_spawn": Int(30), "spawn_potentials": [potential(*p) for p in entry[tier]],
-           "loot_tables_to_eject": [{"data": "%s:ruins/spawner/%s_%s" % (M, entry.get("reward", "ruin"), tier), "weight": Int(1)}]}
+           "loot_tables_to_eject": ejects(entry.get("reward", "ruin"), tier)}
     if ominous:
         out["items_to_drop_when_ominous"] = "minecraft:spawners/trial_chamber/items_to_drop_when_ominous"
     return out
+
+
+def ejects(reward, tier):
+    """What a beaten spawner throws out: "trial" is what a vanilla trial spawner does, else REWARDS."""
+    if reward != "trial":
+        return [{"data": "%s:ruins/spawner/%s_%s" % (M, reward, tier), "weight": Int(1)}]
+    folder, key, other = ("ominous/", 3, 7) if tier == "ominous" else ("", 1, 1)
+    return [{"data": "minecraft:spawners/%strial_chamber/%s" % (folder, name), "weight": Int(weight)}
+            for name, weight in (("key", key), ("consumables", other))]
 
 
 def loot_entry(item, low, high, weight):

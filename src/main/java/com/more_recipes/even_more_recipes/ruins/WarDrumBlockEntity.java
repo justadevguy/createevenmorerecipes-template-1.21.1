@@ -55,6 +55,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     private final List<UUID> alive = new ArrayList<>();
     private String reward = "";
     private int wave, delay, absent, size;
+    private boolean perPlayer;
     private long readyAt;
     private final ServerBossEvent bar =
         new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
@@ -198,6 +199,14 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(reward)));
         LootParams params = new LootParams.Builder(server)
             .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition)).create(LootContextParamSets.CHEST);
+        if (perPlayer) { // the gauntlet: a roll for each fighter, straight to them
+            for (ServerPlayer player : near)
+                table.getRandomItems(params).forEach(stack -> {
+                    if (!player.getInventory().add(stack))
+                        Block.popResource(server, player.blockPosition(), stack);
+                });
+            return;
+        }
         table.getRandomItems(params).forEach(stack -> Block.popResource(server, worldPosition.above(), stack));
         AdvancementHolder advancement = server.getServer().getAdvancements()
             .get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "war_ruins/arena_champion"));
@@ -244,6 +253,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         }
         tag.put("waves", list);
         tag.putString("reward", reward);
+        tag.putBoolean("per_player", perPlayer);
         tag.putInt("wave", wave);
         tag.putInt("delay", delay);
         tag.putInt("size", size);
@@ -268,6 +278,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             waves.add(one);
         }
         reward = tag.getString("reward");
+        perPlayer = tag.getBoolean("per_player");
         wave = tag.getInt("wave");
         delay = tag.getInt("delay");
         size = tag.getInt("size");

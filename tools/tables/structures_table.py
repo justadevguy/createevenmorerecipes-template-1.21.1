@@ -65,6 +65,15 @@ LOADOUTS = {
                      "ominous": [("bulwark", 3), ("field_artificer", 2), ("squall_trooper", 2)], "total": 8, "at_once": 3},
     "citadel_marshal": {"normal": [("iron_marshal", 1)], "ominous": [("iron_marshal", 1)], "total": 1, "at_once": 1,
                         "ominous_total": 1, "ominous_at_once": 1, "per_player": 0, "reward": "marshal"},
+    # vanilla trial chamber rooms: spawners pay like vanilla's ("reward": "trial")
+    "trial_works": {"normal": [("zombie", 3), ("husk", 2), ("skeleton", 2)],
+                    "ominous": [("husk", 3), ("skeleton", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_cistern": {"normal": [("drowned", 4), ("bogged", 2)],
+                      "ominous": [("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 6, "at_once": 2, "reward": "trial"},
+    "trial_wind": {"normal": [("breeze", 1)], "ominous": [("breeze", 1)], "total": 2, "at_once": 1, "per_player": 1,
+                   "reward": "trial"},
+    "trial_hall": {"normal": [("stray", 2), ("skeleton", 3), ("spider", 2)],
+                   "ominous": [("stray", 3), ("bogged", 2), ("spider", 2)], "total": 4, "at_once": 2, "reward": "trial"},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
@@ -86,6 +95,17 @@ CHESTS = {
                     (_FLASH, 1, 2, 4), (_DRESS, 1, 3, 4), (_RALLY, 1, 1, 2), (MAP, 1, 1, 2)]),
     "citadel": (6, [("cooked_porkchop", 2, 6, 5), ("arrow", 8, 24, 6), ("emerald", 3, 8, 5), ("golden_carrot", 2, 5, 4),
                     ("experience_bottle", 3, 6, 3), (_DRESS, 1, 3, 4), (_RALLY, 1, 2, 3), (PLATE, 1, 2, 3), (MAP, 1, 1, 1)]),
+    # Trial chamber rooms. Supplies only, like the ruins.
+    "trial_works": (5, [("bread", 2, 4, 5), ("arrow", 6, 14, 6), ("gunpowder", 2, 5, 4), ("emerald", 1, 4, 4), ("wind_charge", 2, 6, 3),
+                        ("golden_carrot", 2, 4, 3), ("breeze_rod", 1, 2, 1), ("create:shaft", 4, 8, 2)]),
+    "trial_cistern": (5, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("nautilus_shell", 1, 1, 1),
+                          ("golden_carrot", 2, 4, 3), ("experience_bottle", 1, 3, 2)]),
+    "trial_wind": (5, [("wind_charge", 4, 10, 6), ("emerald", 3, 6, 4), ("experience_bottle", 2, 4, 3), ("breeze_rod", 1, 2, 2),
+                       ("golden_apple", 1, 1, 1)]),
+    "trial_hall": (4, [("bread", 2, 4, 5), ("arrow", 6, 12, 5), ("cooked_beef", 2, 4, 4), ("emerald", 1, 3, 4),
+                       ("wind_charge", 2, 4, 2)]),
+    "trial_treasury": (5, [("emerald", 4, 10, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("name_tag", 1, 1, 2),
+                           ("book+enchant", 1, 1, 3), ("ender_pearl", 1, 3, 2)]),
     # TaCZ rounds and simple attachments (no rockets or grenades), in the supply caches of every ruin
     "ammo_cache": (5, [("tacz:ammo@9mm", 12, 30, 8), ("tacz:ammo@45acp", 10, 24, 6), ("tacz:ammo@556x45", 12, 30, 7),
                        ("tacz:ammo@762x39", 12, 30, 6), ("tacz:ammo@12g", 6, 16, 5), ("tacz:ammo@308", 6, 12, 3),
@@ -104,8 +124,20 @@ VAULTS = {
     "citadel": (7, [("emerald", 10, 22, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 2, 4, 4), ("book+enchant", 1, 2, 7),
                     (PLATE, 3, 6, 8), ("diamond", 1, 3, 2), ("totem_of_undying", 1, 1, 2), ("enchanted_golden_apple", 1, 1, 1),
                     (_RALLY, 2, 3, 3)], TROPHY % "citadel"),
+    "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
+                           ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3)]),
 }
-ARENAS = {"proving": {
+ARENAS = {"gauntlet": {
+    "block": "gauntlet_lever", "per_player": True,
+    "waves": [
+        [("zombie", 4)],
+        [("skeleton", 3), ("husk", 2)],
+        [("vindicator", 2), ("stray", 2)],
+        [("breeze", 1), ("bogged", 2), ("pillager", 2)],
+    ],
+    "reward": (5, [("emerald", 3, 8, 6), ("experience_bottle", 3, 8, 5), ("golden_apple", 1, 1, 3), ("wind_charge", 3, 8, 4),
+                   ("golden_carrot", 2, 5, 3), ("book+enchant", 1, 1, 4)]),
+}, "proving": {
     "waves": [
         [("pillager", 3), ("zombie", 2)],
         [("vindicator", 2), ("sapper", 2), ("skeleton", 2)],
@@ -438,5 +470,174 @@ STRUCTURES = [
      "biomes": _SURFACE, "build": citadel},
 ]
 
+# ---- rooms of the vanilla trial chambers -------------------------------------------------------------------------------
+
+def gearworks(b):
+    r = b.room(0, 0, 21, 21, h=10, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # catwalks of grate along the two side walls, reached by ladders, over the floor machinery
+    for x1, x2, ladder, at in ((1, 3, "east", 1), (17, 19, "west", 19)):
+        b.fill((x1, y + 3, 1), (x2, y + 3, 19), "waxed_copper_grate")
+        for z in range(y, y + 4):
+            b.put(at, z, 10, "ladder[facing=%s]" % ladder)
+    # four presses hanging from the roof on copper columns
+    for x, z in ((7, 7), (13, 7), (7, 13), (13, 13)):
+        b.column(x, z, y + 4, 8, "waxed_cut_copper")
+        b.trap(x, y + 3, z, "ruin_press", "down")
+    # cog pillars and chains
+    for x, z in ((10, 4), (10, 16)):
+        b.column(x, z, y, 8, "waxed_copper_block|waxed_exposed_copper|waxed_oxidized_copper")
+    for x, z in ((5, 10), (15, 10)):
+        b.column(x, z, 6, 8, "chain[axis=y]")
+    r.lights()
+    r.spawner("trial_works", -5, -5).spawner("trial_works", 5, 5)
+    b.vault(1, y + 4, 2, "east", "trial")
+    b.vault(19, y + 4, 18, "west", "trial_ominous")
+    r.barrel("trial_works", "sw")
+
+
+def cistern(b):
+    r = b.room(0, 0, 21, 21, h=13, theme="trial", deck=4)
+    y = r.y
+    b.fill((1, y + 2, 1), (19, y + 5, 19), "water")
+    b.entrance(r)
+    b.way_on(r)
+    deck = y + 5  # walkway blocks; you stand one above
+    # ledge before each door, a bridge between them, a cross bridge and a platform at each end of it
+    b.fill((8, deck, 1), (12, deck, 3), "waxed_cut_copper")
+    b.fill((8, deck, 17), (12, deck, 19), "waxed_cut_copper")
+    b.fill((9, deck, 4), (11, deck, 16), "waxed_copper_grate")
+    b.fill((5, deck, 10), (15, deck, 10), "waxed_copper_grate")
+    for x1 in (2, 15):
+        b.fill((x1, deck, 8), (x1 + 3, deck, 12), "waxed_oxidized_cut_copper")
+    # ways out of the water
+    for x, facing in ((1, "east"), (19, "west")):
+        for yy in range(y + 2, deck + 1):
+            b.put(x, yy, 5, "ladder[facing=%s,waterlogged=true]" % facing)
+        b.put(x, deck, 5, "ladder[facing=%s]" % facing)
+    for x, z in ((4, 4), (16, 4), (4, 16), (16, 16)):
+        b.column(x, z, y + 2, 11, "waxed_oxidized_copper")
+    r.lights()
+    b.spawner(3, deck + 1, 10, "trial_cistern")
+    b.spawner(17, deck + 1, 10, "trial_cistern")
+    b.vault(2, deck + 1, 8, "south", "trial")
+    b.vault(18, deck + 1, 12, "north", "trial_ominous")
+    b.chest(2, deck + 1, 12, "north", "trial_cistern")
+
+
+def wind_shaft(b):
+    r = b.room(0, 0, 17, 17, h=22, theme="trial")
+    b.entrance(r)
+    y = r.feet
+    # ledges up the walls, a fan in the floor beside each
+    for height, x1, z1, x2, z2 in ((y + 5, 1, 9, 4, 15), (y + 8, 8, 12, 15, 15), (y + 11, 12, 1, 15, 8)):
+        b.fill((x1, height, z1), (x2, height, z2), "waxed_copper_grate")
+    for x, z in ((3, 6), (10, 9), (10, 3), (8, 3)):
+        b.trap(x, r.y + 1, z, "ruin_updraft")
+    b.fill((1, y + 14, 1), (6, y + 14, 5), "waxed_cut_copper")
+    b.spawner(2, y + 6, 12, "trial_wind")
+    b.spawner(13, y + 12, 4, "trial_wind")
+    r.lights()
+    b.vault(2, y + 15, 2, "south", "trial")
+    b.chest(5, y + 15, 1, "south", "trial_wind")
+    b.vault(12, y + 9, 14, "north", "trial_ominous")
+
+
+def gauntlet(b):
+    r = b.room(0, 0, 25, 25, h=10, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x in (4, 20):
+        for z in (4, 20):
+            b.column(x, z, y, 8, "waxed_copper_block|waxed_chiseled_copper")
+    # the fighting ring, marked in the floor
+    for x in range(1, 24):
+        for z in range(1, 24):
+            if 10.5 <= ((x - 12) ** 2 + (z - 12) ** 2) ** 0.5 < 11.5:
+                b.put(x, r.y + 1, z, "waxed_cut_copper")
+    r.lights()
+    for x in (8, 16):
+        for z in (8, 16):
+            b.put(x, 9, z, "waxed_copper_bulb[lit=true,powered=false]")
+    b.drum(12, y, 12, "gauntlet")
+
+
+def treasury(b):
+    hall = b.room(0, 0, 9, 13, theme="trial")
+    b.entrance(hall)
+    b.way_on(hall)
+    side = b.room(8, 2, 8, 9, theme="trial")
+    y = side.feet
+    b.fill((8, y, 6), (8, y + 1, 7), "createevenmorerecipes:cracked_tuff_bricks")
+    hall.lights()
+    b.put(11, side.y + side.h - 1, 6, "waxed_copper_bulb[lit=true,powered=false]")
+    b.vault(13, y, 6, "west", "trial_treasury")
+    side.chest("trial_treasury", "ne").barrel("trial_treasury", "se")
+
+
+def crossing(b):
+    r = b.room(0, 0, 11, 17, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for z, x, facing in ((4, 1, "east"), (7, 9, "west"), (10, 1, "east"), (13, 9, "west")):
+        b.trap(x, y, z, "ruin_dart_slot", facing)
+    for x, z in ((5, 6), (4, 9), (6, 12), (3, 13), (7, 3)):
+        b.trap(x, r.y + 1, z, "ruin_spike_plate")
+    r.lights()
+    b.chest(1, y, 15, "north", "trial_hall")
+
+
+def parkour(b):
+    r = b.room(0, 0, 11, 21, h=11, theme="trial", deck=3)
+    b.entrance(r)
+    b.way_on(r)
+    ledge = r.feet - 1
+    b.fill((1, r.y + 1, 1), (9, r.y + 1, 19), "magma_block|tuff_bricks|tuff_bricks")
+    for z1, z2 in ((1, 3), (17, 19)):
+        b.fill((1, r.y + 2, z1), (9, ledge, z2), "tuff_bricks")
+    # stepping stones, two blocks of air between them
+    for x, z in ((5, 6), (3, 9), (5, 12), (7, 14)):
+        b.column(x, z, r.y + 2, ledge, "waxed_cut_copper")
+    b.put(8, ledge, 10, "waxed_cut_copper")
+    b.column(8, 10, r.y + 2, ledge, "waxed_cut_copper")
+    # ladder back up at the start
+    b.ladder(1, 4, r.y + 2, ledge, "south")
+    r.lights()
+    b.chest(8, r.feet, 19, "north", "trial_hall")
+    b.spawner(5, r.feet, 18, "trial_hall")
+
+
+def bulb_vault(b):
+    r = b.room(0, 0, 15, 13, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # the lamps to set, on the west wall, under the pattern to copy
+    for i, z in enumerate((2, 4, 6, 8, 10)):
+        b.put(1, y, z, "waxed_copper_bulb[lit=false,powered=false]")
+        b.put(2, y, z, "stone_button[face=wall,facing=east]")
+        b.put(1, y + 2, z, "waxed_copper_bulb[lit=%s,powered=false]" % ("true" if i in (0, 2, 3) else "false"))
+    b.put(4, y, 6, "createevenmorerecipes:bulb_lock")
+    # the vault behind bars on the east side
+    for yy in range(y, y + 4):
+        for z in range(1, 12):
+            b.put(10, yy, z, "iron_bars[north=true,south=true]")
+    r.lights()
+    b.vault(13, y, 6, "west", "trial_treasury")
+    b.chest(13, y, 2, "west", "trial_treasury")
+
+
 TRIAL_ROOMS = [
+    {"id": "copper_gearworks", "size": (21, 10, 21), "weight": 60, "build": gearworks},
+    {"id": "flooded_cistern", "size": (21, 13, 21), "weight": 80, "build": cistern},
+    {"id": "wind_shaft", "size": (17, 22, 17), "weight": 60, "build": wind_shaft},
+    {"id": "gauntlet_arena", "size": (25, 10, 25), "weight": 80, "build": gauntlet},
+    {"id": "hidden_treasury", "size": (16, 7, 13), "weight": 5, "build": treasury},
+    {"id": "trapped_crossing", "size": (11, 7, 17), "weight": 6, "build": crossing},
+    {"id": "parkour_hallway", "size": (11, 11, 21), "weight": 8, "build": parkour},
+    {"id": "bulb_vault", "size": (15, 7, 13), "weight": 6, "build": bulb_vault},
 ]
