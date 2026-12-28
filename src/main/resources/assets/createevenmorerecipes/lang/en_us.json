@@ -29265,6 +29265,8 @@
   "advancements.createevenmorerecipes.omen.collector.description": "Place an Omen Collector",
   "advancements.createevenmorerecipes.omen.essence.title": "Raw Menace",
   "advancements.createevenmorerecipes.omen.essence.description": "Collect Omen Essence",
+  "createevenmorerecipes.command.locate.success": "#%s closest %s is at %s (%s blocks away)",
+  "createevenmorerecipes.command.locate.too_few": "Only found %s of %s in search range",
   "item.createevenmorerecipes.warlord_hammer": "Warlord Hammer",
   "item.createevenmorerecipes.warlord_hammer.tooltip.summary": "The Warlord's own maul. Every blow gives a heart back.",
   "createevenmorerecipes.info.item.warlord_hammer": "The Warlord's own maul. Every blow gives a heart back.",

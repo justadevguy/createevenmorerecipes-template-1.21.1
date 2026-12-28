@@ -838,6 +838,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.tacz.specialammo.RoundEffects::onHurt);
         modEventBus.addListener(com.more_recipes.even_more_recipes.tacz.specialammo.SwitchAmmo::register);
         NeoForge.EVENT_BUS.addListener(RoutedDeploying::onDeployerRecipeSearch);
+        NeoForge.EVENT_BUS.addListener(com.more_recipes.even_more_recipes.command.LocateStructureCommand::register);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
