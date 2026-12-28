@@ -1,0 +1,91 @@
+{
+  "display": {
+    "icon": {
+      "id": "tacz:attachment",
+      "components": {
+        "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:steel_holo_sight\"}"
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.dot.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.dot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:tacz_mods/root",
+  "criteria": {
+    "bronze_dot_sight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:bronze_dot_sight\"}"
+            }
+          }
+        ]
+      }
+    },
+    "steel_holo_sight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:steel_holo_sight\"}"
+            }
+          }
+        ]
+      }
+    },
+    "red_alloy_quick_sight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:red_alloy_quick_sight\"}"
+            }
+          }
+        ]
+      }
+    },
+    "titanium_micro_dot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:titanium_micro_dot\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_dot_sight",
+      "steel_holo_sight",
+      "red_alloy_quick_sight",
+      "titanium_micro_dot"
+    ]
+  ]
+}

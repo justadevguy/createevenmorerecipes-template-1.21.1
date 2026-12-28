@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/steel"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "minecraft:lapis_lazuli"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "laser",
+    "id": "createevenmorerecipes:steel_blue_laser"
+  }
+}

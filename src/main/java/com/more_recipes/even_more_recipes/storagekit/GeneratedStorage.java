@@ -16,5 +16,6 @@ public final class GeneratedStorage {
         StorageKit.storage("sheet_locker", new StorageSpec(27, 64, true, null, StorageSpec.Look.CASE, 2, 2), MapColor.METAL);
         StorageKit.storage("dread_plinth", new StorageSpec(1, 1, false, null, StorageSpec.Look.PLINTH, 1, 1), MapColor.METAL);
         StorageKit.storage("ammo_crate", new StorageSpec(27, 64, true, "tacz:ammo", StorageSpec.Look.CRATE, 3, 3), MapColor.METAL, com.more_recipes.even_more_recipes.tacz.ammobox.AmmoCrateBlock::new, com.more_recipes.even_more_recipes.tacz.ammobox.AmmoCrateBlockEntity::new);
+        StorageKit.storage("attachment_rack", new StorageSpec(18, 1, true, "tacz:attachment", StorageSpec.Look.SHELF, 3, 3), MapColor.METAL);
     }
 }

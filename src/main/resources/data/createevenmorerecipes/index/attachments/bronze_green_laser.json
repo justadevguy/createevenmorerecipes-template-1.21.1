@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.bronze_green_laser.name",
+  "display": "createevenmorerecipes:bronze_green_laser_display",
+  "data": "createevenmorerecipes:bronze_green_laser_data",
+  "tooltip": "createevenmorerecipes.attachment.bronze_green_laser.desc",
+  "type": "laser",
+  "sort": 247
+}

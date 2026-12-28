@@ -1,0 +1,97 @@
+{
+  "display": {
+    "icon": {
+      "id": "tacz:attachment",
+      "components": {
+        "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:titanium_violet_laser\"}"
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.light_show.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.light_show.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:tacz_mods/root",
+  "criteria": {
+    "bronze_green_laser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:bronze_green_laser\"}"
+            }
+          }
+        ]
+      }
+    },
+    "red_alloy_red_laser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:red_alloy_red_laser\"}"
+            }
+          }
+        ]
+      }
+    },
+    "steel_blue_laser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:steel_blue_laser\"}"
+            }
+          }
+        ]
+      }
+    },
+    "titanium_violet_laser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:titanium_violet_laser\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_green_laser"
+    ],
+    [
+      "red_alloy_red_laser"
+    ],
+    [
+      "steel_blue_laser"
+    ],
+    [
+      "titanium_violet_laser"
+    ]
+  ]
+}

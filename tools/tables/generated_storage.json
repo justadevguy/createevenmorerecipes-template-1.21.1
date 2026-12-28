@@ -173,5 +173,30 @@
    "block.createevenmorerecipes.ammo_crate.tooltip.behaviour1",
    "createevenmorerecipes.info.item.ammo_crate"
   ]
+ },
+ "attachment_rack": {
+  "hash": "df34fa3fa9d2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/attachment_rack_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/attachment_rack_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/attachment_rack/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/attachment_rack.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/attachment_rack.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/attachment_rack.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/attachment_rack.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:attachment_rack"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.attachment_rack",
+   "block.createevenmorerecipes.attachment_rack.tooltip.summary",
+   "block.createevenmorerecipes.attachment_rack.tooltip.condition1",
+   "block.createevenmorerecipes.attachment_rack.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.attachment_rack"
+  ]
  }
 }

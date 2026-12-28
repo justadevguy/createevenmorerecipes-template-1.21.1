@@ -127,6 +127,19 @@
         },
         {
           "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:legion_marksman_scope\"}"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "tacz:ammo",
           "weight": 3,
           "functions": [

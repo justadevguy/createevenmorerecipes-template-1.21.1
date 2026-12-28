@@ -1,6 +1,6 @@
 {
  "steel_variants_cip_washer": {
-  "hash": "2a6989704066",
+  "hash": "362191fb99cd",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/cip_washer.json"
   ],
@@ -11,7 +11,7 @@
   ]
  },
  "steel_variants_pickling_bath": {
-  "hash": "2137aa925622",
+  "hash": "f5f20978b89e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/pickling_bath.json"
   ],
@@ -22,7 +22,7 @@
   ]
  },
  "steel_variants_billet_heater": {
-  "hash": "84b33a9f476e",
+  "hash": "4e17f14e240d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/billet_heater.json"
   ],
@@ -33,7 +33,7 @@
   ]
  },
  "steel_variants_jaw_crusher": {
-  "hash": "ad1188c89bf8",
+  "hash": "62676f1655ad",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/jaw_crusher.json"
   ],
@@ -44,7 +44,7 @@
   ]
  },
  "steel_variants_alloy_tools": {
-  "hash": "75e74f90cf19",
+  "hash": "0f4d7f19e0dc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/alloy_tools.json"
   ],
@@ -55,7 +55,7 @@
   ]
  },
  "steel_variants_armoured_crate": {
-  "hash": "a73de01be6f8",
+  "hash": "34912520a35c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/armoured_crate.json"
   ],
@@ -66,7 +66,7 @@
   ]
  },
  "steel_variants_full_armour": {
-  "hash": "498f65a5598f",
+  "hash": "3b24ac207225",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/full_armour.json"
   ],
@@ -77,7 +77,7 @@
   ]
  },
  "fluid5_braided_coupling": {
-  "hash": "d417dcb4d9b1",
+  "hash": "ffab79315c0b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/braided_coupling.json"
   ],
@@ -88,7 +88,7 @@
   ]
  },
  "fluid5_reinforced_coupling": {
-  "hash": "329a52896eb8",
+  "hash": "a2e481bfe230",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/reinforced_coupling.json"
   ],
@@ -99,7 +99,7 @@
   ]
  },
  "fluid5_water_main": {
-  "hash": "c04f11e7497c",
+  "hash": "36ff8b23f0a0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_main.json"
   ],
@@ -110,7 +110,7 @@
   ]
  },
  "fluid5_dosing_valve": {
-  "hash": "2ca1ce327fd5",
+  "hash": "2aca19c81dd2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/dosing_valve.json"
   ],
@@ -121,7 +121,7 @@
   ]
  },
  "fluid5_gas_holder": {
-  "hash": "2aab47237c11",
+  "hash": "a656089e6db9",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/gas_holder.json"
   ],
@@ -132,7 +132,7 @@
   ]
  },
  "culinary3_spit_and_skewer": {
-  "hash": "e1af9d4c7fb6",
+  "hash": "f814bb205cd4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/spit_and_skewer.json"
   ],
@@ -143,7 +143,7 @@
   ]
  },
  "culinary3_world_tour": {
-  "hash": "6c15441729e1",
+  "hash": "bdebab954e7b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/world_tour.json"
   ],
@@ -154,7 +154,7 @@
   ]
  },
  "fluid5_intensifier_pump": {
-  "hash": "8ef0b128df34",
+  "hash": "5617dea437ac",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/intensifier_pump.json"
   ],
@@ -165,7 +165,7 @@
   ]
  },
  "fluid5_hydraulic_jack": {
-  "hash": "26f8b88829f0",
+  "hash": "f683d3c62c61",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/hydraulic_jack.json"
   ],
@@ -176,7 +176,7 @@
   ]
  },
  "fluid5_water_monitor": {
-  "hash": "4d6067030dfb",
+  "hash": "229742516be1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_monitor.json"
   ],
@@ -187,7 +187,7 @@
   ]
  },
  "fluid5_pressure_washer": {
-  "hash": "2a379a12d2e8",
+  "hash": "d3da60cb8fbf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/pressure_washer.json"
   ],
@@ -198,7 +198,7 @@
   ]
  },
  "culinary3_full_house": {
-  "hash": "4590b07f7789",
+  "hash": "e6e82a718461",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/full_house.json"
   ],
@@ -209,7 +209,7 @@
   ]
  },
  "culinary3_grand_feast": {
-  "hash": "f5fd3b881bd6",
+  "hash": "70293718cce7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/grand_feast.json"
   ],
@@ -220,7 +220,7 @@
   ]
  },
  "fluid5_diving": {
-  "hash": "540e49281556",
+  "hash": "19100ad6f950",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/diving.json"
   ],
@@ -231,7 +231,7 @@
   ]
  },
  "fluid5_air_pump": {
-  "hash": "49a28419afeb",
+  "hash": "646ea1d7030f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/air_pump.json"
   ],
@@ -242,7 +242,7 @@
   ]
  },
  "fluid5_item_flume": {
-  "hash": "e2b083206197",
+  "hash": "7fe5a6d76980",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/item_flume.json"
   ],
@@ -253,7 +253,7 @@
   ]
  },
  "fluid5_district_radiator": {
-  "hash": "2b9a279889b5",
+  "hash": "692228154b4c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/district_radiator.json"
   ],
@@ -264,7 +264,7 @@
   ]
  },
  "fluid5_snow_gun": {
-  "hash": "a0ff47c2f9f5",
+  "hash": "a7db6bedd298",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/snow_gun.json"
   ],
@@ -275,7 +275,7 @@
   ]
  },
  "small_parts_moving_parts": {
-  "hash": "97f6c5096822",
+  "hash": "b370b1d21e8d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/small_parts/moving_parts.json"
   ],
@@ -286,7 +286,7 @@
   ]
  },
  "dread_root": {
-  "hash": "6d1f17623b51",
+  "hash": "cb433f91ec56",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/root.json"
   ],
@@ -297,7 +297,7 @@
   ]
  },
  "dread_omen": {
-  "hash": "0f1899de50cb",
+  "hash": "e7397685423c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/omen.json"
   ],
@@ -308,7 +308,7 @@
   ]
  },
  "dread_key": {
-  "hash": "819b156704f1",
+  "hash": "66b00aa0f77f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/key.json"
   ],
@@ -319,7 +319,7 @@
   ]
  },
  "dread_chart": {
-  "hash": "dcea035d6749",
+  "hash": "997b8f5585fb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/chart.json"
   ],
@@ -330,7 +330,7 @@
   ]
  },
  "dread_guardian": {
-  "hash": "996b4e68c6f3",
+  "hash": "ab0237a14b11",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/guardian.json"
   ],
@@ -341,7 +341,7 @@
   ]
  },
  "dread_dreadite": {
-  "hash": "d9e5d9dfbebe",
+  "hash": "0db5e4a77cb2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/dreadite.json"
   ],
@@ -352,7 +352,7 @@
   ]
  },
  "dread_ward": {
-  "hash": "85dedff5bef6",
+  "hash": "09e7eba51351",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/ward.json"
   ],
@@ -363,7 +363,7 @@
   ]
  },
  "dread_trophies": {
-  "hash": "1f2d910175d3",
+  "hash": "467eb74cdfcb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/trophies.json"
   ],
@@ -374,7 +374,7 @@
   ]
  },
  "war_ruins_legion_sweep": {
-  "hash": "bb9baf248e93",
+  "hash": "aa8cbee19dec",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/legion_sweep.json"
   ],
@@ -385,7 +385,7 @@
   ]
  },
  "war_ruins_siege_walker": {
-  "hash": "456346c08760",
+  "hash": "4ab7278ef411",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_walker.json"
   ],
@@ -396,7 +396,7 @@
   ]
  },
  "war_ruins_warlord": {
-  "hash": "4bfae09888ca",
+  "hash": "933771ef59a9",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/warlord.json"
   ],
@@ -407,7 +407,7 @@
   ]
  },
  "war_ruins_call_to_arms": {
-  "hash": "4569fd2dcf3e",
+  "hash": "74c0ddd7a499",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/call_to_arms.json"
   ],
@@ -418,7 +418,7 @@
   ]
  },
  "war_ruins_skirmish_held": {
-  "hash": "db837f94a374",
+  "hash": "9dec8e36e64c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/skirmish_held.json"
   ],
@@ -429,7 +429,7 @@
   ]
  },
  "war_ruins_siege_held": {
-  "hash": "4a0f76845697",
+  "hash": "2aa638599367",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/siege_held.json"
   ],
@@ -440,7 +440,7 @@
   ]
  },
  "war_ruins_great_siege_held": {
-  "hash": "f4131849b8da",
+  "hash": "c9cc6038f63d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/great_siege_held.json"
   ],
@@ -451,7 +451,7 @@
   ]
  },
  "war_ruins_war_sentry": {
-  "hash": "1aaa47b0b332",
+  "hash": "8c045e2cc7f0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_sentry.json"
   ],
@@ -462,7 +462,7 @@
   ]
  },
  "trial_rooms_root": {
-  "hash": "14a26689e7c1",
+  "hash": "9da9cf65b067",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/root.json"
   ],
@@ -473,7 +473,7 @@
   ]
  },
  "trial_rooms_key": {
-  "hash": "bfbe1016d23b",
+  "hash": "c4cdcf747243",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/key.json"
   ],
@@ -484,7 +484,7 @@
   ]
  },
  "trial_rooms_inhabitants": {
-  "hash": "f7b2b97aa4f5",
+  "hash": "f73083a2f47a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/inhabitants.json"
   ],
@@ -495,7 +495,7 @@
   ]
  },
  "trial_rooms_overseer": {
-  "hash": "723d12ac70d5",
+  "hash": "858361d1b6ec",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/overseer.json"
   ],
@@ -506,7 +506,7 @@
   ]
  },
  "trial_rooms_gale_hammer": {
-  "hash": "57485ef1d372",
+  "hash": "9ec3134337c3",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/gale_hammer.json"
   ],
@@ -517,7 +517,7 @@
   ]
  },
  "trial_rooms_shard": {
-  "hash": "8522d753e543",
+  "hash": "1eb0505ab46f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/shard.json"
   ],
@@ -528,7 +528,7 @@
   ]
  },
  "trial_rooms_rime_key": {
-  "hash": "fc82d395a7c6",
+  "hash": "a43b0f0bc4bb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rime_key.json"
   ],
@@ -539,7 +539,7 @@
   ]
  },
  "trial_rooms_frozen_folk": {
-  "hash": "fa76701de769",
+  "hash": "718f51e7a98e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/frozen_folk.json"
   ],
@@ -550,7 +550,7 @@
   ]
  },
  "trial_rooms_rimebound": {
-  "hash": "d6dacd965677",
+  "hash": "77f4c9e6a081",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimebound.json"
   ],
@@ -561,7 +561,7 @@
   ]
  },
  "trial_rooms_rimewarden": {
-  "hash": "ab050d3f172b",
+  "hash": "3d501d2de676",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimewarden.json"
   ],
@@ -572,7 +572,7 @@
   ]
  },
  "trial_rooms_archivist": {
-  "hash": "1826f888d5a4",
+  "hash": "5feb0f59041e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/archivist.json"
   ],
@@ -583,7 +583,7 @@
   ]
  },
  "trial_rooms_broodkeeper": {
-  "hash": "1848461ad990",
+  "hash": "917619fcba44",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/broodkeeper.json"
   ],
@@ -594,7 +594,7 @@
   ]
  },
  "trial_rooms_forgehand": {
-  "hash": "ba4701e92fe5",
+  "hash": "8253fde2442c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgehand.json"
   ],
@@ -605,7 +605,7 @@
   ]
  },
  "trial_rooms_curator": {
-  "hash": "b38fad6fca5b",
+  "hash": "7b353063fa2d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/curator.json"
   ],
@@ -616,7 +616,7 @@
   ]
  },
  "omen_root": {
-  "hash": "82081cb7a725",
+  "hash": "6572c9c72b31",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/root.json"
   ],
@@ -627,7 +627,7 @@
   ]
  },
  "omen_pulp": {
-  "hash": "7a80451bba85",
+  "hash": "8ea90dd94bf3",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/pulp.json"
   ],
@@ -638,7 +638,7 @@
   ]
  },
  "omen_extract": {
-  "hash": "a63042316720",
+  "hash": "a372cdda00a0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/extract.json"
   ],
@@ -649,7 +649,7 @@
   ]
  },
  "omen_bottle": {
-  "hash": "b98e24dda6e4",
+  "hash": "0a84751447d6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/bottle.json"
   ],
@@ -660,7 +660,7 @@
   ]
  },
  "omen_dire": {
-  "hash": "79ec9fdaf40c",
+  "hash": "97c4d5617ac8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/dire.json"
   ],
@@ -671,7 +671,7 @@
   ]
  },
  "omen_collector": {
-  "hash": "b7e0137cc6c8",
+  "hash": "b25ed07113d1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/collector.json"
   ],
@@ -682,7 +682,7 @@
   ]
  },
  "omen_essence": {
-  "hash": "50083b0c5cce",
+  "hash": "ddaeda7af5bb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/essence.json"
   ],
@@ -693,7 +693,7 @@
   ]
  },
  "omen_censer": {
-  "hash": "27ae92fbe42a",
+  "hash": "a764db0d30ca",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/censer.json"
   ],
@@ -704,7 +704,7 @@
   ]
  },
  "omen_sensor": {
-  "hash": "4e626fb42c56",
+  "hash": "b82764e36d44",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/sensor.json"
   ],
@@ -715,7 +715,7 @@
   ]
  },
  "omen_siren": {
-  "hash": "0c5c329a5392",
+  "hash": "a5a262bf2109",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/siren.json"
   ],
@@ -726,7 +726,7 @@
   ]
  },
  "omen_flask": {
-  "hash": "ed525573f29b",
+  "hash": "ef888845fb47",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/flask.json"
   ],
@@ -737,7 +737,7 @@
   ]
  },
  "omen_antidote": {
-  "hash": "fdd6f893ec5b",
+  "hash": "a4d968eb521b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/antidote.json"
   ],
@@ -748,7 +748,7 @@
   ]
  },
  "omen_marked": {
-  "hash": "dbef75223af4",
+  "hash": "44615f71b0c7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/marked.json"
   ],
@@ -759,7 +759,7 @@
   ]
  },
  "omen_shrine": {
-  "hash": "0016489b33ee",
+  "hash": "59de887793ea",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/omen/shrine.json"
   ],
@@ -770,7 +770,7 @@
   ]
  },
  "trial_rooms_everfrost": {
-  "hash": "76d5a56908b8",
+  "hash": "c46c847ddedc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/everfrost.json"
   ],
@@ -781,7 +781,7 @@
   ]
  },
  "trial_rooms_rimebreaker": {
-  "hash": "5e6bd4da56f4",
+  "hash": "abaf2c94156d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimebreaker.json"
   ],
@@ -792,7 +792,7 @@
   ]
  },
  "trial_rooms_rimeweave": {
-  "hash": "a3f00a7874c4",
+  "hash": "9fda4e460c6c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/rimeweave.json"
   ],
@@ -803,7 +803,7 @@
   ]
  },
  "trial_rooms_flask": {
-  "hash": "aa6318a3d596",
+  "hash": "768072611a67",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/flask.json"
   ],
@@ -814,7 +814,7 @@
   ]
  },
  "trial_rooms_tablet": {
-  "hash": "6d551381984e",
+  "hash": "118d7a47c25a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tablet.json"
   ],
@@ -822,6 +822,72 @@
   "lang": [
    "advancements.createevenmorerecipes.trial_rooms.tablet.title",
    "advancements.createevenmorerecipes.trial_rooms.tablet.description"
+  ]
+ },
+ "tacz_mods_root": {
+  "hash": "2fb9b360f558",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.root.title",
+   "advancements.createevenmorerecipes.tacz_mods.root.description"
+  ]
+ },
+ "tacz_mods_dot": {
+  "hash": "36704275efd5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/dot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.dot.title",
+   "advancements.createevenmorerecipes.tacz_mods.dot.description"
+  ]
+ },
+ "tacz_mods_eagle_eye": {
+  "hash": "9f980dd42acb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/eagle_eye.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.eagle_eye.title",
+   "advancements.createevenmorerecipes.tacz_mods.eagle_eye.description"
+  ]
+ },
+ "tacz_mods_light_show": {
+  "hash": "661c3af71649",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/light_show.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.light_show.title",
+   "advancements.createevenmorerecipes.tacz_mods.light_show.description"
+  ]
+ },
+ "tacz_mods_rare_find": {
+  "hash": "9140d42beca7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/rare_find.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.rare_find.title",
+   "advancements.createevenmorerecipes.tacz_mods.rare_find.description"
+  ]
+ },
+ "tacz_mods_rack": {
+  "hash": "38f093c0b526",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/tacz_mods/rack.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.tacz_mods.rack.title",
+   "advancements.createevenmorerecipes.tacz_mods.rack.description"
   ]
  }
 }

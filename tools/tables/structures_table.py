@@ -210,6 +210,7 @@ CHESTS = {
 _INTEL = "createevenmorerecipes:intel_%s"
 _BATTLE_VAULT = [("emerald", 8, 18, 6), ("experience_bottle", 6, 12, 5), ("golden_apple", 1, 3, 4), ("ender_pearl", 2, 4, 3),
                  ("book+enchant", 1, 2, 6), (PLATE, 3, 5, 6), (_RALLY, 1, 2, 3), ("tacz:attachment@scope_retro_2x", 1, 1, 2),
+                 ("tacz:attachment@createevenmorerecipes:legion_marksman_scope", 1, 1, 1),
                  ("tacz:ammo@308", 12, 24, 3), ("diamond", 1, 2, 1),
                  ("table:createevenmorerecipes:ruins/war_journal", 1, 1, 4)]
 VAULTS = {
@@ -230,14 +231,16 @@ VAULTS = {
                     ("heart_of_the_sea", 1, 1, 1)], TROPHY % "foundry"),
     "citadel": (7, [("emerald", 10, 22, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 2, 4, 4), ("book+enchant", 1, 2, 7),
                     (PLATE, 3, 6, 8), ("diamond", 1, 3, 2), ("totem_of_undying", 1, 1, 2), ("enchanted_golden_apple", 1, 1, 1),
-                    (_RALLY, 2, 3, 3)], TROPHY % "citadel"),
+                    (_RALLY, 2, 3, 3), ("tacz:attachment@createevenmorerecipes:warlord_reflex_sight", 1, 1, 1)], TROPHY % "citadel"),
     **{name: (6, _BATTLE_VAULT, _INTEL % intel) for name, intel in (
         ("airship", "flight_log"), ("dock", "manifest"), ("fort", "firing_orders"), ("depot", "timetable"),
         ("nether_siege", "dispatch"))},
-    "stronghold": (9, _BATTLE_VAULT + [("totem_of_undying", 1, 1, 3), ("enchanted_golden_apple", 1, 1, 2)], PLATE),
+    "stronghold": (9, _BATTLE_VAULT + [("totem_of_undying", 1, 1, 3), ("enchanted_golden_apple", 1, 1, 2),
+                                     ("tacz:attachment@createevenmorerecipes:dreadnought_compensator", 1, 1, 2),
+                                     ("tacz:attachment@createevenmorerecipes:warlord_reflex_sight", 1, 1, 1)], PLATE),
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
                            ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5), (_SIGHT, 1, 1, 2),
-                           (_MUZZLE, 1, 1, 2)]),
+                           (_MUZZLE, 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 1)]),
 }
 ARENAS = {"gauntlet": {
     "block": "gauntlet_lever", "per_player": True,
@@ -255,7 +258,8 @@ ARENAS = {"gauntlet": {
     "waves": [[("overseer", 1)]],
     "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
                    ("diamond", 1, 3, 3), (_GALE, 2, 3, 3), (_TONIC, 2, 3, 3), (_BOMB, 2, 3, 3),
-                   (_SIGHT, 1, 1, 3), (_MUZZLE, 1, 1, 3)],
+                   (_SIGHT, 1, 1, 3), (_MUZZLE, 1, 1, 3),
+                   ("tacz:attachment@createevenmorerecipes:overseers_stock", 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 2)],
                "createevenmorerecipes:overseer_trophy"),
 }, "frozen_gauntlet": {
     "block": "gauntlet_lever", "per_player": True,

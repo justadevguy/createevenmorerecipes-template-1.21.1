@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "id": "tacz:attachment",
+      "components": {
+        "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:cryosteel_8x_scope\"}"
+      }
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.eagle_eye.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.tacz_mods.eagle_eye.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:tacz_mods/dot",
+  "criteria": {
+    "hardened_steel_8x_scope": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:hardened_steel_8x_scope\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryosteel_8x_scope": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:attachment"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AttachmentId:\"createevenmorerecipes:cryosteel_8x_scope\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hardened_steel_8x_scope",
+      "cryosteel_8x_scope"
+    ]
+  ]
+}

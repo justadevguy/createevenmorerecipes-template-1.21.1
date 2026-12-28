@@ -1,0 +1,44 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/steel_holo_sight",
+  "model": "tacz:attachment/sight_uh1_geo",
+  "texture": "createevenmorerecipes:attachment/uv/steel_holo_sight",
+  "lod": {
+    "model": "tacz:attachment/lod/sight_uh1",
+    "texture": "tacz:attachment/lod/sight_uh1"
+  },
+  "zoom": [
+    1.75
+  ],
+  "scope": true,
+  "sight": false,
+  "fov": 35.0,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_c",
+    "uninstall": "tacz:attachments/scope_general_c"
+  },
+  "text_show": {
+    "ammo_count_text": {
+      "scale": 0.15,
+      "align": "right",
+      "shadow": false,
+      "color": "#ffff80",
+      "light": 15,
+      "text": "%ammo_count%"
+    },
+    "rangefinder_text_show_pos": {
+      "scale": 0.15,
+      "align": "right",
+      "shadow": false,
+      "color": "#ffff80",
+      "light": 15,
+      "text": "%rangefinder% m",
+      "rangefinder": {
+        "max_distance": 256,
+        "refresh_tick": 2,
+        "show_impact_prediction": false,
+        "impact_prediction_color": "#00ffff",
+        "impact_prediction_scale": 1.0
+      }
+    }
+  }
+}
