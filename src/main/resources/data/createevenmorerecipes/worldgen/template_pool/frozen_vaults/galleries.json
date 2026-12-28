@@ -1,0 +1,14 @@
+{
+  "fallback": "createevenmorerecipes:frozen_vaults/end",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "createevenmorerecipes:trial/glacier_galleries",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

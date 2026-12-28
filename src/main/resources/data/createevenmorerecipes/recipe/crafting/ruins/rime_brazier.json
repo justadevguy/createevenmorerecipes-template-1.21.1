@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    " F "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:tuff_bricks"
+    },
+    "C": {
+      "item": "minecraft:campfire"
+    },
+    "F": {
+      "item": "createevenmorerecipes:frost_quartz"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rime_brazier"
+  }
+}

@@ -191,7 +191,7 @@ def trade_words(trades):
         for who, level, what, count, emeralds in trades)
 
 
-DOES = {"cure": 1, "omen": 1, "damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3, "snow": 0, "freeze": 0, "thaw": 0, "warm": 0, "convert": 3}  # a GearAction and how many numbers it takes
+DOES = {"cure": 1, "omen": 1, "damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3, "snow": 0, "freeze": 0, "thaw": 0, "warm": 0, "chill": 1, "convert": 3}  # a GearAction and how many numbers it takes
 
 
 def check_actions(uid, does):
@@ -232,8 +232,8 @@ def action_words(does, known):
         if name == "convert":
             return "turns %s into %s" % tuple(said(a, known) for a in args[:2])
         return {"snow": "lays snow", "freeze": "freezes water", "thaw": "melts snow and ice", "warm": "takes the frost off anyone freezing",
-                "damage": "deals %s damage", "heal": "heals %s health", "burn": "sets on fire for %s seconds", "push": "pushes away",
-                "pull": "pulls closer", "douse": "puts out fires"}[name] % (tuple(args) if name in ("damage", "heal", "burn") else ())
+                "damage": "deals %s damage", "chill": "freezes solid for %s seconds", "heal": "heals %s health", "burn": "sets on fire for %s seconds", "push": "pushes away",
+                "pull": "pulls closer", "douse": "puts out fires"}[name] % (tuple(args) if name in ("damage", "heal", "burn", "chill") else ())
     return listed([one_of(*d) for d in does])
 
 

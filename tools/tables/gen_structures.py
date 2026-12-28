@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
 from gen_ponder_structures import Byte, Double, Float, Int, Structure
-from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, TRIAL_ROOMS,
+from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, KEY, LOADOUTS, MAP, MODS, POOL_FALLBACKS, REWARDS, STRUCTURES, TRIAL_ROOMS,
                               VAULTS)
 from enemies_table import ENEMIES
 from rooms import RoomKit
@@ -355,13 +355,34 @@ def trial_room(owned, e):
     owned.file(template)
 
 
+def pool_of(e):
+    """A pool of vanilla's trial chambers, or (with a namespace) one of ours."""
+    pool = e.get("pool", "hallway")
+    return pool if ":" in pool else "minecraft:trial_chambers/" + pool
+
+
 def trial_java():
-    rows = ",\n".join('        new TrialRooms.Room("%s", "minecraft:trial_chambers/%s", %d)' % (e["id"], e.get("pool", "hallway"),
-                                                                                          e["weight"]) for e in TRIAL_ROOMS)
+    rows = ",\n".join('        new TrialRooms.Room("%s", "%s", %d)' % (e["id"], pool_of(e), e["weight"])
+                      for e in TRIAL_ROOMS if ":" not in e.get("pool", "hallway"))
     JAVA.write_text("package com.more_recipes.even_more_recipes.ruins;\n\nimport java.util.List;\n\n"
                     "/** Written by tools/tables/gen_structures.py from TRIAL_ROOMS; do not edit. */\n"
                     "public final class GeneratedTrialRooms {\n    public static final List<TrialRooms.Room> ROOMS = List.of(%s);\n\n"
-                    "    private GeneratedTrialRooms() {\n    }\n}\n" % ("\n" + rows if TRIAL_ROOMS else ""), encoding="utf-8")
+                    "    private GeneratedTrialRooms() {\n    }\n}\n" % ("\n" + rows if rows else ""), encoding="utf-8")
+
+
+def trial_pools(owned):
+    """Our own jigsaw pools (rooms whose "pool" has a namespace), for wings that grow from a room of a vanilla pool."""
+    pools = {}
+    for e in TRIAL_ROOMS:
+        if ":" in e.get("pool", "hallway"):
+            pools.setdefault(e["pool"], []).append(e)
+    for name, rooms in pools.items():
+        namespace, path = name.split(":")
+        write(owned, g.DATA.parent / namespace / ("worldgen/template_pool/%s.json" % path), {
+            "fallback": POOL_FALLBACKS.get(name, "minecraft:empty"),
+            "elements": [{"weight": e["weight"], "element": {
+                "element_type": "minecraft:single_pool_element", "location": "%s:trial/%s" % (g.MOD, e["id"]),
+                "processors": "minecraft:empty", "projection": "rigid"}} for e in rooms]})
 
 
 def main():
@@ -372,6 +393,7 @@ def main():
     for e in TRIAL_ROOMS:
         trial_room(owned, e)
     trial_java()
+    trial_pools(owned)
     gone = owned.finish()
     print("%d ruins, %d removed" % (len(STRUCTURES), gone))
 

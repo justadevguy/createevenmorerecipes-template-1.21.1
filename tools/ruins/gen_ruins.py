@@ -387,3 +387,65 @@ g.lang({k: v for block, name, text in (
     ("siege_mortar", "Siege Mortar", "Shells players in the open, 7 to 40 blocks away. Get under a roof, or get close and break it."),
     ("ammo_dump", "Ammo Dump", "Light it with Flint and Steel or shoot it, then run. It hurts all around it and breaks no blocks."))
     for k, v in {"block.%s.%s" % (M, block): name, **g.info(block, text), **g.tooltip("block.%s.%s" % (M, block), text)}.items()})
+
+# ---- Frozen Vaults chat 1 (ruins/FrozenVaults) ------------------------------------------------------------------------
+thin = g.minecraft_texture("block/ice").convert("RGBA")
+for x, y in ((2, 3), (3, 4), (4, 4), (5, 5), (6, 7), (7, 8), (8, 8), (9, 9), (9, 10), (10, 11), (12, 12), (13, 12),
+             (11, 4), (10, 5), (10, 6), (9, 7), (4, 11), (5, 10), (6, 10)):
+    thin.putpixel((x, y), (236, 250, 255, 230))
+g.save_texture("block/thin_rime_ice", thin)
+seal = g.minecraft_texture("block/blue_ice").convert("RGBA")
+for i in range(16):
+    for x, y in ((i, 0), (i, 15), (0, i), (15, i)):
+        seal.putpixel((x, y), (206, 236, 255, 255))
+for i in range(5):  # a six-armed flake
+    for x, y in ((7, 3 + i), (8, 8 + i), (3 + i, 5 + i // 2), (12 - i, 5 + i // 2), (3 + i, 10 - i // 2), (12 - i, 10 - i // 2)):
+        seal.putpixel((x, y), (240, 252, 255, 255))
+g.save_texture("block/rime_seal", seal)
+for block in ("thin_rime_ice", "rime_seal"):
+    g.write_model("block/" + block, {"parent": "minecraft:block/cube_all", "render_type": "minecraft:translucent",
+                                     "textures": {"all": "%s:block/%s" % (M, block)}})
+    g.write_json(g.ASSETS / ("blockstates/%s.json" % block), {"variants": {"": {"model": "%s:block/%s" % (M, block)}}})
+    g.block_item(block, "%s:block/%s" % (M, block))
+    g.write_json(g.DATA / ("loot_table/blocks/%s.json" % block), {"type": "minecraft:block", "pools": []})
+
+
+def brazier(lit):
+    elements = [part([x, 0, z], [x + 3, 5, z + 3], "leg") for x in (2, 11) for z in (2, 11)]
+    elements += [part([2, 5, 2], [14, 8, 14], "bowl")]
+    elements += [part(a, b, "rim") for a, b in (([1, 8, 1], [15, 11, 3]), ([1, 8, 13], [15, 11, 15]),
+                                                ([1, 8, 3], [3, 11, 13]), ([13, 8, 3], [15, 11, 13]))]
+    textures = {"leg": "minecraft:block/polished_tuff", "bowl": "minecraft:block/tuff_bricks",
+                "rim": "minecraft:block/chiseled_tuff_bricks", "particle": "minecraft:block/tuff_bricks"}
+    if lit:
+        textures["fire"] = "minecraft:block/campfire_fire"
+        for a, b, faces in (([3, 8, 8], [13, 18, 8], ("north", "south")), ([8, 8, 3], [8, 18, 13], ("east", "west"))):
+            elements.append({"from": a, "to": b, "shade": False,
+                             "faces": {f: {"texture": "#fire", "uv": [0, 0, 16, 16]} for f in faces}})
+    else:
+        textures["coal"] = "minecraft:block/coal_block"
+        elements.append(part([4, 8, 4], [12, 9, 12], "coal"))
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": textures, "elements": elements}
+
+
+g.write_model("block/rime_brazier", brazier(False))
+g.write_model("block/rime_brazier_lit", brazier(True))
+g.write_json(g.ASSETS / "blockstates/rime_brazier.json", {"variants": {
+    "lit=%s" % str(lit).lower(): {"model": "%s:block/rime_brazier%s" % (M, "_lit" if lit else "")} for lit in (False, True)}})
+g.block_item("rime_brazier", "%s:block/rime_brazier" % M)
+g.loot("rime_brazier")
+g.tag("minecraft:block/mineable/pickaxe", ["rime_brazier", "rime_seal", "thin_rime_ice"])
+g.shaped("crafting/ruins/rime_brazier", ["TCT", " F "],
+         {"T": "minecraft:tuff_bricks", "C": "minecraft:campfire", "F": "%s:frost_quartz" % M}, "rime_brazier")
+g.lang({
+    "block.%s.thin_rime_ice" % M: "Thin Rime Ice", "block.%s.rime_seal" % M: "Rime Seal",
+    "block.%s.rime_brazier" % M: "Rime Brazier",
+    **g.tooltip("block.%s.thin_rime_ice" % M, "Gives way underfoot. Sneak across it."),
+    **g.tooltip("block.%s.rime_seal" % M, "Light a Rime Brazier beside it to melt it."),
+    **g.tooltip("block.%s.rime_brazier" % M, "Light it to take the frost off everyone near."),
+    **g.info("thin_rime_ice", "The ice over a Frozen Cistern. It gives way under anyone who does not sneak across it."),
+    **g.info("rime_seal", "Ice that seals an Icebound Reliquary. Pickaxes barely scratch it: light a Rime Brazier within 4 blocks "
+             "and it melts."),
+    **g.info("rime_brazier", "Light it with Flint and Steel or a Fire Charge. Everyone within 5 blocks thaws out and cannot freeze. "
+             "Lighting it also melts Rime Seals within 4 blocks."),
+})
