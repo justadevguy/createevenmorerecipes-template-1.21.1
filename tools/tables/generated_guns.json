@@ -1,6 +1,6 @@
 {
  "rivet": {
-  "hash": "070793928b96",
+  "hash": "2ef432989a87",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/rivet.json",
    "src/main/resources/assets/createevenmorerecipes/display/ammo/rivet_display.json",
@@ -15,7 +15,7 @@
   ]
  },
  "bronze_marshal_pistol": {
-  "hash": "b19d0af2f3d9",
+  "hash": "4ee3d8cd20f6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/bronze_marshal_pistol_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/bronze_marshal_pistol.json",
@@ -33,7 +33,7 @@
   ]
  },
  "bronze_militia_rifle": {
-  "hash": "95532818d704",
+  "hash": "02501f6a5a5b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/bronze_militia_rifle_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/bronze_militia_rifle.json",
@@ -51,7 +51,7 @@
   ]
  },
  "steel_stubby_bullpup": {
-  "hash": "00a1790d371b",
+  "hash": "417117a89623",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/steel_stubby_bullpup_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/steel_stubby_bullpup.json",
@@ -69,7 +69,7 @@
   ]
  },
  "steel_line_rifle": {
-  "hash": "334582d387eb",
+  "hash": "0d316c66e912",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/steel_line_rifle_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/steel_line_rifle.json",
@@ -87,7 +87,7 @@
   ]
  },
  "tool_steel_raider_carbine": {
-  "hash": "4f59510f684b",
+  "hash": "83dfb55d2115",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/tool_steel_raider_carbine_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/tool_steel_raider_carbine.json",
@@ -105,7 +105,7 @@
   ]
  },
  "tool_steel_longshot_rifle": {
-  "hash": "aa80ce1c77bf",
+  "hash": "b8bf81e87bd5",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/tool_steel_longshot_rifle_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/tool_steel_longshot_rifle.json",
@@ -123,7 +123,7 @@
   ]
  },
  "cast_iron_support_gun": {
-  "hash": "d842f6e676c3",
+  "hash": "a7cb998d7317",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/cast_iron_support_gun_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/cast_iron_support_gun.json",
@@ -141,7 +141,7 @@
   ]
  },
  "titanium_vanguard_rifle": {
-  "hash": "4bde47344af3",
+  "hash": "1d7268e9da05",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/titanium_vanguard_rifle_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/titanium_vanguard_rifle.json",
@@ -159,7 +159,7 @@
   ]
  },
  "hardened_bear_revolver": {
-  "hash": "af6dc598cc5a",
+  "hash": "897f4fe921c9",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/hardened_bear_revolver_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/hardened_bear_revolver.json",
@@ -177,7 +177,7 @@
   ]
  },
  "blazesteel_timeless_pistol": {
-  "hash": "916c3dfdfdaa",
+  "hash": "ab35ee55d1cf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/blazesteel_timeless_pistol_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/blazesteel_timeless_pistol.json",
@@ -193,7 +193,7 @@
   ]
  },
  "capacitor_rifle": {
-  "hash": "13838bf4e6dd",
+  "hash": "0594fbc8f888",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/capacitor_rifle_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/capacitor_rifle.json",
@@ -212,7 +212,7 @@
   ]
  },
  "frost_needler": {
-  "hash": "31205f632599",
+  "hash": "c4c7f73ef99d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/frost_needler_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/frost_needler.json",
@@ -231,7 +231,7 @@
   ]
  },
  "arc_caster": {
-  "hash": "5e3e8a7e7d11",
+  "hash": "72437e9c4176",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/arc_caster_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/arc_caster.json",
@@ -250,7 +250,7 @@
   ]
  },
  "rivet_driver": {
-  "hash": "80e3f666b3a1",
+  "hash": "92e82209d938",
   "files": [
    "src/main/resources/data/createevenmorerecipes/data/guns/rivet_driver_data.json",
    "src/main/resources/data/createevenmorerecipes/index/guns/rivet_driver.json",
@@ -269,7 +269,7 @@
   ]
  },
  "titanium_holo_sight": {
-  "hash": "2e6ab85307a7",
+  "hash": "bc0c0b071f35",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/titanium_holo_sight.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/titanium_holo_sight_data.json",
@@ -285,7 +285,7 @@
   ]
  },
  "cryosteel_dot_sight": {
-  "hash": "d6ca65e3cd2e",
+  "hash": "5a0ddc9e82be",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/cryosteel_dot_sight.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/cryosteel_dot_sight_data.json",
@@ -301,7 +301,7 @@
   ]
  },
  "steel_quiet_tube": {
-  "hash": "ada23499e71c",
+  "hash": "fb9c2a4f727a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/steel_quiet_tube.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/steel_quiet_tube_data.json",
@@ -317,7 +317,7 @@
   ]
  },
  "red_alloy_sight_laser": {
-  "hash": "3ef99c67a0a1",
+  "hash": "711184c80ba8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/red_alloy_sight_laser.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/red_alloy_sight_laser_data.json",
@@ -333,7 +333,7 @@
   ]
  },
  "bronze_saddle_grip": {
-  "hash": "62a3cd2f80dd",
+  "hash": "5ec2651b37ae",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/bronze_saddle_grip.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/bronze_saddle_grip_data.json",
@@ -349,7 +349,7 @@
   ]
  },
  "hardened_pistol_mag": {
-  "hash": "92ee4938e0dd",
+  "hash": "74f79451961c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/hardened_pistol_mag.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/hardened_pistol_mag_data.json",
@@ -363,8 +363,38 @@
    "createevenmorerecipes.attachment.hardened_pistol_mag.desc"
   ]
  },
+ "overseers_optic": {
+  "hash": "bb5ae7d2976a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/overseers_optic.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/overseers_optic_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/overseers_optic_display.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/overseers_optic.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/overseers_optic.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.overseers_optic.name",
+   "createevenmorerecipes.attachment.overseers_optic.desc"
+  ]
+ },
+ "gale_muzzle": {
+  "hash": "6ba5ff7e71fb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/gale_muzzle.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/gale_muzzle_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/gale_muzzle_display.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/gale_muzzle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/gale_muzzle.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.gale_muzzle.name",
+   "createevenmorerecipes.attachment.gale_muzzle.desc"
+  ]
+ },
  "advancements": {
-  "hash": "c36af805ad8a",
+  "hash": "c4039b3c2ada",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/new_guns/root.json",
    "src/main/resources/data/createevenmorerecipes/advancement/new_guns/capacitor_rifle.json",
