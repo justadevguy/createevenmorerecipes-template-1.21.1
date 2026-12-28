@@ -1,0 +1,79 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.all_ruins.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.all_ruins.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "watchtower_camp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:watchtower_camp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "trench_bunker": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:trench_bunker"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ruined_foundry": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:ruined_foundry"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "watchtower_camp"
+    ],
+    [
+      "trench_bunker"
+    ],
+    [
+      "ruined_foundry"
+    ]
+  ],
+  "parent": "createevenmorerecipes:war_ruins/root"
+}
