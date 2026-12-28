@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    "DGD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:deepslate_bricks"
+    },
+    "G": {
+      "item": "createevenmorerecipes:gloom_pulp"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:ominous_masonry"
+  }
+}

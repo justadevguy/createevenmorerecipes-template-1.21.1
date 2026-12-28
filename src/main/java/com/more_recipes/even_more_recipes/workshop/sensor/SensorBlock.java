@@ -3,6 +3,12 @@ package com.more_recipes.even_more_recipes.workshop.sensor;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.core.BlockPos;
+import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +52,8 @@ public class SensorBlock extends DirectionalBlock implements IWrenchable {
      * @param interval  ticks between two looks
      * @param range     blocks, for the readings that look for entities
      */
-    public record Spec(SensorReading reading, Output output, int threshold, int ticks, int interval, int range) {}
+    public record Spec(SensorReading reading, Output output, int threshold, int ticks, int interval, int range,
+                       @Nullable Supplier<SoundEvent> sound) {}
 
     private static final VoxelShaper SHAPE = VoxelShaper.forDirectional(Block.box(3, 3, 0, 13, 13, 14), Direction.NORTH);
 
@@ -125,6 +132,8 @@ public class SensorBlock extends DirectionalBlock implements IWrenchable {
                 }
             }
         }
+        if (spec.sound() != null && on && !was)
+            level.playSound(null, pos, spec.sound().get(), SoundSource.BLOCKS, 4, 1); // heard 64 blocks away
         BlockState wanted = state.setValue(POWER, power).setValue(ACTIVE, on);
         if (wanted != state)
             level.setBlock(pos, wanted, power != state.getValue(POWER) ? Block.UPDATE_ALL : Block.UPDATE_CLIENTS);

@@ -32,5 +32,6 @@ public final class GeneratedAreaDevices {
         AreaKit.device("ruin_updraft", AreaDeviceSpec.beam(14, 1)
                 .does(GearAction.effect("minecraft:levitation", 1, 3))
                 .does(GearAction.effect("minecraft:slow_falling", 8, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(5).particle("minecraft:small_gust"), false, MapColor.METAL);
+        AreaKit.device("omen_censer", AreaDeviceSpec.around(6).omen(600).when(AreaDeviceSpec.Trigger.SIGNAL).every(40).fluid("#createevenmorerecipes:omen_extracts", 2000, 100).particle("minecraft:witch"), true, MapColor.METAL);
     }
 }

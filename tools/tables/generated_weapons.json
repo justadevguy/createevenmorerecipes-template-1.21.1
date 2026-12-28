@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "70f220c8227b",
+  "hash": "d5a8b8bcde9e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "1e4df7a4c3bd",
+  "hash": "5e42ff1809d1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:ominous_masonry"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ominous_bars"
+  }
+}

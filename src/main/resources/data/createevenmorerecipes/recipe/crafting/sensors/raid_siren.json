@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "B": {
+      "item": "minecraft:bell"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:raid_siren"
+  }
+}

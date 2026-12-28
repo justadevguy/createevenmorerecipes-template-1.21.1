@@ -43,6 +43,7 @@ public final class AreaDeviceSpec {
     int spots;
     boolean clouds;
     String particle = "minecraft:cloud";
+    int omenSeconds;
 
     private AreaDeviceSpec(boolean beam, int reach, double width) {
         this.beam = beam;
@@ -62,6 +63,12 @@ public final class AreaDeviceSpec {
 
     public AreaDeviceSpec does(GearAction action) {
         actions.add(action);
+        return this;
+    }
+
+    /** Gives players Bad Omen, of the level of the omen extract in its tank; a use with nobody to give it to costs nothing. */
+    public AreaDeviceSpec omen(int seconds) {
+        omenSeconds = seconds;
         return this;
     }
 

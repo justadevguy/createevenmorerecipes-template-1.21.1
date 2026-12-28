@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /** What a gear item does. Start with {@link #tool()}, {@link #spray}, {@link #thrown} or {@link #worn}, then add to it. */
 public final class GearSpec {
 
-    public enum Use { TOOL, SPRAY, THROW, WEAR, TANK }
+    public enum Use { TOOL, SPRAY, THROW, WEAR, TANK, DRINK }
 
     /** A block (or "#tag") a tool turns into another. */
     public record Change(String from, String to) {
@@ -42,6 +42,7 @@ public final class GearSpec {
     int tank;
     int perUse;
     int cooldown = 10;
+    boolean self;
 
     private GearSpec(Use use, double range, @Nullable EquipmentSlot slot) {
         this.use = use;
@@ -62,6 +63,17 @@ public final class GearSpec {
     /** Thrown; its actions hit everything within {@code radius} blocks of where it lands. One item a throw. */
     public static GearSpec thrown(double radius) {
         return new GearSpec(Use.THROW, radius, null);
+    }
+
+    /** Drunk; its actions work on the drinker. One item a drink, a Glass Bottle comes back. */
+    public static GearSpec drink() {
+        return new GearSpec(Use.DRINK, 0, null);
+    }
+
+    /** Thrown: the thrower is hit too when in reach. */
+    public GearSpec self() {
+        self = true;
+        return this;
     }
 
     /** Worn; its actions work on the wearer once a second and take one use each time. */

@@ -64,16 +64,18 @@ def travel_entry(e, kind, args, owned):
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown"})
+    check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown", "self"})
     kind, *arg = e["kind"] if isinstance(e["kind"], tuple) else (e["kind"],)
-    if kind not in ("tool", "spray", "throw", "wear", "tank") or len(arg) != (kind != "tool") or kind in ("wear", "tank") and arg[0] not in SLOTS:
+    if kind not in ("tool", "drink", "spray", "throw", "wear", "tank") or len(arg) != (kind not in ("tool", "drink")) or kind in ("wear", "tank") and arg[0] not in SLOTS:
         sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear" or "tank", "%s")' % (uid, '" | "'.join(SLOTS)))
     if kind == "tank" and ("does" in e or "changes" in e or e.get("runs", ("",))[0] != "fluid"):
         sys.exit('%s: a tank only has "runs": ("fluid", id, tank, mB a second)' % uid)
     if kind == "tool" and (not e.get("changes") or "does" in e) or kind not in ("tool", "tank") and (not e.get("does") or "changes" in e):
         sys.exit('%s: a tool has "changes", the other kinds have "does"' % uid)
-    if kind == "throw" and "runs" in e:
-        sys.exit("%s: a thrown item is used up, it has no \"runs\"" % uid)
+    if kind in ("throw", "drink") and "runs" in e:
+        sys.exit("%s: a thrown item or drink is used up, it has no \"runs\"" % uid)
+    if "self" in e and kind != "throw":
+        sys.exit("%s: \"self\" is for thrown items" % uid)
     does = check_actions(uid, e.get("does", ()))
     runs = e.get("runs")
     if runs and (runs[0], len(runs)) not in (("uses", 2), ("fluid", 4)):
@@ -102,13 +104,15 @@ public final class GeneratedGear {
 
 
 def spec(e, kind, arg, does, runs):
-    start = {"tool": "tool()", "spray": "spray(%s)" % arg, "throw": "thrown(%s)" % arg,
+    start = {"tool": "tool()", "drink": "drink()", "spray": "spray(%s)" % arg, "throw": "thrown(%s)" % arg,
              "wear": "worn(EquipmentSlot.%s)" % str(arg).upper(), "tank": "tank(EquipmentSlot.%s)" % str(arg).upper()}[kind]
     code = "GearSpec." + start
     if runs:
         code += ".uses(%d)" % runs[1] if runs[0] == "uses" else '.fluid("%s", %d, %d)' % (fluid_id(runs[1]), runs[2], runs[3])
     if "cooldown" in e:
         code += ".cooldown(%d)" % e["cooldown"]
+    if e.get("self"):
+        code += ".self()"
     code += action_code(does)
     for old, new in e.get("changes", ()):
         code += '\n                .changes("%s", "%s")' % (fluid_id(old), fluid_id(new))
@@ -120,6 +124,8 @@ def words(e, kind, arg, does, runs, known):
     what = action_words(does, known)
     if kind == "tool":
         when, what = "Clicked on a block", "turns " + ", ".join("%s into %s" % (said(a, known), said(b, known)) for a, b in e["changes"])
+    elif kind == "drink":
+        when = "Drunk"
     elif kind == "spray":
         when, what = "Right-clicked", "sprays %s blocks far: %s" % (arg, what)
     elif kind == "throw":

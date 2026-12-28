@@ -45,18 +45,23 @@ FLUIDS = [
         "recipes": [("mixing", "quench_polymer", ["pvc_resin", ("minecraft:water", 500)], ("quench_polymer", 500), {"heat": "heated"})]}),
     # Bad Omen chat 1
     ("omen_extract", "WATERY", "3D6A62", "", {
+        "tags": ["omen_extracts"],
         "made": "Mixing Gloom Pulp and water, heated, with an Omen Focus.",
         "used": "Fills bottles into Ominous Bottles (level I); spun in a Centrifuge into level II."}),
     ("dark_omen_extract", "WATERY", "355466", "", {
+        "tags": ["omen_extracts"],
         "made": "Spinning Omen Extract in a Centrifuge.",
         "used": "Fills level II Ominous Bottles; spun into level III."}),
     ("deep_omen_extract", "WATERY", "3A3E6C", "", {
+        "tags": ["omen_extracts"],
         "made": "Spinning Dark Omen Extract in a Centrifuge, or mixing Omen Extract with Omen Essence.",
         "used": "Fills level III Ominous Bottles; spun into level IV."}),
     ("grim_omen_extract", "WATERY", "46286A", "", {
+        "tags": ["omen_extracts"],
         "made": "Spinning Deep Omen Extract in a Centrifuge.",
         "used": "Fills level IV Ominous Bottles; spun into level V."}),
     ("dire_omen_extract", "WATERY", "55125A", "", {
+        "tags": ["omen_extracts"],
         "made": "Spinning Grim Omen Extract in a Centrifuge, or mixing Deep Omen Extract with Omen Essence.",
         "used": "Fills level V Ominous Bottles."}),
 ]

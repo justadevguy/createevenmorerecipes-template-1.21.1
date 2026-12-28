@@ -166,6 +166,17 @@ public interface GearAction {
         };
     }
 
+    /** Takes an effect off. */
+    static GearAction cure(String id) {
+        ResourceLocation key = ResourceLocation.parse(id);
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                BuiltInRegistries.MOB_EFFECT.getHolder(key).ifPresent(target::removeEffect);
+            }
+        };
+    }
+
     /** Pushes entities away from where the spray or throw came from. */
     static GearAction push(double strength) {
         return new GearAction() {

@@ -1,6 +1,6 @@
 {
  "ion_exchange_resin": {
-  "hash": "b15281bd55a0",
+  "hash": "7e9d45cd8a1c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ion_exchange_resin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ion_exchange_resin.json",
@@ -13,7 +13,7 @@
   ]
  },
  "spent_resin": {
-  "hash": "7c029e43857a",
+  "hash": "e50a709faf0b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/spent_resin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/spent_resin.json"
@@ -25,7 +25,7 @@
   ]
  },
  "alum": {
-  "hash": "45b70c2e2764",
+  "hash": "f6917fc5bd4c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/alum.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/alum.json",
@@ -38,7 +38,7 @@
   ]
  },
  "halite_crystal": {
-  "hash": "7483e49351ec",
+  "hash": "f8e31b0df1f1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/halite_crystal.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/halite_crystal.json"
@@ -50,7 +50,7 @@
   ]
  },
  "rose_salt_crystal": {
-  "hash": "5d3ea6b103ec",
+  "hash": "60db5695d4e1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/rose_salt_crystal.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_crystal.json"
@@ -62,7 +62,7 @@
   ]
  },
  "epsom_salt": {
-  "hash": "8129376201a3",
+  "hash": "66785b64a2f8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/epsom_salt.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt.json"
@@ -74,7 +74,7 @@
   ]
  },
  "scallop_shell": {
-  "hash": "a9c65d2e0ade",
+  "hash": "936c1f88608e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/scallop_shell.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/scallop_shell.json"
@@ -86,7 +86,7 @@
   ]
  },
  "conch_shell": {
-  "hash": "5b8356808b87",
+  "hash": "0f184f229a24",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/conch_shell.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/conch_shell.json"
@@ -98,7 +98,7 @@
   ]
  },
  "pearl": {
-  "hash": "a5bb5e4acab4",
+  "hash": "b018c069f812",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/pearl.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pearl.json",
@@ -113,7 +113,7 @@
   ]
  },
  "black_pearl": {
-  "hash": "d67c0eef3f32",
+  "hash": "758d342ed076",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/black_pearl.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/black_pearl.json"
@@ -125,7 +125,7 @@
   ]
  },
  "earthworm": {
-  "hash": "f43a8a0dad22",
+  "hash": "d40c905d0860",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/earthworm.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/earthworm.json"
@@ -146,7 +146,7 @@
   ]
  },
  "grub": {
-  "hash": "70215859598a",
+  "hash": "cb95fa71aaf5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/grub.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/grub.json"
@@ -167,7 +167,7 @@
   ]
  },
  "leaf_mould": {
-  "hash": "396dc14f81e4",
+  "hash": "4fb4bb4b407e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/leaf_mould.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/leaf_mould.json",
@@ -180,7 +180,7 @@
   ]
  },
  "spent_catalyst": {
-  "hash": "65971652583a",
+  "hash": "b3d373d3eb20",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/spent_catalyst.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/spent_catalyst.json"
@@ -192,7 +192,7 @@
   ]
  },
  "titanium_screen_panel": {
-  "hash": "b0e3ef4e82ba",
+  "hash": "f4210e695035",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/titanium_screen_panel.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/titanium_screen_panel.json",
@@ -205,7 +205,7 @@
   ]
  },
  "titanium_eccentric": {
-  "hash": "6a470b6a3ced",
+  "hash": "a4ea34acc89d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/titanium_eccentric.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/titanium_eccentric.json",
@@ -218,7 +218,7 @@
   ]
  },
  "factory_time_upgrade": {
-  "hash": "e1e9ec8b3dd5",
+  "hash": "c32f06751bc9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/factory_time_upgrade.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/factory_time_upgrade.json",
@@ -236,7 +236,7 @@
   ]
  },
  "factory_efficiency_upgrade": {
-  "hash": "fa66b6f09230",
+  "hash": "af57d59a9b6b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/factory_efficiency_upgrade.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/factory_efficiency_upgrade.json",
@@ -254,7 +254,7 @@
   ]
  },
  "firewood": {
-  "hash": "67166081fb52",
+  "hash": "23f4c21baceb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/firewood.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/firewood.json"
@@ -271,7 +271,7 @@
   ]
  },
  "steel_strip": {
-  "hash": "00e73b95fcfe",
+  "hash": "2197de3c23b8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_strip.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/steel_strip.json"
@@ -288,7 +288,7 @@
   ]
  },
  "steel_curved_plate": {
-  "hash": "771b1bfb6322",
+  "hash": "1f2f5d2f98ef",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_curved_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/steel_curved_plate.json"
@@ -305,7 +305,7 @@
   ]
  },
  "galvanized_strip": {
-  "hash": "4c88647b1b5a",
+  "hash": "c85f710ddb47",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/galvanized_strip.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/galvanized_strip.json"
@@ -322,7 +322,7 @@
   ]
  },
  "galvanized_curved_plate": {
-  "hash": "8b06ead5005a",
+  "hash": "9cee105619e6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/galvanized_curved_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/galvanized_curved_plate.json"
@@ -339,7 +339,7 @@
   ]
  },
  "stainless_strip": {
-  "hash": "7aa0646e72e5",
+  "hash": "0dfec6e7bc52",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/stainless_strip.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/stainless_strip.json"
@@ -356,7 +356,7 @@
   ]
  },
  "stainless_curved_plate": {
-  "hash": "0b6f3414997f",
+  "hash": "3dd3ac97fcfe",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/stainless_curved_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/stainless_curved_plate.json"
@@ -373,7 +373,7 @@
   ]
  },
  "steel_channel": {
-  "hash": "34b8e0898fc6",
+  "hash": "69356cf8ad83",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_channel.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/steel_channel.json"
@@ -390,7 +390,7 @@
   ]
  },
  "galvanized_bracket": {
-  "hash": "cd5006dd1fe2",
+  "hash": "1935e10bb84e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/galvanized_bracket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/galvanized_bracket.json"
@@ -407,7 +407,7 @@
   ]
  },
  "stainless_trim": {
-  "hash": "9e63a233327a",
+  "hash": "bfa56c515ba9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/stainless_trim.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/stainless_trim.json"
@@ -424,7 +424,7 @@
   ]
  },
  "phosphated_steel_plate": {
-  "hash": "8ae4bae335fa",
+  "hash": "3a7c6c22bb6b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/phosphated_steel_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/phosphated_steel_plate.json"
@@ -441,7 +441,7 @@
   ]
  },
  "iron_scrap_bale": {
-  "hash": "46141a3d4cbc",
+  "hash": "4fafb1933a60",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/iron_scrap_bale.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/iron_scrap_bale.json"
@@ -462,7 +462,7 @@
   ]
  },
  "copper_scrap_bale": {
-  "hash": "f408b16b2bda",
+  "hash": "1ca1ec399bd0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/copper_scrap_bale.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_scrap_bale.json"
@@ -483,7 +483,7 @@
   ]
  },
  "gold_scrap_bale": {
-  "hash": "9ad427d20f31",
+  "hash": "24044786eb06",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/gold_scrap_bale.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gold_scrap_bale.json"
@@ -504,7 +504,7 @@
   ]
  },
  "brass_scrap_bale": {
-  "hash": "f7b3637c0987",
+  "hash": "e7d37e921363",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/brass_scrap_bale.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/brass_scrap_bale.json"
@@ -525,7 +525,7 @@
   ]
  },
  "cast_iron_scrap_bale": {
-  "hash": "5852ebf4bd48",
+  "hash": "8e16080561cf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/cast_iron_scrap_bale.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/cast_iron_scrap_bale.json"
@@ -546,7 +546,7 @@
   ]
  },
  "titanium_scrap_bale": {
-  "hash": "a80e25d01baf",
+  "hash": "e64275a571ff",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/titanium_scrap_bale.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/titanium_scrap_bale.json"
@@ -567,7 +567,7 @@
   ]
  },
  "ballistic_plate": {
-  "hash": "a057a013a962",
+  "hash": "dabe366eeaa3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ballistic_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ballistic_plate.json"
@@ -579,7 +579,7 @@
   ]
  },
  "blast_hinge": {
-  "hash": "7e090074404f",
+  "hash": "392d6b66d115",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/blast_hinge.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/blast_hinge.json"
@@ -591,7 +591,7 @@
   ]
  },
  "steel_rivets": {
-  "hash": "886897f2f69f",
+  "hash": "6f96c36ec364",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_rivets.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/steel_rivets.json"
@@ -608,7 +608,7 @@
   ]
  },
  "boiler_shell": {
-  "hash": "4e6afb91bb10",
+  "hash": "339afd944b02",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/boiler_shell.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/boiler_shell.json"
@@ -625,7 +625,7 @@
   ]
  },
  "steel_dished_end": {
-  "hash": "f4375578b6d1",
+  "hash": "eb4e573febdf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_dished_end.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/steel_dished_end.json"
@@ -642,7 +642,7 @@
   ]
  },
  "boiler_drum": {
-  "hash": "7cf43163846d",
+  "hash": "6e6789e36adc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/boiler_drum.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/boiler_drum.json"
@@ -659,7 +659,7 @@
   ]
  },
  "unbalanced_steel_rotor": {
-  "hash": "375b6d685c58",
+  "hash": "fc36e102d041",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unbalanced_steel_rotor.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/unbalanced_steel_rotor.json",
@@ -672,7 +672,7 @@
   ]
  },
  "unbalanced_titanium_rotor": {
-  "hash": "455073f59040",
+  "hash": "0bf726f6c181",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unbalanced_titanium_rotor.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/unbalanced_titanium_rotor.json",
@@ -685,7 +685,7 @@
   ]
  },
  "unbalanced_carbon_steel_rotor": {
-  "hash": "7fb3aa65ad9e",
+  "hash": "7fbcc4746dea",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unbalanced_carbon_steel_rotor.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/unbalanced_carbon_steel_rotor.json",
@@ -698,7 +698,7 @@
   ]
  },
  "balance_weight": {
-  "hash": "c0880e2221ef",
+  "hash": "53edcbe7f41b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/balance_weight.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/balance_weight.json",
@@ -711,7 +711,7 @@
   ]
  },
  "quartz_abrasive_wheel": {
-  "hash": "e135d7baa53b",
+  "hash": "a50a9df6b39c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/quartz_abrasive_wheel.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/quartz_abrasive_wheel.json"
@@ -723,7 +723,7 @@
   ]
  },
  "emerald_abrasive_wheel": {
-  "hash": "1cfefabaf054",
+  "hash": "f9c757a302cd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/emerald_abrasive_wheel.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/emerald_abrasive_wheel.json"
@@ -735,7 +735,7 @@
   ]
  },
  "diamond_abrasive_wheel": {
-  "hash": "9dfa0110541a",
+  "hash": "845407b09a00",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/diamond_abrasive_wheel.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/diamond_abrasive_wheel.json"
@@ -747,7 +747,7 @@
   ]
  },
  "ground_steel_plate": {
-  "hash": "12fc400decfb",
+  "hash": "c799eba83404",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ground_steel_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ground_steel_plate.json"
@@ -759,7 +759,7 @@
   ]
  },
  "ground_titanium_plate": {
-  "hash": "51742135dd03",
+  "hash": "7342cda02181",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ground_titanium_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ground_titanium_plate.json"
@@ -771,7 +771,7 @@
   ]
  },
  "ground_carbon_steel_plate": {
-  "hash": "acb1e9ab7110",
+  "hash": "24a23f9b8879",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ground_carbon_steel_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ground_carbon_steel_plate.json"
@@ -783,7 +783,7 @@
   ]
  },
  "gauge_block": {
-  "hash": "e9b74ccfc395",
+  "hash": "bf21a302a40b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/gauge_block.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gauge_block.json"
@@ -795,7 +795,7 @@
   ]
  },
  "precision_bearing": {
-  "hash": "047e33805f73",
+  "hash": "7f99ea1fee0a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/precision_bearing.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/precision_bearing.json"
@@ -807,7 +807,7 @@
   ]
  },
  "vibration_probe": {
-  "hash": "54264138e0a7",
+  "hash": "95ca44215da5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/vibration_probe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/vibration_probe.json"
@@ -819,7 +819,7 @@
   ]
  },
  "fish_feed": {
-  "hash": "86820493f97d",
+  "hash": "b10af4745088",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/fish_feed.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/fish_feed.json",
@@ -832,7 +832,7 @@
   ]
  },
  "cod_fry": {
-  "hash": "909c90632a1b",
+  "hash": "6205e1bce33a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/cod_fry.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/cod_fry.json"
@@ -844,7 +844,7 @@
   ]
  },
  "salmon_fry": {
-  "hash": "6f6ac84cc24e",
+  "hash": "4dbe53f2d658",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/salmon_fry.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/salmon_fry.json"
@@ -856,7 +856,7 @@
   ]
  },
  "precursor_fibre": {
-  "hash": "608414b445ff",
+  "hash": "1cb5bfd3152c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/precursor_fibre.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/precursor_fibre.json"
@@ -868,7 +868,7 @@
   ]
  },
  "carbon_tow": {
-  "hash": "dc334ed36255",
+  "hash": "76c662507b51",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_tow.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_tow.json"
@@ -880,7 +880,7 @@
   ]
  },
  "carbon_fibre": {
-  "hash": "79b711b38d80",
+  "hash": "835db9e55bc2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_fibre.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_fibre.json",
@@ -896,7 +896,7 @@
   ]
  },
  "carbon_cloth": {
-  "hash": "a75546338eab",
+  "hash": "e93453aab5a2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_cloth.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_cloth.json",
@@ -909,7 +909,7 @@
   ]
  },
  "carbon_prepreg": {
-  "hash": "537eae7ea696",
+  "hash": "a0454cda2a73",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_prepreg.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_prepreg.json",
@@ -922,7 +922,7 @@
   ]
  },
  "carbon_composite_sheet": {
-  "hash": "530a8e4cb224",
+  "hash": "93a4ce60ccf9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_composite_sheet.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/carbon_composite_sheet.json"
@@ -934,7 +934,7 @@
   ]
  },
  "wet_tank_winding": {
-  "hash": "691c8e58df3c",
+  "hash": "a7534bfea27d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/wet_tank_winding.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/wet_tank_winding.json"
@@ -946,7 +946,7 @@
   ]
  },
  "composite_tank_shell": {
-  "hash": "6d1552a31298",
+  "hash": "31d6f7eb774a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/composite_tank_shell.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/composite_tank_shell.json"
@@ -958,7 +958,7 @@
   ]
  },
  "wet_composite_tube": {
-  "hash": "3006959cb00e",
+  "hash": "f04054290de1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/wet_composite_tube.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/wet_composite_tube.json"
@@ -970,7 +970,7 @@
   ]
  },
  "composite_tube": {
-  "hash": "6b6b2b09e9a5",
+  "hash": "90c3f6b1aa0d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/composite_tube.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/composite_tube.json"
@@ -982,7 +982,7 @@
   ]
  },
  "composite_end_fitting": {
-  "hash": "d564c5f979d9",
+  "hash": "8f0b5bac4982",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/composite_end_fitting.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/composite_end_fitting.json",
@@ -995,7 +995,7 @@
   ]
  },
  "unfired_plate": {
-  "hash": "5c09f138dc70",
+  "hash": "22d6370faee0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unfired_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/unfired_plate.json",
@@ -1008,7 +1008,7 @@
   ]
  },
  "dread_key": {
-  "hash": "2d86dcee2b29",
+  "hash": "dad0a995be8c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/dread_key.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_key.json"
@@ -1020,7 +1020,7 @@
   ]
  },
  "guardian_skull": {
-  "hash": "1018472e8245",
+  "hash": "7b2b1578a1f6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/guardian_skull.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/guardian_skull.json"
@@ -1037,7 +1037,7 @@
   ]
  },
  "champion_sigil": {
-  "hash": "0b66dc959286",
+  "hash": "8ab5b1b79ae4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/champion_sigil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/champion_sigil.json"
@@ -1054,7 +1054,7 @@
   ]
  },
  "sanctum_idol": {
-  "hash": "88bb2e60eb8d",
+  "hash": "053e21de1ad9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sanctum_idol.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/sanctum_idol.json"
@@ -1071,7 +1071,7 @@
   ]
  },
  "war_chest_key": {
-  "hash": "3a43117cff38",
+  "hash": "b4d7e661cd5a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_chest_key.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/war_chest_key.json"
@@ -1083,7 +1083,7 @@
   ]
  },
  "dreadite_shard": {
-  "hash": "48f52807a55e",
+  "hash": "3ddcfb11e135",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/dreadite_shard.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_shard.json"
@@ -1095,7 +1095,7 @@
   ]
  },
  "warforged_plate": {
-  "hash": "fe774ff6c60b",
+  "hash": "2901a656b78b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warforged_plate.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warforged_plate.json"
@@ -1107,7 +1107,7 @@
   ]
  },
  "intel_flight_log": {
-  "hash": "352b09723426",
+  "hash": "12384898fec4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_flight_log.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/intel_flight_log.json"
@@ -1119,7 +1119,7 @@
   ]
  },
  "intel_manifest": {
-  "hash": "1851551d1db0",
+  "hash": "2dcf4add3805",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_manifest.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/intel_manifest.json"
@@ -1131,7 +1131,7 @@
   ]
  },
  "intel_firing_orders": {
-  "hash": "e2a97e36bc34",
+  "hash": "7d99ba735acd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_firing_orders.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/intel_firing_orders.json"
@@ -1143,7 +1143,7 @@
   ]
  },
  "intel_timetable": {
-  "hash": "e6b6e2351d7f",
+  "hash": "21ad888f5edb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_timetable.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/intel_timetable.json"
@@ -1155,7 +1155,7 @@
   ]
  },
  "intel_dispatch": {
-  "hash": "af1dc1f6ac84",
+  "hash": "112b48216502",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/intel_dispatch.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/intel_dispatch.json"
@@ -1167,7 +1167,7 @@
   ]
  },
  "war_dossier": {
-  "hash": "32b7515ac6ac",
+  "hash": "94ce9c995470",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_dossier.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/war_dossier.json",
@@ -1204,7 +1204,7 @@
   ]
  },
  "overseer_key_fragment": {
-  "hash": "b040390c04e0",
+  "hash": "01567439eaeb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_key_fragment.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/overseer_key_fragment.json"
@@ -1216,7 +1216,7 @@
   ]
  },
  "overseer_key": {
-  "hash": "0f2b3ee48b83",
+  "hash": "5b7cc8fa8824",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_key.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/overseer_key.json",
@@ -1229,7 +1229,7 @@
   ]
  },
  "overseer_core": {
-  "hash": "fe240a481449",
+  "hash": "1a945008834d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/overseer_core.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/overseer_core.json"
@@ -1241,7 +1241,7 @@
   ]
  },
  "gloom_pulp": {
-  "hash": "9ac565a50b11",
+  "hash": "8aedee1aeeb1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/gloom_pulp.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gloom_pulp.json",
@@ -1254,7 +1254,7 @@
   ]
  },
  "omen_focus": {
-  "hash": "61b001c68cac",
+  "hash": "3ab614a4f7f6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/omen_focus.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/omen_focus.json",
@@ -1267,7 +1267,7 @@
   ]
  },
  "tempered_omen_focus": {
-  "hash": "f64015df685b",
+  "hash": "f98caab12136",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/tempered_omen_focus.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/tempered_omen_focus.json",
@@ -1280,7 +1280,7 @@
   ]
  },
  "omen_essence": {
-  "hash": "d991aebf829f",
+  "hash": "90772c371531",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/omen_essence.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/omen_essence.json"

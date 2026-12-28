@@ -1,6 +1,6 @@
 {
  "chain_pump": {
-  "hash": "a6d84f865310",
+  "hash": "5366ccf3f318",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_chain_pump_0.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_chain_pump_1.png",
@@ -39,7 +39,7 @@
   ]
  },
  "intensifier_pump": {
-  "hash": "0d9c4a7c9252",
+  "hash": "7b50f0d45d56",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_intensifier_pump_0.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_intensifier_pump_1.png",

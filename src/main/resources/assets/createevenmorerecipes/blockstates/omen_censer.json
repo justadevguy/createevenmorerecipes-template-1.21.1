@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/omen_censer/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/omen_censer/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/omen_censer/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/omen_censer/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createevenmorerecipes:block/omen_censer/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createevenmorerecipes:block/omen_censer/block",
+      "x": 90
+    }
+  }
+}

@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -141,6 +142,24 @@ public enum SensorReading {
         @Override
         int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
             return level.getBlockEntity(at) instanceof SifterBlockEntity sifter ? Math.min(15, sifter.nuggetsPerMinute()) : 0;
+        }
+    },
+    /** The strongest Bad, Raid or Trial Omen of a player in range: 3 a level. */
+    OMEN {
+        @Override
+        int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
+            int strongest = 0;
+            for (Player player : OmenReadout.players(level, self, range))
+                strongest = Math.max(strongest, OmenReadout.level(player));
+            return Math.min(15, strongest * 3);
+        }
+    },
+    /** While a raid runs here: 1 before the first wave, then 2 a wave. */
+    RAID {
+        @Override
+        int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
+            Raid raid = OmenReadout.raid(level, self);
+            return raid == null ? 0 : Math.min(15, 1 + raid.getGroupsSpawned() * 2);
         }
     },
     VIBRATION {

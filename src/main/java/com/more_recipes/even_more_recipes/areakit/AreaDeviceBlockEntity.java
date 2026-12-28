@@ -25,7 +25,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -151,6 +154,8 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity implements Fittabl
                 targets.add(entity);
         if (spec.trigger == AreaDeviceSpec.Trigger.NEAR && targets.isEmpty())
             return false;
+        if (spec.omenSeconds > 0 && !giveOmen(targets))
+            return false;
         for (LivingEntity entity : targets)
             spec.actions.forEach(action -> action.entity(server, null, entity, from));
         if (spec.clouds)
@@ -163,6 +168,29 @@ public class AreaDeviceBlockEntity extends KineticBlockEntity implements Fittabl
                     spec.actions.forEach(action -> action.block(server, null, pos));
         show(server, from, to, width);
         return true;
+    }
+
+    private static final List<String> OMEN_EXTRACTS = List.of("omen_extract", "dark_omen_extract", "deep_omen_extract",
+        "grim_omen_extract", "dire_omen_extract");
+
+    /**
+     * Gives Bad Omen to each player who lacks it, has a weaker one or one half used up. Players whose omen already turned into a
+     * raid or trial omen are left alone. False when nobody got it.
+     */
+    private boolean giveOmen(List<LivingEntity> targets) {
+        int level = Math.max(0, OMEN_EXTRACTS.indexOf(BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()).getPath()));
+        int ticks = spec.omenSeconds * 20;
+        boolean given = false;
+        for (LivingEntity entity : targets) {
+            if (!(entity instanceof Player player) || player.hasEffect(MobEffects.RAID_OMEN) || player.hasEffect(MobEffects.TRIAL_OMEN))
+                continue;
+            MobEffectInstance held = player.getEffect(MobEffects.BAD_OMEN);
+            if (held == null || held.getAmplifier() < level || held.getAmplifier() == level && held.getDuration() < ticks / 2) {
+                player.addEffect(new MobEffectInstance(MobEffects.BAD_OMEN, ticks, level));
+                given = true;
+            }
+        }
+        return given;
     }
 
     /** Whether some part of the entity is within {@code width} of the line. */

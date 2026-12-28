@@ -7,7 +7,8 @@ An entry is a dict:
   area      ("beam", 6, 1)     from its front, 6 blocks far, 1 block to each side; a solid block stops it
             ("around", 4)      everything within 4 blocks, through walls
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds  ("push", 1.0)  ("pull", 0.5)  ("effect", "minecraft:slowness", 5, 1)
-            seconds and level  "douse" puts out burning entities and fires  "clear" removes lingering clouds (gas, smoke, potions)
+            seconds and level  ("omen", 600) Bad Omen for that many seconds to players,
+            of the level of the omen extract in "fluid" (nothing is used with nobody to give it to)  "douse" puts out burning entities and fires  "clear" removes lingering clouds (gas, smoke, potions)
             World changes: "snow" lays snow layers  "freeze" still water to ice  "thaw" melts snow and ice  "warm" unfreezes entities
             ("convert", "minecraft:cobblestone" or "#ns:tag", "minecraft:gravel", 0.25)  (never give it ore: rules.md "No infinite metal")
   look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel
@@ -65,4 +66,10 @@ DEVICES = [
     {"id": "ruin_updraft", "area": ("beam", 14, 1), "does": [("effect", "minecraft:levitation", 1, 4), ("effect", "minecraft:slow_falling", 8, 1)],
      "when": "near", "spares": "mobs", "every": 5, "particle": "minecraft:small_gust", "look": ("steel", (150, 200, 210)),
      "ruin": True, "ponder": False, "info": "An old wind fan that lifts whoever steps over it, and lets them down softly."},
+    # Bad Omen chat 2
+    {"id": "omen_censer", "area": ("around", 6), "does": [("omen", 600)], "when": "signal", "every": 40, "look": ("bronze", (132, 82, 172)),
+     "fluid": ("#createevenmorerecipes:omen_extracts", 2000, 100), "particle": "minecraft:witch", "compressed": True,
+     "info": "Burns omen extract to mark everyone near with Bad Omen, ready for a raid or an ominous trial.",
+     "craft": (["PLP", "PMP", "PFP"], {"P": "#c:plates/brass", "L": "minecraft:lantern", "M": "create:precision_mechanism",
+                                       "F": "create:fluid_pipe"})},
 ]

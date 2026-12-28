@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BHB",
+    "BOB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "H": {
+      "item": "minecraft:honey_block"
+    },
+    "O": {
+      "item": "createevenmorerecipes:omen_extract_bucket"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:lingering_omen_tonic"
+  }
+}
