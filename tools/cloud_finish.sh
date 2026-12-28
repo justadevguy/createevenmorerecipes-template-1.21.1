@@ -17,7 +17,7 @@
 # The version: nobody bumps mod_version by hand. When it is not above main's, this script commits main's patch number + 1 just before
 # the push (tools/tree_stamp.py ignores that value, so the check stamp stays good) and appends "(v<version>)" to the PR title.
 # For a new minor or major version commit the higher number yourself: it is kept.
-# CI takes about 2 minutes, 4-5 when code or tools changed, and each session ahead in the line about 5-8: run this in the background
+# CI takes about 2 minutes, 3-4 when code or tools changed, and each session ahead in the line about 5-8: run this in the background
 # with a timeout of 2 hours (it gives up on one CI run after 20 minutes).
 #
 # The cloud counterpart of tools/finish_merge.sh (same guards; the PR is merged on GitHub without asking the user).
