@@ -29147,6 +29147,8 @@
   "advancements.createevenmorerecipes.trial_rooms.overseer.description": "Defeat the Overseer",
   "advancements.createevenmorerecipes.trial_rooms.gale_hammer.title": "Hammer of the Gale",
   "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description": "Forge a Gale Hammer",
+  "createevenmorerecipes.command.locate.success": "#%s closest %s is at %s (%s blocks away)",
+  "createevenmorerecipes.command.locate.too_few": "Only found %s of %s in search range",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",
