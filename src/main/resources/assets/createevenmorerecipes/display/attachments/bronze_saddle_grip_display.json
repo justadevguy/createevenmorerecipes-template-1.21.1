@@ -1,0 +1,9 @@
+{
+  "slot": "createevenmorerecipes:attachment/slot/bronze_saddle_grip",
+  "model": "tacz:attachment/grip_se_5",
+  "texture": "createevenmorerecipes:attachment/uv/bronze_saddle_grip",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

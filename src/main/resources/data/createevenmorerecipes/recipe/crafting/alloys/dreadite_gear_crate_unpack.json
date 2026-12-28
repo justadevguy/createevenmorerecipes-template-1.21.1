@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dreadite_gear_crate"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:dreadite_gear",
+    "count": 9
+  }
+}

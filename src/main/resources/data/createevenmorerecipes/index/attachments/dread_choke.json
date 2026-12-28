@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.dread_choke.name",
+  "display": "createevenmorerecipes:dread_choke_display",
+  "data": "createevenmorerecipes:dread_choke_data",
+  "tooltip": "createevenmorerecipes.attachment.dread_choke.desc",
+  "type": "muzzle",
+  "sort": 202
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.steel_quiet_tube.name",
+  "display": "createevenmorerecipes:steel_quiet_tube_display",
+  "data": "createevenmorerecipes:steel_quiet_tube_data",
+  "tooltip": "createevenmorerecipes.attachment.steel_quiet_tube.desc",
+  "type": "muzzle",
+  "sort": 152
+}

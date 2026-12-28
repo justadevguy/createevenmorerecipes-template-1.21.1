@@ -250,5 +250,72 @@
    "item.createevenmorerecipes.carbon_composite_boots.tooltip.behaviour1",
    "createevenmorerecipes.info.item.carbon_composite_boots"
   ]
+ },
+ "dreadite": {
+  "hash": "a99d0bb07ee1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/dreadite_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/dreadite_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/dreadite_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/dreadite_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/dreadite_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/dreadite_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/dreadite_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/dreadite_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:dreadite_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:dreadite_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:dreadite_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:dreadite_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.dreadite_helmet",
+   "item.createevenmorerecipes.dreadite_helmet.tooltip.summary",
+   "item.createevenmorerecipes.dreadite_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.dreadite_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.dreadite_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.dreadite_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dreadite_helmet",
+   "item.createevenmorerecipes.dreadite_chestplate",
+   "item.createevenmorerecipes.dreadite_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.dreadite_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.dreadite_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.dreadite_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.dreadite_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dreadite_chestplate",
+   "item.createevenmorerecipes.dreadite_leggings",
+   "item.createevenmorerecipes.dreadite_leggings.tooltip.summary",
+   "item.createevenmorerecipes.dreadite_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.dreadite_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.dreadite_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.dreadite_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dreadite_leggings",
+   "item.createevenmorerecipes.dreadite_boots",
+   "item.createevenmorerecipes.dreadite_boots.tooltip.summary",
+   "item.createevenmorerecipes.dreadite_boots.tooltip.condition1",
+   "item.createevenmorerecipes.dreadite_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.dreadite_boots.tooltip.condition2",
+   "item.createevenmorerecipes.dreadite_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dreadite_boots"
+  ]
  }
 }

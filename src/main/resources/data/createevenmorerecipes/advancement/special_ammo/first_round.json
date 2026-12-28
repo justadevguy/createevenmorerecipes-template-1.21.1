@@ -1,0 +1,2696 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:rifle_cartridge_pack"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.special_ammo.first_round.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.special_ammo.first_round.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:tacz_arsenal/root",
+  "criteria": {
+    "hollow_point_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hollow_point_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hollow_point_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "armor_piercing_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:armor_piercing_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "incendiary_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:incendiary_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "dragons_breath_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:dragons_breath_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cryo_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:cryo_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "shock_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:shock_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tracer_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:tracer_rivet\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rubber_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:rubber_rivet\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hollow_point_9mm",
+      "hollow_point_45acp",
+      "hollow_point_46x30",
+      "hollow_point_57x28",
+      "hollow_point_357mag",
+      "hollow_point_50ae",
+      "hollow_point_500mag",
+      "hollow_point_22wmr",
+      "hollow_point_762x25",
+      "hollow_point_545x39",
+      "hollow_point_556x45",
+      "hollow_point_58x42",
+      "hollow_point_300blk",
+      "hollow_point_762x39",
+      "hollow_point_68x51fury",
+      "hollow_point_308",
+      "hollow_point_30_06",
+      "hollow_point_762x54",
+      "hollow_point_792x57",
+      "hollow_point_45_70",
+      "hollow_point_338",
+      "hollow_point_50bmg",
+      "hollow_point_12g",
+      "hollow_point_rivet",
+      "armor_piercing_9mm",
+      "armor_piercing_45acp",
+      "armor_piercing_46x30",
+      "armor_piercing_57x28",
+      "armor_piercing_357mag",
+      "armor_piercing_50ae",
+      "armor_piercing_500mag",
+      "armor_piercing_22wmr",
+      "armor_piercing_762x25",
+      "armor_piercing_545x39",
+      "armor_piercing_58x42",
+      "armor_piercing_300blk",
+      "armor_piercing_762x39",
+      "armor_piercing_68x51fury",
+      "armor_piercing_308",
+      "armor_piercing_30_06",
+      "armor_piercing_762x54",
+      "armor_piercing_792x57",
+      "armor_piercing_45_70",
+      "armor_piercing_338",
+      "armor_piercing_50bmg",
+      "armor_piercing_12g",
+      "armor_piercing_rivet",
+      "incendiary_9mm",
+      "incendiary_45acp",
+      "incendiary_46x30",
+      "incendiary_57x28",
+      "incendiary_357mag",
+      "incendiary_50ae",
+      "incendiary_500mag",
+      "incendiary_22wmr",
+      "incendiary_762x25",
+      "incendiary_545x39",
+      "incendiary_556x45",
+      "incendiary_58x42",
+      "incendiary_300blk",
+      "incendiary_762x39",
+      "incendiary_68x51fury",
+      "incendiary_308",
+      "incendiary_30_06",
+      "incendiary_762x54",
+      "incendiary_792x57",
+      "incendiary_45_70",
+      "incendiary_338",
+      "incendiary_50bmg",
+      "incendiary_rivet",
+      "dragons_breath_12g",
+      "cryo_9mm",
+      "cryo_45acp",
+      "cryo_46x30",
+      "cryo_57x28",
+      "cryo_357mag",
+      "cryo_50ae",
+      "cryo_500mag",
+      "cryo_22wmr",
+      "cryo_762x25",
+      "cryo_545x39",
+      "cryo_556x45",
+      "cryo_58x42",
+      "cryo_300blk",
+      "cryo_762x39",
+      "cryo_68x51fury",
+      "cryo_308",
+      "cryo_30_06",
+      "cryo_762x54",
+      "cryo_792x57",
+      "cryo_45_70",
+      "cryo_338",
+      "cryo_50bmg",
+      "cryo_12g",
+      "cryo_rivet",
+      "shock_9mm",
+      "shock_45acp",
+      "shock_46x30",
+      "shock_57x28",
+      "shock_357mag",
+      "shock_50ae",
+      "shock_500mag",
+      "shock_22wmr",
+      "shock_762x25",
+      "shock_545x39",
+      "shock_556x45",
+      "shock_58x42",
+      "shock_300blk",
+      "shock_762x39",
+      "shock_68x51fury",
+      "shock_308",
+      "shock_30_06",
+      "shock_762x54",
+      "shock_792x57",
+      "shock_45_70",
+      "shock_338",
+      "shock_50bmg",
+      "shock_12g",
+      "shock_rivet",
+      "tracer_9mm",
+      "tracer_45acp",
+      "tracer_46x30",
+      "tracer_57x28",
+      "tracer_357mag",
+      "tracer_50ae",
+      "tracer_500mag",
+      "tracer_22wmr",
+      "tracer_762x25",
+      "tracer_545x39",
+      "tracer_556x45",
+      "tracer_58x42",
+      "tracer_300blk",
+      "tracer_762x39",
+      "tracer_68x51fury",
+      "tracer_308",
+      "tracer_30_06",
+      "tracer_762x54",
+      "tracer_792x57",
+      "tracer_45_70",
+      "tracer_338",
+      "tracer_50bmg",
+      "tracer_12g",
+      "tracer_rivet",
+      "rubber_9mm",
+      "rubber_45acp",
+      "rubber_46x30",
+      "rubber_57x28",
+      "rubber_357mag",
+      "rubber_50ae",
+      "rubber_500mag",
+      "rubber_22wmr",
+      "rubber_762x25",
+      "rubber_545x39",
+      "rubber_556x45",
+      "rubber_58x42",
+      "rubber_300blk",
+      "rubber_762x39",
+      "rubber_68x51fury",
+      "rubber_308",
+      "rubber_30_06",
+      "rubber_762x54",
+      "rubber_792x57",
+      "rubber_45_70",
+      "rubber_338",
+      "rubber_50bmg",
+      "rubber_12g",
+      "rubber_rivet"
+    ]
+  ]
+}

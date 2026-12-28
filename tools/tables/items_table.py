@@ -167,4 +167,6 @@ ITEMS = [
     ("sanctum_idol", "minecraft:item/totem_of_undying@#9040d0", [], {"tip": "A rare trophy from the _Dread Vault_.", "tags": ["createevenmorerecipes:dread_trophies"]}),
     # War Ruins: the key of the War Chest vaults
     ("war_chest_key", "minecraft:item/trial_key@#b9803c", [], {"name": "War Chest Key", "tip": "Opens a _War Chest_ in a ruin."}),
+    # Dread trials chat 3: from the Dread vault and Guardian only; four make a Dreadite Ingot
+    ("dreadite_shard", ("crystal", (132, 72, 196), (232, 190, 255)), [], {"tip": "Found in _Dread Vaults_. Four make a _Dreadite Ingot_."}),
 ]

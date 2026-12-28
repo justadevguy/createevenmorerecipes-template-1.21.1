@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.armor_piercing_12g.name",
+  "display": "createevenmorerecipes:armor_piercing_12g_display",
+  "stack_size": 36,
+  "tooltip": "createevenmorerecipes.ammo.round.armor_piercing.desc",
+  "sort": 262
+}

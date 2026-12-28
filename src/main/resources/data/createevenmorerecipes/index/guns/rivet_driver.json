@@ -1,0 +1,9 @@
+{
+  "name": "createevenmorerecipes.gun.rivet_driver.name",
+  "display": "createevenmorerecipes:rivet_driver_display",
+  "data": "createevenmorerecipes:rivet_driver_data",
+  "tooltip": "createevenmorerecipes.gun.rivet_driver.desc",
+  "type": "smg",
+  "item_type": "modern_kinetic",
+  "sort": 313
+}

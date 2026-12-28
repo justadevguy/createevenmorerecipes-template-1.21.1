@@ -195,6 +195,13 @@
     "createevenmorerecipes:silal_spring",
     "createevenmorerecipes:silal_wire",
     "createevenmorerecipes:silal_bushing",
-    "createevenmorerecipes:silal_offcuts"
+    "createevenmorerecipes:silal_offcuts",
+    "createevenmorerecipes:dreadite_bolts",
+    "createevenmorerecipes:dreadite_bushing",
+    "createevenmorerecipes:dreadite_gear",
+    "createevenmorerecipes:dreadite_offcuts",
+    "createevenmorerecipes:dreadite_rod",
+    "createevenmorerecipes:dreadite_spring",
+    "createevenmorerecipes:dreadite_wire"
   ]
 }

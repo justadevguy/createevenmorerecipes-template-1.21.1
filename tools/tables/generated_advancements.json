@@ -340,6 +340,28 @@
    "advancements.createevenmorerecipes.dread.guardian.description"
   ]
  },
+ "dread_dreadite": {
+  "hash": "4ff603b19e22",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dreadite.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dreadite.title",
+   "advancements.createevenmorerecipes.dread.dreadite.description"
+  ]
+ },
+ "dread_ward": {
+  "hash": "b8074e16f6ab",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/ward.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.ward.title",
+   "advancements.createevenmorerecipes.dread.ward.description"
+  ]
+ },
  "dread_trophies": {
   "hash": "e145a56cb769",
   "files": [

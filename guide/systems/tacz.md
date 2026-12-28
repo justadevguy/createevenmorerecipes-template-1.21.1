@@ -107,4 +107,25 @@ Bandolier, six tiered boxes and the Ammo Crate. Boxes are lines of `tools/tables
 - Fast reload: `TaczReloadSpeedMixin` scales `ModernKineticGunScriptAPI.getReloadTime` by 5/4 (server side; the client's animation keeps its length).
 - Upgrades use the `ammo_box_upgrade` recipe type (`AmmoBoxUpgradeRecipe`), which keeps the old box's ammo.
 - Ammo Crate: a `storage_table.py` entry with the `code` option (own block and block entity classes). Once a second each adjacent Deployer takes up to a stack; a click with any TaCZ box fills it.
-- **For special ammo (chat 2):** `isAmmoBoxOfGun` selects only the gun data's one ammo id; loading other rounds of the same caliber must extend it.
+- `isAmmoBoxOfGun` picks among the box's kinds that fit the gun (see Special ammo): the picked one, then the loaded one, then the first.
+
+## Special ammo (`tacz/specialammo/`)
+
+Eight round types for every caliber (`tools/tables/special_ammo_table.py`, `gen_special_ammo.py`, ids `<type>_<caliber>`): hollow point, armor piercing, incendiary, Dragon's Breath (12g), cryo, shock, tracer, rubber. A new type or caliber is one line; the generator writes index, display (icon tint, tracer colour), Gun Smith Table recipe (standard materials + `extra`), lang, advancements and `GeneratedRounds`.
+
+- **Rule** (`SpecialAmmo.fits`): a gun takes every round of the caliber its data names; while rounds are in it, only that kind. `LEGACY` maps the older one-gun rounds (`subsonic_9mm`, `incendiary_12g`, `ap_556x45`) to their caliber; a gun made for one of them takes no plain rounds, only special ones.
+- **Saved on the gun** (custom data): `CemrAmmo` (loaded, absent = the gun's own) and `CemrAmmoPick` (switch key).
+- **Switch key** (default N, `SwitchAmmo`): steps through the kinds carried (all of the caliber in creative), unloads the magazine; the player reloads.
+- **Mixins**: `TaczAmmoItemFitMixin`, `TaczAmmoBoxFitMixin` (which rounds fit), `TaczAmmoExtractMixin` (one kind per reload; dropped magazines, targets the lambda `lambda$dropAllAmmo$4`, recheck on a TaCZ update), `TaczUnloadMixin` (unload returns the loaded kind), `TaczSpecialBulletMixin` (bullet id, armour ignore, pierce, fire, trail, knockback).
+- **On hit** (`RoundEffects`, TaCZ's `EntityHurtByGunEvent.Pre`): damage multiplier, effects, freeze, shock arc (skips players, allies, pets).
+- TaCZ's `ignite_entity_time` is in ticks; the bullet mixin sets ticks itself (`burn` seconds x 20).
+- JEI: `SpecialAmmoInfo`, one info page per type. Advancements `special_ammo/{first_round,every_round}` match `tacz:ammo` by `AmmoId` custom data.
+
+## Guns table (`tools/tables/guns_table.py`, `gen_guns.py`, `tacz/guns/`)
+
+One entry per gun, own ammo or attachment; the generator writes index, data, display, recoloured textures, allowed attachments, Gun Smith Table recipe (tier materials of `gen_frontline.gun_materials` + `extra`), lang, advancements (`new_guns/`) and `GeneratedGuns` (JEI lists, on-hit effects). Run it before `gen_special_ammo.py`.
+
+- On hit: `freeze`, `arc`, `effects` on a gun line become a `GeneratedRounds.Round` that `RoundEffects` applies on top of the loaded round's.
+- `charge` is TaCZ's own `charging` gun data (`auto`: full charge fires, releasing cancels). No Java.
+- Own calibers (`rivet`) are listed in `special_ammo_table.OWN_CALIBERS` to get the special rounds; `GeneratedRounds.OWN` keeps their namespace.
+

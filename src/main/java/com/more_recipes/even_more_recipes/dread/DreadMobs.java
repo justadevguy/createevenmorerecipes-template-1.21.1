@@ -102,17 +102,42 @@ public final class DreadMobs {
             data.putInt(SHIELD, champion ? SHIELD_HITS * 2 : SHIELD_HITS);
         mob.setHealth(mob.getMaxHealth());
 
+        if (champion) {
+            data.putBoolean(CHAMPION, true);
+            boost(mob, Attributes.SCALE, "scale", 0.25);
+        }
+        rename(mob);
+    }
+
+    /** Takes one random modifier off a Dread mob (the Dread Ward). False if it has none. */
+    static boolean ward(Mob mob) {
+        List<DreadModifier> on = new ArrayList<>();
+        for (DreadModifier modifier : DreadModifier.values())
+            if (has(mob, modifier))
+                on.add(modifier);
+        if (on.isEmpty())
+            return false;
+        DreadModifier gone = on.get(mob.getRandom().nextInt(on.size()));
+        CompoundTag data = mob.getPersistentData();
+        data.putInt(MODS, data.getInt(MODS) & ~gone.bit());
+        if (gone == DreadModifier.SHIELDED)
+            data.putInt(SHIELD, 0);
+        AttributeInstance speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (gone == DreadModifier.SWIFT && speed != null)
+            speed.removeModifier(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "dread_speed"));
+        rename(mob);
+        return true;
+    }
+
+    private static void rename(Mob mob) {
         MutableComponent name = Component.empty();
         for (DreadModifier modifier : DreadModifier.values())
             if (has(mob, modifier))
                 name.append(modifier.label()).append(" ");
-        if (champion) {
-            data.putBoolean(CHAMPION, true);
-            boost(mob, Attributes.SCALE, "scale", 0.25);
+        if (mob.getPersistentData().getBoolean(CHAMPION))
             name.append(Component.translatable("createevenmorerecipes.dread.champion", mob.getType().getDescription()));
-        } else {
+        else
             name.append(mob.getType().getDescription());
-        }
         mob.setCustomName(name.withStyle(ChatFormatting.DARK_PURPLE));
     }
 

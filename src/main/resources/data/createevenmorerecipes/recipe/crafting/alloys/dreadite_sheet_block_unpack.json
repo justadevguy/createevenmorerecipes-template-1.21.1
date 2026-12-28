@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/storage_blocks/dreadite"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:dreadite_ingot",
+    "count": 9
+  }
+}

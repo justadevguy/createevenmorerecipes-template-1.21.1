@@ -1,0 +1,274 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hardened_heavy_receiver"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.new_guns.collector.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.new_guns.collector.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:new_guns/root",
+  "criteria": {
+    "bronze_marshal_pistol": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:bronze_marshal_pistol\"}"
+            }
+          }
+        ]
+      }
+    },
+    "bronze_militia_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:bronze_militia_rifle\"}"
+            }
+          }
+        ]
+      }
+    },
+    "steel_stubby_bullpup": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:steel_stubby_bullpup\"}"
+            }
+          }
+        ]
+      }
+    },
+    "steel_line_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:steel_line_rifle\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tool_steel_raider_carbine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:tool_steel_raider_carbine\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tool_steel_longshot_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:tool_steel_longshot_rifle\"}"
+            }
+          }
+        ]
+      }
+    },
+    "cast_iron_support_gun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:cast_iron_support_gun\"}"
+            }
+          }
+        ]
+      }
+    },
+    "titanium_vanguard_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:titanium_vanguard_rifle\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hardened_bear_revolver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:hardened_bear_revolver\"}"
+            }
+          }
+        ]
+      }
+    },
+    "blazesteel_timeless_pistol": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:blazesteel_timeless_pistol\"}"
+            }
+          }
+        ]
+      }
+    },
+    "capacitor_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:capacitor_rifle\"}"
+            }
+          }
+        ]
+      }
+    },
+    "frost_needler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:frost_needler\"}"
+            }
+          }
+        ]
+      }
+    },
+    "arc_caster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:arc_caster\"}"
+            }
+          }
+        ]
+      }
+    },
+    "rivet_driver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:rivet_driver\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_marshal_pistol"
+    ],
+    [
+      "bronze_militia_rifle"
+    ],
+    [
+      "steel_stubby_bullpup"
+    ],
+    [
+      "steel_line_rifle"
+    ],
+    [
+      "tool_steel_raider_carbine"
+    ],
+    [
+      "tool_steel_longshot_rifle"
+    ],
+    [
+      "cast_iron_support_gun"
+    ],
+    [
+      "titanium_vanguard_rifle"
+    ],
+    [
+      "hardened_bear_revolver"
+    ],
+    [
+      "blazesteel_timeless_pistol"
+    ],
+    [
+      "capacitor_rifle"
+    ],
+    [
+      "frost_needler"
+    ],
+    [
+      "arc_caster"
+    ],
+    [
+      "rivet_driver"
+    ]
+  ]
+}

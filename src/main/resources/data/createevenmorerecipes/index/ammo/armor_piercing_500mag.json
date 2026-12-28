@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.armor_piercing_500mag.name",
+  "display": "createevenmorerecipes:armor_piercing_500mag_display",
+  "stack_size": 42,
+  "tooltip": "createevenmorerecipes.ammo.round.armor_piercing.desc",
+  "sort": 246
+}

@@ -354,6 +354,7 @@ public final class GeneratedMachineScenes {
         "bottle_of_dread",
         "dread_vault",
         "dread_chart",
+        "ammo_crate",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -375,7 +376,6 @@ public final class GeneratedMachineScenes {
         "parts_bin",
         "sheet_locker",
         "dread_plinth",
-        "ammo_crate",
         "low_tank_alarm",
         "full_tank_alarm",
         "yield_monitor",
@@ -672,6 +672,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("dread_vault", GeneratedMachineScenes::dreadVault, tag);
         helper.forComponents(id("dread_chart"))
             .addStoryBoard("dread_sanctum", GeneratedMachineScenes::dreadSanctum, tag);
+        helper.forComponents(id("ammo_crate"))
+            .addStoryBoard("ammo_crate_feeding", GeneratedMachineScenes::ammoCrateFeeding, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -712,8 +714,6 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("sheet_locker", GeneratedMachineScenes::sheetLocker, tag);
         helper.forComponents(id("dread_plinth"))
             .addStoryBoard("dread_plinth", GeneratedMachineScenes::dreadPlinth, tag);
-        helper.forComponents(id("ammo_crate"))
-            .addStoryBoard("ammo_crate", GeneratedMachineScenes::ammoCrate, tag);
         helper.forComponents(id("low_tank_alarm"))
             .addStoryBoard("low_tank_alarm", GeneratedMachineScenes::lowTankAlarm, AllCreatePonderTags.REDSTONE, tag);
         helper.forComponents(id("full_tank_alarm"))
@@ -8463,6 +8463,40 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void ammoCrateFeeding(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("ammo_crate_feeding", "Feeding Deployers and filling boxes");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Ammo Crate stores rounds. Put them in by hand, hopper or funnel.");
+        scene.idle(84);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Each second it pushes rounds into a Deployer that touches it.");
+        scene.idle(78);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Right click with an Ammo Box to fill the box from the crate.");
+        scene.idle(78);
+        scene.markAsFinished();
+    }
+
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -9148,39 +9182,6 @@ public final class GeneratedMachineScenes {
             .placeNearTarget()
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("It holds 1 slots of up to 1 items.");
-        scene.idle(70);
-        scene.overlay().showText(80)
-            .attachKeyFrame()
-            .placeNearTarget()
-            .colored(PonderPalette.GREEN)
-            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
-            .text("Funnels, belts and arms work with it, and a comparator reads how full it is.");
-        scene.idle(90);
-        scene.markAsFinished();
-    }
-
-    public static void ammoCrate(SceneBuilder builder, SceneBuildingUtil util) {
-        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("ammo_crate", "Storing with the Ammo Crate");
-        scene.configureBasePlate(0, 0, 5);
-        scene.world().showSection(util.select().layer(0), Direction.UP);
-        scene.idle(10);
-        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
-        scene.idle(10);
-        scene.idle(10);
-        scene.overlay().showText(84)
-            .attachKeyFrame()
-            .placeNearTarget()
-            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
-            .text("Holds TaCZ ammo, feeds Deployers next to it and fills an Ammo Box clicked on it.");
-        scene.idle(94);
-        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("tacz:ammo", 1));
-        scene.idle(50);
-        scene.overlay().showText(60)
-            .attachKeyFrame()
-            .placeNearTarget()
-            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
-            .text("Click it to open it: it holds 27 stacks.");
         scene.idle(70);
         scene.overlay().showText(80)
             .attachKeyFrame()

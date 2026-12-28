@@ -11,5 +11,7 @@
   "tacz:scope_reap_ir",
   "createevenmorerecipes:steel_acog_scope",
   "createevenmorerecipes:tool_steel_dmr_scope",
-  "createevenmorerecipes:titanium_long_range_scope"
+  "createevenmorerecipes:titanium_long_range_scope",
+  "createevenmorerecipes:dread_scope",
+  "createevenmorerecipes:titanium_holo_sight"
 ]

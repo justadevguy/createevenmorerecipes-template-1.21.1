@@ -89,6 +89,7 @@ public final class GeneratedItems {
         add("champion_sigil", new Item.Properties());
         add("sanctum_idol", new Item.Properties());
         add("war_chest_key", new Item.Properties());
+        add("dreadite_shard", new Item.Properties());
     }
 
     private GeneratedItems() {}

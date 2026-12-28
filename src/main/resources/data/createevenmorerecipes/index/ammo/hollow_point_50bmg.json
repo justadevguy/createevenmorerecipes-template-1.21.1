@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.hollow_point_50bmg.name",
+  "display": "createevenmorerecipes:hollow_point_50bmg_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.hollow_point.desc",
+  "sort": 221
+}

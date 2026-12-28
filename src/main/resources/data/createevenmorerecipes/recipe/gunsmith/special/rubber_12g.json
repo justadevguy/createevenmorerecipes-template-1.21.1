@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:shotgun_shell_pack"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "item": "minecraft:slime_ball"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "shotgun_shells",
+    "id": "createevenmorerecipes:rubber_12g",
+    "count": 18
+  }
+}

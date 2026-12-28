@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.tracer_50bmg.name",
+  "display": "createevenmorerecipes:tracer_50bmg_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.tracer.desc",
+  "sort": 461
+}
