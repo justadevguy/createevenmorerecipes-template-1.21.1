@@ -68,6 +68,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:warforged_plate",
+          "weight": 2
         }
       ]
     },

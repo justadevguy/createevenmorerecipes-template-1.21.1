@@ -1093,5 +1093,17 @@
    "item.createevenmorerecipes.dreadite_shard",
    "item.createevenmorerecipes.dreadite_shard.tooltip.summary"
   ]
+ },
+ "warforged_plate": {
+  "hash": "fe774ff6c60b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warforged_plate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warforged_plate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warforged_plate",
+   "item.createevenmorerecipes.warforged_plate.tooltip.summary"
+  ]
  }
 }

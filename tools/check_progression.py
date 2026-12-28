@@ -49,6 +49,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":dirty_plate",
     # Pyro chat 1: caught by the Ash Pan from burning fuel (AshPanBlockEntity), not by a recipe
     MOD + ":soot",
+    MOD + ":warforged_plate",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
     MOD + ":dreadite_shard",
     # Worldgen / mining / oilworks

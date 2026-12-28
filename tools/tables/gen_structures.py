@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
 from gen_ponder_structures import Double, Float, Int, Structure
-from structures_table import (ADVANCEMENT_ROOT, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, VAULTS)
+from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, VAULTS)
 from tables_common import Owned
 
 M = g.MOD
@@ -77,6 +77,14 @@ class Builder(Structure):
                 "loot_table": "%s:ruins/vault/%s" % (M, table), "key_item": {"id": KEY, "count": Int(1)},
                 "activation_range": Double(4), "deactivation_range": Double(4.5)}})
 
+    def drum(self, x, y, z, arena):
+        waves = [[mob_id(mob) for mob, n in wave for _ in range(n)] for wave in ARENAS[arena]["waves"]]
+        self.put(x, y, z, "%s:war_drum" % M, nbt={"id": "%s:war_drum" % M, "waves": waves,
+                                                   "reward": "%s:ruins/arena/%s" % (M, arena)})
+
+    def trap(self, x, y, z, kind, facing="up"):
+        self.put(x, y, z, "%s:%s[facing=%s,powered=false]" % (M, kind, facing))
+
     def spawner(self, x, y, z, loadout):
         self.put(x, y, z, "trial_spawner[ominous=false,trial_spawner_state=waiting_for_players]", nbt={
             "id": "minecraft:trial_spawner", "normal_config": config(loadout, False),
@@ -98,9 +106,10 @@ def config(name, ominous):
 
     tier = "ominous" if ominous else "normal"
     out = {"spawn_range": Int(4), "total_mobs": Float(total), "simultaneous_mobs": Float(at_once),
-           "total_mobs_added_per_player": Float(2), "simultaneous_mobs_added_per_player": Float(1),
+           "total_mobs_added_per_player": Float(entry.get("per_player", 2)),
+           "simultaneous_mobs_added_per_player": Float(min(1, entry.get("per_player", 2))),
            "ticks_between_spawn": Int(30), "spawn_potentials": [potential(*p) for p in entry[tier]],
-           "loot_tables_to_eject": [{"data": "%s:ruins/spawner/ruin_%s" % (M, tier), "weight": Int(1)}]}
+           "loot_tables_to_eject": [{"data": "%s:ruins/spawner/%s_%s" % (M, entry.get("reward", "ruin"), tier), "weight": Int(1)}]}
     if ominous:
         out["items_to_drop_when_ominous"] = "minecraft:spawners/trial_chamber/items_to_drop_when_ominous"
     return out
@@ -113,6 +122,11 @@ def loot_entry(item, low, high, weight):
     if item.endswith("+enchant"):
         item = item.split("+")[0]
         functions.append({"function": "minecraft:enchant_randomly"})
+    if "@" in item:  # a TaCZ round or attachment: "tacz:ammo@9mm", "tacz:attachment@sight_uh1"
+        item, kind = item.split("@")
+        key = {"tacz:ammo": "AmmoId", "tacz:attachment": "AttachmentId"}[item]
+        functions.append({"function": "minecraft:set_components",
+                          "components": {"minecraft:custom_data": '{%s:"tacz:%s"}' % (key, kind)}})
     if high > 1:
         functions.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": low, "max": high}})
     out = {"type": "minecraft:item", "name": item if ":" in item else "minecraft:" + item, "weight": weight}
@@ -121,8 +135,11 @@ def loot_entry(item, low, high, weight):
     return out
 
 
-def chest_table(rolls, items):
-    return {"type": "minecraft:chest", "pools": [{"rolls": rolls, "entries": [loot_entry(*i) for i in items]}]}
+def chest_table(rolls, items, trophy=None):
+    pools = [{"rolls": rolls, "entries": [loot_entry(*i) for i in items]}]
+    if trophy:  # always one
+        pools.append({"rolls": 1, "entries": [loot_entry(trophy, 1, 1, 1)]})
+    return {"type": "minecraft:chest", "pools": pools}
 
 
 def reward_table(items, key_chance):
@@ -195,12 +212,14 @@ def ruin(owned, e):
 
 
 def shared(owned):
-    owned.new("shared", (LOADOUTS, CHESTS, VAULTS, REWARDS, ADVANCEMENT_ROOT, MAP_FINDS, [e["id"] for e in STRUCTURES]), None)
+    owned.new("shared", (LOADOUTS, CHESTS, VAULTS, REWARDS, ARENAS, ADVANCEMENT_ROOT, MAP_FINDS, [e["id"] for e in STRUCTURES]), None)
     loot = g.DATA / "loot_table/ruins"
     for name, table in CHESTS.items():
         write(owned, loot / ("chest/%s.json" % name), chest_table(*table))
     for name, table in VAULTS.items():
         write(owned, loot / ("vault/%s.json" % name), chest_table(*table))
+    for name, arena in ARENAS.items():
+        write(owned, loot / ("arena/%s.json" % name), chest_table(*arena["reward"]))
     for name, tiers in REWARDS.items():
         for tier, reward in tiers.items():
             write(owned, loot / ("spawner/%s_%s.json" % (name, tier)), reward_table(*reward))
@@ -225,6 +244,9 @@ def shared(owned):
     add_advancement(owned, "war_ruins/all_ruins", "minecraft:map", root, "Old Battlefields", "Set foot in every kind of ruin",
                     {e["id"]: location_criterion("%s:%s" % (M, e["id"])) for e in STRUCTURES},
                     [[e["id"]] for e in STRUCTURES], frame="challenge")
+    add_advancement(owned, "war_ruins/arena_champion", "%s:war_drum" % M, root, "Last One Standing",
+                    "Win every wave of a Proving Grounds", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
+                    frame="challenge")
     owned.lang({"%s.ruins.field_map" % M: "Field Map",
                 **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
                          "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "

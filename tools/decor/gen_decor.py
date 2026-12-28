@@ -18,6 +18,7 @@ A line is (id, shape, source, texture, name[, options]):
   options  {"like": "OAK_PLANKS", "tool": "axe"}: the vanilla Blocks constant whose properties are copied (default
            ANDESITE) and the mineable tag (default pickaxe)
            {"craft": (pattern, key[, count])}: a crafting recipe instead of stonecutting (`source` is then None)
+           {"found": True}: no recipe at all (`source` is then None): loot gives it
            {"light": 15}, {"smoke": True} (smokes with air above), {"render": "cutout" | "translucent"} for see-through textures:
            these three for stock shapes and "boxes" only (bars are cutout by themselves)
            {"blink": 20}: the first texture (a lamp's light) flashes, 20 ticks on and 20 off; {"blink": [4, 4, 4, 30]} on, off, on, off
@@ -217,13 +218,26 @@ BLOCKS = [
     ("dread_lantern", "lamp", "createevenmorerecipes:dreadstone", "minecraft:block/shroomlight@#c890ff|minecraft:block/tuff_bricks@#6a4a8c", "Dread Lantern",
      {"light": 14}),
     ("dread_grate", "bars", "createevenmorerecipes:dreadstone", "minecraft:block/iron_bars@#8a62b8", "Dread Grate"),
+    # War Ruins chat 3: ruin decor, and one trophy per ruin (found, never crafted)
+    ("scorched_brick", "set", "minecraft:stone_bricks", "minecraft:block/bricks@#3e342e", "Scorched Brick"),
+    ("rusted_plating", "set", "minecraft:smooth_stone", "minecraft:block/iron_block@#8c4e2c+rivets:#5a3020", "Rusted Plating"),
+    ("sandbags", "set", "minecraft:sandstone", "minecraft:block/white_wool@#a89460+grid:#766640", "Sandbags"),
+    ("war_crate", "cube", "minecraft:oak_planks", "minecraft:block/barrel_top@#66684a+bands:#30321e", "War Crate", {"tool": "axe", "like": "OAK_PLANKS"}),
+    ("spent_shells", "cylinders", "minecraft:cobblestone", "minecraft:block/gold_block@#c09a48|minecraft:block/gold_block@#6a5426", "Spent Shells"),
+    ("war_brazier", "lamp", "minecraft:blackstone", "minecraft:block/glowstone@#ff8a30|minecraft:block/polished_blackstone", "War Brazier", {"light": 15}),
+    ("ruin_railing", "railing", "minecraft:cobbled_deepslate", "minecraft:block/cobbled_deepslate|minecraft:block/iron_block@#8c4e2c", "Ruin Railing"),
+    ("watchtower_trophy", "statue", None, "minecraft:block/stripped_spruce_log|minecraft:block/cobblestone", "Watchtower Trophy", {"found": True}),
+    ("trench_trophy", "statue", None, "minecraft:block/mud_bricks|minecraft:block/polished_andesite", "Trench Trophy", {"found": True}),
+    ("foundry_trophy", "statue", None, "minecraft:block/magma|minecraft:block/polished_blackstone", "Foundry Trophy", {"found": True}),
+    ("proving_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/smooth_stone", "Proving Grounds Trophy", {"found": True}),
+    ("citadel_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/polished_deepslate", "Citadel Trophy", {"found": True}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
           "wall": "WallBlock::new", "fence": "FenceBlock::new", "bars": "IronBarsBlock::new"}
 PLURAL = {"stairs": "stairs", "slab": "slabs", "wall": "walls", "fence": "fences"}
 SET = (("slab", "Slab"), ("stairs", "Stairs"), ("wall", "Wall"))
-OPTIONS = {"like", "tool", "craft", "light", "smoke", "render", "boxes", "turns", "blink"}
+OPTIONS = {"like", "tool", "craft", "light", "smoke", "render", "boxes", "turns", "blink", "found"}
 MANIFEST = Path(__file__).resolve().parent / "manifest.json"
 JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/decor/GeneratedDecor.java"
 
@@ -305,7 +319,7 @@ def lines():
             sys.exit('%s: "boxes" needs the options "boxes" and "turns" (tools/decor/shapes.py)' % bid)
         if set(opts) & {"light", "smoke", "render", "blink"} and (shape in SHAPES or shape == "set"):
             sys.exit("%s: light, smoke and render are for stock shapes and boxes" % bid)
-        if (source is None) != ("craft" in opts):
+        if (source is None) != ("craft" in opts or "found" in opts):
             sys.exit('%s: give a stonecutting source, or None and "craft"' % bid)
         yield bid, "cube" if shape == "set" else shape, source, tex, name, opts
         if shape == "set":
@@ -381,14 +395,17 @@ def block(bid, shape, source, tex, files, opts):
     else:
         item_model(bid, item)
     loot(bid, "slab" if shape == "slab" else "self")
-    if "craft" in opts:
+    recipe = None
+    if "found" in opts:
+        pass
+    elif "craft" in opts:
         pattern, keys, *count = opts["craft"]
         recipe = DATA / ("recipe/crafting/decor/%s.json" % bid)
         g.shaped("crafting/decor/" + bid, pattern, {k: one(v) for k, v in keys.items()}, bid, *count)
     else:
         recipe = DATA / ("recipe/stonecutting/decor/%s.json" % bid)
         cutting(recipe, source, bid, 2 if shape == "slab" else 1)
-    files += [ASSETS / ("models/item/%s.json" % bid), DATA / ("loot_table/blocks/%s.json" % bid), recipe]
+    files += [ASSETS / ("models/item/%s.json" % bid), DATA / ("loot_table/blocks/%s.json" % bid)] + ([recipe] if recipe else [])
 
 
 def java(specs):

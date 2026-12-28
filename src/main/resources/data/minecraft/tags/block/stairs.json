@@ -264,6 +264,9 @@
     "createevenmorerecipes:dreadstone_stairs",
     "createevenmorerecipes:dread_bricks_stairs",
     "createevenmorerecipes:dreadite_catwalk_stairs",
-    "createevenmorerecipes:dreadite_plating_stairs"
+    "createevenmorerecipes:dreadite_plating_stairs",
+    "createevenmorerecipes:scorched_brick_stairs",
+    "createevenmorerecipes:rusted_plating_stairs",
+    "createevenmorerecipes:sandbags_stairs"
   ]
 }

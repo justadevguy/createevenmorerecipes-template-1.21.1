@@ -25,6 +25,11 @@ public final class GeneratedArmorSets {
             .resists("#minecraft:witch_resistant_to", 0.6f)
             .blocks("minecraft:wither")
             .blocks("minecraft:darkness"));
+        ArmorSetKit.set("warforged", ArmorSetSpec.of(3, 8, 6, 3, 36, "createevenmorerecipes:warforged_plate").tough(2.5f, 0.1f)
+            .resists("#minecraft:is_projectile", 0.5f)
+            .resists("#minecraft:is_explosion", 0.5f)
+            .blocks("minecraft:weakness")
+                .does(GearAction.effect("minecraft:strength", 15, 0)));
         // </table>
     }
 }

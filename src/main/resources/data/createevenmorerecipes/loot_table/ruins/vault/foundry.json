@@ -84,6 +84,21 @@
         },
         {
           "type": "minecraft:item",
+          "name": "createevenmorerecipes:warforged_plate",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:totem_of_undying",
           "weight": 1
         },
@@ -95,6 +110,16 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:heart_of_the_sea",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:foundry_trophy",
           "weight": 1
         }
       ]

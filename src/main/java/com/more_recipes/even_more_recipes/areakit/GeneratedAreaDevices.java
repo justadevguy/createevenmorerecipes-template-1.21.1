@@ -14,5 +14,17 @@ public final class GeneratedAreaDevices {
         AreaKit.device("water_monitor", AreaDeviceSpec.beam(10, 1)
                 .does(GearAction.douse())
                 .does(GearAction.push(1.2)).when(AreaDeviceSpec.Trigger.SIGNAL).every(5).fluid("minecraft:water", 4000, 100).onBlocks().particle("minecraft:splash"), true, MapColor.METAL);
+        AreaKit.device("ruin_flame_vent", AreaDeviceSpec.beam(5, 1)
+                .does(GearAction.burn(4))
+                .does(GearAction.damage(2f)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:flame"), false, MapColor.METAL);
+        AreaKit.device("ruin_dart_slot", AreaDeviceSpec.beam(8, 1)
+                .does(GearAction.damage(3f))
+                .does(GearAction.effect("minecraft:poison", 4, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(40).particle("minecraft:crit"), false, MapColor.METAL);
+        AreaKit.device("ruin_spike_plate", AreaDeviceSpec.around(1)
+                .does(GearAction.damage(4f))
+                .does(GearAction.effect("minecraft:slowness", 2, 2)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:crit"), false, MapColor.METAL);
+        AreaKit.device("ruin_gas_vent", AreaDeviceSpec.around(3)
+                .does(GearAction.effect("minecraft:poison", 4, 0))
+                .does(GearAction.effect("minecraft:nausea", 6, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(80).particle("minecraft:sneeze"), false, MapColor.METAL);
     }
 }

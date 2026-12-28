@@ -50,4 +50,10 @@ ARMOR_SETS = [
      "craft": {"P": "#createevenmorerecipes:gated/ingots/dreadite"},
      "resists": [("#minecraft:witch_resistant_to", 0.6)], "blocks": ["minecraft:wither", "minecraft:darkness"],
      "info": "Purple armor from the Dread trials that shrugs off magic, wither and darkness."},
+    # War Ruins chat 3
+    {"id": "warforged", "points": (3, 8, 6, 3), "durability": 36, "look": ("24201E", "56443C", "8A6A58", "C8A890"), "tough": 2.5,
+     "knockback": 0.1, "repair": "warforged_plate", "craft": {"P": "warforged_plate"},
+     "resists": [("#minecraft:is_projectile", 0.5), ("#minecraft:is_explosion", 0.5)], "blocks": ["minecraft:weakness"],
+     "does": [("effect", "minecraft:strength", 15, 1)],
+     "info": "Old soldiers' plate from the ruins: it turns shot and blasts, and the whole set lends strength."},
 ]

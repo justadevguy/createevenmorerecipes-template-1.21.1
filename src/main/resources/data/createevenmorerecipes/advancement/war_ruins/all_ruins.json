@@ -62,6 +62,38 @@
           }
         ]
       }
+    },
+    "proving_grounds": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:proving_grounds"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "siege_citadel": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:siege_citadel"
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -73,6 +105,12 @@
     ],
     [
       "ruined_foundry"
+    ],
+    [
+      "proving_grounds"
+    ],
+    [
+      "siege_citadel"
     ]
   ],
   "parent": "createevenmorerecipes:war_ruins/root"

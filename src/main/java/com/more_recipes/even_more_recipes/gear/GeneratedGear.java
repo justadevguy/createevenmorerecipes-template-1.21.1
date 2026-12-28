@@ -26,5 +26,19 @@ public final class GeneratedGear {
         GearKit.gear("diving_flippers", GearSpec.worn(EquipmentSlot.FEET).uses(3600)
                 .does(GearAction.effect("minecraft:dolphins_grace", 15, 0)));
         TravelKit.glider("carbon_glider", 1800, 1.0, 2.2, "createevenmorerecipes:carbon_composite_sheet");
+        GearKit.gear("frag_charge", GearSpec.thrown(3)
+                .does(GearAction.damage(10f))
+                .does(GearAction.push(0.6)));
+        GearKit.gear("flash_charge", GearSpec.thrown(4)
+                .does(GearAction.effect("minecraft:blindness", 6, 0))
+                .does(GearAction.effect("minecraft:slowness", 6, 2))
+                .does(GearAction.effect("minecraft:weakness", 6, 0)));
+        GearKit.gear("rally_flask", GearSpec.thrown(3)
+                .does(GearAction.effect("minecraft:strength", 30, 0))
+                .does(GearAction.effect("minecraft:speed", 30, 0))
+                .does(GearAction.effect("minecraft:resistance", 15, 0)));
+        GearKit.gear("field_dressing", GearSpec.thrown(2)
+                .does(GearAction.heal(8f))
+                .does(GearAction.effect("minecraft:regeneration", 10, 1)));
     }
 }

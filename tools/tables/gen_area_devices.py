@@ -22,8 +22,8 @@ BODY = [((0, 0, 4), (16, 16, 16), "#side"), ((2, 2, 1), (14, 14, 4), "#front"), 
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "area", "does", "look", "craft", "info"},
-               {"when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots"})
+    check_keys(e, {"id", "area", "does", "look", "info"},
+               {"craft", "ruin", "when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots"})
     if (e["area"][0], len(e["area"])) not in (("beam", 3), ("around", 2)) or e["area"][1] < 1:
         sys.exit('%s: area is ("beam", reach, width) or ("around", radius)' % uid)
     if e["area"][1] * (2 if e.get("compressed") else 1) > 32:
@@ -41,6 +41,8 @@ def check(e):
     for d in e["does"]:
         if isinstance(d, tuple) and d[0] == "convert" and not (d[1].lstrip("#").count(":") == 1 and d[2].count(":") == 1 and 0 < d[3] <= 1):
             sys.exit('%s: ("convert", "ns:block" or "#ns:tag", "ns:block", chance)' % uid)
+    if ("craft" in e) == bool(e.get("ruin")) or e.get("ruin") and e.get("compressed"):
+        sys.exit('%s: a craft, or "ruin" (only ruins hold it: no recipe, no drop, no Compressed)' % uid)
     if not e["does"]:
         sys.exit("%s: it does nothing" % uid)
     return check_actions(uid, [d for d in e["does"] if d != "clear"])
@@ -87,7 +89,7 @@ def words(e, does, factor, known):
     return said_
 
 
-def assets(owned, e, name, compressed):
+def assets(owned, e, name, compressed, ruin=False):
     metal, accent = METALS[e["look"][0]], e["look"][1]
     face = art.casing(metal, accent, compressed)
     for y in range(5, 11):
@@ -103,7 +105,10 @@ def assets(owned, e, name, compressed):
     g.write_json(g.ASSETS / ("blockstates/%s.json" % name), {"variants": {
         "facing=%s" % side: {"model": "%s:block/%s/block" % (g.MOD, name), **turn} for side, turn in TURN.items()}})
     g.block_item(name)
-    g.loot(name)
+    if ruin:
+        g.write_json(g.DATA / ("loot_table/blocks/%s.json" % name), {"type": "minecraft:block", "pools": []})
+    else:
+        g.loot(name)
     owned.file(g.ASSETS / ("models/block/%s/block.json" % name), g.ASSETS / ("blockstates/%s.json" % name),
                g.ASSETS / ("models/item/%s.json" % name), g.DATA / ("loot_table/blocks/%s.json" % name))
     owned.tag("minecraft:block/mineable/pickaxe", name)
@@ -134,19 +139,21 @@ def main():
         uid, metal, label = e["id"], e["look"][0], e.get("name", title(e["id"]))
         owned.new(uid, e, "block.%s.%s" % (g.MOD, uid))
         rows.append('        AreaKit.device("%s", %s, %s, MapColor.%s);\n' % (uid, spec(e, does), str(bool(e.get("compressed"))).lower(), e.get("map", "METAL")))
-        pattern, keys = e["craft"]
-        g.shaped("crafting/area_devices/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid)
-        owned.file(g.RECIPES / ("crafting/area_devices/%s.json" % uid))
+        if "craft" in e:
+            pattern, keys = e["craft"]
+            g.shaped("crafting/area_devices/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid)
+            owned.file(g.RECIPES / ("crafting/area_devices/%s.json" % uid))
         if e.get("compressed"):
             g.shaped("crafting/area_devices/compressed_" + uid, ["GMG", "SBS", "GSG"], {
                 "G": g.metal_gear(metal), "M": one(e.get("mechanism", g.metal_mechanism(metal))), "S": metal + "_sheet_block",
                 "B": uid}, "compressed_" + uid)
             owned.file(g.RECIPES / ("crafting/area_devices/compressed_%s.json" % uid))
         for name, factor in [(uid, 1)] + [("compressed_" + uid, 2)] * bool(e.get("compressed")):
-            assets(owned, e, name, factor > 1)
+            assets(owned, e, name, factor > 1, bool(e.get("ruin")))
             key, what = "block.%s.%s" % (g.MOD, name), words(e, does, factor, known)
             owned.lang({key: ("Compressed " if factor > 1 else "") + label, **g.tooltip(key, e["info"], ("When working", what)),
-                        **g.info(name, "%s %s Its front turns to you when you place it; sneak to turn it away." % (e["info"], what))})
+                        **g.info(name, "%s %s %s" % (e["info"], what, "It cannot be taken: breaking it destroys it." if e.get("ruin") else
+                        "Its front turns to you when you place it; sneak to turn it away."))})
     write_text(JAVA, java(rows))
     print("%d area devices, %d removed" % (len(DEVICES), owned.finish()))
 
