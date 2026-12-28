@@ -1,6 +1,6 @@
 {
  "shared": {
-  "hash": "6ec32573cf91",
+  "hash": "693d8ac36d51",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/camp.json",
    "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trench.json",
@@ -59,7 +59,7 @@
   ]
  },
  "watchtower_camp": {
-  "hash": "aa39966cb785",
+  "hash": "b81372b52c10",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/watchtower_camp/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/watchtower_camp/start.json",
@@ -75,7 +75,7 @@
   ]
  },
  "trench_bunker": {
-  "hash": "d33501b9247e",
+  "hash": "4407dfdbb7fc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trench_bunker/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/trench_bunker/start.json",
@@ -91,7 +91,7 @@
   ]
  },
  "ruined_foundry": {
-  "hash": "6b75bbef1cca",
+  "hash": "1a0fddbbe306",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/ruined_foundry/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/ruined_foundry/start.json",
@@ -107,7 +107,7 @@
   ]
  },
  "proving_grounds": {
-  "hash": "385fdd9ef8c6",
+  "hash": "39c270fefd38",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/proving_grounds/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/proving_grounds/start.json",
@@ -123,7 +123,7 @@
   ]
  },
  "siege_citadel": {
-  "hash": "1e882c955816",
+  "hash": "f9d311d2fc7a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/siege_citadel/main.nbt",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/siege_citadel/start.json",

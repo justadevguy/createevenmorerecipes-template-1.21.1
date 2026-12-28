@@ -83,6 +83,12 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import com.more_recipes.even_more_recipes.ruins.WarDrumBlockEntity;
+import com.more_recipes.even_more_recipes.mobkit.MobKit;
+import com.more_recipes.even_more_recipes.ruins.GeneratedTrialRooms;
+import com.more_recipes.even_more_recipes.ruins.TrialRooms;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 
 /**
  * Permanent runtime smoke tests: they run the mod's own code in a real server world, which the static
@@ -962,7 +968,7 @@ public class SmokeGameTests {
                         }
                     }
                 }
-                if (spawners == 0) {
+                if (spawners == 0 && !id.getPath().startsWith("trial/")) { // a trial room may be a quiet one
                     p.add(id.toString(), "no trial spawner");
                 }
             });
@@ -995,5 +1001,34 @@ public class SmokeGameTests {
         if (level.getServer().reloadableRegistries().getLootTable(key) == LootTable.EMPTY) {
             p.add(what, "no loot table " + table);
         }
+    }
+
+    /** Every enemy of the enemy table spawns, lives through its powers for a while and holds what its line says. */
+    @GameTest(template = TEMPLATE, batch = "smoke_enemies", timeoutTicks = 200)
+    public static void everyTableEnemySpawnsAndTicks(GameTestHelper helper) {
+        Problems p = new Problems("enemies");
+        List<Mob> spawned = new ArrayList<>();
+        MobKit.MOBS.forEach((id, type) -> p.attempt(id, () -> {
+            Entity entity = type.get().spawn(helper.getLevel(), helper.absolutePos(REL), MobSpawnType.TRIGGERED);
+            if (entity instanceof Mob mob) {
+                String holds = MobKit.spec(type.get()).holds();
+                if (!holds.isEmpty() && !BuiltInRegistries.ITEM.getKey(mob.getMainHandItem().getItem()).toString().equals(holds)) {
+                    p.add(id, "does not hold " + holds);
+                }
+                spawned.add(mob);
+            } else {
+                p.add(id, "did not spawn");
+            }
+        }));
+        for (TrialRooms.Room room : GeneratedTrialRooms.ROOMS) {
+            if (helper.getLevel().registryAccess().registryOrThrow(Registries.TEMPLATE_POOL)
+                .get(ResourceLocation.parse(room.pool())) == null) {
+                p.add(room.id(), "no pool " + room.pool());
+            }
+        }
+        helper.runAfterDelay(60, () -> {
+            spawned.forEach(Entity::discard);
+            p.finish(helper, spawned.size());
+        });
     }
 }

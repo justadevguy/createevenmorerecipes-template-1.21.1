@@ -1,7 +1,7 @@
 package com.more_recipes.even_more_recipes.ruins.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.more_recipes.even_more_recipes.ruins.BulwarkEntity;
+import com.more_recipes.even_more_recipes.ruins.ShieldBearer;
 import net.minecraft.client.model.IllagerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -17,11 +17,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.Vindicator;
 
 /** A tall plate held in front of the Bulwark; it hangs low while the guard is open. */
-class TowerShieldLayer extends RenderLayer<Vindicator, IllagerModel<Vindicator>> {
+public class TowerShieldLayer extends RenderLayer<Vindicator, IllagerModel<Vindicator>> {
     private final ResourceLocation texture;
     private final ModelPart shield;
 
-    TowerShieldLayer(RenderLayerParent<Vindicator, IllagerModel<Vindicator>> parent, ResourceLocation texture) {
+    public TowerShieldLayer(RenderLayerParent<Vindicator, IllagerModel<Vindicator>> parent, ResourceLocation texture) {
         super(parent);
         this.texture = texture;
         MeshDefinition mesh = new MeshDefinition();
@@ -33,7 +33,7 @@ class TowerShieldLayer extends RenderLayer<Vindicator, IllagerModel<Vindicator>>
     @Override
     public void render(PoseStack pose, MultiBufferSource buffer, int light, Vindicator entity, float limbSwing,
                        float limbSwingAmount, float partialTick, float age, float headYaw, float headPitch) {
-        boolean down = entity instanceof BulwarkEntity bulwark && bulwark.isShieldDown();
+        boolean down = entity instanceof ShieldBearer bearer && bearer.isShieldDown();
         pose.pushPose();
         if (down)
             pose.translate(0.45F, 0.45F, 0.1F);

@@ -1,0 +1,23 @@
+"""
+Melee weapons and tool sets, one entry each: run tools/tables/gen_weapons.py after editing. It writes the items
+(GeneratedWeapons.java), art, models, recipes, tags, text and JEI pages. No Java.
+
+  set       id stem: the items are <set>_<piece>
+  name      "Ember" -> "Ember Sword"
+  material  item id (a bare one is ours) or "#tag": the head of every recipe, and what repairs it
+  pieces    any of "sword", "cleaver" (slow, heavy), "dagger" (fast), "pickaxe", "axe", "shovel", "hoe"
+  durability, speed (mining), bonus (added attack damage), enchant (enchantability)
+  colours   (dark, light) of the head, (r, g, b)
+  optional  mines "iron" | "diamond" (default) | "netherite"; fireproof; stick (the handle item); craft False (loot only)
+  on_hit    ("effect", effect id, seconds, level) ("knockback", strength) ("fire", seconds) ("lifesteal", health)
+            ("bonus", "#entity type tag", extra damage)
+  about     the JEI page and the tooltip line
+
+Example:
+  {"set": "ember", "name": "Ember", "material": "minecraft:blaze_rod", "pieces": ["sword", "pickaxe"], "durability": 600,
+   "speed": 7.0, "bonus": 2.0, "enchant": 12, "colours": ((140, 50, 10), (255, 180, 60)), "on_hit": [("fire", 4)],
+   "about": "Sets what it hits alight."},
+"""
+
+SETS = [
+]

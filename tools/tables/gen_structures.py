@@ -15,19 +15,24 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
 from gen_ponder_structures import Double, Float, Int, Structure
-from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, VAULTS)
+from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHESTS, KEY, LOADOUTS, MAP, MODS, REWARDS, STRUCTURES, TRIAL_ROOMS,
+                              VAULTS)
+from enemies_table import ENEMIES
+from rooms import RoomKit
 from tables_common import Owned
 
 M = g.MOD
+JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/ruins/GeneratedTrialRooms.java"
+OURS = (*MODS, *(e["id"] for e in ENEMIES))  # mobs of ours, hand-written and from the enemy table
 LOOT_LIST = g.RES_DATA / "neoforge/loot_modifiers/global_loot_modifiers.json"
 MAP_FINDS = [("chests/pillager_outpost", 0.5), ("chests/village/village_cartographer", 0.35), ("chests/simple_dungeon", 0.2)]
 
 
 def mob_id(name):
-    return "%s:%s" % (M, name) if name in MODS else "minecraft:" + name
+    return "%s:%s" % (M, name) if name in OURS else "minecraft:" + name
 
 
-class Builder(Structure):
+class Builder(RoomKit, Structure):
     """A template without the Ponder base plate: untouched cells keep the world's block."""
 
     def __init__(self, name, size):
@@ -181,11 +186,9 @@ def add_advancement(owned, path, *args, **kwargs):
 def ruin(owned, e):
     uid, ref = e["id"], "%s:%s" % (M, e["id"])
     owned.new(uid, (e, e["build"].__code__.co_code, repr(e["build"].__code__.co_consts)), None)
-    b = Builder(uid, e["size"])
-    e["build"](b)
     template = g.DATA / ("structure/%s/main.nbt" % uid)
     template.parent.mkdir(parents=True, exist_ok=True)
-    template.write_bytes(gzip.compress(b.encode(), mtime=0))
+    template.write_bytes(build(e))
     owned.file(template)
     worldgen = g.DATA / "worldgen"
     write(owned, worldgen / ("template_pool/%s/start.json" % uid), {"fallback": "minecraft:empty", "elements": [
@@ -253,11 +256,39 @@ def shared(owned):
                          "cartographer houses lead to the ruins.")})
 
 
+def build(e):
+    b = Builder(e["id"], e["size"])
+    e["build"](b)
+    return gzip.compress(b.encode(), mtime=0)
+
+
+def trial_room(owned, e):
+    """A room added to the vanilla trial chambers: its template, and a line in GeneratedTrialRooms for the pool."""
+    uid = e["id"]
+    owned.new("trial_" + uid, (e, e["build"].__code__.co_code, repr(e["build"].__code__.co_consts)), None)
+    template = g.DATA / ("structure/trial/%s.nbt" % uid)
+    template.parent.mkdir(parents=True, exist_ok=True)
+    template.write_bytes(build(e))
+    owned.file(template)
+
+
+def trial_java():
+    rows = ",\n".join('        new TrialRooms.Room("%s", "minecraft:trial_chambers/%s", %d)' % (e["id"], e.get("pool", "hallway"),
+                                                                                          e["weight"]) for e in TRIAL_ROOMS)
+    JAVA.write_text("package com.more_recipes.even_more_recipes.ruins;\n\nimport java.util.List;\n\n"
+                    "/** Written by tools/tables/gen_structures.py from TRIAL_ROOMS; do not edit. */\n"
+                    "public final class GeneratedTrialRooms {\n    public static final List<TrialRooms.Room> ROOMS = List.of(%s);\n\n"
+                    "    private GeneratedTrialRooms() {\n    }\n}\n" % ("\n" + rows if TRIAL_ROOMS else ""), encoding="utf-8")
+
+
 def main():
     owned = Owned(HERE / "generated_structures.json", __file__, HERE.parent / "gen_ponder_structures.py")
     shared(owned)
     for e in STRUCTURES:
         ruin(owned, e)
+    for e in TRIAL_ROOMS:
+        trial_room(owned, e)
+    trial_java()
     gone = owned.finish()
     print("%d ruins, %d removed" % (len(STRUCTURES), gone))
 

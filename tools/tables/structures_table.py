@@ -14,7 +14,18 @@ STRUCTURES: one dict per ruin:
   size     (x, y, z), at most 48 each. spacing / separation / salt: random spread placement, kept off trial chambers
   biomes   biome ids or "#tags"
   build    function(b): draws the layout with the Builder below. Cells it never touches keep the world's own block,
-           so say "air" where the inside has to be empty.
+           so say "air" where the inside has to be empty. Ready-made rooms, corridors, arenas and towers: rooms.py.
+TRIAL_ROOMS: rooms added to the vanilla trial chambers (new chambers only), one dict each:
+  id, size, build (as above; b.entrance(room) on the room at z 0, b.way_on(room) if the chamber goes on behind it),
+  weight   against the vanilla pieces of the pool (hallway: a chamber is 150, a plain hallway piece 1 to 10)
+  pool     "hallway" (default), or e.g. "chamber/addon" with its own b.jigsaw(...)
+  Example:
+    def guard_post(b):
+        r = b.room(0, 0, 11, 11, theme="trial")
+        b.entrance(r)
+        r.spawner("camp_yard").chest("camp").lights()
+    TRIAL_ROOMS = [{"id": "guard_post", "size": (11, 7, 11), "weight": 40, "build": guard_post}]
+Enemies of enemies_table.py can be named in loadouts and arenas by their id.
 
 Builder: put(x,y,z,block) fill((x1,y1,z1),(x2,y2,z2),block) walls(a,b,block) (four sides only) column(x,z,y1,y2,block)
 ladder(x,z,y1,y2,facing) spawner(x,y,z,loadout) chest(x,y,z,facing,table) barrel(x,y,z,table) vault(x,y,z,facing,table)
@@ -425,4 +436,7 @@ STRUCTURES = [
     {"id": "siege_citadel", "name": "Siege Citadel", "about": "Find the citadel the Iron Marshal holds", "icon": "crossbow",
      "where": "surface", "depth": 1, "size": (47, 16, 47), "spacing": 64, "separation": 28, "salt": 447120938,
      "biomes": _SURFACE, "build": citadel},
+]
+
+TRIAL_ROOMS = [
 ]

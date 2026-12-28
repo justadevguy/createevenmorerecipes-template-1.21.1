@@ -48,7 +48,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * Pictures of blocks in a real world, for {@code python3 tools/check_client.py --world}: opens a new flat world, places the listed
- * blocks in pages of {@link #COLUMNS} x {@link #ROWS}, saves one picture per page, then the item icons, and closes the game.
+ * blocks in pages of {@link #COLUMNS} x {@link #ROWS}, saves one picture per page, then the item icons, then mobs standing in a row
+ * and structures (outside and cut open, {@link StructureShots}), and closes the game.
  * Does nothing unless the system property {@link #PROPERTY} names the list file (one {@code block <id>}, {@code item <id>} or
  * {@code flywheel_off} per line); the pictures go next to that file. Client only.
  */
@@ -72,8 +73,9 @@ public final class WorldShots {
     private static final List<ResourceLocation> SCENES = new ArrayList<>();
     private static final List<Integer> LENGTHS = new ArrayList<>();
     private static boolean flywheelOffPass;
+    private static final StructureShots SHOTS = new StructureShots();
 
-    private enum Phase { TITLE, JOIN, PLACE, SHOOT, ICONS, SHOOT_ICONS, PONDER, SHOOT_PONDER, DONE }
+    private enum Phase { TITLE, JOIN, PLACE, SHOOT, ICONS, SHOOT_ICONS, PONDER, SHOOT_PONDER, SCENE, SHOOT_SCENE, DONE }
 
     private static Phase phase = Phase.TITLE;
     private static int wait = 40;
@@ -115,7 +117,7 @@ public final class WorldShots {
                 mc.getTutorial().setStep(TutorialSteps.NONE);
                 phase = Phase.JOIN;
                 mc.createWorldOpenFlows().createFreshLevel(WORLD,
-                    new LevelSettings(WORLD, GameType.SPECTATOR, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
+                    new LevelSettings(WORLD, GameType.SPECTATOR, false, SHOTS.mobs.isEmpty() ? Difficulty.PEACEFUL : Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
                     new WorldOptions(0, false, false),
                     registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).createWorldDimensions(),
                     mc.screen);
@@ -169,7 +171,10 @@ public final class WorldShots {
                 if (page == 0)
                     playTableScenes();
                 if (page >= SCENES.size()) {
-                    finish(mc);
+                    page = 0;
+                    mc.setScreen(null);
+                    mc.options.hideGui = true;
+                    next(Phase.SCENE, 5);
                     return;
                 }
                 PonderUI screen = PonderUI.of(SCENES.get(page));
@@ -181,6 +186,22 @@ public final class WorldShots {
                 save(mc, "ponder");
                 page++;
                 next(Phase.PONDER, 1);
+            }
+            case SCENE -> {
+                if (page >= SHOTS.size()) {
+                    finish(mc);
+                    return;
+                }
+                if (SHOTS.far(page))
+                    mc.options.renderDistance().set(10);
+                mc.getSingleplayerServer().execute(() -> SHOTS.set(page, mc.getSingleplayerServer().overworld(),
+                    mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst()));
+                next(Phase.SHOOT_SCENE, SHOTS.far(page) ? SETTLE * 4 : SETTLE * 2);
+            }
+            case SHOOT_SCENE -> {
+                save(mc, "scene");
+                page++;
+                next(Phase.SCENE, 1);
             }
             default -> {}
         }
@@ -232,6 +253,8 @@ public final class WorldShots {
             if (words.length < 2)
                 continue;
             ResourceLocation id = ResourceLocation.parse(words[1]);
+            if (SHOTS.read(words[0], id))
+                continue;
             if (words[0].equals("block"))
                 BuiltInRegistries.BLOCK.getOptional(id).ifPresentOrElse(BLOCKS::add, () -> LOGGER.warn("SHOTS unknown {} {}", words[0], id));
             else

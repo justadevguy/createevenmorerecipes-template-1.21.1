@@ -732,6 +732,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.culinary.Culinary.register(modEventBus);
         com.more_recipes.even_more_recipes.dread.Dread.register(modEventBus);
         com.more_recipes.even_more_recipes.ruins.Ruins.register(modEventBus); // War Ruins
+        com.more_recipes.even_more_recipes.mobkit.MobKit.register(modEventBus); // the enemy table
+        com.more_recipes.even_more_recipes.weaponkit.WeaponKit.register(modEventBus); // the weapon table
         com.more_recipes.even_more_recipes.logext.LogExt.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
@@ -1221,6 +1223,8 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.parts.GeneratedItems.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.dread.Dread.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.ruins.Ruins.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.mobkit.MobKit.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.weaponkit.WeaponKit.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.ITEMS.forEach(out);
             com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.ITEMS.forEach(out);
