@@ -18,7 +18,7 @@ Agreed 2026-12-28.
 
 ## Features and chats
 1. DONE 2026-12-28. Chat 1 (Sonnet medium, ammo boxes, 8): (1) ammo box framework + Bronze box (8 stacks); (2) Steel box (12), picks up matching ammo; (3) Tool Steel box (16), faster reloads; (4) Titanium box (24), 2 calibers; (5) Blazesteel box (32), 3 calibers; (6) Cryosteel box (48), 4 calibers; (7) Bandolier, small, several calibers, early game; (8) placeable Ammo Crate that feeds Deployers and refills boxes.
-2. Chat 2 (Opus high, mixin into TaCZ, 7): (9) ammo switching, any gun loads special rounds of its caliber; (10) hollow point; (11) armour piercing for more calibers; (12) incendiary and Dragon's Breath; (13) cryo rounds (Cryo Forge gated); (14) shock rounds (Red Alloy); (15) tracer and rubber (stun) rounds.
+2. DONE 2026-12-28. Chat 2 (Opus high, mixin into TaCZ, 7): (9) ammo switching, any gun loads special rounds of its caliber; (10) hollow point; (11) armour piercing for more calibers; (12) incendiary and Dragon's Breath; (13) cryo rounds (Cryo Forge gated); (14) shock rounds (Red Alloy); (15) tracer and rubber (stun) rounds.
 3. Chat 3 (Sonnet medium, guns, 7): (16) 10 guns on the unused TaCZ models ak12, m249, m9a4, qbz_191, qbz_95, qr_24, taurus500, timeless50, type_81, urgi; (17) charge-up rifle; (18) frost gun; (19) chain-shock gun; (20) rivet gun firing the mod's hardware; (21) attachments for the new guns; (22) advancements, JEI pages, Ponder for the Ammo Crate.
 
 ## Build notes (VERIFY first)
@@ -30,6 +30,8 @@ Agreed 2026-12-28.
 - Position or entity distance checks go through `SableCompat`; boot with Sable for any mixin.
 
 Chat 1 notes: perks are cumulative upward; capacity is shared between calibers; multi-caliber needed no mixin (`guide/systems/tacz.md`, "Ammo boxes"). Chat 2 must extend `AmmoBoxItem.isAmmoBoxOfGun` for special ammo.
+
+Chat 2 notes: `guide/systems/tacz.md`, "Special ammo". Rounds are lines of `special_ammo_table.py`; a chat 3 gun with a new caliber adds it to `CALIBERS`.
 
 ## Not duplicated
 Purple trials plan: its two guns, ammo and attachments stay there; no Dread items here. War ruins draft may give TaCZ ammo as loot; no loot sources are added here.

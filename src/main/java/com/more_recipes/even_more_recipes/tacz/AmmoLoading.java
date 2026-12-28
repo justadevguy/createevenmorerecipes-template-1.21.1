@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.tacz;
 
+import com.more_recipes.even_more_recipes.tacz.specialammo.SpecialAmmo;
 import java.util.Optional;
 
 import com.simibubi.create.content.kinetics.deployer.DeployerRecipeSearchEvent;
@@ -44,6 +45,7 @@ public final class AmmoLoading {
         if (moved <= 0)
             return 0;
         if (!simulate) {
+            SpecialAmmo.setLoaded(gunStack, IAmmo.getIAmmoOrNull(ammo).getAmmoId(ammo));
             gun.setCurrentAmmoCount(gunStack, gun.getCurrentAmmoCount(gunStack) + moved);
             ammo.shrink(moved);
         }

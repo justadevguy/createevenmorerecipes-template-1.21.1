@@ -147,7 +147,12 @@
     "PackagerUnwrapTrackingMixin",
     "PackageItemTrackingMixin",
     "RepackagerTrackingMixin",
-    "TaczReloadSpeedMixin"
+    "TaczReloadSpeedMixin",
+    "TaczAmmoItemFitMixin",
+    "TaczAmmoBoxFitMixin",
+    "TaczAmmoExtractMixin",
+    "TaczUnloadMixin",
+    "TaczSpecialBulletMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

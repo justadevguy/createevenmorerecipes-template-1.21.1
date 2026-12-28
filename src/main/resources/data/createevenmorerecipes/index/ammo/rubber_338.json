@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.rubber_338.name",
+  "display": "createevenmorerecipes:rubber_338_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.rubber.desc",
+  "sort": 500
+}

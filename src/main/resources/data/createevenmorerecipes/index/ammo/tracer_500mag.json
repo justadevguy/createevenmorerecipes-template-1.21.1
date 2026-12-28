@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.tracer_500mag.name",
+  "display": "createevenmorerecipes:tracer_500mag_display",
+  "stack_size": 42,
+  "tooltip": "createevenmorerecipes.ammo.round.tracer.desc",
+  "sort": 446
+}
