@@ -56,13 +56,13 @@ def build():
                     block = "air"
                 s.put(x, y, z, block)
 
-    # Lanterns in the ceiling and along the walls
-    for x in range(4, W - 3, 5):
-        for z in range(4, W - 3, 5):
-            s.put(x, CEIL, z, M + ":dread_lantern")
-    for i in range(4, W - 3, 5):
-        for x, z in ((0, i), (W - 1, i), (i, 0), (i, W - 1)):
-            s.put(x, 3, z, M + ":dread_lantern")
+    # Lanterns on the floor along the walls (a lantern is not a full block, so none sits inside the shell)
+    for i in (4, 9, W - 10, W - 5):
+        for x, z in ((1, i), (W - 2, i), (i, 1), (i, W - 2)):
+            s.put(x, 1, z, M + ":dread_lantern")
+    for x in (C - 4, C + 4):
+        for z in (C - 3, C + 3):
+            s.put(x, 2, z, M + ":dread_lantern")
 
     # Four great pillars
     for x in (8, W - 9):
