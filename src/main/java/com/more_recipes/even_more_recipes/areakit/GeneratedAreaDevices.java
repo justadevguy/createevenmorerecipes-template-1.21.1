@@ -26,5 +26,11 @@ public final class GeneratedAreaDevices {
         AreaKit.device("ruin_gas_vent", AreaDeviceSpec.around(3)
                 .does(GearAction.effect("minecraft:poison", 4, 0))
                 .does(GearAction.effect("minecraft:nausea", 6, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(80).particle("minecraft:sneeze"), false, MapColor.METAL);
+        AreaKit.device("ruin_press", AreaDeviceSpec.beam(3, 1)
+                .does(GearAction.damage(6f))
+                .does(GearAction.effect("minecraft:slowness", 2, 3)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(40).particle("minecraft:crit"), false, MapColor.METAL);
+        AreaKit.device("ruin_updraft", AreaDeviceSpec.beam(14, 1)
+                .does(GearAction.effect("minecraft:levitation", 1, 3))
+                .does(GearAction.effect("minecraft:slow_falling", 8, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(5).particle("minecraft:small_gust"), false, MapColor.METAL);
     }
 }

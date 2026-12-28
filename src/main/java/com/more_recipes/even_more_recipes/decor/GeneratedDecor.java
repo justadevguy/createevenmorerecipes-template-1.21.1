@@ -411,6 +411,7 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
+        add("cracked_tuff_bricks", Block::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

@@ -263,6 +263,35 @@ g.block_item("war_drum", "%s:block/war_drum" % M)
 g.tag("minecraft:block/mineable/axe", ["war_drum"])
 g.write_json(g.DATA / "loot_table/blocks/war_drum.json", {"type": "minecraft:block", "pools": []})  # never taken
 
+
+def cube(side, end):
+    return {"parent": "minecraft:block/cube_column", "textures": {"side": "minecraft:block/" + side, "end": "minecraft:block/" + end}}
+
+
+def part(a, b, tex):
+    return {"from": a, "to": b, "faces": {f: {"texture": "#" + tex} for f in ("up", "down", "north", "south", "east", "west")}}
+
+
+g.write_model("block/gauntlet_lever", {"parent": "minecraft:block/block", "textures": {
+    "base": "minecraft:block/chiseled_tuff_bricks", "arm": "minecraft:block/copper_block", "knob": "minecraft:block/redstone_block",
+    "particle": "minecraft:block/chiseled_tuff_bricks"}, "elements": [
+    part([2, 0, 2], [14, 6, 14], "base"), part([7, 6, 7], [9, 15, 9], "arm"), part([6, 13, 6], [10, 16, 10], "knob")]})
+g.write_model("block/bulb_lock", cube("chiseled_copper", "cut_copper"))
+for block in ("gauntlet_lever", "bulb_lock"):
+    g.write_json(g.ASSETS / ("blockstates/%s.json" % block), {"variants": {"": {"model": "%s:block/%s" % (M, block)}}})
+    g.block_item(block, "%s:block/%s" % (M, block))
+    g.tag("minecraft:block/mineable/pickaxe", [block])
+    g.write_json(g.DATA / ("loot_table/blocks/%s.json" % block), {"type": "minecraft:block", "pools": []})
+g.lang({
+    "block.%s.gauntlet_lever" % M: "Gauntlet Lever", "block.%s.bulb_lock" % M: "Bulb Lock",
+    "%s.bulb_lock.wrong" % M: "The lamps do not match", "%s.bulb_lock.open" % M: "The bars give way",
+    "%s.bulb_lock.done" % M: "The vault is already open",
+    **g.tooltip("block.%s.gauntlet_lever" % M, "Pull it in a Gauntlet Arena to fight its waves."),
+    **g.info("gauntlet_lever", "Pull the lever of a Gauntlet Arena to fight its waves. Every fighter left standing near it gets their "
+             "own prize; then it rests for 30 minutes."),
+    **g.info("bulb_lock", "Set the lamps with their buttons until they match the lamps above, then use the lock."),
+})
+
 cleaver = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
 for i in range(4):  # grip
     g.rect(cleaver, 2 + i, 13 - i, 4 + i, 15 - i, (60, 40, 30, 255))
@@ -279,7 +308,7 @@ g.shaped("crafting/ruins/warforged_cleaver", ["PP", "PP", " S"],
 g.tag("minecraft:item/swords", ["warforged_cleaver"])
 g.lang({
     "block.%s.war_drum" % M: "War Drum", "item.%s.warforged_cleaver" % M: "Warforged Cleaver",
-    "%s.war_drum.silent" % M: "This drum calls nobody", "%s.war_drum.fighting" % M: "The fight is already on",
+    "%s.war_drum.silent" % M: "Nothing answers the call", "%s.war_drum.fighting" % M: "The fight is already on",
     "%s.war_drum.peaceful" % M: "Nothing answers on Peaceful", "%s.war_drum.resting" % M: "The arena rests for another %s min",
     "%s.war_drum.wave" % M: "Wave %s of %s",
     **g.tooltip("block.%s.war_drum" % M, "Strike it in the Proving Grounds to fight its waves."),

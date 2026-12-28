@@ -2522,5 +2522,17 @@
       "src/main/resources/assets/createevenmorerecipes/models/item/citadel_trophy.json",
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/citadel_trophy.json"
     ]
+  },
+  "cracked_tuff_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cracked_tuff_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cracked_tuff_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cracked_tuff_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cracked_tuff_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_tuff_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cracked_tuff_bricks.json"
+    ]
   }
 }

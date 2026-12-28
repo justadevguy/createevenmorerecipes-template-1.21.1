@@ -968,8 +968,11 @@ public class SmokeGameTests {
                             .forEach(mob -> p.add(id + " bell", "no entity " + mob));
                     } else if (be instanceof VaultBlockEntity) {
                         CompoundTag config = be.saveWithoutMetadata(level.registryAccess()).getCompound("config");
-                        checkLootTable(p, level, id + " vault", ResourceLocation.parse(config.getString("loot_table")));
-                        String key = config.getCompound("key_item").getString("id");
+                        // Vanilla saves neither its default loot table (the trial chamber reward) nor its default Trial Key.
+                        if (config.contains("loot_table")) {
+                            checkLootTable(p, level, id + " vault", ResourceLocation.parse(config.getString("loot_table")));
+                        }
+                        String key = config.contains("key_item") ? config.getCompound("key_item").getString("id") : "minecraft:trial_key";
                         if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(key))) {
                             p.add(id + " vault", "no key item " + key);
                         }

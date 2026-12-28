@@ -25,6 +25,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraft.world.item.BlockItem;
 import com.more_recipes.even_more_recipes.util.BlockKit;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -87,7 +90,19 @@ public final class Ruins {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(50.0F, 1200.0F).sound(SoundType.WOOD).noLootTable())
         .entity(WarDrumBlockEntity::new).tab();
 
-    /** Diamond-grade, repaired with the plates the ruins give. */
+    /** The drum of a Gauntlet Arena: a lever; its waves pay every fighter. */
+    public static final BlockKit<GauntletLeverBlock, WarDrumBlockEntity> GAUNTLET_LEVER = BlockKit.block("gauntlet_lever",
+            GauntletLeverBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(50.0F, 1200.0F)
+                .sound(SoundType.COPPER).noOcclusion().noLootTable())
+        .entity(WarDrumBlockEntity::new).tab();
+
+    /** The lock of a Copper Bulb Vault: opens the bars when the lamps match. */
+    public static final DeferredBlock<BulbLockBlock> BULB_LOCK = CreateEvenMoreRecipes.BLOCKS.registerBlock("bulb_lock",
+        BulbLockBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(50.0F, 1200.0F).sound(SoundType.COPPER).noLootTable());
+
+    public static final DeferredItem<BlockItem> BULB_LOCK_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(BULB_LOCK);
+
     public static final BlockKit<AlarmBellBlock, AlarmBellBlockEntity> ALARM_BELL = BlockKit.block("legion_alarm_bell", AlarmBellBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(4.0F, 6.0F).sound(SoundType.ANVIL).noOcclusion().noLootTable())
         .entity(AlarmBellBlockEntity::new).tab();
@@ -100,6 +115,7 @@ public final class Ruins {
     public static final DeferredHolder<Item, BlockItem> AMMO_DUMP_ITEM = ITEMS.register("ammo_dump",
         () -> new BlockItem(AMMO_DUMP.get(), new Item.Properties()));
 
+    /** Diamond-grade, repaired with the plates the ruins give. */
     public static final Tier WARFORGED = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1900, 8.0F, 3.0F, 14,
         () -> Ingredient.of(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "warforged_plate"))));
     public static final DeferredHolder<Item, SwordItem> CLEAVER = ITEMS.register("warforged_cleaver",
@@ -136,7 +152,7 @@ public final class Ruins {
     }
 
     public static List<Item> tabItems() {
-        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get())).toList();
+        return Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get())).toList();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

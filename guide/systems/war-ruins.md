@@ -6,7 +6,7 @@ Custom enemies, five combat structures with trial spawners, rewards and the Warf
 ## Templates for later content
 - **Enemies:** `tools/tables/enemies_table.py` (one entry each; `mobkit/`: `MobKit` registers, `MobPowers` runs the "does" list from events, `MobBases` the vanilla bases). The six enemies below are older, hand-written classes. A new power is `MobPowers.CUSTOM` or one more `case` there.
 - **Rooms:** `tools/tables/rooms.py` (the Builder's `room`, `corridor`, `arena`, `tower`, `yard`, furnishings).
-- **Trial chamber rooms:** `TRIAL_ROOMS` in `structures_table.py`; `ruins/TrialRooms` adds them to the vanilla pools when a server starts (no vanilla file replaced), so only new chambers get them. A piece in pool `hallway` needs `b.entrance(room)`.
+- **Trial chamber rooms:** `TRIAL_ROOMS` in `structures_table.py`; `ruins/TrialRooms` adds them to the vanilla pools when a server starts (no vanilla file replaced), so only new chambers get them. A piece in pool `hallway` needs `b.entrance(room)`. The rooms: `trial-rooms.md`.
 - **Weapons and tools:** `tools/tables/weapons_table.py` (`weaponkit/`).
 - **Advancements:** `{"enter": structure}` / `{"kill": entity}` in `advancements_table.py`.
 - **Pictures:** `python3 tools/check_client.py --mobs REGEX --structures REGEX` (rooms are `trial/<id>`).
