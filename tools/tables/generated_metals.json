@@ -74,6 +74,7 @@
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/alloys/dreadite_spring_crate_unpack.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/alloys/dreadite_wire_spool_pack.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/alloys/dreadite_wire_spool_unpack.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table_metals/dreadite_ingot.json",
    "src/main/resources/data/createevenmorerecipes/recipe/hammering/alloys/dreadite_bolts.json",
    "src/main/resources/data/createevenmorerecipes/recipe/hammering/alloys/dreadite_bushing.json",
    "src/main/resources/data/createevenmorerecipes/recipe/hammering/alloys/dreadite_gear.json",
