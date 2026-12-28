@@ -19,6 +19,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `parallel.md`: Parallel / Routed / Compressed Parallel (`parallel/`)
 - `logistics.md` (`compressed_packager/`, `compressed_frogport/`, `logistics_node/`, `advanced_gauge/`, `advanced_logistics/`); `network.md` (`network/`); `logistics2.md` (`logistics2/`, plus the Switch / Balancer nodes in `logistics_node/`); `trolley.md`, Overhead Trolleys: ceiling rails on the tube engine (`trolley/`); `fast-travel.md`, rider seats on those rails, ziplines, ropeways, launchers, flight, walkways and tubes (`travel/`); `kinetic.md` incl. Ponder (`kinetic/`); `tacz.md` (`tacz/`); `thermal.md` (`thermal/`)
 - `purple-trials.md`: Dread (purple) trials: the Dread Omen, spawner and vault swaps, mob modifiers, champion.
+- `war-ruins.md`: War Ruins: the six ruin enemies (sapper, bulwark, mire stalker, squall trooper, artificer, iron marshal).
 - `supply-chain.md`: Supply Chain: fluids as network stock (Fluid Stock Link, Fluid Marker, Dispensing Tap, Tank Farm Board, Factory Gauge fluid mode), package tracking (Tracking Tablet, Scan Post, Lost Package Office, order priorities, queue viewer) (`supply/`).
 - `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
 - `sifting.md`: Sifting Industry (all 10 chats built; plan in `plans/archive/`): the ladder and side-grade sifter meshes and their generator profiles
