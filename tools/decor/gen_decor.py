@@ -233,6 +233,17 @@ BLOCKS = [
     ("citadel_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/polished_deepslate", "Citadel Trophy", {"found": True}),
     # Trial Chambers expansion chat 1: the hidden treasury's weak wall
     ("cracked_tuff_bricks", "cube", "minecraft:tuff_bricks", "minecraft:block/tuff_bricks+grid:#3a3d38", "Cracked Tuff Bricks"),
+    # Trial Chambers expansion chat 2: copper and tuff
+    ("verdigris_tile", "set", "minecraft:oxidized_copper", "minecraft:block/oxidized_cut_copper+grid:#2c4f44", "Verdigris Tile"),
+    ("verdigris_column", "pillar", "minecraft:oxidized_copper",
+     "minecraft:block/oxidized_copper+bands:#c06c4a|minecraft:block/oxidized_cut_copper+rivets:#d89070", "Verdigris Column"),
+    ("copper_cog_panel", "cube", "minecraft:copper_block", "minecraft:block/cut_copper+rivets:#f0c090", "Copper Cog Panel"),
+    ("riveted_tuff", "cube", "minecraft:tuff", "minecraft:block/polished_tuff+rivets:#d8885c", "Riveted Tuff"),
+    ("gale_lamp", "lamp", "minecraft:copper_block", "minecraft:block/sea_lantern@#a8f0dc|minecraft:block/oxidized_copper", "Gale Lamp", {"light": 15}),
+    ("copper_pipework", "railing", "minecraft:copper_block", "minecraft:block/copper_block|minecraft:block/oxidized_copper", "Copper Pipework"),
+    ("overseer_trophy", "statue", None, "minecraft:block/oxidized_copper|minecraft:block/gold_block", "Overseer Trophy", {"found": True}),
+    ("copper_sentry_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/polished_tuff", "Copper Sentry Trophy", {"found": True}),
+    ("gale_shade_trophy", "statue", None, "minecraft:block/packed_ice|minecraft:block/chiseled_tuff", "Gale Shade Trophy", {"found": True}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

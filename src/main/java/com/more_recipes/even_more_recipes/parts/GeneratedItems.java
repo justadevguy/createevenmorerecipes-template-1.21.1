@@ -91,6 +91,9 @@ public final class GeneratedItems {
         add("war_chest_key", new Item.Properties());
         add("dreadite_shard", new Item.Properties());
         add("warforged_plate", new Item.Properties().stacksTo(64));
+        add("overseer_key_fragment", new Item.Properties());
+        add("overseer_key", new Item.Properties().stacksTo(16));
+        add("overseer_core", new Item.Properties().fireResistant());
     }
 
     private GeneratedItems() {}

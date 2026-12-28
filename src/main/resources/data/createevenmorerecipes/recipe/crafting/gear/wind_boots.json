@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "LOL"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wind_charge"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "O": {
+      "item": "createevenmorerecipes:overseer_core"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:wind_boots"
+  }
+}

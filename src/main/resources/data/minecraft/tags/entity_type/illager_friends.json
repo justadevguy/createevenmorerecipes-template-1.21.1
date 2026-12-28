@@ -1,12 +1,14 @@
 {
   "values": [
     "createevenmorerecipes:bulwark",
+    "createevenmorerecipes:copper_sentry",
     "createevenmorerecipes:field_artificer",
     "createevenmorerecipes:iron_marshal",
     "createevenmorerecipes:legion_grenadier",
     "createevenmorerecipes:legion_hookman",
     "createevenmorerecipes:legion_marksman",
     "createevenmorerecipes:legion_warlord",
+    "createevenmorerecipes:overseer",
     "createevenmorerecipes:sapper",
     "createevenmorerecipes:standard_bearer"
   ]

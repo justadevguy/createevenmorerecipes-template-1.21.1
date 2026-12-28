@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.ruins;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -55,7 +59,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     private final List<UUID> alive = new ArrayList<>();
     private String reward = "";
     private int wave, delay, absent, size;
-    private boolean perPlayer;
+    private boolean perPlayer, paid;
+    private String key = ""; // an item the drum takes before it starts (the boss wing)
     private long readyAt;
     private final ServerBossEvent bar =
         new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
@@ -103,10 +108,17 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         } else if (server.getGameTime() < readyAt) {
             problem = "resting";
             detail = (readyAt - server.getGameTime()) / 1200 + 1;
+        } else if (!key.isEmpty() && !player.getAbilities().instabuild && heldKey(player) == null) {
+            problem = "locked";
+            detail = keyItem().getDescription();
         }
         if (problem != null) {
             player.displayClientMessage(Component.translatable("createevenmorerecipes.war_drum." + problem, detail), true);
             return;
+        }
+        if (!key.isEmpty() && !player.getAbilities().instabuild) {
+            heldKey(player).shrink(1);
+            paid = true;
         }
         server.playSound(null, worldPosition, SoundEvents.RAID_HORN.value(), SoundSource.BLOCKS, 3.0F, 1.0F);
         absent = 0;
@@ -151,6 +163,17 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         return server.getPlayers(p -> p.isAlive() && !p.isSpectator() && SableCompat.distanceSqr(server, p.position(), centre) <= REACH * REACH);
     }
 
+    private Item keyItem() {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(key));
+    }
+
+    private ItemStack heldKey(Player player) {
+        for (InteractionHand hand : InteractionHand.values())
+            if (player.getItemInHand(hand).is(keyItem()))
+                return player.getItemInHand(hand);
+        return null;
+    }
+
     private void startWave(ServerLevel server, int number) {
         wave = number;
         delay = PAUSE;
@@ -192,6 +215,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     private void win(ServerLevel server, List<ServerPlayer> near) {
         wave = 0;
+        paid = false;
         readyAt = server.getGameTime() + COOLDOWN;
         bar.removeAllPlayers();
         server.playSound(null, worldPosition, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -199,7 +223,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(reward)));
         AdvancementHolder advancement = server.getServer().getAdvancements().get(ResourceLocation.fromNamespaceAndPath(
             CreateEvenMoreRecipes.MODID, perPlayer ? "war_ruins/gauntlet_champion" : "war_ruins/arena_champion"));
-        if (advancement != null)
+        if (advancement != null && key.isEmpty()) // the boss wing has its own kill advancement
             near.forEach(player -> player.getAdvancements().award(advancement, "won"));
         LootParams params = new LootParams.Builder(server)
             .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition)).create(LootContextParamSets.CHEST);
@@ -224,6 +248,9 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         alive.clear();
         wave = 0;
         bar.removeAllPlayers();
+        if (paid) // an abandoned fight hands the key back
+            Block.popResource(server, worldPosition.above(), new ItemStack(keyItem()));
+        paid = false;
         setChanged();
     }
 
@@ -254,6 +281,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         tag.put("waves", list);
         tag.putString("reward", reward);
         tag.putBoolean("per_player", perPlayer);
+        tag.putString("key", key);
+        tag.putBoolean("paid", paid);
         tag.putInt("wave", wave);
         tag.putInt("delay", delay);
         tag.putInt("size", size);
@@ -279,6 +308,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         }
         reward = tag.getString("reward");
         perPlayer = tag.getBoolean("per_player");
+        key = tag.getString("key");
+        paid = tag.getBoolean("paid");
         wave = tag.getInt("wave");
         delay = tag.getInt("delay");
         size = tag.getInt("size");

@@ -153,5 +153,82 @@
    "item.createevenmorerecipes.legion_warlord_spawn_egg",
    "createevenmorerecipes.info.item.legion_warlord_spawn_egg"
   ]
+ },
+ "copper_sentry": {
+  "hash": "d2c5e599bb8f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/copper_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:copper_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.copper_sentry",
+   "item.createevenmorerecipes.copper_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.copper_sentry_spawn_egg"
+  ]
+ },
+ "rust_crawler": {
+  "hash": "6573633155b4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rust_crawler.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/rust_crawler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rust_crawler_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:rust_crawler"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.rust_crawler",
+   "item.createevenmorerecipes.rust_crawler_spawn_egg",
+   "createevenmorerecipes.info.item.rust_crawler_spawn_egg"
+  ]
+ },
+ "gale_shade": {
+  "hash": "a6627e26d473",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/gale_shade.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/gale_shade.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gale_shade_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/skeletons",
+    "createevenmorerecipes:gale_shade"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.gale_shade",
+   "item.createevenmorerecipes.gale_shade_spawn_egg",
+   "createevenmorerecipes.info.item.gale_shade_spawn_egg"
+  ]
+ },
+ "overseer": {
+  "hash": "1d5159a18cbc",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/overseer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/overseer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/overseer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:overseer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.overseer",
+   "item.createevenmorerecipes.overseer_spawn_egg",
+   "createevenmorerecipes.info.item.overseer_spawn_egg"
+  ]
  }
 }

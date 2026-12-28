@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -87,6 +88,13 @@ public final class WeaponKit {
                 }
             };
             case "shovel" -> new ShovelItem(tier, props.attributes(ShovelItem.createAttributes(tier, 1.5F, -3.0F)));
+            case "hammer" -> sword(spec, tier, props.attributes(SwordItem.createAttributes(tier, 7, -3.3F)));
+            case "shield" -> new ShieldItem(props.durability(spec.durability())) {
+                @Override
+                public boolean isValidRepairItem(ItemStack stack, ItemStack repairing) {
+                    return tier.getRepairIngredient().test(repairing);
+                }
+            };
             case "hoe" -> new HoeItem(tier, props.attributes(HoeItem.createAttributes(tier, -spec.bonus(), 0.0F)));
             default -> throw new IllegalArgumentException(piece);
         };

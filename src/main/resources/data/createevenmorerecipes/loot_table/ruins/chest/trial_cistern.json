@@ -83,6 +83,26 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:overseer_key_fragment",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:copper_tonic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ]
     }
