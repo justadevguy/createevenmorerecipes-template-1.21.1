@@ -247,6 +247,19 @@ BLOCKS = [
     ("overseer_trophy", "statue", None, "minecraft:block/oxidized_copper|minecraft:block/gold_block", "Overseer Trophy", {"found": True}),
     ("copper_sentry_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/polished_tuff", "Copper Sentry Trophy", {"found": True}),
     ("gale_shade_trophy", "statue", None, "minecraft:block/packed_ice|minecraft:block/chiseled_tuff", "Gale Shade Trophy", {"found": True}),
+    # Bad Omen chat 2: the ominous set, deepslate and raider cloth colours
+    ("ominous_masonry", "set", None, "minecraft:block/deepslate_bricks@#4a6a66", "Ominous Masonry",
+     {"craft": (["DDD", "DGD", "DDD"], {"D": "minecraft:deepslate_bricks", "G": "createevenmorerecipes:gloom_pulp"}, 8)}),
+    ("ominous_tile", "set", "createevenmorerecipes:ominous_masonry", "minecraft:block/deepslate_tiles@#55486e", "Ominous Tile"),
+    ("chiseled_ominous_masonry", "cube", "createevenmorerecipes:ominous_masonry", "minecraft:block/chiseled_deepslate@#4a6a66",
+     "Chiseled Ominous Masonry"),
+    ("ominous_column", "pillar", "createevenmorerecipes:ominous_masonry",
+     "minecraft:block/deepslate_tiles@#4a6a66+bands:#a8d8c0|minecraft:block/polished_deepslate@#4a6a66", "Ominous Column"),
+    ("ominous_lantern", "lamp", "createevenmorerecipes:ominous_masonry",
+     "minecraft:block/sea_lantern@#7fe0b8|minecraft:block/polished_deepslate@#4a6a66", "Ominous Lantern", {"light": 12}),
+    ("ominous_bars", "bars", "createevenmorerecipes:ominous_masonry", "minecraft:block/iron_bars@#4a6a66", "Ominous Bars"),
+    ("ominous_idol", "statue", "createevenmorerecipes:ominous_masonry",
+     "minecraft:block/dark_oak_planks|minecraft:block/polished_deepslate@#4a6a66", "Ominous Idol"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

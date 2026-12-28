@@ -1,12 +1,22 @@
 package com.more_recipes.even_more_recipes.workshop.sensor;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.Block;
+import java.util.function.Supplier;
 
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.util.DisplayKit;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.sensor.SensorBlock.Output;
 
@@ -14,20 +24,28 @@ import com.more_recipes.even_more_recipes.workshop.sensor.SensorBlock.Output;
 public final class GeneratedSensors {
 
     public static final List<ItemLike> ITEMS = new ArrayList<>();
+    private static final Map<String, Supplier<Block>> sensors = new HashMap<>();
 
     static {
-        sensor("low_tank_alarm", SensorReading.FLUID, Output.WINDOW, 0, 3, 10, 8);
-        sensor("full_tank_alarm", SensorReading.FLUID, Output.SWITCH, 13, 2, 10, 8);
-        sensor("yield_monitor", SensorReading.YIELD, Output.ANALOG, 1, 2, 10, 8);
-        sensor("vibration_monitor", SensorReading.VIBRATION, Output.ANALOG, 1, 2, 10, 8);
+        sensor("low_tank_alarm", SensorReading.FLUID, Output.WINDOW, 0, 3, 10, 8, null);
+        sensor("full_tank_alarm", SensorReading.FLUID, Output.SWITCH, 13, 2, 10, 8, null);
+        sensor("yield_monitor", SensorReading.YIELD, Output.ANALOG, 1, 2, 10, 8, null);
+        sensor("vibration_monitor", SensorReading.VIBRATION, Output.ANALOG, 1, 2, 10, 8, null);
+        sensor("omen_sensor", SensorReading.OMEN, Output.ANALOG, 1, 2, 10, 16, null);
+        sensor("raid_siren", SensorReading.RAID, Output.SWITCH, 1, 2, 10, 8, () -> BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("minecraft:event.raid.horn")));
+        DisplayKit.attach(OmenReadout.OMEN, sensors.get("omen_sensor"));
+        DisplayKit.attach(OmenReadout.RAID, sensors.get("raid_siren"));
     }
 
     private GeneratedSensors() {}
 
-    private static void sensor(String id, SensorReading reading, Output output, int threshold, int ticks, int interval, int range) {
-        SensorBlock.Spec spec = new SensorBlock.Spec(reading, output, threshold, ticks, interval, range);
-        ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
-            properties -> new SensorBlock(properties, spec), WorkshopMachines.properties(MapColor.METAL))));
+    private static void sensor(String id, SensorReading reading, Output output, int threshold, int ticks, int interval, int range,
+                               Supplier<SoundEvent> sound) {
+        SensorBlock.Spec spec = new SensorBlock.Spec(reading, output, threshold, ticks, interval, range, sound);
+        DeferredBlock<Block> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
+            properties -> new SensorBlock(properties, spec), WorkshopMachines.properties(MapColor.METAL));
+        sensors.put(id, block::get);
+        ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block));
     }
 
     /** Loading the class registers everything above. */

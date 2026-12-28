@@ -50,7 +50,8 @@ def check(e):
 
 def spec(e, does):
     kind, *numbers = e["area"]
-    out = "AreaDeviceSpec.%s(%s)" % (kind, ", ".join(map(str, numbers))) + action_code(does)
+    out = "AreaDeviceSpec.%s(%s)" % (kind, ", ".join(map(str, numbers))) + action_code([d for d in does if d[0] != "omen"])
+    out += "".join(".omen(%d)" % d[1] for d in does if d[0] == "omen")
     if "clear" in e["does"]:
         out += ".clearsClouds()"
     if e.get("when", "always") != "always":

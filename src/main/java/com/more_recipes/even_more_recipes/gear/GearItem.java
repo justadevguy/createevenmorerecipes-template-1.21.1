@@ -22,6 +22,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -47,7 +50,7 @@ public class GearItem extends Item {
     protected final GearSpec spec;
 
     public GearItem(Properties properties, GearSpec spec) {
-        super(spec.use == GearSpec.Use.THROW ? properties.stacksTo(16)
+        super(spec.use == GearSpec.Use.THROW || spec.use == GearSpec.Use.DRINK ? properties.stacksTo(16)
             : spec.fluid == null && spec.uses > 0 ? properties.durability(spec.uses) : properties.stacksTo(1));
         this.spec = spec;
     }
@@ -160,6 +163,8 @@ public class GearItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (spec.use == GearSpec.Use.DRINK)
+            return ItemUtils.startUsingInstantly(level, player, hand);
         if (spec.use != GearSpec.Use.SPRAY && spec.use != GearSpec.Use.THROW)
             return InteractionResultHolder.pass(stack);
         if (!ready(stack, player)) {
@@ -181,6 +186,29 @@ public class GearItem extends Item {
             player.getCooldowns().addCooldown(this, spec.cooldown);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return spec.use == GearSpec.Use.DRINK ? UseAnim.DRINK : super.getUseAnimation(stack);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        return spec.use == GearSpec.Use.DRINK ? 32 : super.getUseDuration(stack, entity);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
+        if (spec.use != GearSpec.Use.DRINK)
+            return super.finishUsingItem(stack, level, user);
+        if (level instanceof ServerLevel server)
+            spec.actions.forEach(action -> action.entity(server, user, user, user.position()));
+        ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+        if (user instanceof Player player)
+            return ItemUtils.createFilledResult(stack, player, bottle);
+        stack.shrink(1);
+        return stack.isEmpty() ? bottle : stack;
     }
 
     private void spray(ServerLevel level, Player player) {
@@ -213,6 +241,8 @@ public class GearItem extends Item {
             if (entity instanceof LivingEntity target && target.isAlive()
                 && !(target instanceof Player other && user instanceof Player player && !player.canHarmPlayer(other)))
                 spec.actions.forEach(action -> action.entity(level, user, target, from));
+        if (spec.self && user != null && box.intersects(user.getBoundingBox()) && user.isAlive())
+            spec.actions.forEach(action -> action.entity(level, user, user, from));
         for (BlockPos pos : cells)
             if (level.isLoaded(pos))
                 spec.actions.forEach(action -> action.block(level, user, pos));

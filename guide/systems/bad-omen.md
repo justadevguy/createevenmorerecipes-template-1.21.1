@@ -1,7 +1,7 @@
 # Bad Omen: renewable Ominous Bottles
 
-Plan: `guide/plans/bad-omen-plan.md` (chat 1 built: making the omen; chat 2: using it). Everything is table content; the only Java is the
-`raiders` farm work.
+Plan: `guide/plans/archive/bad-omen-plan.md` (chat 1: making the omen; chat 2: using it). Content is table lines; the Java is the `raiders`
+farm work, the censer's omen, the two omen readings and the drink and cure kinds of gear.
 
 ## Chat 1: making the omen (built)
 
@@ -19,6 +19,19 @@ Plan: `guide/plans/bad-omen-plan.md` (chat 1 built: making the omen; chat 2: usi
   250 mB level I + 2 essence = level III; 250 mB level III + 4 essence = level V.
 - Advancements `omen/*`, Ponder `omen_line` (`scenes_table.py`) and the farm table's collector scene, JEI info on the items and fluids.
 
-## For chat 2
+## Chat 2: using the omen (built)
+
+- **Omen Censer** (`area_devices_table.py`, `("omen", 600)`; Compressed too): 6 blocks around, only with a redstone signal, 100 mB a gift
+  from `#createevenmorerecipes:omen_extracts`. The extract sets the level (I-V). Players who already have a Raid or Trial Omen are skipped,
+  and nothing is used when nobody needs it (`AreaDeviceBlockEntity.giveOmen`).
+- **Omen Sensor** (`sensors_table.py`, reads `omen`): 3 a level of the strongest Bad, Raid or Trial Omen within 16 blocks. Display Link:
+  player omens or raid waves (`workshop/sensor/OmenReadout`).
+- **Raid Siren** (reads `raid`): signal while a raid runs where it stands, raid horn when it starts.
+- **Flasks and drinks** (`gear_table.py`): Omen Flask (I) and Dire Omen Flask (V), thrown, 100 minutes like a drunk bottle; Lingering Omen Tonic (I, 10
+  hours); Omen Antidote takes off Bad, Raid and Trial Omen. New gear kind `"drink"`, action `"cure"` and option `"self"` (a thrown item
+  hits its thrower; also set on the older "you and everyone near" flasks, which did not).
+- **Decor** (`gen_decor.py`): Ominous Masonry and Tile sets, chiseled block, column, lantern, bars, idol.
 
 Level of a held bottle: `DataComponents.OMINOUS_BOTTLE_AMPLIFIER`. The Bottle of Dread still needs an Ominous Trial Key.
+
+NOT done: nothing seen or played in game (raid detection, censer, drinks).

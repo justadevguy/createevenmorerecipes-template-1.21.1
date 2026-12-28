@@ -377,6 +377,8 @@ public final class GeneratedMachineScenes {
         "trunk_station",
         "water_monitor",
         "compressed_water_monitor",
+        "omen_censer",
+        "compressed_omen_censer",
         "museum_case",
         "museum_plinth",
         "offcut_bin",
@@ -386,6 +388,8 @@ public final class GeneratedMachineScenes {
         "low_tank_alarm",
         "full_tank_alarm",
         "yield_monitor",
+        "omen_sensor",
+        "raid_siren",
     };
 
     private GeneratedMachineScenes() {}
@@ -713,6 +717,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("trunk_station", GeneratedMachineScenes::trunkStation, tag);
         helper.forComponents(id("water_monitor"), id("compressed_water_monitor"))
             .addStoryBoard("water_monitor", GeneratedMachineScenes::waterMonitor, tag);
+        helper.forComponents(id("omen_censer"), id("compressed_omen_censer"))
+            .addStoryBoard("omen_censer", GeneratedMachineScenes::omenCenser, tag);
         helper.forComponents(id("museum_case"))
             .addStoryBoard("museum_case", GeneratedMachineScenes::museumCase, tag);
         helper.forComponents(id("museum_plinth"))
@@ -731,6 +737,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("full_tank_alarm", GeneratedMachineScenes::fullTankAlarm, AllCreatePonderTags.REDSTONE, tag);
         helper.forComponents(id("yield_monitor"))
             .addStoryBoard("yield_monitor", GeneratedMachineScenes::yieldMonitor, AllCreatePonderTags.REDSTONE, tag);
+        helper.forComponents(id("omen_sensor"))
+            .addStoryBoard("omen_sensor", GeneratedMachineScenes::omenSensor, AllCreatePonderTags.REDSTONE, tag);
+        helper.forComponents(id("raid_siren"))
+            .addStoryBoard("raid_siren", GeneratedMachineScenes::raidSiren, AllCreatePonderTags.REDSTONE, tag);
     }
 
     private static ResourceLocation id(String path) {
@@ -746,6 +756,10 @@ public final class GeneratedMachineScenes {
     }
 
     private static FluidStack fluid(String id, int amount) {
+        if (id.startsWith("#"))
+            return BuiltInRegistries.FLUID.getTag(TagKey.create(Registries.FLUID, ResourceLocation.parse(id.substring(1))))
+                .flatMap(tag -> tag.stream().filter(holder -> holder.value().defaultFluidState().isSource()).findFirst())
+                .map(holder -> new FluidStack(holder.value(), amount)).orElse(FluidStack.EMPTY);
         return new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(id)), amount);
     }
 
@@ -9063,6 +9077,60 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void omenCenser(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("omen_censer", "Working an area with the Omen Censer");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(94)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Burns omen extract to mark everyone near with Bad Omen, ready for a raid or an ominous trial.");
+        scene.idle(104);
+        scene.world().showSection(util.select().fromTo(2, 1, 3, 2, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(2, 1, 4), fluid("#createevenmorerecipes:omen_extracts", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 4)))
+            .text("Pipe its fluid in.");
+        scene.idle(70);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(0, 1, 0, 4, 1, 4), 60);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 0)))
+            .text("It works on everything within 6 blocks of it.");
+        scene.idle(70);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "powered", "true");
+        scene.idle(5);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It works while it has a redstone signal.");
+        scene.idle(70);
+        scene.world().setBlock(util.grid().at(2, 1, 2), block("createevenmorerecipes:compressed_omen_censer").defaultBlockState(), true);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "facing", "west");
+        scene.idle(5);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Compressed Omen Censer reaches twice as far.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
     public static void museumCase(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("museum_case", "Storing with the Museum Case");
@@ -9433,6 +9501,116 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(1, 1, 2))
             .text("It passes the reading on as a signal of the same strength, 0 to 15.");
         scene.idle(83);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(1, 1, 2))
+            .text("Every side but the watched one gives the signal.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(pos), Pointing.DOWN, 40).rightClick();
+        scene.idle(10);
+        scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 0), false);
+        scene.world().modifyBlock(util.grid().at(1, 1, 2), s -> s.setValue(BlockStateProperties.LIT, false), false);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pos))
+            .text("A click with an empty hand turns its signal inside out.");
+        scene.idle(74);
+        scene.markAsFinished();
+    }
+
+    public static void omenSensor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("omen_sensor", "Watching with the Omen Sensor");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        BlockPos pos = util.grid().at(2, 1, 2);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(pos), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(113)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pos))
+            .text("Place the Omen Sensor against the block it should watch. Watches the omens of players near it and the raid around it.");
+        scene.idle(123);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(2, 1, 3))
+            .text("It reads the strongest omen of a player within 16 blocks: 3 a level.");
+        scene.idle(84);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 15), false);
+        scene.world().modifyBlock(util.grid().at(1, 1, 2), s -> s.setValue(BlockStateProperties.LIT, true), false);
+        scene.effects().indicateRedstone(pos);
+        scene.idle(10);
+        scene.overlay().showText(73)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(1, 1, 2))
+            .text("It passes the reading on as a signal of the same strength, 0 to 15.");
+        scene.idle(83);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(1, 1, 2))
+            .text("Every side but the watched one gives the signal.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(pos), Pointing.DOWN, 40).rightClick();
+        scene.idle(10);
+        scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 0), false);
+        scene.world().modifyBlock(util.grid().at(1, 1, 2), s -> s.setValue(BlockStateProperties.LIT, false), false);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pos))
+            .text("A click with an empty hand turns its signal inside out.");
+        scene.idle(74);
+        scene.markAsFinished();
+    }
+
+    public static void raidSiren(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("raid_siren", "Watching with the Raid Siren");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        BlockPos pos = util.grid().at(2, 1, 2);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(pos), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(109)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pos))
+            .text("Place the Raid Siren against the block it should watch. Sounds the raid horn and signals while a raid runs here.");
+        scene.idle(119);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(2, 1, 3))
+            .text("It reads the raid around it: 1 before the first wave, then 2 a wave.");
+        scene.idle(84);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.world().modifyBlock(pos, s -> s.setValue(BlockStateProperties.POWER, 15), false);
+        scene.world().modifyBlock(util.grid().at(1, 1, 2), s -> s.setValue(BlockStateProperties.LIT, true), false);
+        scene.effects().indicateRedstone(pos);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(1, 1, 2))
+            .text("From 1 of 15 on, it gives a full signal.");
+        scene.idle(70);
         scene.overlay().showText(60)
             .attachKeyFrame()
             .placeNearTarget()

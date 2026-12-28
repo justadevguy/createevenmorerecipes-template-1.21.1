@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/ominous_masonry",
+    "side": "createevenmorerecipes:block/decor/ominous_masonry",
+    "top": "createevenmorerecipes:block/decor/ominous_masonry"
+  }
+}

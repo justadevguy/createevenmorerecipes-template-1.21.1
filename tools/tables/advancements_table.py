@@ -103,4 +103,12 @@ ADVANCEMENTS = [
     ('omen/dire', 'dire_omen_extract_bucket', 'omen/bottle', 'The Worst Omen', 'Concentrate the extract all the way to level V', {'frame': 'challenge', 'xp': 100}),
     ('omen/collector', 'omen_collector', 'omen/root', 'Harvesting Fear', 'Place an Omen Collector', {'place': 'omen_collector'}),
     ('omen/essence', 'omen_essence', 'omen/collector', 'Raw Menace', 'Collect Omen Essence', {'frame': 'goal', 'xp': 50}),
+    # Bad Omen chat 2
+    ('omen/censer', 'omen_censer', 'omen/bottle', 'Marked on Demand', 'Place an Omen Censer', {'place': 'omen_censer'}),
+    ('omen/sensor', 'omen_sensor', 'omen/censer', 'Watching the Signs', 'Place an Omen Sensor', {'place': 'omen_sensor'}),
+    ('omen/siren', 'raid_siren', 'omen/sensor', 'Sound the Horn', 'Place a Raid Siren', {'place': 'raid_siren'}),
+    ('omen/flask', 'omen_flask', 'omen/bottle', 'Catch This', 'Make an omen flask', {'get': ['omen_flask', 'dire_omen_flask']}),
+    ('omen/antidote', 'omen_antidote', 'omen/bottle', 'Second Thoughts', 'Brew an Omen Antidote'),
+    ('omen/marked', 'minecraft:ominous_bottle', 'omen/bottle', 'Asking for It', 'Carry Bad Omen', {'effect': 'minecraft:bad_omen'}),
+    ('omen/shrine', 'ominous_idol', 'omen/bottle', 'Unwholesome Decor', 'Carve an Ominous Idol'),
 ]

@@ -5,6 +5,7 @@ recipe, names, tooltip, JEI page.
 An entry is a dict:
   id        "foam_pistol"
   kind      "tool"            a click turns one block into another ("changes")
+            "drink"           drunk: works on the drinker ("does"), one item each, leaves a Glass Bottle
             ("spray", 6)      right-click: hits everything in a line of 6 blocks ("does")
             ("throw", 3)      thrown, one item each: hits everything within 3 blocks ("does")
             ("wear", "head")  head chest legs feet: works on the wearer once a second ("does")
@@ -12,6 +13,7 @@ An entry is a dict:
   changes   [("minecraft:stone", "minecraft:cobblestone"), ("#minecraft:logs", "minecraft:oak_log")]   block or tag -> block. No metal or
             other value out of nothing: the world pays for each change
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds, and lights the ground  "douse" puts out fires  ("push", 1.0)  ("pull", 0.5)
+                       ("cure", "minecraft:bad_omen") takes an effect off
                        ("effect", "minecraft:slowness", 10, 1)   seconds, level from 1. Worn: 15 seconds or more, else it flickers
   runs      ("uses", 250)                   durability; worn gear takes one a second
             ("fluid", "diesel", 2000, 25)   fluid or tag, tank mB, mB a use; filled by a Spout or by clicking a tank
@@ -22,6 +24,7 @@ An entry is a dict:
 Optional:
   name      shown name (default: the id in words)
   cooldown  ticks between two uses (default 10)
+  self      True: a thrown item also hits its thrower when in reach
 
 Travel gear (travel/TravelKit) has "colour": (r, g, b) instead of "look" (it looks like its sibling, repainted), no
 "does"/"runs", and these kinds:
@@ -77,15 +80,15 @@ GEAR = [
                                                       ("effect", "minecraft:weakness", 6, 1)], "look": ("bomb", (180, 184, 196), (250, 250, 210)),
      "info": "A blinding flash that leaves mobs slow and weak. Stand clear.",
      "craft": ([" P ", "PDP", " P "], {"P": "minecraft:paper", "D": "minecraft:glowstone_dust"}, 2)},
-    {"id": "rally_flask", "kind": ("throw", 3), "does": [("effect", "minecraft:strength", 30, 1), ("effect", "minecraft:speed", 30, 1),
+    {"id": "rally_flask", "self": True, "kind": ("throw", 3), "does": [("effect", "minecraft:strength", 30, 1), ("effect", "minecraft:speed", 30, 1),
                                                      ("effect", "minecraft:resistance", 15, 1)], "look": ("handle", (150, 50, 40), (230, 200, 90)),
      "info": "Break it at your feet: you and everyone near fight harder for a while.",
      "craft": ([" S ", "GBG", " G "], {"S": "minecraft:sugar", "G": "minecraft:glass_pane", "B": "minecraft:blaze_powder"}, 2)},
-    {"id": "field_dressing", "kind": ("throw", 2), "does": [("heal", 8), ("effect", "minecraft:regeneration", 10, 2)],
+    {"id": "field_dressing", "self": True, "kind": ("throw", 2), "does": [("heal", 8), ("effect", "minecraft:regeneration", 10, 2)],
      "look": ("vest", (214, 208, 196), (190, 40, 40)), "info": "A medic's bundle. Burst it at your feet to patch up whoever is close.",
      "craft": (["PWP"], {"P": "minecraft:paper", "W": "#minecraft:wool"}, 2)},
     # Trial Chambers expansion chat 2
-    {"id": "gale_flask", "kind": ("throw", 3), "does": [("effect", "minecraft:speed", 20, 2), ("effect", "minecraft:jump_boost", 20, 2),
+    {"id": "gale_flask", "self": True, "kind": ("throw", 3), "does": [("effect", "minecraft:speed", 20, 2), ("effect", "minecraft:jump_boost", 20, 2),
                                                     ("effect", "minecraft:slow_falling", 20, 1)],
      "look": ("bomb", (130, 190, 210), (236, 248, 255)), "info": "A bottled gust: you and everyone near run, leap and land softly.",
      "craft": ([" W ", "GWG", " G "], {"W": "minecraft:wind_charge", "G": "minecraft:glass_pane"}, 2)},
@@ -93,10 +96,24 @@ GEAR = [
                                                         ("effect", "minecraft:slowness", 8, 2)],
      "look": ("bomb", (78, 150, 126), (214, 128, 90)), "info": "A shell of green copper that bursts into a weakening cloud.",
      "craft": ([" C ", "CGC", " C "], {"C": "minecraft:copper_ingot", "G": "minecraft:gunpowder"}, 2)},
-    {"id": "copper_tonic", "kind": ("throw", 2), "does": [("heal", 6), ("effect", "minecraft:absorption", 45, 2)],
+    {"id": "copper_tonic", "self": True, "kind": ("throw", 2), "does": [("heal", 6), ("effect", "minecraft:absorption", 45, 2)],
      "look": ("handle", (214, 128, 90), (246, 214, 160)), "info": "A warm coppery draught: heals and shields whoever is near.",
      "craft": ([" H ", "CBC"], {"H": "minecraft:honey_bottle", "C": "minecraft:copper_ingot", "B": "minecraft:glass_bottle"}, 2)},
     {"id": "wind_boots", "kind": ("wear", "feet"), "does": [("effect", "minecraft:jump_boost", 15, 2), ("effect", "minecraft:speed", 15, 1)],
      "runs": ("uses", 900), "look": ("boots", (110, 176, 190), (222, 132, 88)), "info": "Boots with a breeze caught in the soles.",
      "craft": (["W W", "LOL"], {"W": "minecraft:wind_charge", "L": "minecraft:leather", "O": "overseer_core"}, 1)},
+    # Bad Omen chat 2
+    {"id": "omen_flask", "self": True, "kind": ("throw", 3), "does": [("effect", "minecraft:bad_omen", 6000, 1)],
+     "look": ("bomb", (61, 106, 98), (180, 230, 210)), "info": "Marks you and every player near with Bad Omen when it bursts.",
+     "craft": ([" G ", "GOG", " P "], {"G": "minecraft:glass_pane", "O": "omen_extract_bucket", "P": "minecraft:gunpowder"}, 4)},
+    {"id": "dire_omen_flask", "self": True, "kind": ("throw", 3), "does": [("effect", "minecraft:bad_omen", 6000, 5)],
+     "look": ("bomb", (85, 18, 90), (232, 140, 220)), "info": "Marks you and every player near with the worst Bad Omen when it bursts.",
+     "craft": ([" G ", "GOG", " P "], {"G": "minecraft:glass_pane", "O": "dire_omen_extract_bucket", "P": "minecraft:gunpowder"}, 4)},
+    {"id": "lingering_omen_tonic", "kind": "drink", "does": [("effect", "minecraft:bad_omen", 36000, 1)],
+     "look": ("handle", (70, 120, 108), (232, 180, 70)), "info": "A syrupy omen that stays for ten hours, unless milk or death takes it.",
+     "craft": (["BHB", "BOB"], {"B": "minecraft:glass_bottle", "H": "minecraft:honey_block", "O": "omen_extract_bucket"}, 4)},
+    {"id": "omen_antidote", "kind": "drink",
+     "does": [("cure", "minecraft:bad_omen"), ("cure", "minecraft:raid_omen"), ("cure", "minecraft:trial_omen")],
+     "look": ("handle", (230, 226, 210), (110, 200, 120)), "info": "Clears Bad Omen before you walk into a village.",
+     "craft": (["BHB", " C "], {"B": "minecraft:glass_bottle", "H": "minecraft:honey_bottle", "C": "minecraft:golden_carrot"}, 2)},
 ]

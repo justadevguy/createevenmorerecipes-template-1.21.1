@@ -23,6 +23,9 @@ Optional:
   name      shown name (default: the id in words)
   range     blocks, for players, monsters and dropped_items (default 8)
   interval  ticks between two looks (default 10, at least 2)
+  sound     "minecraft:event.raid.horn": played each time the condition starts to hold
+  display   "omen" | "raid": what a Display Link on it shows (workshop/sensor/OmenReadout)
+  (reads omen: the strongest omen of a player in range, 3 a level; raid: 1, then 2 a wave)
 
 Example:
   {"id": "tank_alarm", "reads": "fluid", "gives": ("switch", 13), "look": ("bronze", (70, 140, 190)),
@@ -47,4 +50,12 @@ SENSORS = [
     {"id": "vibration_monitor", "reads": "vibration", "gives": "analog", "look": ("steel", (200, 90, 60)),
      "craft": (["P", "C", "T"], {"P": "#createevenmorerecipes:gated/plates/steel", "C": "vibration_probe", "T": "thermal_mechanism"}),
      "info": "Listens to the rotor of the turbine it is placed against: 1 for a new rotor, 14 nearly worn out, 15 worn out.", "ponder": False},
+    # Bad Omen chat 2
+    {"id": "omen_sensor", "reads": "omen", "gives": "analog", "look": ("brass", (132, 82, 172)), "range": 16, "display": "omen",
+     "craft": (["PEP", "PMP"], {"P": "#c:plates/brass", "E": "minecraft:amethyst_shard", "M": "create:precision_mechanism"}),
+     "info": "Watches the omens of players near it and the raid around it."},
+    {"id": "raid_siren", "reads": "raid", "gives": ("switch", 1), "look": ("brass", (190, 60, 50)), "display": "raid",
+     "sound": "minecraft:event.raid.horn",
+     "craft": (["PBP", "PMP"], {"P": "#c:plates/brass", "B": "minecraft:bell", "M": "create:precision_mechanism"}),
+     "info": "Sounds the raid horn and signals while a raid runs here."},
 ]

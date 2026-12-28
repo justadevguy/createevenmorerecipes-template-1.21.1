@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:ominous_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ominous_tile_stairs"
+  }
+}
