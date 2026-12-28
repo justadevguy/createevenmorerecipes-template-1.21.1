@@ -97,6 +97,8 @@
     "createevenmorerecipes:riveted_steel_plate_wall",
     "createevenmorerecipes:pressure_hull_wall",
     "createevenmorerecipes:checkered_diner_tile_wall",
-    "createevenmorerecipes:carbon_weave_panel_wall"
+    "createevenmorerecipes:carbon_weave_panel_wall",
+    "createevenmorerecipes:dreadstone_wall",
+    "createevenmorerecipes:dread_bricks_wall"
   ]
 }

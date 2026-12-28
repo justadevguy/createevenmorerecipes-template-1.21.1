@@ -350,6 +350,10 @@ public final class GeneratedMachineScenes {
         "item_flume",
         "district_radiator",
         "snow_gun",
+        "dread_trial_spawner",
+        "bottle_of_dread",
+        "dread_vault",
+        "dread_chart",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -370,6 +374,7 @@ public final class GeneratedMachineScenes {
         "offcut_bin",
         "parts_bin",
         "sheet_locker",
+        "dread_plinth",
         "ammo_crate",
         "low_tank_alarm",
         "full_tank_alarm",
@@ -661,6 +666,12 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("fluid5_radiator", GeneratedMachineScenes::fluid5Radiator, tag);
         helper.forComponents(id("snow_gun"))
             .addStoryBoard("fluid5_snow_gun", GeneratedMachineScenes::fluid5SnowGun, tag);
+        helper.forComponents(id("dread_trial_spawner"), id("bottle_of_dread"))
+            .addStoryBoard("dread_spawner", GeneratedMachineScenes::dreadSpawner, tag);
+        helper.forComponents(id("dread_vault"))
+            .addStoryBoard("dread_vault", GeneratedMachineScenes::dreadVault, tag);
+        helper.forComponents(id("dread_chart"))
+            .addStoryBoard("dread_sanctum", GeneratedMachineScenes::dreadSanctum, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -699,6 +710,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("parts_bin", GeneratedMachineScenes::partsBin, tag);
         helper.forComponents(id("sheet_locker"))
             .addStoryBoard("sheet_locker", GeneratedMachineScenes::sheetLocker, tag);
+        helper.forComponents(id("dread_plinth"))
+            .addStoryBoard("dread_plinth", GeneratedMachineScenes::dreadPlinth, tag);
         helper.forComponents(id("ammo_crate"))
             .addStoryBoard("ammo_crate", GeneratedMachineScenes::ammoCrate, tag);
         helper.forComponents(id("low_tank_alarm"))
@@ -8350,6 +8363,106 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void dreadSpawner(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dread_spawner", "A Dread trial");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 4), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 4), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Walk up with the Dread Omen and a trial spawner turns purple.");
+        scene.idle(78);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("More mobs, better gear, a random modifier on each, and purple hazard clouds.");
+        scene.idle(90);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("One champion has two modifiers and always drops a Dread Key.");
+        scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void dreadVault(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dread_vault", "Opening a Dread Vault");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(71)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("An ominous vault turns purple while you hold a Dread Key nearby.");
+        scene.idle(81);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:dread_key", 1));
+        scene.idle(50);
+        scene.overlay().showText(75)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Each player opens a Dread Vault once, for machine parts and trophies.");
+        scene.idle(85);
+        scene.markAsFinished();
+    }
+
+    public static void dreadSanctum(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dread_sanctum", "The Dread Sanctum");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 0), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 0), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 4), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 4), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A Dread Chart maps the way to a Sanctum, buried deep underground.");
+        scene.idle(82);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 0)))
+            .text("Four spawners there are always purple.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Dread Guardian stands watch over the vaults.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -8996,6 +9109,45 @@ public final class GeneratedMachineScenes {
             .placeNearTarget()
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Click it to open it: it holds 27 stacks.");
+        scene.idle(70);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Funnels, belts and arms work with it, and a comparator reads how full it is.");
+        scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void dreadPlinth(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dread_plinth", "Storing with the Dread Plinth");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A dreadstone plinth that shows off one trophy.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:iron_ingot", 1));
+        scene.idle(50);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Click it with an item to put it in, with an empty hand to take the last one out.");
+        scene.idle(94);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It holds 1 slots of up to 1 items.");
         scene.idle(70);
         scene.overlay().showText(80)
             .attachKeyFrame()

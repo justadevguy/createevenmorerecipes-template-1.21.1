@@ -126,6 +126,54 @@
           "weight": 4
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:dread_rotor",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:dread_catalyst",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:dread_gearset",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:dread_lens",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:champion_sigil",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sanctum_idol",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 9
+        }
+      ]
     }
   ]
 }

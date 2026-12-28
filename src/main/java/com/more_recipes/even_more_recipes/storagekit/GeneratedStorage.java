@@ -14,6 +14,7 @@ public final class GeneratedStorage {
         StorageKit.storage("offcut_bin", new StorageSpec(18, 64, false, "#createevenmorerecipes:scrap", StorageSpec.Look.SHELF, 4, 3), MapColor.METAL);
         StorageKit.storage("parts_bin", new StorageSpec(36, 64, true, null, StorageSpec.Look.CRATE, 3, 3), MapColor.METAL);
         StorageKit.storage("sheet_locker", new StorageSpec(27, 64, true, null, StorageSpec.Look.CASE, 2, 2), MapColor.METAL);
+        StorageKit.storage("dread_plinth", new StorageSpec(1, 1, false, null, StorageSpec.Look.PLINTH, 1, 1), MapColor.METAL);
         StorageKit.storage("ammo_crate", new StorageSpec(27, 64, true, "tacz:ammo", StorageSpec.Look.CRATE, 3, 3), MapColor.METAL, com.more_recipes.even_more_recipes.tacz.ammobox.AmmoCrateBlock::new, com.more_recipes.even_more_recipes.tacz.ammobox.AmmoCrateBlockEntity::new);
     }
 }

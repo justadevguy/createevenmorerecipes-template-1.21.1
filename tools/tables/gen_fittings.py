@@ -16,7 +16,7 @@ KEY = g.MOD + ".fitting."
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "slot", "fits", "look", "craft", "info"}, {"uses", "speed", "yield", "required", "name"})
+    check_keys(e, {"id", "slot", "fits", "look", "info"}, {"craft", "uses", "speed", "yield", "required", "name"})
     if not e["slot"].replace("_", "").isalpha() or not e["slot"].islower():
         sys.exit("%s: a slot is a lower case word" % uid)
     if not 0.25 <= e.get("speed", 1) <= 3 or not 1 <= e.get("yield", 1) <= 1.25 or not 0 <= e.get("uses", 0) <= 100000:
@@ -56,10 +56,11 @@ def main():
             "".join(', "%s"' % m for m in e["fits"])))
         g.save_texture(TEX + uid, g.item_shape(*e["look"]))
         g.flat_item(uid, "%s:%s%s" % (g.MOD, TEX, uid))
-        pattern, keys, *count = e["craft"]
-        g.shaped("crafting/fittings/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid, *count)
-        owned.file(g.ASSETS / ("textures/%s%s.png" % (TEX, uid)), g.ASSETS / ("models/item/%s.json" % uid),
-                   g.RECIPES / ("crafting/fittings/%s.json" % uid))
+        owned.file(g.ASSETS / ("textures/%s%s.png" % (TEX, uid)), g.ASSETS / ("models/item/%s.json" % uid))
+        if "craft" in e:  # without one it comes from loot
+            pattern, keys, *count = e["craft"]
+            g.shaped("crafting/fittings/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid, *count)
+            owned.file(g.RECIPES / ("crafting/fittings/%s.json" % uid))
         what, where = words(e, known)
         owned.lang({KEY + "slot." + e["slot"]: e["slot"].replace("_", " "), key: e.get("name", title(uid)), **g.tooltip(key, e["info"], ("When fitted", what), ("Fitting", where)),
                     **g.info(uid, " ".join((e["info"], what, where)))})

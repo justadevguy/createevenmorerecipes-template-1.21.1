@@ -85,6 +85,9 @@ public final class GeneratedItems {
         add("composite_end_fitting", new Item.Properties());
         add("unfired_plate", new Item.Properties());
         add("dread_key", new Item.Properties());
+        add("guardian_skull", new Item.Properties().stacksTo(16));
+        add("champion_sigil", new Item.Properties());
+        add("sanctum_idol", new Item.Properties());
     }
 
     private GeneratedItems() {}

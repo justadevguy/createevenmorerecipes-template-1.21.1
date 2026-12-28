@@ -7,7 +7,7 @@ An entry is a dict:
   slot    a machine takes one upgrade of each slot kind, one in all (two when Compressed):
           bearing gearset loader flywheel seal servo governor lens motor, or "special": a kind of its own for what fits none of these
   look    (shape, base RGB, accent RGB); shapes of items_table.py
-  craft   (pattern, key[, count]). Keep the gates: guide/rules.md
+  craft   (pattern, key[, count]). Keep the gates: guide/rules.md. Without one it is loot only
   info    what it is, in a sentence. Its numbers are added to the tooltip and JEI page
 Numbers, at least one (a "flywheel", which keeps it running when the power stops, and a "seal", no stress while idle, work without):
   speed   1.25   the machine works 25% faster
@@ -53,4 +53,9 @@ UPGRADES = [
      "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/carbon_steel", "X": "precision_bearing", "T": "thermal_mechanism"})},
     {"id": "calibrated_gearset", "slot": "gearset", "speed": 2.6, "stress": 0.95, "look": ("gear", (130, 150, 170), (80, 120, 180)), "info": "Gears lapped against gauge blocks: fast and light running.",
      "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/titanium", "X": "gauge_block", "T": "thermal_mechanism"})},
+    # Dread trials: loot only (the purple vault and the Dread Guardian)
+    {"id": "dread_gearset", "slot": "gearset", "speed": 2.2, "stress": 0.75, "look": ("gear", (120, 72, 168), (232, 190, 255)),
+     "info": "Gears of an unknown purple alloy that run fast and nearly without drag."},
+    {"id": "dread_lens", "slot": "lens", "yield": 1.25, "look": ("disc", (168, 112, 216), (232, 190, 255)),
+     "info": "A purple lens that picks out what a machine would otherwise throw away."},
 ]

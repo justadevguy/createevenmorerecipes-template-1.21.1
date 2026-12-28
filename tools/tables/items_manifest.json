@@ -1018,5 +1018,56 @@
    "item.createevenmorerecipes.dread_key",
    "item.createevenmorerecipes.dread_key.tooltip.summary"
   ]
+ },
+ "guardian_skull": {
+  "hash": "1018472e8245",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/guardian_skull.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/guardian_skull.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:guardian_skull"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.guardian_skull",
+   "item.createevenmorerecipes.guardian_skull.tooltip.summary"
+  ]
+ },
+ "champion_sigil": {
+  "hash": "0b66dc959286",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/champion_sigil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/champion_sigil.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:champion_sigil"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.champion_sigil",
+   "item.createevenmorerecipes.champion_sigil.tooltip.summary"
+  ]
+ },
+ "sanctum_idol": {
+  "hash": "88bb2e60eb8d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sanctum_idol.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sanctum_idol.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:sanctum_idol"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.sanctum_idol",
+   "item.createevenmorerecipes.sanctum_idol.tooltip.summary"
+  ]
  }
 }

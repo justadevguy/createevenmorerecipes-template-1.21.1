@@ -161,4 +161,8 @@ ITEMS = [
      {"tip": "A soft clay blank. Smelt it into a _Dinner Plate_."}),
     # Dread trials: the key of the purple vault (from the Dread spawner and its champion)
     ("dread_key", "minecraft:item/ominous_trial_key@#9040d0", [], {"tip": "Opens a _Dread Vault_, once per player."}),
+    # Dread trials: trophies of the Dread Sanctum and the purple vault
+    ("guardian_skull", ("mask", (120, 72, 168), (232, 190, 255)), [], {"tip": "A trophy of the _Dread Guardian_.", "stack": 16, "tags": ["createevenmorerecipes:dread_trophies"]}),
+    ("champion_sigil", ("disc", (132, 72, 196), (232, 190, 255)), [], {"tip": "A trophy of a _Dread champion_.", "tags": ["createevenmorerecipes:dread_trophies"]}),
+    ("sanctum_idol", "minecraft:item/totem_of_undying@#9040d0", [], {"tip": "A rare trophy from the _Dread Vault_.", "tags": ["createevenmorerecipes:dread_trophies"]}),
 ]

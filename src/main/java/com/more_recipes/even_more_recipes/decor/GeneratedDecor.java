@@ -338,6 +338,22 @@ public final class GeneratedDecor {
             new double[] {14, 0, 14, 16, 16, 16},
             new double[] {2, 14, 14, 14, 16, 16},
             new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        add("dreadstone", Block::new, Blocks.ANDESITE);
+        add("dreadstone_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("dreadstone_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("dreadstone_wall", WallBlock::new, Blocks.ANDESITE);
+        add("dread_bricks", Block::new, Blocks.ANDESITE);
+        add("dread_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("dread_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("dread_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("chiseled_dreadstone", Block::new, Blocks.ANDESITE);
+        add("dread_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("dread_lantern", BoxDecorBlock::new, Blocks.ANDESITE, 14, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        add("dread_grate", IronBarsBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

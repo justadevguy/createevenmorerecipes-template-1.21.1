@@ -48,6 +48,10 @@ STORAGE = [
     {"id": "sheet_locker", "slots": 27, "window": True, "shape": "case", "shows": (2, 2), "look": ("steel", (110, 130, 150)),
      "craft": (["TCT", "T T", "TCT"], {"T": "createevenmorerecipes:stainless_trim", "C": "createevenmorerecipes:steel_channel"}),
      "info": "A tall glazed locker that opens like a chest."},
+    # Dread trials
+    {"id": "dread_plinth", "slots": 1, "limit": 1, "shape": "plinth", "look": ((96, 68, 128), (200, 150, 250)),
+     "craft": (["A", "S", "D"], {"A": "minecraft:amethyst_shard", "S": "createevenmorerecipes:dreadstone_slab",
+                                  "D": "createevenmorerecipes:dreadstone"}), "info": "A dreadstone plinth that shows off one trophy."},
     {"id": "ammo_crate", "slots": 27, "window": True, "shape": "crate", "shows": (3, 3), "look": ((86, 94, 52), (200, 160, 60)),
      "only": "tacz:ammo", "tool": "axe", "code": ("tacz.ammobox", "AmmoCrateBlock", "AmmoCrateBlockEntity"),
      "craft": (["PPP", "IBI", "PPP"], {"P": "#minecraft:planks", "I": "create:iron_sheet", "B": "create:brass_casing"}),

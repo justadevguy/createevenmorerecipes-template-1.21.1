@@ -124,6 +124,31 @@
    "createevenmorerecipes.info.item.sheet_locker"
   ]
  },
+ "dread_plinth": {
+  "hash": "80ec8555310d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/dread_plinth_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/dread_plinth_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_plinth/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_plinth.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/dread_plinth.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_plinth"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_plinth",
+   "block.createevenmorerecipes.dread_plinth.tooltip.summary",
+   "block.createevenmorerecipes.dread_plinth.tooltip.condition1",
+   "block.createevenmorerecipes.dread_plinth.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dread_plinth"
+  ]
+ },
  "ammo_crate": {
   "hash": "f8858a0986a8",
   "files": [

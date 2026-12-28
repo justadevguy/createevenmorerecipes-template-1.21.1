@@ -251,6 +251,8 @@
     "createevenmorerecipes:riveted_steel_plate_slab",
     "createevenmorerecipes:pressure_hull_slab",
     "createevenmorerecipes:checkered_diner_tile_slab",
-    "createevenmorerecipes:carbon_weave_panel_slab"
+    "createevenmorerecipes:carbon_weave_panel_slab",
+    "createevenmorerecipes:dreadstone_slab",
+    "createevenmorerecipes:dread_bricks_slab"
   ]
 }
