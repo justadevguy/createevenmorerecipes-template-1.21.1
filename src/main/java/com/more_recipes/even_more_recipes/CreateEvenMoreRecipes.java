@@ -770,6 +770,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.benchkit.BenchKit.init(); // tools/tables/gen_benches.py
         com.more_recipes.even_more_recipes.devicekit.DeviceKit.init(); // tools/tables/gen_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
+        com.more_recipes.even_more_recipes.tacz.ammobox.AmmoBoxes.init(modEventBus); // tools/tables/gen_ammo_boxes.py
         com.more_recipes.even_more_recipes.containerkit.ContainerKit.init(); // tools/tables/gen_containers.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
@@ -1116,6 +1117,7 @@ public class CreateEvenMoreRecipes {
             out.accept(STEEL_SHEET);
             out.accept(STEEL_SHEET_BLOCK_ITEM);
             out.accept(BRASS_SHEET_BLOCK_ITEM);
+            com.more_recipes.even_more_recipes.tacz.ammobox.AmmoBoxes.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.fortified.Fortified.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.steelvariants.SteelVariants.tabItems().forEach(out);

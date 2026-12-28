@@ -30,6 +30,7 @@ PREFIXES = ("jei-",)
 SHARED_OR_SPECIAL_TYPES = {
     "drill_enchant",
     "turning",
+    "ammo_box_upgrade",  # a crafting-table recipe: JEI shows any ShapedRecipe itself
 }
 
 

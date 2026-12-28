@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tool_steel_ammo_box"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.ammo_box.tool_steel_ammo_box.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.ammo_box.tool_steel_ammo_box.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:ammo_box/steel_ammo_box",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tool_steel_ammo_box"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
