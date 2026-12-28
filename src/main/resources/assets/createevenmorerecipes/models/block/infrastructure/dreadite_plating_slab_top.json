@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/infrastructure/dreadite_plating",
+    "top": "createevenmorerecipes:block/infrastructure/dreadite_plating",
+    "side": "createevenmorerecipes:block/infrastructure/dreadite_plating",
+    "particle": "createevenmorerecipes:block/infrastructure/dreadite_plating"
+  }
+}

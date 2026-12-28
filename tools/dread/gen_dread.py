@@ -70,6 +70,13 @@ g.save_texture("item/dread_chart", g.recolour(g.minecraft_texture("item/map"), P
 g.flat_item("dread_chart", "%s:item/dread_chart" % M)
 g.save_texture("entity/dread_guardian", g.recolour(g.minecraft_texture("entity/skeleton/wither_skeleton"), PURPLE))
 g.write_json(g.ASSETS / "models/item/dread_guardian_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+for tool in ("sword", "pickaxe", "axe", "shovel", "hoe"):
+    g.save_texture("item/dreadite_" + tool, g.recolour(g.minecraft_texture("item/netherite_" + tool), PURPLE))
+    g.write_json(g.ASSETS / ("models/item/dreadite_%s.json" % tool),
+                 {"parent": "minecraft:item/handheld", "textures": {"layer0": "%s:item/dreadite_%s" % (M, tool)}})
+    g.tag("minecraft:item/%ss" % tool, ["dreadite_" + tool])
+g.save_texture("item/dread_ward", g.recolour(g.minecraft_texture("item/echo_shard"), PURPLE))
+g.flat_item("dread_ward", "%s:item/dread_ward" % M)
 g.shapeless("crafting/dread_chart", ["minecraft:ominous_trial_key", "minecraft:map"], "dread_chart")
 
 # ---- Loot ------------------------------------------------------------------------------------------------------------
@@ -94,7 +101,13 @@ def enchanted(levels):
     return {"function": "minecraft:enchant_with_levels", "levels": levels, "options": "#minecraft:on_random_loot"}
 
 
+def rounds(ammo, weight, count):
+    return item("tacz:ammo", weight, count, functions=[{"function": "minecraft:set_components",
+                                                       "components": {"minecraft:custom_data": {"AmmoId": "%s:%s" % (M, ammo)}}}])
+
+
 table("spawner_reward", "minecraft:chest", (1, [
+    item("dread_ward", 3, (1, 2)),
     item("dread_key", 4), item("minecraft:emerald", 3, (3, 8)), item("minecraft:golden_carrot", 3, (2, 5)),
     item("minecraft:diamond", 2, (1, 2)), item("minecraft:ominous_bottle", 1), item("dread_chart", 1)]))
 
@@ -103,6 +116,10 @@ table("vault", "minecraft:vault", ({"type": "minecraft:uniform", "min": 3, "max"
     item("minecraft:book", 3, functions=[enchanted(30)]), item("minecraft:diamond_sword", 1, functions=[enchanted(30)]),
     item("minecraft:diamond_pickaxe", 1, functions=[enchanted(30)]), item("minecraft:diamond_chestplate", 1, functions=[enchanted(30)]),
     item("minecraft:enchanted_golden_apple", 1), item("minecraft:heavy_core", 1)]),
+    # Dreadite for the tools, armor and guns, and rounds for the guns
+    (1, [item("dreadite_shard", 1, (2, 4))]),
+    (1, [rounds("dread_30_06", 1, (8, 16)), rounds("dread_12g", 1, (8, 16)), item("dread_ward", 1, (1, 3)),
+         {"type": "minecraft:empty", "weight": 2}]),
     (1, [item("minecraft:totem_of_undying", 1), {"type": "minecraft:empty", "weight": 4}]),
     # Machine parts and upgrades found only here (fittings_table.py, upgrades_table.py), and the trophies
     (1, [item(part, 2) for part in ("dread_rotor", "dread_catalyst", "dread_gearset", "dread_lens")]
@@ -110,6 +127,7 @@ table("vault", "minecraft:vault", ({"type": "minecraft:uniform", "min": 3, "max"
     (1, [item("champion_sigil", 2), item("sanctum_idol", 1), {"type": "minecraft:empty", "weight": 9}]))
 
 table("guardian", "minecraft:entity", (1, [item("guardian_skull")]), (1, [item("dread_key", count=(2, 3))]),
+      (1, [item("dreadite_shard", count=(6, 10))]),
       (2, [item(part) for part in ("dread_rotor", "dread_catalyst", "dread_gearset", "dread_lens")]))
 g.write_json(g.DATA / "loot_table/entities/dread_guardian.json",
              json.loads((g.DATA / "loot_table/dread/guardian.json").read_text()))
@@ -156,6 +174,12 @@ text = {
     "effect.%s.dread_omen" % M: "Dread Omen",
     "%s.dread.champion" % M: "Champion %s",
 }
+text.update({"item.%s.dreadite_%s" % (M, t): "Dreadite " + t.title() for t in ("sword", "pickaxe", "axe", "shovel", "hoe")})
+text["item.%s.dread_ward" % M] = "Dread Ward"
+text.update(g.info("dread_ward", "Right-click a Dread mob to strip one of its modifiers. One Ward is used up."))
+text.update(g.info("dreadite_sword", "A Dreadite blade: its hits wither for 3 seconds."))
+for tool in ("pickaxe", "axe", "shovel", "hoe"):
+    text.update(g.info("dreadite_" + tool, "Mines anything netherite can, faster, with 2400 uses. Repaired with Dreadite Ingots."))
 for name in ("shielded", "explosive", "swift", "vampiric", "splitting"):
     text["%s.dread.modifier.%s" % (M, name)] = name.title()
 text.update(g.info("bottle_of_dread", "Drink it for the Dread Omen (30 minutes). A trial spawner within 14 blocks of you turns purple: "

@@ -28,4 +28,9 @@ casings, a metal only a special machine may make (tools/gates.json).
 """
 
 METALS = [
+    # Dread trials chat 3: only from loot (dreadite_shard), so nothing makes more of it
+    {"id": "dreadite", "ramp": ("1E0A30", "54288C", "9C48D8", "E8BEFF"), "blocks": True, "hardness": 7.0, "resistance": 12,
+     "map": "COLOR_PURPLE",
+     "info": "Made of Dreadite Shards from Dread Vaults. Makes Dreadite tools, armor, guns and building blocks.",
+     "recipes": [("shapeless", "dreadite_ingot", ["4x dreadite_shard"], "dreadite_ingot")]},
 ]

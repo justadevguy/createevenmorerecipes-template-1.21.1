@@ -446,5 +446,53 @@
   ],
   "tags": [],
   "lang": []
+ },
+ "shaped_dreadite_sword": {
+  "hash": "2f90cd452e79",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_sword.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_pickaxe": {
+  "hash": "cba082e93972",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_pickaxe.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_axe": {
+  "hash": "9122e6270412",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_axe.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_shovel": {
+  "hash": "aef1055f3d4c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_shovel.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_dreadite_hoe": {
+  "hash": "06333ae072dd",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dreadite_hoe.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shapeless_dread_ward": {
+  "hash": "addbb037e315",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/dread_ward.json"
+  ],
+  "tags": [],
+  "lang": []
  }
 }
