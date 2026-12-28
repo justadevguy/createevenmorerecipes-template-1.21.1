@@ -40,6 +40,11 @@
     "createevenmorerecipes:find/create_brass_hand_1",
     "createevenmorerecipes:ruin_map/pillager_outpost",
     "createevenmorerecipes:ruin_map/village_cartographer",
-    "createevenmorerecipes:ruin_map/simple_dungeon"
+    "createevenmorerecipes:ruin_map/simple_dungeon",
+    "createevenmorerecipes:chamber_chart/village_cartographer",
+    "createevenmorerecipes:chamber_chart/stronghold_library",
+    "createevenmorerecipes:chamber_chart/abandoned_mineshaft",
+    "createevenmorerecipes:chamber_chart/simple_dungeon",
+    "createevenmorerecipes:chamber_attachments"
   ]
 }

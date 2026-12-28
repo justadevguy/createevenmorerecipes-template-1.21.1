@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:forgehand_trophy"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.curator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.curator.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/forgehand",
+  "criteria": {
+    "archivist_trophy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:archivist_trophy"
+            ]
+          }
+        ]
+      }
+    },
+    "broodkeeper_trophy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:broodkeeper_trophy"
+            ]
+          }
+        ]
+      }
+    },
+    "forgehand_trophy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:forgehand_trophy"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "archivist_trophy"
+    ],
+    [
+      "broodkeeper_trophy"
+    ],
+    [
+      "forgehand_trophy"
+    ]
+  ]
+}

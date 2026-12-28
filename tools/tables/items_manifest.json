@@ -1239,5 +1239,56 @@
    "item.createevenmorerecipes.overseer_core",
    "item.createevenmorerecipes.overseer_core.tooltip.summary"
   ]
+ },
+ "gloom_pulp": {
+  "hash": "9ac565a50b11",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/gloom_pulp.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gloom_pulp.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/milling/parts/gloom_pulp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.gloom_pulp",
+   "item.createevenmorerecipes.gloom_pulp.tooltip.summary"
+  ]
+ },
+ "omen_focus": {
+  "hash": "61b001c68cac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/omen_focus.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/omen_focus.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/omen_focus.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.omen_focus",
+   "item.createevenmorerecipes.omen_focus.tooltip.summary"
+  ]
+ },
+ "tempered_omen_focus": {
+  "hash": "f64015df685b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/tempered_omen_focus.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tempered_omen_focus.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/tempered_omen_focus.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.tempered_omen_focus",
+   "item.createevenmorerecipes.tempered_omen_focus.tooltip.summary"
+  ]
+ },
+ "omen_essence": {
+  "hash": "d991aebf829f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/omen_essence.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/omen_essence.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.omen_essence",
+   "item.createevenmorerecipes.omen_essence.tooltip.summary"
+  ]
  }
 }

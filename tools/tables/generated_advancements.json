@@ -515,5 +515,126 @@
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.title",
    "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description"
   ]
+ },
+ "trial_rooms_archivist": {
+  "hash": "c8e1ab251534",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/archivist.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.archivist.title",
+   "advancements.createevenmorerecipes.trial_rooms.archivist.description"
+  ]
+ },
+ "trial_rooms_broodkeeper": {
+  "hash": "09371fbbbbb2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/broodkeeper.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.broodkeeper.title",
+   "advancements.createevenmorerecipes.trial_rooms.broodkeeper.description"
+  ]
+ },
+ "trial_rooms_forgehand": {
+  "hash": "45950c9274b3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgehand.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forgehand.title",
+   "advancements.createevenmorerecipes.trial_rooms.forgehand.description"
+  ]
+ },
+ "trial_rooms_curator": {
+  "hash": "b14c5dd46b6c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/curator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.curator.title",
+   "advancements.createevenmorerecipes.trial_rooms.curator.description"
+  ]
+ },
+ "omen_root": {
+  "hash": "189c03c7e824",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.root.title",
+   "advancements.createevenmorerecipes.omen.root.description"
+  ]
+ },
+ "omen_pulp": {
+  "hash": "36753f2ba5ab",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/pulp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.pulp.title",
+   "advancements.createevenmorerecipes.omen.pulp.description"
+  ]
+ },
+ "omen_extract": {
+  "hash": "85a58bf6dc64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/extract.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.extract.title",
+   "advancements.createevenmorerecipes.omen.extract.description"
+  ]
+ },
+ "omen_bottle": {
+  "hash": "f887819761f1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/bottle.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.bottle.title",
+   "advancements.createevenmorerecipes.omen.bottle.description"
+  ]
+ },
+ "omen_dire": {
+  "hash": "cb65fce1513f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/dire.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.dire.title",
+   "advancements.createevenmorerecipes.omen.dire.description"
+  ]
+ },
+ "omen_collector": {
+  "hash": "930c54f7f150",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/collector.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.collector.title",
+   "advancements.createevenmorerecipes.omen.collector.description"
+  ]
+ },
+ "omen_essence": {
+  "hash": "619f4ba151d3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/omen/essence.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.omen.essence.title",
+   "advancements.createevenmorerecipes.omen.essence.description"
+  ]
  }
 }

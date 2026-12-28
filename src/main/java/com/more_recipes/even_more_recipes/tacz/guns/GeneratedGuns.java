@@ -11,7 +11,7 @@ public final class GeneratedGuns {
     public static final List<String> PLAIN = List.of("bronze_marshal_pistol", "bronze_militia_rifle", "steel_stubby_bullpup", "steel_line_rifle", "tool_steel_raider_carbine", "tool_steel_longshot_rifle", "cast_iron_support_gun", "titanium_vanguard_rifle", "hardened_bear_revolver", "blazesteel_timeless_pistol");
     /** Guns with a JEI page of their own. */
     public static final List<String> SPECIAL = List.of("capacitor_rifle", "frost_needler", "arc_caster", "rivet_driver");
-    public static final List<String> ATTACHMENTS = List.of("titanium_holo_sight", "cryosteel_dot_sight", "steel_quiet_tube", "red_alloy_sight_laser", "bronze_saddle_grip", "hardened_pistol_mag");
+    public static final List<String> ATTACHMENTS = List.of("titanium_holo_sight", "cryosteel_dot_sight", "steel_quiet_tube", "red_alloy_sight_laser", "bronze_saddle_grip", "hardened_pistol_mag", "overseers_optic", "gale_muzzle");
     /** What a hit of the gun does beyond its damage, by gun id. */
     public static final Map<String, GeneratedRounds.Round> ON_HIT = Map.ofEntries(
         Map.entry("frost_needler", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 140, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 60, 1)))),

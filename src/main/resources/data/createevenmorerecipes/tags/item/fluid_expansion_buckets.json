@@ -320,6 +320,11 @@
     "createevenmorerecipes:flocculant_bucket",
     "createevenmorerecipes:abrasive_slurry_bucket",
     "createevenmorerecipes:high_pressure_water_bucket",
-    "createevenmorerecipes:quench_polymer_bucket"
+    "createevenmorerecipes:quench_polymer_bucket",
+    "createevenmorerecipes:dark_omen_extract_bucket",
+    "createevenmorerecipes:deep_omen_extract_bucket",
+    "createevenmorerecipes:dire_omen_extract_bucket",
+    "createevenmorerecipes:grim_omen_extract_bucket",
+    "createevenmorerecipes:omen_extract_bucket"
   ]
 }

@@ -25,6 +25,15 @@ def quoted(ids):
     return "List.of(%s)" % ", ".join('"%s"' % g.ref(i) for i in ids)
 
 
+def counted(specs):
+    """quoted() for "4x id" specs."""
+    out = []
+    for s in specs:
+        count, _, name = s.rpartition("x ")
+        out.append('"%s%s"' % (count + "x " if count else "", g.ref(name)))
+    return "List.of(%s)" % ", ".join(out)
+
+
 def spec(name):
     return "#" + g.ref(name[1:]) if name.startswith("#") else g.ref(name)
 
@@ -34,6 +43,8 @@ def work(f):
     if kind == "animals" and len(args) == 2:
         feed = '"%s"' % g.ref(f["feed"]) if "feed" in f else "null"
         return "FarmWork.animals(%s, %s, %s, %d)" % (quoted(args[0]), quoted(args[1]), feed, f.get("every", 3000))
+    if kind == "raiders" and len(args) == 3:
+        return "FarmWork.raiders(%s, %s, %s, %d)" % (quoted(args[0]), counted(args[1]), counted(args[2]), f.get("every", 3000))
     if kind in ("harvest", "stalks", "plant") and len(args) == 1:
         return 'FarmWork.%s("%s")' % (kind, spec(args[0]))
     sys.exit('%s: "works" is ("animals", [kinds], [products]), ("harvest", blocks), ("stalks", blocks) or ("plant", soil)' % f["id"])
@@ -42,7 +53,7 @@ def work(f):
 def java():
     rows = "".join('    public static final FarmKit.Tiers %s =\n        FarmKit.machine("%s", %s, MapColor.%s);\n\n'
                    % (f["id"].upper(), f["id"], work(f), f.get("map", "METAL")) for f in FARMS)
-    lists = any(f["works"][0] == "animals" for f in FARMS)
+    lists = any(f["works"][0] in ("animals", "raiders") for f in FARMS)
     imports = ("import java.util.List;\n\n" if lists else "") + ("import net.minecraft.world.level.material.MapColor;\n\n" if FARMS else "")
     return """package com.more_recipes.even_more_recipes.nature.farm;
 

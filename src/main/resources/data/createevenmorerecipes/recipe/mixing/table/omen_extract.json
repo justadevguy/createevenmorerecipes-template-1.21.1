@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:gloom_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:gloom_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:gloom_pulp"
+    },
+    {
+      "item": "createevenmorerecipes:gloom_pulp"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 500
+    },
+    {
+      "item": "createevenmorerecipes:omen_focus"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:omen_extract",
+      "amount": 250
+    },
+    {
+      "id": "createevenmorerecipes:omen_focus",
+      "chance": 0.95
+    }
+  ]
+}

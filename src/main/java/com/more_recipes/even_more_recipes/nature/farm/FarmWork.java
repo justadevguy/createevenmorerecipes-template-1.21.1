@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -42,17 +43,33 @@ public interface FarmWork {
      * used up for it.
      */
     static FarmWork animals(List<String> kinds, List<String> products, String feed, int cooldown) {
+        return gather(kinds, products, null, feed, cooldown);
+    }
+
+    /**
+     * Like {@link #animals} for illagers: a raid captain gives {@code captain} in place of the products. Products may be written
+     * with a count ("4x id"). The mobs are not hurt.
+     */
+    static FarmWork raiders(List<String> kinds, List<String> products, List<String> captain, int cooldown) {
+        return gather(kinds, products, captain, null, cooldown);
+    }
+
+    private static FarmWork gather(List<String> kinds, List<String> products, List<String> captain, String feed, int cooldown) {
         Set<ResourceLocation> types = kinds.stream().map(ResourceLocation::parse).collect(java.util.stream.Collectors.toSet());
         return new FarmWork() {
             @Override
             public void pass(FarmWorkBlockEntity machine, ServerLevel level, int radius, int actions) {
                 String key = "cemr_farm_" + BuiltInRegistries.BLOCK.getKey(machine.getBlockState().getBlock()).getPath()
                     .replace("supercompressed_", "").replace("compressed_", "");
-                List<ItemStack> made = products.stream().map(FarmWork::stack).toList();
+                List<ItemStack> plain = products.stream().map(FarmWork::stack).toList();
+                List<ItemStack> leading = captain == null ? plain : captain.stream().map(FarmWork::stack).toList();
                 int done = 0;
                 for (LivingEntity animal : machine.entitiesInReach(level, radius, LivingEntity.class)) {
-                    if (done >= actions || !machine.fits(made))
+                    if (done >= actions)
                         break;
+                    List<ItemStack> made = animal instanceof Raider raider && raider.isCaptain() ? leading : plain;
+                    if (!machine.fits(made))
+                        continue;
                     if (animal.isBaby() || !types.contains(BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType())))
                         continue;
                     int slot = feed == null ? -1 : machine.slotOf(item(feed));
@@ -62,7 +79,7 @@ public interface FarmWork {
                         continue;
                     if (slot >= 0)
                         machine.inventory().extractItem(slot, 1, false);
-                    made.forEach(machine::store);
+                    made.forEach(stack -> machine.store(stack.copy()));
                     done++;
                 }
                 if (done > 0)
@@ -133,8 +150,10 @@ public interface FarmWork {
         return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
     }
 
-    private static ItemStack stack(String id) {
-        return new ItemStack(item(id));
+    private static ItemStack stack(String spec) {
+        int space = spec.indexOf("x ");
+        return space < 0 ? new ItemStack(item(spec))
+            : new ItemStack(item(spec.substring(space + 2)), Integer.parseInt(spec.substring(0, space)));
     }
 
     private static boolean matches(BlockState state, String spec) {

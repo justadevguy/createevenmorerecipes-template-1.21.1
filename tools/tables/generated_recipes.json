@@ -494,5 +494,101 @@
   ],
   "tags": [],
   "lang": []
+ },
+ "mixing_omen_extract": {
+  "hash": "0208eaa0911f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_dark_omen_extract": {
+  "hash": "5fac81f82015",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/dark_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_deep_omen_extract": {
+  "hash": "f1a9e3cba080",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/deep_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_grim_omen_extract": {
+  "hash": "6b2fb4f3944b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/grim_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "centrifuging_dire_omen_extract": {
+  "hash": "3348780ead6c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/centrifuging/table/dire_omen_extract.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_deep_omen_extract_from_essence": {
+  "hash": "107f356fee70",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/deep_omen_extract_from_essence.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "mixing_dire_omen_extract_from_essence": {
+  "hash": "a22cffa38ce2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table/dire_omen_extract_from_essence.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_1": {
+  "hash": "af0376d50813",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_1.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_2": {
+  "hash": "85a2fe421c3a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_2.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_3": {
+  "hash": "5b910e1d1e8c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_3.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_4": {
+  "hash": "71146f47c58a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_4.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "filling_ominous_bottle_5": {
+  "hash": "76616f23fdb5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/table/ominous_bottle_5.json"
+  ],
+  "tags": [],
+  "lang": []
  }
 }

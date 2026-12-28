@@ -124,15 +124,16 @@ def attachment(owned, entry, sort, tags):
     textures += retexture(disp, "attachment/slot", "slot", aid, PAL[color][0], 0.45)
     display = g.ASSETS / ("display/attachments/%s_display.json" % aid)
     g.write_json(display, disp)
-    materials = mats(extra)
-    recipe = g.RECIPES / ("gunsmith/%s.json" % aid)
-    smith(recipe, materials, {"type": "attachment", "group": idx["type"], "id": "%s:%s" % (M, aid)})
+    recipes = []
+    if extra:
+        recipes.append(g.RECIPES / ("gunsmith/%s.json" % aid))
+        smith(recipes[0], mats(extra), {"type": "attachment", "group": idx["type"], "id": "%s:%s" % (M, aid)})
     for tag in groups:
         assert (PACK / ("data/tacz/tacz_tags/attachments/%s.json" % tag)).exists(), tag
         tags.setdefault(tag, []).append("%s:%s" % (M, aid))
     if not groups:  # no tag of its own (lasers): the guns list it themselves
         tags.setdefault(None, []).append("%s:%s" % (M, aid))
-    owned.file(index, data, display, recipe, *textures)
+    owned.file(index, data, display, *recipes, *textures)
     owned.lang({"%s.attachment.%s.name" % (M, aid): name, "%s.attachment.%s.desc" % (M, aid): desc})
 
 
@@ -186,7 +187,8 @@ def advancements(owned):
         "Bronze to Masterwork. Build them at a Gun Smith Table or Mechanical Gunsmith.")
     lang["%s.info.gun.attachments" % M] = (
         "Attachments for the new guns: Titanium Holo Sight, Cryosteel Dot Sight, Steel Quiet Tube, Red-Alloy Sight Laser, "
-        "Bronze Saddle Grip and Hardened Pistol Magazine. They fit any gun that takes their kind.")
+        "Bronze Saddle Grip and Hardened Pistol Magazine. They fit any gun that takes their kind. The Overseer's Optic and "
+        "Gale Muzzle are found only in trial chambers.")
     owned.lang(lang)
 
 
