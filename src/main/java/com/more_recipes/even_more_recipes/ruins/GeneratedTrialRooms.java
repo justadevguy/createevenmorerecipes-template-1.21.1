@@ -12,7 +12,8 @@ public final class GeneratedTrialRooms {
         new TrialRooms.Room("hidden_treasury", "minecraft:trial_chambers/hallway", 5),
         new TrialRooms.Room("trapped_crossing", "minecraft:trial_chambers/hallway", 6),
         new TrialRooms.Room("parkour_hallway", "minecraft:trial_chambers/hallway", 8),
-        new TrialRooms.Room("bulb_vault", "minecraft:trial_chambers/hallway", 6));
+        new TrialRooms.Room("bulb_vault", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("overseer_wing", "minecraft:trial_chambers/hallway", 30));
 
     private GeneratedTrialRooms() {
     }

@@ -21,7 +21,15 @@ public final class GeneratedMobs {
         new MobSpec("siege_walker", "walker", 0x40444C, 0xFFA020, 300.0, 10.0, 0.22, 12.0, 1.0, 1.0, 40, "", BossEvent.BossBarColor.YELLOW,
             List.of(MobSpec.p("front_armor", 0.35D, 1.5D), MobSpec.p("slam", 5, 10, 120), MobSpec.p("mortar", 3.5D, 12, 100), MobSpec.p("below", 0.5D, "summon", "createevenmorerecipes:legion_grenadier", 2, 400), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 3))),
         new MobSpec("legion_warlord", "vindicator", 0x1C1C20, 0xD8B040, 350.0, 12.0, 0.0, 9.0, 0.9, 1.4, 40, "minecraft:netherite_axe", BossEvent.BossBarColor.RED,
-            List.of(MobSpec.p("slam", 5, 9, 140), MobSpec.p("rally", 0.66D), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:war_hound", 3, 300), MobSpec.p("below", 0.66D, "mortar", 3, 10, 120), MobSpec.p("below", 0.33D, "leap", 60), MobSpec.p("below", 0.33D, "hook", 16, 90), MobSpec.p("enrage", 0.33D))));
+            List.of(MobSpec.p("slam", 5, 9, 140), MobSpec.p("rally", 0.66D), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:war_hound", 3, 300), MobSpec.p("below", 0.66D, "mortar", 3, 10, 120), MobSpec.p("below", 0.33D, "leap", 60), MobSpec.p("below", 0.33D, "hook", 16, 90), MobSpec.p("enrage", 0.33D))),
+        new MobSpec("copper_sentry", "vindicator", 0xC06C4A, 0x4AA58C, 34.0, 8.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_axe", null,
+            List.of(MobSpec.p("shield"), MobSpec.p("resist", "projectile", 0.4D))),
+        new MobSpec("rust_crawler", "spider", 0x8A4A28, 0x3B6B5A, 18.0, 4.0, 0.0, 3.0, 0.0, 0.8, 0, "", null,
+            List.of(MobSpec.p("on_hit", "minecraft:weakness", 5, 0), MobSpec.p("death_blast", 1.0D))),
+        new MobSpec("gale_shade", "stray", 0x9FC4D0, 0x35506A, 24.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:bow", null,
+            List.of(MobSpec.p("arrows", "minecraft:levitation"), MobSpec.p("blink", 140))),
+        new MobSpec("overseer", "vindicator", 0x2F5D50, 0xE0884E, 320.0, 10.0, 0.0, 9.0, 0.9, 1.5, 40, "minecraft:netherite_axe", BossEvent.BossBarColor.GREEN,
+            List.of(MobSpec.p("slam", 5, 9, 130), MobSpec.p("pull", 12, 160), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rust_crawler", 3, 300), MobSpec.p("below", 0.66D, "lob", "cloud:minecraft:poison", 2.5D, 110), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:copper_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))));
 
     private GeneratedMobs() {
     }

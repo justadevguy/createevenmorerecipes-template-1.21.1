@@ -405,5 +405,60 @@
    "advancements.createevenmorerecipes.war_ruins.warlord.title",
    "advancements.createevenmorerecipes.war_ruins.warlord.description"
   ]
+ },
+ "trial_rooms_root": {
+  "hash": "3c3c1b85c870",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.root.title",
+   "advancements.createevenmorerecipes.trial_rooms.root.description"
+  ]
+ },
+ "trial_rooms_key": {
+  "hash": "e3face9f86cf",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.key.title",
+   "advancements.createevenmorerecipes.trial_rooms.key.description"
+  ]
+ },
+ "trial_rooms_inhabitants": {
+  "hash": "54399d12818e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/inhabitants.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.inhabitants.title",
+   "advancements.createevenmorerecipes.trial_rooms.inhabitants.description"
+  ]
+ },
+ "trial_rooms_overseer": {
+  "hash": "3a7e54536972",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/overseer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.overseer.title",
+   "advancements.createevenmorerecipes.trial_rooms.overseer.description"
+  ]
+ },
+ "trial_rooms_gale_hammer": {
+  "hash": "4dcb566ca048",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/gale_hammer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.gale_hammer.title",
+   "advancements.createevenmorerecipes.trial_rooms.gale_hammer.description"
+  ]
  }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:verdigris_tile"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:verdigris_tile_wall"
+  }
+}

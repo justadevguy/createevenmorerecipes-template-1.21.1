@@ -18,11 +18,13 @@ KEYS = {"set", "name", "material", "pieces", "durability", "speed", "bonus", "en
         "stick", "craft", "on_hit", "about"}
 HITS = {"effect": "sii", "knockback": "n", "fire": "i", "lifesteal": "n", "bonus": "sn"}
 # piece -> (recipe pattern: M material, S stick), item tags
-PIECES = {"sword": (["M", "M", "S"], ["swords"]), "cleaver": (["MM", "MM", " S"], ["swords"]), "dagger": (["M", "S"], ["swords"]),
+PIECES = {"hammer": ([" M ", " S ", " S "], ["swords"]), "shield": (["MSM", "MMM", " M "], []),
+          "sword": (["M", "M", "S"], ["swords"]), "cleaver": (["MM", "MM", " S"], ["swords"]), "dagger": (["M", "S"], ["swords"]),
           "pickaxe": (["MMM", " S ", " S "], ["pickaxes"]), "axe": (["MM", "MS", " S"], ["axes"]),
           "shovel": (["M", "S", "S"], ["shovels"]), "hoe": (["MM", " S", " S"], ["hoes"])}
 # 16x16 art: the head's pixels as (x, y); the handle is drawn under it from the lower left
 HEADS = {
+    "hammer": [(x, y) for x in range(16) for y in range(16) if -3 <= x - y - 6 <= 3 and 11 <= x + y <= 17 and x >= 6],
     "sword": [(x, y) for x in range(16) for y in range(16) if 0 <= x + y - 14 <= 2 and x >= 6 and y <= 9],
     "cleaver": [(x, y) for x in range(16) for y in range(16) if -3 <= x + y - 14 <= 2 and x - y >= -2 and x >= 6 and y <= 8],
     "dagger": [(x, y) for x in range(16) for y in range(16) if 0 <= x + y - 14 <= 2 and 6 <= x <= 11],
@@ -32,7 +34,7 @@ HEADS = {
     "shovel": [(x, y) for x in range(9, 15) for y in range(1, 7) if 13 <= x + y <= 17 and 5 <= x - y <= 11],
     "hoe": [(6, 3), (7, 2), (8, 2), (9, 2), (10, 2), (11, 2), (11, 3), (12, 3), (7, 3), (8, 3), (9, 3), (10, 3), (12, 4)],
 }
-HANDLE = {"dagger": 5, "sword": 5, "cleaver": 6}
+HANDLE = {"hammer": 9, "dagger": 5, "sword": 5, "cleaver": 6}
 
 
 def art(piece, dark, light):
@@ -70,17 +72,55 @@ def check(s):
             sys.exit("%s: bad on_hit %r (see weapons_table.py)" % (name, hit))
 
 
+def write_shield(owned, s, uid):
+    """A plate and a grip as a block model, raised by the "blocking" override (the property: WeaponKit on the client)."""
+    dark, light = s["colours"]
+    img = Image.new("RGBA", (16, 16), (*dark, 255))
+    g.rect(img, 1, 1, 15, 15, light)
+    g.rect(img, 2, 2, 14, 14, tuple((a + b) // 2 for a, b in zip(dark, light)))
+    g.rect(img, 6, 6, 10, 10, light)
+    for x in (3, 12):
+        for y in (3, 12):
+            g.rect(img, x, y, x + 1, y + 1, dark)
+    g.save_texture("item/" + uid, img)
+    owned.file(g.ASSETS / ("textures/item/%s.png" % uid))
+    face = {"texture": "#plate", "uv": [0, 0, 16, 16]}
+    elements = [{"from": [2, -3, 7], "to": [14, 19, 8], "faces": {d: face for d in ("north", "south", "east", "west", "up", "down")}},
+                {"from": [7, 5, 8], "to": [9, 11, 12], "faces": {d: {"texture": "#plate", "uv": [0, 0, 2, 2]}
+                                                             for d in ("north", "south", "east", "west", "up", "down")}}]
+    hold = {"thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [3, 1, 1], "scale": [0.8, 0.8, 0.8]},
+            "thirdperson_lefthand": {"rotation": [0, 90, 0], "translation": [-3, 1, -1], "scale": [0.8, 0.8, 0.8]},
+            "firstperson_righthand": {"rotation": [0, 180, 5], "translation": [-5, 0, -4], "scale": [0.8, 0.8, 0.8]},
+            "firstperson_lefthand": {"rotation": [0, 180, 5], "translation": [5, 0, -4], "scale": [0.8, 0.8, 0.8]},
+            "gui": {"rotation": [15, 155, -5], "translation": [0, 0, 0], "scale": [0.65, 0.65, 0.65]},
+            "ground": {"translation": [0, 3, 0], "scale": [0.4, 0.4, 0.4]}, "fixed": {"rotation": [0, 180, 0], "scale": [0.7, 0.7, 0.7]}}
+    raised = dict(hold, thirdperson_righthand={"rotation": [45, 135, 0], "translation": [3, 4, 0], "scale": [0.8, 0.8, 0.8]},
+                  thirdperson_lefthand={"rotation": [45, 135, 0], "translation": [-3, 4, 0], "scale": [0.8, 0.8, 0.8]},
+                  firstperson_righthand={"rotation": [0, 180, -5], "translation": [-9, 2, -5], "scale": [0.8, 0.8, 0.8]},
+                  firstperson_lefthand={"rotation": [0, 180, -5], "translation": [9, 2, -5], "scale": [0.8, 0.8, 0.8]})
+    textures = {"plate": "%s:item/%s" % (M, uid), "particle": "%s:item/%s" % (M, uid)}
+    for name, display, extra in ((uid, hold, {"overrides": [{"predicate": {"minecraft:blocking": 1},
+                                  "model": "%s:item/%s_blocking" % (M, uid)}]}), (uid + "_blocking", raised, {})):
+        model = g.ASSETS / ("models/item/%s.json" % name)
+        g.write_json(model, {"textures": textures, "gui_light": "front", "elements": elements, "display": display, **extra})
+        owned.file(model)
+
+
 def write_set(owned, s):
     check(s)
     material = s["material"] if s["material"].startswith("#") else g.ref(s["material"])
     for piece in s["pieces"]:
         uid = "%s_%s" % (s["set"], piece)
         owned.new(uid, (s, piece), "item.%s.%s" % (M, uid))
-        g.save_texture("item/" + uid, art(piece, *s["colours"]))
+        if piece == "shield":
+            write_shield(owned, s, uid)
+        else:
+            g.save_texture("item/" + uid, art(piece, *s["colours"]))
         owned.file(g.ASSETS / ("textures/item/%s.png" % uid))
         model = g.ASSETS / ("models/item/%s.json" % uid)
-        g.write_json(model, {"parent": "minecraft:item/handheld", "textures": {"layer0": "%s:item/%s" % (M, uid)}})
-        owned.file(model)
+        if piece != "shield":
+            g.write_json(model, {"parent": "minecraft:item/handheld", "textures": {"layer0": "%s:item/%s" % (M, uid)}})
+            owned.file(model)
         pattern, tags = PIECES[piece]
         if s.get("craft", True):
             path = "crafting/weapons/" + uid

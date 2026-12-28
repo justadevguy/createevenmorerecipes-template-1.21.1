@@ -26,6 +26,20 @@ All eight appeared in 200 test-generated chambers (chat 1; weights of the big ro
 | `parkour_hallway` | 8 | stepping stones over magma, a ladder back up |
 | `bulb_vault` | 6 | five bulbs to match, bars open by the Bulb Lock |
 
+## Inhabitants and the boss wing (chat 2)
+
+| What | Where it is | Notes |
+|---|---|---|
+| `copper_sentry`, `rust_crawler`, `gale_shade` | `enemies_table.py`, in the `trial_*` spawner loadouts | copper decor, no new powers |
+| `overseer` | arena `overseer` in `structures_table.py` | spawned by a lever, so Dread trials never multiply it |
+| `overseer_wing` | `TRIAL_ROOMS`, weight 30 | in 19 of 300 test-generated chambers |
+
+- An arena with `"key": item` takes that item when the lever is pulled (Creative players need none). An abandoned fight drops it back.
+- Key: four `overseer_key_fragment` (loot of the chat 1 rooms' chests, the treasury vault, the gauntlet) craft an `overseer_key`.
+- Rewards: `overseer_core` (boss drop) makes the `gale_hammer` (`weapons_table.py`, piece `hammer`) and `wind_boots`;
+  `copper_shield` is crafted from copper (piece `shield`: any weapons-table set can have one); `gale_flask`, `verdigris_bomb`,
+  `copper_tonic` (`gear_table.py`); three trophies; copper and tuff decor (`decor/gen_decor.py`); advancements `trial_rooms/*`.
+
 ## Blocks
 - `gauntlet_lever` (`ruins/GauntletLeverBlock`): the War Drum's block entity with `per_player` set: every player within 32
   blocks at the win gets their own roll of `ruins/arena/gauntlet` in their inventory. No recipe; hand-placed ones have no waves.

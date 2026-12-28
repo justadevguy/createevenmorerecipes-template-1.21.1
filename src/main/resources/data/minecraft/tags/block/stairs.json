@@ -267,6 +267,7 @@
     "createevenmorerecipes:dreadite_plating_stairs",
     "createevenmorerecipes:scorched_brick_stairs",
     "createevenmorerecipes:rusted_plating_stairs",
-    "createevenmorerecipes:sandbags_stairs"
+    "createevenmorerecipes:sandbags_stairs",
+    "createevenmorerecipes:verdigris_tile_stairs"
   ]
 }
