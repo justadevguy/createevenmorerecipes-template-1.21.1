@@ -84,6 +84,7 @@ public final class GeneratedItems {
         add("composite_tube", new Item.Properties());
         add("composite_end_fitting", new Item.Properties());
         add("unfired_plate", new Item.Properties());
+        add("dread_key", new Item.Properties());
     }
 
     private GeneratedItems() {}

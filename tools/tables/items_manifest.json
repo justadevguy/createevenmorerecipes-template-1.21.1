@@ -1006,5 +1006,17 @@
    "item.createevenmorerecipes.unfired_plate",
    "item.createevenmorerecipes.unfired_plate.tooltip.summary"
   ]
+ },
+ "dread_key": {
+  "hash": "2d86dcee2b29",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/dread_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_key",
+   "item.createevenmorerecipes.dread_key.tooltip.summary"
+  ]
  }
 }

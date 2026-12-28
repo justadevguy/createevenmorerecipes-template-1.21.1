@@ -1,0 +1,9 @@
+{
+  "parent": "createevenmorerecipes:block/dread/spawner_template",
+  "textures": {
+    "bottom": "minecraft:block/trial_spawner_bottom",
+    "side": "minecraft:block/trial_spawner_side_active_ominous",
+    "top": "minecraft:block/trial_spawner_top_ejecting_reward_ominous",
+    "particle": "minecraft:block/trial_spawner_side_active_ominous"
+  }
+}

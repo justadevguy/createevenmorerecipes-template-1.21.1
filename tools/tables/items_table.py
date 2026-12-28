@@ -159,4 +159,6 @@ ITEMS = [
     # Kitchen: plates are fired from clay blanks, so a Clay Ball still smelts into a Brick
     ("unfired_plate", ("disc", (162, 168, 182), (146, 152, 166)), ("shaped", ["CCC"], {"C": "minecraft:clay_ball"}, 3),
      {"tip": "A soft clay blank. Smelt it into a _Dinner Plate_."}),
+    # Dread trials: the key of the purple vault (from the Dread spawner and its champion)
+    ("dread_key", "minecraft:item/ominous_trial_key@#9040d0", [], {"tip": "Opens a _Dread Vault_, once per player."}),
 ]

@@ -284,5 +284,38 @@
    "advancements.createevenmorerecipes.small_parts.moving_parts.title",
    "advancements.createevenmorerecipes.small_parts.moving_parts.description"
   ]
+ },
+ "dread_root": {
+  "hash": "c3c10ace3837",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.root.title",
+   "advancements.createevenmorerecipes.dread.root.description"
+  ]
+ },
+ "dread_omen": {
+  "hash": "35a193b8b74d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/omen.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.omen.title",
+   "advancements.createevenmorerecipes.dread.omen.description"
+  ]
+ },
+ "dread_key": {
+  "hash": "3666a81575cb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.key.title",
+   "advancements.createevenmorerecipes.dread.key.description"
+  ]
  }
 }
