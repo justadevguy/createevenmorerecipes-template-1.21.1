@@ -1,0 +1,37 @@
+{
+ "gale_hammer": {
+  "hash": "70f220c8227b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/gale_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:gale_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.gale_hammer",
+   "item.createevenmorerecipes.gale_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.gale_hammer"
+  ]
+ },
+ "copper_shield": {
+  "hash": "1e4df7a4c3bd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield_blocking.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/copper_shield.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.copper_shield",
+   "item.createevenmorerecipes.copper_shield.tooltip.summary",
+   "createevenmorerecipes.info.item.copper_shield"
+  ]
+ }
+}

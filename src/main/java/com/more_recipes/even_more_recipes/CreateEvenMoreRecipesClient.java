@@ -265,6 +265,12 @@ public class CreateEvenMoreRecipesClient {
     private static void registerVisuals(FMLClientSetupEvent event) {
         com.more_recipes.even_more_recipes.transport.client.TransportClient.registerVisuals();
         event.enqueueWork(com.more_recipes.even_more_recipes.transport.client.TransportClient::registerRenderLayers);
+        event.enqueueWork(() -> com.more_recipes.even_more_recipes.weaponkit.WeaponKit.tabItems().forEach(item -> {
+            if (item instanceof net.minecraft.world.item.ShieldItem) // vanilla only raises its own shield's model
+                net.minecraft.client.renderer.item.ItemProperties.register(item,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking"), (stack, level, entity, seed) ->
+                        entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0);
+        }));
         for (var type : com.more_recipes.even_more_recipes.extension.Extensions.allTypes())
             SimpleBlockEntityVisualizer.builder(type)
                     .factory(BackShaftRenderer.visual())

@@ -179,4 +179,9 @@ ITEMS = [
     ("intel_dispatch", ("sheet", (170, 70, 60)), [], {"name": "Sealed Dispatch", "tip": "Legion intel from the _Nether Siege Camp_.", "stack": 16}),
     ("war_dossier", ("plate", (108, 84, 60), (196, 40, 36)), ("shapeless", ["intel_flight_log", "intel_manifest", "intel_firing_orders", "intel_timetable", "intel_dispatch"], 1),
      {"name": "War Dossier", "tip": "Read it to draw the map to the _Warlord's Stronghold_.", "stack": 1}),
+    # Trial Chambers expansion chat 2
+    ("overseer_key_fragment", ("chip", (188, 108, 76), (110, 200, 170)), [], {"tip": "A piece of the _Overseer's_ key. Found in the new trial chamber rooms."}),
+    ("overseer_key", "minecraft:item/trial_key@#4fae90", ("shaped", ["FF", "FF"], {"F": "overseer_key_fragment"}, 1),
+     {"tip": "Wakes _the Overseer_ at the lever of their wing.", "stack": 16}),
+    ("overseer_core", ("gear", (110, 200, 170), (222, 132, 88)), [], {"tip": "Taken from _the Overseer_. Trial gear is built around it.", "fireproof": True}),
 ]

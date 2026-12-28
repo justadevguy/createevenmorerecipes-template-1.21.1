@@ -103,6 +103,7 @@
     "createevenmorerecipes:dreadite_plating_wall",
     "createevenmorerecipes:scorched_brick_wall",
     "createevenmorerecipes:rusted_plating_wall",
-    "createevenmorerecipes:sandbags_wall"
+    "createevenmorerecipes:sandbags_wall",
+    "createevenmorerecipes:verdigris_tile_wall"
   ]
 }

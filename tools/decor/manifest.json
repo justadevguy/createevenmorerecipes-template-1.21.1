@@ -2534,5 +2534,151 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_tuff_bricks.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cracked_tuff_bricks.json"
     ]
+  },
+  "verdigris_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/verdigris_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/verdigris_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/verdigris_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/verdigris_tile.json"
+    ]
+  },
+  "verdigris_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/verdigris_tile_slab.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/verdigris_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/verdigris_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/verdigris_tile_slab.json"
+    ]
+  },
+  "verdigris_tile_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/verdigris_tile_stairs.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/verdigris_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/verdigris_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/verdigris_tile_stairs.json"
+    ]
+  },
+  "verdigris_tile_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/verdigris_tile_wall.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_tile_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/verdigris_tile_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/verdigris_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/verdigris_tile_wall.json"
+    ]
+  },
+  "verdigris_column": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/verdigris_column_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/verdigris_column_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_column.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/verdigris_column_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/verdigris_column.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/verdigris_column.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/verdigris_column.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/verdigris_column.json"
+    ]
+  },
+  "copper_cog_panel": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/copper_cog_panel.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/copper_cog_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/copper_cog_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/copper_cog_panel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/copper_cog_panel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/copper_cog_panel.json"
+    ]
+  },
+  "riveted_tuff": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/riveted_tuff.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_tuff.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_tuff.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_tuff.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_tuff.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_tuff.json"
+    ]
+  },
+  "gale_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/gale_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gale_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gale_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gale_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gale_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gale_lamp.json"
+    ]
+  },
+  "copper_pipework": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/copper_pipework.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/copper_pipework.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/copper_pipework.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/copper_pipework.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/copper_pipework.json"
+    ]
+  },
+  "overseer_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/overseer_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/overseer_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/overseer_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/overseer_trophy.json"
+    ]
+  },
+  "copper_sentry_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/copper_sentry_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/copper_sentry_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/copper_sentry_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/copper_sentry_trophy.json"
+    ]
+  },
+  "gale_shade_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/gale_shade_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gale_shade_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gale_shade_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gale_shade_trophy.json"
+    ]
   }
 }

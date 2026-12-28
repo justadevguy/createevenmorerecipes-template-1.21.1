@@ -311,11 +311,24 @@ g.lang({
     "%s.war_drum.silent" % M: "Nothing answers the call", "%s.war_drum.fighting" % M: "The fight is already on",
     "%s.war_drum.peaceful" % M: "Nothing answers on Peaceful", "%s.war_drum.resting" % M: "The arena rests for another %s min",
     "%s.war_drum.wave" % M: "Wave %s of %s",
+    "%s.war_drum.locked" % M: "Something sleeps here. Hold a %s",
     **g.tooltip("block.%s.war_drum" % M, "Strike it in the Proving Grounds to fight its waves."),
     **g.info("war_drum", "Strike the drum of a Proving Grounds to fight its waves. Clear them all for the prize; it rests for "
              "30 minutes after. Leave the arena for half a minute and the fight is off."),
     **g.info("warforged_plate", "Old war plate from the vaults and arenas of the ruins. Makes Warforged armor and the Warforged Cleaver."),
     **g.info("warforged_cleaver", "A heavy blade forged from Warforged Plates: hits slow and drive back."),
+})
+
+# Trial Chambers expansion chat 2
+g.lang({
+    **g.info("overseer_key_fragment", "Found in the chests and vaults of the new trial chamber rooms, the Gauntlet Arena and the hidden "
+             "treasury. Four make an Overseer Key."),
+    **g.info("overseer_key", "Hold it and pull the lever of the Overseer's Wing, a rare room inside new trial chambers. The key is "
+             "spent; if everyone leaves, the fight is off and the key comes back."),
+    **g.info("overseer_core", "Dropped by the Overseer. Makes the Gale Hammer and Wind Boots."),
+    **g.info("overseer_trophy", "Won at the lever of the Overseer's Wing, one for each fighter. It cannot be crafted."),
+    **g.info("copper_sentry_trophy", "A rare drop of the Copper Sentry. It cannot be crafted."),
+    **g.info("gale_shade_trophy", "A rare drop of the Gale Shade. It cannot be crafted."),
 })
 
 g.lang({k: v for ruin, name in (("watchtower", "a Watchtower Camp"), ("trench", "a Trench Bunker"), ("foundry", "a Ruined Foundry"),

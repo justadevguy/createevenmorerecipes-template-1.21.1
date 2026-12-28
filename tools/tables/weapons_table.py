@@ -5,7 +5,7 @@ Melee weapons and tool sets, one entry each: run tools/tables/gen_weapons.py aft
   set       id stem: the items are <set>_<piece>
   name      "Ember" -> "Ember Sword"
   material  item id (a bare one is ours) or "#tag": the head of every recipe, and what repairs it
-  pieces    any of "sword", "cleaver" (slow, heavy), "dagger" (fast), "pickaxe", "axe", "shovel", "hoe"
+  pieces    any of "sword", "cleaver" (slow, heavy), "hammer" (slowest, hardest), "shield" (blocks), "dagger" (fast), "pickaxe", "axe", "shovel", "hoe"
   durability, speed (mining), bonus (added attack damage), enchant (enchantability)
   colours   (dark, light) of the head, (r, g, b)
   optional  mines "iron" | "diamond" (default) | "netherite"; fireproof; stick (the handle item); craft False (loot only)
@@ -20,4 +20,11 @@ Example:
 """
 
 SETS = [
+    # Trial Chambers expansion chat 2
+    {"set": "gale", "name": "Gale", "material": "overseer_core", "pieces": ["hammer"], "durability": 900, "speed": 6.0, "bonus": 3.0,
+     "enchant": 14, "colours": ((70, 140, 150), (196, 240, 232)), "on_hit": [("knockback", 1.6)],
+     "about": "Heavy and slow. What it hits is thrown far back."},
+    {"set": "copper", "name": "Copper", "material": "#c:ingots/copper", "pieces": ["shield"], "durability": 500, "speed": 1.0, "bonus": 0.0,
+     "enchant": 14, "colours": ((138, 74, 50), (222, 132, 88)), "on_hit": [],
+     "about": "A shield of hammered copper. Lasts longer than an iron-bound one."},
 ]

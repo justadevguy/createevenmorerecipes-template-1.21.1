@@ -50,7 +50,8 @@
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/counter_battery.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/sabotage.json",
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/arena_champion.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/gauntlet_champion.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/gauntlet_champion.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/overseer.json"
   ],
   "tags": [],
   "lang": [
@@ -333,6 +334,14 @@
   "hash": "b3fcf02430be",
   "files": [
    "src/main/resources/data/createevenmorerecipes/structure/trial/bulb_vault.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_overseer_wing": {
+  "hash": "97e518a7aedc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/overseer_wing.nbt"
   ],
   "tags": [],
   "lang": []

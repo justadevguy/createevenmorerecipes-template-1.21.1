@@ -96,6 +96,8 @@ class Builder(RoomKit, Structure):
         nbt = {"id": block, "waves": waves, "reward": "%s:ruins/arena/%s" % (M, arena)}
         if entry.get("per_player"):
             nbt["per_player"] = Byte(1)
+        if entry.get("key"):
+            nbt["key"] = entry["key"]
         self.put(x, y, z, block, nbt=nbt)
 
     def bell(self, x, y, z, mobs):
