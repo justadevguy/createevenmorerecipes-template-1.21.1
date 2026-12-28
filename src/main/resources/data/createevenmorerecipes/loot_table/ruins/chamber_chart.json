@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "functions": [
+            {
+              "function": "minecraft:exploration_map",
+              "destination": "minecraft:on_trial_chambers_maps",
+              "decoration": "minecraft:trial_chambers",
+              "zoom": 2,
+              "skip_existing_chunks": true,
+              "search_radius": 60
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "createevenmorerecipes.ruins.chamber_chart"
+              },
+              "target": "item_name"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

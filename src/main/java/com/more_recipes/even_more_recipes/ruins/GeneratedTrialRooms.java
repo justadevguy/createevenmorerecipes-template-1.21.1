@@ -13,7 +13,15 @@ public final class GeneratedTrialRooms {
         new TrialRooms.Room("trapped_crossing", "minecraft:trial_chambers/hallway", 6),
         new TrialRooms.Room("parkour_hallway", "minecraft:trial_chambers/hallway", 8),
         new TrialRooms.Room("bulb_vault", "minecraft:trial_chambers/hallway", 6),
-        new TrialRooms.Room("overseer_wing", "minecraft:trial_chambers/hallway", 30));
+        new TrialRooms.Room("overseer_wing", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("archive", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("menagerie", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("forge", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("flame_gallery", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("gas_cellar", "minecraft:trial_chambers/hallway", 5),
+        new TrialRooms.Room("web_tunnel", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("chart_room", "minecraft:trial_chambers/hallway", 5),
+        new TrialRooms.Room("copper_atrium", "minecraft:trial_chambers/corridor", 1));
 
     private GeneratedTrialRooms() {
     }

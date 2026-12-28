@@ -18,6 +18,7 @@ if not TACZ_PACK.exists():  # a git worktree (.worktrees/<name>) uses the main c
     TACZ_PACK = ROOT.parent.parent / "run" / "tacz" / "tacz_default_gun"
 
 PALETTES = {
+    "verdigris": ((86, 166, 138), (46, 104, 92), (214, 140, 96)),
     "bronze": ((196, 132, 66), (138, 86, 36), (235, 178, 108)),
     "wrought_iron": ((124, 120, 118), (78, 74, 72), (172, 168, 164)),
     "steel": ((142, 150, 160), (88, 94, 104), (194, 202, 212)),

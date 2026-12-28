@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.gale_muzzle.name",
+  "display": "createevenmorerecipes:gale_muzzle_display",
+  "data": "createevenmorerecipes:gale_muzzle_data",
+  "tooltip": "createevenmorerecipes.attachment.gale_muzzle.desc",
+  "type": "muzzle",
+  "sort": 157
+}

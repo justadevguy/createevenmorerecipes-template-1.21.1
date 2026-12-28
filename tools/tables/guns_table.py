@@ -15,7 +15,7 @@ GUNS: every gun is a recolour of a default-pack gun (same model, data copied and
   info                JEI page text (else the gun is only listed on the shared page)
 AMMO: a caliber of our own (also list it in special_ammo_table.OWN_CALIBERS to get the special rounds).
   id, name, base (TaCZ ammo id for model and look), color, materials, count, desc
-ATTACHMENTS: (id, name, desc, TaCZ base id, palette, [attachment tags], [(ingredient, count)])
+ATTACHMENTS: (id, name, desc, TaCZ base id, palette, [attachment tags], [(ingredient, count)] or None: loot only)
 """
 
 GUNS = [
@@ -85,4 +85,9 @@ ATTACHMENTS = [
      ["grip"], [(_P + "plates/bronze", 2), (_P + "rods/wrought_iron", 1)]),
     ("hardened_pistol_mag", "Hardened Pistol Magazine", "The largest extended magazine for sidearms.",
      "light_extended_mag_3", "hardened_steel", ["light_extended_mag"], [(_P + "plates/hardened_steel", 2)]),
+    # Trial Chambers: found in vaults, never built (no recipe)
+    ("overseers_optic", "Overseer's Optic", "The sight the Overseer watched the chambers through. Found, never built.",
+     "sight_coyote", "verdigris", ["scope_sight", "scope_scope", "scope"], None),
+    ("gale_muzzle", "Gale Muzzle", "A copper brake that bleeds off recoil like wind. Found, never built.",
+     "muzzle_brake_cyclone_d2", "verdigris", ["muzzle_brake", "muzzle"], None),
 ]
