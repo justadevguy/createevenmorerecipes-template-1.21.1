@@ -96,6 +96,16 @@ ADVANCEMENTS = [
     ("trial_rooms/overseer", "overseer_core", "trial_rooms/key", "Dismissed", "Defeat the Overseer",
      {"kill": "createevenmorerecipes:overseer", "frame": "challenge", "xp": 100}),
     ("trial_rooms/gale_hammer", "gale_hammer", "trial_rooms/overseer", "Hammer of the Gale", "Forge a Gale Hammer", {"frame": "goal"}),
+    # Frozen Vaults chat 2
+    ("trial_rooms/shard", "rime_key_shard", "trial_rooms/root", "Cold Iron", "Find a shard of the Rimewarden's key"),
+    ("trial_rooms/rime_key", "rime_key", "trial_rooms/shard", "Key of Frost", "Put a Rime Key together"),
+    ("trial_rooms/frozen_folk", "rime_husk_spawn_egg", "trial_rooms/shard", "Cold Company",
+     "Kill a Rime Husk, an Icebound Sentry, a Frost Weaver and a Sleet Breeze",
+     {"kill": ["createevenmorerecipes:rime_husk", "createevenmorerecipes:icebound_sentry", "createevenmorerecipes:frost_weaver",
+               "createevenmorerecipes:sleet_breeze"], "frame": "goal"}),
+    ("trial_rooms/rimebound", "rimebound_trophy", "trial_rooms/shard", "Unthawed", "Win the Frozen Gauntlet", {"frame": "goal"}),
+    ("trial_rooms/rimewarden", "rimewarden_core", "trial_rooms/rime_key", "Spring Comes", "Defeat the Rimewarden",
+     {"kill": "createevenmorerecipes:rimewarden", "frame": "challenge", "xp": 100}),
     # Trial Chambers expansion chat 3
     ("trial_rooms/archivist", "archivist_trophy", "trial_rooms/root", "Overdue", "Recover the Archivist Trophy from an Archive"),
     ("trial_rooms/broodkeeper", "broodkeeper_trophy", "trial_rooms/root", "Mind the Pens", "Recover the Broodkeeper Trophy from a Menagerie"),

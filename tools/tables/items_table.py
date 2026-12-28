@@ -187,6 +187,10 @@ ITEMS = [
     ("overseer_key", "minecraft:item/trial_key@#4fae90", ("shaped", ["FF", "FF"], {"F": "overseer_key_fragment"}, 1),
      {"tip": "Wakes _the Overseer_ at the lever of their wing.", "stack": 16}),
     ("overseer_core", ("gear", (110, 200, 170), (222, 132, 88)), [], {"tip": "Taken from _the Overseer_. Trial gear is built around it.", "fireproof": True}),
+    ("rime_key_shard", ("chip", (150, 214, 240), (236, 252, 255)), [], {"tip": "A shard of the _Rimewarden's_ key. Found in the Frozen Vaults."}),
+    ("rime_key", "minecraft:item/trial_key@#8fd8f4", ("shaped", ["FF", "FF"], {"F": "rime_key_shard"}, 1),
+     {"tip": "Wakes _the Rimewarden_ at the lever of their hall.", "stack": 16}),
+    ("rimewarden_core", ("gear", (150, 214, 240), (236, 252, 255)), [], {"tip": "Taken from _the Rimewarden_. It never thaws.", "fireproof": True}),
     # Bad Omen chat 1
     ("gloom_pulp", ("lump", (108, 72, 124)), ("create:milling", ["gloomroot"], 2, {"also": ["25% gloom_pulp"]}),
      {"tip": "Milled _Gloomroot_. Mixed into _Omen Extract_."}),

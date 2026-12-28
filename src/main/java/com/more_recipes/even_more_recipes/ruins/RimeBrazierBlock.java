@@ -71,7 +71,7 @@ public class RimeBrazierBlock extends Block {
         if (!level.isClientSide) {
             level.setBlockAndUpdate(pos, state.setValue(LIT, true));
             level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
-            melt((ServerLevel) level, pos);
+            melt((ServerLevel) level, pos, MELT);
             if (stack.is(Items.FIRE_CHARGE))
                 stack.consume(1, player);
             else
@@ -81,9 +81,9 @@ public class RimeBrazierBlock extends Block {
     }
 
     /** The seals within reach, and the seals that touch those. */
-    private static void melt(ServerLevel level, BlockPos pos) {
+    static void melt(ServerLevel level, BlockPos pos, int reach) {
         Deque<BlockPos> open = new ArrayDeque<>();
-        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-MELT, -MELT, -MELT), pos.offset(MELT, MELT, MELT)))
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach)))
             if (level.getBlockState(at).is(FrozenVaults.RIME_SEAL.get()))
                 open.add(at.immutable());
         for (int melted = 0; !open.isEmpty() && melted < MOST_MELTED; ) {

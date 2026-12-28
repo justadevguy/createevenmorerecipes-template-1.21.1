@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "thawed=false": {
+      "model": "createevenmorerecipes:block/thaw_crystal"
+    },
+    "thawed=true": {
+      "model": "createevenmorerecipes:block/thaw_crystal_lit"
+    }
+  }
+}

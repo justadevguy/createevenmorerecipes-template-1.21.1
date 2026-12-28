@@ -102,6 +102,9 @@ public final class GeneratedItems {
         add("overseer_key_fragment", new Item.Properties());
         add("overseer_key", new Item.Properties().stacksTo(16));
         add("overseer_core", new Item.Properties().fireResistant());
+        add("rime_key_shard", new Item.Properties());
+        add("rime_key", new Item.Properties().stacksTo(16));
+        add("rimewarden_core", new Item.Properties().fireResistant());
         add("gloom_pulp", new Item.Properties());
         add("omen_focus", new Item.Properties().stacksTo(16));
         add("tempered_omen_focus", new Item.Properties().stacksTo(16));

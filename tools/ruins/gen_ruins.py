@@ -449,3 +449,38 @@ g.lang({
     **g.info("rime_brazier", "Light it with Flint and Steel or a Fire Charge. Players within 5 blocks thaw out and cannot freeze. "
              "Lighting it also melts Rime Seals within 4 blocks."),
 })
+
+# ---- Frozen Vaults chat 2: the Thaw Puzzle, the Rimewarden ------------------------------------------------------------
+cluster = g.minecraft_texture("block/amethyst_cluster").convert("RGBA")
+for thawed, tone in ((False, (150, 214, 255)), (True, (255, 176, 84))):
+    name = "thaw_crystal_lit" if thawed else "thaw_crystal"
+    crystal = cluster.copy()
+    pixels = crystal.load()
+    for x in range(crystal.width):
+        for y in range(crystal.height):
+            r_, g_, b_, a = pixels[x, y]
+            v = min(1.4, (r_ + g_ + b_) / 420)
+            pixels[x, y] = tuple(min(255, int(c * v)) for c in tone) + (a,)
+    g.save_texture("block/" + name, crystal)
+    g.write_model("block/" + name, {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+                                    "textures": {"cross": "%s:block/%s" % (M, name)}})
+g.write_json(g.ASSETS / "blockstates/thaw_crystal.json", {"variants": {
+    "thawed=false": {"model": "%s:block/thaw_crystal" % M}, "thawed=true": {"model": "%s:block/thaw_crystal_lit" % M}}})
+g.write_json(g.ASSETS / "models/item/thaw_crystal.json",
+             {"parent": "minecraft:item/generated", "textures": {"layer0": "%s:block/thaw_crystal" % M}})
+g.write_json(g.DATA / "loot_table/blocks/thaw_crystal.json", {"type": "minecraft:block", "pools": []})
+g.tag("minecraft:block/mineable/pickaxe", ["thaw_crystal"])
+g.lang({
+    "block.%s.thaw_crystal" % M: "Thaw Crystal",
+    "%s.thaw_crystal.cold" % M: "It needs a flame", "%s.thaw_crystal.wrong" % M: "The frost closes over them again",
+    "%s.thaw_crystal.open" % M: "The seals give way", "%s.rime_nova" % M: "The Rimewarden draws breath: get to a lit brazier!",
+    **g.tooltip("block.%s.thaw_crystal" % M, "Heat them in turn: shallowest snow drift first."),
+    **g.info("thaw_crystal", "In a Thaw Puzzle room, heat each crystal with Flint and Steel or a Fire Charge, starting at the "
+             "shallowest snow drift and ending at the deepest. A wrong one freezes them all again."),
+    **g.info("rime_key_shard", "Found in the chests of the Frozen Vaults and won in the Frozen Gauntlet. Four make a Rime Key."),
+    **g.info("rime_key", "Hold it and pull the lever of the Rimewarden's Hall, a rare frozen room inside new trial chambers. The key "
+             "is spent; if everyone leaves, the fight is off and the key comes back."),
+    **g.info("rimewarden_core", "Dropped by the Rimewarden. Keep it: the deep vaults want it."),
+    **g.info("rimebound_trophy", "Won at the lever of a Frozen Gauntlet, one for each fighter. It cannot be crafted."),
+    **g.info("rimewarden_trophy", "Won at the lever of the Rimewarden's Hall, one for each fighter. It cannot be crafted."),
+})
