@@ -4,7 +4,15 @@ import java.util.List;
 
 /** Written by tools/tables/gen_structures.py from TRIAL_ROOMS; do not edit. */
 public final class GeneratedTrialRooms {
-    public static final List<TrialRooms.Room> ROOMS = List.of();
+    public static final List<TrialRooms.Room> ROOMS = List.of(
+        new TrialRooms.Room("copper_gearworks", "minecraft:trial_chambers/hallway", 60),
+        new TrialRooms.Room("flooded_cistern", "minecraft:trial_chambers/hallway", 80),
+        new TrialRooms.Room("wind_shaft", "minecraft:trial_chambers/hallway", 60),
+        new TrialRooms.Room("gauntlet_arena", "minecraft:trial_chambers/hallway", 80),
+        new TrialRooms.Room("hidden_treasury", "minecraft:trial_chambers/hallway", 5),
+        new TrialRooms.Room("trapped_crossing", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("parkour_hallway", "minecraft:trial_chambers/hallway", 8),
+        new TrialRooms.Room("bulb_vault", "minecraft:trial_chambers/hallway", 6));
 
     private GeneratedTrialRooms() {
     }

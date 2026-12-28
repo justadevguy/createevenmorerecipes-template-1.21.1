@@ -231,6 +231,8 @@ BLOCKS = [
     ("foundry_trophy", "statue", None, "minecraft:block/magma|minecraft:block/polished_blackstone", "Foundry Trophy", {"found": True}),
     ("proving_trophy", "statue", None, "minecraft:block/copper_block|minecraft:block/smooth_stone", "Proving Grounds Trophy", {"found": True}),
     ("citadel_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/polished_deepslate", "Citadel Trophy", {"found": True}),
+    # Trial Chambers expansion chat 1: the hidden treasury's weak wall
+    ("cracked_tuff_bricks", "cube", "minecraft:tuff_bricks", "minecraft:block/tuff_bricks+grid:#3a3d38", "Cracked Tuff Bricks"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

@@ -141,5 +141,55 @@
    "block.createevenmorerecipes.ruin_gas_vent.tooltip.behaviour1",
    "createevenmorerecipes.info.item.ruin_gas_vent"
   ]
+ },
+ "ruin_press": {
+  "hash": "75f6d2a03cd0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ruin_press/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ruin_press.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ruin_press.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ruin_press.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ruin_press"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ruin_press",
+   "block.createevenmorerecipes.ruin_press.tooltip.summary",
+   "block.createevenmorerecipes.ruin_press.tooltip.condition1",
+   "block.createevenmorerecipes.ruin_press.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ruin_press"
+  ]
+ },
+ "ruin_updraft": {
+  "hash": "d1edb8e592e6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ruin_updraft/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ruin_updraft.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ruin_updraft.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ruin_updraft.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ruin_updraft"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ruin_updraft",
+   "block.createevenmorerecipes.ruin_updraft.tooltip.summary",
+   "block.createevenmorerecipes.ruin_updraft.tooltip.condition1",
+   "block.createevenmorerecipes.ruin_updraft.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ruin_updraft"
+  ]
  }
 }

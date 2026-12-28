@@ -5,6 +5,7 @@ A room is a closed box: a floor two thick (y, y+1), walls, a ceiling on its top 
 of a vanilla trial hallway. theme: a key of THEMES, or a dict like one.
 
   r = b.room(x, z, w, d, h=7, theme="stone", y=0, doors="", roof=True)   doors: sides "n" "s" "e" "w", each 3 x 3, mid-wall
+                                                                          (deck=N: doors, spawners and chests N blocks above the floor, over water or a pit)
   b.corridor(x, z, length, along="x" | "z", theme=..., y=0, h=7)          5 wide, open at both ends: joins two doors
   b.arena(cx, cz, radius, theme=..., y=0, h=6)                            a round open pit: floor, rim wall, clear air
   b.tower(x, z, size, height, theme=..., y=0)                             hollow, a ladder to a railed top
@@ -41,10 +42,10 @@ def theme_of(theme):
 
 
 class Room:
-    def __init__(self, b, x, z, w, d, h, theme, y):
+    def __init__(self, b, x, z, w, d, h, theme, y, deck=0):
         self.b, self.t, self.y, self.h = b, theme, y, h
         self.x1, self.x2, self.z1, self.z2 = x, x + w - 1, z, z + d - 1
-        self.cx, self.cz, self.feet = x + w // 2, z + d // 2, y + 2
+        self.cx, self.cz, self.feet = x + w // 2, z + d // 2, y + 2 + deck
 
     def door(self, side):
         for off in (-1, 0, 1):
@@ -136,9 +137,9 @@ class Room:
 class RoomKit:
     """Mixed into the Builder of gen_structures.py."""
 
-    def room(self, x, z, w, d, h=7, theme="stone", y=0, doors="", roof=True):
+    def room(self, x, z, w, d, h=7, theme="stone", y=0, doors="", roof=True, deck=0):
         t = theme_of(theme)
-        r = Room(self, x, z, w, d, h, t, y)
+        r = Room(self, x, z, w, d, h, t, y, deck)
         self.fill((x, y, z), (r.x2, y, r.z2), t["floor"])
         self.fill((x, y + 1, z), (r.x2, y + 1, r.z2), t.get("surface", t["floor"]))
         self.fill((x, y + 2, z), (r.x2, y + h - 1, r.z2), "air")
@@ -212,9 +213,9 @@ class RoomKit:
     def entrance(self, room):
         """The way in of a trial chamber room (TRIAL_ROOMS, pool "hallway"): on its north wall, z 0."""
         room.door("n")
-        self.jigsaw(room.cx, 3, room.z1, "north_up", name="in_connector")
+        self.jigsaw(room.cx, room.feet + 1, room.z1, "north_up", name="in_connector")
 
     def way_on(self, room):
         """A way out of a trial chamber room's south wall: the chamber goes on from there."""
         room.door("s")
-        self.jigsaw(room.cx, 3, room.z2, "south_up", target="in_connector", pool="trial_chambers/hallway")
+        self.jigsaw(room.cx, room.feet + 1, room.z2, "south_up", target="in_connector", pool="trial_chambers/hallway")

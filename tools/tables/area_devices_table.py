@@ -58,4 +58,11 @@ DEVICES = [
     {"id": "ruin_gas_vent", "area": ("around", 3), "does": [("effect", "minecraft:poison", 4, 1), ("effect", "minecraft:nausea", 6, 1)],
      "when": "near", "spares": "mobs", "every": 80, "particle": "minecraft:sneeze", "look": ("cast_iron", (140, 170, 60)),
      "ruin": True, "ponder": False, "info": "A leaking canister of old war gas."},
+    # Trial Chambers expansion chat 1: the presses of the Copper Gearworks and the updraft of the Wind Shaft
+    {"id": "ruin_press", "area": ("beam", 3, 1), "does": [("damage", 6), ("effect", "minecraft:slowness", 2, 4)], "when": "near",
+     "spares": "mobs", "every": 40, "particle": "minecraft:crit", "look": ("bronze", (200, 120, 80)), "ruin": True, "ponder": False,
+     "info": "A copper press that slams down on whoever stands under it."},
+    {"id": "ruin_updraft", "area": ("beam", 14, 1), "does": [("effect", "minecraft:levitation", 1, 4), ("effect", "minecraft:slow_falling", 8, 1)],
+     "when": "near", "spares": "mobs", "every": 5, "particle": "minecraft:small_gust", "look": ("steel", (150, 200, 210)),
+     "ruin": True, "ponder": False, "info": "An old wind fan that lifts whoever steps over it, and lets them down softly."},
 ]
