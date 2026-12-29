@@ -121,6 +121,10 @@ public final class GeneratedItems {
         add("fire_shell", new Item.Properties());
         add("flash_shell", new Item.Properties());
         add("net_shell", new Item.Properties());
+        add("court_shard", new Item.Properties());
+        add("torn_court_page", new Item.Properties());
+        add("magister_writ", new Item.Properties().stacksTo(16));
+        add("magister_signet", new Item.Properties().fireResistant());
     }
 
     private GeneratedItems() {}

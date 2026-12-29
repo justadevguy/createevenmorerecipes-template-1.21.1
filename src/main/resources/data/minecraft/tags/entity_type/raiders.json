@@ -1,6 +1,8 @@
 {
   "values": [
     "createevenmorerecipes:legion_grenadier",
-    "createevenmorerecipes:legion_marksman"
+    "createevenmorerecipes:legion_marksman",
+    "createevenmorerecipes:relic_beast",
+    "createevenmorerecipes:relic_delver"
   ]
 }

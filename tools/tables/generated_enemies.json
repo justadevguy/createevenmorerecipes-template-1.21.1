@@ -1,6 +1,6 @@
 {
  "legion_grenadier": {
-  "hash": "0772a2021574",
+  "hash": "c75c64497a71",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_grenadier.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_grenadier.json",
@@ -23,7 +23,7 @@
   ]
  },
  "legion_marksman": {
-  "hash": "d8d3e9624d93",
+  "hash": "bfb19435ca9e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_marksman.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_marksman.json",
@@ -46,7 +46,7 @@
   ]
  },
  "legion_hookman": {
-  "hash": "dfa25ee874de",
+  "hash": "a98ad37c7189",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_hookman.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_hookman.json",
@@ -65,7 +65,7 @@
   ]
  },
  "war_hound": {
-  "hash": "14dca64a66a1",
+  "hash": "71af4cbb3779",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_hound.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_hound.json",
@@ -79,7 +79,7 @@
   ]
  },
  "standard_bearer": {
-  "hash": "5afd909cc9f3",
+  "hash": "6ed0cf7a1af0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/standard_bearer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/standard_bearer.json",
@@ -98,7 +98,7 @@
   ]
  },
  "sentry_turret": {
-  "hash": "0921ee545522",
+  "hash": "ea018c1f86da",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sentry_turret.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/sentry_turret.json",
@@ -117,7 +117,7 @@
   ]
  },
  "siege_walker": {
-  "hash": "fbb8485a428c",
+  "hash": "f77dd33cb681",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_walker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_walker.json",
@@ -136,7 +136,7 @@
   ]
  },
  "legion_warlord": {
-  "hash": "5088dcb2711e",
+  "hash": "7d11b49a2533",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_warlord.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_warlord.json",
@@ -155,7 +155,7 @@
   ]
  },
  "copper_sentry": {
-  "hash": "3d93f750cca6",
+  "hash": "d8dcf91fbc22",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry_shield.png",
@@ -175,7 +175,7 @@
   ]
  },
  "rust_crawler": {
-  "hash": "7fcbe1cfa102",
+  "hash": "5983794da3c1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rust_crawler.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rust_crawler.json",
@@ -194,7 +194,7 @@
   ]
  },
  "gale_shade": {
-  "hash": "953aa62eae2d",
+  "hash": "026ab50cee5c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/gale_shade.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/gale_shade.json",
@@ -213,7 +213,7 @@
   ]
  },
  "overseer": {
-  "hash": "e314b09db54c",
+  "hash": "bbccd3938a9c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/overseer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/overseer.json",
@@ -232,7 +232,7 @@
   ]
  },
  "rime_husk": {
-  "hash": "49107b980cac",
+  "hash": "943618c0f370",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rime_husk.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rime_husk.json",
@@ -251,7 +251,7 @@
   ]
  },
  "icebound_sentry": {
-  "hash": "1e026ad42f57",
+  "hash": "1cbb219a2592",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/icebound_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/icebound_sentry_shield.png",
@@ -271,7 +271,7 @@
   ]
  },
  "frost_weaver": {
-  "hash": "6eb65da6469c",
+  "hash": "52a0323fe1c8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/frost_weaver.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/frost_weaver.json",
@@ -290,7 +290,7 @@
   ]
  },
  "sleet_breeze": {
-  "hash": "fcdc6e484be4",
+  "hash": "250c4954d91c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sleet_breeze.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/sleet_breeze.json",
@@ -317,7 +317,7 @@
   ]
  },
  "rimewarden": {
-  "hash": "055c38d198fe",
+  "hash": "a250744f842c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rimewarden.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rimewarden.json",
@@ -336,7 +336,7 @@
   ]
  },
  "hoarfrost_engine": {
-  "hash": "8d85cff4d260",
+  "hash": "a840527781c9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hoarfrost_engine.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/hoarfrost_engine.json",
@@ -352,6 +352,184 @@
    "entity.createevenmorerecipes.hoarfrost_engine",
    "item.createevenmorerecipes.hoarfrost_engine_spawn_egg",
    "createevenmorerecipes.info.item.hoarfrost_engine_spawn_egg"
+  ]
+ },
+ "hex_acolyte": {
+  "hash": "69e3af23595f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hex_acolyte.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/hex_acolyte.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hex_acolyte_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:hex_acolyte"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.hex_acolyte",
+   "item.createevenmorerecipes.hex_acolyte_spawn_egg",
+   "createevenmorerecipes.info.item.hex_acolyte_spawn_egg"
+  ]
+ },
+ "dug_up_soldier": {
+  "hash": "d899f0a4d99f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dug_up_soldier.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dug_up_soldier.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dug_up_soldier_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/skeletons",
+    "createevenmorerecipes:dug_up_soldier"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dug_up_soldier",
+   "item.createevenmorerecipes.dug_up_soldier_spawn_egg",
+   "createevenmorerecipes.info.item.dug_up_soldier_spawn_egg"
+  ]
+ },
+ "bone_binder": {
+  "hash": "d3d08ff7c7a9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/bone_binder.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/bone_binder.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bone_binder_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:bone_binder"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.bone_binder",
+   "item.createevenmorerecipes.bone_binder_spawn_egg",
+   "createevenmorerecipes.info.item.bone_binder_spawn_egg"
+  ]
+ },
+ "lantern_keeper": {
+  "hash": "61b6ab1571a7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/lantern_keeper.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/lantern_keeper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/lantern_keeper_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:lantern_keeper"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.lantern_keeper",
+   "item.createevenmorerecipes.lantern_keeper_spawn_egg",
+   "createevenmorerecipes.info.item.lantern_keeper_spawn_egg"
+  ]
+ },
+ "relic_delver": {
+  "hash": "abb93fd39ecd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/relic_delver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/relic_delver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_delver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:relic_delver"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:relic_delver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.relic_delver",
+   "item.createevenmorerecipes.relic_delver_spawn_egg",
+   "createevenmorerecipes.info.item.relic_delver_spawn_egg"
+  ]
+ },
+ "mirror_illusionist": {
+  "hash": "f5871ab5214f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/mirror_illusionist.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/mirror_illusionist.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/mirror_illusionist_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:mirror_illusionist"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.mirror_illusionist",
+   "item.createevenmorerecipes.mirror_illusionist_spawn_egg",
+   "createevenmorerecipes.info.item.mirror_illusionist_spawn_egg"
+  ]
+ },
+ "court_guard": {
+  "hash": "25e932700e7a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_guard.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_guard_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_guard.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_guard_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:court_guard"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.court_guard",
+   "item.createevenmorerecipes.court_guard_spawn_egg",
+   "createevenmorerecipes.info.item.court_guard_spawn_egg"
+  ]
+ },
+ "relic_beast": {
+  "hash": "7f49bbefd0f9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/relic_beast.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/relic_beast.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_beast_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:relic_beast"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.relic_beast",
+   "item.createevenmorerecipes.relic_beast_spawn_egg",
+   "createevenmorerecipes.info.item.relic_beast_spawn_egg"
+  ]
+ },
+ "court_magister": {
+  "hash": "d304f5f0ed2d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_magister.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_magister.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_magister_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:court_magister"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.court_magister",
+   "item.createevenmorerecipes.court_magister_spawn_egg",
+   "createevenmorerecipes.info.item.court_magister_spawn_egg",
+   "createevenmorerecipes.phase.court_magister.0",
+   "createevenmorerecipes.phase.court_magister.1"
   ]
  }
 }

@@ -221,4 +221,11 @@ ITEMS = [
      {"tip": "For the _Field Cannon_ and _Field Mortar_. Blinds, weakens and marks."}),
     ("net_shell", ("can", (86, 92, 80), (190, 196, 210)), ("shapeless", ["minecraft:string", "minecraft:string", "minecraft:gunpowder", "minecraft:paper"], 4),
      {"tip": "For the _Field Cannon_ and _Field Mortar_. Pins hostile mobs down."}),
+    # Evoker's Court chat 1 (loot only, but the writ put together from pages)
+    ("court_shard", ("crystal", (128, 80, 180), (150, 240, 120)), [], {"tip": "Splinter of the Court's wards. Its people carry them."}),
+    ("torn_court_page", "minecraft:item/paper@#b89ad0", [], {"tip": "A torn page of the _Court's_ summons. Four make a _Magister's Writ_."}),
+    ("magister_writ", "minecraft:item/map@#a070d0", ("shapeless", ["4x torn_court_page"], 1),
+     {"name": "Magister's Writ", "tip": "Lay it on a _Magister's Lectern_ to call the Magister. Stand ready.", "stack": 16}),
+    ("magister_signet", ("ring", (230, 190, 70), (140, 70, 190)), [],
+     {"name": "Magister's Signet", "tip": "Taken from _the Court Magister_.", "fireproof": True}),
 ]

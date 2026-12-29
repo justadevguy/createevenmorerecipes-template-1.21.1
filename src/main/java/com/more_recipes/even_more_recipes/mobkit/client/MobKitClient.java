@@ -1,5 +1,9 @@
 package com.more_recipes.even_more_recipes.mobkit.client;
 
+import net.minecraft.client.renderer.entity.IllusionerRenderer;
+import net.minecraft.client.renderer.entity.RavagerRenderer;
+import net.minecraft.world.entity.monster.Illusioner;
+import net.minecraft.world.entity.monster.Ravager;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.mobkit.MobKit;
 import com.more_recipes.even_more_recipes.mobkit.MobSpec;
@@ -111,6 +115,18 @@ public final class MobKitClient {
             case "wolf" -> event.<Wolf>registerEntityRenderer(type(spec), context -> new WolfRenderer(context) {
                 @Override
                 public ResourceLocation getTextureLocation(Wolf entity) {
+                    return skin;
+                }
+            });
+            case "illusioner" -> event.<Illusioner>registerEntityRenderer(type(spec), context -> new IllusionerRenderer(context) {
+                @Override
+                public ResourceLocation getTextureLocation(Illusioner entity) {
+                    return skin;
+                }
+            });
+            case "ravager" -> event.<Ravager>registerEntityRenderer(type(spec), context -> new RavagerRenderer(context) {
+                @Override
+                public ResourceLocation getTextureLocation(Ravager entity) {
                     return skin;
                 }
             });

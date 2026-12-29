@@ -3,7 +3,7 @@ Enemies, one entry each: run tools/tables/gen_enemies.py after editing. It write
 spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
 
   id, name, about (the JEI page: what it does and how to beat it)
-  base      "zombie" | "husk" | "skeleton" | "stray" | "bogged" | "spider" | "breeze" | "pillager" | "vindicator" | "caster" | "wolf" |
+  base      "zombie" | "husk" | "skeleton" | "stray" | "bogged" | "spider" | "breeze" | "pillager" | "vindicator" | "caster" | "illusioner" | "ravager" | "wolf" |
             "walker" | "turret"
             It moves, fights and looks like that mob ("caster": an evoker that keeps its distance and only uses "does"; "walker": a big slow-turning war
             machine; "turret": never moves, needs the "turret" power. Those two are painted with "body", "studs", "eyes").
@@ -42,7 +42,9 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("shield",)                                vindicator only: stops hits from the front until it swings or an axe hits it
     ("resist", "projectile"|"fire"|"explosion"|"magic", share of the damage it still takes)
     ("thorns", damage)                         hurts whoever hits it in melee
-    ("death_blast", power) ("death_spawn", entity id, count)
+    ("death_blast", power) ("death_spawn", entity id, count)   (vexes so called fade after 45 s)
+    ("warded", ally id, radius, share)         while such an ally lives that near, only this share of damage gets through
+    ("bodyguard", radius)                      stands between the nearest spellcaster and its enemy and lends it resistance
     ("custom", name)                           a hand-written one: MobPowers.CUSTOM.put(name, ...)
     ("attack", {...})                          a composed attack: a shape marked on the ground, then actions for who is in it
         shape    "circle" (around itself) "ring" (circle with a safe middle, "inner") "cone" ("angle" 60) "line" ("width" 2)
@@ -187,4 +189,78 @@ ENEMIES = [
      "about": "A war machine the ice kept, woken with a Deep Vault Key. Its front turns blows: get behind it. Break sight when "
               "the red line shows. Hurt, it turns a turret on you and drops shells; near death it breathes cold, so keep a "
               "brazier lit."},
+    # Evoker's Court chat 1: the Court's people and the Magister
+    {"id": "hex_acolyte", "name": "Hex Acolyte", "base": "caster", "health": 26, "egg": (0x2a1640, 0x8fe060),
+     "paint": {"body": ((34, 18, 52), (122, 84, 158)), "sash": (130, 220, 80), "eyes": (150, 255, 90)},
+     "does": [("attack", {"shape": "target", "size": 2.5, "warn": 1.5, "every": 6, "range": 18, "particle": "minecraft:witch",
+                          "warn_sound": "minecraft:entity.evoker.prepare_attack", "sound": "minecraft:entity.evoker.cast_spell",
+                          "hit": [("damage", 6, "magic"), ("effect", "minecraft:weakness", 6, 0),
+                                  ("effect", "minecraft:slowness", 4, 1), ("cloud", "minecraft:poison", 2.5, 4)]})],
+     "loot": [("createevenmorerecipes:court_shard", 0, 1), ("minecraft:emerald", 0, 1),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.25)],
+     "about": "Curses the ground you stand on: step off the ring before it closes, or be slowed and weakened."},
+    {"id": "dug_up_soldier", "name": "Dug-Up Soldier", "base": "skeleton", "health": 18, "armor": 4,
+     "holds": "minecraft:iron_sword", "egg": (0x6e6252, 0x3b3f46),
+     "paint": {"body": ((66, 56, 42), (178, 162, 130)), "helmet": (74, 80, 72), "belt": (110, 70, 40)},
+     "does": [("resist", "projectile", 0.6)], "loot": [("minecraft:bone", 0, 2)],
+     "about": "A soldier of the old war, raised by a Bone Binder. Arrows mostly pass between its ribs."},
+    {"id": "bone_binder", "name": "Bone Binder", "base": "caster", "health": 30, "egg": (0x2a1640, 0xd8d0b8),
+     "paint": {"body": ((40, 30, 34), (150, 134, 120)), "sash": (222, 214, 190), "shoulders": (200, 192, 170), "eyes": (240, 240, 200)},
+     "does": [("summon", "createevenmorerecipes:dug_up_soldier", 2, 300)],
+     "loot": [("createevenmorerecipes:court_shard", 0, 1), ("minecraft:bone", 1, 3),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.25)],
+     "about": "Raises Dug-Up Soldiers for as long as it lives. Get past them and cut it down."},
+    {"id": "lantern_keeper", "name": "Lantern Keeper", "base": "caster", "health": 28, "egg": (0x2a1640, 0x60e8e0),
+     "paint": {"body": ((14, 40, 52), (70, 140, 156)), "helmet": (40, 90, 104), "sash": (120, 240, 232), "eyes": (170, 255, 250)},
+     "does": [("buff", 10, "minecraft:resistance", 0), ("buff", 10, "minecraft:regeneration", 0),
+              ("death_spawn", "minecraft:vex", 3)],
+     "loot": [("createevenmorerecipes:court_shard", 0, 2), ("minecraft:glowstone_dust", 0, 2),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.25)],
+     "about": "Wards everything near it, and its lantern lets out three vexes when it breaks. Kill it first, then deal with them."},
+    {"id": "relic_delver", "name": "Relic Delver", "base": "pillager", "health": 26, "armor": 2, "holds": "minecraft:brush",
+     "egg": (0x2a1640, 0xc08a40), "paint": {"body": ((52, 36, 20), (160, 122, 78)), "helmet": (170, 140, 70), "belt": (96, 50, 120)},
+     "does": [("lob", "blast", 1.6, 70)],
+     "loot": [("minecraft:gunpowder", 0, 2), ("createevenmorerecipes:court_shard", 0, 1),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.25)],
+     "about": "Throws the old charges it digs up. They never break blocks. Close in: it cannot throw at arm's length."},
+    {"id": "mirror_illusionist", "name": "Mirror Illusionist", "base": "illusioner", "health": 36, "egg": (0x2a1640, 0xd070e0),
+     "paint": {"body": ((56, 14, 60), (170, 84, 176)), "sash": (230, 230, 250), "eyes": (240, 150, 255)},
+     "does": [("blink", 160), ("on_hit", "minecraft:nausea", 5, 0)],
+     "loot": [("createevenmorerecipes:court_shard", 0, 2), ("minecraft:arrow", 0, 4),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.35)],
+     "about": "Splits into mirror images, blinds you and shoots from behind. The images shimmer in step: the real one is hidden."},
+    {"id": "court_guard", "name": "Court Guard", "base": "vindicator", "health": 40, "armor": 8, "holds": "minecraft:iron_sword",
+     "egg": (0x2a1640, 0xb0b8c0),
+     "paint": {"body": ((30, 24, 46), (96, 86, 130)), "helmet": (168, 176, 188), "shoulders": (150, 158, 172), "chest": (90, 60, 130)},
+     "does": [("shield",), ("bodyguard", 14)],
+     "loot": [("createevenmorerecipes:court_shard", 0, 1), ("minecraft:emerald", 0, 2),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.25)],
+     "about": "Keeps its shield between you and the nearest spellcaster. Get the caster on its own, or use an axe."},
+    {"id": "relic_beast", "name": "Relic Beast", "base": "ravager", "health": 140, "armor": 10, "egg": (0x3a3036, 0xb08040),
+     "paint": {"body": ((28, 22, 30), (112, 96, 104)), "helmet": (112, 118, 108), "chest": (134, 96, 56), "studs": (214, 184, 100)},
+     "does": [("front_armor", 0.5, 1.3), ("slam", 4, 8, 160)],
+     "loot": [("createevenmorerecipes:court_shard", 1, 3), ("minecraft:leather", 1, 3),
+              ("createevenmorerecipes:torn_court_page", 1, 1, 0.5)],
+     "about": "A ravager hung with salvaged armour plate. Its front turns blows: strike its flanks and rear."},
+    {"id": "court_magister", "name": "The Court Magister", "base": "caster", "health": 260, "armor": 8, "knockback": 0.8,
+     "scale": 1.3, "boss": "purple", "egg": (0x180830, 0xf0c040),
+     "paint": {"body": ((28, 8, 46), (112, 56, 150)), "helmet": (216, 176, 64), "sash": (240, 196, 80), "shoulders": (200, 160, 60),
+               "eyes": (255, 220, 90), "studs": (240, 200, 90)},
+     "does": [("warded", "createevenmorerecipes:lantern_keeper", 20, 0.15), ("blink", 200),
+              ("attack", {"shape": "target", "size": 3, "warn": 1.5, "every": 5, "range": 24, "particle": "minecraft:witch",
+                          "warn_sound": "minecraft:entity.evoker.prepare_attack", "sound": "minecraft:entity.evoker.cast_spell",
+                          "hit": [("damage", 8, "magic"), ("effect", "minecraft:weakness", 6, 0), ("effect", "minecraft:slowness", 4, 1)]})],
+     "phases": [
+         (0.66, "The lanterns answer the Magister!", [("summon", "createevenmorerecipes:lantern_keeper", 2, 600)]),
+         (0.33, "The Magister rains hexes!", [
+             ("attack", {"shape": "rain", "size": 2, "count": 6, "spread": 7, "warn": 1.5, "every": 8, "range": 28,
+                         "particle": "minecraft:witch", "warn_sound": "minecraft:entity.evoker.prepare_summon",
+                         "sound": "minecraft:entity.generic.explode", "hit": [("damage", 8, "magic"), ("effect", "minecraft:wither", 4, 0)]}),
+             ("attack", {"shape": "ring", "size": 9, "inner": 4, "warn": 2, "every": 9, "particle": "minecraft:soul_fire_flame",
+                         "warn_sound": "minecraft:entity.evoker.prepare_wololo", "sound": "minecraft:entity.evoker_fangs.attack",
+                         "hit": [("damage", 9, "magic"), ("knock", "away", 1.0)]})])],
+     "loot": [("createevenmorerecipes:magister_signet", 1, 1), ("createevenmorerecipes:court_shard", 4, 8),
+              ("minecraft:emerald", 10, 20), ("minecraft:experience_bottle", 4, 8)],
+     "about": "First of the Court's masters, called at a Magister's Lectern. It hexes the ground you stand on. Hurt, it calls "
+              "Lantern Keepers, and their light wards it: break them first. Near death it rains hexes."},
 ]

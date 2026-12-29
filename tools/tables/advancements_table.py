@@ -164,4 +164,12 @@ ADVANCEMENTS = [
      {"get": ["field_cannon", "field_mortar"], "frame": "goal"}),
     ("war_ruins/war_machine", "walker_companion", "war_ruins/salvage", "Friendly Iron", "Build a Walker Companion", {"frame": "goal"}),
     ("war_ruins/scout", "scout_drone", "war_ruins/salvage", "Eyes Above", "Build a Scout Drone"),
+    # Evoker's Court chat 1
+    ("court/root", "torn_court_page", None, "The Evoker's Court", "Take a page from the Court's people",
+     {"background": "minecraft:textures/block/dark_oak_planks.png"}),
+    ("court/sweep", "court_shard", "court/root", "Know Your Enemy", "Kill every kind of the Court's people",
+     {"kill": ["createevenmorerecipes:hex_acolyte", "createevenmorerecipes:bone_binder", "createevenmorerecipes:lantern_keeper", "createevenmorerecipes:relic_delver", "createevenmorerecipes:mirror_illusionist", "createevenmorerecipes:court_guard", "createevenmorerecipes:relic_beast"], "frame": "goal"}),
+    ("court/writ", "magister_writ", "court/root", "By Summons", "Put a Magister's Writ together"),
+    ("court/magister", "magister_signet", "court/writ", "Court Adjourned", "Defeat the Court Magister",
+     {"kill": "createevenmorerecipes:court_magister", "frame": "challenge", "xp": 100}),
 ]

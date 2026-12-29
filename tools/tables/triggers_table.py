@@ -37,4 +37,15 @@ Example:
 """
 
 TRIGGERS = [
+    # Evoker's Court chat 1
+    {"id": "magisters_lectern", "name": "Magister's Lectern",
+     "about": "Lay a Magister's Writ on it to call the Court Magister. Make room first.",
+     "boxes": [((2, 0, 2), (14, 3, 14), "minecraft:block/polished_blackstone"), ((6, 3, 6), (10, 12, 10), "minecraft:block/dark_oak_log"),
+               ((1, 12, 3), (15, 15, 13), "minecraft:block/crying_obsidian")],
+     "when": ("use", "createevenmorerecipes:magister_writ"), "consume": True, "cooldown": 30, "reach": 16, "delay": 3,
+     "warn": [("say", "Something answers the writ..."), ("sound", "minecraft:entity.evoker.prepare_summon", 2.0, 0.6),
+              ("particles", "minecraft:witch", 60)],
+     "do": [("summon", "createevenmorerecipes:court_magister", 1)], "breakable": True, "strength": (3, 6), "light": 7,
+     "craft": ([" C ", "PFP", "SSS"], {"C": "minecraft:crying_obsidian", "P": "minecraft:paper", "F": "fire_mechanism",
+                                       "S": "minecraft:polished_blackstone"})},
 ]

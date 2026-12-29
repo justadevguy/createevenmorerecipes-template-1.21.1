@@ -1,0 +1,141 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:court_shard"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.sweep.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.sweep.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:court/root",
+  "criteria": {
+    "hex_acolyte": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:hex_acolyte"
+            }
+          }
+        ]
+      }
+    },
+    "bone_binder": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:bone_binder"
+            }
+          }
+        ]
+      }
+    },
+    "lantern_keeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:lantern_keeper"
+            }
+          }
+        ]
+      }
+    },
+    "relic_delver": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:relic_delver"
+            }
+          }
+        ]
+      }
+    },
+    "mirror_illusionist": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:mirror_illusionist"
+            }
+          }
+        ]
+      }
+    },
+    "court_guard": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:court_guard"
+            }
+          }
+        ]
+      }
+    },
+    "relic_beast": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:relic_beast"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hex_acolyte"
+    ],
+    [
+      "bone_binder"
+    ],
+    [
+      "lantern_keeper"
+    ],
+    [
+      "relic_delver"
+    ],
+    [
+      "mirror_illusionist"
+    ],
+    [
+      "court_guard"
+    ],
+    [
+      "relic_beast"
+    ]
+  ]
+}

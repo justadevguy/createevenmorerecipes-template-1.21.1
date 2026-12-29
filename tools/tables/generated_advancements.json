@@ -966,5 +966,49 @@
    "advancements.createevenmorerecipes.war_ruins.scout.title",
    "advancements.createevenmorerecipes.war_ruins.scout.description"
   ]
+ },
+ "court_root": {
+  "hash": "a64bfb04cbda",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.root.title",
+   "advancements.createevenmorerecipes.court.root.description"
+  ]
+ },
+ "court_sweep": {
+  "hash": "e6789e944af4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.sweep.title",
+   "advancements.createevenmorerecipes.court.sweep.description"
+  ]
+ },
+ "court_writ": {
+  "hash": "eecdf9820d94",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/writ.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.writ.title",
+   "advancements.createevenmorerecipes.court.writ.description"
+  ]
+ },
+ "court_magister": {
+  "hash": "55f14baf91c7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/magister.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.magister.title",
+   "advancements.createevenmorerecipes.court.magister.description"
+  ]
  }
 }

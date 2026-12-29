@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import com.more_recipes.even_more_recipes.acts.Act;
 import java.util.List;
 import net.minecraft.world.BossEvent;
 
@@ -41,7 +42,25 @@ public final class GeneratedMobs {
         new MobSpec("rimewarden", "vindicator", 0x1F4A66, 0xAEE6F8, 360.0, 10.0, 0.0, 9.0, 0.9, 1.6, 40, "minecraft:diamond_axe", BossEvent.BossBarColor.BLUE,
             List.of(MobSpec.p("chill", 3), MobSpec.p("slam", 5, 8, 130), MobSpec.p("nova", 14, 8, 280), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:rime_husk", 3, 320), MobSpec.p("below", 0.66D, "mortar", 2.5D, 7, 100), MobSpec.p("below", 0.33D, "leap", 70), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 2))),
         new MobSpec("hoarfrost_engine", "walker", 0x2A3C52, 0x9FF0FF, 420.0, 12.0, 0.2, 11.0, 1.0, 1.0, 40, "", BossEvent.BossBarColor.WHITE,
-            List.of(MobSpec.p("front_armor", 0.45D, 1.5D), MobSpec.p("chill", 4), MobSpec.p("slam", 5, 10, 130), MobSpec.p("beam", 32, 12, 120), MobSpec.p("below", 0.66D, "turret", 24, 6, 14), MobSpec.p("below", 0.66D, "mortar", 3, 9, 110), MobSpec.p("below", 0.33D, "nova", 14, 9, 260), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 3))));
+            List.of(MobSpec.p("front_armor", 0.45D, 1.5D), MobSpec.p("chill", 4), MobSpec.p("slam", 5, 10, 130), MobSpec.p("beam", 32, 12, 120), MobSpec.p("below", 0.66D, "turret", 24, 6, 14), MobSpec.p("below", 0.66D, "mortar", 3, 9, 110), MobSpec.p("below", 0.33D, "nova", 14, 9, 260), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:icebound_sentry", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 3))),
+        new MobSpec("hex_acolyte", "caster", 0x2A1640, 0x8FE060, 26.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("attack", new AttackSpec("target", 2.5D, 1.25D, 2.0D, 60.0D, 5, 6.0D, 30, 120, 18.0D, 0.0D, true, "minecraft:entity.evoker.prepare_attack", "minecraft:entity.evoker.cast_spell", "minecraft:witch", List.of(Act.a("damage", 6.0D, "magic"), Act.a("effect", "minecraft:weakness", 6, 0), Act.a("effect", "minecraft:slowness", 4, 1), Act.a("cloud", "minecraft:poison", 2.5D, 4)))))),
+        new MobSpec("dug_up_soldier", "skeleton", 0x6E6252, 0x3B3F46, 18.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_sword", null,
+            List.of(MobSpec.p("resist", "projectile", 0.6D))),
+        new MobSpec("bone_binder", "caster", 0x2A1640, 0xD8D0B8, 30.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("summon", "createevenmorerecipes:dug_up_soldier", 2, 300))),
+        new MobSpec("lantern_keeper", "caster", 0x2A1640, 0x60E8E0, 28.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("buff", 10, "minecraft:resistance", 0), MobSpec.p("buff", 10, "minecraft:regeneration", 0), MobSpec.p("death_spawn", "minecraft:vex", 3))),
+        new MobSpec("relic_delver", "pillager", 0x2A1640, 0xC08A40, 26.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:brush", null,
+            List.of(MobSpec.p("lob", "blast", 1.6D, 70))),
+        new MobSpec("mirror_illusionist", "illusioner", 0x2A1640, 0xD070E0, 36.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:bow", null,
+            List.of(MobSpec.p("blink", 160), MobSpec.p("on_hit", "minecraft:nausea", 5, 0))),
+        new MobSpec("court_guard", "vindicator", 0x2A1640, 0xB0B8C0, 40.0, 8.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_sword", null,
+            List.of(MobSpec.p("shield"), MobSpec.p("bodyguard", 14))),
+        new MobSpec("relic_beast", "ravager", 0x3A3036, 0xB08040, 140.0, 10.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("front_armor", 0.5D, 1.3D), MobSpec.p("slam", 4, 8, 160))),
+        new MobSpec("court_magister", "caster", 0x180830, 0xF0C040, 260.0, 8.0, 0.0, 0.0, 0.8, 1.3, 40, "", BossEvent.BossBarColor.PURPLE,
+            List.of(MobSpec.p("warded", "createevenmorerecipes:lantern_keeper", 20, 0.15D), MobSpec.p("blink", 200), MobSpec.p("attack", new AttackSpec("target", 3.0D, 1.5D, 2.0D, 60.0D, 5, 6.0D, 30, 100, 24.0D, 0.0D, true, "minecraft:entity.evoker.prepare_attack", "minecraft:entity.evoker.cast_spell", "minecraft:witch", List.of(Act.a("damage", 8.0D, "magic"), Act.a("effect", "minecraft:weakness", 6, 0), Act.a("effect", "minecraft:slowness", 4, 1)))), MobSpec.p("phase", 0.66D, "createevenmorerecipes.phase.court_magister.0"), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:lantern_keeper", 2, 600), MobSpec.p("phase", 0.33D, "createevenmorerecipes.phase.court_magister.1"), MobSpec.p("below", 0.33D, "attack", new AttackSpec("rain", 2.0D, 1.0D, 2.0D, 60.0D, 6, 7.0D, 30, 160, 28.0D, 0.0D, true, "minecraft:entity.evoker.prepare_summon", "minecraft:entity.generic.explode", "minecraft:witch", List.of(Act.a("damage", 8.0D, "magic"), Act.a("effect", "minecraft:wither", 4, 0)))), MobSpec.p("below", 0.33D, "attack", new AttackSpec("ring", 9.0D, 4.0D, 2.0D, 60.0D, 5, 6.0D, 40, 180, 9.0D, 0.0D, true, "minecraft:entity.evoker.prepare_wololo", "minecraft:entity.evoker_fangs.attack", "minecraft:soul_fire_flame", List.of(Act.a("damage", 9.0D, "magic"), Act.a("knock", "away", 1.0D)))))));
 
     private GeneratedMobs() {
     }
