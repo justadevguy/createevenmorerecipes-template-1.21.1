@@ -19,6 +19,7 @@ Usage (repo root, standard library only):
 """
 
 import re
+from pathlib import Path
 import sys
 
 from _check_common import ASSETS, MOD, cli
@@ -86,6 +87,9 @@ def run(ctx):
                 ctx.error("jei-kit", "MachineKit machine '%s' has no blockstate or item model%s" % (block,
                           " (run tools/supercompressed/gen_supercompressed.py)" if block.startswith("super") else ""), file=path, key=block)
 
+    benches = Path(__file__).resolve().parents[1] / "src/main/java/com/more_recipes/even_more_recipes/benchkit/GeneratedBenches.java"
+    bench_types = set(re.findall(r'BenchKit\.bench\("(\w+)"', benches.read_text(encoding="utf-8")))
+
     # Find registered category recipe-type tokens in JEI java
     for rtype in sorted(used_types):
         if rtype in SHARED_OR_SPECIAL_TYPES or rtype in special_crafting:
@@ -96,6 +100,7 @@ def run(ctx):
             or re.search(r'\b' + re.escape(rtype.replace("_", "")) + r'(?:Category|Recipe)\b', jei_text, re.I)
             or (rtype in enum_types and enum_types[rtype] in jei_text)
             or (rtype in kit_types and "MachineKit.all()" in jei_text)
+            or rtype in bench_types  # BenchKit adds its own RecipeViews line
         )
         if not has_jei_ref:
             ctx.error("jei-category", "own recipe type '%s:%s' has no matching JEI category/registration in compat/jei/" % (MOD, rtype))

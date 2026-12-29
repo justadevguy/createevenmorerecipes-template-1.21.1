@@ -612,7 +612,13 @@
  "trial_copper_atrium": {
   "hash": "fa8e565fc7ce",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/structure/trial/copper_atrium.nbt"
+   "src/main/resources/data/createevenmorerecipes/structure/trial/copper_atrium.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json"
   ],
   "tags": [],
   "lang": []

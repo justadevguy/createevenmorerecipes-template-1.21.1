@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 /**
  * The two machine bases, the walker and the turret. Textures are 128x64; the glowing core is always the box at (0, 0)
@@ -23,6 +24,7 @@ final class MachineModels {
 
     static final class Renderer extends MobRenderer<Mob, Model> {
         private final ResourceLocation skin;
+        float scale = 1;
 
         Renderer(EntityRendererProvider.Context context, boolean walker, ResourceLocation skin) {
             super(context, new Model(walker ? walker() : turret(), walker), walker ? 1.1F : 0.6F);
@@ -32,6 +34,11 @@ final class MachineModels {
         @Override
         public ResourceLocation getTextureLocation(Mob entity) {
             return skin;
+        }
+
+        @Override
+        protected void scale(Mob entity, PoseStack pose, float partialTick) {
+            pose.scale(scale, scale, scale);
         }
     }
 

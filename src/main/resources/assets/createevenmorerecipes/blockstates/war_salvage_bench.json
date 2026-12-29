@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/war_salvage_bench/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/war_salvage_bench/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/war_salvage_bench/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/war_salvage_bench/block",
+      "y": 270
+    }
+  }
+}

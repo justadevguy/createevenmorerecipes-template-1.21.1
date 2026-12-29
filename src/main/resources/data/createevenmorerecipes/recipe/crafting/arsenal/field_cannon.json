@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "PMP",
+    "DPD"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:war_barrel"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "D": {
+      "item": "createevenmorerecipes:war_drive"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:field_cannon"
+  }
+}

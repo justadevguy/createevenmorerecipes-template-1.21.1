@@ -31,6 +31,7 @@ MachineKit machine's from its inline `MachineLayout`. Not checked: `validate()` 
 """
 
 import re
+from pathlib import Path
 import sys
 
 from _check_common import MOD, cli, own
@@ -327,6 +328,9 @@ def run(ctx):
     unmapped = {}
     resolved = {}
 
+    made = Path(__file__).resolve().parents[1] / "src/main/java/com/more_recipes/even_more_recipes/benchkit/GeneratedBenches.java"
+    benches = set(re.findall(r'BenchKit\.bench\("(\w+)"', made.read_text(encoding="utf-8")))
+
     def resolve(rtype, path):
         """(limits, who, rules) of a recipe type, or None when it has no limits to check."""
         if rtype in CREATE_LIMITS:
@@ -340,6 +344,8 @@ def run(ctx):
                 resolved[rtype] = (list(armory[own(rtype)]), "ArmoryRecipe", rules_for(classes, "ArmoryRecipe"))
             elif own(rtype) in industry4:
                 resolved[rtype] = (list(industry4[own(rtype)]), "Industry4Recipe", rules_for(classes, "Industry4Recipe"))
+            elif own(rtype) in benches:  # BenchKit: RecipeLimits.items(4 slots, 4)
+                resolved[rtype] = ([4, 4, 0, 0, False, False], "BenchKit", [])
             elif own(rtype) in limited:
                 resolved[rtype] = (limited[own(rtype)], "RecipeLimits", [])
             elif kit.get(own(rtype)):

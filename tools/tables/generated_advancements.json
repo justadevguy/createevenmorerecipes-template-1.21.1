@@ -923,6 +923,50 @@
    "advancements.createevenmorerecipes.tacz_mods.rack.description"
   ]
  },
+ "war_ruins_salvage": {
+  "hash": "7b44d441a9bc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/salvage.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.salvage.title",
+   "advancements.createevenmorerecipes.war_ruins.salvage.description"
+  ]
+ },
+ "war_ruins_field_gun": {
+  "hash": "254a9161115e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/field_gun.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.field_gun.title",
+   "advancements.createevenmorerecipes.war_ruins.field_gun.description"
+  ]
+ },
+ "war_ruins_war_machine": {
+  "hash": "e9944e058a9c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/war_machine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.war_machine.title",
+   "advancements.createevenmorerecipes.war_ruins.war_machine.description"
+  ]
+ },
+ "war_ruins_scout": {
+  "hash": "f2ed2bc1f704",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/scout.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.scout.title",
+   "advancements.createevenmorerecipes.war_ruins.scout.description"
+  ]
+ },
  "court_root": {
   "hash": "a64bfb04cbda",
   "files": [
