@@ -1045,7 +1045,7 @@
   ]
  },
  "war_ruins_colossus": {
-  "hash": "7473b5f4b6ae",
+  "hash": "18d711faadc1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/colossus.json"
   ],
@@ -1056,7 +1056,7 @@
   ]
  },
  "war_ruins_assault": {
-  "hash": "5b1c266df362",
+  "hash": "ab7c540266eb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/assault.json"
   ],
@@ -1067,7 +1067,7 @@
   ]
  },
  "war_ruins_exosuit": {
-  "hash": "87c94465a8b3",
+  "hash": "e921f0292ad0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/exosuit.json"
   ],
@@ -1078,7 +1078,7 @@
   ]
  },
  "war_ruins_arc": {
-  "hash": "7d4612f09d66",
+  "hash": "3cf17401209a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/arc.json"
   ],

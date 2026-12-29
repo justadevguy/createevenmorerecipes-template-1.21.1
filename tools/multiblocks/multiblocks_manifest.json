@@ -1,6 +1,6 @@
 {
  "petroleum_complex": {
-  "hash": "7c8954a630c5",
+  "hash": "9ffdeeb8c3b0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/petroleum_complex_casing.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/petroleum_complex_controller.json",
@@ -38,7 +38,7 @@
   ]
  },
  "grand_screening_plant": {
-  "hash": "65668d80a1c2",
+  "hash": "c94d2ee14ab2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/grand_screening_plant_controller.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/screening_plant_casing.json",
@@ -80,7 +80,7 @@
   ]
  },
  "grand_alloy_works": {
-  "hash": "741a1cefb1a5",
+  "hash": "394334719422",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/alloy_works_casing.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/grand_alloy_works_controller.json",
@@ -128,7 +128,7 @@
   ]
  },
  "boiler_shop": {
-  "hash": "b68a41033ab3",
+  "hash": "a6c28c412bb0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/boiler_shop_casing.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/boiler_shop_controller.json",
@@ -169,7 +169,7 @@
   ]
  },
  "restaurant_kitchen": {
-  "hash": "724481b107e4",
+  "hash": "10797f326d76",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/restaurant_kitchen_casing.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/restaurant_kitchen_controller.json",
@@ -214,7 +214,7 @@
   ]
  },
  "municipal_waterworks": {
-  "hash": "898862091bc1",
+  "hash": "b664212966f0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/municipal_waterworks_controller.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/waterworks_casing.json",
@@ -255,7 +255,7 @@
   ]
  },
  "composite_works": {
-  "hash": "4e545d457d90",
+  "hash": "36843d44f351",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/blockstates/composite_works_casing.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/composite_works_controller.json",

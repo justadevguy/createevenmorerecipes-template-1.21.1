@@ -519,8 +519,67 @@
    "createevenmorerecipes.info.item.rime_boots"
   ]
  },
+ "court": {
+  "hash": "d1958c59f939",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:court_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:court_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:court_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:court_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.court_helmet",
+   "item.createevenmorerecipes.court_helmet.tooltip.summary",
+   "item.createevenmorerecipes.court_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.court_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_helmet",
+   "item.createevenmorerecipes.court_chestplate",
+   "item.createevenmorerecipes.court_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.court_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.court_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_chestplate",
+   "item.createevenmorerecipes.court_leggings",
+   "item.createevenmorerecipes.court_leggings.tooltip.summary",
+   "item.createevenmorerecipes.court_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.court_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_leggings",
+   "item.createevenmorerecipes.court_boots",
+   "item.createevenmorerecipes.court_boots.tooltip.summary",
+   "item.createevenmorerecipes.court_boots.tooltip.condition1",
+   "item.createevenmorerecipes.court_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_boots"
+  ]
+ },
  "exosuit": {
-  "hash": "2b57b6565b92",
+  "hash": "64357f089e49",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_2.png",
@@ -584,65 +643,6 @@
    "item.createevenmorerecipes.exosuit_boots.tooltip.condition2",
    "item.createevenmorerecipes.exosuit_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.exosuit_boots"
-  ]
- },
- "court": {
-  "hash": "d1958c59f939",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_1.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_2.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_helmet.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/court_helmet.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_helmet.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_chestplate.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/court_chestplate.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_chestplate.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_leggings.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/court_leggings.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_leggings.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_boots.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/court_boots.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_boots.json"
-  ],
-  "tags": [
-   [
-    "minecraft:item/head_armor",
-    "createevenmorerecipes:court_helmet"
-   ],
-   [
-    "minecraft:item/chest_armor",
-    "createevenmorerecipes:court_chestplate"
-   ],
-   [
-    "minecraft:item/leg_armor",
-    "createevenmorerecipes:court_leggings"
-   ],
-   [
-    "minecraft:item/foot_armor",
-    "createevenmorerecipes:court_boots"
-   ]
-  ],
-  "lang": [
-   "item.createevenmorerecipes.court_helmet",
-   "item.createevenmorerecipes.court_helmet.tooltip.summary",
-   "item.createevenmorerecipes.court_helmet.tooltip.condition1",
-   "item.createevenmorerecipes.court_helmet.tooltip.behaviour1",
-   "createevenmorerecipes.info.item.court_helmet",
-   "item.createevenmorerecipes.court_chestplate",
-   "item.createevenmorerecipes.court_chestplate.tooltip.summary",
-   "item.createevenmorerecipes.court_chestplate.tooltip.condition1",
-   "item.createevenmorerecipes.court_chestplate.tooltip.behaviour1",
-   "createevenmorerecipes.info.item.court_chestplate",
-   "item.createevenmorerecipes.court_leggings",
-   "item.createevenmorerecipes.court_leggings.tooltip.summary",
-   "item.createevenmorerecipes.court_leggings.tooltip.condition1",
-   "item.createevenmorerecipes.court_leggings.tooltip.behaviour1",
-   "createevenmorerecipes.info.item.court_leggings",
-   "item.createevenmorerecipes.court_boots",
-   "item.createevenmorerecipes.court_boots.tooltip.summary",
-   "item.createevenmorerecipes.court_boots.tooltip.condition1",
-   "item.createevenmorerecipes.court_boots.tooltip.behaviour1",
-   "createevenmorerecipes.info.item.court_boots"
   ]
  }
 }

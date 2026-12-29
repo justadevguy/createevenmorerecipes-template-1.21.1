@@ -1,6 +1,6 @@
 {
  "ammonite_fossil": {
-  "hash": "1cfa6949206c",
+  "hash": "cbbdc056e040",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/ammonite_fossil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ammonite_fossil.json",
@@ -29,7 +29,7 @@
   ]
  },
  "trilobite_fossil": {
-  "hash": "db8eb07bbfad",
+  "hash": "a4b148091639",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/trilobite_fossil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/trilobite_fossil.json",
@@ -52,7 +52,7 @@
   ]
  },
  "fern_fossil": {
-  "hash": "bf22ac53437a",
+  "hash": "0e027b2016ab",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/fern_fossil.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/fern_fossil.json"
@@ -67,7 +67,7 @@
   ]
  },
  "raptor_bone": {
-  "hash": "fd8dd6c3f815",
+  "hash": "7d604c5d9c5f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/raptor_bone.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/raptor_bone.json",
@@ -90,7 +90,7 @@
   ]
  },
  "clay_idol": {
-  "hash": "69d108ee80c8",
+  "hash": "9d195acaded5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/clay_idol.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/clay_idol.json",
@@ -113,7 +113,7 @@
   ]
  },
  "old_coin": {
-  "hash": "6629c09c5f17",
+  "hash": "b829385ff33f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/old_coin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/old_coin.json",
@@ -136,7 +136,7 @@
   ]
  },
  "silver_coin": {
-  "hash": "6627e22f1615",
+  "hash": "c34167f470ab",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/silver_coin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/silver_coin.json",
@@ -159,7 +159,7 @@
   ]
  },
  "crown_coin": {
-  "hash": "3bf8c3bd6118",
+  "hash": "9d234a51a2dd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/crown_coin.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/crown_coin.json",
@@ -182,7 +182,7 @@
   ]
  },
  "rune_tablet": {
-  "hash": "74f784d77bcd",
+  "hash": "d648e634b970",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/rune_tablet.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rune_tablet.json",
@@ -205,7 +205,7 @@
   ]
  },
  "crusted_relic": {
-  "hash": "740e149bec76",
+  "hash": "e7c1a7169cb5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/crusted_relic.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/crusted_relic.json"
@@ -220,7 +220,7 @@
   ]
  },
  "map_corner": {
-  "hash": "22d3f79b492e",
+  "hash": "0d8db17fb731",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/map_corner.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/map_corner.json",
@@ -243,7 +243,7 @@
   ]
  },
  "everfrost_shard": {
-  "hash": "391f3b3a863b",
+  "hash": "413110468bb0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/everfrost_shard.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/everfrost_shard.json",
@@ -272,7 +272,7 @@
   ]
  },
  "rime_amber": {
-  "hash": "63f450ea9a15",
+  "hash": "62ce8ae7e44f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/rime_amber.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rime_amber.json",
@@ -301,7 +301,7 @@
   ]
  },
  "frostbound_tablet": {
-  "hash": "574b84338685",
+  "hash": "a3f3aa5f2220",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/frostbound_tablet.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/frostbound_tablet.json",
@@ -324,7 +324,7 @@
   ]
  },
  "create_shaft": {
-  "hash": "9a8db48b4466",
+  "hash": "f2d98fdb2e56",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_shaft_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_shaft_1.json",
@@ -353,7 +353,7 @@
   ]
  },
  "create_cogwheel": {
-  "hash": "c67a4e574d96",
+  "hash": "b4aeb223a923",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_cogwheel_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_cogwheel_1.json",
@@ -382,7 +382,7 @@
   ]
  },
  "create_large_cogwheel": {
-  "hash": "5aa208e1c897",
+  "hash": "40c293f6a759",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_large_cogwheel_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_large_cogwheel_1.json"
@@ -405,7 +405,7 @@
   ]
  },
  "create_electron_tube": {
-  "hash": "c7dcbfe5a526",
+  "hash": "9ae1a854b8cf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_electron_tube_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_electron_tube_1.json",
@@ -434,7 +434,7 @@
   ]
  },
  "create_andesite_alloy": {
-  "hash": "c9d0f7fe8de7",
+  "hash": "3b23e631f82f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_andesite_alloy_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_andesite_alloy_1.json"
@@ -457,7 +457,7 @@
   ]
  },
  "create_belt_connector": {
-  "hash": "67c6e2660f33",
+  "hash": "6d2e6394baeb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_belt_connector_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_belt_connector_1.json"
@@ -480,7 +480,7 @@
   ]
  },
  "create_super_glue": {
-  "hash": "af7c442d5e25",
+  "hash": "42b300e039fd",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_super_glue_0.json"
   ],
@@ -497,7 +497,7 @@
   ]
  },
  "create_propeller": {
-  "hash": "cdd46ed14a36",
+  "hash": "f8cdf7bbc67d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_propeller_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_propeller_1.json"
@@ -520,7 +520,7 @@
   ]
  },
  "create_whisk": {
-  "hash": "7256e38207f8",
+  "hash": "95325f53207b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_whisk_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_whisk_1.json"
@@ -543,7 +543,7 @@
   ]
  },
  "create_brass_hand": {
-  "hash": "7da240b681c8",
+  "hash": "9478b48804b9",
   "files": [
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_brass_hand_0.json",
    "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/create_brass_hand_1.json"

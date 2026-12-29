@@ -1,6 +1,6 @@
 {
  "pearl_merchant": {
-  "hash": "7b1f4753ab8c",
+  "hash": "950c7b68fcc6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/pearl_merchant.json"
   ],
@@ -10,7 +10,7 @@
   ]
  },
  "coin_collector": {
-  "hash": "c7cb6a40da0f",
+  "hash": "022ad37b0c5d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/coin_collector.json"
   ],
@@ -20,7 +20,7 @@
   ]
  },
  "silver_collector": {
-  "hash": "1cd129616976",
+  "hash": "126eaca3827d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/silver_collector.json"
   ],
@@ -30,7 +30,7 @@
   ]
  },
  "natural_history": {
-  "hash": "c64bc91b512f",
+  "hash": "d489ab4750bd",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/natural_history.json"
   ],
@@ -40,7 +40,7 @@
   ]
  },
  "antiquarian": {
-  "hash": "7c504b0a0469",
+  "hash": "c8c5760bed61",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/antiquarian.json"
   ],
@@ -50,7 +50,7 @@
   ]
  },
  "royal_museum": {
-  "hash": "4886418b3475",
+  "hash": "b1c1b7504f95",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/royal_museum.json"
   ],
@@ -60,7 +60,7 @@
   ]
  },
  "rail_timber": {
-  "hash": "6dedf3050608",
+  "hash": "51d74033a139",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rail_timber.json"
   ],
@@ -70,7 +70,7 @@
   ]
  },
  "rail_stone": {
-  "hash": "20f7a0c3294e",
+  "hash": "4f94fedec172",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rail_stone.json"
   ],
@@ -80,7 +80,7 @@
   ]
  },
  "rail_harvest": {
-  "hash": "7dade7e5713d",
+  "hash": "1b495f8d998f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rail_harvest.json"
   ],
@@ -90,7 +90,7 @@
   ]
  },
  "rail_tankers": {
-  "hash": "c429b0b3af2f",
+  "hash": "574088e1ba6d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rail_tankers.json"
   ],
@@ -100,7 +100,7 @@
   ]
  },
  "rail_industry": {
-  "hash": "40a2798cac1b",
+  "hash": "e358338254e9",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rail_industry.json"
   ],
@@ -110,7 +110,7 @@
   ]
  },
  "parcel_run": {
-  "hash": "6a13de29b0fd",
+  "hash": "1c2df4d4b3c7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/parcel_run.json"
   ],
@@ -120,7 +120,7 @@
   ]
  },
  "county_courier": {
-  "hash": "95f819cfddf5",
+  "hash": "e0a1d0542219",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/county_courier.json"
   ],
@@ -130,7 +130,7 @@
   ]
  },
  "long_haul": {
-  "hash": "d38f3af3c425",
+  "hash": "f2d2b498a416",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/long_haul.json"
   ],
@@ -140,7 +140,7 @@
   ]
  },
  "rush_breakfast": {
-  "hash": "7f34a9d54a47",
+  "hash": "175f5cc6b8bf",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rush_breakfast.json"
   ],
@@ -150,7 +150,7 @@
   ]
  },
  "rush_repairs": {
-  "hash": "85ae3726c1de",
+  "hash": "f8204d231f03",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rush_repairs.json"
   ],
@@ -160,7 +160,7 @@
   ]
  },
  "rush_gearbox": {
-  "hash": "75d91adbe77c",
+  "hash": "0f1e939a836e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/rush_gearbox.json"
   ],
@@ -170,7 +170,7 @@
   ]
  },
  "standing_grain": {
-  "hash": "95f3aab3e85f",
+  "hash": "bf5c0e025da0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/standing_grain.json"
   ],
@@ -180,7 +180,7 @@
   ]
  },
  "standing_timber": {
-  "hash": "1f8b6631c05e",
+  "hash": "785fbb543fc4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/standing_timber.json"
   ],
@@ -190,7 +190,7 @@
   ]
  },
  "standing_stone": {
-  "hash": "77b3aabc3862",
+  "hash": "fcf0a528e786",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/standing_stone.json"
   ],
@@ -200,7 +200,7 @@
   ]
  },
  "boiler_works": {
-  "hash": "b573608a66f3",
+  "hash": "d53855d9af9f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/boiler_works.json"
   ],
@@ -210,7 +210,7 @@
   ]
  },
  "bronze_fittings": {
-  "hash": "529d527d0ce3",
+  "hash": "5c637579f104",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bronze_fittings.json"
   ],
@@ -220,7 +220,7 @@
   ]
  },
  "mill_supply": {
-  "hash": "f6976c367100",
+  "hash": "e4257d2e6147",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/mill_supply.json"
   ],
@@ -230,7 +230,7 @@
   ]
  },
  "gasket_order": {
-  "hash": "ddee4cc203be",
+  "hash": "986299b72d39",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/gasket_order.json"
   ],
@@ -240,7 +240,7 @@
   ]
  },
  "bolted_frames": {
-  "hash": "ba49a0da2449",
+  "hash": "c1c1c51a6ef5",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bolted_frames.json"
   ],
@@ -250,7 +250,7 @@
   ]
  },
  "diesel_depot": {
-  "hash": "5ae341cc32a8",
+  "hash": "4de5523ed9ad",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diesel_depot.json"
   ],
@@ -260,7 +260,7 @@
   ]
  },
  "fuel_blend": {
-  "hash": "37f52688a9e1",
+  "hash": "0a5bb25b5670",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/fuel_blend.json"
   ],
@@ -270,7 +270,7 @@
   ]
  },
  "refinery_bulk": {
-  "hash": "85a06ac945bf",
+  "hash": "d1e91343a9d1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/refinery_bulk.json"
   ],
@@ -280,7 +280,7 @@
   ]
  },
  "harbour_water": {
-  "hash": "dc073f4081e1",
+  "hash": "648117fb5ed5",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/harbour_water.json"
   ],
@@ -290,7 +290,7 @@
   ]
  },
  "diner_lunch": {
-  "hash": "2053c6a38120",
+  "hash": "ca5978df20c9",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_lunch.json"
   ],
@@ -300,7 +300,7 @@
   ]
  },
  "diner_brunch": {
-  "hash": "a640b0c1af44",
+  "hash": "36a5fc1182f0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_brunch.json"
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "diner_noodle": {
-  "hash": "339d75ebf200",
+  "hash": "ddd9de3af37d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_noodle.json"
   ],
@@ -320,7 +320,7 @@
   ]
  },
  "diner_melts": {
-  "hash": "0d6c5a4af2ea",
+  "hash": "1a7f6efd3804",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_melts.json"
   ],
@@ -330,7 +330,7 @@
   ]
  },
  "diner_supper": {
-  "hash": "2ffbec58d6bc",
+  "hash": "715e5474e9ea",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_supper.json"
   ],
@@ -340,7 +340,7 @@
   ]
  },
  "diner_banquet": {
-  "hash": "1b407ab8e958",
+  "hash": "afc851329cf6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_banquet.json"
   ],
@@ -350,7 +350,7 @@
   ]
  },
  "diner_catering": {
-  "hash": "682dc5d99c02",
+  "hash": "c91d4c7e8912",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/diner_catering.json"
   ],
