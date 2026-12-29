@@ -159,3 +159,17 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
 - Art, models, recipes and text: `tools/ruins/gen_arsenal.py`.
 - Not tried in a game: aiming by hand, the companion's fighting and pathing, mobs walking into wire and traps, anything on a
   moving Sable contraption.
+
+## War Machines: the machines that wake up (War Ruins III chat 2)
+
+- **Enemies** (`enemies_table.py`): `burrower` (spider base; `burrow`: digs in unharmed, marks the ground, bursts up),
+  `flame_strider` (walker at 0.75, fire cone "attack", resists fire), `aegis_drone` (`aegis`: machines within 10 take 35%,
+  strongest only), `repair_drone` (`heal`), `mine_layer` (walker at 0.65; `mines`: drops `legion_mine` every 4.5 s, needs
+  mob griefing). All drop salvage parts.
+- **`drone` base** (`MobBases.Drones`, `MachineModels.Drone`): flies over the nearest other war machine, else its target.
+  "Machine" (what aegis covers) is `MobPowers.isMachine`: walker, turret, drone bases and burrowers.
+- **Legion Mine** (`triggers_table.py`): goes off under a player's step (not while sneaking), breaks nothing but itself.
+- **Ruins** (`"group": "works"`, so not part of "every battlefield"): `walker_graveyard` (burrowers, repair and aegis drones),
+  `munitions_factory` (lit furnaces, falling presses, flame vents; striders, mine layers) and `crashed_airfield` (tower,
+  hangar, wrecked plane). War chests are the battlefields' plus a trophy each.
+- Not tried in a game: the drones' flight, burrowing on rough ground, walking the three ruins.

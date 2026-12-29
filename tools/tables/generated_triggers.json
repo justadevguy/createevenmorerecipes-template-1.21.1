@@ -21,6 +21,26 @@
    "createevenmorerecipes.info.item.magisters_lectern"
   ]
  },
+ "legion_mine": {
+  "hash": "2d346a874008",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/legion_mine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/legion_mine.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/legion_mine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/legion_mine.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:legion_mine"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.legion_mine",
+   "block.createevenmorerecipes.legion_mine.tooltip.summary",
+   "createevenmorerecipes.info.item.legion_mine"
+  ]
+ },
  "rite_altar": {
   "hash": "67ad91b9f853",
   "files": [

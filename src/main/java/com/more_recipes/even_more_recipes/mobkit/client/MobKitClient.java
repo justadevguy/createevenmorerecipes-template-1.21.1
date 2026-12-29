@@ -132,6 +132,7 @@ public final class MobKitClient {
             });
             case "walker", "turret" -> event.<Mob>registerEntityRenderer(type(spec),
                 context -> new MachineModels.Renderer(context, spec.base().equals("walker"), skin));
+            case "drone" -> event.<Mob>registerEntityRenderer(type(spec), context -> new MachineModels.Drone(context, skin));
             default -> event.<SpellcasterIllager>registerEntityRenderer(type(spec),
                 context -> new EvokerRenderer<SpellcasterIllager>(context) {
                     @Override

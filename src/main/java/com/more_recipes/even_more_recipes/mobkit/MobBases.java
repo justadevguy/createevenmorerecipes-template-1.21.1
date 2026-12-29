@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import java.util.Comparator;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Illusioner;
 import net.minecraft.world.entity.monster.Ravager;
 import java.util.EnumSet;
@@ -427,6 +429,61 @@ public final class MobBases {
         @Override
         protected SoundEvent getDeathSound() {
             return SoundEvents.IRON_GOLEM_DEATH;
+        }
+    }
+
+    /**
+     * A small flying machine: it hovers over the nearest other war machine, or over its target when it has none. What it
+     * does comes from the table.
+     */
+    public static class Drones extends Monster implements TableMob {
+        private LivingEntity anchor;
+
+        public Drones(EntityType<? extends Drones> type, Level level) {
+            super(type, level);
+            setNoGravity(true);
+        }
+
+        @Override
+        protected void registerGoals() {
+            targetSelector.addGoal(1, new HurtByTargetGoal(this, Raider.class));
+            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        }
+
+        @Override
+        public void aiStep() {
+            super.aiStep();
+            setNoGravity(true);
+            if (level().isClientSide || !isAlive())
+                return;
+            if (tickCount % 20 == 1 || anchor != null && !anchor.isAlive())
+                anchor = level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(16),
+                        other -> other != this && other.isAlive() && MobPowers.isMachine(other) && !(other instanceof Drones))
+                    .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+            LivingEntity over = anchor != null ? anchor : getTarget();
+            Vec3 want = Vec3.ZERO;
+            if (over != null) {
+                Vec3 goal = over.position().add(0, over.getBbHeight() + 1.2, 0);
+                Vec3 to = goal.subtract(position());
+                want = to.lengthSqr() > 1 ? to.normalize().scale(0.18) : to.scale(0.1);
+                lookAt(over, 10, 30);
+            }
+            setDeltaMovement(want.add(0, Math.sin(tickCount * 0.15) * 0.01, 0));
+        }
+
+        @Override
+        public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+            return false;
+        }
+
+        @Override
+        protected SoundEvent getHurtSound(DamageSource source) {
+            return SoundEvents.ARMOR_STAND_HIT;
+        }
+
+        @Override
+        protected SoundEvent getDeathSound() {
+            return SoundEvents.ARMOR_STAND_BREAK;
         }
     }
 

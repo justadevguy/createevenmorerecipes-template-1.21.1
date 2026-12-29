@@ -90,6 +90,7 @@ public final class MobKit {
             case "wolf" -> of(MobBases.Wolves::new, 0.6F, 0.85F);
             case "walker" -> of(MobBases.Walkers::new, 1.8F, 2.6F);
             case "turret" -> of(MobBases.Turrets::new, 0.9F, 1.3F);
+            case "drone" -> of(MobBases.Drones::new, 0.8F, 0.6F);
             default -> throw new IllegalArgumentException(base);
         };
     }
@@ -136,7 +137,7 @@ public final class MobKit {
                 case "wolf" -> Wolf.createAttributes();
                 case "illusioner" -> Illusioner.createAttributes();
                 case "ravager" -> Ravager.createAttributes();
-                case "walker", "turret" -> Monster.createMonsterAttributes();
+                case "walker", "turret", "drone" -> Monster.createMonsterAttributes();
                 default -> Evoker.createAttributes();
             };
             builder.add(Attributes.MAX_HEALTH, spec.health()).add(Attributes.ARMOR, spec.armor())
