@@ -72,6 +72,63 @@
    "createevenmorerecipes.info.item.rimebreaker_hammer"
   ]
  },
+ "arc_sword": {
+  "hash": "de8fad99301f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/arc_sword.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:arc_sword"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.arc_sword",
+   "item.createevenmorerecipes.arc_sword.tooltip.summary",
+   "createevenmorerecipes.info.item.arc_sword"
+  ]
+ },
+ "arc_dagger": {
+  "hash": "2f7cf3e6a605",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/arc_dagger.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:arc_dagger"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.arc_dagger",
+   "item.createevenmorerecipes.arc_dagger.tooltip.summary",
+   "createevenmorerecipes.info.item.arc_dagger"
+  ]
+ },
+ "arc_hammer": {
+  "hash": "0864b330f2eb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/arc_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:arc_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.arc_hammer",
+   "item.createevenmorerecipes.arc_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.arc_hammer"
+  ]
+ },
  "hexbane_sword": {
   "hash": "4370e083b301",
   "files": [

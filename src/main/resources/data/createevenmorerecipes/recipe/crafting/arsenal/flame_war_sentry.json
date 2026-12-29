@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:war_sentry"
+    },
+    {
+      "item": "createevenmorerecipes:war_barrel"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:flame_war_sentry"
+  }
+}

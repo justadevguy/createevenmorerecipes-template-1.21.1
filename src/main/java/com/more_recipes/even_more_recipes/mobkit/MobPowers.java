@@ -176,6 +176,8 @@ public final class MobPowers {
     }
 
     private static void tick(ServerLevel level, Mob mob, MobSpec.Power power) {
+        if (mob instanceof ColossusEntity colossus && !colossus.armed(power.kind()))
+            return;
         LivingEntity target = mob.getTarget();
         switch (power.kind()) {
             case "slam" -> { // range, damage, cooldown
@@ -464,7 +466,7 @@ public final class MobPowers {
     /** Walkers, turrets, drones and burrowers: what an Aegis Drone covers and a drone hovers over. */
     public static boolean isMachine(Entity entity) {
         MobSpec spec = specOf(entity);
-        return spec != null && (spec.base().equals("walker") || spec.base().equals("turret") || spec.base().equals("drone")
+        return spec != null && (spec.base().equals("walker") || spec.base().equals("colossus") || spec.base().equals("turret") || spec.base().equals("drone")
             || spec.power("burrow") != null);
     }
 

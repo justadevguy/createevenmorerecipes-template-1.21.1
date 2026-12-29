@@ -3156,6 +3156,118 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ominous_idol.json"
     ]
   },
+  "colossus_plating": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/colossus_plating.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/colossus_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/colossus_plating.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/colossus_plating.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/colossus_plating.json"
+    ]
+  },
+  "colossus_plating_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/colossus_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/colossus_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/colossus_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/colossus_plating_slab.json"
+    ]
+  },
+  "colossus_plating_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/colossus_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/colossus_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/colossus_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/colossus_plating_stairs.json"
+    ]
+  },
+  "colossus_plating_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_plating_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/colossus_plating_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/colossus_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/colossus_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/colossus_plating_wall.json"
+    ]
+  },
+  "shell_stack": {
+    "shape": "barrels",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shell_stack.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shell_stack_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_stack.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shell_stack.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shell_stack.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shell_stack.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shell_stack.json"
+    ]
+  },
+  "war_searchlight": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/war_searchlight.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/war_searchlight_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/war_searchlight.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/war_searchlight.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/war_searchlight.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_searchlight.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/war_searchlight.json"
+    ]
+  },
+  "alarm_beacon": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/alarm_beacon.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/alarm_beacon.png.mcmeta",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/alarm_beacon_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/alarm_beacon.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/alarm_beacon.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/alarm_beacon.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/alarm_beacon.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/alarm_beacon.json"
+    ]
+  },
+  "colossus_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/colossus_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/colossus_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/colossus_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/colossus_trophy.json"
+    ]
+  },
+  "assault_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/assault_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/assault_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/assault_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/assault_trophy.json"
+    ]
+  },
   "court_brick": {
     "shape": "cube",
     "tool": "pickaxe",

@@ -130,6 +130,8 @@ public final class MobKitClient {
                     return skin;
                 }
             });
+            case "colossus" -> event.<Mob>registerEntityRenderer(type(spec),
+                context -> new MachineModels.Colossus(context, skin));
             case "walker", "turret" -> event.<Mob>registerEntityRenderer(type(spec),
                 context -> new MachineModels.Renderer(context, spec.base().equals("walker"), skin));
             case "drone" -> event.<Mob>registerEntityRenderer(type(spec), context -> new MachineModels.Drone(context, skin));

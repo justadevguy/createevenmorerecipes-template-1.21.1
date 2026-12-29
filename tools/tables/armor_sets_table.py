@@ -72,4 +72,11 @@ ARMOR_SETS = [
      "tough": 1.0, "enchant": 20, "repair": "court_shard", "craft": {"P": "court_shard", "C": "fire_mechanism"},
      "resists": [("#minecraft:witch_resistant_to", 0.6)],
      "info": "The Court's own robes, stitched with wards: magic and fangs do far less."},
+
+    # War Ruins III chat 3
+    {"id": "exosuit", "points": (3, 8, 6, 3), "durability": 40, "look": ("1C222A", "46505C", "8090A0", "F0A828"), "tough": 3.0,
+     "knockback": 0.1, "repair": "war_drive", "craft": {"P": "#createevenmorerecipes:gated/plates/steel", "C": "combustion_mechanism"},
+     "resists": [("#minecraft:is_fall", 0.9), ("#minecraft:is_projectile", 0.4)],
+     "does": [("effect", "minecraft:speed", 15, 0), ("effect", "minecraft:jump_boost", 15, 1), ("effect", "minecraft:haste", 15, 0)],
+     "info": "A powered frame driven by a combustion heart: faster, stronger of leg, and falls barely hurt."},
 ]

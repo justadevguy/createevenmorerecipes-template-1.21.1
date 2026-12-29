@@ -40,4 +40,10 @@ SETS = [
     {"set": "hexbane", "name": "Hexbane", "material": "court_shard", "pieces": ["sword"], "durability": 900, "speed": 7.0, "bonus": 2.0,
      "enchant": 16, "stick": "fire_mechanism", "colours": ((70, 40, 110), (170, 250, 150)),
      "on_hit": [("bonus", "#createevenmorerecipes:hexbane", 7.0)], "about": "A blade cut from Court wards. It bites casters and vexes hard."},
+
+    # War Ruins III chat 3
+    {"set": "arc", "name": "Arc", "material": "arc_coil", "pieces": ["sword", "dagger", "hammer"], "durability": 1400, "speed": 6.0,
+     "bonus": 3.0, "enchant": 16, "colours": ((34, 80, 130), (170, 236, 255)), "on_hit": [],
+     "hooks": {"hit": [("chance", 0.35, [("arc", 6, 5, 3), ("sound", "minecraft:block.respawn_anchor.deplete", 0.6, 1.8)])]},
+     "about": "Now and then a blow arcs on to three more hostile mobs nearby."},
 ]

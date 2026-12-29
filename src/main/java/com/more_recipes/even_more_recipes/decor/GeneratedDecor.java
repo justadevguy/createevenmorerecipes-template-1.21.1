@@ -549,31 +549,39 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
-        add("court_brick", Block::new, Blocks.ANDESITE);
-        add("court_brick_slab", SlabBlock::new, Blocks.ANDESITE);
-        add("court_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
-        add("court_brick_wall", WallBlock::new, Blocks.ANDESITE);
-        add("court_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
-        shaped("court_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+        add("colossus_plating", Block::new, Blocks.ANDESITE);
+        add("colossus_plating_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("colossus_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("colossus_plating_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("shell_stack", BoxDecorBlock::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 0, 1, 7, 14, 7},
+            new double[] {1, 0, 9, 7, 14, 15},
+            new double[] {9, 0, 1, 15, 14, 7},
+            new double[] {9, 0, 9, 15, 14, 15},
+            new double[] {1.5, 14, 1.5, 6.5, 15, 6.5},
+            new double[] {1.5, 14, 9.5, 6.5, 15, 14.5},
+            new double[] {9.5, 14, 1.5, 14.5, 15, 6.5},
+            new double[] {9.5, 14, 9.5, 14.5, 15, 14.5});
+        shaped("war_searchlight", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
             new double[] {5, 1, 5, 11, 9, 11},
             new double[] {4, 9, 4, 12, 11, 12},
             new double[] {4, 0, 4, 12, 1, 12},
             new double[] {7, 11, 7, 9, 16, 9});
-        shaped("court_railing", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
-            new double[] {0, 0, 14, 2, 16, 16},
-            new double[] {14, 0, 14, 16, 16, 16},
-            new double[] {2, 14, 14, 14, 16, 16},
-            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
-        add("ward_tile", Block::new, Blocks.ANDESITE);
-        shaped("magister_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+        shaped("alarm_beacon", BoxDecorBlock::new, Blocks.ANDESITE, 10, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("colossus_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
             new double[] {2, 0, 2, 14, 3, 14},
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
-        shaped("arch_trophy", BoxDecorBlock::new, Blocks.ANDESITE, 0, false,
-            new double[] {1, 0, 1, 15, 3, 15},
-            new double[] {3, 3, 3, 13, 13, 13},
-            new double[] {1, 13, 1, 15, 16, 15});
+        shaped("assault_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
     }
 
     private GeneratedDecor() {}

@@ -1630,5 +1630,17 @@
    "item.createevenmorerecipes.court_key",
    "item.createevenmorerecipes.court_key.tooltip.summary"
   ]
+ },
+ "arc_coil": {
+  "hash": "8da0edcfbc5f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/arc_coil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arc_coil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.arc_coil",
+   "item.createevenmorerecipes.arc_coil.tooltip.summary"
+  ]
  }
 }

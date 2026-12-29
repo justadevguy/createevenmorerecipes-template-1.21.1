@@ -148,12 +148,12 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
                 watch(server, mob, near);
         }
         bar.setProgress(size == 0 ? 0 : (float) alive.size() / size);
-        if (!alive.isEmpty())
+        if (holdOut(server, near) || !alive.isEmpty())
             return;
-        if (wave >= waves.size()) {
+        if (wave >= waves.size() && !cycles()) {
             win(server, near);
         } else if ((delay -= STEP) <= 0) {
-            startWave(server, wave + 1);
+            startWave(server, wave % waves.size() + 1);
         }
         setChanged();
     }
@@ -214,7 +214,22 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         return worldPosition.above();
     }
 
-    // What the War Horn (SiegeHornBlockEntity) does differently.
+    // What the War Horn (SiegeHornBlockEntity) and the Demolition Charge do differently.
+    /** Whether the waves start over until something else ends the fight. */
+    protected boolean cycles() {
+        return false;
+    }
+
+    /** Called every half second of a fight; true ends this step (the fight is over). */
+    protected boolean holdOut(ServerLevel server, List<ServerPlayer> near) {
+        return false;
+    }
+
+    protected void bar(Component name, float progress) {
+        bar.setName(name);
+        bar.setProgress(progress);
+    }
+
     protected int reach() {
         return REACH;
     }
@@ -238,7 +253,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     /** The fight ended, won or not. */
     protected void over(ServerLevel server) {}
 
-    private void win(ServerLevel server, List<ServerPlayer> near) {
+    protected void win(ServerLevel server, List<ServerPlayer> near) {
         over(server);
         wave = 0;
         paid = false;
@@ -265,7 +280,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     }
 
     /** Calls the fight off: the mobs of the wave leave. */
-    private void end(ServerLevel server) {
+    protected void end(ServerLevel server) {
         over(server);
         for (UUID id : alive) {
             Entity mob = server.getEntity(id);
