@@ -1352,5 +1352,129 @@
    "item.createevenmorerecipes.omen_essence",
    "item.createevenmorerecipes.omen_essence.tooltip.summary"
   ]
+ },
+ "salvaged_gearbox": {
+  "hash": "57ec58542db5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/salvaged_gearbox.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_gearbox.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_gearbox",
+   "item.createevenmorerecipes.salvaged_gearbox.tooltip.summary"
+  ]
+ },
+ "salvaged_gun_tube": {
+  "hash": "fc8952c2fd96",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/salvaged_gun_tube.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_gun_tube.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_gun_tube",
+   "item.createevenmorerecipes.salvaged_gun_tube.tooltip.summary"
+  ]
+ },
+ "salvaged_optic": {
+  "hash": "216017479231",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/salvaged_optic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salvaged_optic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salvaged_optic",
+   "item.createevenmorerecipes.salvaged_optic.tooltip.summary"
+  ]
+ },
+ "war_barrel": {
+  "hash": "fd1acca55256",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_barrel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_barrel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_barrel",
+   "item.createevenmorerecipes.war_barrel.tooltip.summary"
+  ]
+ },
+ "war_drive": {
+  "hash": "0e1b9224d941",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_drive.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_drive.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_drive",
+   "item.createevenmorerecipes.war_drive.tooltip.summary"
+  ]
+ },
+ "war_sight": {
+  "hash": "5a82c6b8f93f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/war_sight.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_sight.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.war_sight",
+   "item.createevenmorerecipes.war_sight.tooltip.summary"
+  ]
+ },
+ "blast_shell": {
+  "hash": "04fd5118a8d7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/blast_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/blast_shell.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/blast_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.blast_shell",
+   "item.createevenmorerecipes.blast_shell.tooltip.summary"
+  ]
+ },
+ "fire_shell": {
+  "hash": "d1af9933f877",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/fire_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/fire_shell.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/fire_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.fire_shell",
+   "item.createevenmorerecipes.fire_shell.tooltip.summary"
+  ]
+ },
+ "flash_shell": {
+  "hash": "f98c5556e079",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/flash_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flash_shell.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/flash_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flash_shell",
+   "item.createevenmorerecipes.flash_shell.tooltip.summary"
+  ]
+ },
+ "net_shell": {
+  "hash": "b5c9a713ea7c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/net_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/net_shell.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/net_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.net_shell",
+   "item.createevenmorerecipes.net_shell.tooltip.summary"
+  ]
  }
 }

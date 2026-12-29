@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:war_salvage_bench",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:salvaged_gun_tube"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:war_barrel"
+    }
+  ]
+}

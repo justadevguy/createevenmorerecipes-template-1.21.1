@@ -260,4 +260,17 @@ SCENES = [
      "steps": [("show", (2, 1, 2)), ("wait", 5), ("show", (2, 3, 2), "down"), ("wait", 10),
                ("text", (2, 3, 2), "A Deployer holding an attachment fits it to a gun on a belt or depot below."),
                ("text", (2, 1, 2), "The gun must take that attachment, and its slot must be empty.", "red")]},
+    # War Ruins III chat 1
+    {"id": "war_guns", "title": "Firing the field guns", "for": ["field_cannon", "field_mortar", "blast_shell"],
+     "build": {(1, 1, 2): ("field_cannon", {"facing": "north"}), (3, 1, 2): ("field_mortar", {"facing": "north"})},
+     "steps": [("show", (1, 1, 2)), ("click", (1, 1, 2), "createevenmorerecipes:blast_shell"),
+               ("text", (1, 1, 2), "Load a shell by hand, then right-click again to fire the way you look.", "input"),
+               ("show", (3, 1, 2)), ("text", (3, 1, 2), "The mortar lobs over walls. Sneak and right-click to set its range.", "blue"),
+               ("text", (3, 1, 2), "Shells only hurt hostile mobs and break no blocks.", "green")]},
+    {"id": "war_defences", "title": "Field defences", "for": ["razor_wire", "land_mine", "tank_trap", "sandbags"],
+     "build": {(0, 1, 2): "tank_trap", (1, 1, 2): "razor_wire", (3, 1, 2): "land_mine", (4, 1, 2): "sandbags"},
+     "steps": [("show", (0, 1, 2)), ("text", (0, 1, 2), "Mobs cannot climb a Tank Trap. Use them to steer attackers."),
+               ("show", (1, 1, 2)), ("text", (1, 1, 2), "Razor Wire slows and cuts hostile mobs.", "green"),
+               ("show", (3, 1, 2)), ("text", (3, 1, 2), "A Land Mine bursts under the first hostile mob.", "red"),
+               ("show", (4, 1, 2)), ("text", (4, 1, 2), "Sandbags make quick cover.")]},
 ]

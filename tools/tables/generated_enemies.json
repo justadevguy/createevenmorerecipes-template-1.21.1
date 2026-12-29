@@ -98,7 +98,7 @@
   ]
  },
  "sentry_turret": {
-  "hash": "f9602967fa53",
+  "hash": "0921ee545522",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sentry_turret.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/sentry_turret.json",
@@ -117,7 +117,7 @@
   ]
  },
  "siege_walker": {
-  "hash": "8f4060be3632",
+  "hash": "fbb8485a428c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_walker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_walker.json",
@@ -336,7 +336,7 @@
   ]
  },
  "hoarfrost_engine": {
-  "hash": "0f1f8afeb045",
+  "hash": "8d85cff4d260",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hoarfrost_engine.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/hoarfrost_engine.json",

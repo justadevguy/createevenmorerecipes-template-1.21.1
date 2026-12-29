@@ -190,7 +190,8 @@
       "^turbocharger$",
       "^nitrous_injector$",
       "^exhaust_recuperator$",
-      "^catalytic_converter$", "^(titanium_)?jetpack$"
+      "^catalytic_converter$", "^(titanium_)?jetpack$",
+      "^(field_cannon|field_mortar|walker_companion|scout_drone)$"
     ]
   }
 }

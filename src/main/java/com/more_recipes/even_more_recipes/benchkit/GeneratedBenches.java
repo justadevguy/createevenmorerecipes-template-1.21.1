@@ -10,6 +10,7 @@ public final class GeneratedBenches {
     /** Registers everything; called once by {@link BenchKit#init}. */
     static void init() {
         // <table>
+        BenchKit.bench("war_salvage_bench", 6, null, MapColor.COLOR_GREEN);
         // </table>
     }
 }

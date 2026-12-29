@@ -111,6 +111,16 @@ public final class GeneratedItems {
         add("omen_focus", new Item.Properties().stacksTo(16));
         add("tempered_omen_focus", new Item.Properties().stacksTo(16));
         add("omen_essence", new Item.Properties());
+        add("salvaged_gearbox", new Item.Properties());
+        add("salvaged_gun_tube", new Item.Properties());
+        add("salvaged_optic", new Item.Properties());
+        add("war_barrel", new Item.Properties());
+        add("war_drive", new Item.Properties());
+        add("war_sight", new Item.Properties());
+        add("blast_shell", new Item.Properties());
+        add("fire_shell", new Item.Properties());
+        add("flash_shell", new Item.Properties());
+        add("net_shell", new Item.Properties());
     }
 
     private GeneratedItems() {}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/field_mortar"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/field_mortar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/field_mortar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/field_mortar",
+      "y": 270
+    }
+  }
+}

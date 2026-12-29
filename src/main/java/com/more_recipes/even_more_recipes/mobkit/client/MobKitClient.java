@@ -32,10 +32,19 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.more_recipes.even_more_recipes.mobkit.GeneratedMobs;
+import net.minecraft.client.renderer.entity.MobRenderer;
 
 /** The table enemies are drawn as the vanilla mob they are built on, with their own texture. */
 public final class MobKitClient {
     private MobKitClient() {
+    }
+
+    /** The walker machine model at a smaller size, for a player's own walker. */
+    @SuppressWarnings("unchecked")
+    public static <T extends Mob> MobRenderer<T, ?> walker(EntityRendererProvider.Context context, ResourceLocation skin, float scale) {
+        MachineModels.Renderer renderer = new MachineModels.Renderer(context, true, skin);
+        renderer.scale = scale;
+        return (MobRenderer<T, ?>) (MobRenderer<?, ?>) renderer;
     }
 
     private static ResourceLocation texture(String name) {
