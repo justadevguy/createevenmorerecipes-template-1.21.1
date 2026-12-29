@@ -106,6 +106,10 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // tools/probe.py: what to watch (gametest/ProbeGameTests)
+            if (project.hasProperty('probe')) {
+                systemProperty 'emr.probe', project.property('probe').toString()
+            }
         }
 
         data {

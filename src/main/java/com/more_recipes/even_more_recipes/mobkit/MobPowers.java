@@ -289,6 +289,14 @@ public final class MobPowers {
                 if (mob.getHealth() < mob.getMaxHealth() * power.d(0))
                     tick(level, mob, new MobSpec.Power(power.s(1), power.args().subList(2, power.args().size())));
             }
+            case "attack" -> MobCombos.tick(level, mob, (AttackSpec) power.args().get(0));
+            case "phase" -> { // health share, lang key: a roar and a line, once
+                if (mob.getHealth() < mob.getMaxHealth() * power.d(0) && once(mob, power.s(1))) {
+                    mob.playSound(SoundEvents.RAVAGER_ROAR, 2.0F, 0.8F);
+                    for (ServerPlayer player : players(level, mob, 32))
+                        player.displayClientMessage(Component.translatable(power.s(1)), true);
+                }
+            }
             case "custom" -> CUSTOM.getOrDefault(power.s(0), (m, p) -> { }).accept(mob, power);
             default -> { } // the others answer to damage, death or arrows
         }

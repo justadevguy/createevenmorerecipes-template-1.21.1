@@ -105,6 +105,13 @@ class Builder(RoomKit, Structure):
         self.put(x, y, z, "%s:legion_alarm_bell" % M,
                  nbt={"id": "%s:legion_alarm_bell" % M, "mobs": [mob_id(m) for m in mobs]})
 
+    def trigger(self, x, y, z, block, order=1, mobs=()):
+        """A block of triggers_table.py; `order` for a sequence, `mobs` what a "call" one calls here."""
+        nbt = {"id": "%s:%s" % (M, block)}
+        if mobs:
+            nbt["mobs"] = [mob_id(m) for m in mobs]
+        self.put(x, y, z, "%s:%s[on=false,order=%d]" % (M, block, order), nbt)
+
     def mortar(self, x, y, z):
         self.put(x, y, z, "%s:siege_mortar" % M, nbt={"id": "%s:siege_mortar" % M})
 

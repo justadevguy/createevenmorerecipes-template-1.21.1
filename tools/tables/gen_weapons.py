@@ -9,13 +9,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
+import item_hooks
 from tables_common import Owned
 from weapons_table import SETS
 
 M = g.MOD
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/weaponkit/GeneratedWeapons.java"
 KEYS = {"set", "name", "material", "pieces", "durability", "speed", "bonus", "enchant", "colours", "mines", "fireproof",
-        "stick", "craft", "on_hit", "about"}
+        "stick", "craft", "on_hit", "about", "hooks"}
 HITS = {"effect": "sii", "knockback": "n", "fire": "i", "chill": "i", "lifesteal": "n", "bonus": "sn"}
 # piece -> (recipe pattern: M material, S stick), item tags
 PIECES = {"hammer": ([" M ", " S ", " S "], ["swords"]), "shield": (["MSM", "MMM", " M "], []),
@@ -156,6 +157,7 @@ def main():
                     "    private GeneratedWeapons() {\n    }\n}\n" % ("\n" + lines if SETS else ""), encoding="utf-8")
     gone = owned.finish()
     print("%d sets, %d removed" % (len(SETS), gone))
+    item_hooks.main()
 
 
 if __name__ == "__main__":

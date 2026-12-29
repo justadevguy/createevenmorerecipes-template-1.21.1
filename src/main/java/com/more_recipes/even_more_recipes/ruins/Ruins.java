@@ -216,7 +216,7 @@ public final class Ruins {
     }
 
     /** Awards an advancement whose criterion only code can meet. */
-    static void award(ServerPlayer player, String path) {
+    public static void award(ServerPlayer player, String path) {
         AdvancementHolder advancement = player.server.getAdvancements()
             .get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, path));
         if (advancement != null)

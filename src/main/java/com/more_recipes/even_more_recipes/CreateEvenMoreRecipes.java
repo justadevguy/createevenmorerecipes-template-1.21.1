@@ -734,6 +734,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.ruins.Ruins.register(modEventBus); // War Ruins
         com.more_recipes.even_more_recipes.mobkit.MobKit.register(modEventBus); // the enemy table
         com.more_recipes.even_more_recipes.weaponkit.WeaponKit.register(modEventBus); // the weapon table
+        com.more_recipes.even_more_recipes.triggerkit.TriggerKit.init(); // tools/tables/gen_triggers.py
+        com.more_recipes.even_more_recipes.acts.ItemHooks.register(); // "hooks" of the item tables
         com.more_recipes.even_more_recipes.logext.LogExt.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
