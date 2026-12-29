@@ -9,6 +9,8 @@
     "createevenmorerecipes:mirror_illusionist",
     "createevenmorerecipes:court_guard",
     "createevenmorerecipes:relic_beast",
-    "createevenmorerecipes:court_magister"
+    "createevenmorerecipes:court_magister",
+    "createevenmorerecipes:court_herald",
+    "createevenmorerecipes:arch_evoker"
   ]
 }

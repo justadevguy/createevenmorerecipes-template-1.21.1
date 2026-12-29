@@ -263,4 +263,43 @@ ENEMIES = [
               ("minecraft:emerald", 10, 20), ("minecraft:experience_bottle", 4, 8)],
      "about": "First of the Court's masters, called at a Magister's Lectern. It hexes the ground you stand on. Hurt, it calls "
               "Lantern Keepers, and their light wards it: break them first. Near death it rains hexes."},
+    # Evoker's Court chat 3: the Herald (last wave of a Court raid) and the Arch-Evoker (the manor's summoning hall)
+    {"id": "court_herald", "name": "Herald of the Court", "base": "vindicator", "health": 180, "armor": 8, "knockback": 0.7,
+     "scale": 1.2, "boss": "white", "holds": "minecraft:iron_axe", "egg": (0x501828, 0xf0c040),
+     "paint": {"body": ((52, 14, 28), (148, 52, 76)), "helmet": (216, 176, 64), "sash": (240, 196, 80), "shoulders": (190, 150, 60),
+               "eyes": (255, 220, 90)},
+     "does": [("buff", 14, "minecraft:speed", 0), ("buff", 14, "minecraft:resistance", 0), ("rally", 0.5),
+              ("attack", {"shape": "cone", "size": 8, "angle": 70, "warn": 1.2, "every": 6, "particle": "minecraft:witch",
+                          "warn_sound": "minecraft:item.goat_horn.sound.0", "sound": "minecraft:entity.evoker_fangs.attack",
+                          "hit": [("damage", 8, "magic"), ("knock", "away", 1.2), ("effect", "minecraft:weakness", 5, 0)]})],
+     "phases": [(0.5, "The Herald calls the Court to arms!", [("summon", "createevenmorerecipes:court_guard", 2, 500), ("enrage", 0.5)])],
+     "loot": [("createevenmorerecipes:court_shard", 3, 6), ("minecraft:emerald", 6, 12), ("minecraft:experience_bottle", 3, 6)],
+     "about": "Leads the last wave of a Court raid and drives the others on. Its horn blows a cone of fangs: get round it."},
+    {"id": "arch_evoker", "name": "The Arch-Evoker", "base": "caster", "health": 420, "armor": 10, "knockback": 0.9,
+     "scale": 1.45, "boss": "red", "egg": (0x200818, 0xff6030),
+     "paint": {"body": ((20, 4, 14), (132, 30, 72)), "helmet": (240, 200, 80), "sash": (255, 120, 40), "shoulders": (230, 190, 70),
+               "eyes": (255, 130, 50), "studs": (250, 210, 100)},
+     "does": [("blink", 160),
+              ("attack", {"shape": "target", "size": 3, "warn": 1.5, "every": 5, "range": 24, "particle": "minecraft:witch",
+                          "warn_sound": "minecraft:entity.evoker.prepare_attack", "sound": "minecraft:entity.evoker.cast_spell",
+                          "hit": [("damage", 9, "magic"), ("effect", "minecraft:weakness", 6, 0), ("effect", "minecraft:slowness", 4, 1)]}),
+              ("attack", {"shape": "line", "size": 16, "width": 2, "warn": 1.5, "every": 8, "particle": "minecraft:crit",
+                          "warn_sound": "minecraft:entity.evoker.prepare_attack", "sound": "minecraft:entity.evoker_fangs.attack",
+                          "hit": [("damage", 10, "magic"), ("knock", "up", 0.7)]})],
+     "phases": [
+         (0.66, "The Court answers its master!", [
+             ("summon", "createevenmorerecipes:court_guard", 2, 500),
+             ("attack", {"shape": "ring", "size": 10, "inner": 4, "warn": 2, "every": 10, "particle": "minecraft:soul_fire_flame",
+                         "warn_sound": "minecraft:entity.evoker.prepare_wololo", "sound": "minecraft:entity.evoker_fangs.attack",
+                         "hit": [("damage", 10, "magic"), ("knock", "away", 1.0)]})]),
+         (0.33, "The Arch-Evoker unmakes the hall!", [
+             ("summon", "minecraft:vex", 3, 400), ("enrage", 0.33),
+             ("attack", {"shape": "rain", "size": 2, "count": 8, "spread": 9, "warn": 1.5, "every": 7, "range": 32,
+                         "particle": "minecraft:witch", "warn_sound": "minecraft:entity.evoker.prepare_summon",
+                         "sound": "minecraft:entity.generic.explode",
+                         "hit": [("damage", 9, "magic"), ("effect", "minecraft:wither", 4, 1)]})])],
+     "loot": [("createevenmorerecipes:arch_sigil", 1, 1), ("createevenmorerecipes:court_shard", 6, 12),
+              ("minecraft:emerald", 20, 32), ("minecraft:experience_bottle", 10, 16)],
+     "about": "The master of the Court, waiting at the end of the hall in its manor. It hexes, cuts lines of fangs and, "
+              "when hurt, calls guards and rings of fire. Near death the hall rains hexes: keep moving."},
 ]

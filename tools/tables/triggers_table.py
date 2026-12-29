@@ -75,4 +75,17 @@ TRIGGERS = [
      "when": ("step",), "once": True,
      "do": [("sound", "minecraft:entity.skeleton.death", 1.0, 0.5), ("particles", "minecraft:poof", 20),
             ("summon", "createevenmorerecipes:dug_up_soldier", 2)]},
+    # Evoker's Court chat 3: the Manor's cells
+    {"id": "captive_latch", "name": "Captive Latch", "about": "Opens the cell and frees the villager inside.",
+     "boxes": [((5, 0, 5), (11, 2, 11), "minecraft:block/polished_blackstone"), ((7, 2, 7), (9, 9, 9), "minecraft:block/iron_block")],
+     "on_boxes": [((5, 0, 5), (11, 2, 11), "minecraft:block/polished_blackstone"), ((7, 2, 7), (9, 4, 9), "minecraft:block/iron_block")],
+     "when": ("use",), "once": True, "reach": 8, "sound": "metal",
+     "do": [("sound", "minecraft:block.iron_door.open", 1.0, 1.0), ("blocks", "minecraft:iron_bars", "minecraft:air", 2),
+            ("say", "The bars swing open"), ("summon", "minecraft:villager", 1), ("advancement", "court/liberator")]},
+    {"id": "allay_latch", "name": "Allay Latch", "about": "Opens the cage and frees the allay inside.",
+     "boxes": [((5, 0, 5), (11, 2, 11), "minecraft:block/polished_blackstone"), ((7, 2, 7), (9, 9, 9), "minecraft:block/iron_block")],
+     "on_boxes": [((5, 0, 5), (11, 2, 11), "minecraft:block/polished_blackstone"), ((7, 2, 7), (9, 4, 9), "minecraft:block/iron_block")],
+     "when": ("use",), "once": True, "reach": 8, "sound": "metal",
+     "do": [("sound", "minecraft:block.iron_door.open", 1.0, 1.0), ("blocks", "minecraft:iron_bars", "minecraft:air", 2),
+            ("say", "The bars swing open"), ("summon", "minecraft:allay", 1), ("advancement", "court/liberator")]},
 ]

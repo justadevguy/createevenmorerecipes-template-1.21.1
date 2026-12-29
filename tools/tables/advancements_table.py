@@ -179,4 +179,8 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:court_ledger"], "frame": "goal"}),
     ("court/key", "court_key", "court/root", "Invitation", "Find a Court Key",
      {"get": ["createevenmorerecipes:court_key"]}),
+    ("court/herald", "court_shard", "court/root", "Silence the Horn", "Defeat the Herald of the Court",
+     {"kill": "createevenmorerecipes:court_herald", "frame": "goal"}),
+    ("court/arch", "arch_sigil", "court/root", "Court Dissolved", "Defeat the Arch-Evoker",
+     {"kill": "createevenmorerecipes:arch_evoker", "frame": "challenge", "xp": 200}),
 ]

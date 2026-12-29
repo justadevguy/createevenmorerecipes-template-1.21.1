@@ -293,8 +293,8 @@ def shared(owned):
     # the War Dossier (Ruins.readDossier) draws the one map to the finale
     write(owned, g.DATA / "tags/worldgen/structure/warlord_stronghold.json", {"values": ["%s:warlord_stronghold" % M]})
     write(owned, loot / "stronghold_map.json", map_table("%s:warlord_stronghold" % M, "stronghold_map", 100))
-    # the Court Ledger draws the way to where the Court is digging
-    write(owned, g.DATA / "tags/worldgen/structure/court_seat.json", {"values": ["%s:relic_excavation" % M]})
+    # the Court Ledger draws the way to the Arch-Evoker's Manor
+    write(owned, g.DATA / "tags/worldgen/structure/court_seat.json", {"values": ["%s:arch_manor" % M]})
     write(owned, loot / "court_map.json", map_table("%s:court_seat" % M, "court_map", 100))
     for table, chance in MAP_FINDS:
         name = "ruin_map/" + table.rsplit("/", 1)[-1]
@@ -349,7 +349,16 @@ def shared(owned):
     add_advancement(owned, "war_ruins/gauntlet_champion", "%s:gauntlet_lever" % M, root, "Pull and Pray",
                     "Clear a Gauntlet Arena in a trial chamber", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
                     frame="challenge")
-    owned.lang({"%s.ruins.court_map" % M: "Excavation Map", "%s.ruins.no_court" % M: "The ledger only makes sense in the Overworld",
+    for path, icon, parent, title, text, frame in (
+            ("raid_won", "minecraft:emerald", "court/root", "Saviour of the Village", "Win a village raid the Court has joined", "goal"),
+            ("dread_raid", "minecraft:purple_banner", "court/root", "Dread at the Gates", "Carry a Dread Omen into a village", "task"),
+            ("dread_raid_won", "minecraft:totem_of_undying", "court/dread_raid", "Stood Against the Court", "Win a Dread raid", "challenge"),
+            ("liberator", "minecraft:iron_bars", "court/root", "Open the Cells", "Free a captive in the Arch-Evoker's Manor", "task")):
+        add_advancement(owned, "court/" + path, icon, "%s" % parent, title, text, {"done": {"trigger": "minecraft:impossible"}},
+                        [["done"]], frame=frame)
+    owned.lang({"%s.court.thanks" % M: "The village leaves you a thank-you chest at its heart",
+                "%s.court.dread_raid" % M: "The Dread Omen draws the whole Court down on the village!"})
+    owned.lang({"%s.ruins.court_map" % M: "Manor Map", "%s.ruins.no_court" % M: "The ledger only makes sense in the Overworld",
                 "%s.ruins.field_map" % M: "Field Map", "%s.ruins.stronghold_map" % M: "Stronghold Map",
                 "%s.ruins.no_stronghold" % M: "The dossier only makes sense in the Overworld",
                 "%s.ruins.chamber_chart" % M: "Chamber Chart",

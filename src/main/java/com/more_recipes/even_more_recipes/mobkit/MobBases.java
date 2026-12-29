@@ -15,7 +15,9 @@ import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
@@ -164,8 +166,12 @@ public final class MobBases {
         }
 
         @Override
+        public void applyRaidBuffs(ServerLevel level, int wave, boolean unused) {
+        }
+
+        @Override
         public boolean canJoinRaid() {
-            return false;
+            return getCurrentRaid() != null; // only the raid it was sent with (court/CourtRaids)
         }
 
         /** No random raid captains: the head slot is the table's. */
@@ -199,8 +205,12 @@ public final class MobBases {
         }
 
         @Override
+        public void applyRaidBuffs(ServerLevel level, int wave, boolean unused) {
+        }
+
+        @Override
         public boolean canJoinRaid() {
-            return false;
+            return getCurrentRaid() != null; // only the raid it was sent with (court/CourtRaids)
         }
 
         /** No random raid captains: the head slot is the table's. */
@@ -222,7 +232,7 @@ public final class MobBases {
 
         @Override
         public boolean canJoinRaid() {
-            return false;
+            return getCurrentRaid() != null; // only the raid it was sent with (court/CourtRaids)
         }
 
         @Override
@@ -237,8 +247,12 @@ public final class MobBases {
         }
 
         @Override
+        public void applyRaidBuffs(ServerLevel level, int wave, boolean unused) {
+        }
+
+        @Override
         public boolean canJoinRaid() {
-            return false;
+            return getCurrentRaid() != null; // only the raid it was sent with (court/CourtRaids)
         }
 
         @Override
@@ -431,6 +445,11 @@ public final class MobBases {
             goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 12.0F, 1.0F));
             targetSelector.addGoal(1, new HurtByTargetGoal(this, Raider.class).setAlertOthers());
             targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+            // in a raid the village is fair game too
+            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, 10, true, false,
+                villager -> getCurrentRaid() != null));
+            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, 10, true, false,
+                golem -> getCurrentRaid() != null));
         }
 
         @Override
@@ -464,7 +483,7 @@ public final class MobBases {
 
         @Override
         public boolean canJoinRaid() {
-            return false;
+            return getCurrentRaid() != null; // only the raid it was sent with (court/CourtRaids)
         }
     }
 }

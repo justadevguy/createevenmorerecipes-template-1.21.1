@@ -1957,3 +1957,123 @@ TRIAL_ROOMS += [
     {"id": "vex_cages", "size": (11, 8, 17), "weight": 5, "build": vex_cages},
     {"id": "ossuary_passage", "size": (11, 7, 17), "weight": 5, "build": ossuary_passage},
 ]
+
+
+# ---- the Evoker's Court (chat 3): raid thank-you chests and the Arch-Evoker's Manor -----------------------------------------
+
+_SIGNET = "createevenmorerecipes:magister_signet"
+CHESTS.update({
+    "court_thanks": (6, [("emerald", 8, 20, 6), ("experience_bottle", 6, 12, 4), ("golden_apple", 1, 3, 3), ("bread", 4, 10, 3),
+                         ("book+enchant", 1, 1, 4), ("saddle", 1, 1, 1), ("name_tag", 1, 1, 2), (_COURT_SHARD, 2, 5, 4),
+                         (_COURT_KEY, 1, 1, 2)]),
+    "court_thanks_dread": (9, [("emerald", 16, 32, 6), ("experience_bottle", 10, 20, 4), ("golden_apple", 2, 4, 3),
+                               ("diamond", 1, 4, 3), ("book+enchant", 1, 2, 5), ("enchanted_golden_apple", 1, 1, 1),
+                               (_COURT_SHARD, 4, 8, 4), (_COURT_KEY, 1, 2, 3)]),
+    "court_manor": (6, [("emerald", 4, 10, 5), ("arrow", 6, 16, 4), ("golden_carrot", 2, 5, 3), ("experience_bottle", 2, 6, 3),
+                        ("book+enchant", 1, 1, 2), ("paper", 2, 6, 2), ("candle", 1, 3, 2), (_COURT_SHARD, 1, 3, 4),
+                        (_COURT_KEY, 1, 1, 2)] + [(r, 1, 1, 2) for r in _RELICS]),
+})
+LOADOUTS["court_manor"] = {
+    "normal": [("court_guard", 2), ("hex_acolyte", 2), ("bone_binder", 1), ("vindicator", 1), ("mirror_illusionist", 1)],
+    "ominous": [("court_guard", 2), ("hex_acolyte", 2), ("lantern_keeper", 1), ("mirror_illusionist", 2), ("relic_beast", 1)],
+    "total": 7, "at_once": 3, "reward": "court"}
+ARENAS["arch_hall"] = {
+    "block": "gauntlet_lever", "per_player": True, "key": _COURT_KEY,
+    "waves": [
+        [("court_guard", 2), ("hex_acolyte", 2)],
+        [("bone_binder", 1), ("relic_delver", 2), ("lantern_keeper", 1)],
+        [("mirror_illusionist", 2), ("relic_beast", 1), ("court_guard", 2)],
+        [("arch_evoker", 1)],
+    ],
+    "reward": (8, [("emerald", 10, 24, 6), ("experience_bottle", 10, 20, 5), ("golden_apple", 1, 3, 3), ("book+enchant", 1, 2, 6),
+                   ("diamond", 1, 4, 3), ("enchanted_golden_apple", 1, 1, 1), (_COURT_SHARD, 6, 12, 5)], _SIGNET)}
+
+_COURT_THEME = {"floor": "polished_blackstone|dark_oak_planks", "wall": "dark_oak_planks|dark_oak_planks|stripped_dark_oak_log[axis=y]|cobbled_deepslate",
+                "trim": "dark_oak_log[axis=y]", "roof": "dark_oak_planks|deepslate_tiles", "pillar": "dark_oak_log[axis=y]",
+                "light": "soul_lantern[hanging=true]"}
+
+
+def _cell(b, x0, front, back, y, latch):
+    """A prison cell five wide: stone sides, bars across the front at z = front, the latch just outside."""
+    out = 1 if front > back else -1
+    for z in range(min(front, back), max(front, back) + 1):
+        for x in (x0, x0 + 4):
+            b.column(x, z, y, y + 4, "deepslate_bricks")
+    for x in range(x0 + 1, x0 + 4):
+        _bar_run(b, x, front, y, y + 2, "x")
+        b.column(x, front, y + 3, y + 4, "deepslate_bricks")
+    b.put(x0 + 1, y, back, "hay_block[axis=y]")
+    b.put(x0 + 3, y, back, "skeleton_skull[rotation=4]|air")
+    b.trigger(x0 + 2, y, front + out, latch)
+
+
+def arch_manor(b):
+    _ground(b, "podzol|coarse_dirt|grass_block")
+    entry = b.room(16, 0, 15, 9, theme=_COURT_THEME)
+    middle = b.room(16, 8, 15, 15, theme=_COURT_THEME)
+    prison = b.room(0, 8, 17, 15, theme=_COURT_THEME)
+    library = b.room(30, 8, 17, 15, theme=_COURT_THEME)
+    hall = b.room(11, 22, 25, 24, h=12, theme=_COURT_THEME)
+    for room, sides in ((entry, "ns"), (middle, "nswe"), (prison, "e"), (library, "w"), (hall, "n")):
+        for side in sides:
+            room.door(side)
+    for x in (0, 40):
+        b.tower(x, 0, 7, 9, theme=_COURT_THEME)
+    y = entry.feet
+    for room in (entry, middle, prison, library, hall):
+        room.lights()
+    # tall purple windows along the outer walls
+    for x, z, axis in ([(19, 0, "x"), (27, 0, "x"), (4, 8, "x"), (12, 8, "x"), (34, 8, "x"), (42, 8, "x")]
+                       + [(0, zz, "z") for zz in (12, 19)] + [(46, zz, "z") for zz in (12, 19)]
+                       + [(xx, 45, "x") for xx in (15, 19, 27, 31)] + [(xx, zz, "z") for xx in (11, 35) for zz in (27, 34, 40)]):
+        state = "[east=true,west=true]" if axis == "x" else "[north=true,south=true]"
+        for yy in (y + 1, y + 2):
+            b.put(x, yy, z, "purple_stained_glass_pane" + state)
+    for x in (18, 28):
+        b.put(x, y, 2, "purple_candle[candles=3,lit=true]")
+    entry.chest("court_manor", "sw")
+    # the middle hall: two altars' worth of the Court, a long carpet to the summoning hall
+    for z in range(10, 22):
+        b.put(middle.cx, y, z, "red_carpet")
+    for x in (19, 27):
+        for z in (11, 19):
+            b.column(x, z, y, y + 4, "dark_oak_log[axis=y]")
+    b.trigger(19, y, 15, "rite_altar")
+    b.spawner(26, y, 17, "court_manor")
+    # the prison wing: two cells on each side of the aisle, villagers on one side, allays on the other
+    for x0 in (2, 9):
+        _cell(b, x0, 12, 9, y, "captive_latch")
+        _cell(b, x0, 18, 21, y, "allay_latch")
+    b.spawner(8, y, 15, "court_manor")
+    # the library: shelves, the Magister's own lectern and the war chest with a key for the hall
+    for x in (33, 37, 41):
+        for z in (10, 11, 12, 18, 19, 20):
+            b.column(x, z, y, y + 2, "bookshelf|bookshelf|chiseled_bookshelf")
+    b.trigger(43, y, 15, "magisters_lectern")
+    b.vault(45, y, 12, "west", "court")
+    library.chest("court_manor", "se").barrel("ammo_cache", "ne")
+    b.spawner(35, y, 15, "court_manor")
+    # the summoning hall
+    cx, cz = hall.cx, hall.cz
+    for x in range(12, 35):
+        for z in range(23, 45):
+            d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
+            if 8.5 <= d < 9.5:
+                b.put(x, 1, z, "crying_obsidian")
+            elif 4.5 <= d < 5.5:
+                b.put(x, 1, z, "polished_blackstone")
+    for x in (13, 33):
+        for z in (25, 42):
+            b.column(x, z, y, y + 8, "dark_oak_log[axis=y]")
+            b.put(x + (1 if x < cx else -1), y, z, "purple_candle[candles=4,lit=true]")
+    b.trigger(13, y, cz, "rite_altar")
+    b.trigger(33, y, cz, "rite_altar")
+    b.drum(cx, y, cz, "arch_hall")
+
+
+STRUCTURES += [
+    {"id": "arch_manor", "name": "Arch-Evoker's Manor", "about": "Find where the Court's master lives", "icon": "dark_oak_door",
+     "where": "surface", "depth": 1, "size": (47, 16, 46), "spacing": 60, "separation": 24, "salt": 860213377,
+     "biomes": ["minecraft:dark_forest", "#minecraft:is_forest", "#minecraft:is_taiga", "minecraft:swamp"],
+     "build": arch_manor, "group": "court", "own_map": True, "tree": "court"},
+]

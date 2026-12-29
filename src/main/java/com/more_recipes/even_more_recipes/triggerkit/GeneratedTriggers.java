@@ -21,7 +21,13 @@ final class GeneratedTriggers {
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{6, 0, 6, 10, 8, 10}}),
         new TriggerSpec("bone_pile", TriggerSpec.When.STEP, "", 0.0, 6.0, 0, 20, true, 0, 0, false, 0,
             List.of(), List.of(Act.a("sound", "minecraft:entity.skeleton.death", 1.0D, 0.5D), Act.a("particles", "minecraft:poof", 20), Act.a("summon", "createevenmorerecipes:dug_up_soldier", 2)), List.of(), List.of(),
-            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 15, 3, 15}}));
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{1, 0, 1, 15, 3, 15}}),
+        new TriggerSpec("captive_latch", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.0D, 1.0D), Act.a("blocks", "minecraft:iron_bars", "minecraft:air", 2), Act.a("say", "createevenmorerecipes.trigger.captive_latch.say0"), Act.a("summon", "minecraft:villager", 1), Act.a("advancement", "court/liberator")), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{5, 0, 5, 11, 2, 11}, {7, 2, 7, 9, 9, 9}}),
+        new TriggerSpec("allay_latch", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
+            List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.0D, 1.0D), Act.a("blocks", "minecraft:iron_bars", "minecraft:air", 2), Act.a("say", "createevenmorerecipes.trigger.allay_latch.say0"), Act.a("summon", "minecraft:allay", 1), Act.a("advancement", "court/liberator")), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{5, 0, 5, 11, 2, 11}, {7, 2, 7, 9, 9, 9}}));
 
     private GeneratedTriggers() {
     }

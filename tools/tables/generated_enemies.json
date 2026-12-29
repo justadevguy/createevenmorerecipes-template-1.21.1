@@ -531,5 +531,46 @@
    "createevenmorerecipes.phase.court_magister.0",
    "createevenmorerecipes.phase.court_magister.1"
   ]
+ },
+ "court_herald": {
+  "hash": "06601edd4707",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_herald.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_herald.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_herald_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:court_herald"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.court_herald",
+   "item.createevenmorerecipes.court_herald_spawn_egg",
+   "createevenmorerecipes.info.item.court_herald_spawn_egg",
+   "createevenmorerecipes.phase.court_herald.0"
+  ]
+ },
+ "arch_evoker": {
+  "hash": "4d6b57287826",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/arch_evoker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/arch_evoker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arch_evoker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:arch_evoker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.arch_evoker",
+   "item.createevenmorerecipes.arch_evoker_spawn_egg",
+   "createevenmorerecipes.info.item.arch_evoker_spawn_egg",
+   "createevenmorerecipes.phase.arch_evoker.0",
+   "createevenmorerecipes.phase.arch_evoker.1"
+  ]
  }
 }
