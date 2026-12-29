@@ -11,6 +11,7 @@ recipe (the standard round's materials plus `extra`), lang, JEI page and advance
   unarmored    damage multiplier on targets with under 5 armour points (replaces `damage` there)
   effects      [(mob effect, seconds, level from 1)]
   arc          (damage, reach in blocks, targets)   freeze   ticks of powder-snow freezing
+  bane         damage multiplier on the Court, casters and vexes (entity tag hexbane)
   only         calibers it exists for (default all); skip   calibers it does not
 A new caliber is one line in CALIBERS. A new behaviour needs tacz/specialammo/RoundEffects.java.
 """
@@ -48,4 +49,8 @@ ROUNDS = [
     {"id": "rubber", "name": "Rubber", "color": (72, 72, 78), "extra": [("minecraft:slime_ball", 1)],
      "damage": 0.2, "knockback": 2.0, "effects": [("slowness", 3, 4), ("weakness", 5, 2), ("nausea", 5, 1)],
      "desc": "A less-lethal round: 80% less damage, but it staggers, weakens and dazes the target."},
+    # Evoker's Court chat 4
+    {"id": "hexbreaker", "name": "Hexbreaker", "color": (150, 250, 120), "extra": [("createevenmorerecipes:court_shard", 1)],
+     "damage": 0.85, "bane": 2.0, "effects": [("weakness", 4, 1)],
+     "desc": "Ward-splinter tips: double damage to casters, the Court and vexes, and Weakness for 4 seconds. 15% less damage."},
 ]

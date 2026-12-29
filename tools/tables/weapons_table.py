@@ -36,4 +36,8 @@ SETS = [
      "bonus": 3.5, "enchant": 14, "colours": ((74, 120, 168), (208, 240, 255)),
      "on_hit": [("chill", 5), ("bonus", "#minecraft:freeze_hurts_extra_types", 5.0)],
      "about": "Freezes what it hits solid, and shatters creatures of fire."},
+    # Evoker's Court chat 4
+    {"set": "hexbane", "name": "Hexbane", "material": "court_shard", "pieces": ["sword"], "durability": 900, "speed": 7.0, "bonus": 2.0,
+     "enchant": 16, "stick": "fire_mechanism", "colours": ((70, 40, 110), (170, 250, 150)),
+     "on_hit": [("bonus", "#createevenmorerecipes:hexbane", 7.0)], "about": "A blade cut from Court wards. It bites casters and vexes hard."},
 ]

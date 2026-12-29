@@ -6,6 +6,8 @@ An entry is a dict:
   id        "foam_pistol"
   kind      "tool"            a click turns one block into another ("changes")
             "drink"           drunk: works on the drinker ("does"), one item each, leaves a Glass Bottle
+            "cast"            right-click: "does" works on the holder (a staff, a jar)
+            "charm"           held: saves from one death with 2 hearts, then "does"; used up (a weaker Totem of Undying)
             ("spray", 6)      right-click: hits everything in a line of 6 blocks ("does")
             ("throw", 3)      thrown, one item each: hits everything within 3 blocks ("does")
             ("wear", "head")  head chest legs feet: works on the wearer once a second ("does")
@@ -14,6 +16,8 @@ An entry is a dict:
             other value out of nothing: the world pays for each change
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds, and lights the ground  "douse" puts out fires  ("push", 1.0)  ("pull", 0.5)
                        ("cure", "minecraft:bad_omen") takes an effect off
+                       ("fangs", 12) a line of Evoker Fangs  ("ward", 5) throws back and wards  ("guards", 2, 20) bound vexes, seconds
+                       ("bane", 12) extra damage to the Court, casters and vexes
                        ("effect", "minecraft:slowness", 10, 1)   seconds, level from 1. Worn: 15 seconds or more, else it flickers
   runs      ("uses", 250)                   durability; worn gear takes one a second
             ("fluid", "diesel", 2000, 25)   fluid or tag, tank mB, mB a use; filled by a Spout or by clicking a tank
@@ -135,4 +139,28 @@ GEAR = [
      "runs": ("uses", 500), "cooldown": 30, "look": ("pistol", (110, 170, 200), (220, 250, 255)),
      "info": "A blast of hoarfrost down a line of ten blocks: it cuts, shoves and freezes everything in it.",
      "craft": ([" PP", "EH ", "E  "], {"P": "#gated/plates/steel", "H": "hoarfrost_heart", "E": "everfrost_shard"}, 1)},
+    # Evoker's Court chat 4
+    {"id": "fang_staff", "kind": "cast", "does": [("fangs", 12)], "runs": ("uses", 120), "cooldown": 60,
+     "look": ("nozzle", (90, 60, 130), (232, 224, 200)), "info": "A delver's relic staff: it calls fangs from the ground.",
+     "craft": ([" CS", " RC", "M  "], {"C": "court_shard", "S": "relic_seal", "R": "minecraft:stick", "M": "fire_mechanism"}, 1)},
+    {"id": "ward_staff", "kind": "cast", "does": [("ward", 5)], "runs": ("uses", 80), "cooldown": 300,
+     "look": ("nozzle", (60, 90, 150), (170, 240, 255)), "info": "Raises the Court's ward round its bearer.",
+     "craft": ([" CC", " RC", "M  "], {"C": "court_shard", "R": "minecraft:stick", "M": "fire_mechanism"}, 1)},
+    {"id": "vex_staff", "kind": "cast", "does": [("guards", 3, 30)], "runs": ("uses", 60), "cooldown": 600,
+     "look": ("nozzle", (120, 40, 70), (150, 240, 220)), "info": "The Magister's staff, bent to your will.",
+     "craft": ([" CS", " RC", "M  "], {"C": "court_shard", "S": "magister_signet", "R": "minecraft:stick", "M": "fire_mechanism"}, 1)},
+    {"id": "bound_vex_jar", "name": "Bound Vex Jar", "kind": "cast", "does": [("guards", 1, 300)], "runs": ("uses", 3), "cooldown": 200,
+     "look": ("can", (150, 170, 190), (150, 220, 255)), "info": "A vex sealed in glass. Let it out and it guards you.",
+     "craft": (["CGC", "GSG", "CMC"], {"C": "court_shard", "G": "minecraft:glass_pane", "S": "minecraft:soul_sand", "M": "fire_mechanism"}, 1)},
+    {"id": "warding_totem", "kind": "charm", "does": [("effect", "minecraft:regeneration", 8, 2), ("effect", "minecraft:absorption", 5, 1)],
+     "look": ("mask", (130, 90, 180), (150, 240, 120)), "info": "Court wards knotted into a charm. Weaker than a Totem of Undying.",
+     "craft": ([" C ", "CMC", " C "], {"C": "court_shard", "M": "fire_mechanism"}, 1)},
+    {"id": "salt_bomb", "kind": ("throw", 3), "does": [("damage", 2), ("bane", 12), ("effect", "minecraft:weakness", 6, 1)],
+     "look": ("bomb", (200, 200, 205), (245, 245, 250)), "info": "Salt and blaze powder: casters and vexes cannot bear it. It breaks no blocks.",
+     "craft": ([" S ", "SPS", " M "], {"S": "court_shard", "P": "minecraft:blaze_powder", "M": "fire_mechanism"}, 8)},
+    {"id": "warding_tonic", "kind": "drink",
+     "does": [("cure", "minecraft:poison"), ("cure", "minecraft:weakness"), ("cure", "minecraft:blindness"), ("cure", "minecraft:nausea"),
+              ("effect", "minecraft:resistance", 30, 1)],
+     "look": ("can", (90, 70, 140), (240, 200, 90)), "info": "Washes off a hex and steels you for the next one.",
+     "craft": ([" C ", "GHG", " M "], {"C": "court_shard", "H": "minecraft:honey_bottle", "G": "minecraft:glowstone_dust", "M": "fire_mechanism"}, 8)},
 ]

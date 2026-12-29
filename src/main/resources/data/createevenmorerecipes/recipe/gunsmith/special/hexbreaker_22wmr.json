@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:pistol_cartridge_pack"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:court_shard"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "pd_cartridges",
+    "id": "createevenmorerecipes:hexbreaker_22wmr",
+    "count": 100
+  }
+}

@@ -23,7 +23,7 @@ BODY = [((0, 0, 4), (16, 16, 16), "#side"), ((2, 2, 1), (14, 14, 4), "#front"), 
 def check(e):
     uid = e["id"]
     check_keys(e, {"id", "area", "does", "look", "info"},
-               {"craft", "ruin", "when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots"})
+               {"craft", "ruin", "when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots", "only"})
     if (e["area"][0], len(e["area"])) not in (("beam", 3), ("around", 2)) or e["area"][1] < 1:
         sys.exit('%s: area is ("beam", reach, width) or ("around", radius)' % uid)
     if e["area"][1] * (2 if e.get("compressed") else 1) > 32:
@@ -56,6 +56,8 @@ def spec(e, does):
         out += ".clearsClouds()"
     if e.get("when", "always") != "always":
         out += ".when(AreaDeviceSpec.Trigger.%s)" % e["when"].upper()
+    if "only" in e:
+        out += '.only("%s")' % e["only"].lstrip("#")
     if "spares" in e:
         out += ".spares(AreaDeviceSpec.Spares.%s)" % e["spares"].upper()
     if "every" in e:
@@ -78,6 +80,8 @@ def words(e, does, factor, known):
     acts = listed(([action_words(does, known)] if does else []) + (["clears lingering clouds"] if "clear" in e["does"] else []))
     where = "%d blocks out from its front" % (e["area"][1] * factor) if e["area"][0] == "beam" else "within %d blocks" % (e["area"][1] * factor)
     said_ = "%s, %s." % (acts[0].upper() + acts[1:], where)
+    if "only" in e:
+        said_ += " It only touches the Court, casters and vexes." if e["only"].endswith(":hexbane") else " It only touches %s." % e["only"]
     if "spares" in e:
         said_ += " It leaves %s alone." % e["spares"]
     when = WHEN[e.get("when", "always")]

@@ -183,4 +183,17 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:court_herald", "frame": "goal"}),
     ("court/arch", "arch_sigil", "court/root", "Court Dissolved", "Defeat the Arch-Evoker",
      {"kill": "createevenmorerecipes:arch_evoker", "frame": "challenge", "xp": 200}),
+    # Evoker's Court chat 4
+    ("court/staff", "fang_staff", "court/relic", "Borrowed Power", "Make one of the Court's staves",
+     {"get": ["createevenmorerecipes:fang_staff", "createevenmorerecipes:ward_staff", "createevenmorerecipes:vex_staff"]}),
+    ("court/hexbane", "hexbane_sword", "court/sweep", "Fight Fire With Fire", "Forge a Hexbane Sword",
+     {"get": ["createevenmorerecipes:hexbane_sword"]}),
+    ("court/robes", "court_chestplate", "court/sweep", "Court Dress", "Own the full Court Robe",
+     {"get": ["createevenmorerecipes:court_helmet", "createevenmorerecipes:court_chestplate", "createevenmorerecipes:court_leggings",
+              "createevenmorerecipes:court_boots"], "every": True, "frame": "goal"}),
+    ("court/totem", "warding_totem", "court/sweep", "Knock on Wood", "Make a Warding Totem", {"get": ["createevenmorerecipes:warding_totem"]}),
+    ("court/lantern", "warding_lantern", "court/sweep", "Not on My Lawn", "Place a Warding Lantern",
+     {"place": "warding_lantern", "frame": "goal"}),
+    ("court/vex", "bound_vex_jar", "court/sweep", "Turncoat", "Seal a vex in a jar", {"get": ["createevenmorerecipes:bound_vex_jar"]}),
+    ("court/trophy", "arch_trophy", "court/arch", "Mantelpiece", "Set up the Arch-Evoker's Trophy", {"place": "arch_trophy"}),
 ]

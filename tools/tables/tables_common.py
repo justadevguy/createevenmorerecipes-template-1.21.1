@@ -191,7 +191,7 @@ def trade_words(trades):
         for who, level, what, count, emeralds in trades)
 
 
-DOES = {"cure": 1, "omen": 1, "damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3, "snow": 0, "freeze": 0, "thaw": 0, "warm": 0, "chill": 1, "convert": 3}  # a GearAction and how many numbers it takes
+DOES = {"cure": 1, "omen": 1, "damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3, "snow": 0, "freeze": 0, "thaw": 0, "warm": 0, "chill": 1, "convert": 3, "fangs": 1, "ward": 1, "guards": 2, "bane": 1}  # a GearAction and how many numbers it takes
 
 
 def check_actions(uid, does):
@@ -214,7 +214,7 @@ def action_code(does):
             args = ['"%s"' % args[0], str(args[1]), str(args[2] - 1)]
         elif name == "convert":
             args = ['"%s"' % args[0], '"%s"' % args[1], "%sf" % args[2]]
-        elif name in ("damage", "heal"):
+        elif name in ("damage", "heal", "bane"):
             args = ["%sf" % args[0]]
         code += "\n                .does(GearAction.%s(%s))" % (name, ", ".join(map(str, args)))
     return code
@@ -231,6 +231,11 @@ def action_words(does, known):
             return "gives %s%s for %d seconds" % (what, " " + ("II", "III", "IV", "V")[args[2] - 2] if 1 < args[2] <= 5 else "", args[1])
         if name == "convert":
             return "turns %s into %s" % tuple(said(a, known) for a in args[:2])
+        if name in ("fangs", "ward", "bane"):
+            return {"fangs": "sends a line of fangs %s blocks long", "ward": "throws back everything within %s blocks and wards you",
+                    "bane": "deals %s extra damage to the Court, casters and vexes"}[name] % args[0]
+        if name == "guards":
+            return "lets out %d bound %s that fight%s for you for %d seconds" % (args[0], "vexes" if args[0] > 1 else "vex", "" if args[0] > 1 else "s", args[1])
         return {"snow": "lays snow", "freeze": "freezes water", "thaw": "melts snow and ice", "warm": "takes the frost off anyone freezing",
                 "damage": "deals %s damage", "chill": "freezes solid for %s seconds", "heal": "heals %s health", "burn": "sets on fire for %s seconds", "push": "pushes away",
                 "pull": "pulls closer", "douse": "puts out fires"}[name] % (tuple(args) if name in ("damage", "heal", "burn", "chill") else ())

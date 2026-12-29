@@ -1,5 +1,5 @@
 # Evoker's Court
-Illager dark mages digging up the old war. Plan: `guide/plans/evokers-court-plan.md` (4 chats; chats 1-3 built).
+Illager dark mages digging up the old war. Plan: `guide/plans/archive/evokers-court-plan.md` (4 chats, all built).
 
 ## Chat 1: the Court's people and the Magister
 All are table entries (`tools/tables/enemies_table.py`); spawn eggs only until chat 2 adds camps.
@@ -48,3 +48,22 @@ The court entries of `structures_table.py` are all at the end of the file (added
 - **Mobs:** `court_herald` (raid boss, 180 hp), `arch_evoker` (420 hp, three phases); loot `arch_sigil` (trophy, chat 4 may use it).
 - Tested headless: a joining vanilla raider pulls in the whole roster; the chest is placed. Not tried by a player: a real village raid start to finish, the Dread start, the manor's finding and fights. Casters' marked attacks only hit players, not villagers.
 
+
+## Chat 4: gear and rewards
+Crafted from Court loot plus a Fire Mechanism; all table entries, so numbers are in the tables.
+
+| Id | Table | What it does |
+|---|---|---|
+| `fang_staff`, `ward_staff`, `vex_staff` | gear (`cast`) | Line of fangs; push back plus Resistance II and absorption; 3 bound vexes for 30 s |
+| `bound_vex_jar` | gear (`cast`) | One bound vex for 5 minutes, 3 uses |
+| `warding_totem` | gear (`charm`) | Saves from one death with 2 hearts; the vanilla totem goes first |
+| `salt_bomb`, `warding_tonic` | gear | Bane damage to casters and vexes; cures hex effects and gives Resistance |
+| `court_*` robe | armor_sets | 60% less magic damage for the set |
+| `hexbane_sword` | weapons | +7 to the entity tag `hexbane` (the `court` tag, vexes, witches, evokers, illusioners) |
+| Hexbreaker rounds | special_ammo (`bane`) | Double damage to `hexbane`, Weakness |
+| `warding_lantern` | area_devices (`only`) | Shaft-driven; hurts and pushes `hexbane` mobs, clears clouds |
+
+- **New template options:** gear kinds `cast` and `charm` and actions `fangs`, `ward`, `guards`, `bane`; area device `only`; special ammo `bane`.
+- **Java:** `court/BoundVex` (owner in persistent data, goals reset on join, never targets players or creepers, at most 3 an owner), `court/CourtMagic`.
+- Decor: Court Brick set, pillar, lamp, railing, Ward Tile, two trophies (signet, sigil).
+- Tested headless (temporary test): the totem saves, the staff makes fangs, bound vexes target a zombie. Not tried by a player: how any of it feels, the lantern on a real base.

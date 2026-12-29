@@ -1,0 +1,72 @@
+{
+  "slot": "createevenmorerecipes:ammo/slot/hexbreaker_500mag",
+  "shell": {
+    "model": "tacz:shell/500mag_shell",
+    "texture": "tacz:shell/500mag_shell"
+  },
+  "particle": {
+    "name": "mycelium",
+    "delta": [
+      0,
+      0,
+      0
+    ],
+    "speed": 0.0,
+    "life_time": 50,
+    "count": 25
+  },
+  "tracer_color": "#96FA78",
+  "hit_block_particle_count": 5,
+  "hit_surface_particles": [
+    {
+      "name": "minecraft:cloud",
+      "count": 3,
+      "count_range": [
+        3,
+        5
+      ],
+      "life_time": 13,
+      "color": "#8A8175",
+      "scale": 1,
+      "surface_offset": 0.055,
+      "random_offset": 0.025,
+      "normal_speed": 0.16,
+      "random_speed": 0.03,
+      "spread_angle": 18
+    },
+    {
+      "name": "minecraft:campfire_cosy_smoke",
+      "count": 3,
+      "count_range": [
+        2,
+        4
+      ],
+      "life_time": 50,
+      "scale": 1,
+      "surface_offset": 0.06,
+      "random_offset": 0.035,
+      "normal_speed": 0.03,
+      "random_speed": 0.02,
+      "spread_angle": 45
+    }
+  ],
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "ground": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "fixed": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
  "hollow_point": {
-  "hash": "1a0b4f9d121f",
+  "hash": "0f4e176c7956",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/hollow_point_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hollow_point_9mm.png",
@@ -130,7 +130,7 @@
   ]
  },
  "armor_piercing": {
-  "hash": "a8a5606382d8",
+  "hash": "a4716ad1f6a1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/armor_piercing_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/armor_piercing_9mm.png",
@@ -255,7 +255,7 @@
   ]
  },
  "incendiary": {
-  "hash": "a99a29be1220",
+  "hash": "ad09d2357bf8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/incendiary_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/incendiary_9mm.png",
@@ -380,7 +380,7 @@
   ]
  },
  "dragons_breath": {
-  "hash": "72c4adaddd7c",
+  "hash": "18ce42115c8f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/dragons_breath_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dragons_breath_12g.png",
@@ -395,7 +395,7 @@
   ]
  },
  "cryo": {
-  "hash": "8f977423e6bc",
+  "hash": "c524503129d2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/cryo_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/cryo_9mm.png",
@@ -525,7 +525,7 @@
   ]
  },
  "shock": {
-  "hash": "31adccd1c31e",
+  "hash": "685b547ccc90",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/shock_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/shock_9mm.png",
@@ -655,7 +655,7 @@
   ]
  },
  "tracer": {
-  "hash": "49159aeadd04",
+  "hash": "39686440b3b2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/tracer_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/tracer_9mm.png",
@@ -785,7 +785,7 @@
   ]
  },
  "rubber": {
-  "hash": "b03b237bac2b",
+  "hash": "3c85c0ef14a8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/rubber_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/rubber_9mm.png",
@@ -914,8 +914,138 @@
    "createevenmorerecipes.ammo.rubber_rivet.name"
   ]
  },
+ "hexbreaker": {
+  "hash": "ad769f31cc4d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_9mm.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_9mm.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_9mm_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_9mm.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_45acp.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_45acp.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_45acp_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_45acp.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_46x30.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_46x30.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_46x30_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_46x30.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_57x28.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_57x28.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_57x28_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_57x28.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_357mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_357mag.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_357mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_357mag.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_50ae.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_50ae.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_50ae_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_50ae.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_500mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_500mag.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_500mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_500mag.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_22wmr.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_22wmr.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_22wmr_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_22wmr.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_762x25.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_762x25.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_762x25_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_762x25.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_545x39.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_545x39.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_545x39_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_545x39.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_556x45.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_556x45.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_556x45_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_556x45.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_58x42.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_58x42.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_58x42_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_58x42.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_300blk.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_300blk.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_300blk_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_300blk.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_762x39.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_762x39.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_762x39_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_762x39.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_68x51fury.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_68x51fury.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_68x51fury_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_68x51fury.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_308.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_308.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_308_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_308.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_30_06.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_30_06.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_30_06_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_30_06.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_762x54.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_762x54.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_762x54_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_762x54.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_792x57.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_792x57.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_792x57_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_792x57.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_45_70.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_45_70.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_45_70_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_45_70.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_338.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_338.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_338_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_338.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_50bmg.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_50bmg.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_50bmg_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_50bmg.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_12g.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_12g.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_12g_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/hexbreaker_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/hexbreaker_rivet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.ammo.round.hexbreaker.desc",
+   "createevenmorerecipes.info.ammo.hexbreaker",
+   "createevenmorerecipes.ammo.hexbreaker_9mm.name",
+   "createevenmorerecipes.ammo.hexbreaker_45acp.name",
+   "createevenmorerecipes.ammo.hexbreaker_46x30.name",
+   "createevenmorerecipes.ammo.hexbreaker_57x28.name",
+   "createevenmorerecipes.ammo.hexbreaker_357mag.name",
+   "createevenmorerecipes.ammo.hexbreaker_50ae.name",
+   "createevenmorerecipes.ammo.hexbreaker_500mag.name",
+   "createevenmorerecipes.ammo.hexbreaker_22wmr.name",
+   "createevenmorerecipes.ammo.hexbreaker_762x25.name",
+   "createevenmorerecipes.ammo.hexbreaker_545x39.name",
+   "createevenmorerecipes.ammo.hexbreaker_556x45.name",
+   "createevenmorerecipes.ammo.hexbreaker_58x42.name",
+   "createevenmorerecipes.ammo.hexbreaker_300blk.name",
+   "createevenmorerecipes.ammo.hexbreaker_762x39.name",
+   "createevenmorerecipes.ammo.hexbreaker_68x51fury.name",
+   "createevenmorerecipes.ammo.hexbreaker_308.name",
+   "createevenmorerecipes.ammo.hexbreaker_30_06.name",
+   "createevenmorerecipes.ammo.hexbreaker_762x54.name",
+   "createevenmorerecipes.ammo.hexbreaker_792x57.name",
+   "createevenmorerecipes.ammo.hexbreaker_45_70.name",
+   "createevenmorerecipes.ammo.hexbreaker_338.name",
+   "createevenmorerecipes.ammo.hexbreaker_50bmg.name",
+   "createevenmorerecipes.ammo.hexbreaker_12g.name",
+   "createevenmorerecipes.ammo.hexbreaker_rivet.name"
+  ]
+ },
  "advancements": {
-  "hash": "511a199ac583",
+  "hash": "525c3af73fbb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/first_round.json",
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/every_round.json"

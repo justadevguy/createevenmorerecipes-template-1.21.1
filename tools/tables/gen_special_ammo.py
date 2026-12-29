@@ -56,9 +56,10 @@ def main():
     owned = Owned(HERE / "generated_special_ammo.json", __file__)
     data, assets = g.DATA, g.ASSETS
     made, rows, lang_all = {}, "", {}
+    banes = ""
     for n, e in enumerate(ROUNDS):
         check_keys(e, {"id", "name", "color", "extra", "desc"},
-                   {"damage", "unarmored", "armor", "pierce", "burn", "tracer", "knockback", "effects", "arc", "freeze", "only", "skip"})
+                   {"damage", "unarmored", "armor", "pierce", "burn", "tracer", "knockback", "effects", "arc", "freeze", "only", "skip", "bane"})
         rid = e["id"]
         desc_key = "%s.ammo.round.%s.desc" % (M, rid)
         owned.new(rid, (e, CALIBERS), desc_key)
@@ -101,6 +102,8 @@ def main():
             rid, float(e.get("damage", 1)), float(e.get("unarmored", 0)), float(e.get("armor", 0)), e.get("pierce", 0),
             e.get("burn", 0) * 20, str(bool(e.get("tracer"))).lower(), float(e.get("knockback", 1)), e.get("freeze", 0),
             float(arc[0]), arc[1], arc[2], effects)
+        if "bane" in e:
+            banes += '        BANE.put(ROUNDS.get("%s"), %sf);\n' % (rid, float(e["bane"]))
 
     # Advancements: firing order does not matter, holding the rounds does
     def has(aid):
@@ -136,6 +139,7 @@ def main():
     java = lambda items: ", ".join('"%s"' % i for i in items)
     write_text(JAVA, """package com.more_recipes.even_more_recipes.tacz.specialammo;
 
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -163,9 +167,15 @@ public final class GeneratedRounds {
         ROUNDS.put(id, round);
     }
 
+    /** Damage multiplier on the Court, casters and vexes (the entity tag {@code hexbane}). */
+    public static final Map<Round, Float> BANE = new IdentityHashMap<>();
+
+    static {
+%s    }
+
     private GeneratedRounds() {}
 }
-""" % (java(CALIBERS), java(x for pair in LEGACY.items() for x in pair), java(OWN_CALIBERS), rows.replace("GeneratedRounds.Effect", "Effect")))
+""" % (java(CALIBERS), java(x for pair in LEGACY.items() for x in pair), java(OWN_CALIBERS), rows.replace("GeneratedRounds.Effect", "Effect"), banes))
     print("%d round types, %d rounds, %d removed" % (len(ROUNDS), sum(map(len, made.values())), owned.finish()))
 
 

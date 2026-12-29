@@ -17,6 +17,7 @@ An entry is a dict:
 Optional:
   when      "always" (default) | "signal" while powered | "no_signal" until powered | "pulse" once a new signal | "near" when a target is in reach
   spares    "players" | "mobs"           whom it leaves alone (default: nobody)
+  only      "#ns:entity_tag"             it works on these creatures and no others (bound vexes are never touched)
   every     ticks between two uses, 20; with "stress" that is at 64 RPM
   stress    SU per RPM: needs a shaft at its back (Compressed 8x)
   fluid     ("minecraft:lava", 4000, 50)  id or "#tag", tank, mB a use
@@ -82,4 +83,9 @@ DEVICES = [
      "info": "Burns omen extract to mark everyone near with Bad Omen, ready for a raid or an ominous trial.",
      "craft": (["PLP", "PMP", "PFP"], {"P": "#c:plates/brass", "L": "minecraft:lantern", "M": "create:precision_mechanism",
                                        "F": "create:fluid_pipe"})},
+    # Evoker's Court chat 4
+    {"id": "warding_lantern", "area": ("around", 8), "does": [("damage", 4), ("push", 1.0), "clear"], "only": "#createevenmorerecipes:hexbane",
+     "every": 20, "stress": 4.0, "look": ("bronze", (150, 250, 190)), "particle": "minecraft:end_rod", "compressed": True,
+     "info": "Keeps the Court off a base: it burns vexes, drives casters back and blows away their hexes.",
+     "craft": (["PLP", "PMP", "PSP"], {"P": "#gated/plates/bronze", "L": "minecraft:lantern", "M": "fire_mechanism", "S": "create:shaft"})},
 ]

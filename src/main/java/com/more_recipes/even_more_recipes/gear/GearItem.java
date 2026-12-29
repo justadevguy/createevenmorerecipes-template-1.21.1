@@ -169,6 +169,18 @@ public class GearItem extends Item {
             empty(level, player);
             return InteractionResultHolder.fail(stack);
         }
+        if (spec.use == GearSpec.Use.CAST) {
+            if (!ready(stack, player)) {
+                empty(level, player);
+                return InteractionResultHolder.fail(stack);
+            }
+            if (level instanceof ServerLevel server) {
+                spec.actions.forEach(action -> action.entity(server, player, player, player.getEyePosition()));
+                spend(stack, player, LivingEntity.getSlotForHand(hand));
+                player.getCooldowns().addCooldown(this, spec.cooldown);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (spec.use != GearSpec.Use.SPRAY && spec.use != GearSpec.Use.THROW)
             return InteractionResultHolder.pass(stack);
         if (!ready(stack, player)) {

@@ -1,6 +1,6 @@
 {
  "armour_steel": {
-  "hash": "fb86594dd8b7",
+  "hash": "6575d874897d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_2.png",
@@ -59,7 +59,7 @@
   ]
  },
  "welder": {
-  "hash": "9cae9a3c9a10",
+  "hash": "622012aefc84",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_2.png",
@@ -126,7 +126,7 @@
   ]
  },
  "rigger": {
-  "hash": "313098b67971",
+  "hash": "b92b3defd2f6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_2.png",
@@ -193,7 +193,7 @@
   ]
  },
  "carbon_composite": {
-  "hash": "8c5e2f8b1f26",
+  "hash": "862f60ce374e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_2.png",
@@ -252,7 +252,7 @@
   ]
  },
  "dreadite": {
-  "hash": "ad3897af305c",
+  "hash": "b4f658b58f87",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_2.png",
@@ -319,7 +319,7 @@
   ]
  },
  "warforged": {
-  "hash": "8071f0951884",
+  "hash": "306ea9fc6721",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_2.png",
@@ -386,7 +386,7 @@
   ]
  },
  "legion_officer": {
-  "hash": "2f142ce05dd8",
+  "hash": "9d434a55e7a8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_2.png",
@@ -453,7 +453,7 @@
   ]
  },
  "rime": {
-  "hash": "e51e872ac61a",
+  "hash": "8651588626de",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_2.png",
@@ -517,6 +517,65 @@
    "item.createevenmorerecipes.rime_boots.tooltip.condition2",
    "item.createevenmorerecipes.rime_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.rime_boots"
+  ]
+ },
+ "court": {
+  "hash": "d1958c59f939",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/court_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/court_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:court_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:court_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:court_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:court_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.court_helmet",
+   "item.createevenmorerecipes.court_helmet.tooltip.summary",
+   "item.createevenmorerecipes.court_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.court_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_helmet",
+   "item.createevenmorerecipes.court_chestplate",
+   "item.createevenmorerecipes.court_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.court_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.court_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_chestplate",
+   "item.createevenmorerecipes.court_leggings",
+   "item.createevenmorerecipes.court_leggings.tooltip.summary",
+   "item.createevenmorerecipes.court_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.court_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_leggings",
+   "item.createevenmorerecipes.court_boots",
+   "item.createevenmorerecipes.court_boots.tooltip.summary",
+   "item.createevenmorerecipes.court_boots.tooltip.condition1",
+   "item.createevenmorerecipes.court_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.court_boots"
   ]
  }
 }

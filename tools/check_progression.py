@@ -57,6 +57,8 @@ OWN_NATURAL_SOURCES = {
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)
     MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
     MOD + ":torn_court_page",  # Evoker's Court: dropped by the Court's people
+    MOD + ":court_shard", MOD + ":magister_signet", MOD + ":arch_sigil",  # Evoker's Court: mob, chest and boss loot
+    MOD + ":relic_seal",  # Evoker's Court: a war relic, loot only
     *(MOD + ":relic_" + n for n in ("medal", "seal", "standard", "charm")),  # Court relics: loot only, from the ruins and trial rooms
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden

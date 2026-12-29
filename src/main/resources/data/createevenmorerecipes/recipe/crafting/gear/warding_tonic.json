@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "GHG",
+    " M "
+  ],
+  "key": {
+    "C": {
+      "item": "createevenmorerecipes:court_shard"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:warding_tonic"
+  }
+}
