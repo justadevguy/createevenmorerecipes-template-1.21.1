@@ -1043,5 +1043,27 @@
    "advancements.createevenmorerecipes.court.key.title",
    "advancements.createevenmorerecipes.court.key.description"
   ]
+ },
+ "court_herald": {
+  "hash": "023ea7380fe2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/herald.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.herald.title",
+   "advancements.createevenmorerecipes.court.herald.description"
+  ]
+ },
+ "court_arch": {
+  "hash": "54eb27acccba",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/arch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.arch.title",
+   "advancements.createevenmorerecipes.court.arch.description"
+  ]
  }
 }

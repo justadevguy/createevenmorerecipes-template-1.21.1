@@ -123,5 +123,49 @@
    "block.createevenmorerecipes.bone_pile.tooltip.summary",
    "createevenmorerecipes.info.item.bone_pile"
   ]
+ },
+ "captive_latch": {
+  "hash": "1260279eaf50",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/captive_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/captive_latch.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/captive_latch.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:captive_latch"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.captive_latch",
+   "createevenmorerecipes.trigger.captive_latch.say0",
+   "block.createevenmorerecipes.captive_latch.tooltip.summary",
+   "createevenmorerecipes.info.item.captive_latch"
+  ]
+ },
+ "allay_latch": {
+  "hash": "4cec138a9090",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/allay_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/allay_latch.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/allay_latch.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:allay_latch"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.allay_latch",
+   "createevenmorerecipes.trigger.allay_latch.say0",
+   "block.createevenmorerecipes.allay_latch.tooltip.summary",
+   "createevenmorerecipes.info.item.allay_latch"
+  ]
  }
 }

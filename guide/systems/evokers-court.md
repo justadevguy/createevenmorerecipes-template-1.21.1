@@ -1,5 +1,5 @@
 # Evoker's Court
-Illager dark mages digging up the old war. Plan: `guide/plans/evokers-court-plan.md` (4 chats; chats 1-2 built).
+Illager dark mages digging up the old war. Plan: `guide/plans/evokers-court-plan.md` (4 chats; chats 1-3 built).
 
 ## Chat 1: the Court's people and the Magister
 All are table entries (`tools/tables/enemies_table.py`); spawn eggs only until chat 2 adds camps.
@@ -38,3 +38,13 @@ The court entries of `structures_table.py` are all at the end of the file (added
 - **New action** `("allies", "#tag", effect, seconds, level, reach)`; a `("summon", "minecraft:vex", n)` vex now times out after about 45 s.
 - **Structures** say `"tree": "court"` so their "found it" advancement hangs under `court/root`, and `"group": "court"`, `"own_map": True` so War Ruins maps and advancements leave them out.
 - Not tried by a player: finding the structures in a new world, the rune puzzle, the arena's pacing.
+
+## Chat 3: raids, the Manor and the Arch-Evoker
+- **Raids** (`court/CourtRaids.java`, no mixin, no enum extension): when a vanilla raider joins a raid of raid omen IV or more (or a Dread raid), the Court joins the same raid on the next tick, growing by wave (`roster`); the bonus (last) wave brings the Herald and a Relic Beast. Raid state is a `Ledger` (dread flag, last wave sent). Table raiders now answer `canJoinRaid` only while they are in a raid, and take no vanilla raid buffs.
+- **Dread raid:** a survival player with Dread Omen in a village (checked every 2 s) starts a level V raid with the larger Court roster; the omen is spent.
+- **Reward:** a won Court raid puts a thank-you chest (`ruins/chest/court_thanks[_dread]`) at the village centre. Advancements `court/raid_won`, `dread_raid`, `dread_raid_won`.
+- **Arch-Evoker's Manor** (`arch_manor`, dark forest, forest, taiga, swamp): entry, great hall, prison wing (Captive and Allay Latches free 2 villagers and 2 allays; neither latch can be crafted or collected), library with a Magister's Lectern and a vault that gives a Court Key, and the summoning hall (`arch_hall`: a gauntlet lever taking a Court Key, three waves, then `arch_evoker`).
+- **Court Ledger** now draws the map to the manor (`court_seat`).
+- **Mobs:** `court_herald` (raid boss, 180 hp), `arch_evoker` (420 hp, three phases); loot `arch_sigil` (trophy, chat 4 may use it).
+- Tested headless: a joining vanilla raider pulls in the whole roster; the chest is placed. Not tried by a player: a real village raid start to finish, the Dread start, the manor's finding and fights. Casters' marked attacks only hit players, not villagers.
+

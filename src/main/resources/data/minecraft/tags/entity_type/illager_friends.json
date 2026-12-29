@@ -1,9 +1,11 @@
 {
   "values": [
+    "createevenmorerecipes:arch_evoker",
     "createevenmorerecipes:bone_binder",
     "createevenmorerecipes:bulwark",
     "createevenmorerecipes:copper_sentry",
     "createevenmorerecipes:court_guard",
+    "createevenmorerecipes:court_herald",
     "createevenmorerecipes:court_magister",
     "createevenmorerecipes:field_artificer",
     "createevenmorerecipes:hex_acolyte",
