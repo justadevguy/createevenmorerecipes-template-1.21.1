@@ -238,4 +238,6 @@ ITEMS = [
     ("court_ledger", "minecraft:item/written_book@#8050c0", ("shapeless", ["relic_medal", "relic_seal", "relic_standard", "relic_charm"], 1),
      {"name": "Court Ledger", "tip": "Read it to draw the map to the _Arch-Evoker's Manor_.", "stack": 1}),
     ("court_key", "minecraft:item/trial_key@#8a4fc0", [], {"name": "Court Key", "tip": "Wakes the lever of a _Summoning Circle_. Found where the Court digs.", "stack": 16}),
+    # War Ruins III chat 3
+    ("arc_coil", ("coil", (90, 160, 210), (200, 240, 255)), [], {"tip": "A live coil for _Arc_ weapons and sentries. Made on a _War Salvage Bench_."}),
 ]

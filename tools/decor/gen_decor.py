@@ -279,6 +279,13 @@ BLOCKS = [
     ("ominous_bars", "bars", "createevenmorerecipes:ominous_masonry", "minecraft:block/iron_bars@#4a6a66", "Ominous Bars"),
     ("ominous_idol", "statue", "createevenmorerecipes:ominous_masonry",
      "minecraft:block/dark_oak_planks|minecraft:block/polished_deepslate@#4a6a66", "Ominous Idol"),
+    # War Ruins III chat 3: war decor and trophies
+    ("colossus_plating", "set", "minecraft:iron_block", "minecraft:block/iron_block@#54443c+rivets:#d0a040", "Colossus Plating"),
+    ("shell_stack", "barrels", "minecraft:copper_block", "minecraft:block/copper_block@#b08830|minecraft:block/iron_block@#50545c", "Shell Stack"),
+    ("war_searchlight", "lamp", "minecraft:iron_block", "minecraft:block/glowstone@#f0f4ff|minecraft:block/iron_block@#50545c", "War Searchlight", {"light": 15}),
+    ("alarm_beacon", "lamp", "minecraft:iron_block", "minecraft:block/glowstone@#ff3020|minecraft:block/iron_block@#50545c", "Alarm Beacon", {"light": 10, "blink": 20}),
+    ("colossus_trophy", "statue", None, "minecraft:block/netherite_block|minecraft:block/gold_block", "Colossus Trophy", {"found": True}),
+    ("assault_trophy", "statue", None, "minecraft:block/tnt_side|minecraft:block/polished_blackstone", "Demolition Trophy", {"found": True}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

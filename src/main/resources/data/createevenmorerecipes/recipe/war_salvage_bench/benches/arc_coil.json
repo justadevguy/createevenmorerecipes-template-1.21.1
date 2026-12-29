@@ -1,0 +1,22 @@
+{
+  "type": "createevenmorerecipes:war_salvage_bench",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:war_drive"
+    },
+    {
+      "item": "createevenmorerecipes:war_sight"
+    },
+    {
+      "tag": "c:plates/copper"
+    },
+    {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:arc_coil"
+    }
+  ]
+}

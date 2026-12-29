@@ -368,6 +368,11 @@ public final class GeneratedMachineScenes {
         "land_mine",
         "tank_trap",
         "sandbags",
+        "colossus_beacon",
+        "assault_charge",
+        "flame_war_sentry",
+        "arc_war_sentry",
+        "war_sentry",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -703,6 +708,12 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("war_guns", GeneratedMachineScenes::warGuns, tag);
         helper.forComponents(id("razor_wire"), id("land_mine"), id("tank_trap"), id("sandbags"))
             .addStoryBoard("war_defences", GeneratedMachineScenes::warDefences, tag);
+        helper.forComponents(id("colossus_beacon"))
+            .addStoryBoard("war_colossus", GeneratedMachineScenes::warColossus, tag);
+        helper.forComponents(id("assault_charge"))
+            .addStoryBoard("war_charge", GeneratedMachineScenes::warCharge, tag);
+        helper.forComponents(id("flame_war_sentry"), id("arc_war_sentry"), id("war_sentry"))
+            .addStoryBoard("war_sentry_heads", GeneratedMachineScenes::warSentryHeads, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -8709,6 +8720,101 @@ public final class GeneratedMachineScenes {
             .placeNearTarget()
             .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
             .text("Sandbags make quick cover.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void warColossus(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_colossus", "Calling the Colossus");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Use the beacon on wide open ground.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Machines come in two waves, then the Colossus.");
+        scene.idle(70);
+        scene.overlay().showText(61)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Break its shoulder guns and the reactor on its back.");
+        scene.idle(71);
+        scene.markAsFinished();
+    }
+
+    public static void warCharge(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_charge", "Holding a Demolition Charge");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Use the charge to start the assault.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Keep machines away: each one beside it wears it down.");
+        scene.idle(72);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Hold it for 150 seconds and it blows, breaking nothing.");
+        scene.idle(74);
+        scene.markAsFinished();
+    }
+
+    public static void warSentryHeads(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_sentry_heads", "Sentry heads");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Feed a sentry TaCZ rounds. The Flame head sets targets alight.");
+        scene.idle(79);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("The Arc head lets each shot jump to two more mobs.");
         scene.idle(70);
         scene.markAsFinished();
     }

@@ -1,6 +1,6 @@
 {
  "war_salvage_bench": {
-  "hash": "42682673dc8b",
+  "hash": "dd1e2db82f06",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/war_salvage_bench/block.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/war_salvage_bench.json",
@@ -9,7 +9,8 @@
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/benches/war_salvage_bench.json",
    "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_barrel.json",
    "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_drive.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_sight.json"
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/war_sight.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/war_salvage_bench/benches/arc_coil.json"
   ],
   "tags": [
    [

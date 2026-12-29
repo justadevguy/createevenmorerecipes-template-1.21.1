@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:colossus_trophy"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.colossus.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.colossus.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/war_machine",
+  "criteria": {
+    "colossus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:colossus"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "colossus"
+    ]
+  ]
+}

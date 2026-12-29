@@ -99,3 +99,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **War Ruins II (3 chats, 2026-12-28):** `guide/systems/war-ruins.md`, plan in `archive/war-ruins-2-plan.md`: Iron Legion enemies and two bosses, six battlefields with the intel campaign, War Horn sieges in three sizes, War Banner, War Sentry, Grapnel Launcher, Officer's armor, Warlord Hammer, trophies, decor and war journals. Not played in game.
 
 **Bad Omen (2 chats, 2026-12-28):** `guide/systems/bad-omen.md`, plan in `archive/bad-omen-plan.md`: renewable Ominous Bottles I-V from a crop and an illager route, then the Omen Censer, Omen Sensor, Raid Siren, omen flasks and tonic, antidote and ominous decor. Not played in game.
+
+War Ruins III, War Machines (from v1.0.459, 3 chats, 23 features; `systems/war-ruins.md`, plan in `archive/war-ruins-3-plan.md`): the player's war machines, five machines that wake up with three ruins, the Colossus with weak points, the factory assault. Fights not tried by hand.

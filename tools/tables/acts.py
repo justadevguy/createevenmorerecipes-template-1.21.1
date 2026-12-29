@@ -4,6 +4,7 @@ does on hit, held, worn, eaten ("hooks" in gear/weapons/gun_mods/foods). One voc
 Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in seconds.
 
   ON WHOEVER IT HITS (the players in reach, the victim, the eater)
+    ("arc", reach, hp, how many)  lightning jumps from the one hit to other hostile mobs
     ("damage", hp)  ("damage", hp, "freeze" | "fire" | "explosion" | "magic")
     ("effect", effect id, seconds, level)   ("cure", effect id)
     ("fire", seconds)  ("chill", seconds: frozen solid)  ("douse",)
@@ -23,7 +24,7 @@ Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in second
 import json
 
 # name -> the types of its values; "?" starts the optional ones. s text, n number, i whole number, a action list
-SIGS = {"damage": "n?s", "effect": "sii", "cure": "s", "fire": "i", "chill": "i", "douse": "", "knock": "sn", "bonus": "sn",
+SIGS = {"arc": "nni", "damage": "n?s", "effect": "sii", "cure": "s", "fire": "i", "chill": "i", "douse": "", "knock": "sn", "bonus": "sn",
         "say": "s", "advancement": "s", "self_effect": "sii", "heal": "n", "feed": "i", "sound": "s?nn", "particles": "si",
         "summon": "si", "allies": "ssiii", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
 NEEDS_ID = {"allies", "effect", "cure", "self_effect", "sound", "particles", "summon", "cloud", "blocks", "drop", "loot"}

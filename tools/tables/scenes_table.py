@@ -273,4 +273,17 @@ SCENES = [
                ("show", (1, 1, 2)), ("text", (1, 1, 2), "Razor Wire slows and cuts hostile mobs.", "green"),
                ("show", (3, 1, 2)), ("text", (3, 1, 2), "A Land Mine bursts under the first hostile mob.", "red"),
                ("show", (4, 1, 2)), ("text", (4, 1, 2), "Sandbags make quick cover.")]},
+    # War Ruins III chat 3
+    {"id": "war_colossus", "title": "Calling the Colossus", "for": ["colossus_beacon"], "build": {(2, 1, 2): "colossus_beacon"},
+     "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "Use the beacon on wide open ground.", "input"),
+               ("text", (2, 1, 2), "Machines come in two waves, then the Colossus.", "red"),
+               ("text", (2, 1, 2), "Break its shoulder guns and the reactor on its back.", "green")]},
+    {"id": "war_charge", "title": "Holding a Demolition Charge", "for": ["assault_charge"], "build": {(2, 1, 2): "assault_charge", (0, 1, 2): "sandbags", (4, 1, 2): "razor_wire"},
+     "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "Use the charge to start the assault.", "input"),
+               ("show", (0, 1, 2)), ("show", (4, 1, 2)), ("text", (2, 1, 2), "Keep machines away: each one beside it wears it down.", "red"),
+               ("text", (2, 1, 2), "Hold it for 150 seconds and it blows, breaking nothing.", "green")]},
+    {"id": "war_sentry_heads", "title": "Sentry heads", "for": ["flame_war_sentry", "arc_war_sentry", "war_sentry"],
+     "build": {(1, 1, 2): "flame_war_sentry", (3, 1, 2): "arc_war_sentry"},
+     "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "Feed a sentry TaCZ rounds. The Flame head sets targets alight.", "input"),
+               ("show", (3, 1, 2)), ("text", (3, 1, 2), "The Arc head lets each shot jump to two more mobs.", "blue")]},
 ]

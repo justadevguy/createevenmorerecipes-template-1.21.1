@@ -1044,6 +1044,50 @@
    "advancements.createevenmorerecipes.court.key.description"
   ]
  },
+ "war_ruins_colossus": {
+  "hash": "7473b5f4b6ae",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/colossus.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.colossus.title",
+   "advancements.createevenmorerecipes.war_ruins.colossus.description"
+  ]
+ },
+ "war_ruins_assault": {
+  "hash": "5b1c266df362",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/assault.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.assault.title",
+   "advancements.createevenmorerecipes.war_ruins.assault.description"
+  ]
+ },
+ "war_ruins_exosuit": {
+  "hash": "87c94465a8b3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/exosuit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.exosuit.title",
+   "advancements.createevenmorerecipes.war_ruins.exosuit.description"
+  ]
+ },
+ "war_ruins_arc": {
+  "hash": "7d4612f09d66",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/arc.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.arc.title",
+   "advancements.createevenmorerecipes.war_ruins.arc.description"
+  ]
+ },
  "court_herald": {
   "hash": "023ea7380fe2",
   "files": [

@@ -36,4 +36,9 @@ SETS = [
      "bonus": 3.5, "enchant": 14, "colours": ((74, 120, 168), (208, 240, 255)),
      "on_hit": [("chill", 5), ("bonus", "#minecraft:freeze_hurts_extra_types", 5.0)],
      "about": "Freezes what it hits solid, and shatters creatures of fire."},
+    # War Ruins III chat 3
+    {"set": "arc", "name": "Arc", "material": "arc_coil", "pieces": ["sword", "dagger", "hammer"], "durability": 1400, "speed": 6.0,
+     "bonus": 3.0, "enchant": 16, "colours": ((34, 80, 130), (170, 236, 255)), "on_hit": [],
+     "hooks": {"hit": [("chance", 0.35, [("arc", 6, 5, 3), ("sound", "minecraft:block.respawn_anchor.deplete", 0.6, 1.8)])]},
+     "about": "Now and then a blow arcs on to three more hostile mobs nearby."},
 ]

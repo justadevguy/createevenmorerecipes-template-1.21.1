@@ -173,3 +173,17 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
   `munitions_factory` (lit furnaces, falling presses, flame vents; striders, mine layers) and `crashed_airfield` (tower,
   hangar, wrecked plane). War chests are the battlefields' plus a trophy each.
 - Not tried in a game: the drones' flight, burrowing on rough ground, walking the three ruins.
+
+## War Machines: the Colossus and rewards (War Ruins III chat 3)
+
+- **Colossus** (`mobkit/ColossusEntity`, base `colossus` in `enemies_table.py`): a `Walkers` with three `ColossusPart` weak points
+  (NeoForge `PartEntity`; left gun, right gun, reactor on its back, 70 health each). While any holds, hits on the body do 30%.
+  Breaking the left gun stops `mortar`, the right `beam`, the reactor `summon` (`ColossusEntity.armed`). Called by the
+  `colossus_beacon`, a tier 3 War Horn: two machine waves, then the Colossus (500 health).
+- **Demolition Charge** (`assault_charge`, `ruins/AssaultChargeBlockEntity`): waves repeat until a 150 s fuse ends; each mob
+  within 3.5 blocks takes 1% a second off the charge. Half the mobs ignore players and march on it. War Drum hooks:
+  `cycles()`, `holdOut()`.
+- **Sentry heads** (`flame_war_sentry`, `arc_war_sentry`): own blocks and block entity types, the same `WarSentryBlockEntity`.
+- **Arc weapons** (`weapons_table`, hook action `arc` in `acts.py`), **Exosuit** (`armor_sets_table`), decor and trophies
+  (`gen_decor`), advancements, Ponder, and a craftable manual (written book). Models, recipes and text: `tools/ruins/gen_colossus.py`.
+- Not tried in a game: hitting the weak points, the Colossus model, pathing of a mob that big, both fights.

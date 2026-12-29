@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import com.more_recipes.even_more_recipes.acts.Acts;
 
 /** A deployable gun: eats TaCZ rounds and shoots the nearest hostile it can see. Never aims at players or animals. */
 public class WarSentryBlockEntity extends SmartDevice {
@@ -70,6 +71,13 @@ public class WarSentryBlockEntity extends SmartDevice {
         ammo.extractItem(slot, 1, false);
         DamageSource shot = new DamageSource(server.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.ARROW), muzzle);
         target.hurt(shot, hurt);
+        if (getBlockState().is(Ruins.FLAME_SENTRY.block().get())) {
+            for (Mob mob : server.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(2), m -> m instanceof Enemy && m.isAlive()))
+                mob.igniteForSeconds(5);
+            server.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1, target.getZ(), 20, 0.8, 0.6, 0.8, 0.02);
+        } else if (getBlockState().is(Ruins.ARC_SENTRY.block().get())) {
+            Acts.arc(server, target, 6, hurt * 0.6F, 2);
+        }
         Vec3 line = target.getEyePosition().subtract(muzzle);
         for (double along = 1; along < line.length(); along += 1.5) {
             Vec3 at = muzzle.add(line.normalize().scale(along));

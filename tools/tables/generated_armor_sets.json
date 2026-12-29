@@ -518,5 +518,72 @@
    "item.createevenmorerecipes.rime_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.rime_boots"
   ]
+ },
+ "exosuit": {
+  "hash": "2b57b6565b92",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/exosuit_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/exosuit_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/exosuit_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/exosuit_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/exosuit_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/exosuit_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/exosuit_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/exosuit_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/exosuit_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/exosuit_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/exosuit_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/exosuit_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:exosuit_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:exosuit_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:exosuit_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:exosuit_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.exosuit_helmet",
+   "item.createevenmorerecipes.exosuit_helmet.tooltip.summary",
+   "item.createevenmorerecipes.exosuit_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.exosuit_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.exosuit_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.exosuit_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.exosuit_helmet",
+   "item.createevenmorerecipes.exosuit_chestplate",
+   "item.createevenmorerecipes.exosuit_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.exosuit_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.exosuit_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.exosuit_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.exosuit_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.exosuit_chestplate",
+   "item.createevenmorerecipes.exosuit_leggings",
+   "item.createevenmorerecipes.exosuit_leggings.tooltip.summary",
+   "item.createevenmorerecipes.exosuit_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.exosuit_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.exosuit_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.exosuit_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.exosuit_leggings",
+   "item.createevenmorerecipes.exosuit_boots",
+   "item.createevenmorerecipes.exosuit_boots.tooltip.summary",
+   "item.createevenmorerecipes.exosuit_boots.tooltip.condition1",
+   "item.createevenmorerecipes.exosuit_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.exosuit_boots.tooltip.condition2",
+   "item.createevenmorerecipes.exosuit_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.exosuit_boots"
+  ]
  }
 }

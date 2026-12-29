@@ -299,6 +299,17 @@ ENEMIES = [
      "loot": [("createevenmorerecipes:salvaged_gearbox", 1, 2), ("createevenmorerecipes:salvaged_gun_tube", 0, 1),
               ("minecraft:gunpowder", 1, 4)],
      "about": "Scatters mines behind it while it stalks you. Sneak across them, or lure it onto open ground."},
+    # War Ruins III chat 3: the Colossus
+    {"id": "colossus", "name": "The Colossus", "base": "colossus", "health": 500, "armor": 10, "speed": 0.2, "damage": 14,
+     "knockback": 1, "boss": "red", "egg": (0x34363c, 0xff4020),
+     "paint": {"body": ((36, 28, 26), (130, 104, 90)), "studs": (210, 170, 70), "eyes": (255, 80, 20)},
+     "does": [("slam", 7, 12, 140), ("mortar", 4, 12, 100), ("beam", 32, 12, 140),
+              ("below", 0.66, "summon", "createevenmorerecipes:burrower", 2, 500), ("enrage", 0.25), ("death_blast", 4)],
+     "loot": [("createevenmorerecipes:salvaged_gun_tube", 3, 5), ("createevenmorerecipes:salvaged_gearbox", 4, 8),
+              ("createevenmorerecipes:salvaged_optic", 2, 3), ("createevenmorerecipes:warforged_plate", 2, 3),
+              ("createevenmorerecipes:colossus_trophy", 1, 1), ("minecraft:totem_of_undying", 1, 1, 0.5)],
+     "about": "A war machine the size of a house. Its armour turns blows while a weak point holds. Break the two shoulder guns "
+              "and the reactor on its back: each one takes an attack with it."},
     # Evoker's Court chat 3: the Herald (last wave of a Court raid) and the Arch-Evoker (the manor's summoning hall)
     {"id": "court_herald", "name": "Herald of the Court", "base": "vindicator", "health": 180, "armor": 8, "knockback": 0.7,
      "scale": 1.2, "boss": "white", "holds": "minecraft:iron_axe", "egg": (0x501828, 0xf0c040),

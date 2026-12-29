@@ -22,13 +22,13 @@ TEXTURES = {"zombie": "entity/zombie/zombie", "husk": "entity/zombie/husk", "ske
             "breeze": "entity/breeze/breeze", "pillager": "entity/illager/pillager", "vindicator": "entity/illager/vindicator",
             "caster": "entity/illager/evoker", "illusioner": "entity/illager/illusioner",
             "ravager": "entity/illager/ravager", "wolf": "entity/wolf/wolf_angry",
-            "walker": None, "turret": None, "drone": None}
+            "walker": None, "colossus": None, "turret": None, "drone": None}
 ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illager_friends"], "caster": ["illager_friends"],
                "illusioner": ["illager_friends"], "ravager": ["raiders"],
                "zombie": ["zombies"], "husk": ["zombies"], "skeleton": ["skeletons"], "stray": ["skeletons"],
                "bogged": ["skeletons"], "spider": ["arthropod"],
                "breeze": ["deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"],
-               "wolf": [], "walker": ["fall_damage_immune"], "turret": ["fall_damage_immune"], "drone": ["fall_damage_immune"]}
+               "wolf": [], "walker": ["fall_damage_immune"], "colossus": ["fall_damage_immune"], "turret": ["fall_damage_immune"], "drone": ["fall_damage_immune"]}
 # power name -> the types of its values
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",

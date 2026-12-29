@@ -16,7 +16,10 @@ final class GeneratedWeapons {
             List.of()),
         new WeaponSpec("rimebreaker", "createevenmorerecipes:everfrost_shard", 1100, 6.0F, 3.5F, 14, "diamond", false,
             List.of("hammer"),
-            List.of(WeaponSpec.h("chill", 5), WeaponSpec.h("bonus", "#minecraft:freeze_hurts_extra_types", 5.0))));
+            List.of(WeaponSpec.h("chill", 5), WeaponSpec.h("bonus", "#minecraft:freeze_hurts_extra_types", 5.0))),
+        new WeaponSpec("arc", "createevenmorerecipes:arc_coil", 1400, 6.0F, 3.0F, 16, "diamond", false,
+            List.of("sword", "dagger", "hammer"),
+            List.of()));
 
     private GeneratedWeapons() {
     }

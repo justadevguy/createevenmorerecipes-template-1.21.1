@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
  * The War Drum's waves turned on the player's own base: attackers arrive on open ground 18-26 blocks out and march on the horn.
@@ -32,6 +33,10 @@ public class SiegeHornBlockEntity extends WarDrumBlockEntity {
 
     public SiegeHornBlockEntity(BlockPos pos, BlockState state) {
         super(Ruins.HORN_ENTITY.get(), pos, state);
+    }
+
+    protected SiegeHornBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     private int tier() {
@@ -47,6 +52,11 @@ public class SiegeHornBlockEntity extends WarDrumBlockEntity {
                 List.of(hookman, grenadier, vindicator, pillager));
             case 1 -> List.of(List.of(hound, hound, pillager, pillager, pillager), List.of(grenadier, grenadier, marksman, bearer, vindicator),
                 List.of(hookman, hookman, sapper, sapper, bulwark), List.of(marksman, marksman, bulwark, artificer, bearer, hound, hound));
+            case 3 -> List.of(List.of(marksman, marksman, M + "sentry_turret", M + "repair_drone"),
+                List.of(M + "flame_strider", M + "mine_layer", M + "aegis_drone"), List.of(M + "colossus"));
+            case 4 -> List.of(List.of(M + "burrower", M + "burrower", pillager, pillager, pillager),
+                List.of(M + "flame_strider", grenadier, grenadier, M + "repair_drone"),
+                List.of(M + "mine_layer", M + "sentry_turret", vindicator, vindicator, M + "aegis_drone"));
             default -> List.of(List.of(hound, hound, hound, grenadier, grenadier, pillager, pillager),
                 List.of(marksman, marksman, bulwark, bulwark, bearer, sapper), List.of(hookman, hookman, hookman, artificer, sapper, sapper),
                 List.of(M + "siege_walker", grenadier, grenadier), List.of(M + "iron_marshal", bearer, bulwark, marksman));
@@ -67,7 +77,7 @@ public class SiegeHornBlockEntity extends WarDrumBlockEntity {
         if (!fighting) {
             waves.clear();
             waves.addAll(wavesOf(tier()));
-            reward = M + "ruins/siege/" + new String[] { "skirmish", "siege", "great" }[tier()];
+            reward = M + "ruins/siege/" + new String[] { "skirmish", "siege", "great", "colossus", "assault" }[tier()];
         }
         super.strike(player);
         if (!fighting && wave() > 0) {

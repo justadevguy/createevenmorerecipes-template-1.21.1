@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:colossus_plating"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:colossus_plating_stairs"
+  }
+}

@@ -116,11 +116,20 @@ public final class Ruins {
     public static final DeferredBlock<WarHornBlock> WAR_HORN = horn("war_horn", 0);
     public static final DeferredBlock<WarHornBlock> SIEGE_HORN = horn("siege_horn", 1);
     public static final DeferredBlock<WarHornBlock> DOOM_HORN = horn("doom_horn", 2);
+    // War Ruins III chat 3: the Colossus, the factory assault and the sentry heads
+    public static final DeferredBlock<WarHornBlock> COLOSSUS_BEACON = horn("colossus_beacon", 3);
+    public static final DeferredBlock<AssaultChargeBlock> ASSAULT_CHARGE = CreateEvenMoreRecipes.BLOCKS.registerBlock("assault_charge",
+        AssaultChargeBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(3.0F, 1200.0F)
+            .sound(SoundType.METAL).noOcclusion());
+    public static final DeferredItem<BlockItem> ASSAULT_CHARGE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ASSAULT_CHARGE);
     private static final DeferredRegister<BlockEntityType<?>> HORN_ENTITIES =
         DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CreateEvenMoreRecipes.MODID);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SiegeHornBlockEntity>> HORN_ENTITY =
         HORN_ENTITIES.register("war_horn", () -> BlockEntityType.Builder
-            .of(SiegeHornBlockEntity::new, WAR_HORN.get(), SIEGE_HORN.get(), DOOM_HORN.get()).build(null));
+            .of(SiegeHornBlockEntity::new, WAR_HORN.get(), SIEGE_HORN.get(), DOOM_HORN.get(), COLOSSUS_BEACON.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AssaultChargeBlockEntity>> CHARGE_ENTITY =
+        HORN_ENTITIES.register("assault_charge", () -> BlockEntityType.Builder
+            .of(AssaultChargeBlockEntity::new, ASSAULT_CHARGE.get()).build(null));
 
     public static final DeferredBlock<WarBannerBlock> WAR_BANNER = CreateEvenMoreRecipes.BLOCKS.registerBlock("war_banner",
         WarBannerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 3.0F).sound(SoundType.WOOL).noOcclusion());
@@ -129,6 +138,16 @@ public final class Ruins {
     public static final BlockKit<DeviceBlock<WarSentryBlockEntity>, WarSentryBlockEntity> WAR_SENTRY = BlockKit.block("war_sentry",
             p -> new DeviceBlock<>(p, WarSentryBlockEntity.class, () -> Ruins.WAR_SENTRY.type()),
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion())
+        .entity(WarSentryBlockEntity::new).device().tab();
+
+    public static final BlockKit<DeviceBlock<WarSentryBlockEntity>, WarSentryBlockEntity> FLAME_SENTRY = BlockKit.block("flame_war_sentry",
+            p -> new DeviceBlock<>(p, WarSentryBlockEntity.class, () -> Ruins.FLAME_SENTRY.type()),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion())
+        .entity(WarSentryBlockEntity::new).device().tab();
+
+    public static final BlockKit<DeviceBlock<WarSentryBlockEntity>, WarSentryBlockEntity> ARC_SENTRY = BlockKit.block("arc_war_sentry",
+            p -> new DeviceBlock<>(p, WarSentryBlockEntity.class, () -> Ruins.ARC_SENTRY.type()),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion())
         .entity(WarSentryBlockEntity::new).device().tab();
 
     public static final DeferredHolder<Item, GrapnelItem> GRAPNEL = ITEMS.register("grapnel_launcher",
@@ -188,7 +207,8 @@ public final class Ruins {
 
     public static List<Item> tabItems() {
         return Stream.concat(Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), FrozenVaults.tabItems().stream()), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get(), WAR_HORN.asItem(), SIEGE_HORN.asItem(), DOOM_HORN.asItem(),
-            WAR_BANNER_ITEM.get(), GRAPNEL.get())).toList();
+            WAR_BANNER_ITEM.get(), COLOSSUS_BEACON.asItem(), ASSAULT_CHARGE_ITEM.get(),
+            GRAPNEL.get())).toList();
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
