@@ -187,4 +187,8 @@ ADVANCEMENTS = [
     ("war_ruins/exosuit", "exosuit_chestplate", "war_ruins/salvage", "Man and Machine", "Put together a full Exosuit",
      {"get": ["createevenmorerecipes:exosuit_helmet", "createevenmorerecipes:exosuit_chestplate", "createevenmorerecipes:exosuit_leggings", "createevenmorerecipes:exosuit_boots"]}),
     ("war_ruins/arc", "arc_sword", "war_ruins/salvage", "Live Wire", "Make an Arc Coil", {"get": ["createevenmorerecipes:arc_coil"]}),
+    ("court/herald", "court_shard", "court/root", "Silence the Horn", "Defeat the Herald of the Court",
+     {"kill": "createevenmorerecipes:court_herald", "frame": "goal"}),
+    ("court/arch", "arch_sigil", "court/root", "Court Dissolved", "Defeat the Arch-Evoker",
+     {"kill": "createevenmorerecipes:arch_evoker", "frame": "challenge", "xp": 200}),
 ]

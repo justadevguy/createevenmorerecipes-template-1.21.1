@@ -1526,6 +1526,18 @@
    "item.createevenmorerecipes.magister_signet.tooltip.summary"
   ]
  },
+ "arch_sigil": {
+  "hash": "c9d98504aafe",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/arch_sigil.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arch_sigil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.arch_sigil",
+   "item.createevenmorerecipes.arch_sigil.tooltip.summary"
+  ]
+ },
  "relic_medal": {
   "hash": "a72dc7394966",
   "files": [
@@ -1595,7 +1607,7 @@
   ]
  },
  "court_ledger": {
-  "hash": "9b852602ae49",
+  "hash": "207a2ac64f53",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/court_ledger.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/court_ledger.json",

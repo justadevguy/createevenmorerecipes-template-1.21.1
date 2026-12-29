@@ -184,7 +184,8 @@ for name in ("shielded", "explosive", "swift", "vampiric", "splitting"):
     text["%s.dread.modifier.%s" % (M, name)] = name.title()
 text.update(g.info("bottle_of_dread", "Drink it for the Dread Omen (30 minutes). A trial spawner within 14 blocks of you turns purple: "
                    "a Dread trial, with half again as many mobs plus two, better gear, a random modifier on every mob, "
-                   "purple hazard clouds and one champion with a boss bar. After its cooldown the spawner turns back."))
+                   "purple hazard clouds and one champion with a boss bar. After its cooldown the spawner turns back. "
+                   "Carried into a village, the Omen instead starts the hardest raid, with the whole Evoker's Court."))
 text.update(g.info("dread_key", "Each Dread champion drops one, and the Dread spawner's reward can be one. Hold it near an ominous vault "
                    "to turn it into a Dread Vault. Each player opens a Dread Vault once."))
 text.update(g.info("dread_trial_spawner", "A trial spawner under the Dread Omen. Its mobs can be Shielded (blocks 3 hits), Explosive, "

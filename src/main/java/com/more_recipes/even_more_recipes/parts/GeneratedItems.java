@@ -125,6 +125,7 @@ public final class GeneratedItems {
         add("torn_court_page", new Item.Properties());
         add("magister_writ", new Item.Properties().stacksTo(16));
         add("magister_signet", new Item.Properties().fireResistant());
+        add("arch_sigil", new Item.Properties().fireResistant());
         add("relic_medal", new Item.Properties().stacksTo(16));
         add("relic_seal", new Item.Properties().stacksTo(16));
         add("relic_standard", new Item.Properties().stacksTo(16));

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:purple_banner"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.dread_raid.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.dread_raid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "createevenmorerecipes:court/root"
+}
