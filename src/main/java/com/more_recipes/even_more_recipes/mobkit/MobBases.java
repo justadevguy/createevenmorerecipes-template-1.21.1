@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import net.minecraft.world.entity.monster.Illusioner;
+import net.minecraft.world.entity.monster.Ravager;
 import java.util.EnumSet;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import net.minecraft.core.BlockPos;
@@ -202,6 +204,43 @@ public final class MobBases {
         }
 
         /** No random raid captains: the head slot is the table's. */
+        @Override
+        public boolean canBeLeader() {
+            return false;
+        }
+    }
+
+    /** The vanilla illusioner with its mirror images, blindness and bow. */
+    public static class Illusioners extends Illusioner implements TableMob {
+        public Illusioners(EntityType<? extends Illusioner> type, Level level) {
+            super(type, level);
+        }
+
+        @Override
+        public void applyRaidBuffs(ServerLevel level, int wave, boolean unused) {
+        }
+
+        @Override
+        public boolean canJoinRaid() {
+            return false;
+        }
+
+        @Override
+        public boolean canBeLeader() {
+            return false;
+        }
+    }
+
+    public static class Ravagers extends Ravager implements TableMob {
+        public Ravagers(EntityType<? extends Ravager> type, Level level) {
+            super(type, level);
+        }
+
+        @Override
+        public boolean canJoinRaid() {
+            return false;
+        }
+
         @Override
         public boolean canBeLeader() {
             return false;

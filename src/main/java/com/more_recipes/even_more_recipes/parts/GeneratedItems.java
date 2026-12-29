@@ -111,6 +111,10 @@ public final class GeneratedItems {
         add("omen_focus", new Item.Properties().stacksTo(16));
         add("tempered_omen_focus", new Item.Properties().stacksTo(16));
         add("omen_essence", new Item.Properties());
+        add("court_shard", new Item.Properties());
+        add("torn_court_page", new Item.Properties());
+        add("magister_writ", new Item.Properties().stacksTo(16));
+        add("magister_signet", new Item.Properties().fireResistant());
     }
 
     private GeneratedItems() {}

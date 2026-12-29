@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import net.minecraft.world.entity.monster.Illusioner;
+import net.minecraft.world.entity.monster.Ravager;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -83,6 +85,8 @@ public final class MobKit {
             case "pillager" -> of(MobBases.Pillagers::new, 0.6F, 1.95F);
             case "vindicator" -> of(MobBases.Vindicators::new, 0.6F, 1.95F);
             case "caster" -> of(MobBases.Casters::new, 0.6F, 1.95F);
+            case "illusioner" -> of(MobBases.Illusioners::new, 0.6F, 1.95F);
+            case "ravager" -> of(MobBases.Ravagers::new, 1.95F, 2.2F);
             case "wolf" -> of(MobBases.Wolves::new, 0.6F, 0.85F);
             case "walker" -> of(MobBases.Walkers::new, 1.8F, 2.6F);
             case "turret" -> of(MobBases.Turrets::new, 0.9F, 1.3F);
@@ -130,6 +134,8 @@ public final class MobKit {
                 case "pillager" -> Pillager.createAttributes();
                 case "vindicator" -> Vindicator.createAttributes();
                 case "wolf" -> Wolf.createAttributes();
+                case "illusioner" -> Illusioner.createAttributes();
+                case "ravager" -> Ravager.createAttributes();
                 case "walker", "turret" -> Monster.createMonsterAttributes();
                 default -> Evoker.createAttributes();
             };

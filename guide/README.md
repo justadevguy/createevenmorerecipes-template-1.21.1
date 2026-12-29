@@ -23,6 +23,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `bad-omen.md`: Bad Omen: renewable Ominous Bottles (Gloomroot, Omen Extract levels, Omen Collector and Essence).
 - `action-templates.md`: Action templates: trigger blocks, composed mob attacks, item hooks, room shapes, the probe (`acts/`, `triggerkit/`).
 - `war-ruins.md`: War Ruins: the six ruin enemies, and the ruins (structure table, trial spawners, War Chests, field maps).
+- `evokers-court.md`: Evoker's Court: the Court's mages, guard and beast, the Court Magister and the Magister's Lectern.
 - `supply-chain.md`: Supply Chain: fluids as network stock (Fluid Stock Link, Fluid Marker, Dispensing Tap, Tank Farm Board, Factory Gauge fluid mode), package tracking (Tracking Tablet, Scan Post, Lost Package Office, order priorities, queue viewer) (`supply/`).
 - `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
 - `sifting.md`: Sifting Industry (all 10 chats built; plan in `plans/archive/`): the ladder and side-grade sifter meshes and their generator profiles

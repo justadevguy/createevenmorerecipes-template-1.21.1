@@ -14,15 +14,17 @@ from tables_common import Owned
 
 M = g.MOD
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/mobkit/GeneratedMobs.java"
-ILLAGERS = ("pillager", "vindicator", "caster")
+ILLAGERS = ("pillager", "vindicator", "caster", "illusioner")
 HOLDS = {"pillager": "minecraft:crossbow", "vindicator": "minecraft:iron_axe", "skeleton": "minecraft:bow",
-         "stray": "minecraft:bow", "bogged": "minecraft:bow"}
+         "stray": "minecraft:bow", "illusioner": "minecraft:bow", "bogged": "minecraft:bow"}
 TEXTURES = {"zombie": "entity/zombie/zombie", "husk": "entity/zombie/husk", "skeleton": "entity/skeleton/skeleton",
             "stray": "entity/skeleton/stray", "bogged": "entity/skeleton/bogged", "spider": "entity/spider/spider",
             "breeze": "entity/breeze/breeze", "pillager": "entity/illager/pillager", "vindicator": "entity/illager/vindicator",
-            "caster": "entity/illager/evoker", "wolf": "entity/wolf/wolf_angry",
+            "caster": "entity/illager/evoker", "illusioner": "entity/illager/illusioner",
+            "ravager": "entity/illager/ravager", "wolf": "entity/wolf/wolf_angry",
             "walker": None, "turret": None}
 ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illager_friends"], "caster": ["illager_friends"],
+               "illusioner": ["illager_friends"], "ravager": ["raiders"],
                "zombie": ["zombies"], "husk": ["zombies"], "skeleton": ["skeletons"], "stray": ["skeletons"],
                "bogged": ["skeletons"], "spider": ["arthropod"],
                "breeze": ["deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"],
@@ -31,7 +33,7 @@ ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illag
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
           "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s",
-          "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
+          "warded": "snn", "bodyguard": "n", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
 # the powers that run every tick, so that "below" and "phases" can gate them
 TICKING = {"slam", "pull", "lob", "buff", "heal", "rally", "enrage", "summon", "blink", "leap", "web", "nova", "mortar", "beam",
            "hook", "turret", "custom", "attack"}
@@ -114,10 +116,33 @@ def machine(uid, p):
     return img
 
 
+def ravager(uid, img, p):
+    """A ravager under old war salvage: "helmet" plates its head, "chest" bands its back, "studs" rivets both."""
+    if "body" in p:
+        img = g.recolour(img, [(0.0, p["body"][0]), (1.0, p["body"][1])])
+    head, back = faces(0, 0, 16, 20, 16), faces(0, 55, 14, 16, 20)
+    if "helmet" in p:
+        band(img, head, 0, 5, p["helmet"])
+        x, y, w, h = head["top"]
+        g.rect(img, x + 2, y, x + w - 2, y + h, g.shade(p["helmet"], 1.1))
+    if "chest" in p:
+        for top in (0, 7):
+            band(img, back, top, 4, p["chest"])
+    if "studs" in p:
+        for box, top in ((head, 2), (back, 1), (back, 8)):
+            for name in SIDES:
+                x, y, w, _ = box[name]
+                for i in range(x + 2, x + w - 1, 4):
+                    g.rect(img, i, y + top, i + 1, y + top + 1, p["studs"])
+    return img
+
+
 def paint(uid, base, p):
     if TEXTURES[base] is None:
         return machine(uid, p)
     img = g.minecraft_texture(TEXTURES[base]).convert("RGBA")
+    if base == "ravager":
+        return ravager(uid, img, p)
     parts = boxes(base)
     if parts is None:
         if "body" in p:
