@@ -2513,6 +2513,37 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/proving_trophy.json"
     ]
   },
+  "graveyard_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/graveyard_trophy.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/graveyard_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/graveyard_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/graveyard_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/graveyard_trophy.json"
+    ]
+  },
+  "factory_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/factory_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/factory_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/factory_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/factory_trophy.json"
+    ]
+  },
+  "airfield_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/airfield_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/airfield_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/airfield_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/airfield_trophy.json"
+    ]
+  },
   "citadel_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

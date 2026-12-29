@@ -22,21 +22,21 @@ TEXTURES = {"zombie": "entity/zombie/zombie", "husk": "entity/zombie/husk", "ske
             "breeze": "entity/breeze/breeze", "pillager": "entity/illager/pillager", "vindicator": "entity/illager/vindicator",
             "caster": "entity/illager/evoker", "illusioner": "entity/illager/illusioner",
             "ravager": "entity/illager/ravager", "wolf": "entity/wolf/wolf_angry",
-            "walker": None, "turret": None}
+            "walker": None, "turret": None, "drone": None}
 ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illager_friends"], "caster": ["illager_friends"],
                "illusioner": ["illager_friends"], "ravager": ["raiders"],
                "zombie": ["zombies"], "husk": ["zombies"], "skeleton": ["skeletons"], "stray": ["skeletons"],
                "bogged": ["skeletons"], "spider": ["arthropod"],
                "breeze": ["deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"],
-               "wolf": [], "walker": ["fall_damage_immune"], "turret": ["fall_damage_immune"]}
+               "wolf": [], "walker": ["fall_damage_immune"], "turret": ["fall_damage_immune"], "drone": ["fall_damage_immune"]}
 # power name -> the types of its values
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
           "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s",
-          "warded": "snn", "bodyguard": "n", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
+          "warded": "snn", "burrow": "nni", "mines": "ni", "aegis": "nn", "bodyguard": "n", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
 # the powers that run every tick, so that "below" and "phases" can gate them
 TICKING = {"slam", "pull", "lob", "buff", "heal", "rally", "enrage", "summon", "blink", "leap", "web", "nova", "mortar", "beam",
-           "hook", "turret", "custom", "attack"}
+           "hook", "turret", "custom", "attack", "burrow", "mines"}
 SHAPES = {"circle", "ring", "cone", "line", "target", "rain"}
 ATTACK_KEYS = {"shape", "size", "inner", "width", "angle", "count", "spread", "warn", "every", "range", "min", "hold",
                "warn_sound", "sound", "particle", "hit"}

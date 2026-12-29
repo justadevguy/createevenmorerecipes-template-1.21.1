@@ -48,4 +48,9 @@ TRIGGERS = [
      "do": [("summon", "createevenmorerecipes:court_magister", 1)], "breakable": True, "strength": (3, 6), "light": 7,
      "craft": ([" C ", "PFP", "SSS"], {"C": "minecraft:crying_obsidian", "P": "minecraft:paper", "F": "fire_mechanism",
                                        "S": "minecraft:polished_blackstone"})},
+    # War Ruins III chat 2: what the Mine Layer leaves behind
+    {"id": "legion_mine", "name": "Legion Mine", "about": "A live mine. Sneak over it, or break it.",
+     "boxes": [((4, 0, 4), (12, 2, 12), "minecraft:block/polished_blackstone"), ((6, 2, 6), (10, 3, 10), "minecraft:block/redstone_block")],
+     "when": ("step",), "reach": 3, "strength": (0.5, 0.5), "sound": "metal", "once": True,
+     "do": [("explode", 1.2), ("blocks", "createevenmorerecipes:legion_mine", "minecraft:air", 0)]},
 ]
