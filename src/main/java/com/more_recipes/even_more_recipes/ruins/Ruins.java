@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.ruins;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import net.minecraft.core.registries.Registries;
@@ -241,22 +242,28 @@ public final class Ruins {
     }
 
     /** The five intel pieces make a War Dossier; reading it draws the map to the Warlord's Stronghold. */
+    /** An item read to draw a map: the loot table that makes it, and what to say where there is nowhere to go. */
+    private static final Map<String, String[]> MAP_READERS = Map.of(
+        "war_dossier", new String[] {"ruins/stronghold_map", "createevenmorerecipes.ruins.no_stronghold"},
+        "court_ledger", new String[] {"ruins/court_map", "createevenmorerecipes.ruins.no_court"});
+
     private static void readDossier(PlayerInteractEvent.RightClickItem event) {
         ItemStack dossier = event.getItemStack();
-        if (!BuiltInRegistries.ITEM.getKey(dossier.getItem()).equals(
-                ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "war_dossier")))
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(dossier.getItem());
+        String[] read = id.getNamespace().equals(CreateEvenMoreRecipes.MODID) ? MAP_READERS.get(id.getPath()) : null;
+        if (read == null)
             return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         if (!(event.getEntity() instanceof ServerPlayer player) || !(event.getLevel() instanceof ServerLevel level))
             return;
         LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
-            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "ruins/stronghold_map")));
+            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, read[0])));
         LootParams params = new LootParams.Builder(level)
             .withParameter(LootContextParams.ORIGIN, player.position()).create(LootContextParamSets.CHEST);
         List<ItemStack> maps = table.getRandomItems(params).stream().filter(stack -> stack.is(Items.FILLED_MAP)).toList();
         if (maps.isEmpty()) {
-            player.displayClientMessage(Component.translatable("createevenmorerecipes.ruins.no_stronghold"), true);
+            player.displayClientMessage(Component.translatable(read[1]), true);
             return;
         }
         dossier.consume(1, player);

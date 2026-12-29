@@ -966,5 +966,38 @@
    "advancements.createevenmorerecipes.court.magister.title",
    "advancements.createevenmorerecipes.court.magister.description"
   ]
+ },
+ "court_relic": {
+  "hash": "f61b22032782",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.relic.title",
+   "advancements.createevenmorerecipes.court.relic.description"
+  ]
+ },
+ "court_ledger": {
+  "hash": "5bd5f8571c8d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/ledger.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.ledger.title",
+   "advancements.createevenmorerecipes.court.ledger.description"
+  ]
+ },
+ "court_key": {
+  "hash": "eb352f05802a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.key.title",
+   "advancements.createevenmorerecipes.court.key.description"
+  ]
  }
 }

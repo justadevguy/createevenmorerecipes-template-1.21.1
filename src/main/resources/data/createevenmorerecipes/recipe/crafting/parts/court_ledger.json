@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:relic_medal"
+    },
+    {
+      "item": "createevenmorerecipes:relic_seal"
+    },
+    {
+      "item": "createevenmorerecipes:relic_standard"
+    },
+    {
+      "item": "createevenmorerecipes:relic_charm"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:court_ledger"
+  }
+}

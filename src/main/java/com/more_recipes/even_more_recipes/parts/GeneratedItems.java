@@ -115,6 +115,12 @@ public final class GeneratedItems {
         add("torn_court_page", new Item.Properties());
         add("magister_writ", new Item.Properties().stacksTo(16));
         add("magister_signet", new Item.Properties().fireResistant());
+        add("relic_medal", new Item.Properties().stacksTo(16));
+        add("relic_seal", new Item.Properties().stacksTo(16));
+        add("relic_standard", new Item.Properties().stacksTo(16));
+        add("relic_charm", new Item.Properties().stacksTo(16));
+        add("court_ledger", new Item.Properties().stacksTo(1));
+        add("court_key", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}

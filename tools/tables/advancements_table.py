@@ -165,4 +165,11 @@ ADVANCEMENTS = [
     ("court/writ", "magister_writ", "court/root", "By Summons", "Put a Magister's Writ together"),
     ("court/magister", "magister_signet", "court/writ", "Court Adjourned", "Defeat the Court Magister",
      {"kill": "createevenmorerecipes:court_magister", "frame": "challenge", "xp": 100}),
+    # Evoker's Court chat 2
+    ("court/relic", "relic_seal", "court/root", "Old War, New Masters", "Find one of the war relics",
+     {"get": ["createevenmorerecipes:relic_medal", "createevenmorerecipes:relic_seal", "createevenmorerecipes:relic_standard", "createevenmorerecipes:relic_charm"]}),
+    ("court/ledger", "court_ledger", "court/relic", "Read Between the Lines", "Piece a Court Ledger together",
+     {"get": ["createevenmorerecipes:court_ledger"], "frame": "goal"}),
+    ("court/key", "court_key", "court/root", "Invitation", "Find a Court Key",
+     {"get": ["createevenmorerecipes:court_key"]}),
 ]
