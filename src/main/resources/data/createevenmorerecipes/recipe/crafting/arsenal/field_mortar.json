@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "SMS",
+    "PDP"
+  ],
+  "key": {
+    "B": {
+      "item": "createevenmorerecipes:war_barrel"
+    },
+    "S": {
+      "item": "createevenmorerecipes:war_sight"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "M": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "D": {
+      "item": "createevenmorerecipes:war_drive"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:field_mortar"
+  }
+}

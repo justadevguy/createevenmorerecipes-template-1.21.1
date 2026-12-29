@@ -102,16 +102,17 @@ def always(item, low=1, high=1):
 INSIGNIA, KEY = M + ":legion_insignia", M + ":war_chest_key"
 SUPPLIES = [("tacz:ammo@9mm", 16, 32, 4), (M + ":field_dressing", 1, 3, 4), (M + ":frag_charge", 1, 3, 3),
             (M + ":rally_flask", 1, 1, 2)]
+SALVAGE = [(M + ":salvaged_gearbox", 1, 2, 3), (M + ":salvaged_gun_tube", 1, 1, 2), (M + ":salvaged_optic", 1, 1, 2)]
 REWARDS = {
     "skirmish": [pool(3, ("emerald", 3, 8, 6), ("experience_bottle", 2, 5, 4), *SUPPLIES), always(INSIGNIA, 2, 3),
-                 always(M + ":skirmish_trophy"), journal_pool(0.5)],
+                 always(M + ":skirmish_trophy"), journal_pool(0.5), pool(1, *SALVAGE, chance=0.6)],
     "siege": [pool(5, ("emerald", 6, 14, 6), ("experience_bottle", 4, 10, 5), ("golden_apple", 1, 2, 3),
                    ("tacz:ammo@308", 16, 32, 4), ("book+enchant", 1, 1, 4), *SUPPLIES), always(INSIGNIA, 3, 5), always(KEY),
-              always(M + ":siege_trophy"), journal_pool(1)],
+              always(M + ":siege_trophy"), journal_pool(1), pool(2, *SALVAGE)],
     "great": [pool(7, ("emerald", 10, 24, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 2, 4, 4),
                    ("book+enchant", 1, 2, 6), (M + ":warforged_plate", 1, 2, 5), ("enchanted_golden_apple", 1, 1, 1),
                    ("totem_of_undying", 1, 1, 1), *SUPPLIES), always(INSIGNIA, 4, 6), always(KEY, 2, 2),
-              always(M + ":great_siege_trophy"), pool(1, (M + ":warlord_sigil", 1, 1, 1), chance=0.35), journal_pool(1)],
+              always(M + ":great_siege_trophy"), pool(3, *SALVAGE), pool(1, (M + ":warlord_sigil", 1, 1, 1), chance=0.35), journal_pool(1)],
 }
 for name, pools in REWARDS.items():
     g.write_json(g.DATA / ("loot_table/ruins/siege/%s.json" % name), {"type": "minecraft:chest", "pools": pools})

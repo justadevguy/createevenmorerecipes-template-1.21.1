@@ -157,6 +157,13 @@ ADVANCEMENTS = [
      {'get': ['tacz:attachment@createevenmorerecipes:legion_marksman_scope', 'tacz:attachment@createevenmorerecipes:warlord_reflex_sight', 'tacz:attachment@createevenmorerecipes:sentinel_laser', 'tacz:attachment@createevenmorerecipes:dreadnought_compensator', 'tacz:attachment@createevenmorerecipes:overseers_stock'], 'frame': 'goal'}),
     ("tacz_mods/rack", "attachment_rack", "tacz_mods/root", "A Place for Everything", "Place an Attachment Rack",
      {"place": "attachment_rack"}),
+    # War Ruins III chat 1
+    ("war_ruins/salvage", "salvaged_gearbox", "war_ruins/root", "Spoils of Iron", "Pull salvage from a war machine",
+     {"get": ["salvaged_gearbox", "salvaged_gun_tube", "salvaged_optic"]}),
+    ("war_ruins/field_gun", "field_cannon", "war_ruins/salvage", "Our Own Guns", "Build a Field Cannon or a Field Mortar",
+     {"get": ["field_cannon", "field_mortar"], "frame": "goal"}),
+    ("war_ruins/war_machine", "walker_companion", "war_ruins/salvage", "Friendly Iron", "Build a Walker Companion", {"frame": "goal"}),
+    ("war_ruins/scout", "scout_drone", "war_ruins/salvage", "Eyes Above", "Build a Scout Drone"),
     # Evoker's Court chat 1
     ("court/root", "torn_court_page", None, "The Evoker's Court", "Take a page from the Court's people",
      {"background": "minecraft:textures/block/dark_oak_planks.png"}),

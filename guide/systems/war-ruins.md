@@ -140,3 +140,22 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
 - Warforged: `warforged_plate` (loot only; listed in `check_progression.OWN_NATURAL_SOURCES`), armor set
   (`armor_sets_table.py`) and `warforged_cleaver` (`Ruins.java`, `gen_ruins.py`).
 - Not tried in a game: finding the new ruins, the trap placement and the look of the layouts.
+
+## War Machines: the player's arsenal (War Ruins III chat 1)
+
+- **Salvage** (`salvaged_gearbox` / `_gun_tube` / `_optic`, loot only): Sentry Turrets, Siege Walkers, the Hoarfrost Engine and
+  siege spoils (`SALVAGE` in `gen_sieges.py`). The War Salvage Bench (`benches_table`; `salvage_bench` is Ironworks') makes
+  `war_barrel`, `war_drive` and `war_sight`. Every war machine also needs a Combustion Mechanism (`gates.json`).
+- **Field Cannon / Mortar** (`arsenal/WarGunBlock(Entity)`): load by hand, fire the way you look, 2 s reload. The cannon flies
+  nearly flat (pitch -20 to 34 degrees); the mortar fires at 60 degrees to 10 / 18 / 26 / 34 / 42 blocks (sneak click),
+  speed found by `lobSpeed`. Shells (`items_table`, `arsenal/WarShell`): blast 16 cannon / 12 mortar, fire 6 and 8 s alight,
+  flash 2 with blind, weak, slow and glow, net slows hard. Burst radius 3 (cannon) / 4 (mortar).
+- **Defences:** `razor_wire` (2 damage twice a second), `land_mine` (20 damage in 3 blocks, gone after), `tank_trap` (24 high
+  collision). Sandbags are the existing decor set.
+- **Owned machines** (`arsenal/OwnedMachine extends TamableAnimal`): `walker_companion` (60 hp, 8 armor, 8 damage, walker model
+  at 0.55) and `scout_drone` (12 hp, glows enemies it sees within 24 blocks every 1.5 s). `MachineItem` unfolds them; sneak click
+  folds, click stays / follows, iron ingot mends a fifth; wrecked, the kit drops and redeploys at a quarter health.
+- **Friendly fire:** shells, mines and wire only touch `Enemy` mobs; the owner cannot hurt their own machines. Nothing breaks blocks.
+- Art, models, recipes and text: `tools/ruins/gen_arsenal.py`.
+- Not tried in a game: aiming by hand, the companion's fighting and pathing, mobs walking into wire and traps, anything on a
+  moving Sable contraption.

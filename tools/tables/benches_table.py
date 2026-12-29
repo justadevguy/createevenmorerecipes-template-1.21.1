@@ -24,4 +24,12 @@ Example:
 By hand: a finished item made of whatever was put in (the Milk Tea Bar), heat or time without strokes, a Ponder scene.
 """
 
-BENCHES = []
+BENCHES = [
+    # War Ruins III chat 1
+    {"id": "war_salvage_bench", "name": "War Salvage Bench", "look": ("minecraft:block/smithing_table_top", "minecraft:block/dark_oak_planks"), "strokes": 6, "map": "COLOR_GREEN",
+     "craft": (["III", "PCP", "P P"], {"I": "#c:ingots/iron", "P": "#minecraft:planks", "C": "minecraft:crafting_table"}),
+     "info": "Rebuilds salvage from war machines into war parts.",
+     "recipes": [("war_barrel", ["salvaged_gun_tube", "#createevenmorerecipes:gated/plates/steel", "#createevenmorerecipes:gated/plates/steel"], ["war_barrel"]),
+                 ("war_drive", ["salvaged_gearbox", "salvaged_gearbox", "#c:ingots/iron"], ["war_drive"]),
+                 ("war_sight", ["salvaged_optic", "minecraft:redstone", "minecraft:glass_pane"], ["war_sight"])]},
+]

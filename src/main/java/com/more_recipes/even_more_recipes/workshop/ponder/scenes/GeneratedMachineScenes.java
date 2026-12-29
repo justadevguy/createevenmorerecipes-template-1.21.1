@@ -361,6 +361,13 @@ public final class GeneratedMachineScenes {
         "tempered_omen_focus",
         "omen_essence",
         "attachment_rack",
+        "field_cannon",
+        "field_mortar",
+        "blast_shell",
+        "razor_wire",
+        "land_mine",
+        "tank_trap",
+        "sandbags",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -692,6 +699,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("attachment_rack_keeping", GeneratedMachineScenes::attachmentRackKeeping, tag);
         helper.forComponents(id("attachment_rack"))
             .addStoryBoard("attachment_rack_fitting", GeneratedMachineScenes::attachmentRackFitting, tag);
+        helper.forComponents(id("field_cannon"), id("field_mortar"), id("blast_shell"))
+            .addStoryBoard("war_guns", GeneratedMachineScenes::warGuns, tag);
+        helper.forComponents(id("razor_wire"), id("land_mine"), id("tank_trap"), id("sandbags"))
+            .addStoryBoard("war_defences", GeneratedMachineScenes::warDefences, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -8620,6 +8631,85 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("The gun must take that attachment, and its slot must be empty.");
         scene.idle(79);
+        scene.markAsFinished();
+    }
+
+    public static void warGuns(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_guns", "Firing the field guns");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(1, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:blast_shell", 1));
+        scene.idle(50);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Load a shell by hand, then right-click again to fire the way you look.");
+        scene.idle(86);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(73)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("The mortar lobs over walls. Sneak and right-click to set its range.");
+        scene.idle(83);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Shells only hurt hostile mobs and break no blocks.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void warDefences(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_defences", "Field defences");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 2)))
+            .text("Mobs cannot climb a Tank Trap. Use them to steer attackers.");
+        scene.idle(77);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Razor Wire slows and cuts hostile mobs.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Land Mine bursts under the first hostile mob.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("Sandbags make quick cover.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 
