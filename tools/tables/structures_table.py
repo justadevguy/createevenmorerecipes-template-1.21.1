@@ -1865,3 +1865,229 @@ TRIAL_ROOMS = [
     # in place of vanilla's atrium, which weighs 1 among the corridor pieces
     {"id": "copper_atrium", "size": (25, 18, 25), "weight": 1, "pool": "corridor", "build": atrium},
 ]
+
+from rooms import THEMES  # noqa: E402
+
+# ---- the Evoker's Court (chat 2): digs and rites ------------------------------------------------------------------------
+# Kept at the end of the file, added to the tables above, so that other updates' entries do not collide with these.
+
+_RELICS = ["createevenmorerecipes:relic_" + n for n in ("medal", "seal", "standard", "charm")]
+_COURT_KEY, _COURT_SHARD = "createevenmorerecipes:court_key", "createevenmorerecipes:court_shard"
+_ALTAR, _RUNE = "createevenmorerecipes:rite_altar", "createevenmorerecipes:hex_rune"
+# old war relics turn up in the war's own ruins and in the trial chamber rooms
+for _name in ("camp", "trench", "foundry", "proving", "citadel", "battle",
+              "trial_works", "trial_cistern", "trial_hall", "trial_archive", "trial_forge", "trial_treasury"):
+    CHESTS[_name] = (CHESTS[_name][0], CHESTS[_name][1] + [(r, 1, 1, 1) for r in _RELICS]) + CHESTS[_name][2:]
+
+CHESTS.update({
+    "court_camp": (5, [("bread", 2, 4, 5), ("arrow", 6, 16, 5), ("emerald", 2, 5, 4), ("paper", 2, 6, 3), ("candle", 1, 3, 2),
+                       ("experience_bottle", 1, 3, 2), (_COURT_SHARD, 1, 2, 4), (_COURT_KEY, 1, 1, 2)] + [(r, 1, 1, 2) for r in _RELICS]),
+    "court_dig": (6, [("bone", 2, 6, 5), ("gunpowder", 2, 6, 4), ("cooked_beef", 2, 4, 4), ("emerald", 2, 6, 4),
+                      ("experience_bottle", 2, 5, 3), ("golden_carrot", 2, 4, 3), ("spyglass", 1, 1, 1), (_COURT_SHARD, 1, 3, 4),
+                      (_COURT_KEY, 1, 1, 2)] + [(r, 1, 1, 3) for r in _RELICS]),
+    "trial_court": (5, [("bread", 2, 4, 4), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("book+enchant", 1, 1, 2), ("candle", 1, 3, 2),
+                        (_COURT_SHARD, 1, 2, 4), (_COURT_KEY, 1, 1, 3)] + [(r, 1, 1, 2) for r in _RELICS]),
+})
+VAULTS.update({
+    "court": (5, [("emerald", 6, 14, 6), ("experience_bottle", 4, 10, 5), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 6),
+                  ("ender_pearl", 2, 4, 3), (_COURT_SHARD, 2, 4, 4)] + [(r, 1, 1, 2) for r in _RELICS], _COURT_KEY),
+    "trial_court": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
+                        ("diamond", 1, 2, 2), (_COURT_SHARD, 2, 4, 4)] + [(r, 1, 1, 2) for r in _RELICS]),
+})
+REWARDS["court"] = {"normal": (_SUPPLIES + [(_COURT_SHARD, 1, 1, 3)], 0.4), "ominous": (_OMINOUS + [(_COURT_SHARD, 1, 2, 3)], 1.0)}
+LOADOUTS.update({
+    "court_camp": {"normal": [("pillager", 3), ("hex_acolyte", 2), ("relic_delver", 2), ("court_guard", 1)],
+                   "ominous": [("hex_acolyte", 2), ("relic_delver", 2), ("court_guard", 2), ("lantern_keeper", 1)],
+                   "total": 6, "at_once": 2, "reward": "court"},
+    "court_dig": {"normal": [("dug_up_soldier", 3), ("relic_delver", 2), ("bone_binder", 1), ("vindicator", 1)],
+                  "ominous": [("dug_up_soldier", 3), ("bone_binder", 2), ("relic_delver", 2), ("relic_beast", 1)],
+                  "total": 7, "at_once": 3, "reward": "court"},
+    "trial_court": {"normal": [("hex_acolyte", 2), ("dug_up_soldier", 3), ("court_guard", 1), ("vex", 1)],
+                    "ominous": [("hex_acolyte", 2), ("bone_binder", 1), ("mirror_illusionist", 1), ("court_guard", 2)],
+                    "total": 6, "at_once": 2, "reward": "trial"},
+})
+ARENAS["summoning_circle"] = {
+    "block": "gauntlet_lever", "per_player": True, "key": _COURT_KEY,
+    "waves": [
+        [("dug_up_soldier", 4)],
+        [("hex_acolyte", 2), ("court_guard", 1), ("dug_up_soldier", 2)],
+        [("bone_binder", 1), ("relic_delver", 2), ("lantern_keeper", 1)],
+        [("mirror_illusionist", 1), ("relic_beast", 1), ("court_guard", 2)],
+    ],
+    "reward": (6, [("emerald", 6, 14, 6), ("experience_bottle", 6, 12, 5), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
+                   ("diamond", 1, 2, 2), (_COURT_SHARD, 3, 6, 5)] + [(r, 1, 1, 2) for r in _RELICS], "createevenmorerecipes:magister_signet")}
+
+
+def _bar_run(b, a, z, y1, y2, along):
+    """A run of iron bars, joined along its axis."""
+    state = "[east=true,west=true]" if along == "x" else "[north=true,south=true]"
+    for y in range(y1, y2 + 1):
+        b.put(a, y, z, "iron_bars" + state)
+
+
+def court_dig_camp(b):
+    W, H, D = b.size
+    _ground(b, "coarse_dirt|gravel|coarse_dirt|dirt_path")
+    # the broken war works the camp sits beside
+    wreck = "createevenmorerecipes:rusted_plating|createevenmorerecipes:scorched_brick|cobblestone"
+    b.walls((2, 1, 3), (11, 5, 12), wreck)
+    b.decay((2, 1, 3), (11, 5, 12), 0.6)
+    for x, z in ((3, 14), (13, 4), (12, 9), (4, 2)):
+        b.put(x, 1, z, "createevenmorerecipes:rusted_plating|createevenmorerecipes:sandbags")
+    # the dig trench, braced, with what has come up so far
+    b.fill((13, 0, 14), (25, 0, 22), "coarse_dirt|packed_mud")
+    for x in range(13, 26, 4):
+        for z in (14, 22):
+            b.column(x, z, 1, 3, "spruce_fence")
+    b.fill((14, 1, 15), (16, 1, 16), "bone_block[axis=x]|packed_mud|gravel")
+    b.fill((22, 1, 20), (24, 1, 21), "createevenmorerecipes:rusted_plating|gravel|bone_block[axis=z]")
+    for x, z in ((18, 17), (20, 19), (15, 20)):
+        b.put(x, 1, z, "skeleton_skull[rotation=6]")
+    # tents, a fire and the rite
+    b.tent(17, 3, 5, 6, cloth="purple_wool", y=-1)
+    b.tent(23, 8, 5, 6, cloth="black_wool", y=-1)
+    b.put(14, 1, 8, "soul_campfire[lit=true]")
+    b.trigger(19, 1, 18, "rite_altar")
+    for x, z in ((17, 16), (21, 16), (17, 20), (21, 20)):
+        b.put(x, 1, z, "purple_candle[candles=3,lit=true]")
+    b.chest(19, 1, 5, "south", "court_camp")
+    b.chest(25, 1, 10, "west", "court_camp")
+    b.barrel(4, 1, 5, "ammo_cache")
+    b.vault(6, 1, 8, "south", "court")
+    b.spawner(16, 1, 11, "court_camp")
+    b.spawner(19, 1, 25, "court_camp")
+
+
+def relic_excavation(b):
+    W, H, D = b.size
+    # a mud room with nothing under it that can fall: gravel only lies on top of the floor
+    r = b.room(0, 0, 33, 33, h=12, theme=dict(THEMES["mud"], floor="packed_mud|packed_mud|coarse_dirt",
+                                              surface="packed_mud|coarse_dirt|gravel"))
+    y = r.feet
+    # the buried battlefield: wrecks and bones still half in the floor
+    for x, z in ((5, 6), (25, 7), (8, 24), (24, 25), (14, 5), (6, 15)):
+        b.fill((x, y, z), (x + 2, y, z + 1), "createevenmorerecipes:rusted_plating|bone_block[axis=x]|gravel|air")
+        b.put(x + 1, y + 1, z, "createevenmorerecipes:rusted_plating_wall[up=true]|air")
+    for x, z in ((3, 11), (29, 13), (12, 28), (21, 4), (27, 29), (4, 28)):
+        b.put(x, y, z, "skeleton_skull[rotation=3]|bone_block[axis=y]")
+    # the diggers' scaffold along the far wall, up a ladder
+    b.fill((2, y + 3, 28), (30, y + 3, 30), "spruce_planks")
+    for x in range(2, 31, 7):
+        b.column(x, 28, y, y + 2, "stripped_spruce_log[axis=y]")
+    b.ladder(15, 27, y, y + 3, "north")
+    for x in (8, 24):
+        for z in (8, 20):
+            b.column(x, z, y, y + 8, "stripped_spruce_log[axis=y]")
+            b.put(x, y + 9, z, "soul_lantern[hanging=false]")
+    r.lights()
+    # the rite in the middle of it all
+    b.trigger(16, y, 16, "rite_altar")
+    for x, z in ((13, 16), (19, 16), (16, 13), (16, 19)):
+        b.put(x, y, z, "purple_candle[candles=4,lit=true]")
+    for x, z in ((2, 2), (30, 2)):
+        b.trigger(x, y, z, "bone_pile")
+    b.trigger(29, y, 22, "magisters_lectern")
+    b.chest(2, y, 20, "east", "court_dig")
+    b.chest(30, y, 17, "west", "court_dig")
+    b.chest(3, y + 4, 29, "north", "court_dig")
+    b.barrel(29, y + 4, 29, "ammo_cache")
+    b.vault(16, y + 4, 30, "north", "court")
+    b.spawner(9, y, 12, "court_dig")
+    b.spawner(23, y, 12, "court_dig")
+    b.spawner(16, y, 24, "court_dig")
+
+
+def summoning_circle(b):
+    r = b.room(0, 0, 25, 25, h=10, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x in (4, 20):
+        for z in (4, 20):
+            b.column(x, z, y, 8, "waxed_oxidized_copper|polished_blackstone_bricks")
+    # the circle, chalked in the floor
+    for x in range(1, 24):
+        for z in range(1, 24):
+            d = ((x - 12) ** 2 + (z - 12) ** 2) ** 0.5
+            if 9.5 <= d < 10.5:
+                b.put(x, r.y + 1, z, "crying_obsidian")
+            elif 4.5 <= d < 5.5:
+                b.put(x, r.y + 1, z, "polished_blackstone")
+    for x, z in ((12, 3), (3, 12), (21, 12)):
+        b.put(x, y, z, "purple_candle[candles=4,lit=true]")
+    b.trigger(4, y, 12, "rite_altar")
+    b.trigger(20, y, 12, "rite_altar")
+    r.lights()
+    b.drum(12, y, 12, "summoning_circle")
+
+
+def hex_library(b):
+    r = b.room(0, 0, 21, 17, h=8, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x in (2, 6):
+        for z in (4, 8, 12):
+            b.column(x, z, y, y + 2, "bookshelf|bookshelf|chiseled_bookshelf|cobweb")
+    # four runes; the candles beside each one give the order
+    for x, z, n in ((4, 3, 3), (4, 7, 1), (4, 11, 4), (4, 14, 2)):
+        b.trigger(x, y, z, "hex_rune", order=n)
+        b.put(x - 1, y, z, "purple_candle[candles=%d,lit=true]" % n)
+    # the vault behind a screen of dark oak on the east side
+    for yy in range(y, r.y + r.h - 1):
+        for z in range(1, 16):
+            b.put(14, yy, z, "dark_oak_fence[north=true,south=true]")
+    r.lights()
+    b.vault(19, y, 8, "west", "trial_court")
+    b.chest(19, y, 3, "west", "trial_court")
+    b.put(17, y, 13, "lectern[facing=west]")
+    b.spawner(10, y, 8, "trial_court")
+
+
+def vex_cages(b):
+    r = b.room(0, 0, 11, 17, h=8, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x in (3, 7):
+        for z in range(3, 14):
+            _bar_run(b, x, z, y, y + 3, "z")
+    for x, z in ((2, 5), (8, 8), (2, 11)):
+        b.put(x, y, z, "soul_lantern[hanging=false]")
+    b.put(1, y, 8, "cobweb")
+    b.put(9, y, 4, "skeleton_skull[rotation=12]")
+    b.trigger(5, y, 8, "vex_latch")
+    r.lights()
+    b.chest(9, y, 15, "north", "trial_court")
+
+
+def ossuary_passage(b):
+    r = b.room(0, 0, 11, 17, h=7, theme="trial")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for z in range(2, 15, 3):
+        for x in (1, 9):
+            b.column(x, z, y, y + 2, "bone_block[axis=y]")
+            b.put(x, y + 1, z + 1, "skeleton_skull[rotation=%d]" % (12 if x == 1 else 4))
+            b.put(x, y, z + 1, "bone_block[axis=z]")
+    for x, z in ((5, 4), (4, 9), (6, 13)):
+        b.trigger(x, y, z, "bone_pile")
+    r.lights()
+    b.chest(1, y, 15, "north", "trial_court")
+
+
+STRUCTURES += [
+    {"id": "court_dig_camp", "name": "Court Dig Camp", "about": "Find the Court digging beside the old war works", "icon": "soul_campfire",
+     "where": "surface", "depth": 1, "size": (29, 14, 29), "spacing": 44, "separation": 18, "salt": 519377204,
+     "biomes": _SURFACE + ["#minecraft:is_badlands"], "build": court_dig_camp, "group": "court", "own_map": True, "tree": "court"},
+    {"id": "relic_excavation", "name": "Relic Excavation", "about": "Find the dig into a buried battlefield", "icon": "bone",
+     "where": "underground", "heights": (-24, 20), "size": (33, 13, 33), "spacing": 48, "separation": 20, "salt": 702114865,
+     "biomes": ["#minecraft:is_overworld"], "build": relic_excavation, "group": "court", "own_map": True, "tree": "court"},
+]
+TRIAL_ROOMS += [
+    {"id": "summoning_circle", "size": (25, 10, 25), "weight": 50, "build": summoning_circle},
+    {"id": "hex_library", "size": (21, 8, 17), "weight": 30, "build": hex_library},
+    {"id": "vex_cages", "size": (11, 8, 17), "weight": 5, "build": vex_cages},
+    {"id": "ossuary_passage", "size": (11, 7, 17), "weight": 5, "build": ossuary_passage},
+]

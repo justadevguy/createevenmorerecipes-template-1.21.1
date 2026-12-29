@@ -14,6 +14,7 @@ Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in second
     ("self_effect", effect id, seconds, level)  ("heal", hp)  ("feed", food points)
   AT THE SPOT
     ("sound", sound id)  ("sound", id, volume, pitch)   ("particles", particle id, count)   (a particle without data)
+    ("allies", "#entity type tag", effect id, seconds, level, reach)   the effect to every such mob that near
     ("summon", entity id, count)   ("explode", power: hurts, breaks nothing)   ("cloud", effect id, radius, seconds)
     ("blocks", "from id" | "#block tag", "to id", reach)    swaps them and the ones touching them; "minecraft:air" breaks
     ("drop", item id, count)  ("drop", item id, count, chance)   ("loot", loot table id)
@@ -24,8 +25,8 @@ import json
 # name -> the types of its values; "?" starts the optional ones. s text, n number, i whole number, a action list
 SIGS = {"damage": "n?s", "effect": "sii", "cure": "s", "fire": "i", "chill": "i", "douse": "", "knock": "sn", "bonus": "sn",
         "say": "s", "advancement": "s", "self_effect": "sii", "heal": "n", "feed": "i", "sound": "s?nn", "particles": "si",
-        "summon": "si", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
-NEEDS_ID = {"effect", "cure", "self_effect", "sound", "particles", "summon", "cloud", "blocks", "drop", "loot"}
+        "summon": "si", "allies": "ssiii", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
+NEEDS_ID = {"allies", "effect", "cure", "self_effect", "sound", "particles", "summon", "cloud", "blocks", "drop", "loot"}
 _TYPES = {"s": str, "n": (int, float), "i": int, "a": list}
 
 

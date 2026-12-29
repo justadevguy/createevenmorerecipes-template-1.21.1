@@ -88,6 +88,26 @@
           "type": "minecraft:item",
           "name": "createevenmorerecipes:copper_tonic",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:relic_medal",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:relic_seal",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:relic_standard",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:relic_charm",
+          "weight": 1
         }
       ]
     }

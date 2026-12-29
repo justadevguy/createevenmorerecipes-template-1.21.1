@@ -268,8 +268,9 @@ def ruin(owned, e):
         "placement": {"type": "minecraft:random_spread", "spacing": e["spacing"], "separation": e["separation"],
                       "salt": e["salt"], "exclusion_zone": {"other_set": "minecraft:trial_chambers", "chunk_count": 6}}})
     write(owned, g.DATA / ("tags/worldgen/biome/has_structure/%s.json" % uid), {"values": e["biomes"]})
-    root = ADVANCEMENT_ROOT[0]
-    add_advancement(owned, "war_ruins/" + uid, "minecraft:" + e["icon"], root, e["name"], e["about"],
+    tree = e.get("tree", "war_ruins")
+    root = tree + "/root"
+    add_advancement(owned, tree + "/" + uid, "minecraft:" + e["icon"], root, e["name"], e["about"],
                     {"found": location_criterion(ref)}, [["found"]], frame="goal")
 
 
@@ -292,6 +293,9 @@ def shared(owned):
     # the War Dossier (Ruins.readDossier) draws the one map to the finale
     write(owned, g.DATA / "tags/worldgen/structure/warlord_stronghold.json", {"values": ["%s:warlord_stronghold" % M]})
     write(owned, loot / "stronghold_map.json", map_table("%s:warlord_stronghold" % M, "stronghold_map", 100))
+    # the Court Ledger draws the way to where the Court is digging
+    write(owned, g.DATA / "tags/worldgen/structure/court_seat.json", {"values": ["%s:relic_excavation" % M]})
+    write(owned, loot / "court_map.json", map_table("%s:court_seat" % M, "court_map", 100))
     for table, chance in MAP_FINDS:
         name = "ruin_map/" + table.rsplit("/", 1)[-1]
         write(owned, g.DATA / ("loot_modifiers/%s.json" % name), {"type": "neoforge:add_table", "conditions": [
@@ -345,7 +349,8 @@ def shared(owned):
     add_advancement(owned, "war_ruins/gauntlet_champion", "%s:gauntlet_lever" % M, root, "Pull and Pray",
                     "Clear a Gauntlet Arena in a trial chamber", {"won": {"trigger": "minecraft:impossible"}}, [["won"]],
                     frame="challenge")
-    owned.lang({"%s.ruins.field_map" % M: "Field Map", "%s.ruins.stronghold_map" % M: "Stronghold Map",
+    owned.lang({"%s.ruins.court_map" % M: "Excavation Map", "%s.ruins.no_court" % M: "The ledger only makes sense in the Overworld",
+                "%s.ruins.field_map" % M: "Field Map", "%s.ruins.stronghold_map" % M: "Stronghold Map",
                 "%s.ruins.no_stronghold" % M: "The dossier only makes sense in the Overworld",
                 "%s.ruins.chamber_chart" % M: "Chamber Chart",
                 "%s.ruins.frost_chart" % M: "Chart to the Frozen Vaults",

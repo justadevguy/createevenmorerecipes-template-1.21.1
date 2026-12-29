@@ -1,6 +1,6 @@
 {
  "magisters_lectern": {
-  "hash": "d28212d9e7b5",
+  "hash": "2bdf6752026d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/magisters_lectern.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/magisters_lectern.json",
@@ -22,7 +22,7 @@
   ]
  },
  "legion_mine": {
-  "hash": "d2329f6c6552",
+  "hash": "2d346a874008",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/legion_mine.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/legion_mine.json",
@@ -39,6 +39,89 @@
    "block.createevenmorerecipes.legion_mine",
    "block.createevenmorerecipes.legion_mine.tooltip.summary",
    "createevenmorerecipes.info.item.legion_mine"
+  ]
+ },
+ "rite_altar": {
+  "hash": "67ad91b9f853",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/rite_altar.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rite_altar.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rite_altar.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rite_altar.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rite_altar"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rite_altar",
+   "block.createevenmorerecipes.rite_altar.tooltip.summary",
+   "createevenmorerecipes.info.item.rite_altar"
+  ]
+ },
+ "hex_rune": {
+  "hash": "bdd2cf254dbb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hex_rune.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hex_rune.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hex_rune.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hex_rune"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hex_rune",
+   "createevenmorerecipes.trigger.hex_rune.say0",
+   "createevenmorerecipes.trigger.hex_rune.say1",
+   "block.createevenmorerecipes.hex_rune.tooltip.summary",
+   "createevenmorerecipes.info.item.hex_rune"
+  ]
+ },
+ "vex_latch": {
+  "hash": "bf85b8727223",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/vex_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/vex_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/vex_latch.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/vex_latch.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:vex_latch"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.vex_latch",
+   "block.createevenmorerecipes.vex_latch.tooltip.summary",
+   "createevenmorerecipes.info.item.vex_latch"
+  ]
+ },
+ "bone_pile": {
+  "hash": "906ed6289785",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/bone_pile.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/bone_pile.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/bone_pile.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bone_pile.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:bone_pile"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.bone_pile",
+   "block.createevenmorerecipes.bone_pile.tooltip.summary",
+   "createevenmorerecipes.info.item.bone_pile"
   ]
  }
 }

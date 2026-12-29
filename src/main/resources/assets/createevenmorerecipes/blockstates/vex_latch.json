@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/vex_latch"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/vex_latch"
+    }
+  }
+}
