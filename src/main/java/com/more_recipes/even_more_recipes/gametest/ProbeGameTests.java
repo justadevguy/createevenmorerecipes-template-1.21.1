@@ -31,6 +31,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -102,6 +104,9 @@ public class ProbeGameTests {
         }
     }
 
+    /** The command being watched, run once a tick; null between commands. */
+    private static Runnable running;
+
     @GameTest(template = "smoke", batch = "zz_probe", timeoutTicks = 24000)
     public static void probe(GameTestHelper helper) {
         String asked = System.getProperty("emr.probe");
@@ -109,41 +114,38 @@ public class ProbeGameTests {
             helper.succeed();
             return;
         }
-        next(helper, new ArrayDeque<>(List.of(asked.split(";"))));
+        Deque<String> commands = new ArrayDeque<>(List.of(asked.split(";")));
+        running = null;
+        // one hook for every tick: adding delayed steps from inside a delayed step loses them
+        helper.onEachTick(() -> {
+            if (running != null)
+                running.run();
+            else if (!commands.isEmpty())
+                next(helper, commands.poll());
+            else
+                helper.succeed();
+        });
     }
 
     private static void say(String text) {
         CreateEvenMoreRecipes.LOGGER.info("[probe] {}", text);
     }
 
-    private static void next(GameTestHelper helper, Deque<String> commands) {
-        String command = commands.poll();
-        if (command == null) {
-            helper.succeed();
-            return;
-        }
+    private static void next(GameTestHelper helper, String command) {
         String[] words = command.trim().split("\\s+");
         say("== " + command.trim());
         try {
             switch (words[0]) {
-                case "trigger" -> trigger(helper, commands, words);
-                case "mob" -> mob(helper, commands, words);
-                case "rooms" -> {
-                    rooms(helper, words);
-                    next(helper, commands);
-                }
-                case "guns" -> {
-                    guns(helper, words[1]);
-                    next(helper, commands);
-                }
-                default -> {
-                    say("unknown command " + words[0]);
-                    next(helper, commands);
-                }
+                case "trigger" -> trigger(helper, words);
+                case "mob" -> mob(helper, words);
+                case "hit" -> hit(helper, words);
+                case "rooms" -> rooms(helper, words);
+                case "guns" -> guns(words[1]);
+                default -> say("unknown command " + words[0]);
             }
         } catch (RuntimeException e) {
             CreateEvenMoreRecipes.LOGGER.error("[probe] " + command + " failed", e);
-            next(helper, commands);
+            running = null;
         }
     }
 
@@ -175,26 +177,24 @@ public class ProbeGameTests {
     }
 
     /** Runs {@code step} every tick until {@code ticks} are over, then {@code done}. */
-    private static void watch(GameTestHelper helper, int ticks, java.util.function.IntConsumer step, Runnable done) {
+    private static void watch(int ticks, java.util.function.IntConsumer step, Runnable done) {
         int[] at = {0};
-        Runnable[] tick = new Runnable[1];
-        tick[0] = () -> {
+        running = () -> {
             try {
                 step.accept(at[0]);
             } catch (RuntimeException e) {
                 CreateEvenMoreRecipes.LOGGER.error("[probe] failed", e);
                 at[0] = ticks;
             }
-            if (++at[0] > ticks)
+            if (++at[0] > ticks) {
+                running = null;
                 done.run();
-            else
-                helper.runAfterDelay(1, tick[0]);
+            }
         };
-        tick[0].run();
     }
 
     /** trigger <block id> [seconds] [distance]: places it, stands a player by it and sets it off. */
-    private static void trigger(GameTestHelper helper, Deque<String> commands, String[] words) {
+    private static void trigger(GameTestHelper helper, String[] words) {
         ServerLevel level = helper.getLevel();
         BlockPos centre = arena(helper);
         int ticks = (int) (Double.parseDouble(words.length > 2 ? words[2] : "5") * 20);
@@ -202,27 +202,23 @@ public class ProbeGameTests {
         BlockState state = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(words[1])).defaultBlockState();
         if (state.isAir()) {
             say("no block " + words[1]);
-            next(helper, commands);
             return;
         }
         level.setBlockAndUpdate(centre, state);
         Dummy player = player(level, centre.offset(distance, 0, 0));
         level.getBlockState(centre).getBlock().setPlacedBy(level, centre, state, player, player.getMainHandItem());
-        watch(helper, ticks, tick -> {
+        watch(ticks, tick -> {
             player.ready();
             if (tick == 5 && level.getBlockEntity(centre) instanceof TriggerBlockEntity be)
                 be.activate(player);
             if (tick % 20 == 0 || tick == ticks)
                 say("t=" + tick / 20 + "s block " + level.getBlockState(centre) + "; " + player.report() + "; near "
                     + around(level, centre, player));
-        }, () -> {
-            player.discard();
-            next(helper, commands);
-        });
+        }, player::discard);
     }
 
     /** mob <entity id> [seconds] [health share] [distance]: the mob goes for a player; what it does to them each second. */
-    private static void mob(GameTestHelper helper, Deque<String> commands, String[] words) {
+    private static void mob(GameTestHelper helper, String[] words) {
         ServerLevel level = helper.getLevel();
         BlockPos centre = arena(helper);
         int ticks = (int) (Double.parseDouble(words.length > 2 ? words[2] : "20") * 20);
@@ -231,12 +227,11 @@ public class ProbeGameTests {
         EntityType<?> type = EntityType.byString(words[1]).orElse(null);
         if (type == null || !(type.spawn(level, centre, MobSpawnType.TRIGGERED) instanceof Mob mob)) {
             say("no mob " + words[1]);
-            next(helper, commands);
             return;
         }
         mob.setHealth(mob.getMaxHealth() * share);
         Dummy player = player(level, centre.offset(distance, 0, 0));
-        watch(helper, ticks, tick -> {
+        watch(ticks, tick -> {
             player.ready();
             if (tick % 10 == 0)
                 mob.setTarget(player);
@@ -247,7 +242,38 @@ public class ProbeGameTests {
             player.discard();
             level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(centre).inflate(HALF),
                 e -> !(e instanceof ServerPlayer)).forEach(Entity::discard);
-            next(helper, commands);
+        });
+    }
+
+    /** hit <item id> [entity id]: the player strikes a mob with it until it dies; what each blow did to both. */
+    private static void hit(GameTestHelper helper, String[] words) {
+        ServerLevel level = helper.getLevel();
+        BlockPos centre = arena(helper);
+        String id = words.length > 2 ? words[2] : "minecraft:husk";
+        EntityType<?> type = EntityType.byString(id).orElse(null);
+        var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(words[1]));
+        if (type == null || item == Items.AIR || !(type.spawn(level, centre, MobSpawnType.TRIGGERED) instanceof Mob mob)) {
+            say("no item " + words[1] + " or mob " + id);
+            return;
+        }
+        mob.setNoAi(true);
+        Dummy player = player(level, centre.offset(2, 0, 0));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(item));
+        player.setHealth(player.getMaxHealth() / 2);
+        watch(200, tick -> {
+            if (tick % 20 != 0 || !mob.isAlive())
+                return;
+            float before = player.getHealth();
+            mob.invulnerableTime = 0;
+            mob.hurt(level.damageSources().playerAttack(player), 6);
+            say("blow " + (tick / 20 + 1) + ": mob hp " + mob.getHealth() + ", frozen " + mob.getTicksFrozen()
+                + (mob.isOnFire() ? ", burning" : "") + ", effects " + mob.getActiveEffects().stream()
+                .map(e -> e.getEffect().getRegisteredName()).toList() + "; player " + before + " -> " + player.getHealth()
+                + (player.heard.isEmpty() ? "" : ", told " + player.heard));
+            player.heard.clear();
+        }, () -> {
+            player.discard();
+            mob.discard();
         });
     }
 
@@ -276,7 +302,7 @@ public class ProbeGameTests {
     }
 
     /** guns <attachment id>: which TaCZ guns accept it. */
-    private static void guns(GameTestHelper helper, String id) {
+    private static void guns(String id) {
         var attachment = AttachmentItemBuilder.create().setId(ResourceLocation.parse(id)).build();
         if (TimelessAPI.getCommonAttachmentIndex(ResourceLocation.parse(id)).isEmpty()) {
             say("no attachment " + id);

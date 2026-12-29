@@ -313,17 +313,21 @@ def write_enemy(owned, e):
 
 def main():
     owned = Owned(HERE / "generated_enemies.json", __file__)
+    rows = []
     for e in ENEMIES:
         write_enemy(owned, e)
-    lang = {}
-    lines = ",\n".join(java_line(e, lang) for e in ENEMIES)
+        lang = {}
+        rows.append(java_line(e, lang))
+        if lang:
+            owned.lang(lang)
+    lines = ",\n".join(rows)
     uses = "".join("import com.more_recipes.even_more_recipes.acts.Act;\n" for _ in [0] if "Act.a(" in lines)
     JAVA.write_text("package com.more_recipes.even_more_recipes.mobkit;\n\n" + uses + "import java.util.List;\n"
                     "import net.minecraft.world.BossEvent;\n\n"
                     "/** Written by tools/tables/gen_enemies.py from enemies_table.py; do not edit. */\n"
                     "public final class GeneratedMobs {\n    public static final List<MobSpec> MOBS = List.of(%s);\n\n"
                     "    private GeneratedMobs() {\n    }\n}\n" % ("\n" + lines if ENEMIES else ""), encoding="utf-8")
-    g.lang({"entity.%s.mob_lob" % M: "Thrown Charge", **lang})
+    g.lang({"entity.%s.mob_lob" % M: "Thrown Charge"})
     gone = owned.finish()
     print("%d enemies, %d removed" % (len(ENEMIES), gone))
 

@@ -8,6 +8,7 @@ Usage (repo root):  python3 tools/probe.py "COMMAND" ["COMMAND" ...]      (~1-2 
                                                   state, what the player lost and was told, and what is around
   mob <entity id> [seconds 20] [health 1.0] [distance 6]
                                                   the mob goes for the player: what it did each second (health 0.3 tests phases)
+  hit <item id> [mob id]                          the player strikes a mob with it: "hit" and "kill" item hooks
   rooms [chambers 100] [text]                     in how many of so many trial chambers each of our rooms appears
   guns <attachment id>                            which TaCZ guns accept the attachment
 
@@ -24,7 +25,7 @@ M = "createevenmorerecipes"
 
 def full(command):
     words = command.split()
-    if len(words) > 1 and words[0] in ("trigger", "mob", "guns") and ":" not in words[1]:
+    if len(words) > 1 and words[0] in ("trigger", "mob", "guns", "hit") and ":" not in words[1]:
         words[1] = "%s:%s" % (M, words[1])
     return " ".join(words)
 

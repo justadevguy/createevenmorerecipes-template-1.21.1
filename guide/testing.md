@@ -168,6 +168,7 @@ Static scripts and `check_boot.py` run headless and cannot execute client render
 - After closing the client, run `python3 tools/check_log.py` (and `check_log.py --sable` after `-Pwith_sable=true`) to verify zero `Missing textures`, `Unable to resolve`, or `InvalidInjection` errors.
 
 ## Temporary game tests
+First see whether `python3 tools/probe.py` already does it (a block set off, a mob attacking, an item striking, room odds, which guns take an attachment).
 
 For logic that needs a real server world, write a temporary game test and delete it
 before committing:
