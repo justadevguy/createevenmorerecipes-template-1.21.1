@@ -67,6 +67,12 @@ ARMOR_SETS = [
      "tough": 1.0, "enchant": 12, "repair": "everfrost_shard", "craft": {"P": "minecraft:leather", "C": "everfrost_shard"},
      "resists": [("#minecraft:is_freezing", 0.6)], "does": ["warm"],
      "info": "Lined with Everfrost, which holds the cold outside: a full set cannot freeze, and its boots grip ice."},
+    # Evoker's Court chat 4
+    {"id": "court", "name": "Court Robe", "points": (2, 6, 5, 2), "durability": 28, "look": ("160C24", "3A1C58", "6E3C9C", "C8A0F0"),
+     "tough": 1.0, "enchant": 20, "repair": "court_shard", "craft": {"P": "court_shard", "C": "fire_mechanism"},
+     "resists": [("#minecraft:witch_resistant_to", 0.6)],
+     "info": "The Court's own robes, stitched with wards: magic and fangs do far less."},
+
     # War Ruins III chat 3
     {"id": "exosuit", "points": (3, 8, 6, 3), "durability": 40, "look": ("1C222A", "46505C", "8090A0", "F0A828"), "tough": 3.0,
      "knockback": 0.1, "repair": "war_drive", "craft": {"P": "#createevenmorerecipes:gated/plates/steel", "C": "combustion_mechanism"},

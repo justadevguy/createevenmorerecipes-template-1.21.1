@@ -2520,6 +2520,366 @@
           }
         ]
       }
+    },
+    "hexbreaker_9mm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_9mm\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_45acp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_45acp\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_46x30": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_46x30\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_57x28": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_57x28\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_357mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_357mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_50ae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_50ae\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_500mag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_500mag\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_22wmr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_22wmr\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_762x25": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_762x25\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_545x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_545x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_556x45": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_556x45\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_58x42": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_58x42\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_300blk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_300blk\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_762x39": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_762x39\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_68x51fury": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_68x51fury\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_308": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_308\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_30_06": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_30_06\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_762x54": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_762x54\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_792x57": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_792x57\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_45_70": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_45_70\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_338": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_338\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_50bmg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_50bmg\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_12g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_12g\"}"
+            }
+          }
+        ]
+      }
+    },
+    "hexbreaker_rivet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:ammo"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{AmmoId:\"createevenmorerecipes:hexbreaker_rivet\"}"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -2705,6 +3065,32 @@
       "rubber_50bmg",
       "rubber_12g",
       "rubber_rivet"
+    ],
+    [
+      "hexbreaker_9mm",
+      "hexbreaker_45acp",
+      "hexbreaker_46x30",
+      "hexbreaker_57x28",
+      "hexbreaker_357mag",
+      "hexbreaker_50ae",
+      "hexbreaker_500mag",
+      "hexbreaker_22wmr",
+      "hexbreaker_762x25",
+      "hexbreaker_545x39",
+      "hexbreaker_556x45",
+      "hexbreaker_58x42",
+      "hexbreaker_300blk",
+      "hexbreaker_762x39",
+      "hexbreaker_68x51fury",
+      "hexbreaker_308",
+      "hexbreaker_30_06",
+      "hexbreaker_762x54",
+      "hexbreaker_792x57",
+      "hexbreaker_45_70",
+      "hexbreaker_338",
+      "hexbreaker_50bmg",
+      "hexbreaker_12g",
+      "hexbreaker_rivet"
     ]
   ]
 }

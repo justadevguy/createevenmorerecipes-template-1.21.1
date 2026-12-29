@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.gear.GearAction;
+import com.more_recipes.even_more_recipes.court.BoundVex;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -34,6 +36,7 @@ public final class AreaDeviceSpec {
     final List<GearAction> actions = new ArrayList<>();
     Trigger trigger = Trigger.ALWAYS;
     Spares spares = Spares.NOBODY;
+    @Nullable TagKey<EntityType<?>> only;
     int every = 20;
     double stress;
     @Nullable String fluid;
@@ -79,6 +82,12 @@ public final class AreaDeviceSpec {
 
     public AreaDeviceSpec spares(Spares spares) {
         this.spares = spares;
+        return this;
+    }
+
+    /** Works on the creatures of this entity type tag and no others. */
+    public AreaDeviceSpec only(String tag) {
+        only = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(tag));
         return this;
     }
 
@@ -133,7 +142,8 @@ public final class AreaDeviceSpec {
     }
 
     boolean targets(LivingEntity entity) {
-        return entity.isAlive() && !entity.isSpectator() && switch (spares) {
+        return entity.isAlive() && !entity.isSpectator() && !BoundVex.isBound(entity)
+            && (only == null || entity.getType().is(only)) && switch (spares) {
             case NOBODY -> true;
             case PLAYERS -> !(entity instanceof Player);
             case MOBS -> entity instanceof Player;

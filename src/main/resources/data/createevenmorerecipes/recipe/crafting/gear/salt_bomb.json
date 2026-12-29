@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SPS",
+    " M "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:court_shard"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createevenmorerecipes:salt_bomb"
+  }
+}

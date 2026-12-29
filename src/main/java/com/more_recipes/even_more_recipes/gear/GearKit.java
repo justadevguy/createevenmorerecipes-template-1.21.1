@@ -5,6 +5,15 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -39,6 +48,27 @@ public final class GearKit {
     public static void init(IEventBus modEventBus) {
         ENTITIES.register(modEventBus);
         GeneratedGear.init();
+        NeoForge.EVENT_BUS.addListener(GearKit::saveFromDeath);
+    }
+
+    /** A charm in either hand takes the place of one death: 2 hearts and its actions. The vanilla totem goes first. */
+    private static void saveFromDeath(LivingDeathEvent event) {
+        LivingEntity holder = event.getEntity();
+        if (!(holder.level() instanceof ServerLevel server) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+            return;
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack stack = holder.getItemInHand(hand);
+            if (!(stack.getItem() instanceof GearItem gear) || gear.spec().use != GearSpec.Use.CHARM)
+                continue;
+            event.setCanceled(true);
+            stack.shrink(1);
+            holder.setHealth(4);
+            holder.clearFire();
+            gear.spec().actions.forEach(action -> action.entity(server, holder, holder, holder.position()));
+            server.playSound(null, holder.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.8f, 1.4f);
+            server.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, holder.getX(), holder.getY(0.5), holder.getZ(), 40, 0.4, 0.7, 0.4, 0.3);
+            return;
+        }
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

@@ -67,7 +67,7 @@ def check(e):
     uid = e["id"]
     check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown", "self", "hooks"})
     kind, *arg = e["kind"] if isinstance(e["kind"], tuple) else (e["kind"],)
-    if kind not in ("tool", "drink", "spray", "throw", "wear", "tank") or len(arg) != (kind not in ("tool", "drink")) or kind in ("wear", "tank") and arg[0] not in SLOTS:
+    if kind not in ("tool", "drink", "cast", "charm", "spray", "throw", "wear", "tank") or len(arg) != (kind not in ("tool", "drink", "cast", "charm")) or kind in ("wear", "tank") and arg[0] not in SLOTS:
         sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear" or "tank", "%s")' % (uid, '" | "'.join(SLOTS)))
     if kind == "tank" and ("does" in e or "changes" in e or e.get("runs", ("",))[0] != "fluid"):
         sys.exit('%s: a tank only has "runs": ("fluid", id, tank, mB a second)' % uid)
@@ -105,7 +105,7 @@ public final class GeneratedGear {
 
 
 def spec(e, kind, arg, does, runs):
-    start = {"tool": "tool()", "drink": "drink()", "spray": "spray(%s)" % arg, "throw": "thrown(%s)" % arg,
+    start = {"tool": "tool()", "drink": "drink()", "cast": "cast()", "charm": "charm()", "spray": "spray(%s)" % arg, "throw": "thrown(%s)" % arg,
              "wear": "worn(EquipmentSlot.%s)" % str(arg).upper(), "tank": "tank(EquipmentSlot.%s)" % str(arg).upper()}[kind]
     code = "GearSpec." + start
     if runs:
@@ -127,6 +127,10 @@ def words(e, kind, arg, does, runs, known):
         when, what = "Clicked on a block", "turns " + ", ".join("%s into %s" % (said(a, known), said(b, known)) for a, b in e["changes"])
     elif kind == "drink":
         when = "Drunk"
+    elif kind == "cast":
+        when = "Right-clicked"
+    elif kind == "charm":
+        when, what = "Held in a hand when you die", "saves you with 2 hearts, breaks, and " + what
     elif kind == "spray":
         when, what = "Right-clicked", "sprays %s blocks far: %s" % (arg, what)
     elif kind == "throw":

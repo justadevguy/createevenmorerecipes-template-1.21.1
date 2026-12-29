@@ -392,6 +392,8 @@ public final class GeneratedMachineScenes {
         "compressed_water_monitor",
         "omen_censer",
         "compressed_omen_censer",
+        "warding_lantern",
+        "compressed_warding_lantern",
         "museum_case",
         "museum_plinth",
         "offcut_bin",
@@ -746,6 +748,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("water_monitor", GeneratedMachineScenes::waterMonitor, tag);
         helper.forComponents(id("omen_censer"), id("compressed_omen_censer"))
             .addStoryBoard("omen_censer", GeneratedMachineScenes::omenCenser, tag);
+        helper.forComponents(id("warding_lantern"), id("compressed_warding_lantern"))
+            .addStoryBoard("warding_lantern", GeneratedMachineScenes::wardingLantern, tag);
         helper.forComponents(id("museum_case"))
             .addStoryBoard("museum_case", GeneratedMachineScenes::museumCase, tag);
         helper.forComponents(id("museum_plinth"))
@@ -9382,6 +9386,50 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("The Compressed Omen Censer reaches twice as far.");
         scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void wardingLantern(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("warding_lantern", "Working an area with the Warding Lantern");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(92)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Keeps the Court off a base: it burns vexes, drives casters back and blows away their hexes.");
+        scene.idle(102);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 3, 1, 2), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("It needs a shaft at its back.");
+        scene.idle(70);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(0, 1, 0, 4, 1, 4), 60);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 0)))
+            .text("It works on everything within 8 blocks of it.");
+        scene.idle(70);
+        scene.world().setBlock(util.grid().at(2, 1, 2), block("createevenmorerecipes:compressed_warding_lantern").defaultBlockState(), true);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "facing", "west");
+        scene.idle(5);
+        scene.overlay().showText(61)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Compressed Warding Lantern reaches twice as far.");
+        scene.idle(71);
         scene.markAsFinished();
     }
 

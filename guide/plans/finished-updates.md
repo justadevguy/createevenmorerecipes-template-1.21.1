@@ -100,4 +100,6 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 
 **Bad Omen (2 chats, 2026-12-28):** `guide/systems/bad-omen.md`, plan in `archive/bad-omen-plan.md`: renewable Ominous Bottles I-V from a crop and an illager route, then the Omen Censer, Omen Sensor, Raid Siren, omen flasks and tonic, antidote and ominous decor. Not played in game.
 
+**Evoker's Court (4 chats, 2026-12-29):** `guide/systems/evokers-court.md`, plan in `archive/evokers-court-plan.md`: the Court's mobs and bosses, dig camp and excavation, trial rooms, raids with the Court, the Arch-Evoker's Manor, relic staves, robes, Hexbane, Warding Totem and Lantern, bound vex, consumables, Hexbreaker rounds and decor. Not played in game.
+
 War Ruins III, War Machines (from v1.0.459, 3 chats, 23 features; `systems/war-ruins.md`, plan in `archive/war-ruins-3-plan.md`): the player's war machines, five machines that wake up with three ruins, the Colossus with weak points, the factory assault. Fights not tried by hand.

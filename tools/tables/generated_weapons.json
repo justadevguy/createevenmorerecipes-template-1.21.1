@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "24cc539d5bdc",
+  "hash": "befce7466968",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "da624ff4cfdd",
+  "hash": "dcac285d595a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "1897dd8eb260",
+  "hash": "a14e0a1c21eb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -54,7 +54,7 @@
   ]
  },
  "rimebreaker_hammer": {
-  "hash": "1f4ef2628199",
+  "hash": "6a333be00738",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
@@ -72,8 +72,27 @@
    "createevenmorerecipes.info.item.rimebreaker_hammer"
   ]
  },
+ "hexbane_sword": {
+  "hash": "4370e083b301",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/hexbane_sword.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hexbane_sword.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/hexbane_sword.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:hexbane_sword"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.hexbane_sword",
+   "item.createevenmorerecipes.hexbane_sword.tooltip.summary",
+   "createevenmorerecipes.info.item.hexbane_sword"
+  ]
+ },
  "arc_sword": {
-  "hash": "de8fad99301f",
+  "hash": "cbe08c61edf5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
@@ -92,7 +111,7 @@
   ]
  },
  "arc_dagger": {
-  "hash": "2f7cf3e6a605",
+  "hash": "cbe325516cac",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
@@ -111,7 +130,7 @@
   ]
  },
  "arc_hammer": {
-  "hash": "0864b330f2eb",
+  "hash": "c3f3a5e3d239",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",

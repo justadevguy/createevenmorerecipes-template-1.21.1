@@ -42,5 +42,8 @@ public final class GeneratedAreaDevices {
                 .does(GearAction.chill(6))
                 .does(GearAction.effect("minecraft:slowness", 3, 1)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:snowflake"), false, MapColor.METAL);
         AreaKit.device("omen_censer", AreaDeviceSpec.around(6).omen(600).when(AreaDeviceSpec.Trigger.SIGNAL).every(40).fluid("#createevenmorerecipes:omen_extracts", 2000, 100).particle("minecraft:witch"), true, MapColor.METAL);
+        AreaKit.device("warding_lantern", AreaDeviceSpec.around(8)
+                .does(GearAction.damage(4f))
+                .does(GearAction.push(1.0)).clearsClouds().only("createevenmorerecipes:hexbane").every(20).stress(4.0).particle("minecraft:end_rod"), true, MapColor.METAL);
     }
 }

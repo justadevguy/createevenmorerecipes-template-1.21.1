@@ -1,6 +1,6 @@
 {
  "legion_grenadier": {
-  "hash": "d1eb72296d4c",
+  "hash": "631c97a03a76",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_grenadier.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_grenadier.json",
@@ -23,7 +23,7 @@
   ]
  },
  "legion_marksman": {
-  "hash": "278987b66fd7",
+  "hash": "ec1df53b6570",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_marksman.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_marksman.json",
@@ -46,7 +46,7 @@
   ]
  },
  "legion_hookman": {
-  "hash": "f4a3df90572a",
+  "hash": "005c1a534b35",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_hookman.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_hookman.json",
@@ -65,7 +65,7 @@
   ]
  },
  "war_hound": {
-  "hash": "b332b52e51f5",
+  "hash": "e15c243b1d6b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_hound.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_hound.json",
@@ -79,7 +79,7 @@
   ]
  },
  "standard_bearer": {
-  "hash": "bd85b377dea0",
+  "hash": "589ef26c575b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/standard_bearer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/standard_bearer.json",
@@ -98,7 +98,7 @@
   ]
  },
  "sentry_turret": {
-  "hash": "c497719cf300",
+  "hash": "f0b67f41ce2f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sentry_turret.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/sentry_turret.json",
@@ -117,7 +117,7 @@
   ]
  },
  "siege_walker": {
-  "hash": "6567f63af033",
+  "hash": "61de4aa040d0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_walker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_walker.json",
@@ -136,7 +136,7 @@
   ]
  },
  "legion_warlord": {
-  "hash": "ee55333eddaa",
+  "hash": "dfd518e095df",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/legion_warlord.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/legion_warlord.json",
@@ -155,7 +155,7 @@
   ]
  },
  "copper_sentry": {
-  "hash": "4843e0cd8554",
+  "hash": "e38665e87535",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/copper_sentry_shield.png",
@@ -175,7 +175,7 @@
   ]
  },
  "rust_crawler": {
-  "hash": "e9b74856938e",
+  "hash": "5781a35256e2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rust_crawler.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rust_crawler.json",
@@ -194,7 +194,7 @@
   ]
  },
  "gale_shade": {
-  "hash": "87d45056cfbb",
+  "hash": "e83c241a18e6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/gale_shade.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/gale_shade.json",
@@ -213,7 +213,7 @@
   ]
  },
  "overseer": {
-  "hash": "31ce026ed85d",
+  "hash": "e94b61542ff3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/overseer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/overseer.json",
@@ -232,7 +232,7 @@
   ]
  },
  "rime_husk": {
-  "hash": "a8b525108013",
+  "hash": "8ef586f77bc4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rime_husk.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rime_husk.json",
@@ -251,7 +251,7 @@
   ]
  },
  "icebound_sentry": {
-  "hash": "a6901561edad",
+  "hash": "027ecf92a31a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/icebound_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/icebound_sentry_shield.png",
@@ -271,7 +271,7 @@
   ]
  },
  "frost_weaver": {
-  "hash": "644ee169a081",
+  "hash": "a4cbfcdcd4d4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/frost_weaver.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/frost_weaver.json",
@@ -290,7 +290,7 @@
   ]
  },
  "sleet_breeze": {
-  "hash": "daa6ba494d5c",
+  "hash": "af55da7ce18e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sleet_breeze.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/sleet_breeze.json",
@@ -317,7 +317,7 @@
   ]
  },
  "rimewarden": {
-  "hash": "1a3ae993ebf5",
+  "hash": "ce28dfe6fc8c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/rimewarden.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/rimewarden.json",
@@ -336,7 +336,7 @@
   ]
  },
  "hoarfrost_engine": {
-  "hash": "3386efbdacbb",
+  "hash": "ae0ea316b721",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hoarfrost_engine.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/hoarfrost_engine.json",
@@ -355,7 +355,7 @@
   ]
  },
  "hex_acolyte": {
-  "hash": "5325b002bcff",
+  "hash": "a264872c01c3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/hex_acolyte.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/hex_acolyte.json",
@@ -374,7 +374,7 @@
   ]
  },
  "dug_up_soldier": {
-  "hash": "2ac1dccb2711",
+  "hash": "884cd2472fbf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dug_up_soldier.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/dug_up_soldier.json",
@@ -393,7 +393,7 @@
   ]
  },
  "bone_binder": {
-  "hash": "ea3bfb55f41c",
+  "hash": "c18d976070b5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/bone_binder.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/bone_binder.json",
@@ -412,7 +412,7 @@
   ]
  },
  "lantern_keeper": {
-  "hash": "4f79c4c29180",
+  "hash": "38b338c386d5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/lantern_keeper.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/lantern_keeper.json",
@@ -431,7 +431,7 @@
   ]
  },
  "relic_delver": {
-  "hash": "2dce9d25618d",
+  "hash": "bcfbc7cf0889",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/relic_delver.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/relic_delver.json",
@@ -454,7 +454,7 @@
   ]
  },
  "mirror_illusionist": {
-  "hash": "f484c1e6089a",
+  "hash": "550e63838d27",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/mirror_illusionist.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/mirror_illusionist.json",
@@ -473,7 +473,7 @@
   ]
  },
  "court_guard": {
-  "hash": "2774e54637d8",
+  "hash": "b8492c8fc892",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_guard.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_guard_shield.png",
@@ -493,7 +493,7 @@
   ]
  },
  "relic_beast": {
-  "hash": "baf11d2a6fc3",
+  "hash": "e74cbcf772bf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/relic_beast.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/relic_beast.json",
@@ -512,7 +512,7 @@
   ]
  },
  "court_magister": {
-  "hash": "32fcbe70df66",
+  "hash": "0c51dd730a87",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_magister.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_magister.json",
@@ -533,7 +533,7 @@
   ]
  },
  "burrower": {
-  "hash": "31eb227ed0bb",
+  "hash": "aaf20472f263",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/burrower.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/burrower.json",
@@ -552,7 +552,7 @@
   ]
  },
  "flame_strider": {
-  "hash": "a41f59677298",
+  "hash": "3909bdc21535",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/flame_strider.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/flame_strider.json",
@@ -571,7 +571,7 @@
   ]
  },
  "aegis_drone": {
-  "hash": "8a8e12a9a18b",
+  "hash": "d1c85ddb660b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/aegis_drone.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/aegis_drone.json",
@@ -590,7 +590,7 @@
   ]
  },
  "repair_drone": {
-  "hash": "8dd1abf5cb26",
+  "hash": "488393daebe0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/repair_drone.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/repair_drone.json",
@@ -609,7 +609,7 @@
   ]
  },
  "mine_layer": {
-  "hash": "a54ea99a8fcd",
+  "hash": "97a2e01efdab",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/mine_layer.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/mine_layer.json",
@@ -628,7 +628,7 @@
   ]
  },
  "colossus": {
-  "hash": "f9109a59093f",
+  "hash": "c5860bf82dd9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/colossus.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/colossus.json",
@@ -647,7 +647,7 @@
   ]
  },
  "court_herald": {
-  "hash": "e30be4adb7d9",
+  "hash": "4ed607249561",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_herald.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_herald.json",
@@ -667,7 +667,7 @@
   ]
  },
  "arch_evoker": {
-  "hash": "198ca0bc98b9",
+  "hash": "c46eff97d59e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/arch_evoker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/arch_evoker.json",

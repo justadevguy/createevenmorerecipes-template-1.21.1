@@ -73,6 +73,7 @@
     "createevenmorerecipes:legion_plating_wall",
     "createevenmorerecipes:sandbags_wall",
     "createevenmorerecipes:hoar_tile_wall",
-    "createevenmorerecipes:colossus_plating_wall"
+    "createevenmorerecipes:colossus_plating_wall",
+    "createevenmorerecipes:court_brick_wall"
   ]
 }

@@ -5,6 +5,7 @@ import com.more_recipes.even_more_recipes.tacz.guns.GeneratedGuns;
 import org.jetbrains.annotations.Nullable;
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
 import com.tacz.guns.entity.EntityKineticBullet;
+import com.more_recipes.even_more_recipes.court.CourtMagic;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -56,6 +57,9 @@ public final class RoundEffects {
                               @Nullable LivingEntity attacker) {
         boolean soft = round.unarmored() > 0 && target.getArmorValue() < 5;
         event.setBaseAmount(event.getBaseAmount() * (soft ? round.unarmored() : round.damage()));
+        Float bane = GeneratedRounds.BANE.get(round);
+        if (bane != null && target.getType().is(CourtMagic.HEXBANE))
+            event.setBaseAmount(event.getBaseAmount() * bane);
         for (GeneratedRounds.Effect effect : round.effects())
             BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.withDefaultNamespace(effect.id()))
                 .ifPresent(holder -> target.addEffect(new MobEffectInstance(holder, effect.ticks(), effect.amplifier()), attacker));

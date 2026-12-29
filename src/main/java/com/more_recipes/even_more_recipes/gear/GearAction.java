@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.gear;
 
+import com.more_recipes.even_more_recipes.court.BoundVex;
+import com.more_recipes.even_more_recipes.court.CourtMagic;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.SnowLayerBlock;
@@ -206,6 +208,47 @@ public interface GearAction {
             public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
                 target.addDeltaMovement(from.subtract(target.position()).normalize().scale(strength));
                 target.hurtMarked = true;
+            }
+        };
+    }
+
+    /** A line of Evoker Fangs out of the ground, the way the user looks. */
+    static GearAction fangs(int length) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                CourtMagic.fangs(level, target, length);
+            }
+        };
+    }
+
+    /** Throws back every creature within {@code radius} and wraps the one who cast it in a ward. */
+    static GearAction ward(int radius) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                CourtMagic.ward(level, target, radius);
+            }
+        };
+    }
+
+    /** Lets out bound vexes that fight for the target. */
+    static GearAction guards(int count, int seconds) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                BoundVex.release(level, target, count, seconds);
+            }
+        };
+    }
+
+    /** Extra damage to the Court, casters and vexes (the entity tag {@code createevenmorerecipes:hexbane}). */
+    static GearAction bane(float amount) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                if (target.getType().is(CourtMagic.HEXBANE) && !BoundVex.isBound(target))
+                    target.hurt(level.damageSources().indirectMagic(user != null ? user : target, user), amount);
             }
         };
     }

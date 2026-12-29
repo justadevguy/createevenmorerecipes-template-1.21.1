@@ -3156,6 +3156,136 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ominous_idol.json"
     ]
   },
+  "court_brick": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_brick.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_brick.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_brick.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_brick.json"
+    ]
+  },
+  "court_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_brick_slab.json"
+    ]
+  },
+  "court_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_brick_stairs.json"
+    ]
+  },
+  "court_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_brick_wall.json"
+    ]
+  },
+  "court_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_pillar.json"
+    ]
+  },
+  "court_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_lamp.json"
+    ]
+  },
+  "court_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_railing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/court_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/court_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/court_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/court_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/court_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/court_railing.json"
+    ]
+  },
+  "ward_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/ward_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ward_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ward_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ward_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ward_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ward_tile.json"
+    ]
+  },
+  "magister_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/magister_trophy.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/magister_trophy_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/magister_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/magister_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/magister_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/magister_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/magister_trophy.json"
+    ]
+  },
+  "arch_trophy": {
+    "shape": "plinth",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/arch_trophy.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/arch_trophy_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/arch_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/arch_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/arch_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/arch_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/arch_trophy.json"
+    ]
+  },
   "colossus_plating": {
     "shape": "cube",
     "tool": "pickaxe",

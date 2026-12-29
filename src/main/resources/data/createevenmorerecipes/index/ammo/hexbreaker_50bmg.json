@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.hexbreaker_50bmg.name",
+  "display": "createevenmorerecipes:hexbreaker_50bmg_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.hexbreaker.desc",
+  "sort": 541
+}

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.tacz.specialammo;
 
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,10 +30,18 @@ public final class GeneratedRounds {
         add("shock", new Round(0.85f, 0.0f, 0.0f, 0, 0, false, 1.0f, 0, 4.0f, 4, 2, List.of(new Effect("slowness", 30, 3), new Effect("weakness", 60, 0))));
         add("tracer", new Round(1.0f, 0.0f, 0.0f, 0, 0, true, 1.0f, 0, 0.0f, 0, 0, List.of(new Effect("glowing", 200, 0))));
         add("rubber", new Round(0.2f, 0.0f, 0.0f, 0, 0, false, 2.0f, 0, 0.0f, 0, 0, List.of(new Effect("slowness", 60, 3), new Effect("weakness", 100, 1), new Effect("nausea", 100, 0))));
+        add("hexbreaker", new Round(0.85f, 0.0f, 0.0f, 0, 0, false, 1.0f, 0, 0.0f, 0, 0, List.of(new Effect("weakness", 80, 0))));
     }
 
     private static void add(String id, Round round) {
         ROUNDS.put(id, round);
+    }
+
+    /** Damage multiplier on the Court, casters and vexes (the entity tag {@code hexbane}). */
+    public static final Map<Round, Float> BANE = new IdentityHashMap<>();
+
+    static {
+        BANE.put(ROUNDS.get("hexbreaker"), 2.0f);
     }
 
     private GeneratedRounds() {}

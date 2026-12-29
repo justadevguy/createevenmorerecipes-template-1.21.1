@@ -279,6 +279,17 @@ BLOCKS = [
     ("ominous_bars", "bars", "createevenmorerecipes:ominous_masonry", "minecraft:block/iron_bars@#4a6a66", "Ominous Bars"),
     ("ominous_idol", "statue", "createevenmorerecipes:ominous_masonry",
      "minecraft:block/dark_oak_planks|minecraft:block/polished_deepslate@#4a6a66", "Ominous Idol"),
+    # Evoker's Court chat 4
+    ("court_brick", "set", "minecraft:deepslate", "minecraft:block/deepslate_bricks@#6a4a86", "Court Brick"),
+    ("court_pillar", "pillar", "minecraft:deepslate", "minecraft:block/quartz_pillar@#5a3c78|minecraft:block/quartz_pillar_top@#5a3c78", "Court Pillar"),
+    ("court_lamp", "lamp", "court_brick", "minecraft:block/sea_lantern@#c0a0f0|minecraft:block/deepslate_bricks@#4a3060", "Court Lamp", {"light": 15}),
+    ("court_railing", "railing", "court_brick", "minecraft:block/deepslate_bricks@#4a3060|minecraft:block/iron_block@#a878d8", "Court Railing"),
+    ("ward_tile", "cube", "minecraft:deepslate", "minecraft:block/deepslate_tiles@#4c3a6c+frame:#96fa78", "Ward Tile"),
+    ("magister_trophy", "statue", None, "minecraft:block/deepslate_bricks@#6a4a86|minecraft:block/gold_block@#d0a040", "Magister's Trophy",
+     {"craft": (["S", "B"], {"S": "magister_signet", "B": "court_brick"}, 1)}),
+    ("arch_trophy", "plinth", None, "minecraft:block/gold_block@#f0c040|minecraft:block/deepslate_bricks@#701c44", "Arch-Evoker's Trophy",
+     {"craft": (["S", "B"], {"S": "arch_sigil", "B": "court_brick"}, 1)}),
+
     # War Ruins III chat 3: war decor and trophies
     ("colossus_plating", "set", "minecraft:iron_block", "minecraft:block/iron_block@#54443c+rivets:#d0a040", "Colossus Plating"),
     ("shell_stack", "barrels", "minecraft:copper_block", "minecraft:block/copper_block@#b08830|minecraft:block/iron_block@#50545c", "Shell Stack"),

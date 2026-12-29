@@ -1,6 +1,6 @@
 {
  "water_monitor": {
-  "hash": "aea332580cd1",
+  "hash": "5bc27147da3b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/water_monitor.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_water_monitor.json",
@@ -43,7 +43,7 @@
   ]
  },
  "ruin_flame_vent": {
-  "hash": "4acb11baab4e",
+  "hash": "62449589dd90",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_vent_drum.png",
@@ -68,7 +68,7 @@
   ]
  },
  "ruin_dart_slot": {
-  "hash": "4e1013bd741e",
+  "hash": "541cd1ef7905",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_dart_slot_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_dart_slot_drum.png",
@@ -93,7 +93,7 @@
   ]
  },
  "ruin_spike_plate": {
-  "hash": "f74ff4389c9e",
+  "hash": "eb2523a51c1f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_spike_plate_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_spike_plate_drum.png",
@@ -118,7 +118,7 @@
   ]
  },
  "ruin_gas_vent": {
-  "hash": "6a4742971836",
+  "hash": "143a6ac17bf2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_gas_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_gas_vent_drum.png",
@@ -143,7 +143,7 @@
   ]
  },
  "ruin_press": {
-  "hash": "9dfe98b1cb12",
+  "hash": "7725738e3af7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_drum.png",
@@ -168,7 +168,7 @@
   ]
  },
  "ruin_updraft": {
-  "hash": "45759a81041b",
+  "hash": "cd16f11f14b3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_drum.png",
@@ -193,7 +193,7 @@
   ]
  },
  "ruin_rime_vent": {
-  "hash": "c4aeb7774fb7",
+  "hash": "6f065f9e943d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_rime_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_rime_vent_drum.png",
@@ -218,7 +218,7 @@
   ]
  },
  "ruin_icicle_drop": {
-  "hash": "ce0fd1c10f3f",
+  "hash": "4df30308c26a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_icicle_drop_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_icicle_drop_drum.png",
@@ -243,7 +243,7 @@
   ]
  },
  "ruin_frost_plate": {
-  "hash": "17b2c0025ea9",
+  "hash": "b900ca2df74d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_frost_plate_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_frost_plate_drum.png",
@@ -268,7 +268,7 @@
   ]
  },
  "omen_censer": {
-  "hash": "59ceb1a97097",
+  "hash": "12f11a5ad634",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/omen_censer.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_omen_censer.json",
@@ -308,6 +308,49 @@
    "block.createevenmorerecipes.compressed_omen_censer.tooltip.condition1",
    "block.createevenmorerecipes.compressed_omen_censer.tooltip.behaviour1",
    "createevenmorerecipes.info.item.compressed_omen_censer"
+  ]
+ },
+ "warding_lantern": {
+  "hash": "34a64ebec26e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/warding_lantern.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_warding_lantern.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/warding_lantern_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/warding_lantern_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/warding_lantern_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/warding_lantern/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/warding_lantern.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warding_lantern.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warding_lantern.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_warding_lantern_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_warding_lantern_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_warding_lantern_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_warding_lantern/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_warding_lantern.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_warding_lantern.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_warding_lantern.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:warding_lantern"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_warding_lantern"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.warding_lantern",
+   "block.createevenmorerecipes.warding_lantern.tooltip.summary",
+   "block.createevenmorerecipes.warding_lantern.tooltip.condition1",
+   "block.createevenmorerecipes.warding_lantern.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.warding_lantern",
+   "block.createevenmorerecipes.compressed_warding_lantern",
+   "block.createevenmorerecipes.compressed_warding_lantern.tooltip.summary",
+   "block.createevenmorerecipes.compressed_warding_lantern.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_warding_lantern.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_warding_lantern"
   ]
  }
 }

@@ -81,5 +81,26 @@ public final class GeneratedGear {
                 .does(GearAction.damage(6f))
                 .does(GearAction.chill(6))
                 .does(GearAction.push(0.6)));
+        GearKit.gear("fang_staff", GearSpec.cast().uses(120).cooldown(60)
+                .does(GearAction.fangs(12)));
+        GearKit.gear("ward_staff", GearSpec.cast().uses(80).cooldown(300)
+                .does(GearAction.ward(5)));
+        GearKit.gear("vex_staff", GearSpec.cast().uses(60).cooldown(600)
+                .does(GearAction.guards(3, 30)));
+        GearKit.gear("bound_vex_jar", GearSpec.cast().uses(3).cooldown(200)
+                .does(GearAction.guards(1, 300)));
+        GearKit.gear("warding_totem", GearSpec.charm()
+                .does(GearAction.effect("minecraft:regeneration", 8, 1))
+                .does(GearAction.effect("minecraft:absorption", 5, 0)));
+        GearKit.gear("salt_bomb", GearSpec.thrown(3)
+                .does(GearAction.damage(2f))
+                .does(GearAction.bane(12f))
+                .does(GearAction.effect("minecraft:weakness", 6, 0)));
+        GearKit.gear("warding_tonic", GearSpec.drink()
+                .does(GearAction.cure("minecraft:poison"))
+                .does(GearAction.cure("minecraft:weakness"))
+                .does(GearAction.cure("minecraft:blindness"))
+                .does(GearAction.cure("minecraft:nausea"))
+                .does(GearAction.effect("minecraft:resistance", 30, 0)));
     }
 }

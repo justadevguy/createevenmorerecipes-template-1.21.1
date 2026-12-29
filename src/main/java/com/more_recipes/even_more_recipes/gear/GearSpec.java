@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /** What a gear item does. Start with {@link #tool()}, {@link #spray}, {@link #thrown} or {@link #worn}, then add to it. */
 public final class GearSpec {
 
-    public enum Use { TOOL, SPRAY, THROW, WEAR, TANK, DRINK }
+    public enum Use { TOOL, SPRAY, THROW, WEAR, TANK, DRINK, CAST, CHARM }
 
     /** A block (or "#tag") a tool turns into another. */
     public record Change(String from, String to) {
@@ -66,6 +66,16 @@ public final class GearSpec {
     }
 
     /** Drunk; its actions work on the drinker. One item a drink, a Glass Bottle comes back. */
+    /** Right-click: the actions work on the user (a staff, a jar). */
+    public static GearSpec cast() {
+        return new GearSpec(Use.CAST, 0, null);
+    }
+
+    /** Held in a hand: saves its holder from a death, once, then the actions work on them. */
+    public static GearSpec charm() {
+        return new GearSpec(Use.CHARM, 0, null);
+    }
+
     public static GearSpec drink() {
         return new GearSpec(Use.DRINK, 0, null);
     }
