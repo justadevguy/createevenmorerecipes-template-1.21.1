@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:exosuit_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.exosuit.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.exosuit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/salvage",
+  "criteria": {
+    "exosuit_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:exosuit_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "exosuit_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:exosuit_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "exosuit_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:exosuit_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "exosuit_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:exosuit_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "exosuit_helmet",
+      "exosuit_chestplate",
+      "exosuit_leggings",
+      "exosuit_boots"
+    ]
+  ]
+}

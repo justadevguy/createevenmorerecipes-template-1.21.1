@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "BHD",
+    " M "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:war_sight"
+    },
+    "B": {
+      "item": "createevenmorerecipes:war_barrel"
+    },
+    "H": {
+      "item": "createevenmorerecipes:war_horn"
+    },
+    "D": {
+      "item": "createevenmorerecipes:war_drive"
+    },
+    "M": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:colossus_beacon"
+  }
+}

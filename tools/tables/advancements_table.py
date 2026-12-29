@@ -179,4 +179,12 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:court_ledger"], "frame": "goal"}),
     ("court/key", "court_key", "court/root", "Invitation", "Find a Court Key",
      {"get": ["createevenmorerecipes:court_key"]}),
+    # War Ruins III chat 3
+    ("war_ruins/colossus", "colossus_trophy", "war_ruins/war_machine", "Giant Killer", "Bring down the Colossus",
+     {"kill": ["createevenmorerecipes:colossus"], "frame": "challenge"}),
+    ("war_ruins/assault", "assault_trophy", "war_ruins/salvage", "Held to the Last", "Hold a Demolition Charge until it blows",
+     {"get": ["createevenmorerecipes:assault_trophy"], "frame": "goal"}),
+    ("war_ruins/exosuit", "exosuit_chestplate", "war_ruins/salvage", "Man and Machine", "Put together a full Exosuit",
+     {"get": ["createevenmorerecipes:exosuit_helmet", "createevenmorerecipes:exosuit_chestplate", "createevenmorerecipes:exosuit_leggings", "createevenmorerecipes:exosuit_boots"]}),
+    ("war_ruins/arc", "arc_sword", "war_ruins/salvage", "Live Wire", "Make an Arc Coil", {"get": ["createevenmorerecipes:arc_coil"]}),
 ]

@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "createevenmorerecipes:salvaged_gearbox"
+    }
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "War Machine Manual",
+        "author": "A Legion Engineer",
+        "pages": [
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.manual.1\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.manual.2\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.manual.3\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.manual.4\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.manual.5\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.manual.6\"}"
+          }
+        ]
+      }
+    }
+  }
+}

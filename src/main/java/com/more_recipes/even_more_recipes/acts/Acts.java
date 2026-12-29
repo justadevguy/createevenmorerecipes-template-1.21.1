@@ -40,6 +40,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import java.util.Comparator;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.monster.Enemy;
 
 /**
  * Runs action lists. Entity actions work on {@code targets}; "heal", "feed", "self_effect" and "lifesteal" on {@code self};
@@ -131,12 +134,27 @@ public final class Acts {
                     .create(LootContextParamSets.CHEST);
                 table.getRandomItems(params).forEach(stack -> drop(level, ctx.at(), stack));
             }
+            case "arc" -> ctx.targets().forEach(t -> arc(level, t, act.d(0), (float) act.d(1), act.i(2)));
             case "chance" -> {
                 if (level.getRandom().nextDouble() < act.d(0))
                     run(ctx, act.acts(1));
             }
             default -> CreateEvenMoreRecipes.LOGGER.warn("unknown action {}", act.kind());
         }
+    }
+
+    /** Lightning jumps from one creature to the nearest hostile ones around it. */
+    public static void arc(ServerLevel level, LivingEntity from, double range, float damage, int count) {
+        Vec3 start = from.getEyePosition();
+        level.getEntitiesOfClass(Mob.class, from.getBoundingBox().inflate(range), m -> m != from && m instanceof Enemy && m.isAlive())
+            .stream().sorted(Comparator.comparingDouble(from::distanceToSqr)).limit(count).forEach(mob -> {
+                Vec3 line = mob.getEyePosition().subtract(start);
+                for (double along = 0.5; along < line.length(); along += 0.5) {
+                    Vec3 at = start.add(line.normalize().scale(along));
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0);
+                }
+                damage(level, mob, "magic", damage);
+            });
     }
 
     public static MobEffectInstance effect(String id, int ticks, int amplifier) {

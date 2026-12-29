@@ -38,6 +38,12 @@ public final class GeneratedArmorSets {
         ArmorSetKit.set("rime", ArmorSetSpec.of(3, 7, 5, 3, 26, "createevenmorerecipes:everfrost_shard").tough(1.0f, 0f).enchant(12)
             .resists("#minecraft:is_freezing", 0.6f)
                 .does(GearAction.warm()));
+        ArmorSetKit.set("exosuit", ArmorSetSpec.of(3, 8, 6, 3, 40, "createevenmorerecipes:war_drive").tough(3.0f, 0.1f)
+            .resists("#minecraft:is_fall", 0.9f)
+            .resists("#minecraft:is_projectile", 0.4f)
+                .does(GearAction.effect("minecraft:speed", 15, -1))
+                .does(GearAction.effect("minecraft:jump_boost", 15, 0))
+                .does(GearAction.effect("minecraft:haste", 15, -1)));
         // </table>
     }
 }

@@ -131,6 +131,7 @@ public final class GeneratedItems {
         add("relic_charm", new Item.Properties().stacksTo(16));
         add("court_ledger", new Item.Properties().stacksTo(1));
         add("court_key", new Item.Properties().stacksTo(16));
+        add("arc_coil", new Item.Properties());
     }
 
     private GeneratedItems() {}

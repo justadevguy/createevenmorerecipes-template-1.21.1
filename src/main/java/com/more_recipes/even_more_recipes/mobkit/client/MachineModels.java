@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.more_recipes.even_more_recipes.mobkit.ColossusEntity;
 
 /**
  * The two machine bases, the walker and the turret. Textures are 128x64; the glowing core is always the box at (0, 0)
@@ -43,6 +44,35 @@ final class MachineModels {
     }
 
     /** The flying machine: a squat body with a core on its back, a sensor in front and four spinning rotors. */
+    /** A walker twice the size with a gun pod on each shoulder; broken pods and reactor are gone. */
+    static final class Colossus extends MobRenderer<Mob, Model> {
+        private final ResourceLocation skin;
+
+        Colossus(EntityRendererProvider.Context context, ResourceLocation skin) {
+            super(context, new Model(colossus(), true) {
+                @Override
+                public void setupAnim(Mob mob, float swing, float amount, float age, float headYaw, float headPitch) {
+                    super.setupAnim(mob, swing, amount, age, headYaw, headPitch);
+                    ColossusEntity colossus = (ColossusEntity) mob;
+                    root().getChild("left_pod").visible = colossus.intact(ColossusEntity.LEFT);
+                    root().getChild("right_pod").visible = colossus.intact(ColossusEntity.RIGHT);
+                    root().getChild("core").visible = colossus.intact(ColossusEntity.CORE);
+                }
+            }, 2.0F);
+            this.skin = skin;
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Mob entity) {
+            return skin;
+        }
+
+        @Override
+        protected void scale(Mob entity, PoseStack pose, float partialTick) {
+            pose.scale(2.2F, 2.2F, 2.2F);
+        }
+    }
+
     static final class Drone extends MobRenderer<Mob, DroneModel> {
         private final ResourceLocation skin;
 
@@ -87,7 +117,7 @@ final class MachineModels {
         }
     }
 
-    static final class Model extends HierarchicalModel<Mob> {
+    static class Model extends HierarchicalModel<Mob> {
         private final ModelPart root;
         private final boolean walker;
 
@@ -121,6 +151,10 @@ final class MachineModels {
 
     /** The front is -z and the ground is y = 24. */
     private static ModelPart walker() {
+        return LayerDefinition.create(walkerMesh(), 128, 64).bakeRoot();
+    }
+
+    private static MeshDefinition walkerMesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("torso", box(0, 16, -11, -10, -8, 22, 16, 16), PartPose.ZERO);
@@ -131,6 +165,14 @@ final class MachineModels {
         root.addOrReplaceChild("right_leg", box(76, 34, -3, 0, -4, 6, 18, 8), PartPose.offset(-7, 6, 0));
         root.addOrReplaceChild("guns", box(0, 46, 11, -2, -13, 4, 4, 14).texOffs(0, 46).addBox(-15, -2, -13, 4, 4, 14),
             PartPose.offset(0, -4, 0));
+        return mesh;
+    }
+
+    private static ModelPart colossus() {
+        MeshDefinition mesh = walkerMesh();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("left_pod", box(0, 0, 10, -18, -5, 7, 8, 9), PartPose.ZERO);
+        root.addOrReplaceChild("right_pod", box(0, 0, -17, -18, -5, 7, 8, 9), PartPose.ZERO);
         return LayerDefinition.create(mesh, 128, 64).bakeRoot();
     }
 

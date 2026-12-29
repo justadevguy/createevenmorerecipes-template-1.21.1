@@ -70,7 +70,9 @@ public final class GeneratedMobs {
         new MobSpec("repair_drone", "drone", 0x2E4A34, 0x60E070, 20.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
             List.of(MobSpec.p("heal", 10, 8, 60))),
         new MobSpec("mine_layer", "walker", 0x40463A, 0xD0B030, 70.0, 8.0, 0.26, 5.0, 0.6, 0.65, 0, "", null,
-            List.of(MobSpec.p("mines", 16, 90), MobSpec.p("front_armor", 0.6D, 1.5D), MobSpec.p("death_blast", 2))));
+            List.of(MobSpec.p("mines", 16, 90), MobSpec.p("front_armor", 0.6D, 1.5D), MobSpec.p("death_blast", 2))),
+        new MobSpec("colossus", "colossus", 0x34363C, 0xFF4020, 500.0, 10.0, 0.2, 14.0, 1.0, 1.0, 40, "", BossEvent.BossBarColor.RED,
+            List.of(MobSpec.p("slam", 7, 12, 140), MobSpec.p("mortar", 4, 12, 100), MobSpec.p("beam", 32, 12, 140), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:burrower", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 4))));
 
     private GeneratedMobs() {
     }

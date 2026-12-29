@@ -191,7 +191,8 @@
       "^nitrous_injector$",
       "^exhaust_recuperator$",
       "^catalytic_converter$", "^(titanium_)?jetpack$",
-      "^(field_cannon|field_mortar|walker_companion|scout_drone)$"
+      "^(field_cannon|field_mortar|walker_companion|scout_drone)$",
+      "^(colossus_beacon|assault_charge|flame_war_sentry|arc_war_sentry|arc_coil|arc_(sword|dagger|hammer)|exosuit_(helmet|chestplate|leggings|boots))$"
     ]
   }
 }
