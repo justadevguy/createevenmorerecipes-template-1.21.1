@@ -228,4 +228,12 @@ ITEMS = [
      {"name": "Magister's Writ", "tip": "Lay it on a _Magister's Lectern_ to call the Magister. Stand ready.", "stack": 16}),
     ("magister_signet", ("ring", (230, 190, 70), (140, 70, 190)), [],
      {"name": "Magister's Signet", "tip": "Taken from _the Court Magister_.", "fireproof": True}),
+    # Evoker's Court chat 2: the war relics the Court digs for (loot only), the ledger they make, and the circle's key
+    ("relic_medal", ("disc", (176, 150, 96), (120, 60, 52)), [], {"name": "Unearthed Medal", "tip": "An old war relic. Four kinds make a _Court Ledger_.", "stack": 16, "tags": ["createevenmorerecipes:court_relics"]}),
+    ("relic_seal", ("disc", (140, 52, 48), (214, 186, 120)), [], {"name": "Cracked War Seal", "tip": "An old war relic. Four kinds make a _Court Ledger_.", "stack": 16, "tags": ["createevenmorerecipes:court_relics"]}),
+    ("relic_standard", ("sheet", (112, 40, 44)), [], {"name": "Tattered Standard", "tip": "An old war relic. Four kinds make a _Court Ledger_.", "stack": 16, "tags": ["createevenmorerecipes:court_relics"]}),
+    ("relic_charm", ("chip", (216, 208, 184), (130, 220, 80)), [], {"name": "Dug-Up Bone Charm", "tip": "An old war relic. Four kinds make a _Court Ledger_.", "stack": 16, "tags": ["createevenmorerecipes:court_relics"]}),
+    ("court_ledger", "minecraft:item/written_book@#8050c0", ("shapeless", ["relic_medal", "relic_seal", "relic_standard", "relic_charm"], 1),
+     {"name": "Court Ledger", "tip": "Read it to draw the map to the Court's _Relic Excavation_.", "stack": 1}),
+    ("court_key", "minecraft:item/trial_key@#8a4fc0", [], {"name": "Court Key", "tip": "Wakes the lever of a _Summoning Circle_. Found where the Court digs.", "stack": 16}),
 ]

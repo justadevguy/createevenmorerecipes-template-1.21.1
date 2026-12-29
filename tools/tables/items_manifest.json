@@ -1525,5 +1525,98 @@
    "item.createevenmorerecipes.magister_signet",
    "item.createevenmorerecipes.magister_signet.tooltip.summary"
   ]
+ },
+ "relic_medal": {
+  "hash": "a72dc7394966",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/relic_medal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_medal.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/court_relics",
+    "createevenmorerecipes:relic_medal"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.relic_medal",
+   "item.createevenmorerecipes.relic_medal.tooltip.summary"
+  ]
+ },
+ "relic_seal": {
+  "hash": "88100f3e1bc5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/relic_seal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_seal.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/court_relics",
+    "createevenmorerecipes:relic_seal"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.relic_seal",
+   "item.createevenmorerecipes.relic_seal.tooltip.summary"
+  ]
+ },
+ "relic_standard": {
+  "hash": "354eb7671f23",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/relic_standard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_standard.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/court_relics",
+    "createevenmorerecipes:relic_standard"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.relic_standard",
+   "item.createevenmorerecipes.relic_standard.tooltip.summary"
+  ]
+ },
+ "relic_charm": {
+  "hash": "a63c4a945811",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/relic_charm.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/relic_charm.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/court_relics",
+    "createevenmorerecipes:relic_charm"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.relic_charm",
+   "item.createevenmorerecipes.relic_charm.tooltip.summary"
+  ]
+ },
+ "court_ledger": {
+  "hash": "9b852602ae49",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/court_ledger.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_ledger.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/court_ledger.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.court_ledger",
+   "item.createevenmorerecipes.court_ledger.tooltip.summary"
+  ]
+ },
+ "court_key": {
+  "hash": "cc1aebc74c91",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/court_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.court_key",
+   "item.createevenmorerecipes.court_key.tooltip.summary"
+  ]
  }
 }

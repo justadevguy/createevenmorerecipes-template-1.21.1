@@ -27,6 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -109,6 +111,11 @@ public final class Acts {
                 act.args().size() > 1 ? (float) act.d(1) : 1.0F, act.args().size() > 2 ? (float) act.d(2) : 1.0F);
             case "particles" -> particles(level, ctx.at().add(0, 0.8, 0), act.s(0), act.i(1), 0.6);
             case "summon" -> summon(ctx, act.s(0), act.i(1));
+            case "allies" -> {
+                TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(act.s(0).substring(1)));
+                level.getEntitiesOfClass(Mob.class, new AABB(ctx.at(), ctx.at()).inflate(act.i(4)), m -> m.getType().is(tag))
+                    .forEach(m -> m.addEffect(effect(act.s(1), act.i(2) * 20, act.i(3))));
+            }
             case "explode" -> level.explode(self, ctx.at().x, ctx.at().y + 0.5, ctx.at().z, (float) act.d(0),
                 Level.ExplosionInteraction.NONE);
             case "cloud" -> cloud(level, ctx.at(), self, act.s(0), (float) act.d(1), act.i(2));
@@ -183,6 +190,10 @@ public final class Acts {
             if (type.spawn(level, at, MobSpawnType.MOB_SUMMONED) instanceof Mob mob) {
                 if (ctx.self() instanceof Mob by)
                     mob.setTarget(by.getTarget());
+                if (mob instanceof Vex vex) { // called up for a while, not for good
+                    vex.setBoundOrigin(at);
+                    vex.setLimitedLife(20 * 45 + level.getRandom().nextInt(100));
+                }
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, mob.getX(), mob.getY() + 1, mob.getZ(), 8,
                     0.3, 0.5, 0.3, 0);
             }

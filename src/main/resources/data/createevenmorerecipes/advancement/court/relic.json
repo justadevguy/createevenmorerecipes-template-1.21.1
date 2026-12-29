@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:relic_seal"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.relic.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.relic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:court/root",
+  "criteria": {
+    "relic_medal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:relic_medal"
+            ]
+          }
+        ]
+      }
+    },
+    "relic_seal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:relic_seal"
+            ]
+          }
+        ]
+      }
+    },
+    "relic_standard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:relic_standard"
+            ]
+          }
+        ]
+      }
+    },
+    "relic_charm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:relic_charm"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "relic_medal",
+      "relic_seal",
+      "relic_standard",
+      "relic_charm"
+    ]
+  ]
+}
