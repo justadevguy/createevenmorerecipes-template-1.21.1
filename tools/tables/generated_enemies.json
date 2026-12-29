@@ -627,8 +627,27 @@
    "createevenmorerecipes.info.item.mine_layer_spawn_egg"
   ]
  },
+ "colossus": {
+  "hash": "f9109a59093f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/colossus.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/colossus.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/colossus_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:colossus"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.colossus",
+   "item.createevenmorerecipes.colossus_spawn_egg",
+   "createevenmorerecipes.info.item.colossus_spawn_egg"
+  ]
+ },
  "court_herald": {
-  "hash": "d34a2a4a07ff",
+  "hash": "e30be4adb7d9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/court_herald.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/court_herald.json",
@@ -648,7 +667,7 @@
   ]
  },
  "arch_evoker": {
-  "hash": "d55725713b9f",
+  "hash": "198ca0bc98b9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/arch_evoker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/arch_evoker.json",
@@ -666,25 +685,6 @@
    "createevenmorerecipes.info.item.arch_evoker_spawn_egg",
    "createevenmorerecipes.phase.arch_evoker.0",
    "createevenmorerecipes.phase.arch_evoker.1"
-  ]
- },
- "colossus": {
-  "hash": "f9109a59093f",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/colossus.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/colossus.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/colossus_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/fall_damage_immune",
-    "createevenmorerecipes:colossus"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.colossus",
-   "item.createevenmorerecipes.colossus_spawn_egg",
-   "createevenmorerecipes.info.item.colossus_spawn_egg"
   ]
  }
 }

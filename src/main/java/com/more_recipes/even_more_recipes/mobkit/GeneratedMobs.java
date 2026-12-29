@@ -71,6 +71,8 @@ public final class GeneratedMobs {
             List.of(MobSpec.p("heal", 10, 8, 60))),
         new MobSpec("mine_layer", "walker", 0x40463A, 0xD0B030, 70.0, 8.0, 0.26, 5.0, 0.6, 0.65, 0, "", null,
             List.of(MobSpec.p("mines", 16, 90), MobSpec.p("front_armor", 0.6D, 1.5D), MobSpec.p("death_blast", 2))),
+        new MobSpec("colossus", "colossus", 0x34363C, 0xFF4020, 500.0, 10.0, 0.2, 14.0, 1.0, 1.0, 40, "", BossEvent.BossBarColor.RED,
+            List.of(MobSpec.p("slam", 7, 12, 140), MobSpec.p("mortar", 4, 12, 100), MobSpec.p("beam", 32, 12, 140), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:burrower", 2, 500), MobSpec.p("enrage", 0.25D), MobSpec.p("death_blast", 4))),
         new MobSpec("court_herald", "vindicator", 0x501828, 0xF0C040, 180.0, 8.0, 0.0, 0.0, 0.7, 1.2, 40, "minecraft:iron_axe", BossEvent.BossBarColor.WHITE,
             List.of(MobSpec.p("buff", 14, "minecraft:speed", 0), MobSpec.p("buff", 14, "minecraft:resistance", 0), MobSpec.p("rally", 0.5D), MobSpec.p("attack", new AttackSpec("cone", 8.0D, 4.0D, 2.0D, 70.0D, 5, 6.0D, 24, 120, 8.0D, 0.0D, true, "minecraft:item.goat_horn.sound.0", "minecraft:entity.evoker_fangs.attack", "minecraft:witch", List.of(Act.a("damage", 8.0D, "magic"), Act.a("knock", "away", 1.2D), Act.a("effect", "minecraft:weakness", 5, 0)))), MobSpec.p("phase", 0.5D, "createevenmorerecipes.phase.court_herald.0"), MobSpec.p("below", 0.5D, "summon", "createevenmorerecipes:court_guard", 2, 500), MobSpec.p("below", 0.5D, "enrage", 0.5D))),
         new MobSpec("arch_evoker", "caster", 0x200818, 0xFF6030, 420.0, 10.0, 0.0, 0.0, 0.9, 1.45, 40, "", BossEvent.BossBarColor.RED,

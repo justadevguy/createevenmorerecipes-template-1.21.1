@@ -1044,28 +1044,6 @@
    "advancements.createevenmorerecipes.court.key.description"
   ]
  },
- "court_herald": {
-  "hash": "023ea7380fe2",
-  "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/court/herald.json"
-  ],
-  "tags": [],
-  "lang": [
-   "advancements.createevenmorerecipes.court.herald.title",
-   "advancements.createevenmorerecipes.court.herald.description"
-  ]
- },
- "court_arch": {
-  "hash": "54eb27acccba",
-  "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/court/arch.json"
-  ],
-  "tags": [],
-  "lang": [
-   "advancements.createevenmorerecipes.court.arch.title",
-   "advancements.createevenmorerecipes.court.arch.description"
-  ]
- },
  "war_ruins_colossus": {
   "hash": "7473b5f4b6ae",
   "files": [
@@ -1108,6 +1086,28 @@
   "lang": [
    "advancements.createevenmorerecipes.war_ruins.arc.title",
    "advancements.createevenmorerecipes.war_ruins.arc.description"
+  ]
+ },
+ "court_herald": {
+  "hash": "023ea7380fe2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/herald.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.herald.title",
+   "advancements.createevenmorerecipes.court.herald.description"
+  ]
+ },
+ "court_arch": {
+  "hash": "54eb27acccba",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/court/arch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.court.arch.title",
+   "advancements.createevenmorerecipes.court.arch.description"
   ]
  }
 }
