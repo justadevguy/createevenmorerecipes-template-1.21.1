@@ -17,6 +17,12 @@ A room has x1 x2 z1 z2 (the walls), y (floor), h, cx, cz, feet (= y+2) and, each
   .chest(table, corner="nw")  .barrel(table, corner="ne")       corners: "nw" "ne" "sw" "se"
   .pillars(inset=2)  .lights()  .traps(kind, count=2)           traps: ruin traps in the floor
   .furnish(kind)                  "barracks", "armory", "storage", "library", "forge" or "cell"
+  .at(dx, dz, block)  .scatter(block, count, sunk=False)  .path("n", "s", block, width)  .channel(block, along, offset, width)
+  .pool(block, radius)  .row(block, side, every)  .ring(block, radius, every)
+  .contents(spawners=[...], vault=..., chest=..., barrel=..., traps=..., furnish=..., pillars=..., scatter=[...],
+            triggers=[...])       the whole inside in one call (see its docstring)
+  b.wall_run(a, b, height) b.fort(x, z, w, d, height, tower, gate="s") b.tent(x, z, w, d) b.hull(x, z, length, beam, keep=0.9)
+  b.bridge(x, z, length, along) b.stairway(x, z, height, facing) b.moat(x, z, w, d) b.decay(a, b, keep=0.85, rubble=None)
 """
 THEMES = {
     "stone": {"floor": "cobblestone|mossy_cobblestone|andesite", "wall": "stone_bricks|stone_bricks|mossy_stone_bricks|cracked_stone_bricks",
@@ -80,6 +86,102 @@ class Room:
     def barrel(self, table, corner="ne"):
         x, z = self.corner(corner)
         self.b.barrel(x, self.feet, z, table)
+        return self
+
+    # ---- hazards, paths and rows: (dx, dz) are off the middle, "on the floor" is where you stand ----
+
+    def at(self, dx, dz, block, dy=0):
+        self.b.put(self.cx + dx, self.feet + dy, self.cz + dz, block)
+        return self
+
+    def mid(self, side, inset=1):
+        """The spot `inset` blocks in from the middle of a side."""
+        return {"n": (self.cx, self.z1 + inset), "s": (self.cx, self.z2 - inset),
+                "w": (self.x1 + inset, self.cz), "e": (self.x2 - inset, self.cz)}[side]
+
+    def spots(self, inset=1, keep_middle=1):
+        """Floor spots in a fixed random order, off the walls, the middle and the doorways."""
+        found = [(x, z) for x in range(self.x1 + inset, self.x2 - inset + 1) for z in range(self.z1 + inset, self.z2 - inset + 1)
+                 if max(abs(x - self.cx), abs(z - self.cz)) > keep_middle and abs(x - self.cx) > 1 and abs(z - self.cz) > 1]
+        return sorted(found, key=lambda s: self.b.chance(s[0], self.y + 7, s[1]))
+
+    def scatter(self, block, count, sunk=False, inset=1):
+        """`count` of a block strewn over the floor (sunk: set into it, for ice, magma, water)."""
+        for x, z in self.spots(inset)[:count]:
+            self.b.put(x, self.y + 1 if sunk else self.feet, z, block)
+        return self
+
+    def path(self, a, b, block, width=1):
+        """A strip in the floor from door to door (or wall to wall) by way of the middle."""
+        for side in (a, b):
+            x, z = self.mid(side)
+            for off in range(-(width // 2), width - width // 2):
+                for px in range(min(x, self.cx), max(x, self.cx) + 1):
+                    for pz in range(min(z, self.cz), max(z, self.cz) + 1):
+                        self.b.put(px + (off if side in "ns" else 0), self.y + 1, pz + (off if side in "we" else 0), block)
+        return self
+
+    def channel(self, block="water", along="x", offset=0, width=1):
+        """A trench in the floor, wall to wall."""
+        for i in range(width):
+            if along == "x":
+                self.b.fill((self.x1 + 1, self.y + 1, self.cz + offset + i), (self.x2 - 1, self.y + 1, self.cz + offset + i), block)
+            else:
+                self.b.fill((self.cx + offset + i, self.y + 1, self.z1 + 1), (self.cx + offset + i, self.y + 1, self.z2 - 1), block)
+        return self
+
+    def pool(self, block, radius=2, dx=0, dz=0):
+        """A round patch set into the floor."""
+        for x in range(self.cx + dx - radius, self.cx + dx + radius + 1):
+            for z in range(self.cz + dz - radius, self.cz + dz + radius + 1):
+                if (x - self.cx - dx) ** 2 + (z - self.cz - dz) ** 2 <= radius * radius + 1 and self.x1 < x < self.x2 \
+                        and self.z1 < z < self.z2:
+                    self.b.put(x, self.y + 1, z, block)
+        return self
+
+    def row(self, block, side, every=2, inset=1, dy=0):
+        """Blocks along a wall, skipping the doorway."""
+        ns = side in "ns"
+        line = self.mid(side, inset)[1 if ns else 0]
+        for i in range((self.x1 if ns else self.z1) + 2, (self.x2 if ns else self.z2) - 1, every):
+            if abs(i - (self.cx if ns else self.cz)) > 1:
+                self.b.put(*((i, self.feet + dy, line) if ns else (line, self.feet + dy, i)), block)
+        return self
+
+    def ring(self, block, radius, every=1, dy=0):
+        """A circle round the middle (dy=-1: set into the floor)."""
+        for x in range(self.cx - radius, self.cx + radius + 1):
+            for z in range(self.cz - radius, self.cz + radius + 1):
+                if abs(((x - self.cx) ** 2 + (z - self.cz) ** 2) ** 0.5 - radius) < 0.5 and (x + z) % every == 0:
+                    self.b.put(x, self.feet + dy, z, block)
+        return self
+
+    def contents(self, spawners=(), vault=None, chest=None, barrel=None, traps=None, furnish=None, pillars=False, lights=True,
+                 scatter=(), triggers=()):
+        """A room's whole inside in one call. spawners: loadouts or (loadout, dx, dz); vault: table or (table, side);
+        chest / barrel: table or (table, corner); traps: (kind, count); scatter: [(block, count)];
+        triggers: [(id, dx, dz) or (id, dx, dz, order)] blocks of triggers_table.py."""
+        pick = lambda v, default: v if isinstance(v, tuple) else (v, default)
+        if pillars:
+            self.pillars()
+        if lights:
+            self.lights()
+        if furnish:
+            self.furnish(furnish)
+        for entry in spawners:
+            self.spawner(*(entry if isinstance(entry, tuple) else (entry,)))
+        if vault:
+            self.vault(*pick(vault, "s"))
+        if chest:
+            self.chest(*pick(chest, "nw"))
+        if barrel:
+            self.barrel(*pick(barrel, "ne"))
+        if traps:
+            self.traps(*traps)
+        for block, count in scatter:
+            self.scatter(block, count)
+        for name, dx, dz, *order in triggers:
+            self.b.trigger(self.cx + dx, self.feet, self.cz + dz, name, *order)
         return self
 
     def pillars(self, inset=2):
@@ -206,6 +308,96 @@ class RoomKit:
         self.column(x + 1, z, y + 2, y + height - 1, t["pillar"])
         for y_ in range(y + 2, y + 5):
             self.put(x + size // 2, y_, z2, "air")
+
+    # ---- open-air shapes: forts, tents, hulls, bridges, moats, decay. y is the ground; things stand at y + 2 ----
+
+    def wall_run(self, a, b, height=4, theme="stone", y=0, crenels=True):
+        """A wall one thick from (x, z) to (x, z), straight or slanted."""
+        t = theme_of(theme)
+        (x1, z1), (x2, z2) = a, b
+        steps = max(abs(x2 - x1), abs(z2 - z1), 1)
+        for i in range(steps + 1):
+            x, z = round(x1 + (x2 - x1) * i / steps), round(z1 + (z2 - z1) * i / steps)
+            self.column(x, z, y, y + 1, t["floor"])
+            self.column(x, z, y + 2, y + 1 + height, t["wall"])
+            if crenels and i % 2 == 0:
+                self.put(x, y + 2 + height, z, t["wall"])
+
+    def fort(self, x, z, w, d, height=4, tower=5, theme="stone", y=0, gate="s"):
+        """Curtain walls with a tower on each corner and a 3 wide gate in the sides named."""
+        x2, z2 = x + w - 1, z + d - 1
+        sides = {"n": ((x, z), (x2, z)), "s": ((x, z2), (x2, z2)), "w": ((x, z), (x, z2)), "e": ((x2, z), (x2, z2))}
+        for side, (a, b) in sides.items():
+            self.wall_run(a, b, height, theme, y)
+        for tx in (x, x2 - tower + 1):
+            for tz in (z, z2 - tower + 1):
+                self.tower(tx, tz, tower, height + 3, theme, y)
+        for side in gate:
+            (ax, az), (bx, bz) = sides[side]
+            mx, mz = (ax + bx) // 2, (az + bz) // 2
+            for off in (-1, 0, 1):
+                px, pz = (mx + off, mz) if side in "ns" else (mx, mz + off)
+                self.column(px, pz, y + 2, y + 4, "air")
+
+    def tent(self, x, z, w=5, d=6, cloth="white_wool", pole="spruce_fence", along="z", y=0):
+        """An A-frame: cloth sloping from both sides to a ridge, open at both ends, a pole under each end of the ridge."""
+        half = (w - 1) // 2
+        for i in range(d):
+            for j in range(w):
+                rise = min(j, w - 1 - j, half)
+                px, pz = (x + j, z + i) if along == "z" else (x + i, z + j)
+                self.put(px, y + 2 + rise, pz, cloth)
+                for py in range(y + 2, y + 2 + rise):
+                    self.put(px, py, pz, pole if j == half and i in (0, d - 1) else "air")
+
+    def hull(self, x, z, length, beam=7, plank="spruce_planks", rib="stripped_spruce_log[axis=y]", height=4, keep=1.0, y=0):
+        """A ship's hull along x, pointed at both ends, decked, a rib every 4th block; keep < 1 knocks planks out."""
+        mid = z + beam // 2
+        for i in range(length):
+            taper = min(1.0, (min(i, length - 1 - i) + 1) / (beam * 0.75))
+            half = max(1, round((beam // 2) * taper))
+            for k in range(height):
+                wide = max(1, half - max(0, height - 2 - k))
+                for off in range(-wide, wide + 1):
+                    px, py, pz = x + i, y + 2 + k, mid + off
+                    edge = abs(off) == wide or k == 0
+                    block = rib if edge and i % 4 == 0 else plank if edge or k == height - 1 else "air"
+                    if block != plank or self.chance(px, py, pz) < keep:
+                        self.put(px, py, pz, block)
+
+    def bridge(self, x, z, length, along="x", width=3, deck="spruce_planks", rail="spruce_fence", y=0):
+        for i in range(length):
+            for j in range(width):
+                px, pz = (x + i, z + j) if along == "x" else (x + j, z + i)
+                self.put(px, y + 1, pz, deck)
+                if rail and j in (0, width - 1):
+                    self.put(px, y + 2, pz, rail)
+
+    def stairway(self, x, z, height, facing="east", block="stone_brick_stairs", under="stone_bricks", width=2, y=0):
+        """Steps climbing toward `facing` from the floor (y + 2 up), solid underneath, head room above."""
+        dx, dz = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}[facing]
+        for i in range(height):
+            for j in range(width):
+                px, pz = x + dx * i + (j if dz else 0), z + dz * i + (j if dx else 0)
+                self.put(px, y + 2 + i, pz, "%s[facing=%s]" % (block, facing))
+                for py in range(y + 2, y + 2 + i):
+                    self.put(px, py, pz, under)
+                self.column(px, pz, y + 3 + i, y + 4 + i, "air")
+
+    def moat(self, x, z, w, d, width=3, depth=2, block="water", y=0):
+        """A ditch round the rectangle, its bed `depth` below the floor top."""
+        for px in range(x - width, x + w + width):
+            for pz in range(z - width, z + d + width):
+                if not (x <= px < x + w and z <= pz < z + d):
+                    self.column(px, pz, y + 2 - depth, y + 1, block)
+
+    def decay(self, a, b, keep=0.85, rubble=None):
+        """Knocks blocks out of a built box, a fixed random share of them; rubble goes where they were."""
+        for x in range(a[0], b[0] + 1):
+            for y in range(a[1], b[1] + 1):
+                for z in range(a[2], b[2] + 1):
+                    if (x, y, z) in self.cells and self.chance(x, y + 31, z) >= keep:
+                        self.put(x, y, z, rubble or "air")
 
     def jigsaw(self, x, y, z, facing, name="empty", target="empty", pool="empty", final="air"):
         """facing: "north_up", "up_north", ... (the jigsaw's orientation). Names and pools without a colon are vanilla's."""

@@ -7,6 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "tacz")]
+import item_hooks  # noqa: E402
 from gun_mods_table import MODS, PAGES  # noqa: E402
 from guns_table import GUNS  # noqa: E402
 from tables_common import Owned, check_keys, g, write_text  # noqa: E402
@@ -17,7 +18,7 @@ TAGS = "tacz/tacz_tags/attachments"
 
 
 def attachment(owned, e, sort, tags):
-    check_keys(e, {"id", "name", "desc", "base", "color", "page", "recipe", "tags", "data"}, {"melee", "effects", "gadget", "hit", "vision", "display"})
+    check_keys(e, {"id", "name", "desc", "base", "color", "page", "recipe", "tags", "data"}, {"melee", "effects", "gadget", "hit", "vision", "display", "hooks"})
     assert e.get("gadget") in (None, "rangefinder", "designator", "magnet", "brass"), aid
     aid, base = e["id"], e["base"]
     assert e["page"] in PAGES, e["page"]
@@ -158,6 +159,7 @@ def main():
     write_tags(tags, [k for k in owned.old if k != "pages"])
     java(owned)
     print("%d attachments, %d removed" % (len(MODS), owned.finish()))
+    item_hooks.main()
 
 
 if __name__ == "__main__":

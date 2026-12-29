@@ -7,6 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import acts
 import genlib as g
 from enemies_table import ENEMIES
 from tables_common import Owned
@@ -30,8 +31,14 @@ ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illag
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
           "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s",
-          "chill": "i", "web": "ni", "nova": "nni"}
-KEYS = {"id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
+          "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
+# the powers that run every tick, so that "below" and "phases" can gate them
+TICKING = {"slam", "pull", "lob", "buff", "heal", "rally", "enrage", "summon", "blink", "leap", "web", "nova", "mortar", "beam",
+           "hook", "turret", "custom", "attack"}
+SHAPES = {"circle", "ring", "cone", "line", "target", "rain"}
+ATTACK_KEYS = {"shape", "size", "inner", "width", "angle", "count", "spread", "warn", "every", "range", "min", "hold",
+               "warn_sound", "sound", "particle", "hit"}
+KEYS = {"phases", "id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
         "egg", "paint", "loot", "does"}
 PAINT = {"body", "legs", "helmet", "chest", "belt", "sash", "shoulders", "boots", "eyes", "studs"}
 
@@ -182,6 +189,10 @@ def check_power(e, power):
             sys.exit("%s: ('below', share, ticking power...) got %r" % (e["id"], power))
         check_power(e, args[1:])
         return
+    if kind == "attack":
+        if len(args) != 1 or not isinstance(args[0], dict):
+            sys.exit("%s: ('attack', {...}) got %r" % (e["id"], power))
+        return
     types = POWERS.get(kind)
     if types is None or len(args) != len(types) or not all(
             isinstance(a, str) if t == "s" else isinstance(a, int if t == "i" else (int, float)) for a, t in zip(args, types)):
@@ -209,9 +220,48 @@ def java_value(v):
     return repr(v) + ("D" if isinstance(v, float) else "")
 
 
-def java_line(e):
+def java_attack(where, a, lang, key):
+    if set(a) - ATTACK_KEYS or a.get("shape") not in SHAPES or "size" not in a or "hit" not in a:
+        acts.fail(where, "attack needs shape (%s), size and hit; keys %s" % (" ".join(sorted(SHAPES)), " ".join(sorted(ATTACK_KEYS))))
+    for name in ("warn_sound", "sound", "particle"):
+        if a.get(name) and ":" not in a[name]:
+            acts.fail(where, "attack %s: write the full id" % name)
+    shape, size = a["shape"], float(a["size"])
+    reach = a.get("range", {"circle": size, "ring": size, "cone": size, "line": size}.get(shape, 24))
+    return ('new AttackSpec("%s", %sD, %sD, %sD, %sD, %d, %sD, %d, %d, %sD, %sD, %s, %s, %s, %s, %s)' % (
+        shape, size, float(a.get("inner", size / 2)), float(a.get("width", 2)), float(a.get("angle", 60)), a.get("count", 5),
+        float(a.get("spread", 6)), round(a.get("warn", 1) * 20), round(a.get("every", 6) * 20), float(reach),
+        float(a.get("min", 0)), str(a.get("hold", True)).lower(), json.dumps(a.get("warn_sound", "")),
+        json.dumps(a.get("sound", "")), json.dumps(a.get("particle", "")), acts.java(where, a["hit"], lang, key)))
+
+
+def all_powers(e, lang):
+    """The "does" list plus what "phases" add: each phase's powers only below its health share, its text said once."""
+    powers = list(e.get("does", []))
+    for n, (share, say, does) in enumerate(e.get("phases", [])):
+        if say:
+            key = "%s.phase.%s.%d" % (M, e["id"], n)
+            lang[key] = say
+            powers.append(("phase", share, key))
+        for power in does:
+            if power[0] not in TICKING:
+                acts.fail("enemies_table.py: " + e["id"], "a phase cannot hold %r" % power[0])
+            powers.append(("below", share, *power))
+    return powers
+
+
+def java_power(e, power, lang):
+    where = "enemies_table.py: " + e["id"]
+    if power[0] == "below":
+        return "MobSpec.p(\"below\", %s, %s)" % (java_value(power[1]), java_power(e, power[2:], lang).partition("(")[2][:-1])
+    if power[0] == "attack":
+        return 'MobSpec.p("attack", %s)' % java_attack(where, power[1], lang, "%s.attack.%s" % (M, e["id"]))
+    return "MobSpec.p(%s)" % ", ".join(java_value(v) for v in power)
+
+
+def java_line(e, lang):
     boss = "BossEvent.BossBarColor." + e["boss"].upper() if e.get("boss") else "null"
-    powers = ", ".join("MobSpec.p(%s)" % ", ".join(java_value(v) for v in power) for power in e.get("does", []))
+    powers = ", ".join(java_power(e, power, lang) for power in all_powers(e, lang))
     return ('        new MobSpec("%s", "%s", 0x%06X, 0x%06X, %s, %s, %s, %s, %s, %s, %d, %s, %s,\n            List.of(%s))' % (
         e["id"], e["base"], *e["egg"], float(e["health"]), float(e.get("armor", 0)), float(e.get("speed", 0)),
         float(e.get("damage", 0)), float(e.get("knockback", 0)), float(e.get("scale", 1)), e.get("xp", 40 if e.get("boss") else 0),
@@ -263,10 +313,16 @@ def write_enemy(owned, e):
 
 def main():
     owned = Owned(HERE / "generated_enemies.json", __file__)
+    rows = []
     for e in ENEMIES:
         write_enemy(owned, e)
-    lines = ",\n".join(java_line(e) for e in ENEMIES)
-    JAVA.write_text("package com.more_recipes.even_more_recipes.mobkit;\n\nimport java.util.List;\n"
+        lang = {}
+        rows.append(java_line(e, lang))
+        if lang:
+            owned.lang(lang)
+    lines = ",\n".join(rows)
+    uses = "".join("import com.more_recipes.even_more_recipes.acts.Act;\n" for _ in [0] if "Act.a(" in lines)
+    JAVA.write_text("package com.more_recipes.even_more_recipes.mobkit;\n\n" + uses + "import java.util.List;\n"
                     "import net.minecraft.world.BossEvent;\n\n"
                     "/** Written by tools/tables/gen_enemies.py from enemies_table.py; do not edit. */\n"
                     "public final class GeneratedMobs {\n    public static final List<MobSpec> MOBS = List.of(%s);\n\n"

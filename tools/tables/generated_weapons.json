@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "bbd4d635bc82",
+  "hash": "24cc539d5bdc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "c5dc3848c44c",
+  "hash": "da624ff4cfdd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "6821c0af1250",
+  "hash": "1897dd8eb260",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -54,7 +54,7 @@
   ]
  },
  "rimebreaker_hammer": {
-  "hash": "7cae5b69875e",
+  "hash": "1f4ef2628199",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",

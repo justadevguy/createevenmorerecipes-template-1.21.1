@@ -6,6 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+import item_hooks  # noqa: E402
 from gear_table import GEAR  # noqa: E402
 from travel_art import clone, sheet  # noqa: E402
 from tables_common import Owned, action_code, action_words, check_actions, check_fluid, check_keys, fluid_id, g, names, one, said, title, write_text  # noqa: E402
@@ -64,7 +65,7 @@ def travel_entry(e, kind, args, owned):
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown", "self"})
+    check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown", "self", "hooks"})
     kind, *arg = e["kind"] if isinstance(e["kind"], tuple) else (e["kind"],)
     if kind not in ("tool", "drink", "spray", "throw", "wear", "tank") or len(arg) != (kind not in ("tool", "drink")) or kind in ("wear", "tank") and arg[0] not in SLOTS:
         sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear" or "tank", "%s")' % (uid, '" | "'.join(SLOTS)))
@@ -163,6 +164,7 @@ def main():
                     **g.info(uid, " ".join(filter(None, (e["info"], when + ": " + what[0].lower() + what[1:], power))))})
     write_text(JAVA, java(rows))
     print("%d gear items, %d removed" % (len(GEAR), owned.finish()))
+    item_hooks.main()
 
 
 if __name__ == "__main__":

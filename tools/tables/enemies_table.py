@@ -44,6 +44,15 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("thorns", damage)                         hurts whoever hits it in melee
     ("death_blast", power) ("death_spawn", entity id, count)
     ("custom", name)                           a hand-written one: MobPowers.CUSTOM.put(name, ...)
+    ("attack", {...})                          a composed attack: a shape marked on the ground, then actions for who is in it
+        shape    "circle" (around itself) "ring" (circle with a safe middle, "inner") "cone" ("angle" 60) "line" ("width" 2)
+                 "target" (circle where the target stands) "rain" ("count" 5 circles within "spread" 6 of the target)
+        size     radius, or length of a cone or line
+        warn 1, every 6 (seconds); range (starts when the target is this near; default: size, or 24 for target and rain), min
+        hit      actions, tools/tables/acts.py ("damage", "effect", "knock", "chill", "fire", "summon", "cloud", "blocks" ...)
+        warn_sound, sound, particle (ids); hold False: keeps walking while it warns
+    Several attacks take turns: a mob warns one at a time.
+  phases    [(health share, "line said once" or None, [ticking powers, "attack" included])]: what joins in below that health
 A structure's spawner loadouts and arenas name these enemies by their id (structures_table.py).
 
 Example:
