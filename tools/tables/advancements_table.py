@@ -157,4 +157,12 @@ ADVANCEMENTS = [
      {'get': ['tacz:attachment@createevenmorerecipes:legion_marksman_scope', 'tacz:attachment@createevenmorerecipes:warlord_reflex_sight', 'tacz:attachment@createevenmorerecipes:sentinel_laser', 'tacz:attachment@createevenmorerecipes:dreadnought_compensator', 'tacz:attachment@createevenmorerecipes:overseers_stock'], 'frame': 'goal'}),
     ("tacz_mods/rack", "attachment_rack", "tacz_mods/root", "A Place for Everything", "Place an Attachment Rack",
      {"place": "attachment_rack"}),
+    # Evoker's Court chat 1
+    ("court/root", "torn_court_page", None, "The Evoker's Court", "Take a page from the Court's people",
+     {"background": "minecraft:textures/block/dark_oak_planks.png"}),
+    ("court/sweep", "court_shard", "court/root", "Know Your Enemy", "Kill every kind of the Court's people",
+     {"kill": ["createevenmorerecipes:hex_acolyte", "createevenmorerecipes:bone_binder", "createevenmorerecipes:lantern_keeper", "createevenmorerecipes:relic_delver", "createevenmorerecipes:mirror_illusionist", "createevenmorerecipes:court_guard", "createevenmorerecipes:relic_beast"], "frame": "goal"}),
+    ("court/writ", "magister_writ", "court/root", "By Summons", "Put a Magister's Writ together"),
+    ("court/magister", "magister_signet", "court/writ", "Court Adjourned", "Defeat the Court Magister",
+     {"kill": "createevenmorerecipes:court_magister", "frame": "challenge", "xp": 100}),
 ]

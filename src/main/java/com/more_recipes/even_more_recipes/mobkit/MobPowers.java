@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import net.minecraft.world.entity.monster.Vex;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -100,6 +101,9 @@ public final class MobPowers {
         Mob mob = (Mob) event.getEntity();
         if (spec.boss() != null)
             mob.setPersistenceRequired();
+        MobSpec.Power guard = spec.power("bodyguard");
+        if (guard != null)
+            mob.goalSelector.addGoal(1, new BodyguardGoal(mob, guard.d(0)));
         if (mob.getPersistentData().getBoolean(KEY + "kitted"))
             return;
         mob.getPersistentData().putBoolean(KEY + "kitted", true);
@@ -281,6 +285,11 @@ public final class MobPowers {
                 }
             }
             case "nova" -> nova(level, mob, power, target);
+            case "warded" -> { // ally id, radius, share: a thread of light from each ally that keeps the ward up
+                if (mob.tickCount % 10 == 0)
+                    for (Mob ally : wardens(mob, power))
+                        thread(level, ally.getEyePosition(), mob.getEyePosition());
+            }
             case "mortar" -> MobAttacks.mortar(level, mob, power);
             case "beam" -> MobAttacks.beam(level, mob, power);
             case "hook" -> MobAttacks.hook(level, mob, power);
@@ -299,6 +308,20 @@ public final class MobPowers {
             }
             case "custom" -> CUSTOM.getOrDefault(power.s(0), (m, p) -> { }).accept(mob, power);
             default -> { } // the others answer to damage, death or arrows
+        }
+    }
+
+    private static List<Mob> wardens(Mob mob, MobSpec.Power power) {
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(power.s(0)));
+        return mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(power.d(1)),
+            other -> other != mob && other.isAlive() && other.getType() == type);
+    }
+
+    private static void thread(ServerLevel level, Vec3 from, Vec3 to) {
+        int points = Math.max(2, (int) (from.distanceTo(to) * 1.5));
+        for (int i = 0; i <= points; i++) {
+            Vec3 at = from.lerp(to, (double) i / points);
+            level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 1, 0, 0, 0, 0);
         }
     }
 
@@ -378,6 +401,11 @@ public final class MobPowers {
             BlockPos at = by.blockPosition().offset(by.getRandom().nextInt(5) - 2, 0, by.getRandom().nextInt(5) - 2);
             if (type.spawn(level, at, MobSpawnType.MOB_SUMMONED) instanceof Mob helper) {
                 helper.setTarget(by.getTarget());
+                if (helper instanceof Vex vex) { // called up for a while, not for good
+                    vex.setOwner(by);
+                    vex.setBoundOrigin(by.blockPosition());
+                    vex.setLimitedLife(20 * 45 + by.getRandom().nextInt(100));
+                }
                 if (by.getPersistentData().contains("cemr_siege"))
                     helper.getPersistentData().putLong("cemr_siege", by.getPersistentData().getLong("cemr_siege"));
                 level.sendParticles(ParticleTypes.POOF, helper.getX(), helper.getY() + 1, helper.getZ(), 8, 0.3, 0.5, 0.3, 0);
@@ -401,6 +429,11 @@ public final class MobPowers {
                 };
                 if (matches)
                     event.setAmount(event.getAmount() * (float) power.d(1));
+            } else if (power.kind().equals("warded")) {
+                if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && !wardens(mob, power).isEmpty()) {
+                    event.setAmount(event.getAmount() * (float) power.d(2));
+                    mob.playSound(SoundEvents.AMETHYST_BLOCK_HIT, 1.5F, 0.6F);
+                }
             } else if (power.kind().equals("front_armor")) { // share kept from the front, share from behind
                 Vec3 from = source.getEntity() != null ? source.getEntity().position() : source.getSourcePosition();
                 if (from != null && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {

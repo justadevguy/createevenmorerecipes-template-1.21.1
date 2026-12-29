@@ -1352,5 +1352,54 @@
    "item.createevenmorerecipes.omen_essence",
    "item.createevenmorerecipes.omen_essence.tooltip.summary"
   ]
+ },
+ "court_shard": {
+  "hash": "8f014ad8651e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/court_shard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/court_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.court_shard",
+   "item.createevenmorerecipes.court_shard.tooltip.summary"
+  ]
+ },
+ "torn_court_page": {
+  "hash": "b0615fd4fb84",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/torn_court_page.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/torn_court_page.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.torn_court_page",
+   "item.createevenmorerecipes.torn_court_page.tooltip.summary"
+  ]
+ },
+ "magister_writ": {
+  "hash": "bab50c46cb62",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/magister_writ.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/magister_writ.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/magister_writ.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.magister_writ",
+   "item.createevenmorerecipes.magister_writ.tooltip.summary"
+  ]
+ },
+ "magister_signet": {
+  "hash": "a69f6f9fedfb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/magister_signet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/magister_signet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.magister_signet",
+   "item.createevenmorerecipes.magister_signet.tooltip.summary"
+  ]
  }
 }

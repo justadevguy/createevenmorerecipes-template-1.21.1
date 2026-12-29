@@ -54,6 +54,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":everfrost_shard",  # Frozen Vaults: loot only
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)
     MOD + ":overseer_core",  # Trial Chambers: dropped by the Overseer
+    MOD + ":torn_court_page",  # Evoker's Court: dropped by the Court's people
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
     MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine

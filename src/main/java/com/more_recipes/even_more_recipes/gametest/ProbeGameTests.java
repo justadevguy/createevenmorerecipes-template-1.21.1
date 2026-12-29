@@ -272,8 +272,10 @@ public class ProbeGameTests {
                 + (player.heard.isEmpty() ? "" : ", told " + player.heard));
             player.heard.clear();
         }, () -> {
+            say("afterwards near: " + around(level, centre, mob));
             player.discard();
             mob.discard();
+            level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(centre).inflate(HALF)).forEach(Entity::discard);
         });
     }
 

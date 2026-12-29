@@ -1,0 +1,24 @@
+{
+ "magisters_lectern": {
+  "hash": "d28212d9e7b5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/magisters_lectern.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/magisters_lectern.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/magisters_lectern.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/magisters_lectern.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/magisters_lectern.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:magisters_lectern"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.magisters_lectern",
+   "createevenmorerecipes.trigger.magisters_lectern.say0",
+   "block.createevenmorerecipes.magisters_lectern.tooltip.summary",
+   "createevenmorerecipes.info.item.magisters_lectern"
+  ]
+ }
+}

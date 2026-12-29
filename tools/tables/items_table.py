@@ -206,4 +206,11 @@ ITEMS = [
      {"tip": "Lets _Omen Essence_ jump two levels. Usually comes back out.", "stack": 16, "gate": "thermal"}),
     ("omen_essence", ("crystal", (84, 44, 108), (150, 232, 200)), [],
      {"tip": "Drawn from illagers by an _Omen Collector_."}),
+    # Evoker's Court chat 1 (loot only, but the writ put together from pages)
+    ("court_shard", ("crystal", (128, 80, 180), (150, 240, 120)), [], {"tip": "Splinter of the Court's wards. Its people carry them."}),
+    ("torn_court_page", "minecraft:item/paper@#b89ad0", [], {"tip": "A torn page of the _Court's_ summons. Four make a _Magister's Writ_."}),
+    ("magister_writ", "minecraft:item/map@#a070d0", ("shapeless", ["4x torn_court_page"], 1),
+     {"name": "Magister's Writ", "tip": "Lay it on a _Magister's Lectern_ to call the Magister. Stand ready.", "stack": 16}),
+    ("magister_signet", ("ring", (230, 190, 70), (140, 70, 190)), [],
+     {"name": "Magister's Signet", "tip": "Taken from _the Court Magister_.", "fireproof": True}),
 ]

@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:magister_signet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.court.magister.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.court.magister.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:court/writ",
+  "criteria": {
+    "court_magister": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:court_magister"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "court_magister"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

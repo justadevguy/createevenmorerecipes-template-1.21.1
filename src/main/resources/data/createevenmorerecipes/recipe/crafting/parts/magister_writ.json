@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:torn_court_page"
+    },
+    {
+      "item": "createevenmorerecipes:torn_court_page"
+    },
+    {
+      "item": "createevenmorerecipes:torn_court_page"
+    },
+    {
+      "item": "createevenmorerecipes:torn_court_page"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:magister_writ"
+  }
+}
