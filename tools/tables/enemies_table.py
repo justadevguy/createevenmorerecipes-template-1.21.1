@@ -4,9 +4,9 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
 
   id, name, about (the JEI page: what it does and how to beat it)
   base      "zombie" | "husk" | "skeleton" | "stray" | "bogged" | "spider" | "breeze" | "pillager" | "vindicator" | "caster" | "illusioner" | "ravager" | "wolf" |
-            "walker" | "turret"
+            "walker" | "turret" | "drone"
             It moves, fights and looks like that mob ("caster": an evoker that keeps its distance and only uses "does"; "walker": a big slow-turning war
-            machine; "turret": never moves, needs the "turret" power. Those two are painted with "body", "studs", "eyes").
+            machine; "turret": never moves, needs the "turret" power; "drone": flies over the nearest war machine or its target. Those three are painted with "body", "studs", "eyes").
   health; optional armor, speed, damage (0 or left out: the base's), knockback (resistance 0-1), scale, xp
   holds     item id in its hand ("" for none); a banner is worn on the head. Left out: what the base usually carries
   boss      "red" | "purple" | "white" | "yellow" | "green" | "blue" | "pink": a boss bar; never despawns
@@ -43,6 +43,9 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("resist", "projectile"|"fire"|"explosion"|"magic", share of the damage it still takes)
     ("thorns", damage)                         hurts whoever hits it in melee
     ("death_blast", power) ("death_spawn", entity id, count)   (vexes so called fade after 45 s)
+    ("burrow", radius, damage, cooldown)       digs in (unharmed) and bursts up under its target, the spot marked first
+    ("mines", range, cooldown)                 drops a Legion Mine (triggers_table.py) behind it (needs mob griefing)
+    ("aegis", radius, share)                   war machines that near take only this share of damage
     ("warded", ally id, radius, share)         while such an ally lives that near, only this share of damage gets through
     ("bodyguard", radius)                      stands between the nearest spellcaster and its enemy and lends it resistance
     ("custom", name)                           a hand-written one: MobPowers.CUSTOM.put(name, ...)
@@ -263,4 +266,37 @@ ENEMIES = [
               ("minecraft:emerald", 10, 20), ("minecraft:experience_bottle", 4, 8)],
      "about": "First of the Court's masters, called at a Magister's Lectern. It hexes the ground you stand on. Hurt, it calls "
               "Lantern Keepers, and their light wards it: break them first. Near death it rains hexes."},
+    # War Ruins III chat 2: the war machines that wake up
+    {"id": "burrower", "name": "Burrower", "base": "spider", "health": 40, "armor": 8, "knockback": 0.5, "scale": 1.2,
+     "egg": (0x6a5232, 0xff9020), "paint": {"body": ((44, 34, 24), (150, 128, 94)), "studs": (230, 140, 40)},
+     "does": [("burrow", 2.5, 10, 140)],
+     "loot": [("createevenmorerecipes:salvaged_gearbox", 0, 2), ("minecraft:redstone", 0, 2)],
+     "about": "Digs in and bursts up under you. A ring marks the spot: step out of it, then strike while it is above ground."},
+    {"id": "flame_strider", "name": "Flame Strider", "base": "walker", "health": 90, "armor": 8, "speed": 0.3, "damage": 6,
+     "knockback": 0.7, "scale": 0.75, "egg": (0x4a2a20, 0xff5a10),
+     "paint": {"body": ((48, 24, 18), (160, 92, 60)), "studs": (220, 150, 60), "eyes": (255, 90, 20)},
+     "does": [("resist", "fire", 0.1), ("front_armor", 0.6, 1.5), ("death_blast", 2),
+              ("attack", {"shape": "cone", "size": 7, "angle": 70, "warn": 1.2, "every": 5, "particle": "minecraft:flame",
+                          "warn_sound": "minecraft:block.blastfurnace.fire_crackle", "sound": "minecraft:item.firecharge.use",
+                          "hit": [("damage", 6, "fire"), ("fire", 5)]})],
+     "loot": [("createevenmorerecipes:salvaged_gun_tube", 1, 2), ("createevenmorerecipes:salvaged_gearbox", 0, 2),
+              ("minecraft:blaze_powder", 0, 2)],
+     "about": "Long-legged and quick, with a flamethrower. The flames fill a cone ahead of it: get to its side or back."},
+    {"id": "aegis_drone", "name": "Aegis Drone", "base": "drone", "health": 24, "armor": 6, "egg": (0x2a3a52, 0x50c8ff),
+     "paint": {"body": ((24, 34, 56), (100, 134, 180)), "eyes": (80, 210, 255)},
+     "does": [("aegis", 10, 0.35)],
+     "loot": [("createevenmorerecipes:salvaged_optic", 1, 1), ("minecraft:amethyst_shard", 0, 2)],
+     "about": "Shields nearby war machines: they take about a third of the damage. Shoot it down first."},
+    {"id": "repair_drone", "name": "Repair Drone", "base": "drone", "health": 20, "armor": 4, "egg": (0x2e4a34, 0x60e070),
+     "paint": {"body": ((24, 48, 30), (108, 160, 112)), "eyes": (90, 240, 110)},
+     "does": [("heal", 10, 8, 60)],
+     "loot": [("createevenmorerecipes:salvaged_gearbox", 1, 1), ("minecraft:glowstone_dust", 0, 2)],
+     "about": "Welds its side back together. A fight goes on for ever until it is destroyed."},
+    {"id": "mine_layer", "name": "Mine Layer", "base": "walker", "health": 70, "armor": 8, "speed": 0.26, "damage": 5,
+     "knockback": 0.6, "scale": 0.65, "egg": (0x40463a, 0xd0b030),
+     "paint": {"body": ((34, 40, 28), (122, 132, 96)), "studs": (210, 180, 50), "eyes": (240, 210, 60)},
+     "does": [("mines", 16, 90), ("front_armor", 0.6, 1.5), ("death_blast", 2)],
+     "loot": [("createevenmorerecipes:salvaged_gearbox", 1, 2), ("createevenmorerecipes:salvaged_gun_tube", 0, 1),
+              ("minecraft:gunpowder", 1, 4)],
+     "about": "Scatters mines behind it while it stalks you. Sneak across them, or lure it onto open ground."},
 ]

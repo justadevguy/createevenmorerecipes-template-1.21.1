@@ -42,6 +42,51 @@ final class MachineModels {
         }
     }
 
+    /** The flying machine: a squat body with a core on its back, a sensor in front and four spinning rotors. */
+    static final class Drone extends MobRenderer<Mob, DroneModel> {
+        private final ResourceLocation skin;
+
+        Drone(EntityRendererProvider.Context context, ResourceLocation skin) {
+            super(context, new DroneModel(), 0.4F);
+            this.skin = skin;
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Mob entity) {
+            return skin;
+        }
+    }
+
+    static final class DroneModel extends HierarchicalModel<Mob> {
+        private static final String[] ROTORS = {"a", "b", "c", "d"};
+        private final ModelPart root;
+
+        DroneModel() {
+            MeshDefinition mesh = new MeshDefinition();
+            PartDefinition parts = mesh.getRoot();
+            parts.addOrReplaceChild("body", box(0, 16, -6, 14, -6, 12, 7, 12), PartPose.ZERO);
+            parts.addOrReplaceChild("core", box(0, 0, -4, 12, -2, 8, 2, 8), PartPose.ZERO);
+            parts.addOrReplaceChild("eye", box(32, 0, -3, 16, -7, 6, 2, 1), PartPose.ZERO);
+            parts.addOrReplaceChild("arms", box(0, 40, -12, 15, -1, 24, 1, 2).texOffs(0, 34).addBox(-1, 15, -12, 2, 1, 24),
+                PartPose.ZERO);
+            float[][] at = {{-12, 0}, {12, 0}, {0, -12}, {0, 12}};
+            for (int i = 0; i < 4; i++)
+                parts.addOrReplaceChild(ROTORS[i], box(56, 40, -5, 0, -0.5F, 10, 1, 1), PartPose.offset(at[i][0], 13, at[i][1]));
+            root = LayerDefinition.create(mesh, 128, 64).bakeRoot();
+        }
+
+        @Override
+        public ModelPart root() {
+            return root;
+        }
+
+        @Override
+        public void setupAnim(Mob mob, float swing, float amount, float age, float headYaw, float headPitch) {
+            for (String name : ROTORS)
+                root.getChild(name).yRot = age * 1.9F;
+        }
+    }
+
     static final class Model extends HierarchicalModel<Mob> {
         private final ModelPart root;
         private final boolean walker;

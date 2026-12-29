@@ -1,6 +1,10 @@
 {
   "values": [
+    "createevenmorerecipes:aegis_drone",
+    "createevenmorerecipes:flame_strider",
     "createevenmorerecipes:hoarfrost_engine",
+    "createevenmorerecipes:mine_layer",
+    "createevenmorerecipes:repair_drone",
     "createevenmorerecipes:sentry_turret",
     "createevenmorerecipes:siege_walker",
     "createevenmorerecipes:sleet_breeze",

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/legion_mine"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/legion_mine"
+    }
+  }
+}

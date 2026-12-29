@@ -117,6 +117,19 @@ LOADOUTS = {
                       "ominous": [("stray", 2), ("frost_weaver", 3), ("sleet_breeze", 2)], "total": 4, "at_once": 2, "reward": "trial"},
     "trial_frozen_cistern": {"normal": [("drowned", 4), ("rime_husk", 1)], "ominous": [("drowned", 4), ("icebound_sentry", 2)],
                              "total": 4, "at_once": 2, "reward": "trial"},
+    # War Ruins III chat 2: the works
+    "graveyard_field": {"normal": [("burrower", 2), ("repair_drone", 1), ("sapper", 2), ("zombie", 2)],
+                        "ominous": [("burrower", 3), ("repair_drone", 2), ("sentry_turret", 1), ("sapper", 2)], "total": 6, "at_once": 2},
+    "graveyard_wrecks": {"normal": [("burrower", 2), ("repair_drone", 1), ("aegis_drone", 1)],
+                         "ominous": [("burrower", 3), ("repair_drone", 1), ("aegis_drone", 1), ("sentry_turret", 1)], "total": 5, "at_once": 2},
+    "factory_floor": {"normal": [("flame_strider", 1), ("repair_drone", 1), ("husk", 3), ("sapper", 2)],
+                      "ominous": [("flame_strider", 2), ("repair_drone", 1), ("aegis_drone", 1), ("sapper", 2)], "total": 6, "at_once": 2},
+    "factory_line": {"normal": [("mine_layer", 1), ("aegis_drone", 1), ("sentry_turret", 2), ("vindicator", 2)],
+                     "ominous": [("mine_layer", 2), ("aegis_drone", 1), ("flame_strider", 1), ("sentry_turret", 2)], "total": 6, "at_once": 2},
+    "airfield_apron": {"normal": [("mine_layer", 1), ("aegis_drone", 1), ("pillager", 3), ("legion_marksman", 1)],
+                       "ominous": [("mine_layer", 2), ("aegis_drone", 1), ("repair_drone", 1), ("legion_marksman", 2)], "total": 7, "at_once": 2},
+    "airfield_hangar": {"normal": [("flame_strider", 1), ("burrower", 1), ("repair_drone", 1), ("vindicator", 2)],
+                        "ominous": [("flame_strider", 1), ("burrower", 2), ("repair_drone", 1), ("mine_layer", 1)], "total": 5, "at_once": 2},
     "trial_puzzle": {"normal": [("frost_weaver", 2), ("rime_husk", 2), ("icebound_sentry", 1)],
                      "ominous": [("frost_weaver", 2), ("rime_husk", 2), ("icebound_sentry", 2), ("sleet_breeze", 1)],
                      "total": 4, "at_once": 2, "reward": "trial"},
@@ -253,6 +266,8 @@ VAULTS = {
     "stronghold": (9, _BATTLE_VAULT + [("totem_of_undying", 1, 1, 3), ("enchanted_golden_apple", 1, 1, 2),
                                      ("tacz:attachment@createevenmorerecipes:dreadnought_compensator", 1, 1, 2),
                                      ("tacz:attachment@createevenmorerecipes:warlord_reflex_sight", 1, 1, 1)], PLATE),
+    **{name: (6, _BATTLE_VAULT, TROPHY % trophy) for name, trophy in (
+        ("graveyard", "graveyard"), ("factory", "factory"), ("airfield", "airfield"))},
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
                            ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5), (_SIGHT, 1, 1, 2),
                            (_MUZZLE, 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 1)]),
@@ -920,6 +935,114 @@ def stronghold(b):
     b.spawner(W - 9, 1, 28, "hold_court")
 
 
+# War Ruins III chat 2: the works, where the machines wake up
+def _wreck(b, x, z):
+    """A walker that fell where it stood: two legs, a torso tipped over them, a cold core."""
+    plate = "createevenmorerecipes:rusted_plating"
+    for dx in (0, 4):
+        b.column(x + dx, z, 1, 3, "iron_bars")
+        b.put(x + dx, 1, z + 1, "iron_block")
+    b.fill((x, 4, z - 1), (x + 4, 5, z + 1), plate)
+    b.fill((x + 1, 6, z - 1), (x + 3, 6, z), plate)
+    b.put(x + 2, 5, z + 2, "redstone_lamp[lit=false]")
+    b.put(x + 5, 4, z, "iron_bars")
+
+
+def graveyard(b):
+    W, H, D = b.size
+    cx = W // 2
+    _ground(b, "coarse_dirt|coarse_dirt|gravel|podzol")
+    for x, z in ((3, 7), (21, 5), (6, 24), (22, 22)):
+        _wreck(b, x, z)
+    for x, z in ((12, 6), (9, 14), (25, 14), (15, 27), (27, 18), (5, 17)):
+        b.column(x, z, 1, 2, "createevenmorerecipes:rusted_plating")
+        b.put(x + 1, 1, z, "iron_bars")
+    # the scrap shed where the salvage was stacked
+    r = b.room(cx - 5, 11, 11, 9, h=6, theme="stone", y=0, doors="sw")
+    r.lights()
+    r.vault("graveyard", "n").chest("battle", "nw").barrel("ammo_cache", "ne")
+    b.spawner(cx - 7, 1, 7, "graveyard_wrecks")
+    b.spawner(cx + 8, 1, 23, "graveyard_field")
+    b.spawner(cx - 6, 1, 23, "graveyard_field")
+    b.bell(cx + 3, 1, 23, ["legion_hookman", "vindicator"])
+
+
+def factory(b):
+    W, H, D = b.size
+    cx = W // 2
+    brick = "bricks|bricks|cracked_stone_bricks|stone_bricks"
+    b.fill((0, 0, 0), (W - 1, 0, D - 1), "stone|andesite|gravel")
+    b.fill((0, 1, 0), (W - 1, H - 1, D - 1), "air")
+    b.walls((1, 1, 1), (W - 2, 8, D - 2), brick)
+    for x in range(1, W - 1, 4):
+        b.column(x, 1, 9, 10, "bricks")
+        b.put(x, 11, 1, "campfire[lit=true,signal_fire=true]")
+    b.fill((1, 9, 2), (W - 2, 9, 4), "createevenmorerecipes:rusted_plating")
+    b.fill((cx - 2, 1, D - 2), (cx + 2, 4, D - 2), "air")
+    # the two lines: furnaces still lit, presses still falling
+    for x in (6, W - 7):
+        for z in range(6, D - 8, 3):
+            b.put(x - 2 if x < cx else x + 2, 1, z, "blast_furnace[facing=%s,lit=true]" % ("east" if x < cx else "west"))
+            b.put(x, 1, z, "polished_andesite")
+        b.fill((x, 6, 5), (x, 6, D - 9), "createevenmorerecipes:rusted_plating")
+        for z in (8, 14, 20):
+            b.column(x, z, 7, 8, "chain[axis=y]")
+            b.trap(x, 5, z, "ruin_press", "down")
+    for z in (10, 18):
+        b.trap(1 + 1, 2, z, "ruin_flame_vent", "east")
+        b.trap(W - 3, 2, z, "ruin_flame_vent", "west")
+    b.fill((cx - 1, 0, 4), (cx + 1, 0, D - 6), "smooth_stone")
+    for x in (3, W - 4):
+        for z in (4, 12, 22):
+            b.put(x, 4, z, "lantern[hanging=true]")
+            b.column(x, z, 5, 8, "chain[axis=y]")
+    b.vault(cx, 1, 3, "south", "factory")
+    b.chest(3, 1, 2, "south", "battle")
+    b.chest(W - 4, 1, 2, "south", "battle")
+    b.barrel(3, 1, D - 3, "ammo_cache")
+    b.barrel(W - 4, 1, D - 3, "ammo_cache")
+    for x in (cx - 4, cx + 4):
+        b.dump(x, 1, 5)
+    b.spawner(cx, 1, 8, "factory_line")
+    b.spawner(cx - 5, 1, 18, "factory_floor")
+    b.spawner(cx + 5, 1, 18, "factory_floor")
+
+
+def airfield(b):
+    W, H, D = b.size
+    cz = D // 2
+    b.fill((0, 0, 0), (W - 1, 0, D - 1), "coarse_dirt|grass_block|gravel")
+    b.fill((0, 1, 0), (W - 1, H - 1, D - 1), "air")
+    b.fill((1, 0, cz - 3), (W - 2, 0, cz + 3), "stone|andesite|smooth_stone|gravel")
+    for x in range(3, W - 3, 4):
+        b.fill((x, 0, cz), (x + 1, 0, cz), "white_concrete")
+    # the plane that never got up: a broken fuselage and one wing across the runway
+    plate = "createevenmorerecipes:rusted_plating"
+    b.fill((14, 1, cz - 1), (28, 3, cz + 1), plate)
+    b.fill((15, 2, cz), (27, 2, cz), "air")
+    b.fill((20, 1, cz - 1), (21, 3, cz + 1), "air")
+    b.fill((17, 2, cz - 7), (19, 2, cz + 6), plate)
+    b.fill((14, 4, cz), (15, 6, cz), plate)
+    b.put(29, 2, cz, "iron_bars")
+    b.chest(16, 1, cz, "east", "battle")
+    # control tower and hangar
+    b.tower(2, 1, 6, 9, theme="stone")
+    b.put(4, 1, 8, "createevenmorerecipes:war_crate")
+    r = b.room(W - 17, 0, 15, 10, h=7, theme="stone", y=0, doors="sw")
+    r.lights()
+    r.vault("airfield", "n").chest("battle", "ne").barrel("ammo_cache", "nw")
+    r.spawner("airfield_hangar", 3)
+    for x in range(10, W - 6, 6):
+        for z in (cz - 5, cz + 5):
+            b.column(x, z, 1, 2, "cobblestone_wall")
+            b.put(x, 3, z, "createevenmorerecipes:war_brazier")
+    b.dump(10, 1, D - 4)
+    b.dump(11, 1, D - 4)
+    b.bell(8, 1, cz + 6, ["pillager", "legion_grenadier"])
+    b.spawner(10, 1, cz - 5, "airfield_apron")
+    b.spawner(33, 1, cz + 6, "airfield_apron")
+
+
 _SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
             "minecraft:snowy_plains", "minecraft:meadow", "minecraft:sunflower_plains"]
 
@@ -959,6 +1082,17 @@ STRUCTURES = [
      "where": "surface", "depth": 1, "size": (47, 18, 47), "spacing": 90, "separation": 40, "salt": 301884725,
      "biomes": _SURFACE + ["#minecraft:is_badlands", "#minecraft:is_mountain"], "build": stronghold, "group": "battle",
      "own_map": True},
+    # War Ruins III: the works, where older machines wake up
+    {"id": "walker_graveyard", "name": "Walker Graveyard", "about": "Find where the old walkers fell", "icon": "iron_block",
+     "where": "surface", "depth": 1, "size": (33, 12, 33), "spacing": 48, "separation": 20, "salt": 519283746,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert", "minecraft:swamp"], "build": graveyard, "group": "works"},
+    {"id": "munitions_factory", "name": "Munitions Factory", "about": "Find the factory that never stopped", "icon": "blast_furnace",
+     "where": "surface", "depth": 1, "size": (31, 14, 31), "spacing": 56, "separation": 24, "salt": 643019872,
+     "biomes": _SURFACE, "build": factory, "group": "works"},
+    {"id": "crashed_airfield", "name": "Crashed Airfield", "about": "Find the airfield and the plane that never left it", "icon": "feather",
+     "where": "surface", "depth": 1, "size": (47, 14, 31), "spacing": 60, "separation": 26, "salt": 180745523,
+     "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:snowy_plains", "minecraft:meadow",
+                "minecraft:desert", "#minecraft:is_savanna"], "build": airfield, "group": "works"},
 ]
 
 # ---- rooms of the vanilla trial chambers -------------------------------------------------------------------------------

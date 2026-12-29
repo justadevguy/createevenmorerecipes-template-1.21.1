@@ -291,6 +291,14 @@ public final class MobPowers {
                         thread(level, ally.getEyePosition(), mob.getEyePosition());
             }
             case "mortar" -> MobAttacks.mortar(level, mob, power);
+            case "burrow" -> MobAttacks.burrow(level, mob, power);
+            case "mines" -> MobAttacks.mines(level, mob, power);
+            case "aegis" -> { // radius, share: a thread of light to each war machine it covers
+                if (mob.tickCount % 10 == 0)
+                    for (Mob ally : level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(power.d(0)),
+                            other -> other != mob && other.isAlive() && isMachine(other) && near(mob, other, power.d(0))))
+                        thread(level, mob.getEyePosition(), ally.getEyePosition());
+            }
             case "beam" -> MobAttacks.beam(level, mob, power);
             case "hook" -> MobAttacks.hook(level, mob, power);
             case "turret" -> MobAttacks.turret(level, mob, power);
@@ -419,6 +427,8 @@ public final class MobPowers {
             return;
         Mob mob = (Mob) event.getEntity();
         DamageSource source = event.getSource();
+        if (isMachine(mob) && spec.power("aegis") == null && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+            aegis(mob, event);
         for (MobSpec.Power power : spec.powers()) {
             if (power.kind().equals("resist")) { // "projectile" | "fire" | "explosion" | "magic", share of the damage kept
                 boolean matches = switch (power.s(0)) {
@@ -448,6 +458,28 @@ public final class MobPowers {
                 && !source.is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS)) {
                 attacker.hurt(mob.damageSources().thorns(mob), (float) power.d(0));
             }
+        }
+    }
+
+    /** Walkers, turrets, drones and burrowers: what an Aegis Drone covers and a drone hovers over. */
+    public static boolean isMachine(Entity entity) {
+        MobSpec spec = specOf(entity);
+        return spec != null && (spec.base().equals("walker") || spec.base().equals("turret") || spec.base().equals("drone")
+            || spec.power("burrow") != null);
+    }
+
+    /** The strongest Aegis Drone in range takes its share off; they do not stack. */
+    private static void aegis(Mob mob, LivingIncomingDamageEvent event) {
+        double kept = 1;
+        for (Mob other : mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(16), Mob::isAlive)) {
+            MobSpec spec = specOf(other);
+            MobSpec.Power power = spec == null ? null : spec.power("aegis");
+            if (power != null && near(other, mob, power.d(0)))
+                kept = Math.min(kept, power.d(1));
+        }
+        if (kept < 1) {
+            event.setAmount(event.getAmount() * (float) kept);
+            mob.playSound(SoundEvents.AMETHYST_BLOCK_HIT, 1.5F, 1.4F);
         }
     }
 

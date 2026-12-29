@@ -8,6 +8,9 @@
     "createevenmorerecipes:crashed_dreadnought",
     "createevenmorerecipes:drowned_dock",
     "createevenmorerecipes:artillery_fort",
-    "createevenmorerecipes:rail_depot"
+    "createevenmorerecipes:rail_depot",
+    "createevenmorerecipes:walker_graveyard",
+    "createevenmorerecipes:munitions_factory",
+    "createevenmorerecipes:crashed_airfield"
   ]
 }

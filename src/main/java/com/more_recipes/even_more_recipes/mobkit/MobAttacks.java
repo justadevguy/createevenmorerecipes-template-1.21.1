@@ -1,5 +1,13 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
@@ -100,6 +108,65 @@ public final class MobAttacks {
             data.putDouble(KEY + "shellY", target.getY());
             data.putDouble(KEY + "shellZ", target.getZ());
             mob.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 2.0F, 0.6F);
+        }
+    }
+
+    /**
+     * radius, damage, cooldown: it digs in (unseen, unharmed), tracks its target under the ground, marks the spot for the
+     * last second and bursts up there.
+     */
+    static void burrow(ServerLevel level, Mob mob, MobSpec.Power power) {
+        CompoundTag data = mob.getPersistentData();
+        LivingEntity target = mob.getTarget();
+        double radius = power.d(0);
+        if (data.getInt(KEY + "dig") > 0) {
+            int left = down(data, "dig");
+            if (left > 20 && target != null && target.isAlive()) {
+                data.putDouble(KEY + "digX", target.getX());
+                data.putDouble(KEY + "digY", target.getY());
+                data.putDouble(KEY + "digZ", target.getZ());
+            }
+            Vec3 spot = new Vec3(data.getDouble(KEY + "digX"), data.getDouble(KEY + "digY"), data.getDouble(KEY + "digZ"));
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COARSE_DIRT.defaultBlockState()),
+                spot.x, spot.y + 0.1, spot.z, 4, 0.4, 0.05, 0.4, 0.05);
+            if (left <= 20 && left % 4 == 0)
+                ring(level, spot, radius);
+            mob.setDeltaMovement(Vec3.ZERO);
+            if (left == 0) {
+                mob.randomTeleport(spot.x, spot.y, spot.z, false);
+                mob.setInvisible(false);
+                mob.setInvulnerable(false);
+                mob.setNoAi(false);
+                land(level, spot, radius, (float) power.d(1), mob.damageSources().mobAttack(mob), mob.getSoundSource());
+            }
+        } else if (down(data, "burrow") <= 0 && mob.onGround()
+            && within(mob, target, 4, 24)) {
+            data.putInt(KEY + "burrow", power.i(2));
+            data.putInt(KEY + "dig", 50);
+            data.putDouble(KEY + "digX", target.getX());
+            data.putDouble(KEY + "digY", target.getY());
+            data.putDouble(KEY + "digZ", target.getZ());
+            mob.setInvisible(true);
+            mob.setInvulnerable(true);
+            mob.setNoAi(true);
+            mob.playSound(SoundEvents.ROOTED_DIRT_BREAK, 2.0F, 0.6F);
+        }
+    }
+
+    /** range, cooldown: leaves a Legion Mine behind it while its target is near. Needs mob griefing. */
+    static void mines(ServerLevel level, Mob mob, MobSpec.Power power) {
+        LivingEntity target = mob.getTarget();
+        if (down(mob.getPersistentData(), "mines") > 0 || target == null || !mob.onGround()
+            || distanceSqr(mob, target.position()) > power.d(0) * power.d(0)
+            || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING))
+            return;
+        BlockPos at = mob.blockPosition();
+        BlockState mine = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("createevenmorerecipes:legion_mine"))
+            .defaultBlockState();
+        if (level.getBlockState(at).isAir() && level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) {
+            mob.getPersistentData().putInt(KEY + "mines", power.i(1));
+            level.setBlockAndUpdate(at, mine);
+            mob.playSound(SoundEvents.TRIPWIRE_CLICK_ON, 1.0F, 0.7F);
         }
     }
 
