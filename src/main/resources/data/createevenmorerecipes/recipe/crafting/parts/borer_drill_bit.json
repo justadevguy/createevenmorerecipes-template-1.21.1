@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:borer_heart"
+    },
+    {
+      "item": "createevenmorerecipes:war_drill"
+    },
+    {
+      "item": "createevenmorerecipes:war_drill"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "createevenmorerecipes:borer_drill_bit"
+  }
+}

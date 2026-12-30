@@ -163,6 +163,11 @@
           "type": "minecraft:loot_table",
           "value": "createevenmorerecipes:ruins/field_map",
           "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:command_map_scrap",
+          "weight": 3
         }
       ]
     }

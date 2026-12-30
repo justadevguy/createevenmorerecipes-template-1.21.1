@@ -164,6 +164,18 @@ LOADOUTS = {
                     "total": 7, "at_once": 3},
     "mine_foreman": {"normal": [("legion_foreman", 1)], "ominous": [("legion_foreman", 1)], "total": 1, "at_once": 1,
                      "ominous_total": 1, "ominous_at_once": 1, "per_player": 0},
+    # War Ruins IV chat 3: the command complex and the foundry
+    "command_guard": {"normal": [("legion_tunneler", 2), ("legion_powder_sapper", 2), ("legion_gas_trooper", 2), ("bulwark", 1)],
+                      "ominous": [("legion_tunneler", 3), ("legion_powder_sapper", 2), ("legion_gas_trooper", 2), ("bulwark", 2)],
+                      "total": 7, "at_once": 3},
+    "command_works": {"normal": [("drill_crawler", 2), ("legion_lurker", 2), ("field_artificer", 1), ("legion_tunneler", 2)],
+                      "ominous": [("drill_crawler", 3), ("legion_lurker", 3), ("field_artificer", 1), ("legion_tunneler", 2)],
+                      "total": 6, "at_once": 2},
+    "foundry_line": {"normal": [("drill_crawler", 3), ("legion_powder_sapper", 2), ("field_artificer", 1), ("legion_tunneler", 1)],
+                     "ominous": [("drill_crawler", 4), ("legion_powder_sapper", 2), ("field_artificer", 1), ("legion_tunneler", 2)],
+                     "total": 7, "at_once": 3},
+    "borer_dock": {"normal": [("borer", 1)], "ominous": [("borer", 1)], "total": 1, "at_once": 1, "ominous_total": 1,
+                   "ominous_at_once": 1, "per_player": 0},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
@@ -246,11 +258,13 @@ CHESTS = {
     # War Ruins IV underground
     "tunnel": (6, [("cooked_beef", 2, 5, 5), ("torch", 4, 12, 6), ("coal", 3, 9, 5), ("gunpowder", 2, 6, 5), ("emerald", 2, 5, 4),
                    ("arrow", 8, 20, 4), ("createevenmorerecipes:cave_flare", 1, 3, 4), ("createevenmorerecipes:gas_canister", 1, 2, 2),
-                   ("createevenmorerecipes:breaching_charge", 1, 2, 2), (_DRESS, 1, 3, 3), (PLATE, 1, 1, 2), (MAP, 1, 1, 2)]),
+                   ("createevenmorerecipes:breaching_charge", 1, 2, 2), (_DRESS, 1, 3, 3), (PLATE, 1, 1, 2), (MAP, 1, 1, 2),
+                   ("createevenmorerecipes:command_map_scrap", 1, 1, 3)]),
     "dump": (3, [("gunpowder", 2, 5, 5), ("emerald", 1, 3, 3), ("tacz:ammo@556x45", 6, 12, 2), (_FRAG, 1, 2, 2)]),
 }
 # Each battlefield's war chest always gives its piece of intel; the five make the War Dossier.
 _INTEL = "createevenmorerecipes:intel_%s"
+_SCRAP = "createevenmorerecipes:command_map_scrap"
 _BATTLE_VAULT = [("emerald", 8, 18, 6), ("experience_bottle", 6, 12, 5), ("golden_apple", 1, 3, 4), ("ender_pearl", 2, 4, 3),
                  ("book+enchant", 1, 2, 6), (PLATE, 3, 5, 6), (_RALLY, 1, 2, 3), ("tacz:attachment@scope_retro_2x", 1, 1, 2),
                  ("tacz:attachment@createevenmorerecipes:legion_marksman_scope", 1, 1, 1),
@@ -283,7 +297,10 @@ VAULTS = {
                                      ("tacz:attachment@createevenmorerecipes:warlord_reflex_sight", 1, 1, 1)], PLATE),
     **{name: (6, _BATTLE_VAULT, TROPHY % trophy) for name, trophy in (
         ("graveyard", "graveyard"), ("factory", "factory"), ("airfield", "airfield"))},
-    "tunnels": (6, _BATTLE_VAULT),
+    "tunnels": (6, _BATTLE_VAULT, TROPHY % "tunnel", _SCRAP),
+    "deep_foundry": (7, _BATTLE_VAULT + [("createevenmorerecipes:deep_charge", 1, 1, 3)], TROPHY % "deepforge", _SCRAP),
+    "command": (9, _BATTLE_VAULT + [("totem_of_undying", 1, 1, 3), ("createevenmorerecipes:borer_scale", 1, 2, 3),
+                                    ("createevenmorerecipes:warforged_plate", 2, 4, 5)], TROPHY % "command"),
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
                            ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5), (_SIGHT, 1, 1, 2),
                            (_MUZZLE, 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 1)]),
@@ -1171,6 +1188,88 @@ def collapsed_mine(b):
     hall.spawner("mine_foreman", 2)
 
 
+def _bunker_theme():
+    return {"floor": "polished_andesite|polished_andesite|gravel|cracked_stone_bricks", "wall": "stone_bricks|cracked_stone_bricks|" + _TUNNEL_ROCK,
+            "trim": "createevenmorerecipes:bunker_shoring", "roof": "stone_bricks|" + _TUNNEL_ROCK,
+            "pillar": "createevenmorerecipes:shoring_beam[axis=y]", "light": "lantern[hanging=true]"}
+
+
+def buried_command(b):
+    wall = _bunker_theme()
+    dock = b.room(14, 14, 19, 19, h=11, theme=wall, doors="nsew")
+    war = b.room(17, 0, 13, 9, h=7, theme=wall, doors="s")
+    barracks = b.room(17, 38, 13, 9, h=7, theme=wall, doors="n")
+    armoury = b.room(0, 16, 9, 15, h=7, theme=wall, doors="nes")
+    works = b.room(38, 16, 9, 15, h=7, theme=wall, doors="nsw")
+    corners = [b.room(x, z, 9, 11, h=7, theme=wall, doors=d) for x, z, d in ((0, 0, "s"), (38, 0, "s"), (0, 36, "n"), (38, 36, "n"))]
+    rooms = [dock, war, barracks, armoury, works] + corners
+    for r in rooms:
+        b.fill((r.x1, 0, r.z1), (r.x2, 0, r.z2), _TUNNEL_ROCK)
+    for x1, z1, x2, z2 in ((23, 8, 23, 14), (23, 32, 23, 38), (8, 23, 14, 23), (32, 23, 38, 23), (4, 10, 4, 16), (4, 30, 4, 36),
+                           (42, 10, 42, 16), (42, 30, 42, 36)):
+        _drift(b, x1, z1, x2, z2)
+    for r in rooms:
+        r.lights()
+    dock.pillars(2)
+    dock.spawner("borer_dock")
+    b.chest(16, 2, 16, "south", "tunnel")
+    b.barrel(30, 2, 30, "ammo_cache")
+    war.vault("command", "n").chest("tunnel", "nw").barrel("tunnel", "ne")
+    for x in (20, 21, 25, 26):  # the plotting table
+        b.put(x, 2, 4, "cartography_table")
+    barracks.furnish("barracks").chest("tunnel", "se")
+    barracks.spawner("command_guard")
+    armoury.furnish("armory").chest("battle", "nw").barrel("ammo_cache", "sw")
+    armoury.spawner("command_guard", 1, 0)
+    works.furnish("forge").chest("tunnel", "ne").barrel("ammo_cache", "se")
+    works.spawner("command_works", -1, 0)
+    corners[0].furnish("storage").chest("tunnel", "nw")
+    corners[1].furnish("cell").chest("battle", "ne")
+    corners[1].spawner("command_works", 0, 2)
+    corners[2].furnish("storage").barrel("ammo_cache", "sw")
+    corners[2].spawner("command_guard", 0, -1)
+    corners[3].furnish("library").chest("tunnel", "se")
+    for x, z in ((23, 11), (23, 35), (11, 23), (35, 23)):
+        b.put(x, 1, z, "gravel")
+        b.trigger(x, 2, z, "legion_mine")
+    for x, z in ((4, 13), (42, 33)):
+        b.trigger(x, 2, z, "cracked_prop")
+    b.trap(23, 1, 37, "ruin_gas_vent")
+    b.bell(27, 2, 44, ["legion_tunneler", "legion_powder_sapper", "bulwark"])
+
+
+def deep_foundry(b):
+    wall = dict(_bunker_theme(), floor="polished_blackstone_bricks|cracked_polished_blackstone_bricks|blackstone",
+                wall="deepslate_bricks|cracked_deepslate_bricks|blackstone", roof="deepslate_tiles|deepslate")
+    hall = b.room(0, 0, 29, 31, h=12, theme=wall, doors="we")
+    office = b.room(28, 9, 13, 13, h=7, theme=wall, doors="w")
+    for r in (hall, office):
+        b.fill((r.x1, 0, r.z1), (r.x2, 0, r.z2), "deepslate|blackstone")
+    hall.channel("lava", "z", -9, 2).channel("lava", "z", 9, 2)
+    for x in (4, 5, 6, 22, 23, 24):  # the plank-wide crossings
+        b.put(x, hall.y + 1, 15, "polished_blackstone_bricks")
+    hall.pillars(2).lights()
+    office.lights()
+    # the half-built second Borer on its blocks
+    b.fill((11, 2, 9), (12, 3, 21), "polished_blackstone")
+    b.fill((16, 2, 9), (17, 3, 21), "polished_blackstone")
+    b.fill((11, 4, 11), (17, 6, 19), "waxed_exposed_cut_copper|iron_block|waxed_weathered_cut_copper")
+    b.fill((13, 7, 17), (15, 7, 19), "waxed_copper_block")
+    b.fill((12, 4, 10), (16, 6, 10), "iron_block")
+    b.fill((13, 4, 9), (15, 6, 9), "iron_bars[east=true,west=true]")
+    b.put(14, 5, 8, "grindstone[face=wall,facing=north]")
+    for x, z in ((10, 9), (18, 21), (10, 21), (18, 9)):
+        b.column(x, z, 2, 8, "chain")
+    for x, z, block in ((3, 4, "blast_furnace[facing=south,lit=true]"), (4, 4, "blast_furnace[facing=south,lit=true]"),
+                        (3, 26, "anvil"), (25, 4, "smithing_table"), (25, 26, "blast_furnace[facing=north,lit=true]")):
+        b.put(x, 2, z, block)
+    hall.spawner("foundry_line", -7, -9).spawner("foundry_line", 7, 9).spawner("command_works", 0, 10)
+    hall.chest("tunnel", "nw").barrel("ammo_cache", "se")
+    office.vault("deep_foundry", "e").chest("battle", "ne").barrel("tunnel", "se")
+    b.trap(8, 1, 15, "ruin_flame_vent")
+    b.trap(20, 1, 15, "ruin_flame_vent")
+
+
 _SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
             "minecraft:snowy_plains", "minecraft:meadow", "minecraft:sunflower_plains"]
 
@@ -1228,6 +1327,12 @@ STRUCTURES = [
     {"id": "collapsed_mine", "name": "Collapsed Mine", "about": "Find the mine the Foreman still works", "icon": "rail",
      "where": "underground", "heights": (-40, -4), "size": (43, 13, 33), "spacing": 52, "separation": 22, "salt": 861540327,
      "biomes": ["#minecraft:is_overworld"], "build": collapsed_mine, "group": "tunnels"},
+    {"id": "deep_foundry", "name": "Deep Foundry", "about": "Find the foundry where the digger was built", "icon": "lava_bucket",
+     "where": "underground", "heights": (-54, -40), "size": (41, 14, 31), "spacing": 56, "separation": 24, "salt": 508177263,
+     "biomes": ["#minecraft:is_overworld"], "build": deep_foundry, "group": "tunnels"},
+    {"id": "buried_command", "name": "Buried Command Complex", "about": "Reach the Legion's command complex", "icon": "netherite_pickaxe",
+     "where": "underground", "heights": (-44, -20), "size": (47, 13, 47), "spacing": 90, "separation": 40, "salt": 720491538,
+     "biomes": ["#minecraft:is_overworld"], "build": buried_command, "group": "tunnels", "own_map": True},
 ]
 
 # ---- rooms of the vanilla trial chambers -------------------------------------------------------------------------------

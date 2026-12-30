@@ -5,14 +5,15 @@
       x, y, z   the box's low corner: x to the mob's left of its middle, y up from the ground, z forward of its middle
       colour    a key of "colors": {name: (r, g, b)}. Plates are riveted and speckled; a name starting "glow" shines flat
       anim      "leg_l" "leg_r" (swing from the hip), "arm_l" "arm_r" (swing from the shoulder), "head" (follows the look),
-                "spin" (turns about its middle), "bob" (up and down); left out: still
+                "spin" (turns about its middle, like a rotor), "roll" (turns about the
+                front-to-back axis, like a drill), "bob" (up and down); left out: still
       name      cubes may share one; a body's "parts" hide theirs by name when broken off
 """
 import zlib
 
 import genlib as g
 
-ANIMS = ("", "leg_l", "leg_r", "arm_l", "arm_r", "head", "spin", "bob")
+ANIMS = ("", "leg_l", "leg_r", "arm_l", "arm_r", "head", "spin", "roll", "bob")
 WIDTH = 256
 
 

@@ -122,7 +122,11 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/deep_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/command.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/structure/command_complex.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/command_map.json"
   ],
   "tags": [],
   "lang": [
@@ -167,7 +171,9 @@
    "createevenmorerecipes.ruins.chamber_chart",
    "createevenmorerecipes.ruins.frost_chart",
    "createevenmorerecipes.ruins.frost_chart.lore",
-   "createevenmorerecipes.info.item.war_chest_key"
+   "createevenmorerecipes.info.item.war_chest_key",
+   "createevenmorerecipes.ruins.command_complex_map",
+   "createevenmorerecipes.ruins.no_command"
   ],
   "json": [
    [
@@ -481,6 +487,38 @@
   "lang": [
    "advancements.createevenmorerecipes.war_ruins.collapsed_mine.title",
    "advancements.createevenmorerecipes.war_ruins.collapsed_mine.description"
+  ]
+ },
+ "deep_foundry": {
+  "hash": "fda85678a895",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/deep_foundry/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/deep_foundry/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/deep_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/deep_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/deep_foundry.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deep_foundry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deep_foundry.title",
+   "advancements.createevenmorerecipes.war_ruins.deep_foundry.description"
+  ]
+ },
+ "buried_command": {
+  "hash": "9066bcb40a5d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/buried_command/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/buried_command/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/buried_command.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/buried_command.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/buried_command.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/buried_command.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.buried_command.title",
+   "advancements.createevenmorerecipes.war_ruins.buried_command.description"
   ]
  },
  "court_dig_camp": {

@@ -8,6 +8,7 @@ Melee weapons and tool sets, one entry each: run tools/tables/gen_weapons.py aft
   pieces    any of "sword", "cleaver" (slow, heavy), "hammer" (slowest, hardest), "shield" (blocks), "dagger" (fast), "pickaxe", "axe", "shovel", "hoe"
   durability, speed (mining), bonus (added attack damage), enchant (enchantability)
   colours   (dark, light) of the head, (r, g, b)
+  names     {piece: shown name} where "<name> <Piece>" reads wrong
   optional  mines "iron" | "diamond" (default) | "netherite"; fireproof; stick (the handle item); craft False (loot only)
   on_hit    ("effect", effect id, seconds, level) ("knockback", strength) ("fire", seconds) ("chill", seconds: frozen solid) ("lifesteal", health)
             ("bonus", "#entity type tag", extra damage)
@@ -62,6 +63,13 @@ SETS = [
      "enchant": 14, "stick": "combustion_mechanism", "mines": "netherite", "colours": ((70, 76, 90), (196, 204, 220)), "on_hit": [],
      "hooks": {"hit": [("damage", 5, "magic"), ("sound", "minecraft:block.piston.extend", 0.6, 1.6)]},
      "about": "A driven pick: each blow punches through armour and knocks shields down."},
+    # War Ruins IV chat 3
+    {"set": "borer", "name": "Borer", "names": {"pickaxe": "Borer Drill"}, "material": "borer_drill_bit", "pieces": ["pickaxe"],
+     "durability": 2600, "speed": 16.0, "bonus": 6.0, "enchant": 16, "stick": "combustion_mechanism", "mines": "netherite",
+     "fireproof": True, "colours": ((82, 88, 100), (236, 170, 60)), "on_hit": [],
+     "hooks": {"hit": [("damage", 6, "magic"), ("sound", "minecraft:block.grindstone.use", 0.8, 1.4)],
+               "use": [("cooldown", 6), ("dash", 1.6), ("sound", "minecraft:block.piston.extend", 0.8, 0.7)]},
+     "about": "The Borer's own drill. Blows punch through armour; use it to lunge forward."},
     # Dread Trials II chat 3
     {"set": "dread", "name": "Dread", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["scythe", "shield"],
      "durability": 2200, "speed": 8.0, "bonus": 4.0, "enchant": 18, "mines": "netherite", "fireproof": True, "colours": ((48, 18, 80), (210, 150, 255)),

@@ -375,6 +375,7 @@ public final class GeneratedMachineScenes {
         "war_sentry",
         "tunnel_sentry",
         "placed_breaching_charge",
+        "deep_charge",
         "dread_gauntlet",
         "dread_monitor",
         "floating_roof_tank",
@@ -727,6 +728,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("war_sentry_heads", GeneratedMachineScenes::warSentryHeads, tag);
         helper.forComponents(id("tunnel_sentry"), id("placed_breaching_charge"))
             .addStoryBoard("war_tunnel_hold", GeneratedMachineScenes::warTunnelHold, tag);
+        helper.forComponents(id("deep_charge"))
+            .addStoryBoard("war_deep_charge", GeneratedMachineScenes::warDeepCharge, tag);
         helper.forComponents(id("dread_gauntlet"))
             .addStoryBoard("dread_gauntlet_use", GeneratedMachineScenes::dreadGauntletUse, tag);
         helper.forComponents(id("dread_monitor"))
@@ -8870,6 +8873,42 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
             .text("A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.");
         scene.idle(83);
+        scene.markAsFinished();
+    }
+
+    public static void warDeepCharge(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_deep_charge", "Holding a Deep Charge");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Plant it at y 32 or lower and use it: the diggers come.");
+        scene.idle(74);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Each one beside the charge wears it down.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Hold it 150 seconds and it blows, breaking nothing.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

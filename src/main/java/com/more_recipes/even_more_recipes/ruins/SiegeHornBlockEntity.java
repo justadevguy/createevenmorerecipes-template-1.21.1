@@ -57,6 +57,10 @@ public class SiegeHornBlockEntity extends WarDrumBlockEntity {
             case 4 -> List.of(List.of(M + "burrower", M + "burrower", pillager, pillager, pillager),
                 List.of(M + "flame_strider", grenadier, grenadier, M + "repair_drone"),
                 List.of(M + "mine_layer", M + "sentry_turret", vindicator, vindicator, M + "aegis_drone"));
+            case 5 -> List.of(List.of(M + "legion_tunneler", M + "legion_tunneler", pillager, pillager),
+                List.of(M + "drill_crawler", M + "drill_crawler", M + "legion_gas_trooper", M + "legion_powder_sapper"),
+                List.of(M + "legion_lurker", M + "legion_lurker", M + "legion_tunneler", M + "legion_gas_trooper", bulwark),
+                List.of(M + "legion_foreman", M + "drill_crawler", M + "legion_powder_sapper", M + "legion_tunneler"));
             default -> List.of(List.of(hound, hound, hound, grenadier, grenadier, pillager, pillager),
                 List.of(marksman, marksman, bulwark, bulwark, bearer, sapper), List.of(hookman, hookman, hookman, artificer, sapper, sapper),
                 List.of(M + "siege_walker", grenadier, grenadier), List.of(M + "iron_marshal", bearer, bulwark, marksman));
@@ -74,10 +78,14 @@ public class SiegeHornBlockEntity extends WarDrumBlockEntity {
             return;
         }
         boolean fighting = wave() > 0;
+        if (!fighting && tier() == 5 && SableCompat.toGlobal(server, worldPosition, Vec3.atCenterOf(worldPosition)).y > 32) {
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.deep_charge.shallow"), true);
+            return;
+        }
         if (!fighting) {
             waves.clear();
             waves.addAll(wavesOf(tier()));
-            reward = M + "ruins/siege/" + new String[] { "skirmish", "siege", "great", "colossus", "assault" }[tier()];
+            reward = M + "ruins/siege/" + new String[] { "skirmish", "siege", "great", "colossus", "assault", "deep" }[tier()];
         }
         super.strike(player);
         if (!fighting && wave() > 0) {
