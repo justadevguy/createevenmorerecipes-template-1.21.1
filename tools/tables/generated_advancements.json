@@ -1298,7 +1298,7 @@
   ]
  },
  "village_siege_captain": {
-  "hash": "b0722b9f2b56",
+  "hash": "9dcbb0c15852",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/village_siege/captain.json"
   ],
@@ -1309,7 +1309,7 @@
   ]
  },
  "village_siege_banner": {
-  "hash": "2a6022cb0564",
+  "hash": "2efdda03951c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/village_siege/banner.json"
   ],
@@ -1320,7 +1320,7 @@
   ]
  },
  "village_siege_camps": {
-  "hash": "1de3b11e6458",
+  "hash": "d7137f4c5010",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/village_siege/camps.json"
   ],

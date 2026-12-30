@@ -895,7 +895,7 @@
   ]
  },
  "warband_captain": {
-  "hash": "d1ef31c29788",
+  "hash": "20d072f26052",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_captain.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_captain.json",

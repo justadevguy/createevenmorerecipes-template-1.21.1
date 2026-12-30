@@ -211,7 +211,7 @@
   ]
  },
  "captain_standard": {
-  "hash": "63ad08b2c013",
+  "hash": "4f98f202b1d0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard.json",
@@ -233,7 +233,7 @@
   ]
  },
  "war_table": {
-  "hash": "51335957b493",
+  "hash": "dc132cfda887",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/war_table.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/war_table.json",
@@ -254,7 +254,7 @@
   ]
  },
  "prisoner_latch": {
-  "hash": "66a5eb8dfc89",
+  "hash": "b551c56de10c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch.json",
