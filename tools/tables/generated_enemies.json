@@ -894,114 +894,6 @@
    "createevenmorerecipes.info.item.warband_hound_spawn_egg"
   ]
  },
- "brine_husk": {
-  "hash": "61bf3181b2fa",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/brine_husk.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/brine_husk.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/brine_husk_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/zombies",
-    "createevenmorerecipes:brine_husk"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.brine_husk",
-   "item.createevenmorerecipes.brine_husk_spawn_egg",
-   "createevenmorerecipes.info.item.brine_husk_spawn_egg"
-  ]
- },
- "sluice_sentry": {
-  "hash": "f7048c645f14",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry_shield.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/sluice_sentry.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/sluice_sentry_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/illager_friends",
-    "createevenmorerecipes:sluice_sentry"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.sluice_sentry",
-   "item.createevenmorerecipes.sluice_sentry_spawn_egg",
-   "createevenmorerecipes.info.item.sluice_sentry_spawn_egg"
-  ]
- },
- "kelp_weaver": {
-  "hash": "3c8ab79364b5",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/kelp_weaver.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/kelp_weaver.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/kelp_weaver_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/arthropod",
-    "createevenmorerecipes:kelp_weaver"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.kelp_weaver",
-   "item.createevenmorerecipes.kelp_weaver_spawn_egg",
-   "createevenmorerecipes.info.item.kelp_weaver_spawn_egg"
-  ]
- },
- "riptide_breeze": {
-  "hash": "df7be03565ba",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/riptide_breeze.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/riptide_breeze.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/riptide_breeze_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/deflects_projectiles",
-    "createevenmorerecipes:riptide_breeze"
-   ],
-   [
-    "minecraft:entity_type/fall_damage_immune",
-    "createevenmorerecipes:riptide_breeze"
-   ],
-   [
-    "minecraft:entity_type/no_anger_from_wind_charge",
-    "createevenmorerecipes:riptide_breeze"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.riptide_breeze",
-   "item.createevenmorerecipes.riptide_breeze_spawn_egg",
-   "createevenmorerecipes.info.item.riptide_breeze_spawn_egg"
-  ]
- },
- "drowned_harbourmaster": {
-  "hash": "205f0111b7bf",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/drowned_harbourmaster.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/drowned_harbourmaster.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/drowned_harbourmaster_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/fall_damage_immune",
-    "createevenmorerecipes:drowned_harbourmaster"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.drowned_harbourmaster",
-   "item.createevenmorerecipes.drowned_harbourmaster_spawn_egg",
-   "createevenmorerecipes.info.item.drowned_harbourmaster_spawn_egg",
-   "createevenmorerecipes.phase.drowned_harbourmaster.0",
-   "createevenmorerecipes.phase.drowned_harbourmaster.1",
-   "createevenmorerecipes.body.drowned_harbourmaster.0",
-   "createevenmorerecipes.body.drowned_harbourmaster.1"
-  ]
- },
  "legion_tunneler": {
   "hash": "1f3fecdb66f1",
   "files": [
@@ -1124,6 +1016,114 @@
    "entity.createevenmorerecipes.legion_foreman",
    "item.createevenmorerecipes.legion_foreman_spawn_egg",
    "createevenmorerecipes.info.item.legion_foreman_spawn_egg"
+  ]
+ },
+ "brine_husk": {
+  "hash": "b7ee5f0907cf",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/brine_husk.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/brine_husk.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/brine_husk_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:brine_husk"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.brine_husk",
+   "item.createevenmorerecipes.brine_husk_spawn_egg",
+   "createevenmorerecipes.info.item.brine_husk_spawn_egg"
+  ]
+ },
+ "sluice_sentry": {
+  "hash": "c940bcad45a1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/sluice_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sluice_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:sluice_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.sluice_sentry",
+   "item.createevenmorerecipes.sluice_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.sluice_sentry_spawn_egg"
+  ]
+ },
+ "kelp_weaver": {
+  "hash": "e41cd7b4d43a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/kelp_weaver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/kelp_weaver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/kelp_weaver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:kelp_weaver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.kelp_weaver",
+   "item.createevenmorerecipes.kelp_weaver_spawn_egg",
+   "createevenmorerecipes.info.item.kelp_weaver_spawn_egg"
+  ]
+ },
+ "riptide_breeze": {
+  "hash": "f5d412b38a9d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/riptide_breeze.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/riptide_breeze.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/riptide_breeze_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/deflects_projectiles",
+    "createevenmorerecipes:riptide_breeze"
+   ],
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:riptide_breeze"
+   ],
+   [
+    "minecraft:entity_type/no_anger_from_wind_charge",
+    "createevenmorerecipes:riptide_breeze"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.riptide_breeze",
+   "item.createevenmorerecipes.riptide_breeze_spawn_egg",
+   "createevenmorerecipes.info.item.riptide_breeze_spawn_egg"
+  ]
+ },
+ "drowned_harbourmaster": {
+  "hash": "3e7ca3fcaa16",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/drowned_harbourmaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/drowned_harbourmaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/drowned_harbourmaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:drowned_harbourmaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.drowned_harbourmaster",
+   "item.createevenmorerecipes.drowned_harbourmaster_spawn_egg",
+   "createevenmorerecipes.info.item.drowned_harbourmaster_spawn_egg",
+   "createevenmorerecipes.phase.drowned_harbourmaster.0",
+   "createevenmorerecipes.phase.drowned_harbourmaster.1",
+   "createevenmorerecipes.body.drowned_harbourmaster.0",
+   "createevenmorerecipes.body.drowned_harbourmaster.1"
   ]
  },
  "warband_captain": {
