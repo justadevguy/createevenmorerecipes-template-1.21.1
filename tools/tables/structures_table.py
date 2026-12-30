@@ -2936,7 +2936,7 @@ LOADOUTS.update({
 CHESTS.update({
     "spire": (6, [("minecraft:emerald", 4, 10, 6), ("minecraft:experience_bottle", 4, 8, 4), ("minecraft:golden_carrot", 3, 6, 4),
                   ("minecraft:diamond", 1, 2, 2), ("book+enchant", 1, 1, 3), (_DREAD + "dreadite_shard", 1, 2, 1),
-                  (_DREAD + "dread_ward", 1, 2, 2)]),
+                  (_DREAD + "dread_ward", 1, 2, 2), (_DREAD + "rift_chart", 1, 1, 2)]),
     "spire_shrine": (3, [("minecraft:emerald", 2, 6, 5), ("minecraft:experience_bottle", 2, 5, 3), ("minecraft:candle", 2, 4, 3),
                          ("minecraft:golden_apple", 1, 1, 1)], _DREAD + "spire_chart"),
 })
@@ -3030,3 +3030,70 @@ STRUCTURES += [
      "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": spire_shrine, "tree": "dread",
      "group": "dread", "own_map": True},
 ]
+
+
+# Dread Trials II chat 3: the Dread Rift, a chasm deep underground
+LOADOUTS["rift_ledge"] = {"reward": "dread", "normal": [("dread_stalker", 2), ("dread_arbalist", 2), ("stray", 1)],
+                          "ominous": [("dread_stalker", 2), ("dread_brute", 2), ("breeze", 1)], "total": 8, "at_once": 2}
+CHESTS["rift"] = (6, [("minecraft:emerald", 4, 10, 6), ("minecraft:diamond", 1, 3, 3), ("minecraft:experience_bottle", 4, 8, 4),
+                      (_DREAD + "dreadite_shard", 1, 3, 2), (_DREAD + "rift_heart", 1, 1, 2), ("book+enchant", 1, 1, 2),
+                      (_DREAD + "dread_ward", 1, 2, 2)] + _SIGILS)
+ARENAS["ascended_guardian"] = {"block": "dread_seal", "waves": [[("ascended_guardian", 1)]], "per_player": True, "key": _DREAD + "dread_key",
+                               "reward": (6, [("minecraft:diamond", 3, 6, 4), ("minecraft:echo_shard", 1, 2, 2),
+                                              (_DREAD + "rift_heart", 1, 2, 4), (_DREAD + "dreadite_shard", 3, 6, 3)] + _SIGILS)}
+
+
+def dread_rift(b):
+    """A long cleft: ledges down both walls, cracked bridges over lava, and the Guardian's floor at the far end."""
+    W, H, D = b.size
+    rock = "deepslate|cobbled_deepslate|" + _DREAD + "dreadstone"
+    b.fill((0, 0, 0), (W - 1, H - 1, D - 1), rock)
+    b.fill((2, 1, 3), (W - 3, H - 3, D - 4), "air")
+    # the floor of the cleft
+    b.fill((2, 1, 3), (W - 14, 1, D - 4), "soul_sand|magma_block|soul_soil|blackstone")
+    for z in (8, 9, 12):
+        b.fill((8, 1, z), (W - 16, 1, z), "lava[level=0]")
+    ledge = 10
+    for z1, z2 in ((3, 5), (D - 6, D - 4)):
+        b.fill((2, ledge, z1), (W - 14, ledge, z2), _DREAD + "dread_bricks")
+    b.fill((2, ledge, 6), (6, ledge, D - 7), _DREAD + "dread_bricks")  # the way in
+    for x, z, facing in ((2, 5, "east"), (2, D - 6, "east")):
+        b.ladder(x + 0, z, 2, ledge, facing)
+        b.column(x - 1, z, 2, ledge, _DREAD + "dreadstone")
+    # cracked bridges: stone at the ends, crust in the middle
+    for x in (13, 24):
+        for z in range(6, D - 6):
+            b.put(x, ledge, z, _DREAD + ("rift_crust" if 7 <= z <= D - 8 and z % 3 else "dread_bricks"))
+    for x in (10, 18, 28):
+        b.trigger(x, ledge + 1, 4, "rift_vent")
+        b.trigger(x + 3, ledge + 1, D - 5, "rift_vent")
+    for x in (16, 26):
+        b.trap(x, ledge + 1, 3, "ruin_flame_vent", "south")
+        b.trap(x, ledge + 1, D - 4, "ruin_dart_slot", "north")
+    b.spawner(20, ledge + 1, 4, "rift_ledge")
+    b.spawner(20, ledge + 1, D - 5, "rift_ledge")
+    b.spawner(W - 18, 2, D // 2, "rift_ledge")
+    b.chest(12, ledge + 1, 3, "south", "rift")
+    b.chest(W - 16, ledge + 1, D - 4, "north", "rift")
+    # the Guardian's floor: a high terrace across the far end, with the ledges running on to it
+    b.fill((W - 13, 1, 3), (W - 3, ledge, D - 4), _DREAD + "dreadstone")
+    b.fill((W - 12, ledge, 4), (W - 4, ledge, D - 5), _DREAD + "chiseled_dreadstone|" + _DREAD + "dread_bricks")
+    b.drum(W - 8, ledge + 1, D // 2, "ascended_guardian")
+    for z in (4, D - 5):
+        for x in (W - 12, W - 4):
+            b.column(x, z, ledge + 1, ledge + 4, _DREAD + "dread_pillar[axis=y]")
+            b.put(x, ledge + 5, z, _DREAD + "dread_lantern")
+    b.chest(W - 4, ledge + 1, D // 2 - 2, "west", "rift")
+    b.chest(W - 4, ledge + 1, D // 2 + 2, "west", "rift")
+    b.put(W - 4, ledge + 1, D // 2, _DREAD + "dread_vault[facing=west,ominous=true,vault_state=inactive]")
+    for x in range(8, W - 14, 7):
+        b.put(x, H - 4, D // 2, "chain[axis=y]")
+        b.put(x, H - 3, D // 2, "chain[axis=y]")
+        b.put(x, H - 5, D // 2, "soul_lantern[hanging=true]")
+
+
+STRUCTURES.append(
+    {"id": "dread_rift", "name": "Dread Rift", "about": "Find the Dread Rift", "icon": "crying_obsidian", "where": "underground",
+     "heights": (-50, -20), "size": (45, 24, 21), "spacing": 56, "separation": 24, "salt": 918273645,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": dread_rift, "tree": "dread",
+     "group": "dread", "own_map": True})

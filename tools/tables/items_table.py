@@ -273,4 +273,6 @@ ITEMS = [
      {"name": "Borer Drill Bit", "tip": "The head of a _Borer Drill_."}),
     ("deepguard_core", ("gear", (96, 104, 118), (90, 220, 190)), ("shapeless", ["borer_scale", "combustion_mechanism"], 1),
      {"name": "Deepguard Core", "tip": "The heart of each piece of _Deepguard_ armour."}),
+    # Dread Trials II chat 3
+    ("rift_heart", ("crystal", (130, 30, 90), (255, 130, 200)), [], {"tip": "Beats slowly. The Rift and the Dread bosses give them up.", "stack": 16, "fireproof": True}),
 ]

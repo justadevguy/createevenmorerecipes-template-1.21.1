@@ -106,7 +106,27 @@ final class GeneratedTriggers {
         new TriggerSpec("caltrop_strip", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
             List.of(), List.of(Act.a("damage", 2.0D, "owner"), Act.a("effect", "minecraft:slowness", 2, 1)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{2, 0, 2, 4, 1, 4}, {11, 0, 4, 13, 1, 6}, {6, 0, 9, 8, 1, 11}, {12, 0, 12, 14, 1, 14}, {2, 0, 12, 4, 1, 14}, {2, 1, 2, 3, 4, 3}, {12, 1, 5, 13, 4, 6}, {7, 1, 9, 8, 4, 10}, {12, 1, 13, 13, 4, 14}, {3, 1, 12, 4, 4, 13}},
-            "enemy", "none", 0.5D, false, 0));
+            "enemy", "none", 0.5D, false, 0),
+        new TriggerSpec("warlord_echo", TriggerSpec.When.USE, "", 0.0, 24.0, 60, 20, true, 0, 0, false, 0,
+            List.of(Act.a("say", "createevenmorerecipes.trigger.warlord_echo.say0"), Act.a("sound", "minecraft:entity.wither.spawn", 0.8D, 0.6D)), List.of(Act.a("particles", "minecraft:witch", 60), Act.a("summon", "createevenmorerecipes:dread_warlord", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 2.0F, 6.0F, false, new double[][] {{2, 0, 2, 14, 3, 14}, {5, 3, 5, 11, 11, 11}, {6, 11, 6, 10, 14, 10}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("rimewarden_echo", TriggerSpec.When.USE, "", 0.0, 24.0, 60, 20, true, 0, 0, false, 0,
+            List.of(Act.a("say", "createevenmorerecipes.trigger.rimewarden_echo.say0"), Act.a("sound", "minecraft:entity.wither.spawn", 0.8D, 0.6D)), List.of(Act.a("particles", "minecraft:witch", 60), Act.a("summon", "createevenmorerecipes:dread_rimewarden", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 2.0F, 6.0F, false, new double[][] {{2, 0, 2, 14, 3, 14}, {5, 3, 5, 11, 11, 11}, {6, 11, 6, 10, 14, 10}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("arch_echo", TriggerSpec.When.USE, "", 0.0, 24.0, 60, 20, true, 0, 0, false, 0,
+            List.of(Act.a("say", "createevenmorerecipes.trigger.arch_echo.say0"), Act.a("sound", "minecraft:entity.wither.spawn", 0.8D, 0.6D)), List.of(Act.a("particles", "minecraft:witch", 60), Act.a("summon", "createevenmorerecipes:dread_archevoker", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 2.0F, 6.0F, false, new double[][] {{2, 0, 2, 14, 3, 14}, {5, 3, 5, 11, 11, 11}, {6, 11, 6, 10, 14, 10}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("rift_vent", TriggerSpec.When.NEAR, "", 2.0, 2.0, 20, 160, false, 0, 0, false, 0,
+            List.of(Act.a("sound", "minecraft:block.fire.extinguish", 1.0D, 0.6D), Act.a("particles", "minecraft:smoke", 20)), List.of(Act.a("cloud", "minecraft:wither", 2.0D, 3)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{2, 0, 2, 14, 2, 14}, {6, 2, 6, 10, 3, 10}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("rift_crust", TriggerSpec.When.STEP, "", 0.0, 6.0, 14, 20, true, 0, 0, false, 0,
+            List.of(Act.a("sound", "minecraft:block.deepslate.break", 1.0D, 0.5D)), List.of(Act.a("blocks", "createevenmorerecipes:rift_crust", "minecraft:air", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 1.5F, 6.0F, false, new double[][] {{0, 0, 0, 16, 16, 16}},
+            "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }

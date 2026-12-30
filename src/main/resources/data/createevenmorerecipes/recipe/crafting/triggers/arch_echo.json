@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SKS",
+    "BBB"
+  ],
+  "key": {
+    "T": {
+      "item": "createevenmorerecipes:arch_sigil"
+    },
+    "S": {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    "K": {
+      "item": "createevenmorerecipes:dread_key"
+    },
+    "B": {
+      "item": "minecraft:polished_blackstone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:arch_echo"
+  }
+}

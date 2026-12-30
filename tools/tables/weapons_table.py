@@ -64,4 +64,9 @@ SETS = [
      "hooks": {"hit": [("damage", 6, "magic"), ("sound", "minecraft:block.grindstone.use", 0.8, 1.4)],
                "use": [("cooldown", 6), ("dash", 1.6), ("sound", "minecraft:block.piston.extend", 0.8, 0.7)]},
      "about": "The Borer's own drill. Blows punch through armour; use it to lunge forward."},
+    # Dread Trials II chat 3
+    {"set": "dread", "name": "Dread", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["scythe", "shield"],
+     "durability": 2200, "speed": 8.0, "bonus": 4.0, "enchant": 18, "mines": "netherite", "fireproof": True, "colours": ((48, 18, 80), (210, 150, 255)),
+     "on_hit": [("effect", "minecraft:wither", 3, 1), ("lifesteal", 1)],
+     "about": "The scythe withers and drinks life. The shield blocks as well as any."},
 ]

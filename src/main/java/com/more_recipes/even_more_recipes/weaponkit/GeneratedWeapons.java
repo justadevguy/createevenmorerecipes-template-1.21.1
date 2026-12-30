@@ -31,7 +31,10 @@ final class GeneratedWeapons {
             List.of()),
         new WeaponSpec("borer", "createevenmorerecipes:borer_drill_bit", 2600, 16.0F, 6.0F, 16, "netherite", true,
             List.of("pickaxe"),
-            List.of()));
+            List.of()),
+        new WeaponSpec("dread", "#createevenmorerecipes:gated/ingots/dreadite", 2200, 8.0F, 4.0F, 18, "netherite", true,
+            List.of("scythe", "shield"),
+            List.of(WeaponSpec.h("effect", "minecraft:wither", 3, 1), WeaponSpec.h("lifesteal", 1))));
 
     private GeneratedWeapons() {
     }

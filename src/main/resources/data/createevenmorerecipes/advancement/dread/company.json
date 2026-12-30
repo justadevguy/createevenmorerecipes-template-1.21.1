@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dread_sentry"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.company.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.company.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/rift_heart",
+  "criteria": {
+    "dread_sentry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dread_sentry"
+            ]
+          }
+        ]
+      }
+    },
+    "soul_wisp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:soul_wisp"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dread_sentry",
+      "soul_wisp"
+    ]
+  ]
+}

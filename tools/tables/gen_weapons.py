@@ -20,6 +20,7 @@ KEYS = {"names", "set", "name", "material", "pieces", "durability", "speed", "bo
 HITS = {"effect": "sii", "knockback": "n", "fire": "i", "chill": "i", "lifesteal": "n", "bonus": "sn"}
 # piece -> (recipe pattern: M material, S stick), item tags
 PIECES = {"hammer": ([" M ", " S ", " S "], ["swords"]), "shield": (["MSM", "MMM", " M "], []),
+          "scythe": (["MMM", " SM", "S  "], ["swords"]),
           "sword": (["M", "M", "S"], ["swords"]), "cleaver": (["MM", "MM", " S"], ["swords"]), "dagger": (["M", "S"], ["swords"]),
           "pickaxe": (["MMM", " S ", " S "], ["pickaxes"]), "axe": (["MM", "MS", " S"], ["axes"]),
           "shovel": (["M", "S", "S"], ["shovels"]), "hoe": (["MM", " S", " S"], ["hoes"])}
@@ -28,6 +29,8 @@ HEADS = {
     "hammer": [(x, y) for x in range(16) for y in range(16) if -3 <= x - y - 6 <= 3 and 11 <= x + y <= 17 and x >= 6],
     "sword": [(x, y) for x in range(16) for y in range(16) if 0 <= x + y - 14 <= 2 and x >= 6 and y <= 9],
     "cleaver": [(x, y) for x in range(16) for y in range(16) if -3 <= x + y - 14 <= 2 and x - y >= -2 and x >= 6 and y <= 8],
+    "scythe": [(x, 2) for x in range(5, 13)] + [(x, 3) for x in range(3, 13)] + [(x, 4) for x in (2, 3, 4, 5, 6, 11, 12)]
+    + [(2, 5), (3, 5), (1, 5), (1, 6), (1, 7)],
     "dagger": [(x, y) for x in range(16) for y in range(16) if 0 <= x + y - 14 <= 2 and 6 <= x <= 11],
     "pickaxe": [(x, 2) for x in range(6, 10)] + [(x, 3) for x in range(4, 13)] + [(x, 4) for x in range(10, 13)]
     + [(x, y) for x in (12, 13) for y in range(5, 10)] + [(11, 5), (12, 10)],
@@ -35,7 +38,7 @@ HEADS = {
     "shovel": [(x, y) for x in range(9, 15) for y in range(1, 7) if 13 <= x + y <= 17 and 5 <= x - y <= 11],
     "hoe": [(6, 3), (7, 2), (8, 2), (9, 2), (10, 2), (11, 2), (11, 3), (12, 3), (7, 3), (8, 3), (9, 3), (10, 3), (12, 4)],
 }
-HANDLE = {"hammer": 9, "dagger": 5, "sword": 5, "cleaver": 6}
+HANDLE = {"hammer": 9, "dagger": 5, "sword": 5, "cleaver": 6, "scythe": 10}
 
 
 def art(piece, dark, light):

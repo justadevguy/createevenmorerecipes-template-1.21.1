@@ -1934,5 +1934,17 @@
    "item.createevenmorerecipes.deepguard_core",
    "item.createevenmorerecipes.deepguard_core.tooltip.summary"
   ]
+ },
+ "rift_heart": {
+  "hash": "0ffeb873f71e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/rift_heart.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rift_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rift_heart",
+   "item.createevenmorerecipes.rift_heart.tooltip.summary"
+  ]
  }
 }

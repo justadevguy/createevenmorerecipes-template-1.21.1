@@ -41,6 +41,10 @@ public final class DreadSpire {
     public static final DeferredItem<DreadChartItem> CHART = CreateEvenMoreRecipes.ITEMS.register("spire_chart",
         () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_spire", "spire_chart"));
 
+    /** Chat 3: the way down to the Dread Rift. */
+    public static final DeferredItem<DreadChartItem> RIFT_CHART = CreateEvenMoreRecipes.ITEMS.register("rift_chart",
+        () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_rift", "rift_chart"));
+
     private DreadSpire() {
     }
 

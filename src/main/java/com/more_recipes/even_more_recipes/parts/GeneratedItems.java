@@ -157,6 +157,7 @@ public final class GeneratedItems {
         add("borer_heart", new Item.Properties().stacksTo(16));
         add("borer_drill_bit", new Item.Properties());
         add("deepguard_core", new Item.Properties());
+        add("rift_heart", new Item.Properties().stacksTo(16).fireResistant());
     }
 
     private GeneratedItems() {}
