@@ -1308,6 +1308,61 @@
    "advancements.createevenmorerecipes.war_ruins.diggers.description"
   ]
  },
+ "war_ruins_command_map": {
+  "hash": "41386a3a36e4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/command_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.command_map.title",
+   "advancements.createevenmorerecipes.war_ruins.command_map.description"
+  ]
+ },
+ "war_ruins_deep_charge": {
+  "hash": "69d97bd9738d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deep_charge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deep_charge.title",
+   "advancements.createevenmorerecipes.war_ruins.deep_charge.description"
+  ]
+ },
+ "war_ruins_borer": {
+  "hash": "423c9ef3c6f8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/borer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.borer.title",
+   "advancements.createevenmorerecipes.war_ruins.borer.description"
+  ]
+ },
+ "war_ruins_borer_drill": {
+  "hash": "6de98816ad25",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/borer_drill.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.borer_drill.title",
+   "advancements.createevenmorerecipes.war_ruins.borer_drill.description"
+  ]
+ },
+ "war_ruins_deepguard": {
+  "hash": "cf4e3693629b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deepguard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deepguard.title",
+   "advancements.createevenmorerecipes.war_ruins.deepguard.description"
+  ]
+ },
  "dread_omen3": {
   "hash": "65889a851c43",
   "files": [

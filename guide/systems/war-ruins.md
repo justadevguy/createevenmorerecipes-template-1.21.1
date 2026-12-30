@@ -218,3 +218,18 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
   `tunnel` chests and the `tunnels` war chest (no fixed trophy yet: chat 3).
 - Advancements: enter each, `war_ruins/foreman`, `war_ruins/diggers`.
 - Not tried by hand: the fights, the tunnel and lurk powers, walking the two structures.
+
+## War Underground: the deep and the Borer (War Ruins IV chat 3)
+- **Ruins** (`structures_table.py`): **Deep Foundry** (41 x 14 x 31, y -54 to -40: lava channels, a half-built digger, `foundry_line`
+  spawners) and the **Buried Command Complex** (47 x 13 x 47, y -44 to -20, `own_map`: nine rooms, the Borer's dock in the middle). New
+  war chests `deep_foundry` and `command`; the `tunnels` chest now gives a trophy and a map scrap.
+- **Campaign:** four `command_map_scrap` (War Chests, tunnel chests, the Deep Charge) craft the `command_map`; reading it
+  (`Ruins.MAP_READERS`) draws the map to the complex.
+- **The Borer** (`enemies_table.py`, `body` base): 520 hp; drill (stops `burrow`), three plates and engine (stops `summon`); the hull takes
+  35% while any holds. Burrow, lane rush, ring quake below 66%, rockfall and enrage below 33%. Drops `borer_scale`, `borer_heart`, a trophy.
+- **Borer Drill** (`weapons_table`, `names` key): made from `borer_drill_bit`; magic bonus hit, right-click lunges.
+  **Deepguard** armour (`armor_sets_table`): explosion and fire resistance; poison, nausea and wither cannot take hold.
+- **Deep Charge** (`deep_charge`, `AssaultChargeBlock` tier 5): only starts at y 32 or lower; waves of diggers and the Foreman for 150 s;
+  reward `ruins/siege/deep`. Model, recipe, reward, manual and text: `tools/ruins/gen_deep.py`.
+- Body cube anim `roll` turns a drill about its front-to-back axis (`spin` is a rotor).
+- Not tried by hand: the Borer fight and its pathing, the Deep Charge's difficulty, walking the two structures.

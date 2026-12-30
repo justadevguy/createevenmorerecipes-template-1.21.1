@@ -263,4 +263,14 @@ ITEMS = [
     ("sigil_delving", ("disc", (132, 72, 196), (200, 150, 90)), [], {"name": "Sigil of Delving", "tip": "Pickaxes, axes, shovels, hoes: haste while held. Fit it with a _Sigil Anvil_.", "stack": 16}),
     # Village Siege chat 1
     ("warband_pennant", ("sheet", (170, 48, 36)), [], {"tip": "Cut from the warband's standard. A village you held gives it to you.", "stack": 16}),
+    # War Ruins IV chat 3: the campaign map and the Borer's parts
+    ("command_map_scrap", ("sheet", (150, 130, 96)), [], {"name": "Tunnel Map Scrap", "tip": "Torn from a Legion tunnel plan. Four make a _Command Map_.", "stack": 16}),
+    ("command_map", ("sheet", (196, 176, 128)), ("shapeless", ["command_map_scrap"] * 4, 1),
+     {"name": "Pieced Command Map", "tip": "Read it to draw the map to the _Buried Command Complex_.", "stack": 1}),
+    ("borer_scale", ("plate", (96, 104, 118), (200, 156, 72)), [], {"name": "Borer Plate Scale", "tip": "Broken off the Borer."}),
+    ("borer_heart", ("gear", (60, 58, 62), (255, 130, 20)), [], {"name": "Borer Drive Heart", "tip": "Still turning.", "stack": 16}),
+    ("borer_drill_bit", ("nozzle", (156, 162, 176), (255, 130, 20)), ("shapeless", ["borer_heart", "war_drill", "war_drill"], 3),
+     {"name": "Borer Drill Bit", "tip": "The head of a _Borer Drill_."}),
+    ("deepguard_core", ("gear", (96, 104, 118), (90, 220, 190)), ("shapeless", ["borer_scale", "combustion_mechanism"], 1),
+     {"name": "Deepguard Core", "tip": "The heart of each piece of _Deepguard_ armour."}),
 ]

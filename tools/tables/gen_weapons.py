@@ -15,7 +15,7 @@ from weapons_table import SETS
 
 M = g.MOD
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/weaponkit/GeneratedWeapons.java"
-KEYS = {"set", "name", "material", "pieces", "durability", "speed", "bonus", "enchant", "colours", "mines", "fireproof",
+KEYS = {"names", "set", "name", "material", "pieces", "durability", "speed", "bonus", "enchant", "colours", "mines", "fireproof",
         "stick", "craft", "on_hit", "about", "hooks"}
 HITS = {"effect": "sii", "knockback": "n", "fire": "i", "chill": "i", "lifesteal": "n", "bonus": "sn"}
 # piece -> (recipe pattern: M material, S stick), item tags
@@ -131,7 +131,7 @@ def write_set(owned, s):
         for tag in tags:
             owned.tag("minecraft:item/" + tag, uid)
         key = "item.%s.%s" % (M, uid)
-        owned.lang({key: "%s %s" % (s["name"], piece.capitalize()), **g.tooltip(key, s["about"]), **g.info(uid, s["about"])})
+        owned.lang({key: s.get("names", {}).get(piece) or "%s %s" % (s["name"], piece.capitalize()), **g.tooltip(key, s["about"]), **g.info(uid, s["about"])})
 
 
 def java_value(v):

@@ -48,6 +48,12 @@ public final class GeneratedArmorSets {
                 .does(GearAction.effect("minecraft:haste", 15, -1)));
         ArmorSetKit.set("town_watch", ArmorSetSpec.of(2, 6, 5, 2, 26, "#createevenmorerecipes:gated/plates/bronze").tough(1.0f, 0.05f)
             .resists("#minecraft:is_projectile", 0.4f));
+        ArmorSetKit.set("deepguard", ArmorSetSpec.of(3, 8, 6, 3, 38, "createevenmorerecipes:borer_scale").tough(2.5f, 0.1f)
+            .resists("#minecraft:is_explosion", 0.7f)
+            .resists("#minecraft:is_fire", 0.3f)
+            .blocks("minecraft:poison")
+            .blocks("minecraft:nausea")
+            .blocks("minecraft:wither"));
         // </table>
     }
 }

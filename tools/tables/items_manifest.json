@@ -1859,5 +1859,80 @@
    "item.createevenmorerecipes.warband_pennant",
    "item.createevenmorerecipes.warband_pennant.tooltip.summary"
   ]
+ },
+ "command_map_scrap": {
+  "hash": "b1eb63ea98d6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/command_map_scrap.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/command_map_scrap.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.command_map_scrap",
+   "item.createevenmorerecipes.command_map_scrap.tooltip.summary"
+  ]
+ },
+ "command_map": {
+  "hash": "523d0d86d0eb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/command_map.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/command_map.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/command_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.command_map",
+   "item.createevenmorerecipes.command_map.tooltip.summary"
+  ]
+ },
+ "borer_scale": {
+  "hash": "45e58ba60c50",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/borer_scale.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/borer_scale.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.borer_scale",
+   "item.createevenmorerecipes.borer_scale.tooltip.summary"
+  ]
+ },
+ "borer_heart": {
+  "hash": "f50b20579fcd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/borer_heart.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/borer_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.borer_heart",
+   "item.createevenmorerecipes.borer_heart.tooltip.summary"
+  ]
+ },
+ "borer_drill_bit": {
+  "hash": "5ebea04dcb4a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/borer_drill_bit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/borer_drill_bit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/borer_drill_bit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.borer_drill_bit",
+   "item.createevenmorerecipes.borer_drill_bit.tooltip.summary"
+  ]
+ },
+ "deepguard_core": {
+  "hash": "1d57f2f5d786",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/deepguard_core.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/deepguard_core.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/deepguard_core.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.deepguard_core",
+   "item.createevenmorerecipes.deepguard_core.tooltip.summary"
+  ]
  }
 }

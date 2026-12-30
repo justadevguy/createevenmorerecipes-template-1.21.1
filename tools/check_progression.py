@@ -63,6 +63,7 @@ OWN_NATURAL_SOURCES = {
     *(MOD + ":relic_" + n for n in ("medal", "seal", "standard", "charm")),  # Court relics: loot only, from the ruins and trial rooms
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core",  # Drowned Vaults: loot only
+    MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap",  # War Underground: the Borer and the tunnel War Chests
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
     MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)

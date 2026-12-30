@@ -85,4 +85,9 @@ ARMOR_SETS = [
      "craft": {"P": "#createevenmorerecipes:gated/plates/bronze", "C": "fire_mechanism"},
      "resists": [("#minecraft:is_projectile", 0.4)],
      "info": "The watch's blue and brass: arrows and javelins do far less."},
+    # War Ruins IV chat 3
+    {"id": "deepguard", "points": (3, 8, 6, 3), "durability": 38, "look": ("14201E", "2C4A46", "5C8880", "E0A848"), "tough": 2.5,
+     "knockback": 0.1, "repair": "borer_scale", "craft": {"P": "#createevenmorerecipes:gated/plates/steel", "C": "deepguard_core"},
+     "resists": [("#minecraft:is_explosion", 0.7), ("#minecraft:is_fire", 0.3)], "blocks": ["minecraft:poison", "minecraft:nausea", "minecraft:wither"],
+     "info": "Plate made for the deep: it takes the blast out of a charge and keeps the gas out."},
 ]

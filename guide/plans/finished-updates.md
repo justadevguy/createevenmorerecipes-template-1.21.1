@@ -103,3 +103,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Evoker's Court (4 chats, 2026-12-29):** `guide/systems/evokers-court.md`, plan in `archive/evokers-court-plan.md`: the Court's mobs and bosses, dig camp and excavation, trial rooms, raids with the Court, the Arch-Evoker's Manor, relic staves, robes, Hexbane, Warding Totem and Lantern, bound vex, consumables, Hexbreaker rounds and decor. Not played in game.
 
 War Ruins III, War Machines (from v1.0.459, 3 chats, 23 features; `systems/war-ruins.md`, plan in `archive/war-ruins-3-plan.md`): the player's war machines, five machines that wake up with three ruins, the Colossus with weak points, the factory assault. Fights not tried by hand.
+
+War Ruins IV, War Underground (3 chats, 24 features; `systems/war-ruins.md`, plan in `archive/war-ruins-4-plan.md`): the tunnel war kit, the diggers and two tunnel ruins, the Deep Foundry and Command Complex, the Borer, Borer Drill, Deepguard and the Deep Charge. Fights not tried by hand.

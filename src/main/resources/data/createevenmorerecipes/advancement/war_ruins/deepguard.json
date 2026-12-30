@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:deepguard_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.deepguard.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.deepguard.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/borer",
+  "criteria": {
+    "deepguard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:deepguard_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "deepguard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:deepguard_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "deepguard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:deepguard_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "deepguard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:deepguard_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "deepguard_helmet"
+    ],
+    [
+      "deepguard_chestplate"
+    ],
+    [
+      "deepguard_leggings"
+    ],
+    [
+      "deepguard_boots"
+    ]
+  ]
+}

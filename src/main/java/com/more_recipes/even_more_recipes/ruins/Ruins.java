@@ -122,6 +122,11 @@ public final class Ruins {
         AssaultChargeBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(3.0F, 1200.0F)
             .sound(SoundType.METAL).noOcclusion());
     public static final DeferredItem<BlockItem> ASSAULT_CHARGE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ASSAULT_CHARGE);
+    // War Ruins IV chat 3: the assault planted deep under the ground
+    public static final DeferredBlock<AssaultChargeBlock> DEEP_CHARGE = CreateEvenMoreRecipes.BLOCKS.registerBlock("deep_charge",
+        p -> new AssaultChargeBlock(p, 5), BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.0F, 1200.0F)
+            .sound(SoundType.METAL).noOcclusion());
+    public static final DeferredItem<BlockItem> DEEP_CHARGE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(DEEP_CHARGE);
     private static final DeferredRegister<BlockEntityType<?>> HORN_ENTITIES =
         DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CreateEvenMoreRecipes.MODID);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SiegeHornBlockEntity>> HORN_ENTITY =
@@ -129,7 +134,7 @@ public final class Ruins {
             .of(SiegeHornBlockEntity::new, WAR_HORN.get(), SIEGE_HORN.get(), DOOM_HORN.get(), COLOSSUS_BEACON.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AssaultChargeBlockEntity>> CHARGE_ENTITY =
         HORN_ENTITIES.register("assault_charge", () -> BlockEntityType.Builder
-            .of(AssaultChargeBlockEntity::new, ASSAULT_CHARGE.get()).build(null));
+            .of(AssaultChargeBlockEntity::new, ASSAULT_CHARGE.get(), DEEP_CHARGE.get()).build(null));
 
     public static final DeferredBlock<WarBannerBlock> WAR_BANNER = CreateEvenMoreRecipes.BLOCKS.registerBlock("war_banner",
         WarBannerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 3.0F).sound(SoundType.WOOL).noOcclusion());
@@ -207,7 +212,7 @@ public final class Ruins {
 
     public static List<Item> tabItems() {
         return Stream.concat(Stream.concat(EGGS.stream().<Item>map(DeferredHolder::get), FrozenVaults.tabItems().stream()), Stream.of(CLEAVER.get(), AMMO_DUMP_ITEM.get(), BULB_LOCK_ITEM.get(), WAR_HORN.asItem(), SIEGE_HORN.asItem(), DOOM_HORN.asItem(),
-            WAR_BANNER_ITEM.get(), COLOSSUS_BEACON.asItem(), ASSAULT_CHARGE_ITEM.get(),
+            WAR_BANNER_ITEM.get(), COLOSSUS_BEACON.asItem(), ASSAULT_CHARGE_ITEM.get(), DEEP_CHARGE_ITEM.get(),
             GRAPNEL.get())).toList();
     }
 
@@ -265,7 +270,8 @@ public final class Ruins {
     /** An item read to draw a map: the loot table that makes it, and what to say where there is nowhere to go. */
     private static final Map<String, String[]> MAP_READERS = Map.of(
         "war_dossier", new String[] {"ruins/stronghold_map", "createevenmorerecipes.ruins.no_stronghold"},
-        "court_ledger", new String[] {"ruins/court_map", "createevenmorerecipes.ruins.no_court"});
+        "court_ledger", new String[] {"ruins/court_map", "createevenmorerecipes.ruins.no_court"},
+        "command_map", new String[] {"ruins/command_map", "createevenmorerecipes.ruins.no_command"});
 
     private static void readDossier(PlayerInteractEvent.RightClickItem event) {
         ItemStack dossier = event.getItemStack();

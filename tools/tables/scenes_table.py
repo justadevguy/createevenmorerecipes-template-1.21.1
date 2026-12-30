@@ -290,4 +290,9 @@ SCENES = [
      "build": {(1, 1, 2): "placed_breaching_charge", (3, 1, 2): "tunnel_barricade", (3, 1, 3): "shoring_beam"},
      "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "A placed charge goes off when a hostile mob comes close. Players are safe.", "red"),
                ("show", (3, 1, 2)), ("show", (3, 1, 3)), ("text", (3, 1, 2), "A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.", "green")]},
+    {"id": "war_deep_charge", "title": "Holding a Deep Charge", "for": ["deep_charge"],
+     "build": {(2, 1, 2): "deep_charge", (0, 1, 2): "tunnel_barricade", (4, 1, 2): "placed_breaching_charge"},
+     "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "Plant it at y 32 or lower and use it: the diggers come.", "input"),
+               ("show", (0, 1, 2)), ("show", (4, 1, 2)), ("text", (2, 1, 2), "Each one beside the charge wears it down.", "red"),
+               ("text", (2, 1, 2), "Hold it 150 seconds and it blows, breaking nothing.", "green")]},
 ]

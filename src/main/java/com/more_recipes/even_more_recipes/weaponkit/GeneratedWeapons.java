@@ -28,6 +28,9 @@ final class GeneratedWeapons {
             List.of()),
         new WeaponSpec("pneumatic", "createevenmorerecipes:war_drill", 1500, 11.0F, 3.0F, 14, "netherite", false,
             List.of("pickaxe"),
+            List.of()),
+        new WeaponSpec("borer", "createevenmorerecipes:borer_drill_bit", 2600, 16.0F, 6.0F, 16, "netherite", true,
+            List.of("pickaxe"),
             List.of()));
 
     private GeneratedWeapons() {
