@@ -587,5 +587,23 @@
    "item.createevenmorerecipes.cave_flare.tooltip.behaviour1",
    "createevenmorerecipes.info.item.cave_flare"
   ]
+ },
+ "rally_horn": {
+  "hash": "c6963f6341a6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/rally_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rally_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/rally_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rally_horn",
+   "item.createevenmorerecipes.rally_horn.tooltip.summary",
+   "item.createevenmorerecipes.rally_horn.tooltip.condition1",
+   "item.createevenmorerecipes.rally_horn.tooltip.behaviour1",
+   "item.createevenmorerecipes.rally_horn.tooltip.condition2",
+   "item.createevenmorerecipes.rally_horn.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rally_horn"
+  ]
  }
 }

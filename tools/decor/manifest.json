@@ -3516,5 +3516,74 @@
       "src/main/resources/assets/createevenmorerecipes/models/item/capped_vent.json",
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/capped_vent.json"
     ]
+  },
+  "palisade": {
+    "shape": "wall",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/palisade.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/palisade.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/palisade.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/palisade.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/palisade.json"
+    ]
+  },
+  "palisade_gate": {
+    "shape": "gate",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/palisade_gate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_gate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_gate_open.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_gate_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_gate_wall_open.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/palisade_gate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/palisade_gate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/palisade_gate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/palisade_gate.json"
+    ]
+  },
+  "palisade_timber": {
+    "shape": "pillar",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/palisade_timber_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/palisade_timber_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_timber.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/palisade_timber_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/palisade_timber.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/palisade_timber.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/palisade_timber.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/palisade_timber.json"
+    ]
+  },
+  "stake_barricade": {
+    "shape": "boxes",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/stake_barricade.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/stake_barricade_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/stake_barricade.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/stake_barricade.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/stake_barricade.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/stake_barricade.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/stake_barricade.json"
+    ]
+  },
+  "watch_brazier": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/watch_brazier.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/watch_brazier.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/watch_brazier.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/watch_brazier.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/watch_brazier.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/watch_brazier.json"
+    ]
   }
 }

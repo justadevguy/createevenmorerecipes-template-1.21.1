@@ -1,6 +1,6 @@
 {
  "magisters_lectern": {
-  "hash": "fb13f5f54de9",
+  "hash": "36a46889fe7d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/magisters_lectern.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/magisters_lectern.json",
@@ -22,7 +22,7 @@
   ]
  },
  "legion_mine": {
-  "hash": "29763b1ea2b0",
+  "hash": "b89d27dc5dae",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/legion_mine.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/legion_mine.json",
@@ -42,7 +42,7 @@
   ]
  },
  "rite_altar": {
-  "hash": "4387fb60a04a",
+  "hash": "b072e71853b6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rite_altar.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rite_altar.json",
@@ -62,7 +62,7 @@
   ]
  },
  "hex_rune": {
-  "hash": "af98a1479a04",
+  "hash": "c54536fe08da",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune.json",
@@ -85,7 +85,7 @@
   ]
  },
  "vex_latch": {
-  "hash": "7554db1cc057",
+  "hash": "1a321c56bf08",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/vex_latch.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/vex_latch.json",
@@ -105,7 +105,7 @@
   ]
  },
  "bone_pile": {
-  "hash": "0af0bd8365b7",
+  "hash": "09da6cc057d6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/bone_pile.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/bone_pile.json",
@@ -125,7 +125,7 @@
   ]
  },
  "captive_latch": {
-  "hash": "e507bb6284d5",
+  "hash": "47ec4231d0ad",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch.json",
@@ -147,7 +147,7 @@
   ]
  },
  "allay_latch": {
-  "hash": "dc937fdda692",
+  "hash": "303bee92dcb8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch.json",
@@ -169,7 +169,7 @@
   ]
  },
  "placed_breaching_charge": {
-  "hash": "6dce5300f71d",
+  "hash": "d7d241a3136c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/placed_breaching_charge.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/placed_breaching_charge.json",
@@ -190,7 +190,7 @@
   ]
  },
  "village_alarm_bell": {
-  "hash": "ee50fd355f89",
+  "hash": "58ed634e332c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/village_alarm_bell.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/village_alarm_bell.json",
@@ -211,7 +211,7 @@
   ]
  },
  "captain_standard": {
-  "hash": "4f98f202b1d0",
+  "hash": "5a5adb5e3a6e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard.json",
@@ -233,7 +233,7 @@
   ]
  },
  "war_table": {
-  "hash": "dc132cfda887",
+  "hash": "ff729d5f524a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/war_table.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/war_table.json",
@@ -254,7 +254,7 @@
   ]
  },
  "prisoner_latch": {
-  "hash": "b551c56de10c",
+  "hash": "c908737ff6bb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch.json",
@@ -276,7 +276,7 @@
   ]
  },
  "tide_flood_lever": {
-  "hash": "2a1dd4d3d150",
+  "hash": "944917d60bd7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/tide_flood_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_flood_lever.json",
@@ -297,7 +297,7 @@
   ]
  },
  "tide_drain_lever": {
-  "hash": "fa775748dd29",
+  "hash": "46485efc1a47",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/tide_drain_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_drain_lever.json",
@@ -318,7 +318,7 @@
   ]
  },
  "strongroom_lever": {
-  "hash": "f071a5371a63",
+  "hash": "7a4306730adc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/strongroom_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/strongroom_lever.json",
@@ -339,7 +339,7 @@
   ]
  },
  "sluice_latch": {
-  "hash": "c934842e6e15",
+  "hash": "ca614aab4371",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/sluice_latch.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/sluice_latch.json",
@@ -360,7 +360,7 @@
   ]
  },
  "vent_lever": {
-  "hash": "86b7623f23f3",
+  "hash": "7aaab224b3a4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/vent_lever.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/vent_lever.json",
@@ -381,7 +381,7 @@
   ]
  },
  "sluice_seal": {
-  "hash": "525840741d8e",
+  "hash": "8dae87642a11",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/sluice_seal.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/sluice_seal.json",
@@ -401,7 +401,7 @@
   ]
  },
  "snapping_clam": {
-  "hash": "8eadffa20651",
+  "hash": "c74dac8f377e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/snapping_clam.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/snapping_clam.json",
@@ -421,7 +421,7 @@
   ]
  },
  "depth_charge": {
-  "hash": "3322387423a0",
+  "hash": "7e7ad79bb691",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/depth_charge.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/depth_charge.json",
@@ -438,6 +438,27 @@
    "block.createevenmorerecipes.depth_charge",
    "block.createevenmorerecipes.depth_charge.tooltip.summary",
    "createevenmorerecipes.info.item.depth_charge"
+  ]
+ },
+ "caltrop_strip": {
+  "hash": "05c9c131ec6a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/caltrop_strip.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/caltrop_strip.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/caltrop_strip.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/caltrop_strip.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/caltrop_strip.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:caltrop_strip"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.caltrop_strip",
+   "block.createevenmorerecipes.caltrop_strip.tooltip.summary",
+   "createevenmorerecipes.info.item.caltrop_strip"
   ]
  }
 }

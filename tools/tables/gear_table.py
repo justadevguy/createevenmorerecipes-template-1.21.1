@@ -189,4 +189,10 @@ GEAR = [
      "look": ("handle", (190, 44, 36), (255, 190, 90)),
      "craft": ([" G ", " C ", " P "], {"G": "minecraft:glowstone_dust", "C": "combustion_mechanism", "P": "minecraft:paper"}, 16),
      "info": "A thrown flare: every enemy near it shows through the dark and the rock."},
+    # Village Siege chat 3
+    {"id": "rally_horn", "kind": "cast", "does": [("effect", "minecraft:absorption", 20, 1)], "runs": ("uses", 40), "cooldown": 900,
+     "look": ("nozzle", (60, 90, 150), (216, 190, 120)), "info": "Sound it to steel yourself and the town watch: guards, golems and ballistas near hit harder.",
+     "hooks": {"use": [("allies", "#createevenmorerecipes:town_watch", "minecraft:strength", 20, 0, 24),
+                       ("sound", "minecraft:item.goat_horn.sound.1", 4.0, 1.0)]},
+     "craft": ([" BB", " FB", "L  "], {"B": "#c:plates/brass", "F": "fire_mechanism", "L": "minecraft:leather"}, 1)},
 ]

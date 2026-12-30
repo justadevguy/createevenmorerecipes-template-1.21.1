@@ -47,5 +47,10 @@ public final class GeneratedAreaDevices {
         AreaKit.device("warding_lantern", AreaDeviceSpec.around(8)
                 .does(GearAction.damage(4f))
                 .does(GearAction.push(1.0)).clearsClouds().only("createevenmorerecipes:hexbane").every(20).stress(4.0).particle("minecraft:end_rod"), true, MapColor.METAL);
+        AreaKit.device("tar_spout", AreaDeviceSpec.beam(6, 1)
+                .does(GearAction.effect("minecraft:slowness", 5, 3))
+                .does(GearAction.effect("minecraft:weakness", 5, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.PLAYERS).every(30).stress(4.0).fluid("createevenmorerecipes:crude_oil", 4000, 50).particle("minecraft:squid_ink"), true, MapColor.METAL);
+        AreaKit.device("field_kitchen", AreaDeviceSpec.around(8)
+                .does(GearAction.heal(2f)).only("createevenmorerecipes:town_folk").every(40).stress(2.0).fluid("minecraft:water", 2000, 25).particle("minecraft:happy_villager"), true, MapColor.METAL);
     }
 }

@@ -90,7 +90,11 @@ final class GeneratedTriggers {
         new TriggerSpec("depth_charge", TriggerSpec.When.NEAR, "", 3.0, 4.0, 30, 20, true, 0, 0, false, 0,
             List.of(Act.a("sound", "minecraft:block.note_block.pling", 2.0D, 2.0D)), List.of(Act.a("explode", 2.0D), Act.a("blocks", "createevenmorerecipes:depth_charge", "minecraft:water", 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.5F, 0.5F, false, new double[][] {{4, 4, 4, 12, 12, 12}, {7, 12, 7, 9, 15, 9}, {7, 0, 7, 9, 4, 9}},
-            "player", "solid", 0.0D, false, 0));
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("caltrop_strip", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
+            List.of(), List.of(Act.a("damage", 2.0D, "owner"), Act.a("effect", "minecraft:slowness", 2, 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{2, 0, 2, 4, 1, 4}, {11, 0, 4, 13, 1, 6}, {6, 0, 9, 8, 1, 11}, {12, 0, 12, 14, 1, 14}, {2, 0, 12, 4, 1, 14}, {2, 1, 2, 3, 4, 3}, {12, 1, 5, 13, 4, 6}, {7, 1, 9, 8, 4, 10}, {12, 1, 13, 13, 4, 14}, {3, 1, 12, 4, 4, 13}},
+            "enemy", "none", 0.5D, false, 0));
 
     private GeneratedTriggers() {
     }

@@ -16,6 +16,32 @@ public final class GeneratedOwned {
                 new BoxSpec.Cube("head", "head", 64, 0, -4.0F, 4.0F, -4.0F, 8, 5, 8),
                 new BoxSpec.Cube("barrel", "head", 96, 0, -1.0F, 5.0F, 4.0F, 2, 2, 6),
                 new BoxSpec.Cube("eye", "head", 112, 0, -2.0F, 7.0F, 4.0F, 4, 1, 1))),
+            false, 40, Map.ofEntries(), new double[][] {}),
+        new OwnedSpec("village_guard", "guard", 0.6F, 1.95F, 44.0D, 10.0D, 7.0D, 0.32D, 16.0D, 0, false, "", "minecraft:bread", 2.6D,
+            List.of(),
+            new BoxSpec(256, 16, List.of(
+                new BoxSpec.Cube("leg_l", "leg_l", 0, 0, 0.0F, 0.0F, -2.0F, 4, 12, 4),
+                new BoxSpec.Cube("leg_r", "leg_r", 16, 0, -4.0F, 0.0F, -2.0F, 4, 12, 4),
+                new BoxSpec.Cube("body", "", 32, 0, -4.0F, 12.0F, -2.0F, 8, 12, 4),
+                new BoxSpec.Cube("breast", "", 56, 0, -4.0F, 16.0F, 2.0F, 8, 7, 1),
+                new BoxSpec.Cube("arm_l", "arm_l", 74, 0, 4.0F, 12.0F, -2.0F, 3, 12, 4),
+                new BoxSpec.Cube("arm_r", "arm_r", 88, 0, -7.0F, 12.0F, -2.0F, 3, 12, 4),
+                new BoxSpec.Cube("head", "head", 102, 0, -4.0F, 24.0F, -4.0F, 8, 8, 8),
+                new BoxSpec.Cube("nose", "head", 134, 0, -1.0F, 24.0F, 4.0F, 2, 4, 2),
+                new BoxSpec.Cube("helm", "head", 142, 0, -5.0F, 30.0F, -5.0F, 10, 3, 10),
+                new BoxSpec.Cube("eye", "head", 182, 0, -3.0F, 28.0F, 4.0F, 2, 1, 1),
+                new BoxSpec.Cube("eye", "head", 188, 0, 1.0F, 28.0F, 4.0F, 2, 1, 1))),
+            false, 40, Map.ofEntries(), new double[][] {}),
+        new OwnedSpec("watch_ballista", "turret", 0.9F, 1.1F, 36.0D, 6.0D, 0.0D, 0.0D, 22.0D, 50, false, "minecraft:crit", "minecraft:iron_ingot", 2.6D,
+            List.of(Act.a("damage", 9.0D, "owner"), Act.a("sound", "minecraft:item.crossbow.shoot", 1.0D, 0.6D)),
+            new BoxSpec(256, 32, List.of(
+                new BoxSpec.Cube("foot", "", 0, 0, -7.0F, 0.0F, -1.0F, 14, 2, 2),
+                new BoxSpec.Cube("foot2", "", 32, 0, -1.0F, 0.0F, -7.0F, 2, 2, 14),
+                new BoxSpec.Cube("post", "", 64, 0, -2.0F, 2.0F, -2.0F, 4, 8, 4),
+                new BoxSpec.Cube("stock", "head", 80, 0, -2.0F, 10.0F, -7.0F, 4, 3, 15),
+                new BoxSpec.Cube("bow", "head", 118, 0, -11.0F, 11.0F, 5.0F, 22, 2, 2),
+                new BoxSpec.Cube("cord", "head", 166, 0, -10.0F, 12.0F, -1.0F, 20, 1, 1),
+                new BoxSpec.Cube("bolt", "head", 208, 0, -1.0F, 13.0F, -2.0F, 2, 1, 12))),
             false, 40, Map.ofEntries(), new double[][] {}));
 
     private GeneratedOwned() {

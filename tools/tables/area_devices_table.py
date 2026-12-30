@@ -17,7 +17,7 @@ An entry is a dict:
 Optional:
   when      "always" (default) | "signal" while powered | "no_signal" until powered | "pulse" once a new signal | "near" when a target is in reach
   spares    "players" | "mobs"           whom it leaves alone (default: nobody)
-  only      "#ns:entity_tag"             it works on these creatures and no others (bound vexes are never touched)
+  only      "#ns:entity_tag"             it works on these creatures and no others (bound vexes are never touched); only_says names them
   every     ticks between two uses, 20; with "stress" that is at 64 RPM
   stress    SU per RPM: needs a shaft at its back (Compressed 8x)
   fluid     ("minecraft:lava", 4000, 50)  id or "#tag", tank, mB a use
@@ -92,4 +92,14 @@ DEVICES = [
      "every": 20, "stress": 4.0, "look": ("bronze", (150, 250, 190)), "particle": "minecraft:end_rod", "compressed": True,
      "info": "Keeps the Court off a base: it burns vexes, drives casters back and blows away their hexes.",
      "craft": (["PLP", "PMP", "PSP"], {"P": "#gated/plates/bronze", "L": "minecraft:lantern", "M": "fire_mechanism", "S": "create:shaft"})},
+    # Village Siege chat 3
+    {"id": "tar_spout", "area": ("beam", 6, 1), "does": [("effect", "minecraft:slowness", 5, 4), ("effect", "minecraft:weakness", 5, 1)],
+     "when": "near", "spares": "players", "stress": 4.0, "every": 30, "fluid": ("createevenmorerecipes:crude_oil", 4000, 50),
+     "particle": "minecraft:squid_ink", "look": ("cast_iron", (40, 32, 28)), "compressed": True,
+     "info": "Pours sticky crude in front of it to mire attackers. Players are spared.",
+     "craft": (["PNP", "PMP", "PSP"], {"P": "#gated/plates/cast_iron", "N": "create:fluid_pipe", "M": "fire_mechanism", "S": "create:shaft"})},
+    {"id": "field_kitchen", "area": ("around", 8), "does": [("heal", 2)], "only": "#createevenmorerecipes:town_folk", "only_says": "players, villagers, golems and the town watch",
+     "every": 40, "stress": 2.0, "fluid": ("minecraft:water", 2000, 25), "particle": "minecraft:happy_villager",
+     "look": ("bronze", (220, 160, 80)), "compressed": True, "info": "Ladles out hot broth that mends the defenders round it.",
+     "craft": (["PLP", "PMP", "PSP"], {"P": "#gated/plates/bronze", "L": "minecraft:smoker", "M": "fire_mechanism", "S": "create:shaft"})},
 ]
