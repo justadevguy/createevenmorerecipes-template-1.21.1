@@ -19,6 +19,7 @@ Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in second
     ("allies", "#entity type tag", effect id, seconds, level, reach)   the effect to every such mob that near
     ("summon", entity id, count)   ("explode", power: hurts, breaks nothing)   ("cloud", effect id, radius, seconds)
     ("blocks", "from id" | "#block tag", "to id", reach)    swaps them and the ones touching them; "minecraft:air" breaks
+        (from or to water: a tide, up to 4096 blocks, waterlogged blocks drained too; drain to "minecraft:light" to refill later)
     ("drop", item id, count)  ("drop", item id, count, chance)   ("loot", loot table id)
   ("chance", 0.25, [actions])   the list only that often
 

@@ -15,6 +15,11 @@ import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.minecraft.world.level.block.entity.vault.VaultConfig;
 import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.vault.VaultState;
+import net.minecraft.world.phys.BlockHitResult;
 
 /** The purple vault: a vanilla vault opened by the Dread Key, once per player, with the Dread loot. */
 public class DreadVaultBlock extends VaultBlock {
@@ -47,5 +52,16 @@ public class DreadVaultBlock extends VaultBlock {
             if (l instanceof ServerLevel server && l.getGameTime() % 20 == 0 && server.getBlockState(pos).getBlock() == this)
                 DreadSwap.restoreVaultIfIdle(server, pos);
         };
+    }
+
+    /** A key that takes (the vault starts unlocking) also pays the pact and Omen bonus. */
+    @Override
+    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        ItemInteractionResult result = super.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (level instanceof ServerLevel server && state.getValue(STATE) == VaultState.ACTIVE
+            && server.getBlockState(pos).getValue(STATE) == VaultState.UNLOCKING)
+            DreadPacts.pay(server, pos, player);
+        return result;
     }
 }

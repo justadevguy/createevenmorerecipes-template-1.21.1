@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/strongroom_lever"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/strongroom_lever"
+    }
+  }
+}

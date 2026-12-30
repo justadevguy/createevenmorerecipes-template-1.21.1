@@ -68,6 +68,10 @@ DEVICES = [
      "when": "near", "spares": "mobs", "every": 5, "particle": "minecraft:small_gust", "look": ("steel", (150, 200, 210)),
      "ruin": True, "ponder": False, "info": "An old wind fan that lifts whoever steps over it, and lets them down softly."},
     # Frozen Vaults chat 1: the Rime Traps of the frozen wing
+    # Drowned Vaults chat 1: the Tide Traps' current jet
+    {"id": "ruin_current_jet", "area": ("beam", 7, 1), "does": [("push", 1.4)], "when": "near", "spares": "mobs", "every": 8,
+     "particle": "minecraft:bubble_pop", "look": ("bronze", (70, 160, 170)), "ruin": True, "ponder": False,
+     "info": "An old sluice jet that throws back whoever swims in front of it."},
     {"id": "ruin_rime_vent", "area": ("beam", 6, 1), "does": [("damage", 2), ("chill", 4)], "when": "near", "spares": "mobs", "every": 30,
      "particle": "minecraft:snowflake", "look": ("steel", (170, 220, 245)), "ruin": True, "ponder": False,
      "info": "An old rime vent that breathes frost at whoever steps in front of it."},

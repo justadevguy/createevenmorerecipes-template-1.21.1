@@ -105,12 +105,12 @@ class Builder(RoomKit, Structure):
         self.put(x, y, z, "%s:legion_alarm_bell" % M,
                  nbt={"id": "%s:legion_alarm_bell" % M, "mobs": [mob_id(m) for m in mobs]})
 
-    def trigger(self, x, y, z, block, order=1, mobs=()):
+    def trigger(self, x, y, z, block, order=1, mobs=(), wet=False):
         """A block of triggers_table.py; `order` for a sequence, `mobs` what a "call" one calls here."""
         nbt = {"id": "%s:%s" % (M, block)}
         if mobs:
             nbt["mobs"] = [mob_id(m) for m in mobs]
-        self.put(x, y, z, "%s:%s[on=false,order=%d]" % (M, block, order), nbt)
+        self.put(x, y, z, "%s:%s[on=false,order=%d,waterlogged=%s]" % (M, block, order, str(wet).lower()), nbt)
 
     def mortar(self, x, y, z):
         self.put(x, y, z, "%s:siege_mortar" % M, nbt={"id": "%s:siege_mortar" % M})
@@ -385,9 +385,23 @@ def build(e):
     return gzip.compress(b.encode(), mtime=0)
 
 
+def check_sealed(e):
+    """Water saved in a room must not be able to run anywhere: beside and below it is water or something that holds it."""
+    b = Builder(e["id"], e["size"])
+    e["build"](b)
+    for (x, y, z), (block, props, _) in b.cells.items():
+        if block != "minecraft:water" and ("waterlogged", "true") not in props:
+            continue
+        for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0)):
+            other = b.cells.get((x + dx, y + dy, z + dz))
+            if other is None or other[0] in ("minecraft:air", "minecraft:light"):
+                raise SystemExit("%s: water at %s runs out to %s" % (e["id"], (x, y, z), (x + dx, y + dy, z + dz)))
+
+
 def trial_room(owned, e):
     """A room added to the vanilla trial chambers: its template, and a line in GeneratedTrialRooms for the pool."""
     uid = e["id"]
+    check_sealed(e)
     owned.new("trial_" + uid, (e, e["build"].__code__.co_code, repr(e["build"].__code__.co_consts)), None)
     template = g.DATA / ("structure/trial/%s.nbt" % uid)
     template.parent.mkdir(parents=True, exist_ok=True)

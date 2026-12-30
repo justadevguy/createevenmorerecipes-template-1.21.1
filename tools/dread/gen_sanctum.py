@@ -25,7 +25,9 @@ def config():
             "spawn_potentials": [mob("zombie", "equipment_melee", 3), mob("husk", "equipment_melee", 2),
                                  mob("skeleton", "equipment_ranged", 3), mob("stray", "equipment_ranged", 2),
                                  mob("bogged", "equipment_ranged", 2), mob("wither_skeleton", "equipment", 1),
-                                 mob("breeze", "equipment", 1)],
+                                 mob("breeze", "equipment", 1)]
+                                + [{"data": {"entity": {"id": "%s:%s" % (M, elite)}}, "weight": Int(2)}
+                                   for elite in ("dread_stalker", "dread_arbalist", "dread_brute")],
             "loot_tables_to_eject": [{"data": M + ":dread/spawner_reward", "weight": Int(1)}],
             "items_to_drop_when_ominous": M + ":dread/hazards"}
 

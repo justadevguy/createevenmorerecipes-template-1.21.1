@@ -2396,3 +2396,196 @@ STRUCTURES += [
     dict(_CAMP, id="siege_yard", name="Siege Yard", about="Find where the warband builds its engines", icon="smithing_table",
          size=(41, 13, 33), spacing=56, separation=22, salt=927150683, build=siege_yard),
 ]
+# ---- the Drowned Vaults (Trial Chambers III chat 1): the Sluice Gate (a hallway room) and the flooded wing behind it ----
+# Water never reaches a door: flooded rooms have their doors on a deck above it (gen_structures.py checks that it cannot run).
+
+_DROWNED_POOL = "createevenmorerecipes:drowned_vaults/"
+_DRY = "light[level=0]"  # a cell a Tide Flood Lever fills
+_VENT = "createevenmorerecipes:capped_vent"
+_SLUICE = "createevenmorerecipes:sluice_seal[on=false,order=1,waterlogged=false]"
+
+LOADOUTS.update({
+    "trial_sluice_gate": {"normal": [("drowned", 3), ("skeleton", 2), ("bogged", 2)],
+                          "ominous": [("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_flooded": {"normal": [("drowned", 1)], "ominous": [("drowned", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+    "trial_tide": {"normal": [("drowned", 3), ("bogged", 2)], "ominous": [("drowned", 3), ("bogged", 3), ("copper_sentry", 1)],
+                   "total": 5, "at_once": 2, "reward": "trial"},
+})
+CHESTS.update({
+    "trial_drowned": (4, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("prismarine_shard", 2, 6, 3),
+                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2)]),
+})
+VAULTS.update({
+    "trial_drowned": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
+                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3)]),
+    "trial_drowned_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
+                                  ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("heart_of_the_sea", 1, 1, 1),
+                                  ("trident", 1, 1, 1)]),
+})
+
+
+def sluice_gate(b):
+    r = b.room(0, 0, 21, 21, h=9, theme="drowned")
+    b.entrance(r)
+    b.way_on(r, "s", _DROWNED_POOL + "galleries")
+    b.way_on(r, "e", _DROWNED_POOL + "tide")
+    b.way_on(r, "w", _DROWNED_POOL + "strongroom")
+    y = r.feet
+    # the gate: a raised sluice of copper across the hall
+    for x in (6, 14):
+        b.column(x, 7, y, y + 4, "waxed_oxidized_copper")
+    b.fill((6, y + 5, 7), (14, y + 5, 7), "waxed_oxidized_cut_copper")
+    b.fill((7, y + 4, 7), (13, y + 4, 7), "waxed_copper_grate")
+    for x1, z1 in ((3, 10), (15, 10), (6, 15), (12, 3)):  # standing water in the sunken floor
+        b.fill((x1, r.y + 1, z1), (x1 + 2, r.y + 1, z1 + 2), "water")
+    r.lights()
+    r.spawner("trial_sluice_gate", -5, 4).spawner("trial_sluice_gate", 5, 4)
+    r.chest("trial_drowned", "nw")
+    b.vault(19, y, 2, "west", "trial_drowned")
+
+
+def flooded_galleries(b):
+    """Three dry compartments on a deck; the only way from one to the next is under it."""
+    r = b.room(0, 0, 21, 21, h=13, theme="drowned", deck=4)
+    y, deck = r.y, r.y + 5
+    b.fill((1, y + 2, 1), (19, deck, 19), "prismarine_bricks|prismarine_bricks|dark_prismarine")
+    b.entrance(r)
+    b.way_on(r)
+    for z in (7, 14):
+        b.fill((1, deck + 1, z), (19, r.y + r.h - 2, z), "prismarine_bricks|dark_prismarine")
+    # the tunnels, and the holes down into them
+    for a, c in (((3, 3), (17, 4)), ((15, 5), (17, 11)), ((3, 10), (5, 17)), ((6, 16), (17, 17))):
+        b.fill((a[0], y + 2, a[1]), (c[0], y + 4, c[1]), "water")
+    for x, z in ((3, 3), (15, 10), (3, 10), (15, 16)):
+        b.fill((x, deck, z), (x + 2, deck, z + 1), "water")
+    for x, z in ((10, 3), (16, 7), (4, 14), (10, 17)):  # lamps under the water
+        b.put(x, y + 1, z, "sea_lantern")
+    for x, z in ((8, 4), (16, 6), (8, 16)):  # bubble vents, dead until a lever wakes them
+        b.put(x, y + 1, z, _VENT)
+    b.trigger(12, y + 2, 3, "snapping_clam", wet=True)
+    b.trigger(4, y + 2, 13, "snapping_clam", wet=True)
+    b.trigger(16, y + 3, 8, "depth_charge", wet=True)
+    b.trap(12, y + 3, 15, "ruin_current_jet", "south")
+    b.put(12, y + 2, 15, "prismarine_bricks")
+    b.trigger(9, r.feet, 5, "vent_lever")
+    b.trigger(9, r.feet, 9, "vent_lever")
+    r.lights()
+    b.spawner(10, r.feet, 11, "trial_flooded")
+    b.vault(10, r.feet, 19, "north", "trial_drowned")
+    b.chest(1, r.feet, 19, "north", "trial_drowned")
+
+
+def tide_chamber(b):
+    """A dry basin too wide to jump: flood it to cross, then dive for the latch that opens the grate on the far side."""
+    r = b.room(0, 0, 21, 21, h=13, theme="drowned", deck=4)
+    y, deck = r.y, r.y + 5
+    b.fill((1, y + 2, 1), (19, deck, 4), "prismarine_bricks")
+    b.fill((1, y + 2, 16), (19, deck, 19), "prismarine_bricks")
+    b.fill((1, y + 2, 5), (19, deck, 15), _DRY)
+    b.entrance(r)
+    b.way_on(r)
+    for yy in range(y + 2, deck + 1):  # out of the dry basin, on the near side only
+        b.put(2, yy, 5, "ladder[facing=south]")
+    b.fill((1, r.feet, 17), (19, r.y + r.h - 2, 17), "iron_bars[east=true,west=true]")
+    for x, z in ((5, 10), (15, 10)):
+        b.column(x, z, y + 2, y + 3, "waxed_weathered_copper")
+    for x, z in ((10, 8), (6, 13), (14, 13)):
+        b.put(x, y + 1, z, "sea_lantern")
+    b.trigger(8, r.feet, 3, "tide_flood_lever")
+    b.trigger(12, r.feet, 16, "tide_drain_lever")
+    b.trigger(10, y + 2, 15, "sluice_latch")
+    b.trigger(8, y + 2, 9, "snapping_clam")
+    b.trigger(13, y + 2, 11, "snapping_clam")
+    r.lights()
+    b.spawner(10, y + 2, 10, "trial_tide")
+    b.chest(17, y + 2, 14, "west", "trial_drowned")
+    b.vault(1, r.feet, 2, "east", "trial_drowned")
+
+
+def sunken_strongroom(b):
+    """Vaults behind sluice seals at the bottom of a flooded pit."""
+    r = b.room(0, 0, 17, 19, h=13, theme="drowned", deck=4)
+    y, deck = r.y, r.y + 5
+    b.fill((1, y + 2, 1), (15, deck, 4), "prismarine_bricks")
+    b.fill((1, y + 2, 5), (15, deck, 12), "water")
+    # the strongroom: walled and roofed, its own water behind the seals
+    b.fill((1, y + 2, 13), (15, deck, 17), "dark_prismarine")
+    b.fill((3, y + 2, 14), (13, y + 4, 17), "water")
+    b.fill((1, deck + 1, 13), (15, r.y + r.h - 2, 13), "dark_prismarine|prismarine_bricks")
+    b.fill((6, y + 2, 13), (10, y + 4, 13), _SLUICE)
+    b.entrance(r)
+    for yy in range(y + 2, deck + 1):
+        b.put(2, yy, 5, "ladder[facing=south,waterlogged=%s]" % ("true" if yy <= deck else "false"))
+    for x, z in ((4, 8), (12, 8), (8, 11)):
+        b.put(x, y + 1, z, "sea_lantern")
+    b.put(8, y + 1, 8, _VENT)
+    b.trigger(8, r.feet, 3, "strongroom_lever")
+    b.trigger(5, r.feet, 3, "vent_lever")
+    b.trigger(5, y + 2, 10, "snapping_clam", wet=True)
+    b.trigger(11, y + 2, 7, "snapping_clam", wet=True)
+    b.trigger(8, y + 3, 10, "depth_charge", wet=True)
+    b.trap(1, y + 3, 9, "ruin_current_jet", "east")
+    r.lights()
+    b.spawner(12, y + 2, 11, "trial_flooded")
+    b.vault(5, y + 2, 16, "north", "trial_drowned")
+    b.vault(11, y + 2, 16, "north", "trial_drowned_ominous")
+    b.put(8, y + 2, 16, "chest[facing=north,waterlogged=true]", nbt={"id": "minecraft:chest",
+                                                                      "LootTable": "createevenmorerecipes:ruins/chest/trial_drowned"})
+    b.chest(14, r.feet, 2, "west", "trial_drowned")
+
+
+def drowned_alcove(b):
+    """The end of a branch with no room for more."""
+    r = b.room(0, 0, 7, 5, theme="drowned")
+    b.entrance(r)
+    b.fill((1, r.y + 1, 2), (2, r.y + 1, 2), "water")
+    b.barrel(5, r.feet, 3, "trial_drowned")
+    b.put(3, r.y + r.h - 1, 2, "sea_lantern")
+
+
+def leaking_passage(b):
+    r = b.room(0, 0, 11, 17, theme="drowned")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x1, z1, x2, z2 in ((2, 2, 4, 4), (6, 7, 8, 9), (2, 11, 4, 13)):
+        b.fill((x1, r.y + 1, z1), (x2, r.y + 1, z2), "water")
+    for z, x, facing in ((5, 1, "east"), (10, 9, "west")):
+        b.trap(x, y, z, "ruin_current_jet", facing)
+    for x, z in ((3, 3), (7, 8), (3, 12)):  # drips out of the roof
+        b.put(x, r.y + r.h - 2, z, "pointed_dripstone[vertical_direction=down,thickness=tip]")
+    r.lights()
+    b.chest(1, y, 15, "north", "trial_drowned")
+
+
+def grate_bridge(b):
+    r = b.room(0, 0, 11, 21, h=11, theme="drowned", deck=3)
+    b.entrance(r)
+    b.way_on(r)
+    y, deck = r.y, r.y + 4
+    for z1, z2 in ((1, 3), (17, 19)):
+        b.fill((1, y + 2, z1), (9, deck, z2), "prismarine_bricks")
+    b.fill((1, y + 2, 4), (9, y + 3, 16), "water")
+    b.fill((4, deck, 4), (6, deck, 16), "waxed_copper_grate")
+    for yy in range(y + 2, deck + 1):
+        b.put(1, yy, 4, "ladder[facing=south,waterlogged=%s]" % ("true" if yy < deck else "false"))
+    for x, z in ((2, 8), (8, 12), (5, 10)):
+        b.put(x, y + 1, z, "sea_lantern")
+    b.trigger(2, y + 2, 10, "snapping_clam", wet=True)
+    b.trigger(8, y + 2, 7, "snapping_clam", wet=True)
+    b.trigger(5, y + 2, 13, "depth_charge", wet=True)
+    r.lights()
+    b.chest(8, r.feet, 19, "north", "trial_drowned")
+    b.spawner(5, r.feet, 18, "trial_sluice_gate")
+
+
+POOL_FALLBACKS.update({_DROWNED_POOL + n: _DROWNED_POOL + "end" for n in ("galleries", "tide", "strongroom")})
+TRIAL_ROOMS.extend([
+    {"id": "sluice_gate", "size": (21, 9, 21), "weight": 70, "build": sluice_gate},
+    {"id": "flooded_galleries", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "galleries", "build": flooded_galleries},
+    {"id": "tide_chamber", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "tide", "build": tide_chamber},
+    {"id": "sunken_strongroom", "size": (17, 13, 19), "weight": 1, "pool": _DROWNED_POOL + "strongroom", "build": sunken_strongroom},
+    {"id": "drowned_alcove", "size": (7, 7, 5), "weight": 1, "pool": _DROWNED_POOL + "end", "build": drowned_alcove},
+    {"id": "leaking_passage", "size": (11, 7, 17), "weight": 6, "build": leaking_passage},
+    {"id": "grate_bridge", "size": (11, 11, 21), "weight": 6, "build": grate_bridge},
+])
