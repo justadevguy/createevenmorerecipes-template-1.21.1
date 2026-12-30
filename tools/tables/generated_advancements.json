@@ -604,6 +604,61 @@
    "advancements.createevenmorerecipes.trial_rooms.hoarfrost_cannon.description"
   ]
  },
+ "trial_rooms_tide_shard": {
+  "hash": "c2584d246277",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tide_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tide_shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.tide_shard.description"
+  ]
+ },
+ "trial_rooms_tide_key": {
+  "hash": "b4b09a29a2f6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tide_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tide_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.tide_key.description"
+  ]
+ },
+ "trial_rooms_drowned_folk": {
+  "hash": "46ac78abfcd3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/drowned_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.drowned_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.drowned_folk.description"
+  ]
+ },
+ "trial_rooms_sluice_champion": {
+  "hash": "72eaa104f626",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/sluice_champion.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.sluice_champion.title",
+   "advancements.createevenmorerecipes.trial_rooms.sluice_champion.description"
+  ]
+ },
+ "trial_rooms_harbourmaster": {
+  "hash": "031754e8ce9b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/harbourmaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.harbourmaster.title",
+   "advancements.createevenmorerecipes.trial_rooms.harbourmaster.description"
+  ]
+ },
  "trial_rooms_archivist": {
   "hash": "c66c2f4c0790",
   "files": [

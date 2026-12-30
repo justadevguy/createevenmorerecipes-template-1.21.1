@@ -88,7 +88,17 @@ public final class GeneratedMobs {
         new MobSpec("warband_houndmaster", "pillager", 0x6A4424, 0x2C2C30, 40.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:crossbow", null,
             List.of(MobSpec.p("summon", "createevenmorerecipes:warband_hound", 2, 300), MobSpec.p("buff", 10, "minecraft:speed", 0))),
         new MobSpec("warband_hound", "wolf", 0x4A3020, 0xC07030, 14.0, 0.0, 0.36, 4.0, 0.0, 1.0, 0, "", null,
-            List.of(MobSpec.p("leap", 50))));
+            List.of(MobSpec.p("leap", 50))),
+        new MobSpec("brine_husk", "husk", 0x2F6A66, 0xB6D8C0, 28.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("on_hit", "minecraft:slowness", 3, 1), MobSpec.p("on_hit", "minecraft:mining_fatigue", 4, 0))),
+        new MobSpec("sluice_sentry", "vindicator", 0x1F4A54, 0xC99A4C, 34.0, 8.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_axe", null,
+            List.of(MobSpec.p("shield"), MobSpec.p("resist", "projectile", 0.4D), MobSpec.p("on_hit", "minecraft:weakness", 4, 0))),
+        new MobSpec("kelp_weaver", "spider", 0x2C5E2A, 0x9AD07A, 22.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("web", 12, 120), MobSpec.p("on_hit", "minecraft:slowness", 3, 0), MobSpec.p("leap", 90))),
+        new MobSpec("riptide_breeze", "breeze", 0x2F7F9A, 0xCDEFF5, 30.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("pull", 14, 130))),
+        new MobSpec("drowned_harbourmaster", "body", 0x123A48, 0xD9B25C, 380.0, 10.0, 0.24, 9.0, 0.95, 1.0, 40, "", BossEvent.BossBarColor.BLUE,
+            List.of(MobSpec.p("slam", 5, 9, 140), MobSpec.p("hook", 14, 150), MobSpec.p("death_blast", 2), MobSpec.p("attack", new AttackSpec("line", 9.0D, 4.5D, 3.0D, 60.0D, 5, 6.0D, 30, 180, 9.0D, 0.0D, true, "minecraft:block.anvil.land", "", "", List.of(Act.a("damage", 10.0D), Act.a("knock", "away", 1.2D)))), MobSpec.p("phase", 0.66D, "createevenmorerecipes.phase.drowned_harbourmaster.0"), MobSpec.p("below", 0.66D, "summon", "createevenmorerecipes:brine_husk", 3, 320), MobSpec.p("below", 0.66D, "attack", new AttackSpec("circle", 6.0D, 3.0D, 2.0D, 60.0D, 5, 6.0D, 40, 220, 6.0D, 0.0D, true, "", "", "minecraft:bubble_pop", List.of(Act.a("damage", 6.0D), Act.a("effect", "minecraft:slowness", 4, 2)))), MobSpec.p("phase", 0.33D, "createevenmorerecipes.phase.drowned_harbourmaster.1"), MobSpec.p("below", 0.33D, "attack", new AttackSpec("rain", 2.0D, 1.0D, 2.0D, 60.0D, 5, 6.0D, 30, 140, 24.0D, 0.0D, true, "", "", "minecraft:splash", List.of(Act.a("damage", 8.0D)))), MobSpec.p("below", 0.33D, "summon", "createevenmorerecipes:sluice_sentry", 2, 500), MobSpec.p("below", 0.33D, "enrage", 0.25D))));
 
     private GeneratedMobs() {
     }

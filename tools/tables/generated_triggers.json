@@ -273,6 +273,28 @@
    "createevenmorerecipes.info.item.sluice_latch"
   ]
  },
+ "tide_valve": {
+  "hash": "41aa99fc5144",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/tide_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tide_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/tide_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tide_valve.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:tide_valve"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.tide_valve",
+   "createevenmorerecipes.trigger.tide_valve.say0",
+   "createevenmorerecipes.trigger.tide_valve.say1",
+   "block.createevenmorerecipes.tide_valve.tooltip.summary",
+   "createevenmorerecipes.info.item.tide_valve"
+  ]
+ },
  "vent_lever": {
   "hash": "0c2a3f6c8c5e",
   "files": [

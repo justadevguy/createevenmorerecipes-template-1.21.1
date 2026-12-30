@@ -1026,7 +1026,7 @@ public class SmokeGameTests {
     @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
     public static void theDrownedVaultsGenerateBehindTheirGate(GameTestHelper helper) {
         wingGenerates(helper, "sluice_gate", List.of("flooded_galleries", "tide_chamber", "sunken_strongroom"),
-            List.of("leaking_passage", "grate_bridge"));
+            List.of("leaking_passage", "grate_bridge", "flooding_gauntlet", "valve_puzzle", "harbourmaster_hall"));
     }
 
     private static void wingGenerates(GameTestHelper helper, String gate, List<String> branches, List<String> deep) {

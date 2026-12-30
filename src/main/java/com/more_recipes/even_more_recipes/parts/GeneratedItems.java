@@ -107,6 +107,9 @@ public final class GeneratedItems {
         add("rimewarden_core", new Item.Properties().fireResistant());
         add("deep_vault_key", new Item.Properties().stacksTo(16));
         add("hoarfrost_heart", new Item.Properties().fireResistant());
+        add("tide_key_shard", new Item.Properties());
+        add("tide_key", new Item.Properties().stacksTo(16));
+        add("harbourmaster_core", new Item.Properties().fireResistant());
         add("gloom_pulp", new Item.Properties());
         add("omen_focus", new Item.Properties().stacksTo(16));
         add("tempered_omen_focus", new Item.Properties().stacksTo(16));
