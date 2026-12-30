@@ -249,4 +249,6 @@ ITEMS = [
     ("sigil_vigor", ("disc", (132, 72, 196), (90, 200, 110)), [], {"name": "Sigil of Vigor", "tip": "Armor: regeneration while worn. Fit it with a _Sigil Anvil_.", "stack": 16}),
     ("sigil_swiftness", ("disc", (132, 72, 196), (120, 230, 220)), [], {"name": "Sigil of Swiftness", "tip": "Armor: speed while worn. Fit it with a _Sigil Anvil_.", "stack": 16}),
     ("sigil_delving", ("disc", (132, 72, 196), (200, 150, 90)), [], {"name": "Sigil of Delving", "tip": "Pickaxes, axes, shovels, hoes: haste while held. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    # Village Siege chat 1
+    ("warband_pennant", ("sheet", (170, 48, 36)), [], {"tip": "Cut from the warband's standard. A village you held gives it to you.", "stack": 16}),
 ]

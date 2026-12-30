@@ -747,5 +747,123 @@
    "item.createevenmorerecipes.dread_brute_spawn_egg",
    "createevenmorerecipes.info.item.dread_brute_spawn_egg"
   ]
+ },
+ "warband_skirmisher": {
+  "hash": "2ec2ccf2ef13",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_skirmisher.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_skirmisher.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_skirmisher_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_skirmisher"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_skirmisher"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_skirmisher",
+   "item.createevenmorerecipes.warband_skirmisher_spawn_egg",
+   "createevenmorerecipes.info.item.warband_skirmisher_spawn_egg"
+  ]
+ },
+ "warband_shield_bearer": {
+  "hash": "08f497626c62",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_shield_bearer.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_shield_bearer_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_shield_bearer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_shield_bearer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_shield_bearer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_shield_bearer",
+   "item.createevenmorerecipes.warband_shield_bearer_spawn_egg",
+   "createevenmorerecipes.info.item.warband_shield_bearer_spawn_egg"
+  ]
+ },
+ "warband_brute": {
+  "hash": "433772613f34",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_brute.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_brute.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_brute_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_brute"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_brute",
+   "item.createevenmorerecipes.warband_brute_spawn_egg",
+   "createevenmorerecipes.info.item.warband_brute_spawn_egg"
+  ]
+ },
+ "war_drummer": {
+  "hash": "5adc47066506",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/war_drummer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/war_drummer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_drummer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:war_drummer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.war_drummer",
+   "item.createevenmorerecipes.war_drummer_spawn_egg",
+   "createevenmorerecipes.info.item.war_drummer_spawn_egg"
+  ]
+ },
+ "warband_houndmaster": {
+  "hash": "c02c1908ac4d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_houndmaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_houndmaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_houndmaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_houndmaster"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:warband_houndmaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_houndmaster",
+   "item.createevenmorerecipes.warband_houndmaster_spawn_egg",
+   "createevenmorerecipes.info.item.warband_houndmaster_spawn_egg"
+  ]
+ },
+ "warband_hound": {
+  "hash": "9986441079a0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_hound.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_hound.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_hound_spawn_egg.json"
+  ],
+  "tags": [],
+  "lang": [
+   "entity.createevenmorerecipes.warband_hound",
+   "item.createevenmorerecipes.warband_hound_spawn_egg",
+   "createevenmorerecipes.info.item.warband_hound_spawn_egg"
+  ]
  }
 }

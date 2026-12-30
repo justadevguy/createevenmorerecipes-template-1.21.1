@@ -82,7 +82,19 @@ public final class GeneratedMobs {
         new MobSpec("dread_arbalist", "pillager", 0x1A0A2A, 0x40C0D0, 26.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:crossbow", null,
             List.of(MobSpec.p("arrows", "minecraft:slowness"), MobSpec.p("lob", "cloud:minecraft:weakness", 2.5D, 140))),
         new MobSpec("dread_brute", "vindicator", 0x1A0A2A, 0xD04080, 56.0, 8.0, 0.0, 0.0, 0.6, 1.2, 0, "minecraft:iron_axe", null,
-            List.of(MobSpec.p("front_armor", 0.4D, 1.3D), MobSpec.p("attack", new AttackSpec("circle", 3.5D, 1.75D, 2.0D, 60.0D, 5, 6.0D, 24, 140, 3.5D, 0.0D, true, "", "minecraft:entity.generic.explode", "minecraft:witch", List.of(Act.a("damage", 7.0D, "magic"), Act.a("knock", "up", 0.7D)))))));
+            List.of(MobSpec.p("front_armor", 0.4D, 1.3D), MobSpec.p("attack", new AttackSpec("circle", 3.5D, 1.75D, 2.0D, 60.0D, 5, 6.0D, 24, 140, 3.5D, 0.0D, true, "", "minecraft:entity.generic.explode", "minecraft:witch", List.of(Act.a("damage", 7.0D, "magic"), Act.a("knock", "up", 0.7D)))))),
+        new MobSpec("warband_skirmisher", "pillager", 0x6A4424, 0xD8B060, 24.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:trident", null,
+            List.of(MobSpec.p("attack", new AttackSpec("line", 16.0D, 8.0D, 1.5D, 60.0D, 5, 6.0D, 30, 80, 16.0D, 0.0D, true, "minecraft:item.crossbow.loading_middle", "minecraft:item.trident.throw", "minecraft:crit", List.of(Act.a("damage", 7.0D)))))),
+        new MobSpec("warband_shield_bearer", "vindicator", 0x6A4424, 0xB0B8C0, 44.0, 10.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:iron_axe", null,
+            List.of(MobSpec.p("shield"), MobSpec.p("buff", 6, "minecraft:resistance", 0))),
+        new MobSpec("warband_brute", "vindicator", 0x6A4424, 0xA03828, 60.0, 4.0, 0.0, 0.0, 0.7, 1.3, 0, "minecraft:stone_axe", null,
+            List.of(MobSpec.p("attack", new AttackSpec("line", 9.0D, 4.5D, 3.0D, 60.0D, 5, 6.0D, 40, 160, 9.0D, 3.0D, true, "minecraft:entity.ravager.roar", "minecraft:entity.ravager.attack", "minecraft:cloud", List.of(Act.a("damage", 9.0D), Act.a("knock", "away", 1.6D), Act.a("dash", 1.6D)))))),
+        new MobSpec("war_drummer", "caster", 0x6A4424, 0xE0C890, 30.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("buff", 14, "minecraft:strength", 0), MobSpec.p("buff", 14, "minecraft:speed", 0))),
+        new MobSpec("warband_houndmaster", "pillager", 0x6A4424, 0x2C2C30, 40.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:crossbow", null,
+            List.of(MobSpec.p("summon", "createevenmorerecipes:warband_hound", 2, 300), MobSpec.p("buff", 10, "minecraft:speed", 0))),
+        new MobSpec("warband_hound", "wolf", 0x4A3020, 0xC07030, 14.0, 0.0, 0.36, 4.0, 0.0, 1.0, 0, "", null,
+            List.of(MobSpec.p("leap", 50))));
 
     private GeneratedMobs() {
     }

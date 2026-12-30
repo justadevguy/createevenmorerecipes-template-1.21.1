@@ -1738,5 +1738,17 @@
    "item.createevenmorerecipes.sigil_delving",
    "item.createevenmorerecipes.sigil_delving.tooltip.summary"
   ]
+ },
+ "warband_pennant": {
+  "hash": "9ae2f163b067",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warband_pennant.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_pennant.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_pennant",
+   "item.createevenmorerecipes.warband_pennant.tooltip.summary"
+  ]
  }
 }

@@ -103,4 +103,13 @@ TRIGGERS = [
      "when": ("use",), "once": True, "reach": 8, "sound": "metal",
      "do": [("sound", "minecraft:block.iron_door.open", 1.0, 1.0), ("blocks", "minecraft:iron_bars", "minecraft:air", 2),
             ("say", "The bars swing open"), ("summon", "minecraft:allay", 1), ("advancement", "court/liberator")]},
+    # Village Siege chat 1
+    {"id": "village_alarm_bell", "name": "Village Alarm Bell",
+     "about": "Stand by it during a village siege and it rings out which side the next wave comes from.",
+     "boxes": [((2, 0, 7), (4, 14, 9), "minecraft:block/spruce_log"), ((12, 0, 7), (14, 14, 9), "minecraft:block/spruce_log"),
+               ((2, 14, 7), (14, 16, 9), "minecraft:block/spruce_planks"), ((5, 6, 5), (11, 12, 11), "minecraft:block/gold_block"),
+               ((4, 5, 4), (12, 7, 12), "minecraft:block/gold_block"), ((7, 12, 7), (9, 14, 9), "minecraft:block/iron_block")],
+     "when": ("near", 8), "cooldown": 6, "resets": 2, "do": [("siege_warning",)], "facing": True, "breakable": True,
+     "strength": (3, 6), "sound": "metal",
+     "craft": ([" G ", "WFW", "W W"], {"G": "minecraft:gold_ingot", "F": "fire_mechanism", "W": "#minecraft:logs"})},
 ]

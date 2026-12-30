@@ -207,4 +207,13 @@ ADVANCEMENTS = [
     # Dread Trials II chat 1
     ('dread/omen3', 'bottle_of_dread_3', 'dread/key', 'Third Omen', 'Brew a Bottle of Dread III', {'frame': 'goal'}),
     ('dread/sigil', 'sigil_embers', 'dread/key', 'Marked Steel', 'Find a sigil', {'get': ['createevenmorerecipes:sigil_%s' % n for n in ('embers', 'frost', 'leech', 'storm', 'bulwark', 'vigor', 'swiftness', 'delving')]}),
+    # Village Siege chat 1
+    ("village_siege/root", "warband_horn", None, "Village Siege", "Lay hands on a Warband War Horn",
+     {"background": "minecraft:textures/block/spruce_planks.png"}),
+    ("village_siege/bell", "village_alarm_bell", "village_siege/root", "Ring the Alarm", "Set up a Village Alarm Bell",
+     {"place": "village_alarm_bell"}),
+    ("village_siege/held", "warband_pennant", "village_siege/root", "Not This Village", "Hold a village through a warband siege",
+     {"frame": "challenge", "xp": 100}),
+    ("village_siege/sweep", "minecraft:bell", "village_siege/root", "Broken Warband", "Kill every kind of the warband",
+     {"kill": ["createevenmorerecipes:warband_skirmisher", "createevenmorerecipes:warband_shield_bearer", "createevenmorerecipes:warband_brute", "createevenmorerecipes:war_drummer", "createevenmorerecipes:warband_houndmaster", "createevenmorerecipes:warband_hound"], "frame": "goal"}),
 ]

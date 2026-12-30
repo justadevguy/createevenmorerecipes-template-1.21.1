@@ -141,6 +141,7 @@ public final class GeneratedItems {
         add("sigil_vigor", new Item.Properties().stacksTo(16));
         add("sigil_swiftness", new Item.Properties().stacksTo(16));
         add("sigil_delving", new Item.Properties().stacksTo(16));
+        add("warband_pennant", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}
