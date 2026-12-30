@@ -169,6 +169,7 @@ LOADOUTS = {
 MAP = "createevenmorerecipes:ruins/field_map"
 CHART = "createevenmorerecipes:ruins/chamber_chart"
 FROST_CHART = "createevenmorerecipes:ruins/frost_chart"
+DROWNED_CHART = "createevenmorerecipes:ruins/drowned_chart"
 _SIGHT = "tacz:attachment@createevenmorerecipes:overseers_optic"
 _MUZZLE = "tacz:attachment@createevenmorerecipes:gale_muzzle"
 _PIECE = "createevenmorerecipes:overseer_key_fragment"
@@ -2581,7 +2582,7 @@ VAULTS.update({
                           ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3), (_TIDE, 1, 2, 4), (_PEARL, 1, 3, 5), (_BREATH, 1, 3, 3)]),
     "trial_drowned_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
                                   ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("heart_of_the_sea", 1, 1, 1),
-                                  ("trident", 1, 1, 1), (_PEARL, 3, 5, 6), (_FLASK, 1, 1, 2)]),
+                                  ("trident", 1, 1, 1), (_PEARL, 3, 5, 6), (_FLASK, 1, 1, 2)], "table:createevenmorerecipes:ruins/chest/drowned_bonus"),
 })
 
 
@@ -2805,6 +2806,159 @@ def harbourmaster_hall(b):
     b.chest(1, y, 1, "south", "trial_drowned")
 
 
+# Trial Chambers III chat 4: the deep works, the Abyssal Lock and the Clockwork Leviathan
+_LOCK_KEY = "createevenmorerecipes:abyssal_key"
+_PUMP_POOL = "createevenmorerecipes:pump_crank[on=false,order=1,waterlogged=false]"
+
+LOADOUTS.update({
+    "trial_pumps": {"normal": [("drowned", 3), ("brine_husk", 2)], "ominous": [("drowned", 3), ("brine_husk", 2), ("sluice_sentry", 2)],
+                    "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_sunken_archive": {"normal": [("drowned", 2), ("kelp_weaver", 2), ("sluice_sentry", 1)],
+                             "ominous": [("kelp_weaver", 2), ("sluice_sentry", 2), ("riptide_breeze", 1)], "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_divers": {"normal": [("brine_husk", 3), ("drowned", 2)], "ominous": [("brine_husk", 3), ("sluice_sentry", 2), ("mire_stalker", 1)],
+                     "total": 6, "at_once": 2, "reward": "trial"},
+})
+ARENAS["clockwork_leviathan"] = {
+    "block": "gauntlet_lever", "per_player": True, "key": _LOCK_KEY,
+    "waves": [[("clockwork_leviathan", 1)]],
+    "reward": (7, [("emerald", 10, 20, 6), ("experience_bottle", 10, 18, 5), ("golden_apple", 2, 4, 4), ("book+enchant", 1, 2, 7),
+                   ("diamond", 2, 4, 3), ("enchanted_golden_apple", 1, 1, 1), ("heart_of_the_sea", 1, 2, 2), (_PEARL, 3, 6, 4),
+                   (DROWNED_CHART, 1, 1, 1)], "createevenmorerecipes:leviathan_trophy"),
+}
+CHESTS.update({
+    "trial_sunken_archive": (5, [("paper", 3, 8, 6), ("book", 1, 4, 5), ("book+enchant", 1, 1, 4), ("experience_bottle", 2, 4, 3),
+                                 ("emerald", 2, 5, 4), (DROWNED_CHART, 1, 1, 5), (_TIDE, 1, 2, 4), (_PEARL, 1, 2, 3), ("nautilus_shell", 1, 1, 1)]),
+    "trial_divers": (4, [("cooked_salmon", 2, 5, 5), ("arrow", 6, 16, 5), ("emerald", 2, 4, 3), ("name_tag", 1, 1, 1),
+                         (_TIDE, 1, 2, 4), (_FLASK, 1, 1, 2), (_BREATH, 1, 3, 3), (_DEPTH, 1, 3, 3), (DROWNED_CHART, 1, 1, 1),
+                         ("createevenmorerecipes:diver_pasty", 2, 4, 3)]),
+    # an extra roll for every ominous drowned vault
+    "drowned_bonus": (1, [(_PEARL, 3, 6, 6), (_TIDE, 2, 3, 4), ("diamond", 1, 3, 3), (_FLASK, 1, 1, 2),
+                          (DROWNED_CHART, 1, 1, 2), ("golden_apple", 1, 2, 2), ("heart_of_the_sea", 1, 1, 1)]),
+})
+
+
+def pump_works(b):
+    """A flooded machine hall: three pump cranks on piers; with all three running the water drains and the cage seals fall."""
+    r = b.room(0, 0, 21, 21, h=13, theme="drowned", deck=4)
+    y, deck = r.y, r.y + 5
+    b.fill((1, y + 2, 1), (19, deck, 4), "prismarine_bricks")
+    b.fill((1, y + 2, 16), (19, deck, 19), "prismarine_bricks")
+    b.fill((1, y + 2, 5), (19, deck, 15), "water")
+    # the cage under the far deck, behind sluice seals
+    b.fill((6, y + 2, 17), (14, y + 4, 18), "water")
+    b.fill((8, y + 2, 16), (12, y + 4, 16), _SLUICE)
+    b.entrance(r)
+    b.way_on(r)
+    for x, z in ((4, 9), (16, 9), (10, 13)):
+        b.fill((x - 1, y + 2, z - 1), (x + 1, deck, z + 1), "waxed_weathered_copper|dark_prismarine")
+        b.trigger(x, r.feet, z, "pump_crank")
+    for yy in range(y + 2, deck + 1):  # ladders out of the basin
+        for x, z, facing in ((2, 5, "south"), (18, 15, "north")):
+            b.put(x, yy, z, "ladder[facing=%s,waterlogged=true]" % facing)
+    for x, z in ((10, 7), (6, 13), (14, 13)):
+        b.put(x, y + 1, z, "sea_lantern")
+    b.put(10, y + 1, 9, _VENT)
+    b.trigger(9, r.feet, 3, "vent_lever")
+    b.trigger(7, y + 2, 9, "snapping_clam", wet=True)
+    b.trigger(13, y + 2, 9, "snapping_clam", wet=True)
+    b.trigger(10, y + 3, 6, "depth_charge", wet=True)
+    r.lights()
+    b.spawner(10, y + 2, 10, "trial_pumps")
+    b.vault(8, y + 2, 18, "north", "trial_drowned")
+    b.vault(12, y + 2, 18, "north", "trial_drowned_ominous")
+    b.chest(17, r.feet, 18, "north", "trial_drowned")
+    b.barrel(2, r.feet, 2, "trial_drowned_barrel")
+
+
+def sunken_archive(b):
+    r = b.room(0, 0, 17, 21, h=11, theme="drowned")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    shelf = "bookshelf|bookshelf|chiseled_bookshelf|prismarine_bricks"
+    for z in (5, 9, 13):
+        for x1, x2 in ((3, 6), (10, 13)):
+            b.fill((x1, y, z), (x2, y + 2, z), shelf)
+            for x in range(x1, x2 + 1):
+                if b.chance(x, y + 3, z) < 0.4:
+                    b.put(x, y + 3, z, "cobweb")
+    for x1, z1 in ((7, 3), (1, 15), (13, 16)):  # seepage in the sunken floor
+        b.fill((x1, r.y + 1, z1), (x1 + 2, r.y + 1, z1 + 2), "water")
+    # a gallery across the far end, up two ladders
+    deck = y + 3
+    b.fill((1, deck, 17), (15, deck, 19), "waxed_oxidized_cut_copper")
+    for x in (1, 15):
+        b.ladder(x, 16, y, deck, "north")
+    b.trap(1, y, 7, "ruin_current_jet", "east")
+    r.lights()
+    b.spawner(8, y, 7, "trial_sunken_archive")
+    b.spawner(8, y, 12, "trial_sunken_archive")
+    b.chest(2, deck + 1, 19, "north", "trial_sunken_archive")
+    b.chest(14, deck + 1, 19, "north", "trial_sunken_archive")
+    b.vault(8, deck + 1, 19, "north", "trial_drowned")
+
+
+def divers_barracks(b):
+    r = b.room(0, 0, 17, 21, h=8, theme="drowned")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    # hammocks down both walls, a moon pool in the middle
+    for z in (3, 7, 11, 15):
+        for head, foot in ((1, 2), (15, 14)):
+            b.put(head, y, z, "white_wool")
+            b.put(foot, y, z, "cyan_wool|blue_wool")
+            b.put(foot, y, z + 1, "spruce_slab[type=bottom]")
+    b.fill((6, r.y + 1, 8), (10, r.y + 1, 12), "water")
+    b.put(8, r.y + 1, 10, _VENT)
+    b.trigger(8, y, 5, "vent_lever")
+    for x, z in ((5, 16), (11, 16)):
+        b.put(x, y, z, "barrel[facing=up,open=false]")
+    b.trap(1, y, 18, "ruin_current_jet", "east")
+    b.trigger(7, r.y + 1, 9, "snapping_clam", wet=True)
+    r.lights()
+    b.spawner(4, y, 9, "trial_divers")
+    b.spawner(12, y, 13, "trial_divers")
+    b.barrel(2, y, 19, "trial_drowned_barrel")
+    b.chest(14, y, 19, "north", "trial_divers")
+    b.vault(15, y, 18, "west", "trial_drowned")
+
+
+def abyssal_lock(b):
+    # the antechamber, then the lock hall behind it; the Leviathan wakes only to an Abyssal Key
+    r = b.room(0, 0, 21, 13, h=9, theme="drowned")
+    hall = b.room(0, 12, 21, 23, h=12, theme="drowned")
+    b.entrance(r)
+    y = r.feet
+    b.fill((8, y, 12), (12, y + 3, 12), "air")
+    for x in (7, 13):
+        b.column(x, 11, y, y + 4, "waxed_oxidized_copper")
+    b.fill((7, y + 5, 11), (13, y + 5, 11), "waxed_oxidized_cut_copper")
+    for x1 in (3, 16):
+        b.fill((x1, r.y + 1, 4), (x1 + 1, r.y + 1, 7), "water")
+    b.trap(10, r.y + 1, 8, "ruin_current_jet", "north")
+    b.put(10, r.y, 8, "prismarine_bricks")
+    r.lights()
+    b.vault(1, y, 9, "east", "trial_drowned")
+    b.vault(19, y, 9, "west", "trial_drowned_ominous")
+    b.chest(1, y, 2, "east", "trial_divers")
+    b.barrel(19, y, 2, "trial_drowned_barrel")
+    for x1, z1 in ((4, 17), (15, 17), (4, 27), (15, 27)):  # shallow pools to fight round
+        b.fill((x1, hall.y + 1, z1), (x1 + 2, hall.y + 1, z1 + 2), "water")
+    for x in (3, 17):
+        for z in (15, 23, 31):
+            b.column(x, z, y, hall.y + hall.h - 2, "waxed_oxidized_copper|dark_prismarine")
+    for x in range(1, 20):
+        for z in range(13, 34):
+            if 7.5 <= ((x - 10) ** 2 + (z - 23) ** 2) ** 0.5 < 8.5:
+                b.put(x, hall.y + 1, z, "createevenmorerecipes:riveted_prismarine")
+    # the great lock gates against the far wall
+    b.fill((6, y, 33), (14, y + 6, 33), "waxed_weathered_cut_copper|waxed_oxidized_copper")
+    b.fill((10, y, 33), (10, y + 6, 33), "sea_lantern")
+    hall.lights()
+    b.drum(10, y, 23, "clockwork_leviathan")
+
+
 POOL_FALLBACKS.update({_DROWNED_POOL + n: _DROWNED_POOL + "end" for n in ("galleries", "tide", "strongroom", "gauntlet", "puzzle")})
 TRIAL_ROOMS.extend([
     {"id": "sluice_gate", "size": (21, 9, 21), "weight": 70, "build": sluice_gate},
@@ -2817,6 +2971,10 @@ TRIAL_ROOMS.extend([
     {"id": "flooding_gauntlet", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "gauntlet", "build": flooding_gauntlet},
     {"id": "valve_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _DROWNED_POOL + "puzzle", "build": valve_puzzle},
     {"id": "harbourmaster_hall", "size": (21, 12, 21), "weight": 60, "build": harbourmaster_hall},
+    {"id": "pump_works", "size": (21, 13, 21), "weight": 40, "build": pump_works},
+    {"id": "sunken_archive", "size": (17, 11, 21), "weight": 40, "build": sunken_archive},
+    {"id": "divers_barracks", "size": (17, 8, 21), "weight": 30, "build": divers_barracks},
+    {"id": "abyssal_lock", "size": (21, 12, 35), "weight": 60, "build": abyssal_lock},
 ])
 
 

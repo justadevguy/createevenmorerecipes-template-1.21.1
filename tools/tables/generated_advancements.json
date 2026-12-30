@@ -659,6 +659,39 @@
    "advancements.createevenmorerecipes.trial_rooms.harbourmaster.description"
   ]
  },
+ "trial_rooms_abyssal_key": {
+  "hash": "d48eaa759c1f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/abyssal_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.abyssal_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.abyssal_key.description"
+  ]
+ },
+ "trial_rooms_leviathan": {
+  "hash": "2ca28bdd7aea",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/leviathan.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.leviathan.title",
+   "advancements.createevenmorerecipes.trial_rooms.leviathan.description"
+  ]
+ },
+ "trial_rooms_harpoon": {
+  "hash": "e8d53647e02d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/harpoon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.harpoon.title",
+   "advancements.createevenmorerecipes.trial_rooms.harpoon.description"
+  ]
+ },
  "trial_rooms_pearl": {
   "hash": "096da877ca15",
   "files": [

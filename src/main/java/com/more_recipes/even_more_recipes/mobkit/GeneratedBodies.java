@@ -66,6 +66,27 @@ public final class GeneratedBodies {
                 new BoxSpec.Cube("barb_r", "arm_r", 126, 52, -21.0F, 4.0F, 1.0F, 3, 6, 4))),
             List.of(new BodySpec.Part(0.9D, 1.0D, 0.1D, 0.6F, 0.7F, 60.0F, "summon", List.of("lantern", "lantern_cage"), List.of(), "createevenmorerecipes.body.drowned_harbourmaster.0"),
                 new BodySpec.Part(-1.0D, 0.2D, 0.2D, 0.9F, 0.9F, 90.0F, "hook", List.of("shaft", "flukes", "barb_l", "barb_r"), List.of(), "createevenmorerecipes.body.drowned_harbourmaster.1"))));
+        map.put("clockwork_leviathan", new BodySpec(2.4F, 2.4F, 1.0D, 1.6F, 0.3F,
+            new BoxSpec(256, 128, List.of(
+                new BoxSpec.Cube("head", "head", 0, 0, -10.0F, 8.0F, 8.0F, 20, 18, 14),
+                new BoxSpec.Cube("jaw", "head", 68, 0, -9.0F, 4.0F, 10.0F, 18, 4, 12),
+                new BoxSpec.Cube("eye_l", "head", 128, 0, 10.0F, 18.0F, 16.0F, 1, 4, 4),
+                new BoxSpec.Cube("eye_r", "head", 138, 0, -11.0F, 18.0F, 16.0F, 1, 4, 4),
+                new BoxSpec.Cube("horn", "head", 148, 0, -2.0F, 26.0F, 16.0F, 4, 8, 4),
+                new BoxSpec.Cube("horn_cap", "head", 164, 0, -3.0F, 34.0F, 15.0F, 6, 2, 6),
+                new BoxSpec.Cube("body", "bob", 0, 32, -12.0F, 6.0F, -12.0F, 24, 22, 20),
+                new BoxSpec.Cube("belt", "bob", 88, 32, -13.0F, 12.0F, -5.0F, 26, 4, 6),
+                new BoxSpec.Cube("fin_l", "arm_l", 152, 32, 12.0F, 10.0F, -6.0F, 10, 3, 10),
+                new BoxSpec.Cube("fin_r", "arm_r", 192, 32, -22.0F, 10.0F, -6.0F, 10, 3, 10),
+                new BoxSpec.Cube("tail", "bob", 0, 74, -8.0F, 9.0F, -26.0F, 16, 16, 14),
+                new BoxSpec.Cube("stern", "bob", 60, 74, -5.0F, 12.0F, -36.0F, 10, 10, 10),
+                new BoxSpec.Cube("screw_h", "spin", 100, 74, -12.0F, 15.0F, -39.0F, 24, 4, 2),
+                new BoxSpec.Cube("screw_v", "spin", 152, 74, -2.0F, 5.0F, -39.0F, 4, 24, 2),
+                new BoxSpec.Cube("launcher", "", 164, 74, -4.0F, 28.0F, -4.0F, 8, 6, 12),
+                new BoxSpec.Cube("harpoon", "", 204, 74, -1.0F, 30.0F, 8.0F, 2, 2, 14))),
+            List.of(new BodySpec.Part(0.0D, 1.9D, 0.1D, 0.9F, 0.7F, 90.0F, "hook", List.of("launcher", "harpoon"), List.of(), "createevenmorerecipes.body.clockwork_leviathan.0"),
+                new BodySpec.Part(0.0D, 1.0D, -2.3D, 1.2F, 1.2F, 100.0F, "pull", List.of("screw_h", "screw_v"), List.of(), "createevenmorerecipes.body.clockwork_leviathan.1"),
+                new BodySpec.Part(0.0D, 2.2D, 1.2D, 0.7F, 0.8F, 70.0F, "summon", List.of("horn", "horn_cap"), List.of(), "createevenmorerecipes.body.clockwork_leviathan.2"))));
     }
 
     private GeneratedBodies() {

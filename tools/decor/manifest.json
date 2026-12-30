@@ -2752,6 +2752,16 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/harbourmaster_trophy.json"
     ]
   },
+  "leviathan_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/leviathan_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/leviathan_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/leviathan_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/leviathan_trophy.json"
+    ]
+  },
   "rimewarden_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

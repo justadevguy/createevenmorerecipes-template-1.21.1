@@ -481,6 +481,11 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
+        shaped("leviathan_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
         shaped("rimewarden_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
             new double[] {2, 0, 2, 14, 3, 14},
             new double[] {5, 3, 6, 11, 8, 10},

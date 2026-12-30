@@ -37,7 +37,11 @@ public final class GeneratedTrialRooms {
         new TrialRooms.Room("sluice_gate", "minecraft:trial_chambers/hallway", 70),
         new TrialRooms.Room("leaking_passage", "minecraft:trial_chambers/hallway", 6),
         new TrialRooms.Room("grate_bridge", "minecraft:trial_chambers/hallway", 6),
-        new TrialRooms.Room("harbourmaster_hall", "minecraft:trial_chambers/hallway", 60));
+        new TrialRooms.Room("harbourmaster_hall", "minecraft:trial_chambers/hallway", 60),
+        new TrialRooms.Room("pump_works", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("sunken_archive", "minecraft:trial_chambers/hallway", 40),
+        new TrialRooms.Room("divers_barracks", "minecraft:trial_chambers/hallway", 30),
+        new TrialRooms.Room("abyssal_lock", "minecraft:trial_chambers/hallway", 60));
 
     private GeneratedTrialRooms() {
     }

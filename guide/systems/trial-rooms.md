@@ -148,7 +148,7 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
 
 ## Drowned Vaults (chat 1): the wing and its rules
 
-The flooded wing (plan: `guide/plans/trial-chambers-3-plan.md`). The **Sluice Gate** (`sluice_gate`, hallway, weight 70) leads into
+The flooded wing (plan: `guide/plans/archive/trial-chambers-3-plan.md`). The **Sluice Gate** (`sluice_gate`, hallway, weight 70) leads into
 our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (west). Theme `drowned` in `rooms.py`.
 
 | Room | What is in it |
@@ -205,7 +205,23 @@ our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (
 - Ballast Boots (tag `ballast_boots`): in water the wearer sinks, walks at speed, cannot be pushed by jets (knockback
   resistance) or flowing water (`PlayerBallastMixin`). Jumping still climbs slowly; bubble columns still lift.
 
+## Drowned Vaults (chat 4): the deep works and the second boss
+
+| Room (hallway) | Weight | What is in it |
+|---|---|---|
+| `pump_works` | 40 | flooded basin, three `pump_crank`s on piers: all three drain it and drop the cage seals (two vaults) |
+| `sunken_archive` | 40 | stacks, a gallery, Chart to the Drowned Vaults in its chests |
+| `divers_barracks` | 30 | bunks, a moon pool with a vent, two spawners |
+| `abyssal_lock` | 60 | antechamber, then the lock hall: a lever that takes an `abyssal_key` |
+
+- Key: `harbourmaster_core` + four `tide_key_shard`. Boss `clockwork_leviathan` (`enemies_table.py`, `"base": "body"`):
+  harpoon chain, surge pull and ring, rain, summons; break the launcher, screw or horn to stop one. Drops
+  `leviathan_heart`, which makes the `harpoon_launcher` (`gear_table.py`, pulls what it hits).
+- `ruins/drowned_chart` (`gen_structures.py`); every ominous drowned vault also rolls `ruins/chest/drowned_bonus`.
+- The boot test turns every drowned room's spawners Dread. 50 test chambers (before pump_works and sunken_archive went
+  from weight 30 to 40): Abyssal Lock 4, barracks 8, pump works 3, archive 1.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
 brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
-Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand. Drowned Vaults chat 2: the rising pit in a real fight, the valves by hand and the Harbourmaster fight were not tried by hand.
+Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand. Drowned Vaults chat 2: the rising pit in a real fight, the valves by hand and the Harbourmaster fight were not tried by hand. Drowned Vaults chat 4: the cranks by hand, the Leviathan fight and the harpoon were not tried by hand (the drain was checked with a temporary test).

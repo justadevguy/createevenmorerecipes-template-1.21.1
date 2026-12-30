@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/pump_crank"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/pump_crank"
+    }
+  }
+}

@@ -89,6 +89,9 @@ public final class GeneratedGear {
                 .does(GearAction.air())
                 .does(GearAction.heal(2f))
                 .does(GearAction.effect("minecraft:water_breathing", 45, 0)));
+        GearKit.gear("harpoon_launcher", GearSpec.spray(14).uses(500).cooldown(30)
+                .does(GearAction.damage(9f))
+                .does(GearAction.pull(1.4)));
         GearKit.gear("hoarfrost_cannon", GearSpec.spray(10).uses(500).cooldown(30)
                 .does(GearAction.damage(6f))
                 .does(GearAction.chill(6))

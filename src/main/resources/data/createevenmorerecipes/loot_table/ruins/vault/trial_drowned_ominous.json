@@ -103,6 +103,16 @@
           "weight": 2
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "createevenmorerecipes:ruins/chest/drowned_bonus",
+          "weight": 1
+        }
+      ]
     }
   ]
 }
