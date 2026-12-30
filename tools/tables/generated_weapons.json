@@ -255,5 +255,23 @@
    "item.createevenmorerecipes.dread_shield.tooltip.summary",
    "createevenmorerecipes.info.item.dread_shield"
   ]
+ },
+ "warchief_hammer": {
+  "hash": "75b89cd2646e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warchief_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warchief_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:warchief_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.warchief_hammer",
+   "item.createevenmorerecipes.warchief_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.warchief_hammer"
+  ]
  }
 }

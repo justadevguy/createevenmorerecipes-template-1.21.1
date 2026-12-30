@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/warband_warlord_trophy"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/warband_warlord_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/warband_warlord_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/warband_warlord_trophy",
+      "y": 270
+    }
+  }
+}

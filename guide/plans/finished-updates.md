@@ -106,3 +106,4 @@ War Ruins III, War Machines (from v1.0.459, 3 chats, 23 features; `systems/war-r
 
 War Ruins IV, War Underground (3 chats, 24 features; `systems/war-ruins.md`, plan in `archive/war-ruins-4-plan.md`): the tunnel war kit, the diggers and two tunnel ruins, the Deep Foundry and Command Complex, the Borer, Borer Drill, Deepguard and the Deep Charge. Fights not tried by hand.
 **Dread Trials II (4 chats, 2026-12-30):** `guide/systems/purple-trials.md`, plan in `archive/dread-trials-2-plan.md`: pacts, Omen II/III, sigils, the Spire and Sovereign, the Gauntlet, the Rift, boss echoes, relics, allies, a third Dread gun, Dreadtip rounds, champion attachments, wards, bounties and the Codex. Fights not tried by hand.
+**Village Siege (Illager update II, 4 chats, finished 2026-12-30):** war horns and sieges, three war camps, village defences and guards, siege engines, Great Siege and the Warlord (`village-siege.md`). Not played by hand.

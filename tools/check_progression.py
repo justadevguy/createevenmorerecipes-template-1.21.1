@@ -50,6 +50,7 @@ OWN_NATURAL_SOURCES = {
     # Pyro chat 1: caught by the Ash Pan from burning fuel (AshPanBlockEntity), not by a recipe
     MOD + ":soot",
     *(MOD + ":intel_" + n for n in ("flight_log", "manifest", "firing_orders", "timetable", "dispatch")),  # War Ruins II vaults
+    MOD + ":warband_war_banner",  # Village Siege: always in the Supply Depot vault
     # War Ruins III: salvage, dropped by war machines and sieges only
     MOD + ":salvaged_gearbox", MOD + ":salvaged_gun_tube", MOD + ":salvaged_optic",
     MOD + ":salvaged_drill_bit", MOD + ":salvaged_lamp", MOD + ":salvaged_canister",  # War Ruins IV: from Legion diggers

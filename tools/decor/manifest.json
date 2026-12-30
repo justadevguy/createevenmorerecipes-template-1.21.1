@@ -2967,6 +2967,26 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/great_siege_trophy.json"
     ]
   },
+  "warband_siege_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/warband_siege_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/warband_siege_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/warband_siege_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warband_siege_trophy.json"
+    ]
+  },
+  "warband_warlord_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/warband_warlord_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/warband_warlord_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/warband_warlord_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warband_warlord_trophy.json"
+    ]
+  },
   "legion_crate": {
     "shape": "cube",
     "tool": "axe",

@@ -19,7 +19,7 @@ public final class GeneratedGunMods {
         Map.entry("designators", List.of("bronze_rangefinder", "red_alloy_target_designator")),
         Map.entry("optics", List.of("titanium_thermal_scope", "bronze_night_vision_scope")),
         Map.entry("salvage", List.of("red_alloy_magnet_grip", "bronze_brass_catcher")),
-        Map.entry("hit_muzzles", List.of("cryosteel_frost_muzzle", "red_alloy_shock_muzzle")),
+        Map.entry("hit_muzzles", List.of("cryosteel_frost_muzzle", "red_alloy_shock_muzzle", "warlord_compensator")),
         Map.entry("dot_sights", List.of("bronze_dot_sight", "steel_holo_sight", "red_alloy_quick_sight", "titanium_micro_dot")),
         Map.entry("scopes", List.of("bronze_2x_scope", "titanium_2x_scope", "steel_4x_scope", "blazesteel_4x_scope", "hardened_steel_8x_scope", "cryosteel_8x_scope")),
         Map.entry("lasers", List.of("bronze_green_laser", "red_alloy_red_laser", "steel_blue_laser", "titanium_violet_laser")),
@@ -36,7 +36,8 @@ public final class GeneratedGunMods {
     public static final Map<String, GeneratedRounds.Round> ON_HIT = Map.ofEntries(
         Map.entry("cryosteel_frost_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 140, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 60, 1)))),
         Map.entry("red_alloy_shock_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 2.0f, 4, 2, List.of(new GeneratedRounds.Effect("slowness", 20, 2)))),
-        Map.entry("gaolers_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 2)))));
+        Map.entry("gaolers_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 2)))),
+        Map.entry("warlord_compensator", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 1), new GeneratedRounds.Effect("glowing", 80, 0)))));
     /** The casing a round came from, by ammo id: cartridge class and how many rounds one casing makes. */
     public static final Map<String, Casing> CASINGS = Map.ofEntries(
         Map.entry("createevenmorerecipes:ap_556x45", new Casing("RIFLE", 15)),

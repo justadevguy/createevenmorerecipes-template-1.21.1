@@ -21,6 +21,7 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:pneumatic_pickaxe|hit", List.of(Act.a("damage", 5.0D, "magic"), Act.a("sound", "minecraft:block.piston.extend", 0.6D, 1.6D)));
         map.put("createevenmorerecipes:borer_pickaxe|hit", List.of(Act.a("damage", 6.0D, "magic"), Act.a("sound", "minecraft:block.grindstone.use", 0.8D, 1.4D)));
         map.put("createevenmorerecipes:borer_pickaxe|use", List.of(Act.a("cooldown", 6.0D), Act.a("dash", 1.6D), Act.a("sound", "minecraft:block.piston.extend", 0.8D, 0.7D)));
+        map.put("createevenmorerecipes:warchief_hammer|use", List.of(Act.a("cooldown", 12.0D), Act.a("ward", 6), Act.a("sound", "minecraft:entity.ravager.roar", 1.5D, 1.2D)));
         map.put("sigil:embers|hit", List.of(Act.a("fire", 4)));
         map.put("sigil:frost|hit", List.of(Act.a("effect", "minecraft:slowness", 3, 1), Act.a("chance", 0.2D, List.of(Act.a("chill", 3)))));
         map.put("sigil:leech|kill", List.of(Act.a("heal", 4.0D)));

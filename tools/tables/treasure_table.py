@@ -72,6 +72,11 @@ TREASURE = [
     {"id": "brine_pearl", "name": "Brine Pearl", "rarity": "uncommon", "look": ("coin", (90, 170, 170), (214, 244, 236)),
      "found": [("chest", "shipwreck_treasure", 0.25, 2), ("chest", "underwater_ruin_big", 0.15, 1)],
      "info": "A pearl grown in the Drowned Vaults' brine, found in their chests and vaults. The Anchor Flail, Tidewrought armour and diving kit use it."},
+    # Village Siege chat 4
+    {"id": "village_deed", "rarity": "uncommon", "look": ("tablet", (206, 188, 140), (120, 40, 36)),
+     "found": [("chest", "village/village_weaponsmith", 0.05)],
+     "trades": [("cartographer", 2, "buys", 1, 8), ("mason", 3, "buys", 1, 8)],
+     "info": "A village's written thanks for holding it. Cartographers and masons pay well for one."},
 ]
 
 SPARES = [
