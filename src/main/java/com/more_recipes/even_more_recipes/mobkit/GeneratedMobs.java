@@ -88,7 +88,9 @@ public final class GeneratedMobs {
         new MobSpec("warband_houndmaster", "pillager", 0x6A4424, 0x2C2C30, 40.0, 4.0, 0.0, 0.0, 0.0, 1.0, 0, "minecraft:crossbow", null,
             List.of(MobSpec.p("summon", "createevenmorerecipes:warband_hound", 2, 300), MobSpec.p("buff", 10, "minecraft:speed", 0))),
         new MobSpec("warband_hound", "wolf", 0x4A3020, 0xC07030, 14.0, 0.0, 0.36, 4.0, 0.0, 1.0, 0, "", null,
-            List.of(MobSpec.p("leap", 50))));
+            List.of(MobSpec.p("leap", 50))),
+        new MobSpec("warband_captain", "vindicator", 0x6A4424, 0xF0C040, 170.0, 8.0, 0.0, 0.0, 0.7, 1.25, 60, "minecraft:iron_axe", BossEvent.BossBarColor.RED,
+            List.of(MobSpec.p("buff", 12, "minecraft:speed", 0), MobSpec.p("rally", 0.5D), MobSpec.p("summon", "createevenmorerecipes:warband_skirmisher", 1, 400), MobSpec.p("attack", new AttackSpec("cone", 7.0D, 3.5D, 2.0D, 80.0D, 5, 6.0D, 28, 120, 7.0D, 0.0D, true, "minecraft:entity.vindicator.celebrate", "minecraft:entity.player.attack.sweep", "minecraft:crit", List.of(Act.a("damage", 10.0D), Act.a("knock", "away", 1.2D)))))));
 
     private GeneratedMobs() {
     }

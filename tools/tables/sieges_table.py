@@ -8,7 +8,8 @@ loot table and siege/GeneratedSieges.java. No Java. The event itself is siege/Si
   siege     the siege's name, on the boss bar
   about     tooltip and JEI page
   bar       boss bar colour: "red" | "purple" | "white" | "yellow" | "green" | "blue" | "pink"
-  horn      (dark RGB, light RGB): the vanilla goat horn, recoloured
+  horn      (dark RGB, light RGB): the vanilla goat horn, recoloured; or instead
+  banner    (cloth RGB, trim RGB): a war banner icon
   craft     (pattern, key) as in gear_table.py; left out: no recipe (the horn is found)
   break_    seconds between two waves (default 20)
   rest      minutes before the same village can be besieged again (default 60)
@@ -32,4 +33,19 @@ SIEGES = [
      "reward": [("minecraft:emerald", 10, 20), ("minecraft:experience_bottle", 4, 8), ("minecraft:arrow", 16, 32),
                 ("minecraft:bread", 8, 16), ("warband_pennant", 1, 1), ("minecraft:saddle", 1, 1, 0.35),
                 ("minecraft:name_tag", 1, 1, 0.35)]},
+    # Village Siege chat 2: taken from a war camp's depot, a harder siege with a richer reward
+    {"id": "warband_war_banner", "name": "Warband War Banner", "siege": "Siege of the Banner", "bar": "red",
+     "about": "Taken from a war camp. Raise it inside a village and the warband comes for it: five waves, a richer thanks.",
+     "banner": ((168, 44, 36), (232, 196, 90)),
+     "waves": [
+         [(M + "warband_skirmisher", 3), ("minecraft:pillager", 3)],
+         [(M + "warband_shield_bearer", 3), ("minecraft:vindicator", 3)],
+         [(M + "warband_houndmaster", 2), (M + "warband_hound", 4), (M + "warband_skirmisher", 2)],
+         [(M + "warband_brute", 3), (M + "warband_shield_bearer", 2), (M + "war_drummer", 1)],
+         [(M + "war_drummer", 2), (M + "warband_brute", 2), (M + "warband_shield_bearer", 3), (M + "warband_skirmisher", 3),
+          ("minecraft:ravager", 1)],
+     ],
+     "reward": [("minecraft:emerald", 20, 32), ("minecraft:experience_bottle", 8, 16), ("minecraft:golden_apple", 2, 4),
+                ("minecraft:golden_carrot", 4, 8), ("warband_pennant", 1, 1), ("minecraft:saddle", 1, 1, 0.5),
+                ("minecraft:name_tag", 1, 1, 0.5), ("minecraft:enchanted_golden_apple", 1, 1, 0.1)]},
 ]

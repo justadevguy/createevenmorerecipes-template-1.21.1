@@ -10,7 +10,13 @@ public final class GeneratedSieges {
             List.of(new SiegeSpec.Squad("minecraft:pillager", 3), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)),
             List.of(new SiegeSpec.Squad("minecraft:vindicator", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new SiegeSpec.Squad("minecraft:pillager", 2)),
             List.of(new SiegeSpec.Squad("createevenmorerecipes:warband_houndmaster", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_hound", 4), new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)),
-            List.of(new SiegeSpec.Squad("createevenmorerecipes:war_drummer", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 3), new SiegeSpec.Squad("minecraft:vindicator", 2)))));
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:war_drummer", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 3), new SiegeSpec.Squad("minecraft:vindicator", 2)))),
+        new SiegeSpec("warband_war_banner", BossEvent.BossBarColor.RED, 400, 72000, List.of(
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 3), new SiegeSpec.Squad("minecraft:pillager", 3)),
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 3), new SiegeSpec.Squad("minecraft:vindicator", 3)),
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:warband_houndmaster", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_hound", 4), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)),
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 3), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new SiegeSpec.Squad("createevenmorerecipes:war_drummer", 1)),
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:war_drummer", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 3), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 3), new SiegeSpec.Squad("minecraft:ravager", 1)))));
 
     private GeneratedSieges() {
     }

@@ -1230,5 +1230,38 @@
    "advancements.createevenmorerecipes.village_siege.sweep.title",
    "advancements.createevenmorerecipes.village_siege.sweep.description"
   ]
+ },
+ "village_siege_captain": {
+  "hash": "b0722b9f2b56",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/captain.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.captain.title",
+   "advancements.createevenmorerecipes.village_siege.captain.description"
+  ]
+ },
+ "village_siege_banner": {
+  "hash": "2a6022cb0564",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/banner.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.banner.title",
+   "advancements.createevenmorerecipes.village_siege.banner.description"
+  ]
+ },
+ "village_siege_camps": {
+  "hash": "1de3b11e6458",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/camps.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.camps.title",
+   "advancements.createevenmorerecipes.village_siege.camps.description"
+  ]
  }
 }

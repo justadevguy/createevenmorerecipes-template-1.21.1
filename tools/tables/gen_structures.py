@@ -186,7 +186,10 @@ _SIGHT, _MUZZLE = ("tacz:attachment@%s:%s" % (M, n) for n in ("overseers_optic",
 CHAMBER_FINDS = [("chamber_chart/" + t.rsplit("/", 1)[-1], t, chance, CHART) for t, chance in (
     ("chests/village/village_cartographer", 0.35), ("chests/stronghold_library", 0.25), ("chests/abandoned_mineshaft", 0.12),
     ("chests/simple_dungeon", 0.1))] + [
-    ("chamber_attachments", "chests/trial_chambers/reward_ominous", 0.1, "%s:ruins/chamber_attachments" % M)]
+    ("chamber_attachments", "chests/trial_chambers/reward_ominous", 0.1, "%s:ruins/chamber_attachments" % M),
+    ("ruin_map/camp_outpost", "chests/pillager_outpost", 0.6, "%s:ruins/camp_map" % M),
+    ("ruin_map/camp_cartographer", "chests/village/village_cartographer", 0.25, "%s:ruins/camp_map" % M),
+    ("ruin_map/outpost_spoils", "chests/pillager_outpost", 0.7, "%s:ruins/chest/warcamp_outpost" % M)]
 
 
 def chest_table(rolls, items, *always):
@@ -203,11 +206,11 @@ def reward_table(items, key_chance):
     return {"type": "minecraft:chest", "pools": [{"rolls": 2, "entries": [loot_entry(*i) for i in items]}, key]}
 
 
-def map_table(tag, name, radius):
+def map_table(tag, name, radius, skip=False):
     return {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
         "type": "minecraft:item", "name": "minecraft:map", "functions": [
             {"function": "minecraft:exploration_map", "destination": tag, "decoration": "minecraft:red_x", "zoom": 2,
-             "skip_existing_chunks": False, "search_radius": radius},
+             "skip_existing_chunks": skip, "search_radius": radius},
             {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.%s" % (M, name)}, "target": "item_name"}]}]}]}
 
 
@@ -293,6 +296,10 @@ def shared(owned):
     # the War Dossier (Ruins.readDossier) draws the one map to the finale
     write(owned, g.DATA / "tags/worldgen/structure/warlord_stronghold.json", {"values": ["%s:warlord_stronghold" % M]})
     write(owned, loot / "stronghold_map.json", map_table("%s:warlord_stronghold" % M, "stronghold_map", 100))
+    # the War Table draws the way to a war camp not yet visited
+    write(owned, g.DATA / "tags/worldgen/structure/war_camps.json",
+          {"values": ["%s:%s" % (M, e["id"]) for e in STRUCTURES if e.get("group") == "warcamp"]})
+    write(owned, loot / "camp_map.json", map_table("%s:war_camps" % M, "camp_map", 60, skip=True))
     # the Court Ledger draws the way to the Arch-Evoker's Manor
     write(owned, g.DATA / "tags/worldgen/structure/court_seat.json", {"values": ["%s:arch_manor" % M]})
     write(owned, loot / "court_map.json", map_table("%s:court_seat" % M, "court_map", 100))
@@ -356,6 +363,9 @@ def shared(owned):
             ("liberator", "minecraft:iron_bars", "court/root", "Open the Cells", "Free a captive in the Arch-Evoker's Manor", "task")):
         add_advancement(owned, "court/" + path, icon, "%s" % parent, title, text, {"done": {"trigger": "minecraft:impossible"}},
                         [["done"]], frame=frame)
+    add_advancement(owned, "village_siege/liberator", "minecraft:iron_bars", "village_siege/root", "No Cage Holds",
+                    "Free a prisoner from a war camp", {"done": {"trigger": "minecraft:impossible"}}, [["done"]])
+    owned.lang({"%s.ruins.camp_map" % M: "War Camp Map"})
     owned.lang({"%s.court.thanks" % M: "The village leaves you a thank-you chest at its heart",
                 "%s.court.dread_raid" % M: "The Dread Omen draws the whole Court down on the village!"})
     owned.lang({"%s.ruins.court_map" % M: "Manor Map", "%s.ruins.no_court" % M: "The ledger only makes sense in the Overworld",

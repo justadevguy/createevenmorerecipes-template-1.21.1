@@ -2211,3 +2211,188 @@ STRUCTURES += [
      "biomes": ["minecraft:dark_forest", "#minecraft:is_forest", "#minecraft:is_taiga", "minecraft:swamp"],
      "build": arch_manor, "group": "court", "own_map": True, "tree": "court"},
 ]
+
+
+# ---- Village Siege (chat 2): the warband's war camps -------------------------------------------------------------------------
+
+_DRESSING, _RALLYING, _CHARGE = _DRESS, _RALLY, _FRAG
+_CAMP_MAP = "table:createevenmorerecipes:ruins/camp_map"
+_PALISADE = "spruce_log[axis=y]|stripped_spruce_log[axis=y]"
+_POST = "stripped_spruce_log[axis=y]"
+CHESTS.update({
+    "warcamp": (5, [("bread", 2, 5, 8), ("arrow", 6, 16, 8), ("cooked_porkchop", 2, 4, 4), ("emerald", 1, 4, 4), ("leather", 2, 5, 3),
+                    ("torch", 4, 8, 3), (_DRESSING, 1, 2, 3), (_CAMP_MAP, 1, 1, 2)]),
+    "warcamp_stores": (6, [("bread", 3, 8, 6), ("cooked_beef", 2, 6, 5), ("arrow", 8, 24, 6), ("emerald", 2, 6, 4),
+                           ("golden_carrot", 2, 4, 3), ("saddle", 1, 1, 1), ("name_tag", 1, 1, 1), (_CHARGE, 1, 3, 3),
+                           (_RALLYING, 1, 1, 2)]),
+    # found in vanilla pillager outposts
+    "warcamp_outpost": (2, [("emerald", 2, 6, 5), ("arrow", 4, 12, 5), (_DRESSING, 1, 2, 3), (_RALLYING, 1, 1, 2), (_CHARGE, 1, 2, 2)]),
+})
+VAULTS.update({
+    "warcamp_depot": (5, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
+                          (_RALLYING, 1, 2, 3)], "createevenmorerecipes:warband_war_banner"),
+    "warcamp_yard": (5, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
+                         ("diamond", 1, 2, 1), (_CHARGE, 2, 4, 3)]),
+})
+LOADOUTS.update({
+    "warcamp_pickets": {"normal": [("pillager", 3), ("warband_skirmisher", 2), ("warband_hound", 2)],
+                        "ominous": [("warband_skirmisher", 3), ("warband_shield_bearer", 2), ("warband_houndmaster", 1)],
+                        "total": 6, "at_once": 2},
+    "warcamp_guard": {"normal": [("vindicator", 2), ("warband_shield_bearer", 2), ("war_drummer", 1), ("pillager", 2)],
+                      "ominous": [("warband_brute", 2), ("warband_shield_bearer", 2), ("war_drummer", 1), ("warband_skirmisher", 2)],
+                      "total": 6, "at_once": 3},
+    "warcamp_workers": {"normal": [("warband_brute", 1), ("vindicator", 2), ("pillager", 3), ("warband_skirmisher", 1)],
+                        "ominous": [("warband_brute", 3), ("war_drummer", 1), ("warband_shield_bearer", 2)],
+                        "total": 7, "at_once": 3},
+})
+
+
+def _camp_ground(b):
+    """A round patch of trampled ground, two layers so the feet stand at y 2 (as in the rooms), clear air above."""
+    W, H, D = b.size
+    for x in range(W):
+        for z in range(D):
+            if ((x - W // 2) / (W / 2)) ** 2 + ((z - D // 2) / (D / 2)) ** 2 <= 1.02:
+                b.column(x, z, 0, 1, "coarse_dirt|coarse_dirt|gravel|dirt_path")
+                b.column(x, z, 2, H - 1, "air")
+
+
+def _palisade(b, x1, z1, x2, z2, gate=5):
+    """A sharpened log wall with a gap in the south side."""
+    for x in range(x1, x2 + 1):
+        for z in range(z1, z2 + 1):
+            if (x in (x1, x2) or z in (z1, z2)) and not (z == z2 and abs(x - (x1 + x2) // 2) <= gate // 2):
+                b.column(x, z, 2, 4 + int(b.chance(x, 3, z) * 2), _PALISADE)
+    for x in ((x1 + x2) // 2 - gate // 2 - 1, (x1 + x2) // 2 + gate // 2 + 1):
+        b.column(x, z2, 2, 6, _POST)
+        b.put(x, 7, z2, "soul_lantern[hanging=false]")
+
+
+def _cage(b, x, z):
+    """A prisoner cage 5 by 4, bars in front (south), its latch just outside."""
+    for dx in range(5):
+        for dz in range(4):
+            edge = dx in (0, 4) or dz in (0, 3)
+            if dx in (0, 4) and dz in (0, 3):
+                b.column(x + dx, z + dz, 2, 4, _POST)
+            elif edge:
+                state = "[east=true,west=true]" if dz in (0, 3) else "[north=true,south=true]"
+                b.column(x + dx, z + dz, 2, 4, "iron_bars" + state)
+            b.put(x + dx, 5, z + dz, "spruce_slab[type=bottom]")
+    b.put(x + 1, 2, z + 1, "hay_block[axis=y]")
+    b.trigger(x + 2, 2, z + 4, "prisoner_latch")
+
+
+def _command_tent(b, x, z, cloth="red_wool|red_wool|brown_wool"):
+    """A wide tent with the War Table inside and the captain's standard in front."""
+    b.tent(x, z, 7, 7, cloth=cloth)
+    b.put(x + 3, 2, z + 2, "createevenmorerecipes:war_table")
+    b.chest(x + 1, 2, z + 4, "east", "warcamp")
+    b.trigger(x + 3, 2, z + 8, "captain_standard")
+
+
+def _fire(b, x, z):
+    b.put(x, 2, z, "campfire[lit=true]")
+    for dx, dz in ((-2, 0), (2, 0), (0, 2)):
+        b.put(x + dx, 2, z + dz, "spruce_log[axis=%s]" % ("z" if dx else "x"))
+
+
+def forward_camp(b):
+    W, _, D = b.size
+    _camp_ground(b)
+    _palisade(b, 4, 4, W - 5, D - 5)
+    _command_tent(b, 12, 6)
+    for x in (6, W - 11):
+        b.tent(x, 16, 5, 6, cloth="brown_wool|brown_wool|white_wool")
+        b.barrel(x + 2, 2, 17, "warcamp")
+    _fire(b, W // 2, 19)
+    _cage(b, 6, 7)
+    b.put(W - 8, 2, 8, "createevenmorerecipes:war_crate")
+    b.barrel(W - 7, 2, 8, "ammo_cache")
+    b.spawner(W // 2 - 2, 2, 23, "warcamp_pickets")
+    b.spawner(W - 8, 2, 12, "warcamp_pickets")
+
+
+def supply_depot(b):
+    W, _, D = b.size
+    _camp_ground(b)
+    _palisade(b, 3, 3, W - 4, D - 4)
+    store = b.room(11, 5, 13, 11, h=8, theme="mud")
+    store.door("s")
+    store.lights().furnish("storage")
+    b.vault(store.x1 + 1, 2, store.cz, "east", "warcamp_depot")
+    b.chest(store.x2 - 1, 2, store.cz, "west", "warcamp_stores")
+    b.barrel(store.x2 - 1, 2, store.cz + 2, "warcamp_stores")
+    b.spawner(store.cx, 2, store.cz + 1, "warcamp_guard")
+    _command_tent(b, 23, 17)
+    _cage(b, 5, 7)
+    for x, z in ((6, 17), (7, 17), (6, 18), (9, 21), (10, 21), (26, 7), (27, 7), (27, 8)):
+        b.column(x, z, 2, 2 + int(b.chance(x, 4, z) * 2), "createevenmorerecipes:war_crate|hay_block[axis=y]|barrel[facing=up,open=false]")
+    _fire(b, 12, 21)
+    b.barrel(8, 2, 17, "ammo_cache")
+    b.spawner(16, 2, 21, "warcamp_guard")
+    b.spawner(7, 2, 23, "warcamp_pickets")
+
+
+def _wheel(b, x, z):
+    b.column(x, z, 2, 3, "stripped_dark_oak_log[axis=z]")
+
+
+def siege_yard(b):
+    W, _, D = b.size
+    _camp_ground(b)
+    _palisade(b, 3, 3, W - 4, D - 4, gate=9)
+    # a half-built ram under its roof
+    for x in (8, 11, 14):
+        for z in (19, 23):
+            _wheel(b, x, z)
+    for x in range(7, 17):
+        b.put(x, 3, 21, "stripped_oak_log[axis=x]")
+    b.put(17, 3, 21, "iron_block")
+    for x in range(8, 15):
+        for z in range(20, 23):
+            if b.chance(x, 5, z) < 0.75:
+                b.put(x, 5, z, "spruce_slab[type=bottom]")
+    for x in (8, 14):
+        b.column(x, 20, 2, 4, "spruce_fence")
+        b.column(x, 22, 2, 4, "spruce_fence")
+    # a catapult frame with its arm up
+    for x in (26, 30):
+        for z in (19, 23):
+            _wheel(b, x, z)
+    for z in (19, 23):
+        for x in range(26, 31):
+            b.put(x, 4, z, "oak_log[axis=x]")
+    for z in range(19, 24):
+        b.put(28, 5, z, "oak_log[axis=z]")
+    for i in range(5):
+        b.put(28 - i // 2, 5 + i, 21, "spruce_fence")
+    b.put(26, 10, 21, "cauldron")
+    # the smithy, the command tent, the cages and the stores
+    b.tent(6, 7, 7, 6, cloth="gray_wool|gray_wool|brown_wool")
+    b.put(8, 2, 9, "anvil[facing=east]")
+    b.put(9, 2, 8, "smithing_table")
+    b.put(10, 2, 9, "cauldron")
+    b.chest(8, 2, 7, "south", "warcamp_stores")
+    _command_tent(b, 17, 5)
+    _cage(b, 27, 7)
+    _cage(b, 31, 13)
+    b.vault(W - 7, 2, 24, "west", "warcamp_yard")
+    b.barrel(W - 7, 2, 23, "ammo_cache")
+    for x, z in ((5, 16), (6, 16), (5, 17), (33, 25), (32, 26)):
+        b.put(x, 2, z, "createevenmorerecipes:war_crate|spruce_log[axis=x]|createevenmorerecipes:sandbags")
+    _fire(b, 20, 17)
+    b.spawner(11, 2, 17, "warcamp_workers")
+    b.spawner(28, 2, 27, "warcamp_workers")
+    b.spawner(20, 2, 25, "warcamp_guard")
+
+
+_CAMP = {"where": "surface", "depth": 1, "biomes": _SURFACE, "group": "warcamp", "own_map": True, "tree": "village_siege"}
+STRUCTURES += [
+    dict(_CAMP, id="forward_camp", name="Forward Camp", about="Find a warband's forward camp", icon="campfire",
+         size=(29, 10, 29), spacing=32, separation=12, salt=190233761, build=forward_camp),
+    dict(_CAMP, id="supply_depot", name="Supply Depot", about="Find where the warband keeps its stores", icon="barrel",
+         size=(35, 11, 31), spacing=48, separation=18, salt=384461029, build=supply_depot),
+    dict(_CAMP, id="siege_yard", name="Siege Yard", about="Find where the warband builds its engines", icon="smithing_table",
+         size=(41, 13, 33), spacing=56, separation=22, salt=927150683, build=siege_yard),
+]

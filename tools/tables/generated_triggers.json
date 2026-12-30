@@ -188,5 +188,70 @@
    "block.createevenmorerecipes.village_alarm_bell.tooltip.summary",
    "createevenmorerecipes.info.item.village_alarm_bell"
   ]
+ },
+ "captain_standard": {
+  "hash": "8f161fab9b30",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/captain_standard.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/captain_standard.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/captain_standard.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/captain_standard.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:captain_standard"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.captain_standard",
+   "createevenmorerecipes.trigger.captain_standard.say0",
+   "block.createevenmorerecipes.captain_standard.tooltip.summary",
+   "createevenmorerecipes.info.item.captain_standard"
+  ]
+ },
+ "war_table": {
+  "hash": "6e56f816fd7a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/war_table.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/war_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/war_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/war_table.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:war_table"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.war_table",
+   "createevenmorerecipes.trigger.war_table.say0",
+   "block.createevenmorerecipes.war_table.tooltip.summary",
+   "createevenmorerecipes.info.item.war_table"
+  ]
+ },
+ "prisoner_latch": {
+  "hash": "9c986b9def73",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/prisoner_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/prisoner_latch.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/prisoner_latch.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/prisoner_latch.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:prisoner_latch"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.prisoner_latch",
+   "createevenmorerecipes.trigger.prisoner_latch.say0",
+   "block.createevenmorerecipes.prisoner_latch.tooltip.summary",
+   "createevenmorerecipes.info.item.prisoner_latch"
+  ]
  }
 }
