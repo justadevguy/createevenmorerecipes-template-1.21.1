@@ -4,7 +4,7 @@ that hover, turrets, and guns loaded and fired by hand. It writes the registrati
 icon, loot, recipe, text and JEI page. No Java.
 
   id, name, about     about: tooltip and JEI page (say how to use it and what it does)
-  kind                "walker" (follows you, fights in melee), "hover" (flies beside you), "turret" (stays where unfolded),
+  kind                "walker" (follows you, fights in melee), "hover" (flies beside you), "turret" (stays where unfolded; hangs if used on a ceiling),
                       "gun" (a block: right-click with a round to load, again to fire)
   craft               (pattern, key) as in gear_table.py. Hostile mobs only are ever its targets.
 
@@ -36,4 +36,15 @@ Example:
    "craft": ([" C ", "PMP", " P "], {"C": "create:electron_tube", "P": "create:iron_sheet", "M": "create:precision_mechanism"})},
 """
 
-OWNED = []
+OWNED = [
+    # War Ruins IV chat 1
+    {"id": "tunnel_sentry", "name": "Tunnel Sentry", "kind": "turret", "size": (0.7, 0.7), "health": 30, "armor": 8, "every": 1.2, "range": 14,
+     "about": "A low sentry for tunnels: use it on a floor or a ceiling. It shoots hostile mobs it can see. Iron ingots mend it.",
+     "does": [("damage", 5, "owner"), ("sound", "minecraft:entity.blaze.shoot", 0.4, 1.8)], "beam": "minecraft:crit",
+     "colors": {"plate": (82, 84, 92), "trim": (176, 132, 60), "eye": (255, 90, 60)},
+     "cubes": [("base", (-6, 0, -6), (12, 2, 12), "trim"), ("post", (-2, 2, -2), (4, 2, 4), "plate"),
+               ("head", (-4, 4, -4), (8, 5, 8), "plate", "head"), ("barrel", (-1, 5, 4), (2, 2, 6), "trim", "head"),
+               ("eye", (-2, 7, 4), (4, 1, 1), "eye", "head")],
+     "craft": ([" S ", "PCP", "PDP"], {"S": "war_sight", "P": "#createevenmorerecipes:gated/plates/steel", "C": "combustion_mechanism",
+                                       "D": "war_drive"})},
+]

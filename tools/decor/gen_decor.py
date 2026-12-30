@@ -299,6 +299,18 @@ BLOCKS = [
     ("alarm_beacon", "lamp", "minecraft:iron_block", "minecraft:block/glowstone@#ff3020|minecraft:block/iron_block@#50545c", "Alarm Beacon", {"light": 10, "blink": 20}),
     ("colossus_trophy", "statue", None, "minecraft:block/netherite_block|minecraft:block/gold_block", "Colossus Trophy", {"found": True}),
     ("assault_trophy", "statue", None, "minecraft:block/tnt_side|minecraft:block/polished_blackstone", "Demolition Trophy", {"found": True}),
+
+    # War Ruins IV chat 1: holding a tunnel (the Blast Door is HeavySteel's, the sandbags are above)
+    ("bunker_shoring", "set", "minecraft:iron_block", "minecraft:block/spruce_planks+frame:#4a4e56+rivets:#9aa0ac", "Bunker Shoring"),
+    ("shoring_beam", "pillar", "minecraft:iron_block",
+     "minecraft:block/stripped_spruce_log@#8a6a44+bands:#4a4e56|minecraft:block/stripped_spruce_log_top@#8a6a44", "Shoring Beam"),
+    ("shoring_brace", "boxes", "minecraft:iron_block", "minecraft:block/stripped_spruce_log@#8a6a44|minecraft:block/iron_block@#5a5e68", "Shoring Brace",
+     {"boxes": [((1, 0, 5), (5, 14, 11), 0), ((11, 0, 5), (15, 14, 11), 0), ((0, 14, 4), (16, 16, 12), 1), ((0, 0, 4), (6, 1, 12), 1), ((10, 0, 4), (16, 1, 12), 1)],
+      "turns": "facing"}),
+    ("tunnel_barricade", "boxes", "minecraft:iron_block", "minecraft:block/iron_block@#62666e+hazard:#c8a02c|minecraft:block/iron_block@#4a4e56", "Tunnel Barricade",
+     {"boxes": [((0, 3, 6), (16, 13, 10), 0), ((1, 0, 3), (4, 3, 13), 1), ((12, 0, 3), (15, 3, 13), 1), ((2, 13, 7), (4, 16, 9), 1), ((12, 13, 7), (14, 16, 9), 1)],
+      "turns": "facing"}),
+    ("tunnel_lamp", "wall_lamp", "minecraft:iron_block", "minecraft:block/glowstone@#ffd880|minecraft:block/iron_block@#50545c", "Tunnel Lamp", {"light": 14}),
     ("capped_vent", "cube", None, "minecraft:block/dark_prismarine+grid:#b0703a", "Capped Vent", {"found": True}),
 ]
 

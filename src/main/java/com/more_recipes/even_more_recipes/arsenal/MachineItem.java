@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.arsenal;
 
 import java.util.function.Supplier;
 
+import net.minecraft.core.Direction;
+import com.more_recipes.even_more_recipes.ownedkit.KitMachine;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -35,6 +37,12 @@ public class MachineItem extends Item {
         if (machine == null)
             return InteractionResult.FAIL;
         Vec3 at = Vec3.atBottomCenterOf(context.getClickedPos().relative(context.getClickedFace()));
+        // a turret used on the underside of a block hangs from it
+        boolean hang = context.getClickedFace() == Direction.DOWN && machine instanceof KitMachine kit && kit.spec().kind().equals("turret");
+        if (hang) {
+            at = at.add(0, 1 - machine.getBbHeight(), 0);
+            machine.setNoGravity(true);
+        }
         machine.moveTo(at.x, at.y, at.z, player.getYRot() + 180, 0);
         if (!server.noCollision(machine))
             return InteractionResult.FAIL;

@@ -187,3 +187,15 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
 - **Arc weapons** (`weapons_table`, hook action `arc` in `acts.py`), **Exosuit** (`armor_sets_table`), decor and trophies
   (`gen_decor`), advancements, Ponder, and a craftable manual (written book). Models, recipes and text: `tools/ruins/gen_colossus.py`.
 - Not tried in a game: hitting the weak points, the Colossus model, pathing of a mob that big, both fights.
+
+## War Underground: the tunnel war kit (War Ruins IV chat 1)
+- **Salvage:** `salvaged_drill_bit`, `salvaged_lamp`, `salvaged_canister` (Burrower and Sapper loot; chat 2's diggers add theirs).
+  The War Salvage Bench turns them into `war_drill`, `war_lens` and `war_filter` (`benches_table`). All craftable gear is Combustion gated.
+- **Gear** (`gear_table`): `seismic_listener` (("sense", 32): moving hostile mobs glow, trail and hotbar message), `tunnel_helmet`
+  (filter cures poison, nausea, blindness; ("lamp", 14) outlines mobs in the dark), `breaching_charge` (("crush", 14) against the
+  `war_machines` entity tag), `gas_canister`, `cave_flare`. `"hostile": True` keeps thrown gear off players and pets.
+- **Pneumatic Pickaxe** (`weapons_table`): magic (armour-ignoring) bonus hit; item tag `shield_breakers` knocks mob shields down.
+- **Tunnel Sentry** (`owned_table`): a turret used on a block's underside hangs there (no gravity). **Placed Breaching Charge**
+  (`triggers_table`). Decor: Bunker Shoring set, Shoring Beam and Brace, Tunnel Barricade, Tunnel Lamp.
+- `war_machines` is filled by `gen_enemies.py` for walker, turret and drone bases; the Colossus is added by hand in the tag file.
+- Not tried by hand: the listener, the helmet lamp, the thrown gear, the ceiling sentry.

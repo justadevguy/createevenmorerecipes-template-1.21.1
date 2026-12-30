@@ -32,5 +32,8 @@ BENCHES = [
      "recipes": [("war_barrel", ["salvaged_gun_tube", "#createevenmorerecipes:gated/plates/steel", "#createevenmorerecipes:gated/plates/steel"], ["war_barrel"]),
                  ("war_drive", ["salvaged_gearbox", "salvaged_gearbox", "#c:ingots/iron"], ["war_drive"]),
                  ("war_sight", ["salvaged_optic", "minecraft:redstone", "minecraft:glass_pane"], ["war_sight"]),
-                 ("arc_coil", ["war_drive", "war_sight", "#c:plates/copper", "combustion_mechanism"], ["arc_coil"])]},
+                 ("arc_coil", ["war_drive", "war_sight", "#c:plates/copper", "combustion_mechanism"], ["arc_coil"]),
+                 ("war_drill", ["salvaged_drill_bit", "#createevenmorerecipes:gated/plates/steel", "#createevenmorerecipes:gated/plates/steel"], ["war_drill"]),
+                 ("war_lens", ["salvaged_lamp", "minecraft:redstone", "minecraft:glass_pane"], ["war_lens"]),
+                 ("war_filter", ["salvaged_canister", "minecraft:charcoal", "minecraft:paper"], ["war_filter"])]},
 ]

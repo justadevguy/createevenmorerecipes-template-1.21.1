@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/prisoner_latch"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/prisoner_latch_on"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:salvaged_drill_bit"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.tunnel_salvage.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.tunnel_salvage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/salvage",
+  "criteria": {
+    "salvaged_drill_bit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_drill_bit"
+            ]
+          }
+        ]
+      }
+    },
+    "salvaged_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_lamp"
+            ]
+          }
+        ]
+      }
+    },
+    "salvaged_canister": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:salvaged_canister"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "salvaged_drill_bit",
+      "salvaged_lamp",
+      "salvaged_canister"
+    ]
+  ]
+}

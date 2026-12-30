@@ -1,12 +1,12 @@
 {
  "armoured_crate": {
-  "hash": "e4510de86d89",
+  "hash": "a17a8710a895",
   "files": [],
   "tags": [],
   "lang": []
  },
  "armoured_crate_packager": {
-  "hash": "e4510de86d89",
+  "hash": "a17a8710a895",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/armoured_crate_crate.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/armoured_crate_particle.png",
@@ -52,7 +52,7 @@
   ]
  },
  "compressed_armoured_crate_packager": {
-  "hash": "e4510de86d89",
+  "hash": "a17a8710a895",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_frame.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_container_packager/compressed_armoured_crate_packager_details.png",
@@ -89,7 +89,7 @@
   ]
  },
  "supercompressed_armoured_crate_packager": {
-  "hash": "e4510de86d89",
+  "hash": "a17a8710a895",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_frame.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed_container_packager/supercompressed_armoured_crate_packager_details.png",
@@ -126,13 +126,13 @@
   ]
  },
  "hygienic_crate": {
-  "hash": "7c0a4ed74b57",
+  "hash": "ecae971af90f",
   "files": [],
   "tags": [],
   "lang": []
  },
  "hygienic_crate_packager": {
-  "hash": "7c0a4ed74b57",
+  "hash": "ecae971af90f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/hygienic_crate_crate.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/freight_container/hygienic_crate_particle.png",

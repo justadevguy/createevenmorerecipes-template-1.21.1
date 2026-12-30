@@ -1,5 +1,17 @@
 package com.more_recipes.even_more_recipes.gear;
 
+import java.util.Comparator;
+import java.util.List;
+import com.more_recipes.even_more_recipes.acts.Acts;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EntityType;
 import com.more_recipes.even_more_recipes.court.BoundVex;
 import com.more_recipes.even_more_recipes.court.CourtMagic;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -249,6 +261,69 @@ public interface GearAction {
             public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
                 if (target.getType().is(CourtMagic.HEXBANE) && !BoundVex.isBound(target))
                     target.hurt(level.damageSources().indirectMagic(user != null ? user : target, user), amount);
+            }
+        };
+    }
+
+    /** Points out hostile mobs that move within {@code radius}, through rock: they glow, a trail leads to them. */
+    static GearAction sense(int radius) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                if (!(target instanceof ServerPlayer player))
+                    return;
+                List<Mob> moving = Acts.hostiles(level, player.position(), radius).stream()
+                    .filter(m -> m.getNavigation().isInProgress() || m.getDeltaMovement().horizontalDistanceSqr() > 0.002)
+                    .sorted(Comparator.comparingDouble(m -> SableCompat.distanceSqr(level, player.position(), m.position())))
+                    .toList();
+                level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.7F,
+                    moving.isEmpty() ? 0.6F : 1.6F);
+                if (moving.isEmpty()) {
+                    player.displayClientMessage(Component.translatable("createevenmorerecipes.gear.sense.quiet"), true);
+                    return;
+                }
+                Vec3 eye = player.getEyePosition();
+                for (int i = 0; i < Math.min(moving.size(), 8); i++) {
+                    Mob mob = moving.get(i);
+                    mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0), player);
+                    Vec3 toward = mob.getEyePosition().subtract(eye).normalize();
+                    for (double d = 1.5; i < 4 && d < 5; d += 0.5) {
+                        Vec3 at = eye.add(toward.scale(d));
+                        level.sendParticles(player, ParticleTypes.END_ROD, true, at.x, at.y - 0.2, at.z, 1, 0, 0, 0, 0);
+                    }
+                }
+                Vec3 nearest = moving.get(0).position();
+                String side = Direction.getNearest(nearest.x - player.getX(), 0, nearest.z - player.getZ()).getName();
+                player.displayClientMessage(Component.translatable("createevenmorerecipes.gear.sense", moving.size(),
+                    (int) Math.sqrt(SableCompat.distanceSqr(level, player.position(), nearest)),
+                    Component.translatable("createevenmorerecipes.gear.sense." + side)), true);
+            }
+        };
+    }
+
+    /** Outlines hostile mobs standing in the dark within {@code radius}. */
+    static GearAction lamp(int radius) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                for (Mob mob : Acts.hostiles(level, target.position(), radius))
+                    if (level.getMaxLocalRawBrightness(mob.blockPosition()) < 8)
+                        mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false), target);
+            }
+        };
+    }
+
+    /** Extra damage to war machines (the entity tag {@code createevenmorerecipes:war_machines}). */
+    static GearAction crush(float amount) {
+        TagKey<EntityType<?>> machines = TagKey.create(Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "war_machines"));
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                if (target.getType().is(machines)) {
+                    target.invulnerableTime = 0;
+                    target.hurt(level.damageSources().indirectMagic(user != null ? user : target, user), amount);
+                }
             }
         };
     }

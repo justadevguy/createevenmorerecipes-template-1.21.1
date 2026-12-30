@@ -188,7 +188,8 @@ def pool(item, low, high, looting=True, chance=None, player=False):
 
 
 LOOT = {
-    "sapper": [pool("minecraft:gunpowder", 0, 2), pool("minecraft:emerald", 1, 1, chance=0.25)],
+    "sapper": [pool("minecraft:gunpowder", 0, 2), pool("minecraft:emerald", 1, 1, chance=0.25),
+               pool("createevenmorerecipes:salvaged_canister", 1, 1, chance=0.35), pool("createevenmorerecipes:salvaged_lamp", 1, 1, chance=0.35)],
     "bulwark": [pool("minecraft:emerald", 0, 2), pool("minecraft:leather", 0, 2)],
     "mire_stalker": [pool("minecraft:bone", 0, 2), pool("minecraft:arrow", 0, 2), pool("minecraft:slime_ball", 0, 1)],
     "squall_trooper": [pool("minecraft:breeze_rod", 1, 2, player=True)],

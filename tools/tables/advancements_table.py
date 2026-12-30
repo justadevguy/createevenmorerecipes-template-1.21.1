@@ -214,6 +214,15 @@ ADVANCEMENTS = [
      {"place": "warding_lantern", "frame": "goal"}),
     ("court/vex", "bound_vex_jar", "court/sweep", "Turncoat", "Seal a vex in a jar", {"get": ["createevenmorerecipes:bound_vex_jar"]}),
     ("court/trophy", "arch_trophy", "court/arch", "Mantelpiece", "Set up the Arch-Evoker's Trophy", {"place": "arch_trophy"}),
+    # War Ruins IV chat 1
+    ("war_ruins/tunnel_salvage", "salvaged_drill_bit", "war_ruins/salvage", "Down the Hole", "Pull salvage from a Legion digger",
+     {"get": ["createevenmorerecipes:salvaged_drill_bit", "createevenmorerecipes:salvaged_lamp", "createevenmorerecipes:salvaged_canister"]}),
+    ("war_ruins/listener", "seismic_listener", "war_ruins/tunnel_salvage", "Ear to the Rock", "Build a Seismic Listener",
+     {"get": ["createevenmorerecipes:seismic_listener"]}),
+    ("war_ruins/pick", "pneumatic_pickaxe", "war_ruins/tunnel_salvage", "Through the Plate", "Build a Pneumatic Pickaxe",
+     {"get": ["createevenmorerecipes:pneumatic_pickaxe"]}),
+    ("war_ruins/tunnel_sentry", "tunnel_sentry", "war_ruins/tunnel_salvage", "Hold the Line Below", "Build a Tunnel Sentry",
+     {"get": ["createevenmorerecipes:tunnel_sentry"], "frame": "goal"}),
     # Dread Trials II chat 1
     ('dread/omen3', 'bottle_of_dread_3', 'dread/key', 'Third Omen', 'Brew a Bottle of Dread III', {'frame': 'goal'}),
     ('dread/sigil', 'sigil_embers', 'dread/key', 'Marked Steel', 'Find a sigil', {'get': ['createevenmorerecipes:sigil_%s' % n for n in ('embers', 'frost', 'leech', 'storm', 'bulwark', 'vigor', 'swiftness', 'delving')]}),
@@ -226,4 +235,12 @@ ADVANCEMENTS = [
      {"frame": "challenge", "xp": 100}),
     ("village_siege/sweep", "minecraft:bell", "village_siege/root", "Broken Warband", "Kill every kind of the warband",
      {"kill": ["createevenmorerecipes:warband_skirmisher", "createevenmorerecipes:warband_shield_bearer", "createevenmorerecipes:warband_brute", "createevenmorerecipes:war_drummer", "createevenmorerecipes:warband_houndmaster", "createevenmorerecipes:warband_hound"], "frame": "goal"}),
+    # Village Siege chat 2
+    ("village_siege/captain", "warband_horn", "village_siege/root", "Cut Off the Head", "Defeat a Warband Camp Captain",
+     {"kill": "createevenmorerecipes:warband_captain", "frame": "goal"}),
+    ("village_siege/banner", "warband_war_banner", "village_siege/root", "Their Colours", "Take the War Banner from a Supply Depot",
+     {"get": ["createevenmorerecipes:warband_war_banner"]}),
+    ("village_siege/camps", "war_table", "village_siege/root", "Scouted", "Find all three kinds of war camp",
+     {"enter": ["createevenmorerecipes:forward_camp", "createevenmorerecipes:supply_depot", "createevenmorerecipes:siege_yard"],
+      "frame": "challenge"}),
 ]
