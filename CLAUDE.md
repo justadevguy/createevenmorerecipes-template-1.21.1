@@ -55,6 +55,8 @@
 
 **Batch calls:** every request re-sends the whole context, so send what you will need next in the same message: independent Reads, Edits and Writes together, related shell steps chained in one Bash call. `python3 tools/grep_ctx.py REGEX PATH [-C N]` replaces `grep -n` then `sed -n`; `python3 tools/ctx.py <names> [--head <guide>] [--section guide=Title,Title] [--class X]` does the lookups at task start. **Print only the methods you need**, never whole Java files: new output costs about 40x a cached re-read. Hooks (`guide/testing.md` "Batching hooks") deny wasteful calls and say when a chat has printed a lot; `#single` skips the lone-call rules once.
 
+**Project threads run no hooks and no deny rules** (claude.ai projects: neither this repo's settings nor the VM's user settings), so nothing stops you: hold the limits yourself. No command prints more than 8 KB of source, notes or saved output; read our Java with `java_outline.py` + `java_src.py`, never `cat` or `grep -v`; big tables with `py_outline.py` then a range; never read `en_us.json`; build with `build_quiet.py`. Nothing runs `tools/cloud_setup.sh` either: run it once before the first build.
+
 Version lives in `gradle.properties` (`mod_version`), as do dependency versions and the ranges expanded into `neoforge.mods.toml` (`create_version_range` is capped at `[6.0.10,6.1)` because the mixins target Create internals).
 
 ## Architecture

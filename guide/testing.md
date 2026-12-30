@@ -192,6 +192,8 @@ Per-system tips are in each guide under `guide/systems/`.
 
 ## Batching hooks (`.claude/settings.json`)
 
+They do **not** run in claude.ai project threads (checked 2026-12-30, Claude Code 2.1.359: repo hooks and deny rules are not applied there, and a test hook in the VM's `~/.claude/settings.json` did not fire either), so `CLAUDE.md` states the limits for those.
+
 A `PreToolUse` hook (`tools/hooks/batch_guard.py`, matcher `Bash|Read|Edit|Write|NotebookEdit`) denies the calls that waste a
 context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), in a cloud session a push to `main`, `git worktree add` or `tools/finish_merge.sh` (use `tools/cloud_finish.sh`), a lone `grep -n` /
 `sed -n 'A,Bp'` (use `tools/grep_ctx.py`), more than 8 KB of
@@ -205,7 +207,7 @@ The text of a here-document is ignored (except by the push/worktree rule): 7 of 
 
 **Reading budget:** a `PostToolUse` hook (`tools/hooks/output_budget.py`, matcher `Bash|Read`) adds up what those two tools put in the context and adds one reminder at 100 KB and one at 200 KB (`STEPS`); it never blocks. Why: 8 build chats (2026-12-22 to 24) took in about 77k tokens of output each before their first edit, 51k of it Java. A trial: compare that number after about 10 chats and drop the hook if it did not fall.
 
-**Denied tools (`permissions.deny` in `.claude/settings.json`, 2026-12-24):** the first request of a chat carried ~108k tokens, mostly definitions of tools no chat used. Denied: 12 built-in tools (`Grep` and `Glob` too: chats search through Bash, `grep_ctx.py` and `reg_find.py`), the artifacts, Docs and `ccd_*` servers, and the unused `claude-code-remote` tools (scheduled tasks, other sessions, environments). Delete a line to get that tool back; `python3 tools/token_audit.py context` shows the measured start and what is unused. Off as a result: `/loop`, workflows, scheduled tasks, artifacts, the `/code-review` findings list, changing the cloud environment from chat.
+**Denied tools (`permissions.deny` in `.claude/settings.json`, 2026-12-24):** the first request of a chat carried ~108k tokens, mostly definitions of tools no chat used. Denied: 12 built-in tools (`Grep` and `Glob` too: chats search through Bash, `grep_ctx.py` and `reg_find.py`), the Docs and `ccd_*` servers, and the unused `claude-code-remote` tools (scheduled tasks, other sessions, environments). `ReadNotifications`, `send_later` and the artifacts server were taken off the list again on 2026-12-30 (threads run through them). Delete a line to get that tool back; `python3 tools/token_audit.py context` shows the measured start and what is unused. Off as a result: `/loop`, workflows, scheduled tasks, the `/code-review` findings list, changing the cloud environment from chat.
 
 **Connectors off (2026-12-24):** `disableClaudeAiConnectors` keeps the account's claude.ai connectors (Gmail, Drive, Slack, Docs, ...) out of this repo's chats: denying their tools still left 2.1k tokens of their instructions. They stay connected to the account. A headless session started with it had no connectors; that `claude-code-remote` (chat renaming) stays in a new cloud chat is NOT verified yet: if it is missing, delete the line.
 
