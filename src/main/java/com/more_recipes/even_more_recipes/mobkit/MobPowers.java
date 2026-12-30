@@ -176,7 +176,8 @@ public final class MobPowers {
     }
 
     private static void tick(ServerLevel level, Mob mob, MobSpec.Power power) {
-        if (mob instanceof ColossusEntity colossus && !colossus.armed(power.kind()))
+        if (mob instanceof ColossusEntity colossus && !colossus.armed(power.kind())
+            || mob instanceof BodyEntity body && !body.armed(power.kind()))
             return;
         LivingEntity target = mob.getTarget();
         switch (power.kind()) {
@@ -467,6 +468,7 @@ public final class MobPowers {
     public static boolean isMachine(Entity entity) {
         MobSpec spec = specOf(entity);
         return spec != null && (spec.base().equals("walker") || spec.base().equals("colossus") || spec.base().equals("turret") || spec.base().equals("drone")
+            || spec.base().equals("body")
             || spec.power("burrow") != null);
     }
 

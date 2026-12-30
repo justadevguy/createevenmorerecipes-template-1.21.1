@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import acts
+import boxmodel
 import genlib as g
 from enemies_table import ENEMIES
 from tables_common import Owned
@@ -22,13 +23,13 @@ TEXTURES = {"zombie": "entity/zombie/zombie", "husk": "entity/zombie/husk", "ske
             "breeze": "entity/breeze/breeze", "pillager": "entity/illager/pillager", "vindicator": "entity/illager/vindicator",
             "caster": "entity/illager/evoker", "illusioner": "entity/illager/illusioner",
             "ravager": "entity/illager/ravager", "wolf": "entity/wolf/wolf_angry",
-            "walker": None, "colossus": None, "turret": None, "drone": None}
+            "walker": None, "colossus": None, "turret": None, "drone": None, "body": None}
 ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illager_friends"], "caster": ["illager_friends"],
                "illusioner": ["illager_friends"], "ravager": ["raiders"],
                "zombie": ["zombies"], "husk": ["zombies"], "skeleton": ["skeletons"], "stray": ["skeletons"],
                "bogged": ["skeletons"], "spider": ["arthropod"],
                "breeze": ["deflects_projectiles", "fall_damage_immune", "no_anger_from_wind_charge"],
-               "wolf": [], "walker": ["fall_damage_immune"], "colossus": ["fall_damage_immune"], "turret": ["fall_damage_immune"], "drone": ["fall_damage_immune"]}
+               "wolf": [], "walker": ["fall_damage_immune"], "colossus": ["fall_damage_immune"], "turret": ["fall_damage_immune"], "drone": ["fall_damage_immune"], "body": ["fall_damage_immune"]}
 # power name -> the types of its values
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
@@ -41,7 +42,9 @@ SHAPES = {"circle", "ring", "cone", "line", "target", "rain"}
 ATTACK_KEYS = {"shape", "size", "inner", "width", "angle", "count", "spread", "warn", "every", "range", "min", "hold",
                "warn_sound", "sound", "particle", "hit"}
 KEYS = {"phases", "id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
-        "egg", "paint", "loot", "does"}
+        "egg", "paint", "loot", "does", "body"}
+BODY_KEYS = {"size", "fly", "shadow", "guarded", "cubes", "colors", "parts"}
+PART_KEYS = {"at", "size", "health", "cubes", "stops", "drops", "say"}
 PAINT = {"body", "legs", "helmet", "chest", "belt", "sash", "shoulders", "boots", "eyes", "studs"}
 
 
@@ -135,6 +138,23 @@ def ravager(uid, img, p):
                 for i in range(x + 2, x + w - 1, 4):
                     g.rect(img, i, y + top, i + 1, y + top + 1, p["studs"])
     return img
+
+
+def body_line(e, lang):
+    b = e["body"]
+    parts = []
+    for n, part in enumerate(b.get("parts", [])):
+        say = ""
+        if part.get("say"):
+            say = "%s.body.%s.%d" % (M, e["id"], n)
+            lang[say] = part["say"]
+        names = lambda items: "List.of(%s)" % ", ".join(json.dumps(i) for i in items)
+        parts.append("new BodySpec.Part(%sD, %sD, %sD, %sF, %sF, %sF, %s, %s, %s, %s)" % (
+            *map(float, part["at"]), *map(float, part["size"]), float(part["health"]), json.dumps(part.get("stops", "")),
+            names(part.get("cubes", [])), names([g.ref(i) for i in part.get("drops", [])]), json.dumps(say)))
+    return ('        map.put("%s", new BodySpec(%sF, %sF, %sD, %sF, %sF,\n            %s,\n            List.of(%s)));\n' % (
+        e["id"], float(b["size"][0]), float(b["size"][1]), float(b.get("fly", 0)), float(b.get("shadow", b["size"][0] / 2)),
+        float(b.get("guarded", 0.3)), boxmodel.java("enemies_table.py: " + e["id"], b["cubes"]), ",\n                ".join(parts)))
 
 
 def paint(uid, base, p):
@@ -237,6 +257,19 @@ def check(e):
         sys.exit("%s: paint takes %s" % (uid, sorted(PAINT)))
     for power in e.get("does", []):
         check_power(e, power)
+    if (e["base"] == "body") != ("body" in e):
+        sys.exit("%s: a \"body\" and base \"body\" go together" % uid)
+    if "body" in e:
+        b = e["body"]
+        if set(b) - BODY_KEYS or not {"size", "cubes", "colors"} <= set(b):
+            sys.exit("%s: body needs size, cubes and colors; keys %s" % (uid, sorted(BODY_KEYS)))
+        names = {c[0] for c in b["cubes"]}
+        parts = b.get("parts", [])
+        if len(parts) > 30:
+            sys.exit("%s: at most 30 parts" % uid)
+        for part in parts:
+            if set(part) - PART_KEYS or not {"at", "size", "health"} <= set(part) or set(part.get("cubes", [])) - names:
+                sys.exit("%s: a part needs at, size, health; keys %s; cubes are names of the body's cubes" % (uid, sorted(PART_KEYS)))
 
 
 def java_value(v):
@@ -311,7 +344,8 @@ def write_enemy(owned, e):
     check(e)
     owned.new(uid, e, "entity.%s.%s" % (M, uid))
     texture = g.ASSETS / ("textures/entity/mobs/%s.png" % uid)
-    g.save_texture("entity/mobs/" + uid, paint(uid, e["base"], e.get("paint", {})))
+    g.save_texture("entity/mobs/" + uid, boxmodel.paint("enemies_table.py: " + uid, uid, e["body"]["cubes"], e["body"]["colors"])
+                   if "body" in e else paint(uid, e["base"], e.get("paint", {})))
     owned.file(texture)
     if e["base"] == "bogged":
         over = g.minecraft_texture("entity/skeleton/bogged_overlay").convert("RGBA")
@@ -338,11 +372,13 @@ def write_enemy(owned, e):
 
 def main():
     owned = Owned(HERE / "generated_enemies.json", __file__)
-    rows = []
+    rows, bodies = [], []
     for e in ENEMIES:
         write_enemy(owned, e)
         lang = {}
         rows.append(java_line(e, lang))
+        if "body" in e:
+            bodies.append(body_line(e, lang))
         if lang:
             owned.lang(lang)
     lines = ",\n".join(rows)
@@ -352,6 +388,13 @@ def main():
                     "/** Written by tools/tables/gen_enemies.py from enemies_table.py; do not edit. */\n"
                     "public final class GeneratedMobs {\n    public static final List<MobSpec> MOBS = List.of(%s);\n\n"
                     "    private GeneratedMobs() {\n    }\n}\n" % ("\n" + lines if ENEMIES else ""), encoding="utf-8")
+    (JAVA.parent / "GeneratedBodies.java").write_text(
+        "package com.more_recipes.even_more_recipes.mobkit;\n\nimport java.util.HashMap;\n"
+        + ("import java.util.List;\n" if bodies else "") + "import java.util.Map;\n\n"
+        "/** Written by tools/tables/gen_enemies.py from enemies_table.py; do not edit. */\n"
+        "public final class GeneratedBodies {\n    public static final Map<String, BodySpec> BODIES = new HashMap<>();\n\n"
+        "    static {\n        Map<String, BodySpec> map = BODIES;\n%s    }\n\n    private GeneratedBodies() {\n    }\n}\n" % "".join(bodies),
+        encoding="utf-8")
     g.lang({"entity.%s.mob_lob" % M: "Thrown Charge"})
     gone = owned.finish()
     print("%d enemies, %d removed" % (len(ENEMIES), gone))
