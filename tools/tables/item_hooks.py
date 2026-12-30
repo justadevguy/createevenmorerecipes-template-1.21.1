@@ -9,7 +9,9 @@
   worn   once a second while worn as armor; on the wearer
   hurt   the holder or wearer is hurt; the actions land on the attacker ("heal", "self_effect": on the holder)
   eat    finished eating or drinking it (foods); on the eater
-Tables: "gear" (hit kill held worn hurt), "weapons" (the whole set: hit kill held hurt), "gun_mods" (hit kill held, with the
+  use    right-clicked in the air; on the holder ("fangs", "guard", "dash", "near", "aim" ...; ("cooldown", s) first)
+  death  held or worn when they would die: one item is used up, 1 health left, then the actions; on the killer
+Tables: "gear" (hit kill held worn hurt use death), "weapons" (the whole set: hit kill held hurt use death), "gun_mods" (hit kill held, with the
 attachment on the gun in hand), foods_table.py options (eat held). Gear "does", weapon "on_hit" and gun "hit" stay as they are;
 say what a hook does in the entry's "info" / "about" / "tip".
 
@@ -27,7 +29,7 @@ import genlib as g
 from tables_common import Owned
 
 JAVA = g.JAVA / "acts/GeneratedItemHooks.java"
-EVENTS = {"gear": "hit kill held worn hurt", "weapons": "hit kill held hurt", "gun_mods": "hit kill held", "foods": "eat held"}
+EVENTS = {"gear": "hit kill held worn hurt use death", "weapons": "hit kill held hurt use death", "gun_mods": "hit kill held", "foods": "eat held"}
 
 
 def entries():

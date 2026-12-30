@@ -30208,6 +30208,7 @@
   "advancements.createevenmorerecipes.court.vex.description": "Seal a vex in a jar",
   "advancements.createevenmorerecipes.court.trophy.title": "Mantelpiece",
   "advancements.createevenmorerecipes.court.trophy.description": "Set up the Arch-Evoker's Trophy",
+  "entity.createevenmorerecipes.kit_shell": "Round",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",

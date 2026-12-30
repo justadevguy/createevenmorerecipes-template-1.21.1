@@ -7,6 +7,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.tags.DamageTypeTags;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -25,6 +28,8 @@ public final class ItemHooks {
         NeoForge.EVENT_BUS.addListener(ItemHooks::onDeath);
         NeoForge.EVENT_BUS.addListener(ItemHooks::onUsed);
         NeoForge.EVENT_BUS.addListener(ItemHooks::onTick);
+        NeoForge.EVENT_BUS.addListener(ItemHooks::onRightClick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ItemHooks::onDying);
     }
 
     /** The actions of this stack for an event, its attachments' too when it is a gun; empty for most items. */
@@ -62,6 +67,39 @@ public final class ItemHooks {
             run(attacker.getMainHandItem(), "hit", attacker, List.of(victim));
         for (ItemStack worn : victim.getAllSlots())
             run(worn, "hurt", victim, List.of(attacker));
+    }
+
+    private static void onRightClick(PlayerInteractEvent.RightClickItem event) {
+        Player player = event.getEntity();
+        ItemStack stack = event.getItemStack();
+        List<Act> acts = of(stack, "use");
+        if (acts.isEmpty() || player.getCooldowns().isOnCooldown(stack.getItem()))
+            return;
+        if (player.level().isClientSide)
+            return;
+        Acts.run(Acts.Ctx.of(player, List.of(player)), acts);
+        for (Act act : acts)
+            if (act.kind().equals("cooldown"))
+                player.getCooldowns().addCooldown(stack.getItem(), (int) (act.d(0) * 20));
+        player.swing(event.getHand(), true);
+    }
+
+    /** "death": a charm held or worn takes the death instead; one item is used up and 1 health is left before the actions. */
+    private static void onDying(LivingDeathEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (event.isCanceled() || victim.level().isClientSide || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+            return;
+        for (ItemStack stack : victim.getAllSlots()) {
+            List<Act> acts = of(stack, "death");
+            if (acts.isEmpty())
+                continue;
+            stack.shrink(1);
+            event.setCanceled(true);
+            victim.setHealth(1);
+            var killer = event.getSource().getEntity();
+            Acts.run(Acts.Ctx.of(victim, killer instanceof LivingEntity living ? List.of(living) : List.of(victim)), acts);
+            return;
+        }
     }
 
     private static void onDeath(LivingDeathEvent event) {

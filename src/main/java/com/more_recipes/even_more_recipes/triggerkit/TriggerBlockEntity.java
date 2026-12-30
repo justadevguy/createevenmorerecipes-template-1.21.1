@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.triggerkit;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.more_recipes.even_more_recipes.acts.Act;
 import com.more_recipes.even_more_recipes.acts.Acts;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
@@ -39,6 +40,8 @@ public class TriggerBlockEntity extends SmartBlockEntity {
     private int called;
     private long pendingAt, readyAt, offAt, refillAt;
     private boolean powered;
+    private int worn;
+    private LivingEntity toucher;
     private Vec3 shell;
 
     public TriggerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -66,10 +69,33 @@ public class TriggerBlockEntity extends SmartBlockEntity {
             && SableCompat.distanceSqr(server, p.position(), centre) <= reach * reach).toList();
     }
 
+    /** Someone the block notices stepped on or into it. */
+    public void touched(LivingEntity by) {
+        if (!(level instanceof ServerLevel server) || pendingAt > 0 || server.getGameTime() < readyAt)
+            return;
+        toucher = by;
+        activate(by instanceof Player player ? player : null);
+    }
+
+    /** Whoever "who" says: players, hostile mobs or both, within reach. */
+    private List<LivingEntity> noticed(ServerLevel server, double reach) {
+        List<LivingEntity> found = new ArrayList<>();
+        if (!spec().who().equals("enemy"))
+            found.addAll(players(server, reach));
+        if (!spec().who().equals("player"))
+            found.addAll(Acts.hostiles(server, centre(server), reach));
+        return found;
+    }
+
     private Acts.Ctx ctx(ServerLevel server, @Nullable Player by) {
-        List<ServerPlayer> targets = new ArrayList<>(players(server, spec().reach()));
-        if (by instanceof ServerPlayer player && !targets.contains(player))
-            targets.add(player);
+        List<LivingEntity> targets = new ArrayList<>();
+        if (toucher != null && (spec().when() == TriggerSpec.When.TOUCH || !(toucher instanceof Player))) {
+            targets.add(toucher); // what stepped in gets it; a ("near", ...) action makes it a burst
+        } else {
+            targets.addAll(noticed(server, spec().reach()));
+            if (by instanceof ServerPlayer player && !targets.contains(player))
+                targets.add(player);
+        }
         return new Acts.Ctx(server, centre(server), worldPosition, null, targets);
     }
 
@@ -93,6 +119,17 @@ public class TriggerBlockEntity extends SmartBlockEntity {
             offAt = 0;
             server.setBlockAndUpdate(worldPosition, getBlockState().setValue(TriggerBlock.ON, false));
         }
+        if (pendingAt > 0 && spec.wears() > 0 && now % 20 == 0) {
+            worn += Acts.hostiles(server, centre(server), 3).size();
+            if (spec.call() != null)
+                call(server, spec.call());
+            if (worn >= spec.wears()) {
+                Acts.run(ctx(server, null), spec.wrong());
+                server.destroyBlock(worldPosition, false);
+                return;
+            }
+            setChanged();
+        }
         if (pendingAt > 0) {
             if (shell != null && (pendingAt - now) % 5 == 0)
                 MobAttacks.ring(server, shell, spec.shellRadius());
@@ -102,7 +139,7 @@ public class TriggerBlockEntity extends SmartBlockEntity {
                 fire(server, null);
             }
         } else if (spec.when() == TriggerSpec.When.NEAR && now % STEP == 0 && server.getDifficulty() != Difficulty.PEACEFUL
-            && !players(server, spec.near()).isEmpty()) {
+            && !noticed(server, spec.near()).isEmpty()) {
             activate(null);
         }
     }
@@ -155,12 +192,14 @@ public class TriggerBlockEntity extends SmartBlockEntity {
             if (spec.group() > 0)
                 complete = set(server).stream().allMatch(TriggerBlockEntity::on);
         }
-        if (spec.call() != null)
+        if (spec.call() != null && spec.wears() <= 0)
             call(server, spec.call());
         // "done" first: "do" may replace this block
         if (complete)
             Acts.run(ctx, spec.done());
         Acts.run(ctx, spec.does());
+        worn = 0;
+        toucher = null;
     }
 
     private static boolean on(TriggerBlockEntity be) {
@@ -232,6 +271,8 @@ public class TriggerBlockEntity extends SmartBlockEntity {
         tag.putLong("off_at", offAt);
         tag.putLong("refill_at", refillAt);
         tag.putBoolean("powered", powered);
+        tag.putLong("pending_at", pendingAt);
+        tag.putInt("worn", worn);
     }
 
     @Override
@@ -248,5 +289,7 @@ public class TriggerBlockEntity extends SmartBlockEntity {
         offAt = tag.getLong("off_at");
         refillAt = tag.getLong("refill_at");
         powered = tag.getBoolean("powered");
+        pendingAt = tag.getLong("pending_at");
+        worn = tag.getInt("worn");
     }
 }
