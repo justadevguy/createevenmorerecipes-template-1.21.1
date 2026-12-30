@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/arch_echo"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/arch_echo"
+    }
+  }
+}

@@ -11,6 +11,7 @@ M = g.MOD
 W, H = 29, 11
 C = W // 2
 CEIL = H - 2
+D = 48  # the hall is W x W; the wing with the Gauntlet lies south of it
 FLOOR, BRICK, CHISEL = M + ":dreadstone", M + ":dread_bricks", M + ":chiseled_dreadstone"
 
 
@@ -44,8 +45,50 @@ class Sanctum(Structure):
         return data.replace(empty, filled)
 
 
+GAUNTLET_WAVES = [[("zombie", 3), ("skeleton", 2)], [("husk", 3), ("stray", 2)], [("dread_stalker", 2), ("skeleton", 2)],
+                  [("dread_arbalist", 2), ("vindicator", 2)], [("dread_brute", 1), ("dread_stalker", 2), ("bogged", 2)],
+                  [("breeze", 1), ("wither_skeleton", 2), ("dread_arbalist", 2)]]
+OURS = ("dread_stalker", "dread_arbalist", "dread_brute")
+
+
+def wing(s):
+    """Through a doorway in the south wall: an entry passage, then the hall of the endless Gauntlet with its Monitor."""
+    for x in range(W):
+        for z in range(W, D):
+            edge = x in (0, W - 1) or z == D - 1
+            for y in range(H):
+                if y == 0:
+                    block = CHISEL if (x % 7 == 0 and z % 7 == 0) else FLOOR
+                elif edge or y >= CEIL:
+                    block = CHISEL if y == 4 else BRICK
+                else:
+                    block = "air"
+                s.put(x, y, z, block)
+    for x in range(C - 1, C + 2):
+        for y in range(1, 4):
+            s.put(x, y, W - 1, "air")
+    # the entry: a screen wall with its own doorway, pillars either side
+    for x in range(1, W - 1):
+        for y in range(1, CEIL):
+            if not (abs(x - C) <= 1 and y <= 3):
+                s.put(x, y, W + 3, BRICK)
+    for x in (C - 3, C + 3):
+        for y in range(1, CEIL):
+            s.put(x, y, W + 1, M + ":dread_pillar", axis="y")
+    for x in (5, W - 6):
+        for z in (W + 6, D - 4):
+            for y in range(1, CEIL):
+                s.put(x, y, z, M + ":dread_pillar", axis="y")
+            s.put(x + (1 if x < C else -1), 1, z, M + ":dread_lantern")
+    lever = W + 10
+    waves = [["%s:%s" % (M if mob in OURS else "minecraft", mob) for mob, n in wave for _ in range(n)] for wave in GAUNTLET_WAVES]
+    s.put(C, 1, lever, M + ":dread_gauntlet",
+          nbt={"id": M + ":dread_gauntlet", "waves": waves, "reward": M + ":dread/gauntlet_milestone"})
+    s.put(C + 3, 1, lever, M + ":dread_monitor", nbt={"id": M + ":dread_monitor"})
+
+
 def build():
-    s = Sanctum("dread_sanctum", W, H, W)
+    s = Sanctum("dread_sanctum", W, H, D)
     for x in range(W):
         for z in range(W):
             edge = x in (0, W - 1) or z in (0, W - 1)
@@ -99,6 +142,8 @@ def build():
     for x, z, facing in ((1, C, "east"), (W - 2, C, "west"), (C, 1, "south")):
         s.put(x, 1, z, "chest", nbt={"id": "minecraft:chest", "LootTable": M + ":dread/sanctum_chest"},
               facing=facing, type="single", waterlogged="false")
+
+    wing(s)
 
     guardian = {"pos": [Double(C + 0.5), Double(2), Double(C + 0.5)], "blockPos": [Int(C), Int(2), Int(C)],
                 "nbt": {"id": M + ":dread_guardian", "PersistenceRequired": Byte(1)}}

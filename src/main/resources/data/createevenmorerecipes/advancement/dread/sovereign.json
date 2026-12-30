@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:champion_sigil"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.sovereign.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.sovereign.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/warden",
+  "criteria": {
+    "dread_sovereign": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:dread_sovereign"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dread_sovereign"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -56,7 +56,7 @@ public final class Dread {
     public static final int OMEN_TICKS = 36000;
 
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, CreateEvenMoreRecipes.MODID);
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+    static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
         DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, CreateEvenMoreRecipes.MODID);
 
     public static final DeferredHolder<MobEffect, DreadOmenEffect> OMEN = EFFECTS.register("dread_omen", DreadOmenEffect::new);
@@ -89,7 +89,7 @@ public final class Dread {
         () -> new DreadBottleItem(new Item.Properties().stacksTo(16), 0));
 
     public static final DeferredItem<DreadChartItem> CHART = CreateEvenMoreRecipes.ITEMS.register("dread_chart",
-        () -> new DreadChartItem(new Item.Properties().stacksTo(16)));
+        () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_sanctum", "chart"));
 
     private static final DeferredRegister<EntityType<?>> ENTITIES =
         DeferredRegister.create(Registries.ENTITY_TYPE, CreateEvenMoreRecipes.MODID);
@@ -133,6 +133,7 @@ public final class Dread {
         ATTACHMENTS.register(modEventBus);
         ENTITIES.register(modEventBus);
         DreadSigils.COMPONENTS.register(modEventBus);
+        DreadSpire.init();
         modEventBus.addListener((EntityAttributeCreationEvent event) ->
             event.put(GUARDIAN.get(), DreadGuardian.attributes().build()));
         modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) -> {
@@ -142,7 +143,7 @@ public final class Dread {
     }
 
     public static List<Item> tabItems() {
-        return List.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
+        return List.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), DreadSpire.CHART.get(), DreadSpire.RIFT_CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
     }
 
     public static ResourceKey<LootTable> loot(String name) {

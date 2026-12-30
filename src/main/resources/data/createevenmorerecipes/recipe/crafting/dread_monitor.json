@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "IGI",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "L": {
+      "item": "createevenmorerecipes:dread_lantern"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_monitor"
+  }
+}

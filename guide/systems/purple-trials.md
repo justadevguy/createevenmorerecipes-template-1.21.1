@@ -46,9 +46,42 @@ two modifiers, boss bar within 40 blocks, drops a Dread Key.
   are item hooks under `sigil:<name>` (run `item_hooks.py`). The Sigil Anvil (`devices_table.py`) fits one, and takes it out of
   a piece put in with no sigil waiting.
 
+## Dread Spire and Sovereign (Dread Trials II chat 2)
+
+- **Spire** (`structures_table.py`, `spire`): surface, 27x48x27, spacing 72; six floors joined by ladders on alternating walls:
+  Dread spawners (`"reward": "dread"` loadouts place `dread_trial_spawner`), traps, the rune puzzle (four `dread_rune` in the
+  order their lanterns count; `done` removes the `dread_grate` cage round the ladder), the **Chain Warden**, a high hall with a
+  Dread vault, and the **Dread Sovereign**. The grates can be mined, as any block of the tower can.
+- **Shrines** (`dread_shrine`): small surface structures whose chest always holds a **Spire Chart** (`DreadChartItem`).
+- **Bosses**: `enemies_table.py` entries called by a `dread_seal` (`DreadSealBlockEntity`, a war drum with no ruin
+  advancement), 30 minute rest. The Sovereign's seal takes a Dread Key. It is the first `"base": "body"` boss: two shoulder
+  shards break off (they stop its hook / its summons); phases at 2/3 and 1/3.
+- **Dread Gauntlet** (`DreadGauntletBlockEntity`): in the Sanctum's new south wing (`gen_sanctum.py`, template now 29x11x48,
+  newly generated Sanctums only; the doorway from the hall is the wing's entrance). Endless rounds of six waves; modifiers grow
+  by a quarter of the round plus the Omen level, a champion every fifth. Rounds 5, 10, 15, 20 pay `dread/gauntlet_milestone`
+  once per player (`dread_gauntlet_record` attachment, kept on death). Its mobs drop no items or experience.
+- **Dread Monitor** (`dread_monitor`, craftable): round, the nearest player's best score and pacts; on use, or as a Display
+  Link source. It looks for a Gauntlet within 16 blocks only when asked.
+- Art, recipe, milestone loot and text: `tools/dread/gen_spire.py`. No Ponder scene for the Monitor or Gauntlet.
+
+## Dread Rift, echoes, relics and allies (Dread Trials II chat 3)
+
+- **Rift** (`structures_table.py`, `dread_rift`, 45x24x21, y -50..-20, spacing 56): two ledges over a lava cleft, two cracked
+  bridges (`rift_crust`, gives way underfoot), `rift_vent` (wither cloud), ruin flame vents and dart slots, Dread spawners,
+  chests (`rift`), a Dread vault and a `dread_seal` for the **Ascended Guardian** (takes a Dread Key). Found with a **Rift
+  Chart** (`DreadChartItem`, in Spire and shrine chests).
+- **Echoes** (`triggers_table.py`): `warlord_echo`, `rimewarden_echo`, `arch_echo`, crafted from the old boss's trophy, a
+  Dread Key and a Dreadite Shard; used once, each calls its Dread version (`enemies_table.py`). Their loot holds no
+  Dreadite, so an echo cannot pay for itself.
+- **Rift Heart** (loot only: Rift chests, the Ascended Guardian, Dread bosses) crafts the relics (`rift_step_relic`,
+  `warding_relic`, `soul_relic`, `dread_blade`: `gear_table.py`), the Dread Sentry and Soul Wisp (`owned_table.py`) and the
+  Dreadite Wings.
+- **Weapons**: Dread Scythe (new `"scythe"` piece of `weapons_table.py`) and Dread Shield.
+- Not done: no Ponder scene (none of these are machines); no spawn egg is needed beyond the generated ones.
+
 ## Dread Sanctum
 
-A single-template jigsaw structure (29x11x29, buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from
+A single-template jigsaw structure (29x11x48, the hall and the Gauntlet wing; buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from
 trial chambers): four Dread spawners (config written by `gen_sanctum.py`, no original, so they stay purple and restart their champion
 count after each cooldown), two Dread vaults, three chests (`dread/sanctum_chest`) and the **Dread Guardian**. No entrance: players
 dig in. The **Dread Chart** (Ominous Trial Key + Map, or the Dread spawner's reward) turns into an explorer map to the nearest one.

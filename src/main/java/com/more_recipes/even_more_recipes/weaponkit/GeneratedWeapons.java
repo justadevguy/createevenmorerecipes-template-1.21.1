@@ -29,6 +29,9 @@ final class GeneratedWeapons {
         new WeaponSpec("pneumatic", "createevenmorerecipes:war_drill", 1500, 11.0F, 3.0F, 14, "netherite", false,
             List.of("pickaxe"),
             List.of()),
+        new WeaponSpec("dread", "#createevenmorerecipes:gated/ingots/dreadite", 2200, 8.0F, 4.0F, 18, "netherite", true,
+            List.of("scythe", "shield"),
+            List.of(WeaponSpec.h("effect", "minecraft:wither", 3, 1), WeaponSpec.h("lifesteal", 1))),
         new WeaponSpec("warchief", "createevenmorerecipes:warband_pennant", 1200, 7.0F, 3.0F, 16, "diamond", false,
             List.of("hammer"),
             List.of(WeaponSpec.h("knockback", 1.0))));

@@ -894,6 +894,49 @@
    "createevenmorerecipes.info.item.warband_hound_spawn_egg"
   ]
  },
+ "chain_warden": {
+  "hash": "08d239c7b4b6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/chain_warden.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/chain_warden.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/chain_warden_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:chain_warden"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.chain_warden",
+   "item.createevenmorerecipes.chain_warden_spawn_egg",
+   "createevenmorerecipes.info.item.chain_warden_spawn_egg",
+   "createevenmorerecipes.phase.chain_warden.0"
+  ]
+ },
+ "dread_sovereign": {
+  "hash": "d27dcf72cc85",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_sovereign.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_sovereign.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_sovereign_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:dread_sovereign"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_sovereign",
+   "item.createevenmorerecipes.dread_sovereign_spawn_egg",
+   "createevenmorerecipes.info.item.dread_sovereign_spawn_egg",
+   "createevenmorerecipes.phase.dread_sovereign.0",
+   "createevenmorerecipes.phase.dread_sovereign.1",
+   "createevenmorerecipes.body.dread_sovereign.0",
+   "createevenmorerecipes.body.dread_sovereign.1"
+  ]
+ },
  "legion_tunneler": {
   "hash": "1f3fecdb66f1",
   "files": [
@@ -1143,6 +1186,82 @@
    "entity.createevenmorerecipes.warband_captain",
    "item.createevenmorerecipes.warband_captain_spawn_egg",
    "createevenmorerecipes.info.item.warband_captain_spawn_egg"
+  ]
+ },
+ "dread_warlord": {
+  "hash": "91d1226e472b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_warlord.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_warlord.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_warlord_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_warlord"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_warlord",
+   "item.createevenmorerecipes.dread_warlord_spawn_egg",
+   "createevenmorerecipes.info.item.dread_warlord_spawn_egg"
+  ]
+ },
+ "dread_rimewarden": {
+  "hash": "584c862a732c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_rimewarden.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_rimewarden.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_rimewarden_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_rimewarden"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_rimewarden",
+   "item.createevenmorerecipes.dread_rimewarden_spawn_egg",
+   "createevenmorerecipes.info.item.dread_rimewarden_spawn_egg"
+  ]
+ },
+ "dread_archevoker": {
+  "hash": "f163e0fda256",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_archevoker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_archevoker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_archevoker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_archevoker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_archevoker",
+   "item.createevenmorerecipes.dread_archevoker_spawn_egg",
+   "createevenmorerecipes.info.item.dread_archevoker_spawn_egg"
+  ]
+ },
+ "ascended_guardian": {
+  "hash": "f7b964b77771",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/ascended_guardian.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/ascended_guardian.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ascended_guardian_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/skeletons",
+    "createevenmorerecipes:ascended_guardian"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.ascended_guardian",
+   "item.createevenmorerecipes.ascended_guardian_spawn_egg",
+   "createevenmorerecipes.info.item.ascended_guardian_spawn_egg"
   ]
  },
  "siege_ram": {
