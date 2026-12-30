@@ -124,8 +124,12 @@ class Builder(RoomKit, Structure):
         self.put(x, y, z, "%s:%s[facing=%s,powered=false]" % (M, kind, facing))
 
     def spawner(self, x, y, z, loadout):
-        self.put(x, y, z, "trial_spawner[ominous=false,trial_spawner_state=waiting_for_players]", nbt={
-            "id": "minecraft:trial_spawner", "normal_config": config(loadout, False),
+        block, normal = "trial_spawner[ominous=false,trial_spawner_state=waiting_for_players]", config(loadout, False)
+        if LOADOUTS[loadout].get("reward") == "dread":  # a Dread spawner from the start: purple, one tier
+            block = "%s:dread_trial_spawner[ominous=true,trial_spawner_state=waiting_for_players]" % M
+            normal = config(loadout, True)
+        self.put(x, y, z, block, nbt={
+            "id": "minecraft:trial_spawner", "normal_config": normal,
             "ominous_config": config(loadout, True), "required_player_range": Int(14), "target_cooldown_length": Int(36000)})
 
 
@@ -155,6 +159,8 @@ def config(name, ominous):
 
 def ejects(reward, tier):
     """What a beaten spawner throws out: "trial" is what a vanilla trial spawner does, else REWARDS."""
+    if reward == "dread":
+        return [{"data": "%s:dread/spawner_reward" % M, "weight": Int(1)}]
     if reward != "trial":
         return [{"data": "%s:ruins/spawner/%s_%s" % (M, reward, tier), "weight": Int(1)}]
     folder, key, other = ("ominous/", 3, 7) if tier == "ominous" else ("", 1, 1)

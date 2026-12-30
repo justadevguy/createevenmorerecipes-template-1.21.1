@@ -46,9 +46,27 @@ two modifiers, boss bar within 40 blocks, drops a Dread Key.
   are item hooks under `sigil:<name>` (run `item_hooks.py`). The Sigil Anvil (`devices_table.py`) fits one, and takes it out of
   a piece put in with no sigil waiting.
 
+## Dread Spire and Sovereign (Dread Trials II chat 2)
+
+- **Spire** (`structures_table.py`, `spire`): surface, 27x48x27, spacing 72; six floors joined by ladders on alternating walls:
+  Dread spawners (`"reward": "dread"` loadouts place `dread_trial_spawner`), traps, the rune puzzle (four `dread_rune` in the
+  order their lanterns count; `done` removes the `dread_grate` cage round the ladder), the **Chain Warden**, a high hall with a
+  Dread vault, and the **Dread Sovereign**. The grates can be mined, as any block of the tower can.
+- **Shrines** (`dread_shrine`): small surface structures whose chest always holds a **Spire Chart** (`DreadChartItem`).
+- **Bosses**: `enemies_table.py` entries called by a `dread_seal` (`DreadSealBlockEntity`, a war drum with no ruin
+  advancement), 30 minute rest. The Sovereign's seal takes a Dread Key. It is the first `"base": "body"` boss: two shoulder
+  shards break off (they stop its hook / its summons); phases at 2/3 and 1/3.
+- **Dread Gauntlet** (`DreadGauntletBlockEntity`): in the Sanctum's new south wing (`gen_sanctum.py`, template now 29x11x48,
+  newly generated Sanctums only; the doorway from the hall is the wing's entrance). Endless rounds of six waves; modifiers grow
+  by a quarter of the round plus the Omen level, a champion every fifth. Rounds 5, 10, 15, 20 pay `dread/gauntlet_milestone`
+  once per player (`dread_gauntlet_record` attachment, kept on death). Its mobs drop no items or experience.
+- **Dread Monitor** (`dread_monitor`, craftable): round, the nearest player's best score and pacts; on use, or as a Display
+  Link source. It looks for a Gauntlet within 16 blocks only when asked.
+- Art, recipe, milestone loot and text: `tools/dread/gen_spire.py`. No Ponder scene for the Monitor or Gauntlet.
+
 ## Dread Sanctum
 
-A single-template jigsaw structure (29x11x29, buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from
+A single-template jigsaw structure (29x11x48, the hall and the Gauntlet wing; buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from
 trial chambers): four Dread spawners (config written by `gen_sanctum.py`, no original, so they stay purple and restart their champion
 count after each cooldown), two Dread vaults, three chests (`dread/sanctum_chest`) and the **Dread Guardian**. No entrance: players
 dig in. The **Dread Chart** (Ominous Trial Key + Map, or the Dread spawner's reward) turns into an explorer map to the nearest one.

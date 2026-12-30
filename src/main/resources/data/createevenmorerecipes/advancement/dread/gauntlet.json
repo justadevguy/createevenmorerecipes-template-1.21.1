@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dread_gauntlet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.gauntlet.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.gauntlet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/chart",
+  "criteria": {
+    "dread_sanctum": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "createevenmorerecipes:dread_sanctum"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dread_sanctum"
+    ]
+  ]
+}

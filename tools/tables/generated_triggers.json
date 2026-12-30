@@ -462,6 +462,29 @@
    "createevenmorerecipes.info.item.depth_charge"
   ]
  },
+ "dread_rune": {
+  "hash": "6e368b062e82",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_rune_on.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_rune.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_rune.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_rune.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_rune.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_rune"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_rune",
+   "createevenmorerecipes.trigger.dread_rune.say0",
+   "createevenmorerecipes.trigger.dread_rune.say1",
+   "block.createevenmorerecipes.dread_rune.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_rune"
+  ]
+ },
  "cracked_prop": {
   "hash": "fb3a2d53d385",
   "files": [
