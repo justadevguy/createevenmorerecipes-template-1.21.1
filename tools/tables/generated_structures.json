@@ -790,7 +790,17 @@
  "trial_grate_bridge": {
   "hash": "6a31cfe3127b",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/structure/trial/grate_bridge.nbt"
+   "src/main/resources/data/createevenmorerecipes/structure/trial/grate_bridge.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json"
   ],
   "tags": [],
   "lang": []

@@ -66,6 +66,7 @@ OWN_NATURAL_SOURCES = {
     MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
     MOD + ":dreadite_shard",
+    MOD + ":dread_key",  # champions drop it (dread/DreadMobs)
     # Worldgen / mining / oilworks
     MOD + ":tar_sand",
     MOD + ":oil_shale",

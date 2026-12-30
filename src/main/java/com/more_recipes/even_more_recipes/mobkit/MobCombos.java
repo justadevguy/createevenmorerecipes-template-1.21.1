@@ -23,14 +23,14 @@ import org.joml.Vector3f;
  * The composed attacks of the enemy table: the shape is marked on the ground for the warning, then everyone still in it gets
  * the action list. A mob does one at a time; the state is in its persistent data.
  */
-final class MobCombos {
+public final class MobCombos {
     private static final String KEY = "createevenmorerecipes:";
     private static final ParticleOptions MARK = new DustParticleOptions(new Vector3f(1.0F, 0.4F, 0.05F), 1.2F);
 
     private MobCombos() {
     }
 
-    static void tick(ServerLevel level, Mob mob, AttackSpec attack) {
+    public static void tick(ServerLevel level, Mob mob, AttackSpec attack) {
         CompoundTag data = mob.getPersistentData();
         String id = KEY + "atk" + Integer.toHexString(attack.hashCode());
         int cooldown = data.getInt(id);

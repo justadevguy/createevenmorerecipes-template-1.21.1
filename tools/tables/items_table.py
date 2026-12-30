@@ -245,6 +245,15 @@ ITEMS = [
     ("court_key", "minecraft:item/trial_key@#8a4fc0", [], {"name": "Court Key", "tip": "Wakes the lever of a _Summoning Circle_. Found where the Court digs.", "stack": 16}),
     # War Ruins III chat 3
     ("arc_coil", ("coil", (90, 160, 210), (200, 240, 255)), [], {"tip": "A live coil for _Arc_ weapons and sentries. Made on a _War Salvage Bench_."}),
+    # Dread Trials II chat 1: sigils (loot only; a Sigil Anvil fits them into Dreadite gear)
+    ("sigil_embers", ("disc", (132, 72, 196), (232, 110, 40)), [], {"name": "Sigil of Embers", "tip": "Swords and axes: hits set on fire. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_frost", ("disc", (132, 72, 196), (120, 200, 240)), [], {"name": "Sigil of Frost", "tip": "Swords and axes: hits slow, and may freeze solid. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_leech", ("disc", (132, 72, 196), (200, 40, 70)), [], {"name": "Sigil of Leech", "tip": "Swords and axes: each kill heals. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_storm", ("disc", (132, 72, 196), (230, 220, 90)), [], {"name": "Sigil of Storm", "tip": "Swords and axes: hits may arc to others. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_bulwark", ("disc", (132, 72, 196), (150, 160, 180)), [], {"name": "Sigil of Bulwark", "tip": "Armor: when hurt, may throw the attacker back. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_vigor", ("disc", (132, 72, 196), (90, 200, 110)), [], {"name": "Sigil of Vigor", "tip": "Armor: regeneration while worn. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_swiftness", ("disc", (132, 72, 196), (120, 230, 220)), [], {"name": "Sigil of Swiftness", "tip": "Armor: speed while worn. Fit it with a _Sigil Anvil_.", "stack": 16}),
+    ("sigil_delving", ("disc", (132, 72, 196), (200, 150, 90)), [], {"name": "Sigil of Delving", "tip": "Pickaxes, axes, shovels, hoes: haste while held. Fit it with a _Sigil Anvil_.", "stack": 16}),
     # Village Siege chat 1
     ("warband_pennant", ("sheet", (170, 48, 36)), [], {"tip": "Cut from the warband's standard. A village you held gives it to you.", "stack": 16}),
 ]

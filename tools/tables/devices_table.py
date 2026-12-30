@@ -39,4 +39,19 @@ By hand: tethers to players, moving items or entities, area effects beyond the a
 """
 
 DEVICES = [
+  {"id": "dread_altar", "info": "Right-click with a bone, blaze powder, rotten flesh or a chain to take a Dread Pact: a curse (less "
+   "health, harder hits from Dread mobs, hunger, slowness). After 6 Dread mobs fall with it held, your next Dread Vault pays one "
+   "extra roll for each pact. Sneak-click with an empty hand to break your pacts. Death breaks them too.",
+   "craft": (["SKS", "DCD", "DDD"], {"S": "minecraft:soul_lantern", "K": "dread_key", "C": "minecraft:crying_obsidian", "D": "dreadstone"}),
+   "shape": [((1, 0, 1), (15, 3, 15), "base"), ((4, 3, 4), (12, 10, 12), "stem"), ((1, 10, 1), (15, 14, 15), "top")],
+   "textures": {"base": ("plate", (44, 24, 60)), "stem": ("ribbed", "steel", (150, 70, 210)), "top": ("noise", (96, 40, 140))},
+   "turn": "none", "cutout": False, "map": "COLOR_PURPLE",
+   "advancement": ("dread/altar", "dread/key", "Struck Bargain", "Build a Dread Altar")},
+  {"id": "sigil_anvil", "code": "dread.SigilAnvil", "stress": 8, "parts": {"gear": "Gear", "sigil": "Sigil", "result": "Result"},
+   "info": "Fits a sigil into Dreadite gear. Put in a piece that already has one, with no sigil waiting, to take it out again and get "
+   "both back. One sigil per piece. Needs 16 RPM.",
+   "craft": (["III", " D ", "CAC"], {"I": "#createevenmorerecipes:gated/ingots/dreadite", "D": "dreadstone", "C": "create:andesite_casing",
+   "A": "minecraft:anvil"}),
+   "shape": "press", "look": ("steel", (150, 70, 210)), "map": "COLOR_PURPLE",
+   "advancement": ("dread/anvil", "dread/dreadite", "Socketed", "Build a Sigil Anvil")},
 ]
