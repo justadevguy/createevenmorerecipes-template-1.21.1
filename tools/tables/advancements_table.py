@@ -123,6 +123,10 @@ ADVANCEMENTS = [
     ("trial_rooms/harbourmaster", "harbourmaster_core", "trial_rooms/tide_key", "Dock Closed", "Defeat the Drowned Harbourmaster",
      {"kill": "createevenmorerecipes:drowned_harbourmaster", "frame": "challenge", "xp": 100}),
     # Drowned Vaults chat 3
+    ("trial_rooms/abyssal_key", "abyssal_key", "trial_rooms/harbourmaster", "Down to the Lock", "Make an Abyssal Key"),
+    ("trial_rooms/leviathan", "leviathan_heart", "trial_rooms/abyssal_key", "Deep Six", "Defeat the Clockwork Leviathan",
+     {"kill": "createevenmorerecipes:clockwork_leviathan", "frame": "challenge", "xp": 150}),
+    ("trial_rooms/harpoon", "harpoon_launcher", "trial_rooms/leviathan", "Reeled In", "Build a Harpoon Launcher", {"frame": "goal"}),
     ("trial_rooms/pearl", "brine_pearl", "trial_rooms/tide_shard", "Brine Pearl", "Find a Brine Pearl"),
     ("trial_rooms/anchor", "anchor_flail", "trial_rooms/pearl", "Anchors Aweigh", "Forge an Anchor Flail", {"frame": "goal"}),
     ("trial_rooms/tidewrought", "tidewrought_chestplate", "trial_rooms/pearl", "Scales of the Deep", "Wear the whole Tidewrought set",

@@ -436,6 +436,24 @@
    "createevenmorerecipes.info.item.breath_tonic"
   ]
  },
+ "harpoon_launcher": {
+  "hash": "06e114bacabd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/harpoon_launcher.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/harpoon_launcher.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/harpoon_launcher.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.harpoon_launcher",
+   "item.createevenmorerecipes.harpoon_launcher.tooltip.summary",
+   "item.createevenmorerecipes.harpoon_launcher.tooltip.condition1",
+   "item.createevenmorerecipes.harpoon_launcher.tooltip.behaviour1",
+   "item.createevenmorerecipes.harpoon_launcher.tooltip.condition2",
+   "item.createevenmorerecipes.harpoon_launcher.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.harpoon_launcher"
+  ]
+ },
  "hoarfrost_cannon": {
   "hash": "814fd7085ad8",
   "files": [

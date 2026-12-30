@@ -1169,6 +1169,34 @@
    "createevenmorerecipes.body.drowned_harbourmaster.1"
   ]
  },
+ "clockwork_leviathan": {
+  "hash": "0f175a9aa5c9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/clockwork_leviathan.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/clockwork_leviathan.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/clockwork_leviathan_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:clockwork_leviathan"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:clockwork_leviathan"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.clockwork_leviathan",
+   "item.createevenmorerecipes.clockwork_leviathan_spawn_egg",
+   "createevenmorerecipes.info.item.clockwork_leviathan_spawn_egg",
+   "createevenmorerecipes.phase.clockwork_leviathan.0",
+   "createevenmorerecipes.phase.clockwork_leviathan.1",
+   "createevenmorerecipes.body.clockwork_leviathan.0",
+   "createevenmorerecipes.body.clockwork_leviathan.1",
+   "createevenmorerecipes.body.clockwork_leviathan.2"
+  ]
+ },
  "warband_captain": {
   "hash": "68238dcef703",
   "files": [

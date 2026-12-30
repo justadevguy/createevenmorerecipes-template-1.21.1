@@ -338,6 +338,28 @@
    "createevenmorerecipes.info.item.strongroom_lever"
   ]
  },
+ "pump_crank": {
+  "hash": "6a8918eb7bd8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/pump_crank.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pump_crank.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/pump_crank.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pump_crank.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:pump_crank"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.pump_crank",
+   "createevenmorerecipes.trigger.pump_crank.say0",
+   "createevenmorerecipes.trigger.pump_crank.say1",
+   "block.createevenmorerecipes.pump_crank.tooltip.summary",
+   "createevenmorerecipes.info.item.pump_crank"
+  ]
+ },
  "sluice_latch": {
   "hash": "8ffc413c5296",
   "files": [

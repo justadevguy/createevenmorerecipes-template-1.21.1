@@ -150,6 +150,11 @@ GEAR = [
     {"id": "breath_tonic", "self": True, "kind": ("throw", 3), "does": ["air", ("heal", 2), ("effect", "minecraft:water_breathing", 45, 1)],
      "look": ("bomb", (80, 190, 200), (230, 255, 250)), "info": "Break it at your feet: you and everyone near breathe again, even under water.",
      "craft": ([" K ", "GBG", " G "], {"K": "minecraft:dried_kelp", "B": "minecraft:prismarine_crystals", "G": "minecraft:glass_pane"}, 2)},
+    # Drowned Vaults chat 4: the second boss's reward
+    {"id": "harpoon_launcher", "kind": ("spray", 14), "does": [("damage", 9), ("pull", 1.4)],
+     "runs": ("uses", 500), "cooldown": 30, "look": ("pistol", (40, 110, 116), (224, 186, 100)),
+     "info": "Fires a harpoon down a line of fourteen blocks: what it hits is hurt and reeled in to you.",
+     "craft": ([" PP", "EH ", "E  "], {"P": "#gated/plates/steel", "H": "leviathan_heart", "E": "brine_pearl"}, 1)},
     # Frozen Vaults chat 4: the second boss's reward
     {"id": "hoarfrost_cannon", "kind": ("spray", 10), "does": [("damage", 6), ("chill", 6), ("push", 0.6)],
      "runs": ("uses", 500), "cooldown": 30, "look": ("pistol", (110, 170, 200), (220, 250, 255)),

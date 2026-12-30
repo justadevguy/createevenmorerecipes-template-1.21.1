@@ -932,6 +932,9 @@ public class SmokeGameTests {
 
     private static final List<String> FROZEN_ROOMS = List.of("frost_gate", "glacier_galleries", "frozen_cistern", "frozen_gauntlet",
         "thaw_puzzle", "snowdrift_passage", "ice_bridge", "buried_engine", "frozen_archive", "hoarfrost_barracks", "deep_vault", "snowdrift_passage", "ice_bridge");
+    private static final List<String> DROWNED_ROOMS = List.of("sluice_gate", "flooded_galleries", "tide_chamber", "sunken_strongroom",
+        "drowned_alcove", "leaking_passage", "grate_bridge", "flooding_gauntlet", "valve_puzzle", "harbourmaster_hall", "pump_works",
+        "sunken_archive", "divers_barracks", "abyssal_lock");
 
     /**
      * Every structure template of ours (the ruins of structures_table.py and the Dread Sanctum) is placed: its trial
@@ -958,7 +961,7 @@ public class SmokeGameTests {
                     if (be instanceof TrialSpawnerBlockEntity) {
                         spawners++;
                         CompoundTag saved = be.saveWithoutMetadata(level.registryAccess());
-                        if (FROZEN_ROOMS.stream().anyMatch(room -> id.getPath().equals("trial/" + room))) {
+                        if (Stream.concat(FROZEN_ROOMS.stream(), DROWNED_ROOMS.stream()).anyMatch(room -> id.getPath().equals("trial/" + room))) {
                             if (!DreadSwap.corruptSpawner(level, pos.immutable())) {
                                 p.add(id.toString(), "a spawner a Dread trial cannot take over");
                             }
@@ -1026,7 +1029,8 @@ public class SmokeGameTests {
     @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
     public static void theDrownedVaultsGenerateBehindTheirGate(GameTestHelper helper) {
         wingGenerates(helper, "sluice_gate", List.of("flooded_galleries", "tide_chamber", "sunken_strongroom"),
-            List.of("leaking_passage", "grate_bridge", "flooding_gauntlet", "valve_puzzle", "harbourmaster_hall"));
+            List.of("leaking_passage", "grate_bridge", "flooding_gauntlet", "valve_puzzle", "harbourmaster_hall", "pump_works",
+                "sunken_archive", "divers_barracks", "abyssal_lock"));
     }
 
     private static void wingGenerates(GameTestHelper helper, String gate, List<String> branches, List<String> deep) {

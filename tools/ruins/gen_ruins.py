@@ -509,9 +509,13 @@ g.lang({
     **g.info("tide_key_shard", "Found in the chests and vaults of the Drowned Vaults and won in the Flooding Gauntlet. Four make a Tide Key."),
     **g.info("tide_key", "Hold it and pull the lever of the Harbourmaster's Hall, a rare drowned room inside new trial chambers. The "
              "key is spent; if everyone leaves, the fight is off and the key comes back."),
-    **g.info("harbourmaster_core", "Dropped by the Drowned Harbourmaster. It will open the way deeper."),
+    **g.info("harbourmaster_core", "Dropped by the Drowned Harbourmaster. Craft it with four Tide Key Shards into an Abyssal Key."),
     **g.info("sluice_champion_trophy", "Won at the lever of a Flooding Gauntlet, one for each fighter. It cannot be crafted."),
     **g.info("harbourmaster_trophy", "Won at the lever of the Harbourmaster's Hall, one for each fighter. It cannot be crafted."),
+    **g.info("abyssal_key", "Hold it and pull the lever in the Abyssal Lock, a rare drowned room inside new trial chambers. Made "
+             "from a Harbourmaster Core and four Tide Key Shards; the key is spent, and comes back if everyone leaves."),
+    **g.info("leviathan_heart", "Dropped by the Clockwork Leviathan. The Harpoon Launcher is built around it."),
+    **g.info("leviathan_trophy", "Won at the lever of the Abyssal Lock, one for each fighter. It cannot be crafted."),
     **g.info("rimebound_trophy", "Won at the lever of a Frozen Gauntlet, one for each fighter. It cannot be crafted."),
     **g.info("rimewarden_trophy", "Won at the lever of the Rimewarden's Hall, one for each fighter. It cannot be crafted."),
 })

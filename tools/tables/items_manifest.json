@@ -1390,6 +1390,31 @@
    "item.createevenmorerecipes.harbourmaster_core.tooltip.summary"
   ]
  },
+ "abyssal_key": {
+  "hash": "4f734c3f79ac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/abyssal_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/abyssal_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/abyssal_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.abyssal_key",
+   "item.createevenmorerecipes.abyssal_key.tooltip.summary"
+  ]
+ },
+ "leviathan_heart": {
+  "hash": "6164f001a026",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/leviathan_heart.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/leviathan_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.leviathan_heart",
+   "item.createevenmorerecipes.leviathan_heart.tooltip.summary"
+  ]
+ },
  "gloom_pulp": {
   "hash": "f14b613652cd",
   "files": [

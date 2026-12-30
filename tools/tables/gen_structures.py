@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import genlib as g
 from gen_ponder_structures import Byte, Double, Float, Int, Structure
-from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, FROST_CHART, KEY, LOADOUTS, MAP, MODS, POOL_FALLBACKS, REWARDS, STRUCTURES, TRIAL_ROOMS,
+from structures_table import (ADVANCEMENT_ROOT, ARENAS, CHART, CHESTS, DROWNED_CHART, FROST_CHART, KEY, LOADOUTS, MAP, MODS, POOL_FALLBACKS, REWARDS, STRUCTURES, TRIAL_ROOMS,
                               VAULTS)
 from enemies_table import ENEMIES
 from rooms import RoomKit
@@ -170,7 +170,7 @@ def ejects(reward, tier):
 
 def loot_entry(item, low, high, weight):
     functions = []
-    if item in (MAP, CHART, FROST_CHART):
+    if item in (MAP, CHART, FROST_CHART, DROWNED_CHART):
         return {"type": "minecraft:loot_table", "value": item, "weight": weight}
     if item.startswith("table:"):
         return {"type": "minecraft:loot_table", "value": item[6:], "weight": weight}
@@ -333,6 +333,13 @@ def shared(owned):
             {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.frost_chart" % M}, "target": "item_name"},
             {"function": "minecraft:set_lore", "mode": "replace_all", "lore": [
                 {"translate": "%s.ruins.frost_chart.lore" % M}]}]}]}]})
+    write(owned, loot / "drowned_chart.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:map", "functions": [
+            {"function": "minecraft:exploration_map", "destination": "minecraft:on_trial_chambers_maps",
+             "decoration": "minecraft:blue_marker", "zoom": 2, "skip_existing_chunks": True, "search_radius": 80},
+            {"function": "minecraft:set_name", "name": {"translate": "%s.ruins.drowned_chart" % M}, "target": "item_name"},
+            {"function": "minecraft:set_lore", "mode": "replace_all", "lore": [
+                {"translate": "%s.ruins.drowned_chart.lore" % M}]}]}]}]})
     write(owned, loot / "chamber_attachments.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
         loot_entry(_SIGHT, 1, 1, 1), loot_entry(_MUZZLE, 1, 1, 1)]}]})
     for name, table, chance, gives in CHAMBER_FINDS:
@@ -387,6 +394,8 @@ def shared(owned):
                 "%s.ruins.chamber_chart" % M: "Chamber Chart",
                 "%s.ruins.frost_chart" % M: "Chart to the Frozen Vaults",
                 "%s.ruins.frost_chart.lore" % M: "Some chambers out there have iced over.",
+                "%s.ruins.drowned_chart" % M: "Chart to the Drowned Vaults",
+                "%s.ruins.drowned_chart.lore" % M: "Some chambers out there have flooded.",
                 **g.info("war_chest_key", "Opens a War Chest, the vault at the heart of a ruin. Beaten trial spawners in ruins "
                          "throw one out sometimes, always when ominous. Field Maps in ruin chests, pillager outposts and "
                          "cartographer houses lead to the ruins.")})

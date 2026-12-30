@@ -204,6 +204,11 @@ ITEMS = [
     ("tide_key", "minecraft:item/trial_key@#4fc4b4", ("shaped", ["FF", "FF"], {"F": "tide_key_shard"}, 1),
      {"tip": "Wakes _the Drowned Harbourmaster_ at the lever of their hall.", "stack": 16}),
     ("harbourmaster_core", ("gear", (64, 170, 160), (232, 200, 110)), [], {"tip": "Taken from _the Drowned Harbourmaster_. It still ticks.", "fireproof": True}),
+    ("abyssal_key", "minecraft:item/ominous_trial_key@#3fd8c0",
+     ("shaped", [" S ", "SCS", " S "], {"S": "tide_key_shard", "C": "harbourmaster_core"}, 1),
+     {"tip": "Wakes _the Clockwork Leviathan_ in the Abyssal Lock.", "stack": 16}),
+    ("leviathan_heart", ("gear", (40, 110, 116), (150, 250, 220)), [],
+     {"tip": "Torn from _the Clockwork Leviathan_. The Harpoon Launcher is built around it.", "fireproof": True}),
     # Bad Omen chat 1
     ("gloom_pulp", ("lump", (108, 72, 124)), ("create:milling", ["gloomroot"], 2, {"also": ["25% gloom_pulp"]}),
      {"tip": "Milled _Gloomroot_. Mixed into _Omen Extract_."}),
