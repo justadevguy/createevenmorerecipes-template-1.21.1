@@ -2960,8 +2960,8 @@ def dread_rift(b):
         for z in range(6, D - 6):
             b.put(x, ledge, z, _DREAD + ("rift_crust" if 7 <= z <= D - 8 and z % 3 else "dread_bricks"))
     for x in (10, 18, 28):
-        b.trigger(x, ledge + 1, 4, _DREAD + "rift_vent")
-        b.trigger(x + 3, ledge + 1, D - 5, _DREAD + "rift_vent")
+        b.trigger(x, ledge + 1, 4, "rift_vent")
+        b.trigger(x + 3, ledge + 1, D - 5, "rift_vent")
     for x in (16, 26):
         b.trap(x, ledge + 1, 3, "ruin_flame_vent", "south")
         b.trap(x, ledge + 1, D - 4, "ruin_dart_slot", "north")

@@ -29,8 +29,8 @@ HEADS = {
     "hammer": [(x, y) for x in range(16) for y in range(16) if -3 <= x - y - 6 <= 3 and 11 <= x + y <= 17 and x >= 6],
     "sword": [(x, y) for x in range(16) for y in range(16) if 0 <= x + y - 14 <= 2 and x >= 6 and y <= 9],
     "cleaver": [(x, y) for x in range(16) for y in range(16) if -3 <= x + y - 14 <= 2 and x - y >= -2 and x >= 6 and y <= 8],
-    "scythe": [(x, 2) for x in range(5, 12)] + [(x, 3) for x in range(3, 13)] + [(x, 4) for x in (3, 4, 11, 12, 13)]
-    + [(2, 4), (2, 5), (13, 5), (13, 6)],
+    "scythe": [(x, 2) for x in range(5, 13)] + [(x, 3) for x in range(3, 13)] + [(x, 4) for x in (2, 3, 4, 5, 6, 11, 12)]
+    + [(2, 5), (3, 5), (1, 5), (1, 6), (1, 7)],
     "dagger": [(x, y) for x in range(16) for y in range(16) if 0 <= x + y - 14 <= 2 and 6 <= x <= 11],
     "pickaxe": [(x, 2) for x in range(6, 10)] + [(x, 3) for x in range(4, 13)] + [(x, 4) for x in range(10, 13)]
     + [(x, y) for x in (12, 13) for y in range(5, 10)] + [(11, 5), (12, 10)],

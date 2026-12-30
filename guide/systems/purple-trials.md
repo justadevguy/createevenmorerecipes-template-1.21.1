@@ -64,6 +64,21 @@ two modifiers, boss bar within 40 blocks, drops a Dread Key.
   Link source. It looks for a Gauntlet within 16 blocks only when asked.
 - Art, recipe, milestone loot and text: `tools/dread/gen_spire.py`. No Ponder scene for the Monitor or Gauntlet.
 
+## Dread Rift, echoes, relics and allies (Dread Trials II chat 3)
+
+- **Rift** (`structures_table.py`, `dread_rift`, 45x24x21, y -50..-20, spacing 56): two ledges over a lava cleft, two cracked
+  bridges (`rift_crust`, gives way underfoot), `rift_vent` (wither cloud), ruin flame vents and dart slots, Dread spawners,
+  chests (`rift`), a Dread vault and a `dread_seal` for the **Ascended Guardian** (takes a Dread Key). Found with a **Rift
+  Chart** (`DreadChartItem`, in Spire and shrine chests).
+- **Echoes** (`triggers_table.py`): `warlord_echo`, `rimewarden_echo`, `arch_echo`, crafted from the old boss's trophy, a
+  Dread Key and a Dreadite Shard; used once, each calls its Dread version (`enemies_table.py`). Their loot holds no
+  Dreadite, so an echo cannot pay for itself.
+- **Rift Heart** (loot only: Rift chests, the Ascended Guardian, Dread bosses) crafts the relics (`rift_step_relic`,
+  `warding_relic`, `soul_relic`, `dread_blade`: `gear_table.py`), the Dread Sentry and Soul Wisp (`owned_table.py`) and the
+  Dreadite Wings.
+- **Weapons**: Dread Scythe (new `"scythe"` piece of `weapons_table.py`) and Dread Shield.
+- Not done: no Ponder scene (none of these are machines); no spawn egg is needed beyond the generated ones.
+
 ## Dread Sanctum
 
 A single-template jigsaw structure (29x11x48, the hall and the Gauntlet wing; buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from
