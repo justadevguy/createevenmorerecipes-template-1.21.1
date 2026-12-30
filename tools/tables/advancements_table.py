@@ -230,6 +230,12 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:pneumatic_pickaxe"]}),
     ("war_ruins/tunnel_sentry", "tunnel_sentry", "war_ruins/tunnel_salvage", "Hold the Line Below", "Build a Tunnel Sentry",
      {"get": ["createevenmorerecipes:tunnel_sentry"], "frame": "goal"}),
+    # War Ruins IV chat 2
+    ("war_ruins/foreman", "legion_foreman_spawn_egg", "war_ruins/tunnel_salvage", "Shift's Over", "Bring down the Legion Foreman",
+     {"kill": "createevenmorerecipes:legion_foreman", "frame": "goal", "xp": 100}),
+    ("war_ruins/diggers", "drill_crawler_spawn_egg", "war_ruins/tunnel_salvage", "Pest Control", "Kill one of every Legion digger and sapper",
+     {"kill": ["createevenmorerecipes:" + n for n in ("legion_tunneler", "legion_gas_trooper", "legion_powder_sapper", "legion_lurker", "drill_crawler")],
+      "frame": "goal"}),
     # Dread Trials II chat 1
     ('dread/omen3', 'bottle_of_dread_3', 'dread/key', 'Third Omen', 'Brew a Bottle of Dread III', {'frame': 'goal'}),
     ('dread/sigil', 'sigil_embers', 'dread/key', 'Marked Steel', 'Find a sigil', {'get': ['createevenmorerecipes:sigil_%s' % n for n in ('embers', 'frost', 'leech', 'storm', 'bulwark', 'vigor', 'swiftness', 'delving')]}),
@@ -242,6 +248,12 @@ ADVANCEMENTS = [
      {"frame": "challenge", "xp": 100}),
     ("village_siege/sweep", "minecraft:bell", "village_siege/root", "Broken Warband", "Kill every kind of the warband",
      {"kill": ["createevenmorerecipes:warband_skirmisher", "createevenmorerecipes:warband_shield_bearer", "createevenmorerecipes:warband_brute", "createevenmorerecipes:war_drummer", "createevenmorerecipes:warband_houndmaster", "createevenmorerecipes:warband_hound"], "frame": "goal"}),
+    # Dread Trials II chat 2
+    ('dread/spire_chart', 'spire_chart', 'dread/dread_shrine', 'Higher Ground', 'Get a Spire Chart from a shrine'),
+    ('dread/warden', 'minecraft:chain', 'dread/dread_spire', 'Unchained', 'Beat the Chain Warden', {'kill': 'createevenmorerecipes:chain_warden'}),
+    ('dread/sovereign', 'champion_sigil', 'dread/warden', 'Long Live Nobody', 'Beat the Dread Sovereign', {'kill': 'createevenmorerecipes:dread_sovereign', 'frame': 'challenge', 'xp': 300}),
+    ('dread/gauntlet', 'dread_gauntlet', 'dread/chart', 'Endless', 'Set foot in a Dread Sanctum, where the Gauntlet waits', {'enter': 'createevenmorerecipes:dread_sanctum'}),
+    ('dread/monitor', 'dread_monitor', 'dread/gauntlet', 'Keeping Score', 'Make a Dread Monitor'),
     # Village Siege chat 2
     ("village_siege/captain", "warband_horn", "village_siege/root", "Cut Off the Head", "Defeat a Warband Camp Captain",
      {"kill": "createevenmorerecipes:warband_captain", "frame": "goal"}),

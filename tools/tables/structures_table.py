@@ -153,6 +153,17 @@ LOADOUTS = {
                     "ominous": [("husk", 2), ("blaze", 3), ("copper_sentry", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
     "trial_atrium": {"normal": [("copper_sentry", 2), ("breeze", 1), ("skeleton", 3), ("zombie", 2)],
                      "ominous": [("copper_sentry", 3), ("breeze", 1), ("gale_shade", 2), ("stray", 2)], "total": 8, "at_once": 3, "reward": "trial"},
+    # War Ruins IV chat 2: underground, the Legion's diggers
+    "tunnel_run": {"normal": [("legion_tunneler", 3), ("legion_gas_trooper", 2), ("legion_powder_sapper", 2), ("pillager", 2)],
+                   "ominous": [("legion_tunneler", 3), ("legion_gas_trooper", 3), ("legion_powder_sapper", 2), ("bulwark", 1)],
+                   "total": 7, "at_once": 3},
+    "tunnel_face": {"normal": [("drill_crawler", 2), ("legion_lurker", 2), ("legion_tunneler", 2)],
+                    "ominous": [("drill_crawler", 3), ("legion_lurker", 3), ("legion_tunneler", 2)], "total": 6, "at_once": 2},
+    "mine_shafts": {"normal": [("legion_lurker", 3), ("drill_crawler", 2), ("legion_powder_sapper", 2), ("legion_gas_trooper", 1)],
+                    "ominous": [("legion_lurker", 3), ("drill_crawler", 3), ("legion_gas_trooper", 2), ("legion_powder_sapper", 2)],
+                    "total": 7, "at_once": 3},
+    "mine_foreman": {"normal": [("legion_foreman", 1)], "ominous": [("legion_foreman", 1)], "total": 1, "at_once": 1,
+                     "ominous_total": 1, "ominous_at_once": 1, "per_player": 0},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
@@ -232,6 +243,10 @@ CHESTS = {
     "battle": (6, [("cooked_porkchop", 2, 5, 5), ("arrow", 8, 24, 7), ("gunpowder", 2, 6, 5), ("emerald", 2, 6, 4),
                    ("golden_carrot", 2, 4, 3), (_FRAG, 1, 3, 4), (_FLASH, 1, 2, 3), (_DRESS, 1, 3, 4), (_RALLY, 1, 1, 2),
                    (PLATE, 1, 2, 2), (MAP, 1, 1, 2)]),
+    # War Ruins IV underground
+    "tunnel": (6, [("cooked_beef", 2, 5, 5), ("torch", 4, 12, 6), ("coal", 3, 9, 5), ("gunpowder", 2, 6, 5), ("emerald", 2, 5, 4),
+                   ("arrow", 8, 20, 4), ("createevenmorerecipes:cave_flare", 1, 3, 4), ("createevenmorerecipes:gas_canister", 1, 2, 2),
+                   ("createevenmorerecipes:breaching_charge", 1, 2, 2), (_DRESS, 1, 3, 3), (PLATE, 1, 1, 2), (MAP, 1, 1, 2)]),
     "dump": (3, [("gunpowder", 2, 5, 5), ("emerald", 1, 3, 3), ("tacz:ammo@556x45", 6, 12, 2), (_FRAG, 1, 2, 2)]),
 }
 # Each battlefield's war chest always gives its piece of intel; the five make the War Dossier.
@@ -268,6 +283,7 @@ VAULTS = {
                                      ("tacz:attachment@createevenmorerecipes:warlord_reflex_sight", 1, 1, 1)], PLATE),
     **{name: (6, _BATTLE_VAULT, TROPHY % trophy) for name, trophy in (
         ("graveyard", "graveyard"), ("factory", "factory"), ("airfield", "airfield"))},
+    "tunnels": (6, _BATTLE_VAULT),
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
                            ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5), (_SIGHT, 1, 1, 2),
                            (_MUZZLE, 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 1)]),
@@ -1043,6 +1059,118 @@ def airfield(b):
     b.spawner(33, 1, cz + 6, "airfield_apron")
 
 
+_TUNNEL_ROCK = "stone|stone|andesite|cobblestone|tuff"
+_TUNNEL_FLOOR = "gravel|cobblestone|packed_mud|coarse_dirt"
+
+
+def _drift(b, x1, z1, x2, z2):
+    """A timbered tunnel, 3 wide and 3 high, standing at y 2 like the rooms; (x1, z1)-(x2, z2) is its middle line."""
+    along = "x" if z1 == z2 else "z"
+    for i in range((x2 - x1 if along == "x" else z2 - z1) + 1):
+        for j in range(-2, 3):
+            x, z = (x1 + i, z1 + j) if along == "x" else (x1 + j, z1 + i)
+            b.put(x, 0, z, _TUNNEL_ROCK)  # gravel may not lie on nothing
+            b.put(x, 1, z, _TUNNEL_FLOOR)
+            if abs(j) == 2:
+                b.fill((x, 2, z), (x, 4, z), _TUNNEL_ROCK)
+            else:
+                b.fill((x, 2, z), (x, 4, z), "air")
+            b.put(x, 5, z, _TUNNEL_ROCK)
+        if i % 4 == 2:  # a timber set
+            for j in (-1, 1):
+                x, z = (x1 + i, z1 + j) if along == "x" else (x1 + j, z1 + i)
+                b.fill((x, 2, z), (x, 4, z), "createevenmorerecipes:shoring_beam[axis=y]")
+            x, z = (x1 + i, z1) if along == "x" else (x1, z1 + i)
+            b.put(x, 4, z, "createevenmorerecipes:shoring_beam[axis=%s]" % ("z" if along == "x" else "x"))
+
+
+def sapper_tunnels(b):
+    wall = {"floor": _TUNNEL_FLOOR, "wall": _TUNNEL_ROCK, "trim": "createevenmorerecipes:bunker_shoring", "roof": _TUNNEL_ROCK,
+            "pillar": "createevenmorerecipes:shoring_beam[axis=y]", "light": "lantern[hanging=true]"}
+    entry = b.room(0, 14, 11, 11, h=7, theme=wall, doors="e")
+    hub = b.room(15, 15, 9, 9, h=7, theme=wall, doors="nsew")
+    powder = b.room(14, 0, 11, 11, h=7, theme=wall, doors="s")
+    barracks = b.room(14, 28, 11, 11, h=7, theme=wall, doors="n")
+    face = b.room(28, 13, 11, 13, h=7, theme=wall, doors="w")
+    for r in (entry, hub, powder, barracks, face):
+        b.fill((r.x1, 0, r.z1), (r.x2, 0, r.z2), _TUNNEL_ROCK)
+    for x1, z1, x2, z2 in ((10, 19, 15, 19), (23, 19, 28, 19), (19, 10, 19, 15), (19, 23, 19, 28)):
+        _drift(b, x1, z1, x2, z2)
+    for r in (entry, hub, powder, barracks, face):
+        r.lights()
+    entry.barrel("ammo_cache", "nw").chest("tunnel", "sw")
+    entry.spawner("tunnel_run", -1)
+    hub.spawner("tunnel_run")
+    powder.chest("tunnel", "nw").barrel("ammo_cache", "ne")
+    powder.spawner("tunnel_face", 0, 1)
+    for x, z in ((17, 3), (18, 3), (20, 3), (17, 4)):
+        b.dump(x, 2, z)
+    barracks.furnish("barracks").chest("tunnel", "se")
+    barracks.spawner("tunnel_run", 0, -1)
+    face.vault("tunnels", "e").chest("tunnel", "ne").barrel("tunnel", "se")
+    face.spawner("tunnel_face", -2, -3).spawner("tunnel_face", -2, 3)
+    b.fill((37, 2, 15), (37, 4, 16), "gravel|cobblestone|iron_ore|stone")  # the working face
+    for x, z in ((13, 19), (25, 19), (19, 12), (19, 26)):
+        b.put(x, 1, z, "gravel")
+        b.trigger(x, 2, z - 1 if x == 19 else z, "legion_mine")
+    b.trap(21, 1, 19, "ruin_gas_vent")
+    b.trap(19, 1, 33, "ruin_gas_vent")
+    b.trigger(26, 2, 18, "cracked_prop")
+    b.trigger(20, 2, 25, "cracked_prop")
+    b.bell(22, 2, 30, ["pillager", "legion_tunneler", "legion_powder_sapper"])
+
+
+def collapsed_mine(b):
+    W, H, D = b.size
+    b.fill((0, 0, 0), (W - 1, H - 1, D - 1), _TUNNEL_ROCK)
+    b.fill((0, 1, 0), (W - 1, 1, D - 1), _TUNNEL_FLOOR)
+    b.fill((0, 0, 0), (W - 1, 0, D - 1), _TUNNEL_ROCK)
+    # the worked-out cavern, its roof ragged
+    for x in range(2, W - 14):
+        for z in range(3, D - 3):
+            top = 7 + int(b.chance(x // 3, 0, z // 3) * 4)
+            if min(x - 2, W - 15 - x, z - 3, D - 4 - z) == 0:
+                top -= 2
+            b.fill((x, 2, z), (x, top, z), "air")
+    for x in range(4, W - 14):  # the haulage line, broken here and there
+        if b.chance(x, 2, 16) > 0.18:
+            b.put(x, 2, D // 2, "rail[shape=east_west]")
+    for x in range(5, W - 15, 6):  # timber sets, one in three fallen
+        for z in (D // 2 - 3, D // 2 + 3):
+            b.fill((x, 2, z), (x, 5 if b.chance(x, 1, z) > 0.3 else 3, z), "createevenmorerecipes:shoring_beam[axis=y]")
+        if b.chance(x, 3, 0) > 0.3:
+            b.fill((x, 6, D // 2 - 3), (x, 6, D // 2 + 3), "createevenmorerecipes:shoring_beam[axis=z]")
+            b.put(x, 5, D // 2, "lantern[hanging=true]")
+    for x, z in ((8, 6), (15, 25), (22, 7), (11, 23), (19, 11), (6, 20)):  # rock falls
+        for dx in range(-2, 3):
+            for dz in range(-2, 3):
+                height = 3 - max(abs(dx), abs(dz)) - int(b.chance(x + dx, 4, z + dz) * 2)
+                if height > 0:
+                    b.fill((x + dx, 2, z + dz), (x + dx, 1 + height, z + dz), "cobblestone|cobblestone|stone|gravel|tuff")
+    # the north gallery, a ladder up to it
+    b.fill((6, 5, 3), (20, 5, 6), "spruce_planks|spruce_planks|createevenmorerecipes:bunker_shoring")
+    b.fill((6, 6, 3), (20, 8, 6), "air")
+    b.ladder(13, 7, 2, 5, "south")
+    b.column(13, 6, 2, 4, "createevenmorerecipes:shoring_beam[axis=y]")
+    b.chest(7, 6, 3, "south", "tunnel")
+    b.barrel(20, 6, 3, "ammo_cache")
+    b.chest(3, 2, D - 4, "north", "tunnel")
+    for x, z in ((9, D // 2 + 2), (17, D // 2 - 2), (24, D // 2 + 1)):
+        b.trigger(x, 2, z, "cracked_prop")
+    b.trigger(21, 2, D // 2, "legion_mine")
+    b.spawner(12, 2, 11, "mine_shafts")
+    b.spawner(18, 2, 22, "mine_shafts")
+    b.spawner(13, 6, 4, "mine_shafts")
+    # the Foreman's office at the far end of the line
+    hall = b.room(W - 15, 6, 15, 21, h=9, theme={"floor": _TUNNEL_FLOOR, "wall": _TUNNEL_ROCK,
+                  "trim": "createevenmorerecipes:bunker_shoring", "roof": _TUNNEL_ROCK,
+                  "pillar": "createevenmorerecipes:shoring_beam[axis=y]", "light": "lantern[hanging=true]"}, doors="w")
+    b.fill((hall.x1, 0, hall.z1), (hall.x2, 0, hall.z2), _TUNNEL_ROCK)
+    hall.pillars(3).lights()
+    hall.vault("tunnels", "e").chest("tunnel", "ne").barrel("ammo_cache", "se")
+    hall.spawner("mine_foreman", 2)
+
+
 _SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
             "minecraft:snowy_plains", "minecraft:meadow", "minecraft:sunflower_plains"]
 
@@ -1093,6 +1221,13 @@ STRUCTURES = [
      "where": "surface", "depth": 1, "size": (47, 14, 31), "spacing": 60, "separation": 26, "salt": 180745523,
      "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:snowy_plains", "minecraft:meadow",
                 "minecraft:desert", "#minecraft:is_savanna"], "build": airfield, "group": "works"},
+    # War Ruins IV: under the old battlefields
+    {"id": "sapper_tunnels", "name": "Sapper Tunnels", "about": "Find the Legion's tunnels under the battlefields", "icon": "iron_pickaxe",
+     "where": "underground", "heights": (-24, 12), "size": (39, 7, 39), "spacing": 44, "separation": 18, "salt": 273905514,
+     "biomes": ["#minecraft:is_overworld"], "build": sapper_tunnels, "group": "tunnels"},
+    {"id": "collapsed_mine", "name": "Collapsed Mine", "about": "Find the mine the Foreman still works", "icon": "rail",
+     "where": "underground", "heights": (-40, -4), "size": (43, 13, 33), "spacing": 52, "separation": 22, "salt": 861540327,
+     "biomes": ["#minecraft:is_overworld"], "build": collapsed_mine, "group": "tunnels"},
 ]
 
 # ---- rooms of the vanilla trial chambers -------------------------------------------------------------------------------
@@ -2683,3 +2818,118 @@ TRIAL_ROOMS.extend([
     {"id": "valve_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _DROWNED_POOL + "puzzle", "build": valve_puzzle},
     {"id": "harbourmaster_hall", "size": (21, 12, 21), "weight": 60, "build": harbourmaster_hall},
 ])
+
+
+# ---- Dread Trials II chat 2: the Dread Spire and the shrines that lead to it ------------------------------------------
+_DREAD = "createevenmorerecipes:"
+_SPIRE_THEME = {"floor": _DREAD + "dreadstone", "wall": _DREAD + "dread_bricks", "trim": _DREAD + "chiseled_dreadstone",
+                "roof": _DREAD + "dread_bricks", "pillar": _DREAD + "dread_pillar[axis=y]", "light": _DREAD + "dread_lantern"}
+_GRATE = _DREAD + "dread_grate[east=true,north=true,south=true,waterlogged=false,west=true]"
+_SIGILS = [(_DREAD + "sigil_" + n, 1, 1, 1) for n in ("embers", "frost", "leech", "storm", "bulwark", "vigor", "swiftness", "delving")]
+
+LOADOUTS.update({
+    "shrine_guard": {"normal": [("skeleton", 2), ("zombie", 3)], "ominous": [("skeleton", 2), ("husk", 3)], "total": 4, "at_once": 2},
+    "spire_gate": {"reward": "dread", "normal": [("zombie", 3), ("skeleton", 2), ("husk", 2), ("dread_stalker", 1)],
+                   "ominous": [("zombie", 3), ("skeleton", 2), ("dread_stalker", 1)], "total": 9, "at_once": 3},
+    "spire_traps": {"reward": "dread", "normal": [("stray", 2), ("bogged", 2), ("dread_arbalist", 2)],
+                    "ominous": [("stray", 2), ("dread_arbalist", 2)], "total": 8, "at_once": 2},
+    "spire_high": {"reward": "dread", "normal": [("dread_brute", 2), ("dread_stalker", 2), ("dread_arbalist", 2), ("wither_skeleton", 1)],
+                   "ominous": [("dread_brute", 2), ("dread_stalker", 2), ("breeze", 1)], "total": 10, "at_once": 3},
+})
+CHESTS.update({
+    "spire": (6, [("minecraft:emerald", 4, 10, 6), ("minecraft:experience_bottle", 4, 8, 4), ("minecraft:golden_carrot", 3, 6, 4),
+                  ("minecraft:diamond", 1, 2, 2), ("book+enchant", 1, 1, 3), (_DREAD + "dreadite_shard", 1, 2, 1),
+                  (_DREAD + "dread_ward", 1, 2, 2)]),
+    "spire_shrine": (3, [("minecraft:emerald", 2, 6, 5), ("minecraft:experience_bottle", 2, 5, 3), ("minecraft:candle", 2, 4, 3),
+                         ("minecraft:golden_apple", 1, 1, 1)], _DREAD + "spire_chart"),
+})
+ARENAS["chain_warden"] = {"block": "dread_seal", "waves": [[("chain_warden", 1)]], "per_player": True,
+                          "reward": (4, [("minecraft:diamond", 2, 4, 4), ("minecraft:experience_bottle", 6, 12, 3),
+                                         (_DREAD + "dreadite_shard", 2, 4, 3), ("book+enchant", 1, 1, 3)] + _SIGILS)}
+ARENAS["dread_sovereign"] = {"block": "dread_seal", "waves": [[("dread_sovereign", 1)]], "per_player": True,
+                             "key": _DREAD + "dread_key",
+                             "reward": (7, [("minecraft:diamond", 3, 6, 4), ("minecraft:echo_shard", 1, 2, 2),
+                                            (_DREAD + "dreadite_shard", 3, 6, 4), ("minecraft:enchanted_golden_apple", 1, 1, 1),
+                                            ("book+enchant", 1, 2, 4)] + _SIGILS)}
+
+
+def spire(b):
+    """Six floors, each 7 high: the gate, traps, the rune puzzle, the Chain Warden, the high hall and the Sovereign."""
+    W = b.size[0]
+    cx = cz = W // 2
+    floors = []
+    for i in range(6):
+        r = b.room(2, 2, W - 4, W - 4, h=12 if i == 5 else 7, theme=_SPIRE_THEME, y=i * 7, doors="s" if i == 0 else "")
+        r.pillars(inset=5).lights()
+        floors.append(r)
+    # a ladder through every ceiling, on the west wall, then the east, and so on
+    for i, r in enumerate(floors[:5]):
+        x, facing = (r.x1 + 1, "east") if i % 2 == 0 else (r.x2 - 1, "west")
+        b.ladder(x, cz, r.feet, r.feet + 6, facing)
+    gate, traps, puzzle, warden, high, top = floors
+
+    gate.spawner("spire_gate", -5, -3).spawner("spire_gate", 5, -3).chest("spire", "nw")
+
+    y = traps.y
+    for dx in (-6, -3, 0, 3, 6):
+        b.trap(cx + dx, y + 1, cz, "ruin_spike_plate")
+        b.trap(cx + dx // 2, y + 1, cz + 4, "ruin_spike_plate")
+    for z in (cz - 6, cz + 6):
+        b.trap(traps.x1, traps.feet, z, "ruin_flame_vent", "east")
+        b.trap(traps.x2, traps.feet, z, "ruin_dart_slot", "west")
+    traps.spawner("spire_traps", 0, -5).chest("spire", "sw")
+
+    # the runes: the lanterns beside each count its place; grates shut the ladder until all four are awake
+    y = puzzle.feet
+    for order, dx, dz in ((3, -5, -5), (1, 5, -5), (4, 5, 5), (2, -5, 5)):
+        b.trigger(cx + dx, y, cz + dz, "dread_rune", order=order)
+        for n in range(order):
+            b.put(cx + dx - 1 + n if dx < 0 else cx + dx + 1 - n, y, cz + dz + (-1 if dz < 0 else 1), _DREAD + "dread_lantern")
+    ladder_x = puzzle.x1 + 1
+    for x, z in ((ladder_x + 1, cz), (ladder_x, cz - 1), (ladder_x, cz + 1), (ladder_x + 1, cz - 1), (ladder_x + 1, cz + 1)):
+        b.column(x, z, y, y + 3, _GRATE)
+    puzzle.chest("spire", "ne")
+
+    b.drum(cx, warden.feet, cz, "chain_warden")
+    for dx in (-6, 6):
+        for dz in (-6, 6):
+            b.column(cx + dx, cz + dz, warden.feet + 2, warden.feet + 3, "chain[axis=y]")
+
+    high.spawner("spire_high", -5, 0).spawner("spire_high", 5, 0).chest("spire", "sw")
+    b.put(cx, high.feet, high.z1 + 1, _DREAD + "dread_vault[facing=south,ominous=true,vault_state=inactive]")
+
+    b.drum(cx, top.feet, cz, "dread_sovereign")
+    b.chest(top.x1 + 1, top.feet, top.z1 + 1, "south", "spire")
+    # a crown round the roof
+    edge = top.y + top.h - 1
+    for x in range(2, W - 2, 3):
+        for z in (2, W - 3):
+            b.column(x, z, edge, edge + 1, _DREAD + "dread_bricks")
+            b.column(z, x, edge, edge + 1, _DREAD + "dread_bricks")
+
+
+def spire_shrine(b):
+    W = b.size[0]
+    c = W // 2
+    b.fill((0, 0, 0), (W - 1, 0, W - 1), _DREAD + "dreadstone")
+    b.fill((0, 1, 0), (W - 1, b.size[1] - 1, W - 1), "air")
+    for x, z in ((1, 1), (1, W - 2), (W - 2, 1), (W - 2, W - 2)):
+        b.column(x, z, 1, 4, _DREAD + "dread_pillar[axis=y]")
+        b.put(x, 5, z, _DREAD + "dread_lantern")
+    b.fill((c - 1, 1, c - 1), (c + 1, 1, c + 1), _DREAD + "chiseled_dreadstone")
+    b.put(c, 2, c, "crying_obsidian")
+    b.put(c, 3, c, "amethyst_cluster[facing=up,waterlogged=false]")
+    b.chest(c, 1, c - 2, "north", "spire_shrine")
+    b.spawner(c, 1, c + 3, "shrine_guard")
+
+
+STRUCTURES += [
+    {"id": "dread_spire", "name": "Dread Spire", "about": "Find the Dread Spire", "icon": "amethyst_block",
+     "where": "surface", "depth": 1, "size": (27, 48, 27), "spacing": 72, "separation": 30, "salt": 731904186,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": spire, "tree": "dread",
+     "group": "dread", "own_map": True},
+    {"id": "dread_shrine", "name": "Dread Shrine", "about": "Find a shrine that points to the Spire", "icon": "crying_obsidian",
+     "where": "surface", "depth": 1, "size": (9, 7, 9), "spacing": 30, "separation": 12, "salt": 1184720563,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": spire_shrine, "tree": "dread",
+     "group": "dread", "own_map": True},
+]

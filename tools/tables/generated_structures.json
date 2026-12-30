@@ -112,7 +112,13 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/tunnel.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/spire.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/spire_shrine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/chain_warden.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/dread_sovereign.json"
   ],
   "tags": [],
   "lang": [
@@ -441,6 +447,38 @@
    "advancements.createevenmorerecipes.war_ruins.crashed_airfield.description"
   ]
  },
+ "sapper_tunnels": {
+  "hash": "716ff5dea168",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/sapper_tunnels/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/sapper_tunnels/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/sapper_tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/sapper_tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/sapper_tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/sapper_tunnels.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.sapper_tunnels.title",
+   "advancements.createevenmorerecipes.war_ruins.sapper_tunnels.description"
+  ]
+ },
+ "collapsed_mine": {
+  "hash": "1ac5633468b4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/collapsed_mine/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/collapsed_mine/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/collapsed_mine.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/collapsed_mine.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/collapsed_mine.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/collapsed_mine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.collapsed_mine.title",
+   "advancements.createevenmorerecipes.war_ruins.collapsed_mine.description"
+  ]
+ },
  "court_dig_camp": {
   "hash": "78c6fd2a5bc5",
   "files": [
@@ -535,6 +573,38 @@
   "lang": [
    "advancements.createevenmorerecipes.village_siege.siege_yard.title",
    "advancements.createevenmorerecipes.village_siege.siege_yard.description"
+  ]
+ },
+ "dread_spire": {
+  "hash": "77573afe2d96",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_spire/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_spire/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_spire.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_spire.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_spire.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_spire.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_spire.title",
+   "advancements.createevenmorerecipes.dread.dread_spire.description"
+  ]
+ },
+ "dread_shrine": {
+  "hash": "1e79977a4341",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/dread_shrine/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/dread_shrine/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/dread_shrine.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/dread_shrine.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/dread_shrine.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/dread_shrine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.dread_shrine.title",
+   "advancements.createevenmorerecipes.dread.dread_shrine.description"
   ]
  },
  "trial_frost_gate": {

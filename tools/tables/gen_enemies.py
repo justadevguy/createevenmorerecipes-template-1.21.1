@@ -34,14 +34,14 @@ ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illag
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
           "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s",
-          "warded": "snn", "burrow": "nni", "mines": "ni", "aegis": "nn", "bodyguard": "n", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
+          "warded": "snn", "burrow": "nni", "mines": "ni", "aegis": "nn", "bodyguard": "n", "tunnel": "i", "lurk": "i", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
 # the powers that run every tick, so that "below" and "phases" can gate them
 TICKING = {"slam", "pull", "lob", "buff", "heal", "rally", "enrage", "summon", "blink", "leap", "web", "nova", "mortar", "beam",
-           "hook", "turret", "custom", "attack", "burrow", "mines"}
-SHAPES = {"circle", "ring", "cone", "line", "target", "rain"}
+           "hook", "turret", "custom", "attack", "burrow", "mines", "tunnel", "lurk"}
+SHAPES = {"circle", "ring", "cone", "line", "target", "rain", "behind"}
 ATTACK_KEYS = {"shape", "size", "inner", "width", "angle", "count", "spread", "warn", "every", "range", "min", "hold",
                "warn_sound", "sound", "particle", "hit"}
-KEYS = {"phases", "id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
+KEYS = {"phases", "machine", "id", "name", "about", "base", "health", "armor", "speed", "damage", "knockback", "scale", "xp", "holds", "boss",
         "egg", "paint", "loot", "does", "body"}
 BODY_KEYS = {"size", "fly", "shadow", "guarded", "cubes", "colors", "parts"}
 PART_KEYS = {"at", "size", "health", "cubes", "stops", "drops", "say"}
@@ -366,7 +366,7 @@ def write_enemy(owned, e):
         path = "minecraft:entity_type/" + tag
         g.tag(path, [uid])
         owned.tag(path, uid)
-    if e["base"] in ("walker", "turret", "drone"):
+    if e["base"] in ("walker", "turret", "drone") or e.get("machine"):
         path = "%s:entity_type/war_machines" % M
         g.tag(path, [uid])
         owned.tag(path, uid)
