@@ -1069,7 +1069,8 @@ def _drift(b, x1, z1, x2, z2):
     for i in range((x2 - x1 if along == "x" else z2 - z1) + 1):
         for j in range(-2, 3):
             x, z = (x1 + i, z1 + j) if along == "x" else (x1 + j, z1 + i)
-            b.fill((x, 0, z), (x, 1, z), _TUNNEL_FLOOR)
+            b.put(x, 0, z, _TUNNEL_ROCK)  # gravel may not lie on nothing
+            b.put(x, 1, z, _TUNNEL_FLOOR)
             if abs(j) == 2:
                 b.fill((x, 2, z), (x, 4, z), _TUNNEL_ROCK)
             else:
@@ -1091,6 +1092,8 @@ def sapper_tunnels(b):
     powder = b.room(14, 0, 11, 11, h=7, theme=wall, doors="s")
     barracks = b.room(14, 28, 11, 11, h=7, theme=wall, doors="n")
     face = b.room(28, 13, 11, 13, h=7, theme=wall, doors="w")
+    for r in (entry, hub, powder, barracks, face):
+        b.fill((r.x1, 0, r.z1), (r.x2, 0, r.z2), _TUNNEL_ROCK)
     for x1, z1, x2, z2 in ((10, 19, 15, 19), (23, 19, 28, 19), (19, 10, 19, 15), (19, 23, 19, 28)):
         _drift(b, x1, z1, x2, z2)
     for r in (entry, hub, powder, barracks, face):
@@ -1120,7 +1123,8 @@ def sapper_tunnels(b):
 def collapsed_mine(b):
     W, H, D = b.size
     b.fill((0, 0, 0), (W - 1, H - 1, D - 1), _TUNNEL_ROCK)
-    b.fill((0, 0, 0), (W - 1, 1, D - 1), _TUNNEL_FLOOR)
+    b.fill((0, 1, 0), (W - 1, 1, D - 1), _TUNNEL_FLOOR)
+    b.fill((0, 0, 0), (W - 1, 0, D - 1), _TUNNEL_ROCK)
     # the worked-out cavern, its roof ragged
     for x in range(2, W - 14):
         for z in range(3, D - 3):
@@ -1161,6 +1165,7 @@ def collapsed_mine(b):
     hall = b.room(W - 15, 6, 15, 21, h=9, theme={"floor": _TUNNEL_FLOOR, "wall": _TUNNEL_ROCK,
                   "trim": "createevenmorerecipes:bunker_shoring", "roof": _TUNNEL_ROCK,
                   "pillar": "createevenmorerecipes:shoring_beam[axis=y]", "light": "lantern[hanging=true]"}, doors="w")
+    b.fill((hall.x1, 0, hall.z1), (hall.x2, 0, hall.z2), _TUNNEL_ROCK)
     hall.pillars(3).lights()
     hall.vault("tunnels", "e").chest("tunnel", "ne").barrel("ammo_cache", "se")
     hall.spawner("mine_foreman", 2)
