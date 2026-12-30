@@ -2732,6 +2732,26 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hoarfrost_trophy.json"
     ]
   },
+  "sluice_champion_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_champion_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sluice_champion_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sluice_champion_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sluice_champion_trophy.json"
+    ]
+  },
+  "harbourmaster_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/harbourmaster_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/harbourmaster_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/harbourmaster_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/harbourmaster_trophy.json"
+    ]
+  },
   "rimewarden_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

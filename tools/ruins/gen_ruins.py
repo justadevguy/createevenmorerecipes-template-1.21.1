@@ -506,6 +506,12 @@ g.lang({
              "is spent; if everyone leaves, the fight is off and the key comes back."),
     **g.info("rimewarden_core", "Dropped by the Rimewarden. Craft it with four Rime Key Shards into a Deep Vault Key."),
     **g.info("hoarfrost_trophy", "Won at the lever of a Deep Vault, one for each fighter. It cannot be crafted."),
+    **g.info("tide_key_shard", "Found in the chests and vaults of the Drowned Vaults and won in the Flooding Gauntlet. Four make a Tide Key."),
+    **g.info("tide_key", "Hold it and pull the lever of the Harbourmaster's Hall, a rare drowned room inside new trial chambers. The "
+             "key is spent; if everyone leaves, the fight is off and the key comes back."),
+    **g.info("harbourmaster_core", "Dropped by the Drowned Harbourmaster. It will open the way deeper."),
+    **g.info("sluice_champion_trophy", "Won at the lever of a Flooding Gauntlet, one for each fighter. It cannot be crafted."),
+    **g.info("harbourmaster_trophy", "Won at the lever of the Harbourmaster's Hall, one for each fighter. It cannot be crafted."),
     **g.info("rimebound_trophy", "Won at the lever of a Frozen Gauntlet, one for each fighter. It cannot be crafted."),
     **g.info("rimewarden_trophy", "Won at the lever of the Rimewarden's Hall, one for each fighter. It cannot be crafted."),
 })

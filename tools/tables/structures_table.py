@@ -2401,23 +2401,43 @@ STRUCTURES += [
 
 _DROWNED_POOL = "createevenmorerecipes:drowned_vaults/"
 _DRY = "light[level=0]"  # a cell a Tide Flood Lever fills
+_TIDE = "createevenmorerecipes:tide_key_shard"
 _VENT = "createevenmorerecipes:capped_vent"
 _SLUICE = "createevenmorerecipes:sluice_seal[on=false,order=1,waterlogged=false]"
 
 LOADOUTS.update({
     "trial_sluice_gate": {"normal": [("drowned", 3), ("skeleton", 2), ("bogged", 2)],
-                          "ominous": [("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+                          "ominous": [("drowned", 3), ("bogged", 3), ("brine_husk", 2), ("mire_stalker", 1)], "total": 4, "at_once": 2, "reward": "trial"},
     "trial_flooded": {"normal": [("drowned", 1)], "ominous": [("drowned", 1)], "total": 4, "at_once": 2, "reward": "trial"},
-    "trial_tide": {"normal": [("drowned", 3), ("bogged", 2)], "ominous": [("drowned", 3), ("bogged", 3), ("copper_sentry", 1)],
+    "trial_tide": {"normal": [("drowned", 3), ("bogged", 2), ("kelp_weaver", 1)], "ominous": [("drowned", 3), ("bogged", 3), ("sluice_sentry", 2)],
                    "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_valves": {"normal": [("kelp_weaver", 2), ("brine_husk", 2), ("sluice_sentry", 1)],
+                     "ominous": [("kelp_weaver", 2), ("brine_husk", 2), ("sluice_sentry", 2), ("riptide_breeze", 1)],
+                     "total": 4, "at_once": 2, "reward": "trial"},
+})
+ARENAS.update({
+    "drowned_gauntlet": {
+        "block": "gauntlet_lever", "per_player": True, "tide": 3,
+        "waves": [[("brine_husk", 4)], [("kelp_weaver", 3), ("drowned", 2)], [("sluice_sentry", 2), ("brine_husk", 3)],
+                  [("riptide_breeze", 2), ("sluice_sentry", 2), ("drowned", 3)]],
+        "reward": (5, [("emerald", 3, 8, 6), ("experience_bottle", 3, 8, 5), ("golden_apple", 1, 1, 3), ("prismarine_shard", 3, 8, 2),
+                       ("book+enchant", 1, 1, 4), (_TIDE, 1, 2, 6)], "createevenmorerecipes:sluice_champion_trophy"),
+    },
+    "harbourmaster": {
+        "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:tide_key",
+        "waves": [[("drowned_harbourmaster", 1)]],
+        "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
+                       ("diamond", 1, 3, 3), ("enchanted_golden_apple", 1, 1, 1), ("heart_of_the_sea", 1, 1, 1), (_TONIC, 2, 3, 3)],
+                   "createevenmorerecipes:harbourmaster_trophy"),
+    },
 })
 CHESTS.update({
     "trial_drowned": (4, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("prismarine_shard", 2, 6, 3),
-                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2)]),
+                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_TIDE, 1, 2, 3)]),
 })
 VAULTS.update({
     "trial_drowned": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
-                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3)]),
+                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3), (_TIDE, 1, 2, 4)]),
     "trial_drowned_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
                                   ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("heart_of_the_sea", 1, 1, 1),
                                   ("trident", 1, 1, 1)]),
@@ -2450,7 +2470,7 @@ def flooded_galleries(b):
     y, deck = r.y, r.y + 5
     b.fill((1, y + 2, 1), (19, deck, 19), "prismarine_bricks|prismarine_bricks|dark_prismarine")
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, "s", _DROWNED_POOL + "gauntlet")
     for z in (7, 14):
         b.fill((1, deck + 1, z), (19, r.y + r.h - 2, z), "prismarine_bricks|dark_prismarine")
     # the tunnels, and the holes down into them
@@ -2483,7 +2503,7 @@ def tide_chamber(b):
     b.fill((1, y + 2, 16), (19, deck, 19), "prismarine_bricks")
     b.fill((1, y + 2, 5), (19, deck, 15), _DRY)
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, "s", _DROWNED_POOL + "puzzle")
     for yy in range(y + 2, deck + 1):  # out of the dry basin, on the near side only
         b.put(2, yy, 5, "ladder[facing=south]")
     b.fill((1, r.feet, 17), (19, r.y + r.h - 2, 17), "iron_bars[east=true,west=true]")
@@ -2579,7 +2599,70 @@ def grate_bridge(b):
     b.spawner(5, r.feet, 18, "trial_sluice_gate")
 
 
-POOL_FALLBACKS.update({_DROWNED_POOL + n: _DROWNED_POOL + "end" for n in ("galleries", "tide", "strongroom")})
+def flooding_gauntlet(b):
+    """A pit that fills wave by wave (the lever floods it); the doors stay on the deck above the water."""
+    r = b.room(0, 0, 21, 21, h=13, theme="drowned", deck=4)
+    y, deck = r.y, r.y + 5
+    b.fill((1, y + 2, 1), (19, deck, 4), "prismarine_bricks")
+    b.fill((1, y + 2, 16), (19, deck, 19), "prismarine_bricks")
+    b.fill((1, y + 2, 5), (19, y + 4, 15), _DRY)
+    b.entrance(r)
+    b.way_on(r)
+    for x, z in ((5, 8), (15, 8), (5, 12), (15, 12)):  # air pockets: piers that stand out of the water
+        b.fill((x - 1, y + 2, z), (x, y + 4, z), "waxed_oxidized_copper|dark_prismarine")
+    for x in (2, 18):
+        for yy in range(y + 2, deck + 1):
+            b.put(x, yy, 5, "ladder[facing=south]")
+            b.put(x, yy, 15, "ladder[facing=north]")
+    for x, z in ((10, 7), (10, 13), (4, 10), (16, 10)):
+        b.put(x, y + 1, z, "sea_lantern")
+    r.lights()
+    b.drum(10, y + 2, 10, "drowned_gauntlet")
+    b.chest(17, r.feet, 18, "north", "trial_drowned")
+
+
+def valve_puzzle(b):
+    """Four gauges, each with a gold mark at its own height: fill them from the lowest mark to the highest."""
+    r = b.room(0, 0, 17, 19, h=8, theme="drowned")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x, z, order in ((1, 4, 3), (15, 4, 1), (1, 9, 2), (15, 9, 4)):
+        inward = 1 if x < 8 else -1
+        for dy in range(order):
+            b.put(x, y + dy, z, _DRY)
+            for dx, dz in ((inward, 0), (0, 1), (0, -1)):
+                b.put(x + dx, y + dy, z + dz, "glass")
+        b.put(x, y - 1, z, "dark_prismarine")
+        b.put(x + inward, y + order - 1, z + 1, "gold_block")
+        b.trigger(x + 2 * inward, y, z, "tide_valve", order=order)
+    b.fill((1, y, 13), (15, r.y + r.h - 2, 13), _SLUICE)
+    r.lights()
+    b.spawner(8, y, 8, "trial_valves")
+    b.vault(2, y, 16, "east", "trial_drowned")
+    b.vault(14, y, 16, "west", "trial_drowned_ominous")
+    b.chest(2, y, 17, "north", "trial_drowned")
+
+
+def harbourmaster_hall(b):
+    r = b.room(0, 0, 21, 21, h=12, theme="drowned")
+    b.entrance(r)
+    y = r.feet
+    for x1, z1 in ((3, 5), (15, 5), (3, 14), (15, 14)):  # shallow pools in the sunken floor
+        b.fill((x1, r.y + 1, z1), (x1 + 2, r.y + 1, z1 + 2), "water")
+    for x in (3, 17):
+        for z in (3, 11, 17):
+            b.column(x, z, y, r.y + r.h - 2, "waxed_oxidized_copper|dark_prismarine")
+    # the harbour desk and the great wheel against the far wall
+    b.fill((7, y, 18), (13, y, 18), "dark_prismarine")
+    b.fill((8, y + 1, 19), (12, y + 5, 19), "waxed_oxidized_cut_copper")
+    b.fill((9, y + 2, 19), (11, y + 4, 19), "sea_lantern")
+    r.lights()
+    b.drum(10, y, 11, "harbourmaster")
+    b.chest(1, y, 1, "south", "trial_drowned")
+
+
+POOL_FALLBACKS.update({_DROWNED_POOL + n: _DROWNED_POOL + "end" for n in ("galleries", "tide", "strongroom", "gauntlet", "puzzle")})
 TRIAL_ROOMS.extend([
     {"id": "sluice_gate", "size": (21, 9, 21), "weight": 70, "build": sluice_gate},
     {"id": "flooded_galleries", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "galleries", "build": flooded_galleries},
@@ -2588,4 +2671,7 @@ TRIAL_ROOMS.extend([
     {"id": "drowned_alcove", "size": (7, 7, 5), "weight": 1, "pool": _DROWNED_POOL + "end", "build": drowned_alcove},
     {"id": "leaking_passage", "size": (11, 7, 17), "weight": 6, "build": leaking_passage},
     {"id": "grate_bridge", "size": (11, 11, 21), "weight": 6, "build": grate_bridge},
+    {"id": "flooding_gauntlet", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "gauntlet", "build": flooding_gauntlet},
+    {"id": "valve_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _DROWNED_POOL + "puzzle", "build": valve_puzzle},
+    {"id": "harbourmaster_hall", "size": (21, 12, 21), "weight": 60, "build": harbourmaster_hall},
 ])

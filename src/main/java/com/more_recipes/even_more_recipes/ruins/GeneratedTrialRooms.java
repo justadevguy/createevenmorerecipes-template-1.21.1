@@ -36,7 +36,8 @@ public final class GeneratedTrialRooms {
         new TrialRooms.Room("ossuary_passage", "minecraft:trial_chambers/hallway", 5),
         new TrialRooms.Room("sluice_gate", "minecraft:trial_chambers/hallway", 70),
         new TrialRooms.Room("leaking_passage", "minecraft:trial_chambers/hallway", 6),
-        new TrialRooms.Room("grate_bridge", "minecraft:trial_chambers/hallway", 6));
+        new TrialRooms.Room("grate_bridge", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("harbourmaster_hall", "minecraft:trial_chambers/hallway", 60));
 
     private GeneratedTrialRooms() {
     }

@@ -88,6 +88,21 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:tide_key_shard",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ]
     }
