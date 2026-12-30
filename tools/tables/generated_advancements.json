@@ -1342,7 +1342,7 @@
   ]
  },
  "war_ruins_foreman": {
-  "hash": "64411ad8a9cc",
+  "hash": "a61415c9dcf7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/foreman.json"
   ],
@@ -1353,7 +1353,7 @@
   ]
  },
  "war_ruins_diggers": {
-  "hash": "8e345a3e7ed4",
+  "hash": "0d2f832681fe",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/diggers.json"
   ],
@@ -1430,7 +1430,7 @@
   ]
  },
  "dread_spire_chart": {
-  "hash": "cd11e46a31dc",
+  "hash": "d43cd1ea378b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/spire_chart.json"
   ],
@@ -1441,7 +1441,7 @@
   ]
  },
  "dread_warden": {
-  "hash": "5ef26890d136",
+  "hash": "7f3847070362",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/warden.json"
   ],
@@ -1452,7 +1452,7 @@
   ]
  },
  "dread_sovereign": {
-  "hash": "c76d07292dcb",
+  "hash": "b932bf3b5910",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/sovereign.json"
   ],
@@ -1463,7 +1463,7 @@
   ]
  },
  "dread_gauntlet": {
-  "hash": "d854c30db013",
+  "hash": "e3fad33b8557",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/gauntlet.json"
   ],
@@ -1474,7 +1474,7 @@
   ]
  },
  "dread_monitor": {
-  "hash": "9259f0613442",
+  "hash": "b32ab89a368d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/monitor.json"
   ],
