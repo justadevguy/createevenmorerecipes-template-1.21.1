@@ -54,6 +54,7 @@ public final class MobCombos {
         ListTag spots = new ListTag();
         switch (attack.shape()) {
             case "target" -> add(spots, target.position());
+            case "behind" -> add(spots, target.position().subtract(Vec3.directionFromRotation(0, target.getYRot()).scale(2.5)));
             case "rain" -> {
                 add(spots, target.position());
                 for (int i = 1; i < attack.count(); i++) {
@@ -122,7 +123,10 @@ public final class MobCombos {
             if (!attack.sound().isEmpty())
                 level.playSound(null, spot.x, spot.y, spot.z, Acts.sound(attack.sound()), SoundSource.HOSTILE, 1.5F, 1.0F);
         }
-        Vec3 at = attack.shape().equals("target") || attack.shape().equals("rain") ? spots.get(0) : mob.position();
+        Vec3 at = switch (attack.shape()) {
+            case "target", "behind", "rain" -> spots.get(0);
+            default -> mob.position();
+        };
         Acts.run(new Acts.Ctx(level, at, BlockPos.containing(at), mob, hit), attack.hit());
     }
 

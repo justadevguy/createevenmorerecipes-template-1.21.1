@@ -153,6 +153,17 @@ LOADOUTS = {
                     "ominous": [("husk", 2), ("blaze", 3), ("copper_sentry", 2), ("sapper", 1)], "total": 6, "at_once": 2, "reward": "trial"},
     "trial_atrium": {"normal": [("copper_sentry", 2), ("breeze", 1), ("skeleton", 3), ("zombie", 2)],
                      "ominous": [("copper_sentry", 3), ("breeze", 1), ("gale_shade", 2), ("stray", 2)], "total": 8, "at_once": 3, "reward": "trial"},
+    # War Ruins IV chat 2: underground, the Legion's diggers
+    "tunnel_run": {"normal": [("legion_tunneler", 3), ("legion_gas_trooper", 2), ("legion_powder_sapper", 2), ("pillager", 2)],
+                   "ominous": [("legion_tunneler", 3), ("legion_gas_trooper", 3), ("legion_powder_sapper", 2), ("bulwark", 1)],
+                   "total": 7, "at_once": 3},
+    "tunnel_face": {"normal": [("drill_crawler", 2), ("legion_lurker", 2), ("legion_tunneler", 2)],
+                    "ominous": [("drill_crawler", 3), ("legion_lurker", 3), ("legion_tunneler", 2)], "total": 6, "at_once": 2},
+    "mine_shafts": {"normal": [("legion_lurker", 3), ("drill_crawler", 2), ("legion_powder_sapper", 2), ("legion_gas_trooper", 1)],
+                    "ominous": [("legion_lurker", 3), ("drill_crawler", 3), ("legion_gas_trooper", 2), ("legion_powder_sapper", 2)],
+                    "total": 7, "at_once": 3},
+    "mine_foreman": {"normal": [("legion_foreman", 1)], "ominous": [("legion_foreman", 1)], "total": 1, "at_once": 1,
+                     "ominous_total": 1, "ominous_at_once": 1, "per_player": 0},
 }
 
 MAP = "createevenmorerecipes:ruins/field_map"
@@ -232,6 +243,10 @@ CHESTS = {
     "battle": (6, [("cooked_porkchop", 2, 5, 5), ("arrow", 8, 24, 7), ("gunpowder", 2, 6, 5), ("emerald", 2, 6, 4),
                    ("golden_carrot", 2, 4, 3), (_FRAG, 1, 3, 4), (_FLASH, 1, 2, 3), (_DRESS, 1, 3, 4), (_RALLY, 1, 1, 2),
                    (PLATE, 1, 2, 2), (MAP, 1, 1, 2)]),
+    # War Ruins IV underground
+    "tunnel": (6, [("cooked_beef", 2, 5, 5), ("torch", 4, 12, 6), ("coal", 3, 9, 5), ("gunpowder", 2, 6, 5), ("emerald", 2, 5, 4),
+                   ("arrow", 8, 20, 4), ("createevenmorerecipes:cave_flare", 1, 3, 4), ("createevenmorerecipes:gas_canister", 1, 2, 2),
+                   ("createevenmorerecipes:breaching_charge", 1, 2, 2), (_DRESS, 1, 3, 3), (PLATE, 1, 1, 2), (MAP, 1, 1, 2)]),
     "dump": (3, [("gunpowder", 2, 5, 5), ("emerald", 1, 3, 3), ("tacz:ammo@556x45", 6, 12, 2), (_FRAG, 1, 2, 2)]),
 }
 # Each battlefield's war chest always gives its piece of intel; the five make the War Dossier.
@@ -268,6 +283,7 @@ VAULTS = {
                                      ("tacz:attachment@createevenmorerecipes:warlord_reflex_sight", 1, 1, 1)], PLATE),
     **{name: (6, _BATTLE_VAULT, TROPHY % trophy) for name, trophy in (
         ("graveyard", "graveyard"), ("factory", "factory"), ("airfield", "airfield"))},
+    "tunnels": (6, _BATTLE_VAULT),
     "trial_treasury": (3, [("emerald", 6, 14, 6), ("experience_bottle", 4, 8, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 2, 5),
                            ("diamond", 1, 2, 2), ("wind_charge", 6, 12, 3), (_PIECE, 1, 2, 5), (_SIGHT, 1, 1, 2),
                            (_MUZZLE, 1, 1, 2), ("tacz:attachment@createevenmorerecipes:sentinel_laser", 1, 1, 1)]),
@@ -1043,6 +1059,118 @@ def airfield(b):
     b.spawner(33, 1, cz + 6, "airfield_apron")
 
 
+_TUNNEL_ROCK = "stone|stone|andesite|cobblestone|tuff"
+_TUNNEL_FLOOR = "gravel|cobblestone|packed_mud|coarse_dirt"
+
+
+def _drift(b, x1, z1, x2, z2):
+    """A timbered tunnel, 3 wide and 3 high, standing at y 2 like the rooms; (x1, z1)-(x2, z2) is its middle line."""
+    along = "x" if z1 == z2 else "z"
+    for i in range((x2 - x1 if along == "x" else z2 - z1) + 1):
+        for j in range(-2, 3):
+            x, z = (x1 + i, z1 + j) if along == "x" else (x1 + j, z1 + i)
+            b.put(x, 0, z, _TUNNEL_ROCK)  # gravel may not lie on nothing
+            b.put(x, 1, z, _TUNNEL_FLOOR)
+            if abs(j) == 2:
+                b.fill((x, 2, z), (x, 4, z), _TUNNEL_ROCK)
+            else:
+                b.fill((x, 2, z), (x, 4, z), "air")
+            b.put(x, 5, z, _TUNNEL_ROCK)
+        if i % 4 == 2:  # a timber set
+            for j in (-1, 1):
+                x, z = (x1 + i, z1 + j) if along == "x" else (x1 + j, z1 + i)
+                b.fill((x, 2, z), (x, 4, z), "createevenmorerecipes:shoring_beam[axis=y]")
+            x, z = (x1 + i, z1) if along == "x" else (x1, z1 + i)
+            b.put(x, 4, z, "createevenmorerecipes:shoring_beam[axis=%s]" % ("z" if along == "x" else "x"))
+
+
+def sapper_tunnels(b):
+    wall = {"floor": _TUNNEL_FLOOR, "wall": _TUNNEL_ROCK, "trim": "createevenmorerecipes:bunker_shoring", "roof": _TUNNEL_ROCK,
+            "pillar": "createevenmorerecipes:shoring_beam[axis=y]", "light": "lantern[hanging=true]"}
+    entry = b.room(0, 14, 11, 11, h=7, theme=wall, doors="e")
+    hub = b.room(15, 15, 9, 9, h=7, theme=wall, doors="nsew")
+    powder = b.room(14, 0, 11, 11, h=7, theme=wall, doors="s")
+    barracks = b.room(14, 28, 11, 11, h=7, theme=wall, doors="n")
+    face = b.room(28, 13, 11, 13, h=7, theme=wall, doors="w")
+    for r in (entry, hub, powder, barracks, face):
+        b.fill((r.x1, 0, r.z1), (r.x2, 0, r.z2), _TUNNEL_ROCK)
+    for x1, z1, x2, z2 in ((10, 19, 15, 19), (23, 19, 28, 19), (19, 10, 19, 15), (19, 23, 19, 28)):
+        _drift(b, x1, z1, x2, z2)
+    for r in (entry, hub, powder, barracks, face):
+        r.lights()
+    entry.barrel("ammo_cache", "nw").chest("tunnel", "sw")
+    entry.spawner("tunnel_run", -1)
+    hub.spawner("tunnel_run")
+    powder.chest("tunnel", "nw").barrel("ammo_cache", "ne")
+    powder.spawner("tunnel_face", 0, 1)
+    for x, z in ((17, 3), (18, 3), (20, 3), (17, 4)):
+        b.dump(x, 2, z)
+    barracks.furnish("barracks").chest("tunnel", "se")
+    barracks.spawner("tunnel_run", 0, -1)
+    face.vault("tunnels", "e").chest("tunnel", "ne").barrel("tunnel", "se")
+    face.spawner("tunnel_face", -2, -3).spawner("tunnel_face", -2, 3)
+    b.fill((37, 2, 15), (37, 4, 16), "gravel|cobblestone|iron_ore|stone")  # the working face
+    for x, z in ((13, 19), (25, 19), (19, 12), (19, 26)):
+        b.put(x, 1, z, "gravel")
+        b.trigger(x, 2, z - 1 if x == 19 else z, "legion_mine")
+    b.trap(21, 1, 19, "ruin_gas_vent")
+    b.trap(19, 1, 33, "ruin_gas_vent")
+    b.trigger(26, 2, 18, "cracked_prop")
+    b.trigger(20, 2, 25, "cracked_prop")
+    b.bell(22, 2, 30, ["pillager", "legion_tunneler", "legion_powder_sapper"])
+
+
+def collapsed_mine(b):
+    W, H, D = b.size
+    b.fill((0, 0, 0), (W - 1, H - 1, D - 1), _TUNNEL_ROCK)
+    b.fill((0, 1, 0), (W - 1, 1, D - 1), _TUNNEL_FLOOR)
+    b.fill((0, 0, 0), (W - 1, 0, D - 1), _TUNNEL_ROCK)
+    # the worked-out cavern, its roof ragged
+    for x in range(2, W - 14):
+        for z in range(3, D - 3):
+            top = 7 + int(b.chance(x // 3, 0, z // 3) * 4)
+            if min(x - 2, W - 15 - x, z - 3, D - 4 - z) == 0:
+                top -= 2
+            b.fill((x, 2, z), (x, top, z), "air")
+    for x in range(4, W - 14):  # the haulage line, broken here and there
+        if b.chance(x, 2, 16) > 0.18:
+            b.put(x, 2, D // 2, "rail[shape=east_west]")
+    for x in range(5, W - 15, 6):  # timber sets, one in three fallen
+        for z in (D // 2 - 3, D // 2 + 3):
+            b.fill((x, 2, z), (x, 5 if b.chance(x, 1, z) > 0.3 else 3, z), "createevenmorerecipes:shoring_beam[axis=y]")
+        if b.chance(x, 3, 0) > 0.3:
+            b.fill((x, 6, D // 2 - 3), (x, 6, D // 2 + 3), "createevenmorerecipes:shoring_beam[axis=z]")
+            b.put(x, 5, D // 2, "lantern[hanging=true]")
+    for x, z in ((8, 6), (15, 25), (22, 7), (11, 23), (19, 11), (6, 20)):  # rock falls
+        for dx in range(-2, 3):
+            for dz in range(-2, 3):
+                height = 3 - max(abs(dx), abs(dz)) - int(b.chance(x + dx, 4, z + dz) * 2)
+                if height > 0:
+                    b.fill((x + dx, 2, z + dz), (x + dx, 1 + height, z + dz), "cobblestone|cobblestone|stone|gravel|tuff")
+    # the north gallery, a ladder up to it
+    b.fill((6, 5, 3), (20, 5, 6), "spruce_planks|spruce_planks|createevenmorerecipes:bunker_shoring")
+    b.fill((6, 6, 3), (20, 8, 6), "air")
+    b.ladder(13, 7, 2, 5, "south")
+    b.column(13, 6, 2, 4, "createevenmorerecipes:shoring_beam[axis=y]")
+    b.chest(7, 6, 3, "south", "tunnel")
+    b.barrel(20, 6, 3, "ammo_cache")
+    b.chest(3, 2, D - 4, "north", "tunnel")
+    for x, z in ((9, D // 2 + 2), (17, D // 2 - 2), (24, D // 2 + 1)):
+        b.trigger(x, 2, z, "cracked_prop")
+    b.trigger(21, 2, D // 2, "legion_mine")
+    b.spawner(12, 2, 11, "mine_shafts")
+    b.spawner(18, 2, 22, "mine_shafts")
+    b.spawner(13, 6, 4, "mine_shafts")
+    # the Foreman's office at the far end of the line
+    hall = b.room(W - 15, 6, 15, 21, h=9, theme={"floor": _TUNNEL_FLOOR, "wall": _TUNNEL_ROCK,
+                  "trim": "createevenmorerecipes:bunker_shoring", "roof": _TUNNEL_ROCK,
+                  "pillar": "createevenmorerecipes:shoring_beam[axis=y]", "light": "lantern[hanging=true]"}, doors="w")
+    b.fill((hall.x1, 0, hall.z1), (hall.x2, 0, hall.z2), _TUNNEL_ROCK)
+    hall.pillars(3).lights()
+    hall.vault("tunnels", "e").chest("tunnel", "ne").barrel("ammo_cache", "se")
+    hall.spawner("mine_foreman", 2)
+
+
 _SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
             "minecraft:snowy_plains", "minecraft:meadow", "minecraft:sunflower_plains"]
 
@@ -1093,6 +1221,13 @@ STRUCTURES = [
      "where": "surface", "depth": 1, "size": (47, 14, 31), "spacing": 60, "separation": 26, "salt": 180745523,
      "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:snowy_plains", "minecraft:meadow",
                 "minecraft:desert", "#minecraft:is_savanna"], "build": airfield, "group": "works"},
+    # War Ruins IV: under the old battlefields
+    {"id": "sapper_tunnels", "name": "Sapper Tunnels", "about": "Find the Legion's tunnels under the battlefields", "icon": "iron_pickaxe",
+     "where": "underground", "heights": (-24, 12), "size": (39, 7, 39), "spacing": 44, "separation": 18, "salt": 273905514,
+     "biomes": ["#minecraft:is_overworld"], "build": sapper_tunnels, "group": "tunnels"},
+    {"id": "collapsed_mine", "name": "Collapsed Mine", "about": "Find the mine the Foreman still works", "icon": "rail",
+     "where": "underground", "heights": (-40, -4), "size": (43, 13, 33), "spacing": 52, "separation": 22, "salt": 861540327,
+     "biomes": ["#minecraft:is_overworld"], "build": collapsed_mine, "group": "tunnels"},
 ]
 
 # ---- rooms of the vanilla trial chambers -------------------------------------------------------------------------------
@@ -2455,23 +2590,43 @@ STRUCTURES.append(dict(_CAMP, id="warband_stronghold", name="Warlord's Stronghol
 
 _DROWNED_POOL = "createevenmorerecipes:drowned_vaults/"
 _DRY = "light[level=0]"  # a cell a Tide Flood Lever fills
+_TIDE = "createevenmorerecipes:tide_key_shard"
 _VENT = "createevenmorerecipes:capped_vent"
 _SLUICE = "createevenmorerecipes:sluice_seal[on=false,order=1,waterlogged=false]"
 
 LOADOUTS.update({
     "trial_sluice_gate": {"normal": [("drowned", 3), ("skeleton", 2), ("bogged", 2)],
-                          "ominous": [("drowned", 3), ("bogged", 3), ("mire_stalker", 1)], "total": 4, "at_once": 2, "reward": "trial"},
+                          "ominous": [("drowned", 3), ("bogged", 3), ("brine_husk", 2), ("mire_stalker", 1)], "total": 4, "at_once": 2, "reward": "trial"},
     "trial_flooded": {"normal": [("drowned", 1)], "ominous": [("drowned", 1)], "total": 4, "at_once": 2, "reward": "trial"},
-    "trial_tide": {"normal": [("drowned", 3), ("bogged", 2)], "ominous": [("drowned", 3), ("bogged", 3), ("copper_sentry", 1)],
+    "trial_tide": {"normal": [("drowned", 3), ("bogged", 2), ("kelp_weaver", 1)], "ominous": [("drowned", 3), ("bogged", 3), ("sluice_sentry", 2)],
                    "total": 5, "at_once": 2, "reward": "trial"},
+    "trial_valves": {"normal": [("kelp_weaver", 2), ("brine_husk", 2), ("sluice_sentry", 1)],
+                     "ominous": [("kelp_weaver", 2), ("brine_husk", 2), ("sluice_sentry", 2), ("riptide_breeze", 1)],
+                     "total": 4, "at_once": 2, "reward": "trial"},
+})
+ARENAS.update({
+    "drowned_gauntlet": {
+        "block": "gauntlet_lever", "per_player": True, "tide": 3,
+        "waves": [[("brine_husk", 4)], [("kelp_weaver", 3), ("drowned", 2)], [("sluice_sentry", 2), ("brine_husk", 3)],
+                  [("riptide_breeze", 2), ("sluice_sentry", 2), ("drowned", 3)]],
+        "reward": (5, [("emerald", 3, 8, 6), ("experience_bottle", 3, 8, 5), ("golden_apple", 1, 1, 3), ("prismarine_shard", 3, 8, 2),
+                       ("book+enchant", 1, 1, 4), (_TIDE, 1, 2, 6)], "createevenmorerecipes:sluice_champion_trophy"),
+    },
+    "harbourmaster": {
+        "block": "gauntlet_lever", "per_player": True, "key": "createevenmorerecipes:tide_key",
+        "waves": [[("drowned_harbourmaster", 1)]],
+        "reward": (6, [("emerald", 8, 16, 6), ("experience_bottle", 8, 16, 5), ("golden_apple", 1, 3, 4), ("book+enchant", 1, 2, 6),
+                       ("diamond", 1, 3, 3), ("enchanted_golden_apple", 1, 1, 1), ("heart_of_the_sea", 1, 1, 1), (_TONIC, 2, 3, 3)],
+                   "createevenmorerecipes:harbourmaster_trophy"),
+    },
 })
 CHESTS.update({
     "trial_drowned": (4, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("prismarine_shard", 2, 6, 3),
-                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2)]),
+                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_TIDE, 1, 2, 3)]),
 })
 VAULTS.update({
     "trial_drowned": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
-                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3)]),
+                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3), (_TIDE, 1, 2, 4)]),
     "trial_drowned_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
                                   ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("heart_of_the_sea", 1, 1, 1),
                                   ("trident", 1, 1, 1)]),
@@ -2504,7 +2659,7 @@ def flooded_galleries(b):
     y, deck = r.y, r.y + 5
     b.fill((1, y + 2, 1), (19, deck, 19), "prismarine_bricks|prismarine_bricks|dark_prismarine")
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, "s", _DROWNED_POOL + "gauntlet")
     for z in (7, 14):
         b.fill((1, deck + 1, z), (19, r.y + r.h - 2, z), "prismarine_bricks|dark_prismarine")
     # the tunnels, and the holes down into them
@@ -2537,7 +2692,7 @@ def tide_chamber(b):
     b.fill((1, y + 2, 16), (19, deck, 19), "prismarine_bricks")
     b.fill((1, y + 2, 5), (19, deck, 15), _DRY)
     b.entrance(r)
-    b.way_on(r)
+    b.way_on(r, "s", _DROWNED_POOL + "puzzle")
     for yy in range(y + 2, deck + 1):  # out of the dry basin, on the near side only
         b.put(2, yy, 5, "ladder[facing=south]")
     b.fill((1, r.feet, 17), (19, r.y + r.h - 2, 17), "iron_bars[east=true,west=true]")
@@ -2633,7 +2788,70 @@ def grate_bridge(b):
     b.spawner(5, r.feet, 18, "trial_sluice_gate")
 
 
-POOL_FALLBACKS.update({_DROWNED_POOL + n: _DROWNED_POOL + "end" for n in ("galleries", "tide", "strongroom")})
+def flooding_gauntlet(b):
+    """A pit that fills wave by wave (the lever floods it); the doors stay on the deck above the water."""
+    r = b.room(0, 0, 21, 21, h=13, theme="drowned", deck=4)
+    y, deck = r.y, r.y + 5
+    b.fill((1, y + 2, 1), (19, deck, 4), "prismarine_bricks")
+    b.fill((1, y + 2, 16), (19, deck, 19), "prismarine_bricks")
+    b.fill((1, y + 2, 5), (19, y + 4, 15), _DRY)
+    b.entrance(r)
+    b.way_on(r)
+    for x, z in ((5, 8), (15, 8), (5, 12), (15, 12)):  # air pockets: piers that stand out of the water
+        b.fill((x - 1, y + 2, z), (x, y + 4, z), "waxed_oxidized_copper|dark_prismarine")
+    for x in (2, 18):
+        for yy in range(y + 2, deck + 1):
+            b.put(x, yy, 5, "ladder[facing=south]")
+            b.put(x, yy, 15, "ladder[facing=north]")
+    for x, z in ((10, 7), (10, 13), (4, 10), (16, 10)):
+        b.put(x, y + 1, z, "sea_lantern")
+    r.lights()
+    b.drum(10, y + 2, 10, "drowned_gauntlet")
+    b.chest(17, r.feet, 18, "north", "trial_drowned")
+
+
+def valve_puzzle(b):
+    """Four gauges, each with a gold mark at its own height: fill them from the lowest mark to the highest."""
+    r = b.room(0, 0, 17, 19, h=8, theme="drowned")
+    b.entrance(r)
+    b.way_on(r)
+    y = r.feet
+    for x, z, order in ((1, 4, 3), (15, 4, 1), (1, 9, 2), (15, 9, 4)):
+        inward = 1 if x < 8 else -1
+        for dy in range(order):
+            b.put(x, y + dy, z, _DRY)
+            for dx, dz in ((inward, 0), (0, 1), (0, -1)):
+                b.put(x + dx, y + dy, z + dz, "glass")
+        b.put(x, y - 1, z, "dark_prismarine")
+        b.put(x + inward, y + order - 1, z + 1, "gold_block")
+        b.trigger(x + 2 * inward, y, z, "tide_valve", order=order)
+    b.fill((1, y, 13), (15, r.y + r.h - 2, 13), _SLUICE)
+    r.lights()
+    b.spawner(8, y, 8, "trial_valves")
+    b.vault(2, y, 16, "east", "trial_drowned")
+    b.vault(14, y, 16, "west", "trial_drowned_ominous")
+    b.chest(2, y, 17, "north", "trial_drowned")
+
+
+def harbourmaster_hall(b):
+    r = b.room(0, 0, 21, 21, h=12, theme="drowned")
+    b.entrance(r)
+    y = r.feet
+    for x1, z1 in ((3, 5), (15, 5), (3, 14), (15, 14)):  # shallow pools in the sunken floor
+        b.fill((x1, r.y + 1, z1), (x1 + 2, r.y + 1, z1 + 2), "water")
+    for x in (3, 17):
+        for z in (3, 11, 17):
+            b.column(x, z, y, r.y + r.h - 2, "waxed_oxidized_copper|dark_prismarine")
+    # the harbour desk and the great wheel against the far wall
+    b.fill((7, y, 18), (13, y, 18), "dark_prismarine")
+    b.fill((8, y + 1, 19), (12, y + 5, 19), "waxed_oxidized_cut_copper")
+    b.fill((9, y + 2, 19), (11, y + 4, 19), "sea_lantern")
+    r.lights()
+    b.drum(10, y, 11, "harbourmaster")
+    b.chest(1, y, 1, "south", "trial_drowned")
+
+
+POOL_FALLBACKS.update({_DROWNED_POOL + n: _DROWNED_POOL + "end" for n in ("galleries", "tide", "strongroom", "gauntlet", "puzzle")})
 TRIAL_ROOMS.extend([
     {"id": "sluice_gate", "size": (21, 9, 21), "weight": 70, "build": sluice_gate},
     {"id": "flooded_galleries", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "galleries", "build": flooded_galleries},
@@ -2642,4 +2860,7 @@ TRIAL_ROOMS.extend([
     {"id": "drowned_alcove", "size": (7, 7, 5), "weight": 1, "pool": _DROWNED_POOL + "end", "build": drowned_alcove},
     {"id": "leaking_passage", "size": (11, 7, 17), "weight": 6, "build": leaking_passage},
     {"id": "grate_bridge", "size": (11, 11, 21), "weight": 6, "build": grate_bridge},
+    {"id": "flooding_gauntlet", "size": (21, 13, 21), "weight": 1, "pool": _DROWNED_POOL + "gauntlet", "build": flooding_gauntlet},
+    {"id": "valve_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _DROWNED_POOL + "puzzle", "build": valve_puzzle},
+    {"id": "harbourmaster_hall", "size": (21, 12, 21), "weight": 60, "build": harbourmaster_hall},
 ])

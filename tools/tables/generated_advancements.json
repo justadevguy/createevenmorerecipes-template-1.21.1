@@ -604,6 +604,61 @@
    "advancements.createevenmorerecipes.trial_rooms.hoarfrost_cannon.description"
   ]
  },
+ "trial_rooms_tide_shard": {
+  "hash": "ad50489c40bb",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tide_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tide_shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.tide_shard.description"
+  ]
+ },
+ "trial_rooms_tide_key": {
+  "hash": "3622fc572a24",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/tide_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.tide_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.tide_key.description"
+  ]
+ },
+ "trial_rooms_drowned_folk": {
+  "hash": "d39caa0e7401",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/drowned_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.drowned_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.drowned_folk.description"
+  ]
+ },
+ "trial_rooms_sluice_champion": {
+  "hash": "9822a2e1a071",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/sluice_champion.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.sluice_champion.title",
+   "advancements.createevenmorerecipes.trial_rooms.sluice_champion.description"
+  ]
+ },
+ "trial_rooms_harbourmaster": {
+  "hash": "35864e42fa64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/harbourmaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.harbourmaster.title",
+   "advancements.createevenmorerecipes.trial_rooms.harbourmaster.description"
+  ]
+ },
  "trial_rooms_archivist": {
   "hash": "3a1a4605ccd0",
   "files": [
@@ -1229,6 +1284,28 @@
   "lang": [
    "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.title",
    "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.description"
+  ]
+ },
+ "war_ruins_foreman": {
+  "hash": "64411ad8a9cc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/foreman.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.foreman.title",
+   "advancements.createevenmorerecipes.war_ruins.foreman.description"
+  ]
+ },
+ "war_ruins_diggers": {
+  "hash": "8e345a3e7ed4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/diggers.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.diggers.title",
+   "advancements.createevenmorerecipes.war_ruins.diggers.description"
   ]
  },
  "dread_omen3": {

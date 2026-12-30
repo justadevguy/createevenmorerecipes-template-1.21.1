@@ -112,6 +112,16 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:hoarfrost_engine", "frame": "challenge", "xp": 150}),
     ("trial_rooms/hoarfrost_cannon", "hoarfrost_cannon", "trial_rooms/hoarfrost_engine", "Winter in Your Hands",
      "Build a Hoarfrost Cannon", {"frame": "goal"}),
+    # Drowned Vaults chat 2
+    ("trial_rooms/tide_shard", "tide_key_shard", "trial_rooms/root", "Salt and Brass", "Find a shard of the Harbourmaster's key"),
+    ("trial_rooms/tide_key", "tide_key", "trial_rooms/tide_shard", "Key of the Tide", "Put a Tide Key together"),
+    ("trial_rooms/drowned_folk", "brine_husk_spawn_egg", "trial_rooms/tide_shard", "Deck Hands",
+     "Kill a Brine Husk, a Sluice Sentry, a Kelp Weaver and a Riptide Breeze",
+     {"kill": ["createevenmorerecipes:brine_husk", "createevenmorerecipes:sluice_sentry", "createevenmorerecipes:kelp_weaver",
+               "createevenmorerecipes:riptide_breeze"], "frame": "goal"}),
+    ("trial_rooms/sluice_champion", "sluice_champion_trophy", "trial_rooms/tide_shard", "Above the Waterline", "Win the Flooding Gauntlet", {"frame": "goal"}),
+    ("trial_rooms/harbourmaster", "harbourmaster_core", "trial_rooms/tide_key", "Dock Closed", "Defeat the Drowned Harbourmaster",
+     {"kill": "createevenmorerecipes:drowned_harbourmaster", "frame": "challenge", "xp": 100}),
     # Trial Chambers expansion chat 3
     ("trial_rooms/archivist", "archivist_trophy", "trial_rooms/root", "Overdue", "Recover the Archivist Trophy from an Archive"),
     ("trial_rooms/broodkeeper", "broodkeeper_trophy", "trial_rooms/root", "Mind the Pens", "Recover the Broodkeeper Trophy from a Menagerie"),
@@ -213,6 +223,12 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:pneumatic_pickaxe"]}),
     ("war_ruins/tunnel_sentry", "tunnel_sentry", "war_ruins/tunnel_salvage", "Hold the Line Below", "Build a Tunnel Sentry",
      {"get": ["createevenmorerecipes:tunnel_sentry"], "frame": "goal"}),
+    # War Ruins IV chat 2
+    ("war_ruins/foreman", "legion_foreman_spawn_egg", "war_ruins/tunnel_salvage", "Shift's Over", "Bring down the Legion Foreman",
+     {"kill": "createevenmorerecipes:legion_foreman", "frame": "goal", "xp": 100}),
+    ("war_ruins/diggers", "drill_crawler_spawn_egg", "war_ruins/tunnel_salvage", "Pest Control", "Kill one of every Legion digger and sapper",
+     {"kill": ["createevenmorerecipes:" + n for n in ("legion_tunneler", "legion_gas_trooper", "legion_powder_sapper", "legion_lurker", "drill_crawler")],
+      "frame": "goal"}),
     # Dread Trials II chat 1
     ('dread/omen3', 'bottle_of_dread_3', 'dread/key', 'Third Omen', 'Brew a Bottle of Dread III', {'frame': 'goal'}),
     ('dread/sigil', 'sigil_embers', 'dread/key', 'Marked Steel', 'Find a sigil', {'get': ['createevenmorerecipes:sigil_%s' % n for n in ('embers', 'frost', 'leech', 'storm', 'bulwark', 'vigor', 'swiftness', 'delving')]}),

@@ -111,7 +111,11 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/tunnel.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/drowned_gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/arena/harbourmaster.json"
   ],
   "tags": [],
   "lang": [
@@ -438,6 +442,38 @@
   "lang": [
    "advancements.createevenmorerecipes.war_ruins.crashed_airfield.title",
    "advancements.createevenmorerecipes.war_ruins.crashed_airfield.description"
+  ]
+ },
+ "sapper_tunnels": {
+  "hash": "f28e4cadd236",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/sapper_tunnels/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/sapper_tunnels/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/sapper_tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/sapper_tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/sapper_tunnels.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/sapper_tunnels.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.sapper_tunnels.title",
+   "advancements.createevenmorerecipes.war_ruins.sapper_tunnels.description"
+  ]
+ },
+ "collapsed_mine": {
+  "hash": "b73bf4bf2d4e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/collapsed_mine/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/collapsed_mine/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/collapsed_mine.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/collapsed_mine.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/collapsed_mine.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/collapsed_mine.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.collapsed_mine.title",
+   "advancements.createevenmorerecipes.war_ruins.collapsed_mine.description"
   ]
  },
  "court_dig_camp": {
@@ -894,6 +930,42 @@
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_flooding_gauntlet": {
+  "hash": "a8879a849fb0",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/flooding_gauntlet.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_valve_puzzle": {
+  "hash": "290d6272538f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/valve_puzzle.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_harbourmaster_hall": {
+  "hash": "a9654d018ee4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/harbourmaster_hall.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/puzzle.json"
   ],
   "tags": [],
   "lang": []

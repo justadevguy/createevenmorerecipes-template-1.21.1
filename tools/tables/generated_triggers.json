@@ -359,6 +359,28 @@
    "createevenmorerecipes.info.item.sluice_latch"
   ]
  },
+ "tide_valve": {
+  "hash": "a3d59b06759c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/tide_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tide_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/tide_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tide_valve.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:tide_valve"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.tide_valve",
+   "createevenmorerecipes.trigger.tide_valve.say0",
+   "createevenmorerecipes.trigger.tide_valve.say1",
+   "block.createevenmorerecipes.tide_valve.tooltip.summary",
+   "createevenmorerecipes.info.item.tide_valve"
+  ]
+ },
  "vent_lever": {
   "hash": "7aaab224b3a4",
   "files": [
@@ -438,6 +460,26 @@
    "block.createevenmorerecipes.depth_charge",
    "block.createevenmorerecipes.depth_charge.tooltip.summary",
    "createevenmorerecipes.info.item.depth_charge"
+  ]
+ },
+ "cracked_prop": {
+  "hash": "fb3a2d53d385",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cracked_prop.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_prop.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cracked_prop"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cracked_prop",
+   "block.createevenmorerecipes.cracked_prop.tooltip.summary",
+   "createevenmorerecipes.info.item.cracked_prop"
   ]
  },
  "caltrop_strip": {
