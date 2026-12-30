@@ -56,4 +56,9 @@ SETS = [
      "enchant": 14, "stick": "combustion_mechanism", "mines": "netherite", "colours": ((70, 76, 90), (196, 204, 220)), "on_hit": [],
      "hooks": {"hit": [("damage", 5, "magic"), ("sound", "minecraft:block.piston.extend", 0.6, 1.6)]},
      "about": "A driven pick: each blow punches through armour and knocks shields down."},
+    # Dread Trials II chat 3
+    {"set": "dread", "name": "Dread", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["scythe", "shield"],
+     "durability": 2200, "speed": 8.0, "bonus": 4.0, "enchant": 18, "mines": "netherite", "fireproof": True, "colours": ((48, 18, 80), (210, 150, 255)),
+     "on_hit": [("effect", "minecraft:wither", 3, 1), ("lifesteal", 1)],
+     "about": "The scythe withers and drinks life. The shield blocks as well as any."},
 ]

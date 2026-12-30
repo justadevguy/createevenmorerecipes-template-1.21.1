@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " K ",
+    "ISI",
+    "BBB"
+  ],
+  "key": {
+    "K": {
+      "item": "createevenmorerecipes:dread_key"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    },
+    "S": {
+      "item": "createevenmorerecipes:rift_heart"
+    },
+    "B": {
+      "item": "minecraft:polished_blackstone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_sentry"
+  }
+}

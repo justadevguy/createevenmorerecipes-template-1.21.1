@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/warlord_echo"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/warlord_echo"
+    }
+  }
+}

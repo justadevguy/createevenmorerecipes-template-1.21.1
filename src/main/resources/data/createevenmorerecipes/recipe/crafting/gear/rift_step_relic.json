@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SHS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    "H": {
+      "item": "createevenmorerecipes:rift_heart"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:rift_step_relic"
+  }
+}

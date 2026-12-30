@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/rift_crust"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/rift_crust"
+    }
+  }
+}
