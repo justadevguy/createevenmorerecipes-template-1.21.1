@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "on=false,facing=north": {
+      "model": "createevenmorerecipes:block/village_alarm_bell"
+    },
+    "on=false,facing=east": {
+      "model": "createevenmorerecipes:block/village_alarm_bell",
+      "y": 90
+    },
+    "on=false,facing=south": {
+      "model": "createevenmorerecipes:block/village_alarm_bell",
+      "y": 180
+    },
+    "on=false,facing=west": {
+      "model": "createevenmorerecipes:block/village_alarm_bell",
+      "y": 270
+    },
+    "on=true,facing=north": {
+      "model": "createevenmorerecipes:block/village_alarm_bell"
+    },
+    "on=true,facing=east": {
+      "model": "createevenmorerecipes:block/village_alarm_bell",
+      "y": 90
+    },
+    "on=true,facing=south": {
+      "model": "createevenmorerecipes:block/village_alarm_bell",
+      "y": 180
+    },
+    "on=true,facing=west": {
+      "model": "createevenmorerecipes:block/village_alarm_bell",
+      "y": 270
+    }
+  }
+}

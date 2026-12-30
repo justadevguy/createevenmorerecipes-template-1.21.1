@@ -1186,5 +1186,49 @@
    "advancements.createevenmorerecipes.court.trophy.title",
    "advancements.createevenmorerecipes.court.trophy.description"
   ]
+ },
+ "village_siege_root": {
+  "hash": "3e937d9cb1da",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.root.title",
+   "advancements.createevenmorerecipes.village_siege.root.description"
+  ]
+ },
+ "village_siege_bell": {
+  "hash": "ccdbb598c063",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/bell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.bell.title",
+   "advancements.createevenmorerecipes.village_siege.bell.description"
+  ]
+ },
+ "village_siege_held": {
+  "hash": "f66d7ba89bd2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.held.title",
+   "advancements.createevenmorerecipes.village_siege.held.description"
+  ]
+ },
+ "village_siege_sweep": {
+  "hash": "01d9ed7a045b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.sweep.title",
+   "advancements.createevenmorerecipes.village_siege.sweep.description"
+  ]
  }
 }

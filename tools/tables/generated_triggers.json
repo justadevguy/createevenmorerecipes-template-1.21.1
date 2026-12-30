@@ -1,6 +1,6 @@
 {
  "magisters_lectern": {
-  "hash": "e835992bb9c5",
+  "hash": "5bfb6a830be8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/magisters_lectern.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/magisters_lectern.json",
@@ -22,7 +22,7 @@
   ]
  },
  "legion_mine": {
-  "hash": "0f31283410df",
+  "hash": "819197266473",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/legion_mine.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/legion_mine.json",
@@ -42,7 +42,7 @@
   ]
  },
  "rite_altar": {
-  "hash": "2a3b672f9a89",
+  "hash": "87c3470d8d17",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rite_altar.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rite_altar.json",
@@ -62,7 +62,7 @@
   ]
  },
  "hex_rune": {
-  "hash": "f8d84a0dca01",
+  "hash": "db46efbbdbb8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune.json",
@@ -85,7 +85,7 @@
   ]
  },
  "vex_latch": {
-  "hash": "c1e07722ed78",
+  "hash": "d7290ad8493a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/vex_latch.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/vex_latch.json",
@@ -105,7 +105,7 @@
   ]
  },
  "bone_pile": {
-  "hash": "480e1c2fc914",
+  "hash": "254a2351f50a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/bone_pile.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/bone_pile.json",
@@ -125,7 +125,7 @@
   ]
  },
  "captive_latch": {
-  "hash": "d00bb8b785db",
+  "hash": "3a1b55461c54",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch.json",
@@ -147,7 +147,7 @@
   ]
  },
  "allay_latch": {
-  "hash": "42fe62a15667",
+  "hash": "193bce6309dd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch.json",
@@ -166,6 +166,27 @@
    "createevenmorerecipes.trigger.allay_latch.say0",
    "block.createevenmorerecipes.allay_latch.tooltip.summary",
    "createevenmorerecipes.info.item.allay_latch"
+  ]
+ },
+ "village_alarm_bell": {
+  "hash": "b1574c8adc98",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/village_alarm_bell.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/village_alarm_bell.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/village_alarm_bell.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/village_alarm_bell.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/village_alarm_bell.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:village_alarm_bell"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.village_alarm_bell",
+   "block.createevenmorerecipes.village_alarm_bell.tooltip.summary",
+   "createevenmorerecipes.info.item.village_alarm_bell"
   ]
  }
 }

@@ -133,6 +133,7 @@ public final class GeneratedItems {
         add("court_ledger", new Item.Properties().stacksTo(1));
         add("court_key", new Item.Properties().stacksTo(16));
         add("arc_coil", new Item.Properties());
+        add("warband_pennant", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}

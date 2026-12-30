@@ -739,6 +739,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.triggerkit.TriggerKit.init(); // tools/tables/gen_triggers.py
         com.more_recipes.even_more_recipes.court.CourtRaids.register(); // the Court in village raids
         com.more_recipes.even_more_recipes.court.BoundVex.register();
+        com.more_recipes.even_more_recipes.siege.Sieges.register(modEventBus); // tools/tables/sieges_table.py
         com.more_recipes.even_more_recipes.acts.ItemHooks.register(); // "hooks" of the item tables
         com.more_recipes.even_more_recipes.logext.LogExt.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
@@ -1235,6 +1236,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.arsenal.Arsenal.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.mobkit.MobKit.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.ownedkit.OwnedKit.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.siege.Sieges.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.weaponkit.WeaponKit.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.ITEMS.forEach(out);
