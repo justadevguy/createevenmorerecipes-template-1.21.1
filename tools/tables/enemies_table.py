@@ -4,7 +4,8 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
 
   id, name, about (the JEI page: what it does and how to beat it)
   base      "zombie" | "husk" | "skeleton" | "stray" | "bogged" | "spider" | "breeze" | "pillager" | "vindicator" | "caster" | "illusioner" | "ravager" | "wolf" |
-            "walker" | "turret" | "drone"
+            "walker" | "turret" | "drone" | "body"
+            "body": a model and weak points of its own, see "body" below
             It moves, fights and looks like that mob ("caster": an evoker that keeps its distance and only uses "does"; "walker": a big slow-turning war
             machine; "turret": never moves, needs the "turret" power; "drone": flies over the nearest war machine or its target. Those three are painted with "body", "studs", "eyes").
   health; optional armor, speed, damage (0 or left out: the base's), knockback (resistance 0-1), scale, xp
@@ -15,6 +16,14 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
             "body": (dark, light) and "legs": (dark, light) recolour; "helmet", "chest", "belt", "sash", "shoulders", "boots",
             "eyes": colour; "studs": colour (rivets; a speckle on spider and breeze, which only take "body" and "studs").
   loot      [(item, min, max)] or [(item, min, max, chance)]  (a chance also asks for a player's kill). Never ore or metal.
+  body      with base "body": a boss (or any mob) with its own box model and weak points (boxmodel.py: cubes, colours, anims)
+              "size": (width, height) of the hitbox in blocks     "cubes": [...]   "colors": {name: (r, g, b)}
+              "fly": height it keeps over its target (default 0: it walks)     "shadow": radius
+              "guarded": share of damage the body takes while a part holds (0.3)
+              "parts": [{"at": (left, up, forward) blocks from the feet, "size": (w, h), "health": hp,
+                         "cubes": [names hidden when broken], "stops": "beam" | "mortar" | "summon" | any power of "does",
+                         "drops": [item ids], "say": "shown to players near when it breaks"}]
+            "walk" speed is "speed" (0: it stands). "paint" is not used.
   does      a list of powers (distances in blocks, times in ticks unless said):
     ("slam", range, damage, cooldown)          ground slam that throws players up
     ("pull", range, cooldown)                  winds up, then drags players toward itself

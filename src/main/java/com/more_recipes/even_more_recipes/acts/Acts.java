@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.acts;
 
+import net.minecraft.world.entity.OwnableEntity;
+import com.more_recipes.even_more_recipes.court.BoundVex;
+import com.more_recipes.even_more_recipes.court.CourtMagic;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ruins.Ruins;
 import java.util.ArrayDeque;
@@ -76,7 +79,7 @@ public final class Acts {
         ServerLevel level = ctx.level();
         LivingEntity self = ctx.self();
         switch (act.kind()) {
-            case "damage" -> ctx.targets().forEach(t -> damage(level, t, act.args().size() > 1 ? act.s(1) : "magic", (float) act.d(0)));
+            case "damage" -> ctx.targets().forEach(t -> damage(level, t, act.args().size() > 1 ? act.s(1) : "magic", (float) act.d(0), self));
             case "effect" -> ctx.targets().forEach(t -> t.addEffect(effect(act.s(0), act.i(1) * 20, act.i(2)), self));
             case "self_effect" -> {
                 if (self != null)
@@ -114,6 +117,39 @@ public final class Acts {
                 act.args().size() > 1 ? (float) act.d(1) : 1.0F, act.args().size() > 2 ? (float) act.d(2) : 1.0F);
             case "particles" -> particles(level, ctx.at().add(0, 0.8, 0), act.s(0), act.i(1), 0.6);
             case "summon" -> summon(ctx, act.s(0), act.i(1));
+            case "guard" -> {
+                if (self != null)
+                    BoundVex.release(level, self, BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(act.s(0))), act.i(1),
+                        act.i(2));
+            }
+            case "fangs" -> {
+                if (self != null)
+                    CourtMagic.fangs(level, self, act.i(0));
+            }
+            case "ward" -> {
+                if (self != null)
+                    CourtMagic.ward(level, self, act.i(0));
+            }
+            case "dash" -> {
+                if (self != null) {
+                    Vec3 look = self.getLookAngle().scale(act.d(0));
+                    self.push(look.x, Math.max(look.y, 0.2), look.z);
+                    self.hurtMarked = true;
+                    self.resetFallDistance();
+                }
+            }
+            case "blink" -> {
+                if (self != null)
+                    blink(self, act.i(0));
+            }
+            case "near" -> run(ctx.with(hostiles(level, ctx.at(), act.d(0))), act.acts(1));
+            case "aim" -> {
+                LivingEntity seen = self == null ? null : aimed(level, self, act.d(0));
+                if (seen != null)
+                    run(new Ctx(level, seen.position(), seen.blockPosition(), self, List.of(seen)), act.acts(1));
+            }
+            case "cooldown" -> {
+            } // read by ItemHooks
             case "allies" -> {
                 TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(act.s(0).substring(1)));
                 level.getEntitiesOfClass(Mob.class, new AABB(ctx.at(), ctx.at()).inflate(act.i(4)), m -> m.getType().is(tag))
@@ -157,6 +193,32 @@ public final class Acts {
             });
     }
 
+    public static List<Mob> hostiles(ServerLevel level, Vec3 at, double radius) {
+        return level.getEntitiesOfClass(Mob.class, new AABB(at, at).inflate(radius),
+            m -> m instanceof Enemy && m.isAlive() && !BoundVex.isBound(m));
+    }
+
+    /** The hostile mob nearest the middle of where they look, in sight. */
+    private static LivingEntity aimed(ServerLevel level, LivingEntity self, double range) {
+        Vec3 eye = self.getEyePosition(), look = self.getLookAngle();
+        return hostiles(level, eye, range).stream()
+            .filter(m -> m != self && m.getBoundingBox().inflate(0.4).clip(eye, eye.add(look.scale(range))).isPresent()
+                && self.hasLineOfSight(m))
+            .min(Comparator.comparingDouble(self::distanceToSqr)).orElse(null);
+    }
+
+    private static void blink(LivingEntity self, int blocks) {
+        Vec3 look = self.getLookAngle().multiply(1, 0, 1).normalize();
+        for (int far = blocks; far > 0; far--) {
+            Vec3 to = self.position().add(look.scale(far));
+            if (self.level().noCollision(self, self.getBoundingBox().move(look.scale(far)))) {
+                self.teleportTo(to.x, to.y, to.z);
+                self.resetFallDistance();
+                return;
+            }
+        }
+    }
+
     public static MobEffectInstance effect(String id, int ticks, int amplifier) {
         return new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(id)).orElseThrow(), ticks, amplifier);
     }
@@ -171,8 +233,14 @@ public final class Acts {
     }
 
     private static void damage(ServerLevel level, LivingEntity target, String type, float amount) {
+        damage(level, target, type, amount, null);
+    }
+
+    private static void damage(ServerLevel level, LivingEntity target, String type, float amount, @Nullable LivingEntity owner) {
         target.invulnerableTime = 0;
         target.hurt(switch (type) {
+            case "owner" -> level.damageSources().indirectMagic(null,
+                owner instanceof OwnableEntity owned && owned.getOwner() != null ? owned.getOwner() : owner);
             case "freeze" -> level.damageSources().freeze();
             case "fire" -> level.damageSources().inFire();
             case "explosion" -> level.damageSources().explosion(null, null);

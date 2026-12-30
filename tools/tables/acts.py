@@ -5,7 +5,7 @@ Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in second
 
   ON WHOEVER IT HITS (the players in reach, the victim, the eater)
     ("arc", reach, hp, how many)  lightning jumps from the one hit to other hostile mobs
-    ("damage", hp)  ("damage", hp, "freeze" | "fire" | "explosion" | "magic")
+    ("damage", hp)  ("damage", hp, "freeze" | "fire" | "explosion" | "magic" | "owner": counts as the wielder's kill)
     ("effect", effect id, seconds, level)   ("cure", effect id)
     ("fire", seconds)  ("chill", seconds: frozen solid)  ("douse",)
     ("knock", "away" | "toward" | "up", strength)
@@ -20,14 +20,24 @@ Ids are full ("minecraft:poison"); level counts from 0 (0 is I); times in second
     ("blocks", "from id" | "#block tag", "to id", reach)    swaps them and the ones touching them; "minecraft:air" breaks
     ("drop", item id, count)  ("drop", item id, count, chance)   ("loot", loot table id)
   ("chance", 0.25, [actions])   the list only that often
+
+  ABILITIES (the wielder, mostly from a "use" or "death" hook)
+    ("guard", entity id, count, seconds)   allies that follow and fight for the wielder (no drops; at most 3 at a time;
+                                           mobs with goals: zombies, skeletons, golems, vex, ours; not brain mobs like breezes)
+    ("fangs", length)   a line of Evoker Fangs where they look    ("ward", radius)   throws mobs back, then resistance
+    ("dash", strength)  a lunge the way they look                ("blink", blocks)   a short teleport forward
+    ("near", radius, [actions])   the list on every hostile mob that near the spot
+    ("aim", range, [actions])     the list on the hostile mob they look at
+    ("cooldown", seconds)         first in a "use" list: that long before the item works again
 """
 import json
 
 # name -> the types of its values; "?" starts the optional ones. s text, n number, i whole number, a action list
 SIGS = {"arc": "nni", "damage": "n?s", "effect": "sii", "cure": "s", "fire": "i", "chill": "i", "douse": "", "knock": "sn", "bonus": "sn",
         "say": "s", "advancement": "s", "self_effect": "sii", "heal": "n", "feed": "i", "sound": "s?nn", "particles": "si",
-        "summon": "si", "allies": "ssiii", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
-NEEDS_ID = {"allies", "effect", "cure", "self_effect", "sound", "particles", "summon", "cloud", "blocks", "drop", "loot"}
+        "summon": "si", "guard": "sii", "fangs": "i", "ward": "i", "dash": "n", "blink": "i", "near": "na", "aim": "na",
+        "cooldown": "n", "allies": "ssiii", "explode": "n", "cloud": "sni", "blocks": "ssi", "drop": "si?n", "loot": "s", "chance": "na"}
+NEEDS_ID = {"allies", "guard", "effect", "cure", "self_effect", "sound", "particles", "summon", "cloud", "blocks", "drop", "loot"}
 _TYPES = {"s": str, "n": (int, float), "i": int, "a": list}
 
 

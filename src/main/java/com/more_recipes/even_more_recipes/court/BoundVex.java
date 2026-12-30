@@ -21,6 +21,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Vex;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 
 /**
  * A vanilla vex on somebody's side: it follows its owner, fights the monsters near them, never turns on players and fades after a
@@ -29,35 +31,43 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 public final class BoundVex {
 
     private static final String OWNER = "createevenmorerecipes:bound_to";
+    private static final String UNTIL = "createevenmorerecipes:bound_until";
     private static final int MOST = 3;
 
     private BoundVex() {}
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(BoundVex::join);
+        NeoForge.EVENT_BUS.addListener(BoundVex::drops);
+        NeoForge.EVENT_BUS.addListener(BoundVex::experience);
     }
 
     public static boolean isBound(Entity entity) {
-        return entity instanceof Vex && entity.getPersistentData().hasUUID(OWNER);
+        return entity instanceof Mob && entity.getPersistentData().hasUUID(OWNER);
     }
 
     public static void release(ServerLevel level, LivingEntity owner, int count, int seconds) {
-        List<Vex> mine = level.getEntitiesOfClass(Vex.class, owner.getBoundingBox().inflate(48),
-            vex -> isBound(vex) && vex.getPersistentData().getUUID(OWNER).equals(owner.getUUID()));
+        release(level, owner, EntityType.VEX, count, seconds);
+    }
+
+    /** Allies of any mob type with goals: they follow the owner, fight hostile mobs, drop nothing and leave after `seconds`. */
+    public static void release(ServerLevel level, LivingEntity owner, EntityType<?> type, int count, int seconds) {
+        List<Mob> mine = level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(48),
+            mob -> isBound(mob) && mob.getPersistentData().getUUID(OWNER).equals(owner.getUUID()));
         for (int i = 0; i < mine.size() + Math.min(count, MOST) - MOST; i++)
             mine.get(i).discard();
-        for (int i = 0; i < count; i++) {
-            Vex vex = EntityType.VEX.create(level);
-            if (vex == null)
+        for (int i = 0; i < Math.min(count, MOST); i++) {
+            if (!(type.create(level) instanceof Mob mob))
                 return;
-            vex.moveTo(owner.getX() + level.random.nextDouble() * 2 - 1, owner.getY() + 1.5, owner.getZ() + level.random.nextDouble() * 2 - 1,
-                owner.getYRot(), 0);
-            vex.finalizeSpawn(level, level.getCurrentDifficultyAt(owner.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
-            vex.setBoundOrigin(owner.blockPosition().above());
-            vex.setLimitedLife(seconds * 20);
-            vex.getPersistentData().putUUID(OWNER, owner.getUUID());
-            level.addFreshEntity(vex);
-            level.sendParticles(ParticleTypes.SOUL, vex.getX(), vex.getY(), vex.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
+            mob.moveTo(owner.getX() + level.random.nextDouble() * 2 - 1, owner.getY() + (mob instanceof Vex ? 1.5 : 0),
+                owner.getZ() + level.random.nextDouble() * 2 - 1, owner.getYRot(), 0);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(owner.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+            if (mob instanceof Vex vex)
+                vex.setBoundOrigin(owner.blockPosition().above());
+            mob.getPersistentData().putUUID(OWNER, owner.getUUID());
+            mob.getPersistentData().putLong(UNTIL, level.getGameTime() + seconds * 20L);
+            level.addFreshEntity(mob);
+            level.sendParticles(ParticleTypes.SOUL, mob.getX(), mob.getY(), mob.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
         }
         level.playSound(null, owner.blockPosition(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.PLAYERS, 1f, 1.4f);
     }
@@ -65,27 +75,36 @@ public final class BoundVex {
     private static void join(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide || !isBound(event.getEntity()))
             return;
-        Vex vex = (Vex) event.getEntity();
-        UUID owner = vex.getPersistentData().getUUID(OWNER);
-        vex.targetSelector.removeAllGoals(goal -> true);
-        vex.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(vex, Mob.class, 10, false, false,
-            target -> target instanceof Enemy && !(target instanceof Creeper) && !isBound(target) && near(vex, owner, target, 16)));
-        vex.goalSelector.addGoal(1, new Follow(vex, owner));
+        Mob mob = (Mob) event.getEntity();
+        UUID owner = mob.getPersistentData().getUUID(OWNER);
+        mob.targetSelector.removeAllGoals(goal -> true);
+        mob.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(mob, Mob.class, 10, false, false,
+            target -> target instanceof Enemy && !(target instanceof Creeper) && !isBound(target) && near(mob, owner, target, 16)));
+        mob.goalSelector.addGoal(1, new Follow(mob, owner));
     }
 
-    private static boolean near(Vex vex, UUID owner, Entity other, double reach) {
+    private static void drops(LivingDropsEvent event) {
+        if (isBound(event.getEntity()))
+            event.setCanceled(true);
+    }
+
+    private static void experience(LivingExperienceDropEvent event) {
+        if (isBound(event.getEntity()))
+            event.setCanceled(true);
+    }
+
+    private static boolean near(Mob vex, UUID owner, Entity other, double reach) {
         Entity master = ((ServerLevel) vex.level()).getEntity(owner);
         return master != null && SableCompat.distanceSqr(vex.level(), master.position(), other.position()) <= reach * reach;
     }
 
     /** Keeps the vex's roaming round its owner; gone when the owner is. */
     private static final class Follow extends Goal {
-
-        private final Vex vex;
+        private final Mob mob;
         private final UUID owner;
 
-        private Follow(Vex vex, UUID owner) {
-            this.vex = vex;
+        private Follow(Mob mob, UUID owner) {
+            this.mob = mob;
             this.owner = owner;
         }
 
@@ -96,14 +115,20 @@ public final class BoundVex {
 
         @Override
         public void tick() {
-            if (!(((ServerLevel) vex.level()).getEntity(owner) instanceof LivingEntity master) || !master.isAlive()) {
-                vex.discard();
+            long until = mob.getPersistentData().getLong(UNTIL);
+            if (!(((ServerLevel) mob.level()).getEntity(owner) instanceof LivingEntity master) || !master.isAlive()
+                || until > 0 && mob.level().getGameTime() >= until) {
+                mob.discard();
                 return;
             }
-            vex.setBoundOrigin(master.blockPosition().above());
-            if (SableCompat.distanceSqr(vex.level(), vex.position(), master.position()) > 24 * 24) {
-                vex.setTarget(null);
-                vex.teleportTo(master.getX(), master.getY() + 1.5, master.getZ());
+            if (mob instanceof Vex vex)
+                vex.setBoundOrigin(master.blockPosition().above());
+            double far = SableCompat.distanceSqr(mob.level(), mob.position(), master.position());
+            if (far > 24 * 24) {
+                mob.setTarget(null);
+                mob.teleportTo(master.getX(), master.getY() + (mob instanceof Vex ? 1.5 : 0), master.getZ());
+            } else if (far > 36 && mob.getTarget() == null && mob.tickCount % 10 == 0) {
+                mob.getNavigation().moveTo(master, 1.1);
             }
         }
     }
