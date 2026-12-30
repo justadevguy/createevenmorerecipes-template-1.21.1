@@ -374,5 +374,25 @@
    "block.createevenmorerecipes.depth_charge.tooltip.summary",
    "createevenmorerecipes.info.item.depth_charge"
   ]
+ },
+ "cracked_prop": {
+  "hash": "b5d3bded7a85",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cracked_prop.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_prop.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cracked_prop"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cracked_prop",
+   "block.createevenmorerecipes.cracked_prop.tooltip.summary",
+   "createevenmorerecipes.info.item.cracked_prop"
+  ]
  }
 }

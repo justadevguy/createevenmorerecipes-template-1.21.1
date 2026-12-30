@@ -10,6 +10,7 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
             machine; "turret": never moves, needs the "turret" power; "drone": flies over the nearest war machine or its target. Those three are painted with "body", "studs", "eyes").
   health; optional armor, speed, damage (0 or left out: the base's), knockback (resistance 0-1), scale, xp
   holds     item id in its hand ("" for none); a banner is worn on the head. Left out: what the base usually carries
+  machine   True: in the war_machines tag, like walkers, turrets and drones (for a "body" that is a machine)
   boss      "red" | "purple" | "white" | "yellow" | "green" | "blue" | "pink": a boss bar; never despawns
   egg       (shell colour, spot colour)
   paint     what to paint on the base's texture, colours as (r, g, b). All optional:
@@ -53,6 +54,8 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("thorns", damage)                         hurts whoever hits it in melee
     ("death_blast", power) ("death_spawn", entity id, count)   (vexes so called fade after 45 s)
     ("burrow", radius, damage, cooldown)       digs in (unharmed) and bursts up under its target, the spot marked first
+    ("tunnel", cooldown)                       digs in and comes up beside its target (no blow of its own), the spot marked
+    ("lurk", light level)                      unseen where darker than that, until its target is within 4 blocks
     ("mines", range, cooldown)                 drops a Legion Mine (triggers_table.py) behind it (needs mob griefing)
     ("aegis", radius, share)                   war machines that near take only this share of damage
     ("warded", ally id, radius, share)         while such an ally lives that near, only this share of damage gets through
@@ -60,7 +63,7 @@ spawn egg, the texture, loot, entity tags, text and JEI page. No Java.
     ("custom", name)                           a hand-written one: MobPowers.CUSTOM.put(name, ...)
     ("attack", {...})                          a composed attack: a shape marked on the ground, then actions for who is in it
         shape    "circle" (around itself) "ring" (circle with a safe middle, "inner") "cone" ("angle" 60) "line" ("width" 2)
-                 "target" (circle where the target stands) "rain" ("count" 5 circles within "spread" 6 of the target)
+                 "target" (circle where the target stands) "behind" (a circle 2.5 behind the target) "rain" ("count" 5 circles within "spread" 6 of the target)
         size     radius, or length of a cone or line
         warn 1, every 6 (seconds); range (starts when the target is this near; default: size, or 24 for target and rain), min
         hit      actions, tools/tables/acts.py ("damage", "effect", "knock", "chill", "fire", "summon", "cloud", "blocks" ...)
@@ -411,4 +414,69 @@ ENEMIES = [
      "egg": (0x4a3020, 0xc07030), "paint": {"body": ((40, 24, 14), (150, 104, 62)), "studs": (200, 160, 60)},
      "does": [("leap", 50)], "loot": [("minecraft:bone", 0, 1)],
      "about": "Fast and leaps. It goes for players, not villagers: keep your back to a wall."},
+    # War Ruins IV chat 2: the Legion goes underground (diggers and sappers)
+    {"id": "legion_tunneler", "name": "Legion Tunneler", "base": "vindicator", "health": 34, "armor": 4,
+     "holds": "minecraft:iron_pickaxe", "egg": (0x5a4632, 0xd8a840),
+     "paint": {"body": ((40, 30, 22), (138, 110, 80)), "helmet": (216, 168, 64), "belt": (90, 92, 100), "boots": (50, 44, 40)},
+     "does": [("tunnel", 140)],
+     "loot": [("createevenmorerecipes:salvaged_drill_bit", 1, 1, 0.6), ("minecraft:coal", 0, 2), ("minecraft:emerald", 0, 1)],
+     "about": "Digs down and comes up beside you, not under you. Watch for the churning dirt and turn to meet it."},
+    {"id": "legion_gas_trooper", "name": "Legion Gas Trooper", "base": "pillager", "health": 30, "armor": 4,
+     "holds": "minecraft:crossbow", "egg": (0x3b3f46, 0x8ac040),
+     "paint": {"body": ((28, 38, 24), (108, 128, 70)), "helmet": (84, 96, 70), "eyes": (170, 240, 60), "sash": (140, 180, 50)},
+     "does": [("lob", "cloud:minecraft:poison", 3, 120),
+              ("attack", {"shape": "circle", "size": 4, "warn": 1.5, "every": 9, "particle": "minecraft:sneeze",
+                          "warn_sound": "minecraft:block.fire.extinguish", "sound": "minecraft:entity.generic.extinguish_fire",
+                          "hit": [("cloud", "minecraft:slowness", 3, 6), ("effect", "minecraft:nausea", 6, 0)]})],
+     "loot": [("createevenmorerecipes:salvaged_canister", 1, 1, 0.6), ("minecraft:charcoal", 0, 2), ("minecraft:emerald", 0, 1)],
+     "about": "Lobs choking gas and vents more around itself. A Miner's Helmet filters it; otherwise shoot from outside the cloud."},
+    {"id": "legion_powder_sapper", "name": "Legion Powder Sapper", "base": "vindicator", "health": 28,
+     "holds": "minecraft:flint_and_steel", "egg": (0x3b3f46, 0xd85020),
+     "paint": {"body": ((44, 24, 18), (150, 82, 56)), "helmet": (80, 70, 66), "belt": (200, 60, 30), "shoulders": (96, 80, 70)},
+     "does": [("attack", {"shape": "behind", "size": 2.5, "warn": 2.5, "every": 7, "range": 20, "hold": False,
+                          "particle": "minecraft:explosion", "warn_sound": "minecraft:entity.tnt.primed",
+                          "sound": "minecraft:entity.generic.explode",
+                          "hit": [("damage", 9, "explosion"), ("knock", "away", 1.0)]})],
+     "loot": [("minecraft:gunpowder", 1, 3), ("createevenmorerecipes:salvaged_lamp", 1, 1, 0.25), ("minecraft:emerald", 0, 1)],
+     "about": "Lays a timed charge just behind you. When you hear the fuse, step forward, not back."},
+    {"id": "legion_lurker", "name": "Legion Lurker", "base": "husk", "health": 30, "damage": 6, "egg": (0x18181c, 0x606870),
+     "paint": {"body": ((12, 12, 16), (68, 72, 84)), "eyes": (200, 255, 210)},
+     "does": [("lurk", 6), ("leap", 60), ("on_hit", "minecraft:darkness", 4, 0)],
+     "loot": [("createevenmorerecipes:salvaged_lamp", 1, 1, 0.3), ("minecraft:string", 0, 2)],
+     "about": "Unseen in the dark until it is close, then it pounces. Light the tunnel: torches and lamps give it away."},
+    {"id": "drill_crawler", "name": "Drill Crawler", "base": "body", "machine": True, "health": 46, "armor": 8, "speed": 0.3, "damage": 6,
+     "knockback": 0.6, "egg": (0x50545c, 0xd8a840),
+     "body": {"size": (1.1, 0.9), "shadow": 0.6, "guarded": 0.6,
+              "colors": {"hull": (112, 100, 72), "dark": (52, 50, 54), "steel": (150, 156, 168), "glow": (255, 140, 30)},
+              "cubes": [("tread", (-10, 0, -8), (4, 5, 16), "dark"), ("tread", (6, 0, -8), (4, 5, 16), "dark"),
+                        ("hull", (-6, 3, -7), (12, 8, 12), "hull"), ("eye", (-4, 8, 5), (8, 2, 1), "glow"),
+                        ("drill", (-4, 3, 5), (8, 5, 3), "steel", "spin"), ("drill", (-3, 3, 8), (6, 4, 3), "dark", "spin"),
+                        ("drill", (-1, 4, 11), (2, 2, 4), "steel", "spin"),
+                        ("engine", (-4, 11, -6), (8, 4, 6), "dark"), ("engine", (-2, 15, -4), (3, 3, 3), "glow")],
+              "parts": [{"at": (0, 0.35, 0.7), "size": (0.6, 0.5), "health": 16, "cubes": ["drill"], "stops": "attack",
+                         "drops": ["createevenmorerecipes:salvaged_drill_bit"], "say": "Its drill snaps off!"},
+                        {"at": (0, 0.85, -0.2), "size": (0.6, 0.45), "health": 14, "cubes": ["engine"],
+                         "drops": ["createevenmorerecipes:salvaged_gearbox"], "say": "Its engine cracks open!"}]},
+     "does": [("resist", "projectile", 0.5),
+              ("attack", {"shape": "line", "size": 7, "width": 1.5, "warn": 1.2, "every": 5, "min": 2, "particle": "minecraft:crit",
+                          "warn_sound": "minecraft:block.grindstone.use", "sound": "minecraft:entity.iron_golem.attack",
+                          "hit": [("damage", 8), ("knock", "away", 0.8)]})],
+     "loot": [("createevenmorerecipes:salvaged_drill_bit", 0, 1), ("minecraft:redstone", 0, 2)],
+     "about": "A small digging machine that rushes along a marked lane. Break its drill to stop the rush, or its engine to kill it sooner."},
+    {"id": "legion_foreman", "name": "Legion Foreman", "base": "vindicator", "health": 160, "armor": 10, "damage": 8,
+     "knockback": 0.8, "scale": 1.3, "boss": "yellow", "holds": "createevenmorerecipes:pneumatic_pickaxe", "egg": (0x5a4632, 0xf0c030),
+     "paint": {"body": ((52, 40, 24), (160, 128, 76)), "helmet": (240, 192, 48), "chest": (80, 84, 94), "shoulders": (110, 114, 126),
+               "eyes": (255, 160, 40), "studs": (230, 190, 80)},
+     "does": [("buff", 14, "minecraft:resistance", 0), ("heal", 12, 6, 160), ("rally", 0.5),
+              ("summon", "createevenmorerecipes:legion_tunneler", 2, 360),
+              ("attack", {"shape": "circle", "size": 4, "warn": 1.5, "every": 7, "particle": "minecraft:poof",
+                          "warn_sound": "minecraft:block.anvil.land", "sound": "minecraft:entity.generic.explode",
+                          "hit": [("damage", 8), ("knock", "up", 0.8)]}),
+              ("below", 0.6, "attack", {"shape": "rain", "size": 2, "count": 6, "spread": 7, "warn": 1.8, "every": 10, "range": 24,
+                                        "particle": "minecraft:dust_plume", "warn_sound": "minecraft:block.gravel.break",
+                                        "sound": "minecraft:block.gravel.fall", "hit": [("damage", 7)]})],
+     "loot": [("createevenmorerecipes:salvaged_drill_bit", 2, 3), ("createevenmorerecipes:salvaged_lamp", 1, 2),
+              ("createevenmorerecipes:salvaged_canister", 1, 2), ("createevenmorerecipes:warforged_plate", 1, 2),
+              ("minecraft:emerald", 8, 14)],
+     "about": "Runs the diggings. It shores up and heals its crew and calls up Tunnelers; hurt, it brings the roof down. Kill the crew first."},
 ]

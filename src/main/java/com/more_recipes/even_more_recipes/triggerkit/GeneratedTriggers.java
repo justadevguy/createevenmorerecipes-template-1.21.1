@@ -78,6 +78,10 @@ final class GeneratedTriggers {
         new TriggerSpec("depth_charge", TriggerSpec.When.NEAR, "", 3.0, 4.0, 30, 20, true, 0, 0, false, 0,
             List.of(Act.a("sound", "minecraft:block.note_block.pling", 2.0D, 2.0D)), List.of(Act.a("explode", 2.0D), Act.a("blocks", "createevenmorerecipes:depth_charge", "minecraft:water", 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.5F, 0.5F, false, new double[][] {{4, 4, 4, 12, 12, 12}, {7, 12, 7, 9, 15, 9}, {7, 0, 7, 9, 4, 9}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("cracked_prop", TriggerSpec.When.NEAR, "", 3.0, 3.0, 30, 200, false, 0, 0, false, 0,
+            List.of(Act.a("sound", "minecraft:block.gravel.break", 2.0D, 0.5D), Act.a("particles", "minecraft:dust_plume", 40)), List.of(Act.a("sound", "minecraft:block.gravel.fall", 2.0D, 0.6D)), List.of(), List.of(),
+            null, 2.5D, 8.0D, false, SoundType.WOOD, 2.0F, 3.0F, false, new double[][] {{5, 0, 5, 11, 7, 11}, {6, 7, 7, 12, 14, 13}, {3, 14, 3, 13, 16, 13}},
             "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
