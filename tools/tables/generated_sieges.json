@@ -1,0 +1,18 @@
+{
+ "warband_horn": {
+  "hash": "a88b8b10547b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warband_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/warband_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sieges/warband_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_horn",
+   "createevenmorerecipes.siege.warband_horn",
+   "item.createevenmorerecipes.warband_horn.tooltip.summary",
+   "createevenmorerecipes.info.item.warband_horn"
+  ]
+ }
+}

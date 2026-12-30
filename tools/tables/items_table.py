@@ -240,4 +240,6 @@ ITEMS = [
     ("court_key", "minecraft:item/trial_key@#8a4fc0", [], {"name": "Court Key", "tip": "Wakes the lever of a _Summoning Circle_. Found where the Court digs.", "stack": 16}),
     # War Ruins III chat 3
     ("arc_coil", ("coil", (90, 160, 210), (200, 240, 255)), [], {"tip": "A live coil for _Arc_ weapons and sentries. Made on a _War Salvage Bench_."}),
+    # Village Siege chat 1
+    ("warband_pennant", ("sheet", (170, 48, 36)), [], {"tip": "Cut from the warband's standard. A village you held gives it to you.", "stack": 16}),
 ]
