@@ -1302,6 +1302,43 @@
    "item.createevenmorerecipes.hoarfrost_heart.tooltip.summary"
   ]
  },
+ "tide_key_shard": {
+  "hash": "18efb105596a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/tide_key_shard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tide_key_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.tide_key_shard",
+   "item.createevenmorerecipes.tide_key_shard.tooltip.summary"
+  ]
+ },
+ "tide_key": {
+  "hash": "64edde66532e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/tide_key.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tide_key.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/tide_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.tide_key",
+   "item.createevenmorerecipes.tide_key.tooltip.summary"
+  ]
+ },
+ "harbourmaster_core": {
+  "hash": "905fc26e7cac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/harbourmaster_core.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/harbourmaster_core.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.harbourmaster_core",
+   "item.createevenmorerecipes.harbourmaster_core.tooltip.summary"
+  ]
+ },
  "gloom_pulp": {
   "hash": "f3307bf232ef",
   "files": [

@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.ruins;
 
+import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.InteractionHand;
@@ -53,12 +55,12 @@ import net.minecraft.world.phys.Vec3;
  * A wave starts once the last one is dead; with nobody left in reach for half a minute the fight ends and its mobs leave.
  */
 public class WarDrumBlockEntity extends SmartBlockEntity {
-    private static final int REACH = 32, LEASH = 48, GIVE_UP = 600, PAUSE = 60, COOLDOWN = 36000, STEP = 10;
+    private static final int REACH = 32, LEASH = 48, GIVE_UP = 600, PAUSE = 60, COOLDOWN = 36000, STEP = 10, TIDE_REACH = 10;
 
     protected final List<List<String>> waves = new ArrayList<>();
     protected final List<UUID> alive = new ArrayList<>();
     protected String reward = "";
-    private int wave, delay, absent, size;
+    private int wave, delay, absent, size, tide; // tide: layers of the pit that fill as the waves go on
     private boolean perPlayer, paid;
     protected String key = ""; // an item the drum takes before it starts (the boss wing)
     protected long readyAt;
@@ -177,6 +179,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     private void startWave(ServerLevel server, int number) {
         wave = number;
         delay = PAUSE;
+        if (tide > 0 && number > 1)
+            tide(server, Math.min(number - 1, tide), true);
         alive.clear();
         for (String id : waves.get(number - 1)) {
             EntityType<?> type = EntityType.byString(id).orElse(null);
@@ -195,6 +199,18 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         bar.setProgress(1);
         began(server, number);
         setChanged();
+    }
+
+    /** Fills (or drains) the marked cells of the pit: light blocks from the lever's height up, within a small fixed box. */
+    private void tide(ServerLevel server, int layers, boolean flood) {
+        Block from = flood ? Blocks.LIGHT : Blocks.WATER;
+        BlockState to = (flood ? Blocks.WATER : Blocks.LIGHT).defaultBlockState();
+        if (!flood)
+            to = to.setValue(LightBlock.LEVEL, 0);
+        for (BlockPos at : BlockPos.betweenClosed(worldPosition.offset(-TIDE_REACH, 0, -TIDE_REACH),
+                worldPosition.offset(TIDE_REACH, layers - 1, TIDE_REACH)))
+            if (server.getBlockState(at).is(from))
+                server.setBlock(at, to, Block.UPDATE_CLIENTS);
     }
 
     /** A free place on the arena floor, 5 to 10 blocks out; above the drum if there is none. */
@@ -260,6 +276,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     protected void win(ServerLevel server, List<ServerPlayer> near) {
         over(server);
+        if (tide > 0)
+            tide(server, tide, false);
         wave = 0;
         paid = false;
         readyAt = server.getGameTime() + COOLDOWN;
@@ -287,6 +305,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     /** Calls the fight off: the mobs of the wave leave. */
     protected void end(ServerLevel server) {
         over(server);
+        if (tide > 0 && wave > 0)
+            tide(server, tide, false);
         for (UUID id : alive) {
             Entity mob = server.getEntity(id);
             if (mob != null)
@@ -328,6 +348,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         tag.put("waves", list);
         tag.putString("reward", reward);
         tag.putBoolean("per_player", perPlayer);
+        tag.putInt("tide", tide);
         tag.putString("key", key);
         tag.putBoolean("paid", paid);
         tag.putInt("wave", wave);
@@ -355,6 +376,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         }
         reward = tag.getString("reward");
         perPlayer = tag.getBoolean("per_player");
+        tide = tag.getInt("tide");
         key = tag.getString("key");
         paid = tag.getBoolean("paid");
         wave = tag.getInt("wave");

@@ -171,7 +171,26 @@ our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (
   `theTideDrainsAndFillsABasin`. Water Breathing skips no lever, seal or grate.
 - Loot here is plain supplies; chat 3 writes the drowned tables.
 
+## Drowned Vaults (chat 2): inhabitants and the Harbourmaster
+
+| What | Where it is |
+|---|---|
+| `brine_husk`, `sluice_sentry`, `kelp_weaver`, `riptide_breeze` | `enemies_table.py`, in the drowned loadouts (no new powers) |
+| `flooding_gauntlet` | pool `drowned_vaults/gauntlet`, behind the Flooded Galleries: four waves, `sluice_champion_trophy` |
+| `valve_puzzle` | pool `drowned_vaults/puzzle`, behind the Tide Chamber: four `tide_valve`s, a seal wall, two vaults |
+| `harbourmaster_hall` | hallway, weight 60: a lever that takes a `tide_key` |
+
+- **Rising pit:** an arena with `"tide": N` fills the `light[level=0]` marks from the lever's height up, one more layer each
+  wave (N layers at most), within 10 blocks, and drains them when the fight ends (`ruins/WarDrumBlockEntity.tide`). The marks
+  must be walled in, and doors stay on a deck above the top layer.
+- **Tide Valve** (triggers table, `sequence`): each fills its own glass gauge; open them from the lowest gold mark to the
+  highest. A wrong one empties every gauge; the fourth drops the Sluice Seals.
+- **Boss:** `drowned_harbourmaster` is a `"base": "body"` enemy. Breaking the lantern stops its summons, the anchor its chain.
+- Key: four `tide_key_shard` (drowned chests and vaults, the gauntlet) craft a `tide_key`. `harbourmaster_core` drops from the
+  boss; chat 4 makes the second key from it. Advancements `trial_rooms/tide_*`, `drowned_folk`, `sluice_champion`,
+  `harbourmaster`.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
 brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
-Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand.
+Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand. Drowned Vaults chat 2: the rising pit in a real fight, the valves by hand and the Harbourmaster fight were not tried by hand.
