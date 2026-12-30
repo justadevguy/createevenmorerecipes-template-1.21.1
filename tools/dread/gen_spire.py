@@ -44,7 +44,7 @@ block("dread_gauntlet", {"stone": stone, "metal": metal, "rune": rune}, [
 block("dread_monitor", {"metal": metal, "screen": screen, "stone": stone}, [
     box((3, 0, 3), (13, 2, 13), "stone"), box((7, 2, 7), (9, 6, 9), "metal"), box((1, 6, 6), (15, 15, 10), "metal"),
     box((2, 7, 5), (14, 14, 6), "screen"), box((2, 7, 10), (14, 14, 11), "screen")], loot=True)
-g.tag("minecraft:block/mineable/pickaxe", ["dread_monitor"])
+g.tag("minecraft:block/mineable/pickaxe", ["dread_monitor", "dread_seal", "dread_gauntlet"])
 
 g.save_texture("item/spire_chart", g.recolour(g.minecraft_texture("item/filled_map"), PURPLE))
 g.flat_item("spire_chart", "%s:item/spire_chart" % M)
@@ -77,6 +77,7 @@ text = {
     "block.%s.dread_seal" % M: "Dread Seal",
     "block.%s.dread_gauntlet" % M: "Dread Gauntlet",
     "block.%s.dread_monitor" % M: "Dread Monitor",
+    "block.%s.dread_monitor.tooltip.summary" % M: "Reads the nearest _Dread Gauntlet_, your best score and your pacts.",
     "item.%s.spire_chart" % M: "Spire Chart",
     K + "dread.spire_chart.none": "The chart finds no Spire near here",
     K + "dread.spire_chart.map": "Spire Map",

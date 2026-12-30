@@ -2416,6 +2416,7 @@ _GRATE = _DREAD + "dread_grate[east=true,north=true,south=true,waterlogged=false
 _SIGILS = [(_DREAD + "sigil_" + n, 1, 1, 1) for n in ("embers", "frost", "leech", "storm", "bulwark", "vigor", "swiftness", "delving")]
 
 LOADOUTS.update({
+    "shrine_guard": {"normal": [("skeleton", 2), ("zombie", 3)], "ominous": [("skeleton", 2), ("husk", 3)], "total": 4, "at_once": 2},
     "spire_gate": {"reward": "dread", "normal": [("zombie", 3), ("skeleton", 2), ("husk", 2), ("dread_stalker", 1)],
                    "ominous": [("zombie", 3), ("skeleton", 2), ("dread_stalker", 1)], "total": 9, "at_once": 3},
     "spire_traps": {"reward": "dread", "normal": [("stray", 2), ("bogged", 2), ("dread_arbalist", 2)],
@@ -2507,6 +2508,7 @@ def spire_shrine(b):
     b.put(c, 2, c, "crying_obsidian")
     b.put(c, 3, c, "amethyst_cluster[facing=up,waterlogged=false]")
     b.chest(c, 1, c - 2, "north", "spire_shrine")
+    b.spawner(c, 1, c + 3, "shrine_guard")
 
 
 STRUCTURES += [

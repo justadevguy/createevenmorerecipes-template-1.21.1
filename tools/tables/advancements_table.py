@@ -221,4 +221,5 @@ ADVANCEMENTS = [
     ('dread/warden', 'minecraft:chain', 'dread/dread_spire', 'Unchained', 'Beat the Chain Warden', {'kill': 'createevenmorerecipes:chain_warden'}),
     ('dread/sovereign', 'champion_sigil', 'dread/warden', 'Long Live Nobody', 'Beat the Dread Sovereign', {'kill': 'createevenmorerecipes:dread_sovereign', 'frame': 'challenge', 'xp': 300}),
     ('dread/gauntlet', 'dread_gauntlet', 'dread/chart', 'Endless', 'Set foot in a Dread Sanctum, where the Gauntlet waits', {'enter': 'createevenmorerecipes:dread_sanctum'}),
+    ('dread/monitor', 'dread_monitor', 'dread/gauntlet', 'Keeping Score', 'Make a Dread Monitor'),
 ]

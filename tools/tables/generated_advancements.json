@@ -1296,5 +1296,16 @@
    "advancements.createevenmorerecipes.dread.gauntlet.title",
    "advancements.createevenmorerecipes.dread.gauntlet.description"
   ]
+ },
+ "dread_monitor": {
+  "hash": "06b25e269ba4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/monitor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.monitor.title",
+   "advancements.createevenmorerecipes.dread.monitor.description"
+  ]
  }
 }
