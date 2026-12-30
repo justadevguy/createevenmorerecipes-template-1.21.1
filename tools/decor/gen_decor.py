@@ -297,6 +297,7 @@ BLOCKS = [
     ("alarm_beacon", "lamp", "minecraft:iron_block", "minecraft:block/glowstone@#ff3020|minecraft:block/iron_block@#50545c", "Alarm Beacon", {"light": 10, "blink": 20}),
     ("colossus_trophy", "statue", None, "minecraft:block/netherite_block|minecraft:block/gold_block", "Colossus Trophy", {"found": True}),
     ("assault_trophy", "statue", None, "minecraft:block/tnt_side|minecraft:block/polished_blackstone", "Demolition Trophy", {"found": True}),
+    ("capped_vent", "cube", None, "minecraft:block/dark_prismarine+grid:#b0703a", "Capped Vent", {"found": True}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

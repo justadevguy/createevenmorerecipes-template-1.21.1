@@ -32,6 +32,8 @@ public final class GeneratedAreaDevices {
         AreaKit.device("ruin_updraft", AreaDeviceSpec.beam(14, 1)
                 .does(GearAction.effect("minecraft:levitation", 1, 3))
                 .does(GearAction.effect("minecraft:slow_falling", 8, 0)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(5).particle("minecraft:small_gust"), false, MapColor.METAL);
+        AreaKit.device("ruin_current_jet", AreaDeviceSpec.beam(7, 1)
+                .does(GearAction.push(1.4)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(8).particle("minecraft:bubble_pop"), false, MapColor.METAL);
         AreaKit.device("ruin_rime_vent", AreaDeviceSpec.beam(6, 1)
                 .does(GearAction.damage(2f))
                 .does(GearAction.chill(4)).when(AreaDeviceSpec.Trigger.NEAR).spares(AreaDeviceSpec.Spares.MOBS).every(30).particle("minecraft:snowflake"), false, MapColor.METAL);
