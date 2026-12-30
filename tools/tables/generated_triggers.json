@@ -360,7 +360,7 @@
   ]
  },
  "tide_valve": {
-  "hash": "3aa23d259e99",
+  "hash": "a3d59b06759c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/tide_valve.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_valve.json",
