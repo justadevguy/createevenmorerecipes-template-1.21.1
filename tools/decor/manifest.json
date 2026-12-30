@@ -3004,6 +3004,143 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/frosted_grate.json"
     ]
   },
+  "brine_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/brine_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brine_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brine_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brine_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brine_bricks.json"
+    ]
+  },
+  "brine_bricks_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brine_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brine_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brine_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brine_bricks_slab.json"
+    ]
+  },
+  "brine_bricks_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brine_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brine_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brine_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brine_bricks_stairs.json"
+    ]
+  },
+  "brine_bricks_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brine_bricks_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brine_bricks_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brine_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brine_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brine_bricks_wall.json"
+    ]
+  },
+  "riveted_prismarine": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/riveted_prismarine.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_prismarine.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_prismarine.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_prismarine.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_prismarine.json"
+    ]
+  },
+  "riveted_prismarine_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/riveted_prismarine_slab.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_prismarine_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_prismarine_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_prismarine_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_prismarine_slab.json"
+    ]
+  },
+  "riveted_prismarine_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/riveted_prismarine_stairs.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_prismarine_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_prismarine_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_prismarine_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_prismarine_stairs.json"
+    ]
+  },
+  "riveted_prismarine_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/riveted_prismarine_wall.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_prismarine_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_prismarine_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_prismarine_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_prismarine_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_prismarine_wall.json"
+    ]
+  },
+  "porthole_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/porthole_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/porthole_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/porthole_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/porthole_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/porthole_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/porthole_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/porthole_lamp.json"
+    ]
+  },
+  "sluice_grate": {
+    "shape": "bars",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sluice_grate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_grate_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_grate_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_grate_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_grate_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_grate_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sluice_grate_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sluice_grate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sluice_grate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sluice_grate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sluice_grate.json"
+    ]
+  },
   "ominous_masonry": {
     "shape": "cube",
     "tool": "pickaxe",

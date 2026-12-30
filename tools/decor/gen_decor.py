@@ -269,6 +269,12 @@ BLOCKS = [
     ("carved_hoarstone", "cube", "minecraft:tuff", "minecraft:block/chiseled_tuff@#a9c6d8", "Carved Hoarstone"),
     ("icicle_lamp", "lamp", "minecraft:packed_ice", "minecraft:block/sea_lantern@#bfe8ff|minecraft:block/blue_ice", "Icicle Lamp", {"light": 14}),
     ("frosted_grate", "bars", "minecraft:iron_block", "minecraft:block/iron_bars@#bcd8ee", "Frosted Grate"),
+    # Drowned Vaults chat 3
+    ("brine_bricks", "set", "minecraft:prismarine_bricks", "minecraft:block/prismarine_bricks@#5a9c94", "Brine Brick"),
+    ("riveted_prismarine", "set", "minecraft:dark_prismarine", "minecraft:block/dark_prismarine+rivets:#8ad8c8", "Riveted Prismarine"),
+    ("porthole_lamp", "lamp", "minecraft:copper_block", "minecraft:block/sea_lantern@#a8ecec|minecraft:block/copper_block+rivets:#e0b080",
+     "Porthole Lamp", {"light": 15}),
+    ("sluice_grate", "bars", "minecraft:copper_block", "minecraft:block/iron_bars@#8ab8a8", "Sluice Grate"),
     ("ominous_masonry", "set", None, "minecraft:block/deepslate_bricks@#4a6a66", "Ominous Masonry",
      {"craft": (["DDD", "DGD", "DDD"], {"D": "minecraft:deepslate_bricks", "G": "createevenmorerecipes:gloom_pulp"}, 8)}),
     ("ominous_tile", "set", "createevenmorerecipes:ominous_masonry", "minecraft:block/deepslate_tiles@#55486e", "Ominous Tile"),

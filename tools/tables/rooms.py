@@ -46,10 +46,10 @@ THEMES = {
               "wall": "tuff_bricks|tuff_bricks|polished_tuff|createevenmorerecipes:frost_quartz_bricks|createevenmorerecipes:hoar_tile",
               "trim": "createevenmorerecipes:frost_quartz_block", "roof": "polished_tuff|tuff_bricks",
               "pillar": "createevenmorerecipes:frost_quartz_pillar", "light": "soul_lantern[hanging=true]"},
-    "drowned": {"floor": "prismarine_bricks|tuff_bricks|prismarine_bricks", "surface": "prismarine_bricks",
-                "wall": "prismarine_bricks|prismarine_bricks|dark_prismarine|waxed_weathered_cut_copper|tuff_bricks",
+    "drowned": {"floor": "prismarine_bricks|tuff_bricks|createevenmorerecipes:brine_bricks", "surface": "createevenmorerecipes:brine_bricks",
+                "wall": "prismarine_bricks|createevenmorerecipes:brine_bricks|dark_prismarine|waxed_weathered_cut_copper|tuff_bricks|createevenmorerecipes:riveted_prismarine",
                 "trim": "waxed_oxidized_cut_copper", "roof": "dark_prismarine|tuff_bricks",
-                "pillar": "waxed_weathered_copper", "light": "sea_lantern"},
+                "pillar": "waxed_weathered_copper", "light": "createevenmorerecipes:porthole_lamp"},
 }
 OPPOSITE = {"n": "south", "s": "north", "e": "west", "w": "east"}
 _FLIP = {"x": {"east": "west", "west": "east", "left": "right", "right": "left"},

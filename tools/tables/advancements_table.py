@@ -122,6 +122,13 @@ ADVANCEMENTS = [
     ("trial_rooms/sluice_champion", "sluice_champion_trophy", "trial_rooms/tide_shard", "Above the Waterline", "Win the Flooding Gauntlet", {"frame": "goal"}),
     ("trial_rooms/harbourmaster", "harbourmaster_core", "trial_rooms/tide_key", "Dock Closed", "Defeat the Drowned Harbourmaster",
      {"kill": "createevenmorerecipes:drowned_harbourmaster", "frame": "challenge", "xp": 100}),
+    # Drowned Vaults chat 3
+    ("trial_rooms/pearl", "brine_pearl", "trial_rooms/tide_shard", "Brine Pearl", "Find a Brine Pearl"),
+    ("trial_rooms/anchor", "anchor_flail", "trial_rooms/pearl", "Anchors Aweigh", "Forge an Anchor Flail", {"frame": "goal"}),
+    ("trial_rooms/tidewrought", "tidewrought_chestplate", "trial_rooms/pearl", "Scales of the Deep", "Wear the whole Tidewrought set",
+     {"get": ["createevenmorerecipes:tidewrought_%s" % p for p in ("helmet", "chestplate", "leggings", "boots")], "every": True, "frame": "goal"}),
+    ("trial_rooms/ballast", "ballast_boots", "trial_rooms/pearl", "Walking the Floor", "Make Ballast Boots"),
+    ("trial_rooms/breath", "air_flask", "trial_rooms/pearl", "Deep Breath", "Make an Air Flask"),
     # Trial Chambers expansion chat 3
     ("trial_rooms/archivist", "archivist_trophy", "trial_rooms/root", "Overdue", "Recover the Archivist Trophy from an Archive"),
     ("trial_rooms/broodkeeper", "broodkeeper_trophy", "trial_rooms/root", "Mind the Pens", "Recover the Broodkeeper Trophy from a Menagerie"),

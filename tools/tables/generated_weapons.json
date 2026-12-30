@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "3a7dc2be2634",
+  "hash": "9673fd3d75a1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "36bf21725236",
+  "hash": "f4e442234d0a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "d19b1834f4de",
+  "hash": "44c40a38c02b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -54,7 +54,7 @@
   ]
  },
  "pavise_shield": {
-  "hash": "1af570aefc64",
+  "hash": "271a7f4bc2a9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield.json",
@@ -70,7 +70,7 @@
   ]
  },
  "rimebreaker_hammer": {
-  "hash": "6eea445eda41",
+  "hash": "9cdb68ce5da8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
@@ -89,7 +89,7 @@
   ]
  },
  "hexbane_sword": {
-  "hash": "f48b66a4beb0",
+  "hash": "ecbd9861a0a2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/hexbane_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/hexbane_sword.json",
@@ -107,8 +107,27 @@
    "createevenmorerecipes.info.item.hexbane_sword"
   ]
  },
+ "anchor_flail": {
+  "hash": "3795a7e3f8e0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/anchor_flail.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/anchor_flail.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/anchor_flail.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:anchor_flail"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.anchor_flail",
+   "item.createevenmorerecipes.anchor_flail.tooltip.summary",
+   "createevenmorerecipes.info.item.anchor_flail"
+  ]
+ },
  "arc_sword": {
-  "hash": "d30d383f19cc",
+  "hash": "49f40117c932",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
@@ -127,7 +146,7 @@
   ]
  },
  "arc_dagger": {
-  "hash": "30097ea43d01",
+  "hash": "ce1e67f61d5e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
@@ -146,7 +165,7 @@
   ]
  },
  "arc_hammer": {
-  "hash": "bd78438ab156",
+  "hash": "c66774ad2397",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",
@@ -165,7 +184,7 @@
   ]
  },
  "pneumatic_pickaxe": {
-  "hash": "a56c8b6c34cc",
+  "hash": "2214167d5e2a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/pneumatic_pickaxe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pneumatic_pickaxe.json",
@@ -184,7 +203,7 @@
   ]
  },
  "dread_scythe": {
-  "hash": "bb47346e1ed3",
+  "hash": "1ab71cb6b73b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_scythe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_scythe.json",
@@ -203,7 +222,7 @@
   ]
  },
  "dread_shield": {
-  "hash": "6d9335b4094d",
+  "hash": "cd81a384906f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_shield.json",

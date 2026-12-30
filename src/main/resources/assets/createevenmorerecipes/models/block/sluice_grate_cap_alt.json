@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_cap_alt",
+  "textures": {
+    "particle": "createevenmorerecipes:block/decor/sluice_grate",
+    "bars": "createevenmorerecipes:block/decor/sluice_grate",
+    "edge": "createevenmorerecipes:block/decor/sluice_grate"
+  },
+  "render_type": "minecraft:cutout"
+}

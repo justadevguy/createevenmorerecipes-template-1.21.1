@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:riveted_prismarine"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:riveted_prismarine_wall"
+  }
+}

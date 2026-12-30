@@ -153,6 +153,16 @@ public interface GearAction {
         };
     }
 
+    /** Fills the air bar. */
+    static GearAction air() {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                target.setAirSupply(target.getMaxAirSupply());
+            }
+        };
+    }
+
     /** Freezes what can freeze, as powder snow does: fully frozen for this long, and hurt by it. */
     static GearAction chill(int seconds) {
         return new GearAction() {
