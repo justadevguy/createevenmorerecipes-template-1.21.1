@@ -257,7 +257,7 @@
   ]
  },
  "warchief_hammer": {
-  "hash": "0c18a775ba87",
+  "hash": "75b89cd2646e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warchief_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warchief_hammer.json"
