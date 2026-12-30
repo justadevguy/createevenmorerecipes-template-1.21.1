@@ -1714,5 +1714,113 @@
    "item.createevenmorerecipes.war_filter",
    "item.createevenmorerecipes.war_filter.tooltip.summary"
   ]
+ },
+ "sigil_embers": {
+  "hash": "95fdaf80e0c9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_embers.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_embers.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_embers",
+   "item.createevenmorerecipes.sigil_embers.tooltip.summary"
+  ]
+ },
+ "sigil_frost": {
+  "hash": "059d64d8a5c9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_frost.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_frost.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_frost",
+   "item.createevenmorerecipes.sigil_frost.tooltip.summary"
+  ]
+ },
+ "sigil_leech": {
+  "hash": "73aa1e3972e7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_leech.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_leech.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_leech",
+   "item.createevenmorerecipes.sigil_leech.tooltip.summary"
+  ]
+ },
+ "sigil_storm": {
+  "hash": "39ca1b863e69",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_storm.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_storm.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_storm",
+   "item.createevenmorerecipes.sigil_storm.tooltip.summary"
+  ]
+ },
+ "sigil_bulwark": {
+  "hash": "e63c2a7a2913",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_bulwark.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_bulwark.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_bulwark",
+   "item.createevenmorerecipes.sigil_bulwark.tooltip.summary"
+  ]
+ },
+ "sigil_vigor": {
+  "hash": "391f01d0744b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_vigor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_vigor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_vigor",
+   "item.createevenmorerecipes.sigil_vigor.tooltip.summary"
+  ]
+ },
+ "sigil_swiftness": {
+  "hash": "2383318450ca",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_swiftness.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_swiftness.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_swiftness",
+   "item.createevenmorerecipes.sigil_swiftness.tooltip.summary"
+  ]
+ },
+ "sigil_delving": {
+  "hash": "4661a0fb8516",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sigil_delving.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_delving.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sigil_delving",
+   "item.createevenmorerecipes.sigil_delving.tooltip.summary"
+  ]
+ },
+ "warband_pennant": {
+  "hash": "5ab3a67b76b6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warband_pennant.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_pennant.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_pennant",
+   "item.createevenmorerecipes.warband_pennant.tooltip.summary"
+  ]
  }
 }

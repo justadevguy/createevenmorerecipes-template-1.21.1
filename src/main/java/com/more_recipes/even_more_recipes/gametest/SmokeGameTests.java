@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.gametest;
 
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import com.more_recipes.even_more_recipes.acts.Acts;
 import java.util.TreeMap;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
@@ -1015,8 +1017,22 @@ public class SmokeGameTests {
      */
     @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
     public static void theFrozenVaultsGenerateBehindTheirGate(GameTestHelper helper) {
-        List<String> deep = List.of("frozen_gauntlet", "thaw_puzzle", "rimewarden_hall", "buried_engine", "frozen_archive",
-            "hoarfrost_barracks", "deep_vault", "snowdrift_passage", "ice_bridge");
+        wingGenerates(helper, "frost_gate", List.of("glacier_galleries", "frozen_cistern", "icebound_reliquary"),
+            List.of("frozen_gauntlet", "thaw_puzzle", "rimewarden_hall", "buried_engine", "frozen_archive",
+                "hoarfrost_barracks", "deep_vault", "snowdrift_passage", "ice_bridge"));
+    }
+
+    /** The same for the Sluice Gate and the Drowned Vaults behind it. */
+    @GameTest(template = TEMPLATE, batch = "smoke_structures", timeoutTicks = 1200)
+    public static void theDrownedVaultsGenerateBehindTheirGate(GameTestHelper helper) {
+        wingGenerates(helper, "sluice_gate", List.of("flooded_galleries", "tide_chamber", "sunken_strongroom"),
+            List.of("leaking_passage", "grate_bridge"));
+    }
+
+    private static void wingGenerates(GameTestHelper helper, String gate, List<String> branches, List<String> deep) {
+        List<String> all = new ArrayList<>(deep);
+        all.addAll(branches);
+        all.add(gate);
         ServerLevel level = helper.getLevel();
         Structure chambers = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
             .getOrThrow(BuiltinStructures.TRIAL_CHAMBERS);
@@ -1030,21 +1046,44 @@ public class SmokeGameTests {
             Set<String> rooms = new HashSet<>();
             for (StructurePiece piece : start.getPieces()) {
                 String element = piece instanceof PoolElementStructurePiece p ? p.getElement().toString() : "";
-                for (String room : new String[] {"frost_gate", "glacier_galleries", "frozen_cistern", "icebound_reliquary",
-                    "frost_alcove", "snowdrift_passage", "ice_bridge", "frozen_gauntlet", "thaw_puzzle", "rimewarden_hall",
-                    "buried_engine", "frozen_archive", "hoarfrost_barracks", "deep_vault"}) {
+                for (String room : all) {
                     if (element.contains("trial/" + room)) {
                         rooms.add(room);
                     }
                 }
             }
             rooms.forEach(room -> found.merge(room, 1, Integer::sum));
-            gates += rooms.contains("frost_gate") ? 1 : 0;
-            whole += rooms.containsAll(List.of("glacier_galleries", "frozen_cistern", "icebound_reliquary")) ? 1 : 0;
+            gates += rooms.contains(gate) ? 1 : 0;
+            whole += rooms.containsAll(branches) ? 1 : 0;
         }
-        CreateEvenMoreRecipes.LOGGER.info("[frozen vaults] {} chambers: {} with a whole wing, rooms {}", tried, whole, found);
+        CreateEvenMoreRecipes.LOGGER.info("[{}] {} chambers: {} with a whole wing, rooms {}", gate, tried, whole, found);
         if (whole == 0 || !found.keySet().containsAll(deep)) {
-            helper.fail(tried + " chambers, " + gates + " with a Frost Gate, " + whole + " whole, or a room missing: " + found);
+            helper.fail(tried + " chambers, " + gates + " with " + gate + ", " + whole + " whole, or a room missing: " + found);
+        }
+        helper.succeed();
+    }
+
+    /** A tide lever's two halves: draining leaves marks where the water was (and empties waterlogged blocks), filling restores it. */
+    @GameTest(template = TEMPLATE, batch = "smoke_structures")
+    public static void theTideDrainsAndFillsABasin(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos from = helper.absolutePos(REL);
+        for (BlockPos at : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(5, 2, 1))) {
+            boolean inside = at.getX() >= from.getX() && at.getX() < from.getX() + 5 && at.getY() >= from.getY()
+                && at.getZ() == from.getZ();
+            level.setBlockAndUpdate(at, inside ? Blocks.WATER.defaultBlockState() : Blocks.STONE.defaultBlockState());
+        }
+        Block clam = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "snapping_clam"));
+        level.setBlockAndUpdate(from.east(2), clam.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
+        Acts.blocks(level, from.west(), "minecraft:water", "minecraft:light", 2);
+        for (int x = 0; x < 5; x++) {
+            if (!level.getFluidState(from.east(x)).isEmpty()) {
+                helper.fail("water left after draining, " + x + " along");
+            }
+        }
+        Acts.blocks(level, from.west(), "minecraft:light", "minecraft:water", 2);
+        if (!level.getBlockState(from.east(4)).is(Blocks.WATER) || !level.getBlockState(from.east(2)).is(clam)) {
+            helper.fail("filling did not restore the basin, or washed the clam away");
         }
         helper.succeed();
     }

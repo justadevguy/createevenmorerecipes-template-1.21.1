@@ -61,7 +61,8 @@ public final class DreadSwap {
                         vaults.add(entry.getKey().immutable());
                 }
             }
-        spawners.forEach(pos -> corruptSpawner(level, pos));
+        int omenLevel = omen ? player.getEffect(Dread.OMEN).getAmplifier() : 0;
+        spawners.forEach(pos -> corruptSpawner(level, pos, omenLevel));
         vaults.forEach(pos -> corruptVault(level, pos));
     }
 
@@ -75,13 +76,17 @@ public final class DreadSwap {
 
     /** Swaps a vanilla trial spawner for a Dread one built from its ominous config. Not while it is busy paying out. */
     public static boolean corruptSpawner(ServerLevel level, BlockPos pos) {
+        return corruptSpawner(level, pos, 0);
+    }
+
+    public static boolean corruptSpawner(ServerLevel level, BlockPos pos, int omen) {
         BlockState state = level.getBlockState(pos);
         if (!state.is(Blocks.TRIAL_SPAWNER) || !(level.getBlockEntity(pos) instanceof TrialSpawnerBlockEntity spawner))
             return false;
         TrialSpawnerState phase = state.getValue(TrialSpawnerBlock.STATE);
         if (phase == TrialSpawnerState.WAITING_FOR_REWARD_EJECTION || phase == TrialSpawnerState.EJECTING_REWARD)
             return false;
-        TrialSpawnerConfig config = DreadWaves.harden(spawner.getTrialSpawner().getOminousConfig());
+        TrialSpawnerConfig config = DreadWaves.harden(spawner.getTrialSpawner().getOminousConfig(), omen);
         if (config.spawnPotentialsDefinition().isEmpty())
             return false;
         CompoundTag original = spawner.saveWithoutMetadata(level.registryAccess());
@@ -97,6 +102,7 @@ public final class DreadSwap {
             .setValue(TrialSpawnerBlock.STATE, TrialSpawnerState.WAITING_FOR_PLAYERS));
         BlockEntity dread = level.getBlockEntity(pos);
         dread.loadWithComponents(data, level.registryAccess());
+        original.putInt("dread_level", omen);
         dread.setData(Dread.ORIGINAL, original);
         dread.setChanged();
         level.levelEvent(3020, pos, 1);
@@ -109,7 +115,7 @@ public final class DreadSwap {
         BlockEntity dread = level.getBlockEntity(pos);
         // Only a swap stores more than the mobs' spawn counter; a structure's spawner keeps its own config and starts a new count.
         if (dread == null || !dread.hasData(Dread.ORIGINAL)
-            || dread.getData(Dread.ORIGINAL).getAllKeys().stream().allMatch("dread_spawned"::equals)) {
+            || dread.getData(Dread.ORIGINAL).getAllKeys().stream().allMatch(key -> key.startsWith("dread_"))) {
             if (dread != null)
                 dread.removeData(Dread.ORIGINAL);
             level.setBlockAndUpdate(pos, level.getBlockState(pos).setValue(TrialSpawnerBlock.OMINOUS, true));

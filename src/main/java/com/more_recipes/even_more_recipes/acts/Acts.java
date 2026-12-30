@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.acts;
 
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import com.more_recipes.even_more_recipes.siege.Sieges;
 import net.minecraft.world.entity.OwnableEntity;
 import com.more_recipes.even_more_recipes.court.BoundVex;
 import com.more_recipes.even_more_recipes.court.CourtMagic;
@@ -53,6 +55,7 @@ import net.minecraft.world.entity.monster.Enemy;
  */
 public final class Acts {
     private static final int MOST_BLOCKS = 256;
+    private static final int MOST_WATER = 4096;
 
     private Acts() {
     }
@@ -148,6 +151,7 @@ public final class Acts {
                 if (seen != null)
                     run(new Ctx(level, seen.position(), seen.blockPosition(), self, List.of(seen)), act.acts(1));
             }
+            case "siege_warning" -> siegeWarning(ctx);
             case "cooldown" -> {
             } // read by ItemHooks
             case "allies" -> {
@@ -176,6 +180,24 @@ public final class Acts {
                     run(ctx, act.acts(1));
             }
             default -> CreateEvenMoreRecipes.LOGGER.warn("unknown action {}", act.kind());
+        }
+    }
+
+    private static void siegeWarning(Ctx ctx) {
+        ServerLevel level = ctx.level();
+        Sieges.Siege siege = Sieges.at(level, ctx.block(), 64);
+        if (siege == null)
+            return;
+        Component text = Sieges.warning(level, siege);
+        ctx.targets().forEach(t -> {
+            if (t instanceof Player player)
+                player.displayClientMessage(text, true);
+        });
+        level.playSound(null, ctx.block(), sound("minecraft:block.bell.use"), SoundSource.BLOCKS, 3.0F, 1.0F);
+        Vec3 way = Sieges.toward(siege.bearing());
+        for (double out = 1; out <= 8; out += 0.5) {
+            Vec3 at = ctx.at().add(way.scale(out));
+            level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.8, at.z, 1, 0.02, 0.02, 0.02, 0);
         }
     }
 
@@ -303,22 +325,31 @@ public final class Acts {
 
     /**
      * Turns every block that matches {@code from} (id or "#tag") within reach into {@code to}, and those touching them, as the
-     * Rime Seals melt. "air" breaks them with their particles.
+     * Rime Seals melt. "air" breaks them with their particles. From or to water it is a tide: a whole basin at a time, and
+     * draining takes the water out of waterlogged blocks too.
      */
     public static void blocks(ServerLevel level, BlockPos origin, String from, String to, int reach) {
         boolean tag = from.startsWith("#");
         TagKey<Block> key = tag ? BlockTags.create(ResourceLocation.parse(from.substring(1))) : null;
         Block plain = tag ? null : BuiltInRegistries.BLOCK.get(ResourceLocation.parse(from));
         BlockState next = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(to)).defaultBlockState();
+        boolean drains = plain == Blocks.WATER;
+        int most = drains || next.is(Blocks.WATER) ? MOST_WATER : MOST_BLOCKS;
         Deque<BlockPos> open = new ArrayDeque<>();
         for (BlockPos at : BlockPos.betweenClosed(origin.offset(-reach, -reach, -reach), origin.offset(reach, reach, reach)))
             open.add(at.immutable());
-        for (int done = 0; !open.isEmpty() && done < MOST_BLOCKS; ) {
+        for (int done = 0; !open.isEmpty() && done < most; ) {
             BlockPos at = open.poll();
             BlockState state = level.getBlockState(at);
-            if (tag ? !state.is(key) : !state.is(plain))
+            boolean logged = drains && state.hasProperty(BlockStateProperties.WATERLOGGED)
+                && state.getValue(BlockStateProperties.WATERLOGGED);
+            if (!logged && (tag ? !state.is(key) : !state.is(plain)))
                 continue;
-            if (next.is(Blocks.AIR))
+            if (logged)
+                level.setBlockAndUpdate(at, state.setValue(BlockStateProperties.WATERLOGGED, false));
+            else if (drains && next.is(Blocks.AIR))
+                level.setBlockAndUpdate(at, next);
+            else if (next.is(Blocks.AIR))
                 level.destroyBlock(at, false);
             else if (!next.equals(state))
                 level.setBlockAndUpdate(at, next);

@@ -1,12 +1,60 @@
 {
  "arc": {
-  "hash": "586db9243892",
+  "hash": "77964aafc9d2",
   "files": [],
   "tags": [],
   "lang": []
  },
  "pneumatic": {
-  "hash": "d3e1baec6019",
+  "hash": "c0e9cf263402",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_embers": {
+  "hash": "1928ef77f187",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_frost": {
+  "hash": "f13906ad4b3e",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_leech": {
+  "hash": "a465e710035c",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_storm": {
+  "hash": "ef74ab4a7ddb",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_bulwark": {
+  "hash": "fbc56e9e113a",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_vigor": {
+  "hash": "b5ef2df26634",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_swiftness": {
+  "hash": "51e09e1ecfd4",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sigil_delving": {
+  "hash": "d1d99a3dd2cf",
   "files": [],
   "tags": [],
   "lang": []

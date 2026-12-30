@@ -95,7 +95,10 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/trial_drowned.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_drowned.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/trial_drowned_ominous.json"
   ],
   "tags": [],
   "lang": [
@@ -736,6 +739,72 @@
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
    "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_sluice_gate": {
+  "hash": "ae08b3f8ec45",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/sluice_gate.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_flooded_galleries": {
+  "hash": "53ffbf4c57ed",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/flooded_galleries.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_tide_chamber": {
+  "hash": "88852d45e34f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/tide_chamber.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_sunken_strongroom": {
+  "hash": "a5f72e68fe64",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/sunken_strongroom.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_drowned_alcove": {
+  "hash": "7a58c930ee5b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/drowned_alcove.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_leaking_passage": {
+  "hash": "69907f938245",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/leaking_passage.nbt"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "trial_grate_bridge": {
+  "hash": "f331210ba10f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/trial/grate_bridge.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json"
   ],
   "tags": [],
   "lang": []

@@ -192,6 +192,31 @@
    "createevenmorerecipes.info.item.ruin_updraft"
   ]
  },
+ "ruin_current_jet": {
+  "hash": "b195ef1886be",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_current_jet_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_current_jet_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_current_jet_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ruin_current_jet/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ruin_current_jet.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ruin_current_jet.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ruin_current_jet.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ruin_current_jet"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ruin_current_jet",
+   "block.createevenmorerecipes.ruin_current_jet.tooltip.summary",
+   "block.createevenmorerecipes.ruin_current_jet.tooltip.condition1",
+   "block.createevenmorerecipes.ruin_current_jet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.ruin_current_jet"
+  ]
+ },
  "ruin_rime_vent": {
   "hash": "6845c9c75c34",
   "files": [

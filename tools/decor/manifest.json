@@ -3505,5 +3505,16 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tunnel_lamp.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tunnel_lamp.json"
     ]
+  },
+  "capped_vent": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/capped_vent.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/capped_vent.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/capped_vent.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/capped_vent.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/capped_vent.json"
+    ]
   }
 }

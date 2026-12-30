@@ -1,0 +1,128 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:sigil_embers"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.sigil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.sigil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/key",
+  "criteria": {
+    "sigil_embers": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_embers"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_frost": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_frost"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_leech": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_leech"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_storm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_storm"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_bulwark": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_bulwark"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_vigor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_vigor"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_swiftness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_swiftness"
+            ]
+          }
+        ]
+      }
+    },
+    "sigil_delving": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sigil_delving"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sigil_embers",
+      "sigil_frost",
+      "sigil_leech",
+      "sigil_storm",
+      "sigil_bulwark",
+      "sigil_vigor",
+      "sigil_swiftness",
+      "sigil_delving"
+    ]
+  ]
+}

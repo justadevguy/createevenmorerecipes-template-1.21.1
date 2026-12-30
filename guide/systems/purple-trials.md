@@ -30,6 +30,22 @@ where the old spawner gave one), `loot_table/dread/hazards` as the ominous item 
 half-health copies, not tracked by the spawner). Mob number `total / 2 + 1` is the champion: 4x health, +60% damage, 1.25x size,
 two modifiers, boss bar within 40 blocks, drops a Dread Key.
 
+## Harder Omens, pacts and sigils (Dread Trials II chat 1)
+
+- **Omen II and III:** `bottle_of_dread_2` / `_3` (effect amplifier 1 / 2). `DreadSwap` passes the level to `DreadWaves.harden`
+  (more mobs, `spawner_reward_2` / `_3`) and saves it as `dread_level` in the spawner's `dread_original`. Every mob gets two
+  modifiers from II; the champion three at III.
+- **Elites:** `dread_stalker`, `dread_arbalist`, `dread_brute` (`enemies_table.py`) join every Dread wave and the Sanctum spawners.
+- **Champion types** (`DreadFight.ATTACKS`): Reaver (cone), Hexer (marked circle), Gaoler (line that drags in), run by `MobCombos`.
+  `DreadFight` also ticks the five newer modifiers: frost, blinking, summoner, thorned, chaining.
+- **Events** (`DreadEvents`): at half the wave (again near the end at III) darkness, evoker fangs, or a ring closing from 12 to 4 blocks.
+- **Pacts** (`DreadAltarBlock`, `DreadPacts`): Frailty (bone), Wrath (blaze powder), Famine (rotten flesh), Lead (chain), in the
+  `dread_pacts` player attachment (lost on death). A Dread Vault that takes a key pays one `dread/pact_bonus` roll for each pact
+  held through 6 Dread kills, plus the Omen level proven by 6 kills, then clears both.
+- **Sigils** (`DreadSigils`, `tools/dread/sigils.py`): loot only; one per Dreadite piece as the `sigil` data component. The effects
+  are item hooks under `sigil:<name>` (run `item_hooks.py`). The Sigil Anvil (`devices_table.py`) fits one, and takes it out of
+  a piece put in with no sigil waiting.
+
 ## Dread Sanctum
 
 A single-template jigsaw structure (29x11x29, buried at y -40..-20, trial chamber biomes, spacing 48 chunks, kept 6 chunks from

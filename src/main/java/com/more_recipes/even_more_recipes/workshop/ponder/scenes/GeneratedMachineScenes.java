@@ -402,6 +402,7 @@ public final class GeneratedMachineScenes {
         "parts_bin",
         "sheet_locker",
         "dread_plinth",
+        "sigil_anvil",
         "low_tank_alarm",
         "full_tank_alarm",
         "yield_monitor",
@@ -766,6 +767,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("sheet_locker", GeneratedMachineScenes::sheetLocker, tag);
         helper.forComponents(id("dread_plinth"))
             .addStoryBoard("dread_plinth", GeneratedMachineScenes::dreadPlinth, tag);
+        helper.forComponents(id("sigil_anvil"))
+            .addStoryBoard("sigil_anvil", GeneratedMachineScenes::sigilAnvil, tag);
         helper.forComponents(id("low_tank_alarm"))
             .addStoryBoard("low_tank_alarm", GeneratedMachineScenes::lowTankAlarm, AllCreatePonderTags.REDSTONE, tag);
         helper.forComponents(id("full_tank_alarm"))
@@ -9685,6 +9688,33 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Funnels, belts and arms work with it, and a comparator reads how full it is.");
         scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void sigilAnvil(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("sigil_anvil", "Using the Sigil Anvil");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(153)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Fits a sigil into Dreadite gear. Put in a piece that already has one, with no sigil waiting, to take it out again and get both back. One sigil per piece. Needs 16 RPM.");
+        scene.idle(163);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 3, 1, 2), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A shaft drives it.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

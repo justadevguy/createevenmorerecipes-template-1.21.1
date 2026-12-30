@@ -68,6 +68,17 @@ public final class Dread {
     public static final Supplier<AttachmentType<CompoundTag>> VAULT_MEMORY = ATTACHMENTS.register("dread_vault_memory",
         () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).build());
 
+    public static final Supplier<AttachmentType<CompoundTag>> PACTS = ATTACHMENTS.register("dread_pacts",
+        () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).build());
+
+    public static final DeferredBlock<DreadAltarBlock> ALTAR = CreateEvenMoreRecipes.BLOCKS.register("dread_altar",
+        () -> new DreadAltarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE).noOcclusion()));
+    public static final DeferredItem<BlockItem> ALTAR_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ALTAR);
+    public static final DeferredItem<DreadBottleItem> BOTTLE_2 = CreateEvenMoreRecipes.ITEMS.register("bottle_of_dread_2",
+        () -> new DreadBottleItem(new Item.Properties().stacksTo(16), 1));
+    public static final DeferredItem<DreadBottleItem> BOTTLE_3 = CreateEvenMoreRecipes.ITEMS.register("bottle_of_dread_3",
+        () -> new DreadBottleItem(new Item.Properties().stacksTo(16), 2));
+
     public static final DeferredBlock<DreadSpawnerBlock> SPAWNER = CreateEvenMoreRecipes.BLOCKS.register("dread_trial_spawner",
         () -> new DreadSpawnerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TRIAL_SPAWNER)));
     public static final DeferredBlock<DreadVaultBlock> VAULT = CreateEvenMoreRecipes.BLOCKS.register("dread_vault",
@@ -75,7 +86,7 @@ public final class Dread {
     public static final DeferredItem<BlockItem> SPAWNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SPAWNER);
     public static final DeferredItem<BlockItem> VAULT_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(VAULT);
     public static final DeferredItem<DreadBottleItem> BOTTLE = CreateEvenMoreRecipes.ITEMS.register("bottle_of_dread",
-        () -> new DreadBottleItem(new Item.Properties().stacksTo(16)));
+        () -> new DreadBottleItem(new Item.Properties().stacksTo(16), 0));
 
     public static final DeferredItem<DreadChartItem> CHART = CreateEvenMoreRecipes.ITEMS.register("dread_chart",
         () -> new DreadChartItem(new Item.Properties().stacksTo(16)));
@@ -121,6 +132,7 @@ public final class Dread {
         EFFECTS.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
         ENTITIES.register(modEventBus);
+        DreadSigils.COMPONENTS.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent event) ->
             event.put(GUARDIAN.get(), DreadGuardian.attributes().build()));
         modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) -> {
@@ -130,7 +142,7 @@ public final class Dread {
     }
 
     public static List<Item> tabItems() {
-        return List.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
+        return List.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
     }
 
     public static ResourceKey<LootTable> loot(String name) {

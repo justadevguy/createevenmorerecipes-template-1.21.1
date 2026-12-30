@@ -1230,5 +1230,71 @@
    "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.title",
    "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.description"
   ]
+ },
+ "dread_omen3": {
+  "hash": "65889a851c43",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/omen3.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.omen3.title",
+   "advancements.createevenmorerecipes.dread.omen3.description"
+  ]
+ },
+ "dread_sigil": {
+  "hash": "720599305e5e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/sigil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.sigil.title",
+   "advancements.createevenmorerecipes.dread.sigil.description"
+  ]
+ },
+ "village_siege_root": {
+  "hash": "d2d904e76dd8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/root.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.root.title",
+   "advancements.createevenmorerecipes.village_siege.root.description"
+  ]
+ },
+ "village_siege_bell": {
+  "hash": "e2b71ac6a9a3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/bell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.bell.title",
+   "advancements.createevenmorerecipes.village_siege.bell.description"
+  ]
+ },
+ "village_siege_held": {
+  "hash": "b8f45148a481",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/held.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.held.title",
+   "advancements.createevenmorerecipes.village_siege.held.description"
+  ]
+ },
+ "village_siege_sweep": {
+  "hash": "1b6e621626d8",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/sweep.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.sweep.title",
+   "advancements.createevenmorerecipes.village_siege.sweep.description"
+  ]
  }
 }

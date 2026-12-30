@@ -309,6 +309,7 @@ BLOCKS = [
      {"boxes": [((0, 3, 6), (16, 13, 10), 0), ((1, 0, 3), (4, 3, 13), 1), ((12, 0, 3), (15, 3, 13), 1), ((2, 13, 7), (4, 16, 9), 1), ((12, 13, 7), (14, 16, 9), 1)],
       "turns": "facing"}),
     ("tunnel_lamp", "wall_lamp", "minecraft:iron_block", "minecraft:block/glowstone@#ffd880|minecraft:block/iron_block@#50545c", "Tunnel Lamp", {"light": 14}),
+    ("capped_vent", "cube", None, "minecraft:block/dark_prismarine+grid:#b0703a", "Capped Vent", {"found": True}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

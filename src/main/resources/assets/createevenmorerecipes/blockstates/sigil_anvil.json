@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/sigil_anvil/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/sigil_anvil/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/sigil_anvil/block",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/sigil_anvil/block",
+      "y": 270
+    }
+  }
+}

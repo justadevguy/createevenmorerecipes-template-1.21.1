@@ -629,6 +629,7 @@ public final class GeneratedDecor {
             new double[] {4, 9, 4, 12, 11, 12},
             new double[] {7, 9, 12, 9, 11, 14},
             new double[] {6, 4, 14, 10, 13, 16});
+        add("capped_vent", Block::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

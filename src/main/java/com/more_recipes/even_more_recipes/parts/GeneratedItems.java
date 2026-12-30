@@ -139,6 +139,15 @@ public final class GeneratedItems {
         add("war_drill", new Item.Properties());
         add("war_lens", new Item.Properties());
         add("war_filter", new Item.Properties());
+        add("sigil_embers", new Item.Properties().stacksTo(16));
+        add("sigil_frost", new Item.Properties().stacksTo(16));
+        add("sigil_leech", new Item.Properties().stacksTo(16));
+        add("sigil_storm", new Item.Properties().stacksTo(16));
+        add("sigil_bulwark", new Item.Properties().stacksTo(16));
+        add("sigil_vigor", new Item.Properties().stacksTo(16));
+        add("sigil_swiftness", new Item.Properties().stacksTo(16));
+        add("sigil_delving", new Item.Properties().stacksTo(16));
+        add("warband_pennant", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}

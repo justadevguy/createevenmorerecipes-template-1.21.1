@@ -1,8 +1,11 @@
 {
   "values": [
+    "createevenmorerecipes:dread_arbalist",
     "createevenmorerecipes:legion_grenadier",
     "createevenmorerecipes:legion_marksman",
     "createevenmorerecipes:relic_beast",
-    "createevenmorerecipes:relic_delver"
+    "createevenmorerecipes:relic_delver",
+    "createevenmorerecipes:warband_houndmaster",
+    "createevenmorerecipes:warband_skirmisher"
   ]
 }
