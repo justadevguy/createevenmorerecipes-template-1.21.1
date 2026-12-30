@@ -210,6 +210,14 @@ TRIGGERS = [
      "do": [("sound", "minecraft:block.enchantment_table.use", 1.0, 0.7)],
      "done": [("say", "The stair is open"), ("sound", "minecraft:block.iron_door.open", 2.0, 0.6),
               ("blocks", "createevenmorerecipes:dread_grate", "minecraft:air", 16)]},
+    # War Ruins IV chat 2: rockfall in the Legion's tunnels
+    {"id": "cracked_prop", "name": "Cracked Prop", "about": "The roof above it is loose. Come near and rock falls where you stand.",
+     "boxes": [((5, 0, 5), (11, 7, 11), "minecraft:block/stripped_spruce_log"), ((6, 7, 7), (12, 14, 13), "minecraft:block/stripped_spruce_log"),
+               ((3, 14, 3), (13, 16, 13), "minecraft:block/cobblestone")],
+     "when": ("near", 3), "delay": 1.5, "cooldown": 10, "shell": (2.5, 8), "sound": "wood", "strength": (2, 3),
+     "warn": [("sound", "minecraft:block.gravel.break", 2.0, 0.5), ("particles", "minecraft:dust_plume", 40)],
+     "do": [("sound", "minecraft:block.gravel.fall", 2.0, 0.6)]},
+
     # Village Siege chat 3
     {"id": "caltrop_strip", "name": "Caltrop Strip", "about": "Iron spikes on the ground. Hostile mobs that walk in are slowed and cut; players pass.",
      "boxes": [((x, 0, z), (x + 2, 1, z + 2), "minecraft:block/iron_block") for x, z in ((2, 2), (11, 4), (6, 9), (12, 12), (2, 12))]

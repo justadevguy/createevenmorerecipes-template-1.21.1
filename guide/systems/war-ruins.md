@@ -199,3 +199,22 @@ Unbreakable in survival terms (hardness 50, no drop); a drum placed by hand has 
   (`triggers_table`). Decor: Bunker Shoring set, Shoring Beam and Brace, Tunnel Barricade, Tunnel Lamp.
 - `war_machines` is filled by `gen_enemies.py` for walker, turret and drone bases; the Colossus is added by hand in the tag file.
 - Not tried by hand: the listener, the helmet lamp, the thrown gear, the ceiling sentry.
+
+## War Underground: the diggers and their tunnels (War Ruins IV chat 2)
+| Id | Base | What it does |
+|---|---|---|
+| `legion_tunneler` | vindicator | `("tunnel", 140)`: digs in and comes up 2.5 blocks beside its target, spot marked for 1.5 s, no blow of its own |
+| `legion_gas_trooper` | pillager | Lobs poison clouds; vents slowness and nausea around itself (a Miner's Helmet clears poison and nausea) |
+| `legion_powder_sapper` | vindicator | Attack shape `behind`: a charge marked 2.5 blocks behind the player, 2.5 s fuse |
+| `legion_lurker` | husk | `("lurk", 6)`: invisible where light is below 6 until its target is within 4.5 blocks; leaps; darkness on hit |
+| `drill_crawler` | body | Own model; drill (breakable, stops its lane rush) and engine; in `war_machines` (`"machine": True`) |
+| `legion_foreman` | vindicator | Mid-boss (160 hp): resistance and healing to its crew, calls Tunnelers, shoring slam, rockfall rain below 60% |
+
+- New in `mobkit`: powers `tunnel` (`MobAttacks.tunnel`) and `lurk`, attack shape `behind` (`MobCombos`).
+- **Cracked Prop** (`triggers_table`): rockfall where the nearest player stands.
+- **Sapper Tunnels** (39 x 7 x 39, y -24 to 12): five rooms joined by timbered drifts (`_drift`), Legion Mines, gas vents,
+  cracked props. **Collapsed Mine** (43 x 13 x 33, y -40 to -4): cavern with rail line, rock falls, a gallery up a ladder and the
+  Foreman's office (a trial spawner). Both are `group: "tunnels"` (not part of the older "every ruin" advancements), with new
+  `tunnel` chests and the `tunnels` war chest (no fixed trophy yet: chat 3).
+- Advancements: enter each, `war_ruins/foreman`, `war_ruins/diggers`.
+- Not tried by hand: the fights, the tunnel and lurk powers, walking the two structures.

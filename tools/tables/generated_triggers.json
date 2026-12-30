@@ -485,6 +485,26 @@
    "createevenmorerecipes.info.item.dread_rune"
   ]
  },
+ "cracked_prop": {
+  "hash": "fb3a2d53d385",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cracked_prop.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_prop.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cracked_prop"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cracked_prop",
+   "block.createevenmorerecipes.cracked_prop.tooltip.summary",
+   "createevenmorerecipes.info.item.cracked_prop"
+  ]
+ },
  "caltrop_strip": {
   "hash": "05c9c131ec6a",
   "files": [

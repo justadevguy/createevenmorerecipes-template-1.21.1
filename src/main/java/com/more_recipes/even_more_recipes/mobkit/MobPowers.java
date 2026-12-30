@@ -298,6 +298,17 @@ public final class MobPowers {
             case "mortar" -> MobAttacks.mortar(level, mob, power);
             case "burrow" -> MobAttacks.burrow(level, mob, power);
             case "mines" -> MobAttacks.mines(level, mob, power);
+            case "tunnel" -> MobAttacks.tunnel(level, mob, power);
+            case "lurk" -> { // light level: unseen where it is darker than that, until the target is close
+                if (mob.tickCount % 5 == 0) {
+                    boolean hidden = level.getMaxLocalRawBrightness(mob.blockPosition()) < power.i(0)
+                        && (target == null || !near(mob, target, 4.5));
+                    if (hidden)
+                        mob.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 12, 0, false, false));
+                    else
+                        mob.removeEffect(MobEffects.INVISIBILITY);
+                }
+            }
             case "aegis" -> { // radius, share: a thread of light to each war machine it covers
                 if (mob.tickCount % 10 == 0)
                     for (Mob ally : level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(power.d(0)),
@@ -472,7 +483,7 @@ public final class MobPowers {
         MobSpec spec = specOf(entity);
         return spec != null && (spec.base().equals("walker") || spec.base().equals("colossus") || spec.base().equals("turret") || spec.base().equals("drone")
             || spec.base().equals("body")
-            || spec.power("burrow") != null);
+            || spec.power("burrow") != null || spec.power("tunnel") != null);
     }
 
     /** The strongest Aegis Drone in range takes its share off; they do not stack. */
