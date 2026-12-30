@@ -16,10 +16,10 @@ import java.util.List;
 @EventBusSubscriber(modid = CreateEvenMoreRecipes.MODID)
 public final class DreadGunEvents {
 
-    private static final Set<String> GUN_IDS = Set.of("dread_longrifle", "dread_scattergun");
+    private static final Set<String> GUN_IDS = Set.of("dread_longrifle", "dread_scattergun", "dread_repeater");
 
     /** The rounds and attachments of the same script: the recipe checker needs the ids as literals. */
-    public static final List<String> AMMO_IDS = List.of("dread_30_06", "dread_12g");
+    public static final List<String> AMMO_IDS = List.of("dread_30_06", "dread_12g", "dread_45acp");
     public static final List<String> ATTACHMENT_IDS = List.of("dread_scope", "dread_suppressor", "dread_choke");
 
     private DreadGunEvents() {}

@@ -298,4 +298,13 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:dread_sentry", "createevenmorerecipes:soul_wisp"]}),
     ("dread/wings", "dreadite_wings", "dread/rift_heart", "Purple Skies", "Make Dreadite Wings",
      {"get": ["createevenmorerecipes:dreadite_wings"]}),
+    # Dread Trials II chat 4
+    ("dread/champion_loot", "tacz:attachment@createevenmorerecipes:reaver_bayonet", "dread/key", "Spoils", "Take an attachment from a Dread champion",
+     {"get": ["tacz:attachment@createevenmorerecipes:%s" % a for a in ("reaver_bayonet", "hexer_laser", "gaolers_muzzle")]}),
+    ("dread/wards", "dread_ward_greater", "dread/ward", "Warden's Kit", "Own all three stronger wards",
+     {"get": ["createevenmorerecipes:dread_ward_%s" % k for k in ("greater", "wide", "binding")], "every": True, "frame": "goal"}),
+    ("dread/crown", "sovereign_crown", "dread/sovereign", "Heavy Is the Head", "Take the Sovereign's crown", {"frame": "goal"}),
+    ("dread/hall", "ascended_halo", "dread/crown", "Hall of Trophies", "Own all six Dread trophies",
+     {"get": ["createevenmorerecipes:%s" % t for t in ("guardian_skull", "champion_sigil", "sanctum_idol", "warden_shackle",
+                                                      "sovereign_crown", "ascended_halo")], "every": True, "frame": "challenge", "xp": 300}),
 ]

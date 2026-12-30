@@ -85,6 +85,7 @@ PAGES = {
     "scopes": "Scopes come in 2x, 4x and 8x. The higher tier of each aims faster and holds steadier.",
     "lasers": "Lasers tighten your aim from the hip. Green is weakest, then red, blue and violet, each longer and tighter.",
     "finds": "These cannot be made. They turn up in the chests and vaults of ruins, the Purple Trials and Trial Chambers.",
+    "champions": "These cannot be made. Dread champions, the marked leader of each Dread trial wave, sometimes drop one.",
 }
 
 MODS = [
@@ -339,4 +340,17 @@ MODS = [
      "base": "stock_tactical_ar", "color": "desert", "page": "finds", "tags": ("stock",),
      "recipe": None,
      "data": {"weight": 0.3, "ads": add(-0.03), "recoil": recoil(0.65, 0.7), "aim_inaccuracy": x(0.8)}},
+    # ---- Dread Trials II chat 4: dropped by Dread champions
+    {"id": "reaver_bayonet", "name": "Reaver's Bayonet", "desc": "A champion's blade. Its cuts wither.",
+     "base": "bayonet_m9", "color": "dreadite", "page": "champions", "tags": BAYONET, "recipe": None,
+     "melee": {"distance": 3.0, "range_angle": 40, "cooldown": 0.6, "damage": 9, "knockback": 0.6, "prep": 0.1},
+     "effects": [("wither", 4, 2)], "data": {"weight": 0.4}},
+    {"id": "hexer_laser", "name": "Hexer's Eye", "desc": "A violet beam that marks what you look at.",
+     "base": "laser_peq15", "color": "dreadite", "page": "champions", "tags": LASER, "recipe": None, "gadget": "designator",
+     "display": {"laser": {"default_color": "0xB060FF", "can_edit": True, "length": 120}},
+     "data": {"weight": 0.15, "inaccuracy": x(0.6), "ads": add(-0.03)}},
+    {"id": "gaolers_muzzle", "name": "Gaoler's Muzzle", "desc": "Shots drag at what they hit.",
+     "base": "muzzle_brake_pioneer", "color": "dreadite", "page": "champions", "tags": HIT_MUZZLE, "recipe": None,
+     "hit": {"effects": [("slowness", 2, 3)]},
+     "data": {"weight": 0.3, "recoil": recoil(0.7, 0.7)}},
 ]

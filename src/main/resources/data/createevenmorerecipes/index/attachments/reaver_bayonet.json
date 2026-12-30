@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.reaver_bayonet.name",
+  "display": "createevenmorerecipes:reaver_bayonet_display",
+  "data": "createevenmorerecipes:reaver_bayonet_data",
+  "tooltip": "createevenmorerecipes.attachment.reaver_bayonet.desc",
+  "type": "muzzle",
+  "sort": 256
+}

@@ -428,7 +428,8 @@ ENEMIES = [
          ("attack", {"shape": "ring", "size": 8, "inner": 3, "warn": 1.6, "every": 9, "particle": "minecraft:witch",
                      "warn_sound": "minecraft:block.chain.place", "sound": "minecraft:block.chain.break",
                      "hit": [("damage", 9, "magic"), ("knock", "toward", 1.4)]})])],
-     "loot": [("createevenmorerecipes:dreadite_shard", 3, 6), ("minecraft:emerald", 8, 14), ("minecraft:experience_bottle", 6, 10)],
+     "loot": [("createevenmorerecipes:dreadite_shard", 3, 6), ("createevenmorerecipes:warden_shackle", 1, 1), ("minecraft:emerald", 8, 14),
+              ("minecraft:experience_bottle", 6, 10)],
      "about": "Guards the middle of the Spire. It drags you in with its chain and cuts a line of them; get behind it."},
     {"id": "dread_sovereign", "name": "Dread Sovereign", "base": "body", "health": 600, "armor": 12, "damage": 11,
      "speed": 0.24, "knockback": 1.0, "boss": "purple", "xp": 500, "egg": (0x240838, 0xf0b0ff),
@@ -467,6 +468,7 @@ ENEMIES = [
                                  "sound": "minecraft:entity.generic.explode",
                                  "hit": [("damage", 9, "magic"), ("effect", "minecraft:weakness", 5, 0)]})])],
      "loot": [("createevenmorerecipes:dreadite_shard", 8, 14), ("createevenmorerecipes:champion_sigil", 1, 1),
+              ("createevenmorerecipes:sovereign_crown", 1, 1),
               ("minecraft:emerald", 24, 40), ("minecraft:experience_bottle", 12, 20), ("minecraft:totem_of_undying", 1, 1, 0.5)],
      "about": "The ruler at the top of the Spire. It drags, sweeps and hexes; hurt it calls stalkers and rings the hall with fire, "
               "near death the floor rains hexes. Break a shoulder shard to take away its chain or its servants."},
@@ -713,6 +715,7 @@ ENEMIES = [
               ("createevenmorerecipes:sigil_storm", 1, 1, 0.12),
               ("createevenmorerecipes:sigil_leech", 1, 1, 0.12),
               ("createevenmorerecipes:sigil_bulwark", 1, 1, 0.12),
-              ("createevenmorerecipes:sigil_delving", 1, 1, 0.12), ("createevenmorerecipes:rift_heart", 1, 2), ("createevenmorerecipes:guardian_skull", 1, 1, 0.3)],
+              ("createevenmorerecipes:sigil_delving", 1, 1, 0.12), ("createevenmorerecipes:rift_heart", 1, 2), ("createevenmorerecipes:guardian_skull", 1, 1, 0.3),
+              ("createevenmorerecipes:ascended_halo", 1, 1)],
      "about": "The Dread Guardian risen stronger, at the far end of the Dread Rift. Beat its seal with a Dread Key. It drags you in, slams and cuts lines across the floor."},
 ]

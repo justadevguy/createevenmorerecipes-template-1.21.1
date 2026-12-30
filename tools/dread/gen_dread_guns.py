@@ -30,6 +30,9 @@ GUNS = [
     ("dread_scattergun", "Dread Scattergun", "m870", 1.25, 0.1, "A Dreadite pump shotgun. Takes only Dread 12 Gauge, which withers.",
      [dreadite("plates", 8), dreadite("rods", 2), dreadite("bushings", 2), item("minecraft:diamond", 1),
       {"item": {"tag": "minecraft:planks"}, "count": 4}]),
+    ("dread_repeater", "Dread Repeater", "ump45", 1.2, 0.1, "A Dreadite submachine gun. Takes only Dread .45, which withers.",
+     [dreadite("plates", 8), dreadite("gears", 2), dreadite("bushings", 2), item("minecraft:diamond", 1),
+      {"item": {"tag": "minecraft:planks"}, "count": 2}]),
 ]
 # id, name, base ammo, gun, materials, rounds per craft
 AMMO = [
@@ -37,6 +40,8 @@ AMMO = [
      [dreadite("nuggets", 2), item("minecraft:copper_ingot", 3), item("minecraft:gunpowder", 4)], 16),
     ("dread_12g", "Dread 12 Gauge", "12g", "dread_scattergun",
      [dreadite("nuggets", 2), item("minecraft:copper_ingot", 2), item("minecraft:gunpowder", 4)], 16),
+    ("dread_45acp", "Dread .45 ACP", "45acp", "dread_repeater",
+     [dreadite("nuggets", 2), item("minecraft:copper_ingot", 2), item("minecraft:gunpowder", 3)], 24),
 ]
 # id, name, text, base, tags, materials
 ATTACH = [
@@ -87,7 +92,7 @@ def ammo(lang):
         disp = jload(PACK / "assets" / "tacz" / "display" / "ammo" / f"{base}_display.json")
         recolour_display(disp, (("texture", "uv"), ("slot", "slot")), "ammo", aid, 0.6)
         write_json(ASSETS / "display" / "ammo" / f"{aid}_display.json", disp)
-        group = "shotgun_shells" if base == "12g" else "ifp_rifle_cartridges"
+        group = {"12g": "shotgun_shells", "45acp": "pd_cartridges"}.get(base, "ifp_rifle_cartridges")
         recipe(aid, materials, {"type": "ammo", "group": group, "id": f"{M}:{aid}", "count": count})
 
 

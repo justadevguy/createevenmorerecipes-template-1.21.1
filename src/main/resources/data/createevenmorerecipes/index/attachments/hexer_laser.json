@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.hexer_laser.name",
+  "display": "createevenmorerecipes:hexer_laser_display",
+  "data": "createevenmorerecipes:hexer_laser_data",
+  "tooltip": "createevenmorerecipes.attachment.hexer_laser.desc",
+  "type": "laser",
+  "sort": 257
+}

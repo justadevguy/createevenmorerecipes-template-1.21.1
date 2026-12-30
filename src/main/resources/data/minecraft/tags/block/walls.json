@@ -114,6 +114,7 @@
     "createevenmorerecipes:bunker_shoring_wall",
     "createevenmorerecipes:palisade",
     "createevenmorerecipes:brine_bricks_wall",
-    "createevenmorerecipes:riveted_prismarine_wall"
+    "createevenmorerecipes:riveted_prismarine_wall",
+    "createevenmorerecipes:sovereign_bricks_wall"
   ]
 }
