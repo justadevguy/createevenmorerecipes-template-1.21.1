@@ -129,7 +129,9 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/warcamp_hall.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/warcamp_stronghold.json"
   ],
   "tags": [],
   "lang": [
@@ -622,6 +624,22 @@
    "advancements.createevenmorerecipes.village_siege.siege_yard.description"
   ]
  },
+ "warband_stronghold": {
+  "hash": "7f910bba4e82",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/warband_stronghold/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/warband_stronghold/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/warband_stronghold.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/warband_stronghold.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/warband_stronghold.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/warband_stronghold.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.warband_stronghold.title",
+   "advancements.createevenmorerecipes.village_siege.warband_stronghold.description"
+  ]
+ },
  "dread_spire": {
   "hash": "4690f987deb1",
   "files": [
@@ -1025,7 +1043,19 @@
  "trial_harbourmaster_hall": {
   "hash": "7ccc446069c3",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/structure/trial/harbourmaster_hall.nbt"
+   "src/main/resources/data/createevenmorerecipes/structure/trial/harbourmaster_hall.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/cistern.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/reliquary.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/puzzle.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/frozen_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/galleries.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/tide.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/strongroom.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/end.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/gauntlet.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/drowned_vaults/puzzle.json"
   ],
   "tags": [],
   "lang": []

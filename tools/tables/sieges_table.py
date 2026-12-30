@@ -48,4 +48,21 @@ SIEGES = [
      "reward": [("minecraft:emerald", 20, 32), ("minecraft:experience_bottle", 8, 16), ("minecraft:golden_apple", 2, 4),
                 ("minecraft:golden_carrot", 4, 8), ("warband_pennant", 1, 1), ("minecraft:saddle", 1, 1, 0.5),
                 ("minecraft:name_tag", 1, 1, 0.5), ("minecraft:enchanted_golden_apple", 1, 1, 0.1)]},
+    # Village Siege chat 4: the hardest siege, with engines
+    {"id": "warband_great_horn", "name": "Great War Horn", "siege": "The Great Siege", "bar": "purple", "rest": 90, "break_": 30,
+     "about": "The warband's last muster: six waves with rams and catapults. Bring walls, guards and friends.",
+     "horn": ((40, 14, 14), (224, 184, 80)),
+     "craft": ([" B ", "HFH", " B "], {"B": "#c:plates/brass", "F": "fire_mechanism", "H": "warband_war_banner"}),
+     "waves": [
+         [(M + "warband_skirmisher", 4), (M + "warband_shield_bearer", 2), ("minecraft:pillager", 3)],
+         [(M + "siege_ram", 1), (M + "warband_brute", 2), ("minecraft:vindicator", 3)],
+         [(M + "warband_houndmaster", 2), (M + "warband_hound", 6), (M + "war_drummer", 1)],
+         [(M + "field_catapult", 2), (M + "warband_shield_bearer", 3), (M + "warband_skirmisher", 3)],
+         [(M + "siege_ram", 2), (M + "warband_brute", 3), (M + "war_drummer", 2), ("minecraft:ravager", 1)],
+         [(M + "siege_ram", 1), (M + "field_catapult", 2), (M + "warband_captain", 1), (M + "warband_shield_bearer", 3),
+          (M + "warband_skirmisher", 4)],
+     ],
+     "reward": [("minecraft:emerald", 32, 48), ("minecraft:experience_bottle", 12, 24), ("minecraft:golden_apple", 3, 5),
+                ("warband_siege_trophy", 1, 1), ("village_deed", 2, 4), ("village_ward_banner", 1, 1),
+                ("minecraft:enchanted_golden_apple", 1, 1, 0.3)]},
 ]

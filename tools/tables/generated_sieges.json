@@ -29,5 +29,21 @@
    "item.createevenmorerecipes.warband_war_banner.tooltip.summary",
    "createevenmorerecipes.info.item.warband_war_banner"
   ]
+ },
+ "warband_great_horn": {
+  "hash": "28f0796aaa1e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warband_great_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_great_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/warband_great_horn.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sieges/warband_great_horn.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_great_horn",
+   "createevenmorerecipes.siege.warband_great_horn",
+   "item.createevenmorerecipes.warband_great_horn.tooltip.summary",
+   "createevenmorerecipes.info.item.warband_great_horn"
+  ]
  }
 }

@@ -1780,5 +1780,49 @@
    "advancements.createevenmorerecipes.dread.hall.title",
    "advancements.createevenmorerecipes.dread.hall.description"
   ]
+ },
+ "village_siege_engines": {
+  "hash": "5bb10c0aad99",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/engines.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.engines.title",
+   "advancements.createevenmorerecipes.village_siege.engines.description"
+  ]
+ },
+ "village_siege_great": {
+  "hash": "57db95526d4a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/great.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.great.title",
+   "advancements.createevenmorerecipes.village_siege.great.description"
+  ]
+ },
+ "village_siege_warlord": {
+  "hash": "71883808a71a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/warlord.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.warlord.title",
+   "advancements.createevenmorerecipes.village_siege.warlord.description"
+  ]
+ },
+ "village_siege_protection": {
+  "hash": "15bbbade1898",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/protection.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.protection.title",
+   "advancements.createevenmorerecipes.village_siege.protection.description"
+  ]
  }
 }

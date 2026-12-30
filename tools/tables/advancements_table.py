@@ -311,4 +311,13 @@ ADVANCEMENTS = [
     ("dread/hall", "ascended_halo", "dread/crown", "Hall of Trophies", "Own all six Dread trophies",
      {"get": ["createevenmorerecipes:%s" % t for t in ("guardian_skull", "champion_sigil", "sanctum_idol", "warden_shackle",
                                                       "sovereign_crown", "ascended_halo")], "every": True, "frame": "challenge", "xp": 300}),
+    # Village Siege chat 4
+    ("village_siege/engines", "warband_siege_trophy", "village_siege/held", "Engine Breaker", "Wreck a Siege Ram and a Field Catapult",
+     {"kill": ["createevenmorerecipes:siege_ram", "createevenmorerecipes:field_catapult"], "frame": "goal"}),
+    ("village_siege/great", "warband_great_horn", "village_siege/held", "The Village Stands", "Hold a village through the Great Siege",
+     {"get": ["createevenmorerecipes:warband_siege_trophy"], "frame": "challenge", "xp": 200}),
+    ("village_siege/warlord", "warband_warlord_trophy", "village_siege/root", "War's End", "Defeat the Warband Warlord",
+     {"kill": "createevenmorerecipes:warband_warlord", "frame": "challenge", "xp": 200}),
+    ("village_siege/protection", "village_ward_banner", "village_siege/great", "Under Our Banner", "Raise a Banner of Protection",
+     {"place": "village_ward_banner"}),
 ]

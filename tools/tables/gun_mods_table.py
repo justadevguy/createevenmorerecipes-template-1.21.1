@@ -353,4 +353,7 @@ MODS = [
      "base": "muzzle_brake_pioneer", "color": "dreadite", "page": "champions", "tags": HIT_MUZZLE, "recipe": None,
      "hit": {"effects": [("slowness", 2, 3)]},
      "data": {"weight": 0.3, "recoil": recoil(0.7, 0.7)}},
+    {"id": "warlord_compensator", "name": "Warlord's Compensator", "desc": "Heavy steel that pins what it hits.",
+     "base": "muzzle_compensator_trident", "color": "desert", "page": "hit_muzzles", "tags": HIT_MUZZLE, "recipe": None,
+     "hit": {"effects": [("slowness", 2, 2), ("glowing", 4, 1)]}, "data": {"weight": 0.3}},
 ]

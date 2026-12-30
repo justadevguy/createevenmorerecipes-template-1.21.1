@@ -75,4 +75,9 @@ SETS = [
      "durability": 2200, "speed": 8.0, "bonus": 4.0, "enchant": 18, "mines": "netherite", "fireproof": True, "colours": ((48, 18, 80), (210, 150, 255)),
      "on_hit": [("effect", "minecraft:wither", 3, 1), ("lifesteal", 1)],
      "about": "The scythe withers and drinks life. The shield blocks as well as any."},
+    # Village Siege chat 4
+    {"set": "warchief", "name": "Warchief", "material": "createevenmorerecipes:warband_pennant", "pieces": ["hammer"], "craft": False,
+     "durability": 1200, "speed": 7.0, "bonus": 3.0, "enchant": 16, "colours": ((60, 14, 14), (224, 184, 80)),
+     "on_hit": [("knockback", 1.0)], "hooks": {"use": [("cooldown", 12), ("ward", 6), ("sound", "minecraft:entity.ravager.roar", 1.5, 1.2)]},
+     "about": "The Warlord's maul. Use it to throw back everything around you and brace yourself."},
 ]

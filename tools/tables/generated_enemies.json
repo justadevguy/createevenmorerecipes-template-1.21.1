@@ -1321,5 +1321,69 @@
    "item.createevenmorerecipes.ascended_guardian_spawn_egg",
    "createevenmorerecipes.info.item.ascended_guardian_spawn_egg"
   ]
+ },
+ "siege_ram": {
+  "hash": "0ddf69fb1c1f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/siege_ram.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/siege_ram.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/siege_ram_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:siege_ram"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.siege_ram",
+   "item.createevenmorerecipes.siege_ram_spawn_egg",
+   "createevenmorerecipes.info.item.siege_ram_spawn_egg",
+   "createevenmorerecipes.body.siege_ram.0",
+   "createevenmorerecipes.body.siege_ram.1"
+  ]
+ },
+ "field_catapult": {
+  "hash": "f0a1114f0782",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/field_catapult.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/field_catapult.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/field_catapult_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:field_catapult"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.field_catapult",
+   "item.createevenmorerecipes.field_catapult_spawn_egg",
+   "createevenmorerecipes.info.item.field_catapult_spawn_egg",
+   "createevenmorerecipes.body.field_catapult.0"
+  ]
+ },
+ "warband_warlord": {
+  "hash": "53a423a65559",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_warlord.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_warlord.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_warlord_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:warband_warlord"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_warlord",
+   "item.createevenmorerecipes.warband_warlord_spawn_egg",
+   "createevenmorerecipes.info.item.warband_warlord_spawn_egg",
+   "createevenmorerecipes.phase.warband_warlord.0",
+   "createevenmorerecipes.phase.warband_warlord.1",
+   "createevenmorerecipes.body.warband_warlord.0",
+   "createevenmorerecipes.body.warband_warlord.1"
+  ]
  }
 }
