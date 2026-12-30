@@ -20,7 +20,7 @@ Actions for items: `guard` (bound allies of any mob type with goals: follow, fig
 `enemies_table.py` entry with `"base": "body"` and `"body": {...}` (docstring there): own box model with animations (`tools/tables/boxmodel.py`), hitbox, `fly` height, and weak points that break off, hide their boxes, stop a power and drop items. `mobkit/BodyEntity`, `GeneratedBodies.java`, `client/BoxModel`. The older Colossus stays hand-written.
 
 ## Player machines and hand guns
-`tools/tables/owned_table.py` + `gen_owned.py` (docstring: all keys): `walker`, `hover`, `turret` (folding kits, own box model, icon drawn from it, actions on what they see) and `gun` (a block loaded by hand, flat or lobbed, per-round actions). `ownedkit/`. Rounds are any item (usually an `items_table.py` line). No Ponder scene. The `arsenal/` cannon, mortar and companions stay as they are.
+`tools/tables/owned_table.py` + `gen_owned.py` (docstring: all keys): `walker`, `guard` (posted: holds its spot, `range` blocks round it), `hover`, `turret` (folding kits, own box model, icon drawn from it, actions on what they see) and `gun` (a block loaded by hand, flat or lobbed, per-round actions). `ownedkit/`. Rounds are any item (usually an `items_table.py` line). No Ponder scene. The `arsenal/` cannon, mortar and companions stay as they are.
 
 ## Text-map layouts
 `b.draw(legend, layer0, (layer1, 3), ..., at=, mirror="x"|"z"|"xz")` draws blocks as text; `rooms.textmap(...)` is the same as a whole `"layout"`, `room.draw(...)` the inside of a room. A legend value is a block or a Builder call such as `("chest", "south", table)` or `("spawner", loadout)`.

@@ -243,4 +243,13 @@ ADVANCEMENTS = [
     ("village_siege/camps", "war_table", "village_siege/root", "Scouted", "Find all three kinds of war camp",
      {"enter": ["createevenmorerecipes:forward_camp", "createevenmorerecipes:supply_depot", "createevenmorerecipes:siege_yard"],
       "frame": "challenge"}),
+    # Village Siege chat 3
+    ("village_siege/guard", "village_guard", "village_siege/root", "Hired Help", "Hire a Village Guard",
+     {"get": ["createevenmorerecipes:village_guard"]}),
+    ("village_siege/walls", "palisade_gate", "village_siege/root", "Behind the Palisade", "Set a Palisade Gate",
+     {"place": "palisade_gate"}),
+    ("village_siege/kitchen", "field_kitchen", "village_siege/guard", "Feed the Watch", "Set up a Field Kitchen",
+     {"place": "field_kitchen"}),
+    ("village_siege/watch", "town_watch_chestplate", "village_siege/guard", "Of the Town Watch", "Get a Town Watch Chestplate",
+     {"get": ["createevenmorerecipes:town_watch_chestplate"], "frame": "goal"}),
 ]

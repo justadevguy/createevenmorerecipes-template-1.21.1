@@ -46,6 +46,8 @@ public final class GeneratedArmorSets {
                 .does(GearAction.effect("minecraft:speed", 15, -1))
                 .does(GearAction.effect("minecraft:jump_boost", 15, 0))
                 .does(GearAction.effect("minecraft:haste", 15, -1)));
+        ArmorSetKit.set("town_watch", ArmorSetSpec.of(2, 6, 5, 2, 26, "#createevenmorerecipes:gated/plates/bronze").tough(1.0f, 0.05f)
+            .resists("#minecraft:is_projectile", 0.4f));
         // </table>
     }
 }

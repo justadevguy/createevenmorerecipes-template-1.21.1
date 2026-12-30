@@ -1384,5 +1384,49 @@
    "advancements.createevenmorerecipes.village_siege.camps.title",
    "advancements.createevenmorerecipes.village_siege.camps.description"
   ]
+ },
+ "village_siege_guard": {
+  "hash": "bbb49caf248d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/guard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.guard.title",
+   "advancements.createevenmorerecipes.village_siege.guard.description"
+  ]
+ },
+ "village_siege_walls": {
+  "hash": "c6e18f9fb54e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/walls.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.walls.title",
+   "advancements.createevenmorerecipes.village_siege.walls.description"
+  ]
+ },
+ "village_siege_kitchen": {
+  "hash": "772701b40e20",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/kitchen.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.kitchen.title",
+   "advancements.createevenmorerecipes.village_siege.kitchen.description"
+  ]
+ },
+ "village_siege_watch": {
+  "hash": "7d33872a87a4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/watch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.watch.title",
+   "advancements.createevenmorerecipes.village_siege.watch.description"
+  ]
  }
 }
