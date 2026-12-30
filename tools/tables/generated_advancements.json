@@ -1593,5 +1593,49 @@
    "advancements.createevenmorerecipes.dread.wings.title",
    "advancements.createevenmorerecipes.dread.wings.description"
   ]
+ },
+ "dread_champion_loot": {
+  "hash": "248c827d0098",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/champion_loot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.champion_loot.title",
+   "advancements.createevenmorerecipes.dread.champion_loot.description"
+  ]
+ },
+ "dread_wards": {
+  "hash": "306a11552e87",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/wards.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.wards.title",
+   "advancements.createevenmorerecipes.dread.wards.description"
+  ]
+ },
+ "dread_crown": {
+  "hash": "fa389f39c5a7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/crown.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.crown.title",
+   "advancements.createevenmorerecipes.dread.crown.description"
+  ]
+ },
+ "dread_hall": {
+  "hash": "7ba037532b36",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hall.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hall.title",
+   "advancements.createevenmorerecipes.dread.hall.description"
+  ]
  }
 }

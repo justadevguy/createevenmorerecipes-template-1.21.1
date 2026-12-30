@@ -1,0 +1,115 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:ascended_halo"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.hall.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.hall.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/crown",
+  "criteria": {
+    "guardian_skull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:guardian_skull"
+            ]
+          }
+        ]
+      }
+    },
+    "champion_sigil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:champion_sigil"
+            ]
+          }
+        ]
+      }
+    },
+    "sanctum_idol": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sanctum_idol"
+            ]
+          }
+        ]
+      }
+    },
+    "warden_shackle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:warden_shackle"
+            ]
+          }
+        ]
+      }
+    },
+    "sovereign_crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:sovereign_crown"
+            ]
+          }
+        ]
+      }
+    },
+    "ascended_halo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:ascended_halo"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "guardian_skull"
+    ],
+    [
+      "champion_sigil"
+    ],
+    [
+      "sanctum_idol"
+    ],
+    [
+      "warden_shackle"
+    ],
+    [
+      "sovereign_crown"
+    ],
+    [
+      "ascended_halo"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

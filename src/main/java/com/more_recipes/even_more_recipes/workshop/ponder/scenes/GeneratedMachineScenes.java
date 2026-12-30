@@ -375,6 +375,8 @@ public final class GeneratedMachineScenes {
         "war_sentry",
         "tunnel_sentry",
         "placed_breaching_charge",
+        "dread_gauntlet",
+        "dread_monitor",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -725,6 +727,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("war_sentry_heads", GeneratedMachineScenes::warSentryHeads, tag);
         helper.forComponents(id("tunnel_sentry"), id("placed_breaching_charge"))
             .addStoryBoard("war_tunnel_hold", GeneratedMachineScenes::warTunnelHold, tag);
+        helper.forComponents(id("dread_gauntlet"))
+            .addStoryBoard("dread_gauntlet_use", GeneratedMachineScenes::dreadGauntletUse, tag);
+        helper.forComponents(id("dread_monitor"))
+            .addStoryBoard("dread_monitor_use", GeneratedMachineScenes::dreadMonitorUse, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -8864,6 +8870,63 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
             .text("A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.");
         scene.idle(83);
+        scene.markAsFinished();
+    }
+
+    public static void dreadGauntletUse(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dread_gauntlet_use", "The Dread Gauntlet");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Use it to start endless rounds of six Dread waves.");
+        scene.idle(70);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Modifiers grow as the rounds go on. A champion leads every fifth round.");
+        scene.idle(86);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Rounds 5, 10, 15 and 20 pay a reward, once for each player.");
+        scene.idle(77);
+        scene.markAsFinished();
+    }
+
+    public static void dreadMonitorUse(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dread_monitor_use", "Keeping score");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(65)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Use it to read the round, your best score and your pacts.");
+        scene.idle(75);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A Display Link can show the same. It looks for a Gauntlet within 16 blocks.");
+        scene.idle(90);
         scene.markAsFinished();
     }
 

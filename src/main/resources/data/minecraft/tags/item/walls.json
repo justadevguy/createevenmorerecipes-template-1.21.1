@@ -76,6 +76,7 @@
     "createevenmorerecipes:colossus_plating_wall",
     "createevenmorerecipes:court_brick_wall",
     "createevenmorerecipes:bunker_shoring_wall",
-    "createevenmorerecipes:palisade"
+    "createevenmorerecipes:palisade",
+    "createevenmorerecipes:sovereign_bricks_wall"
   ]
 }

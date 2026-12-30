@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.dread;
 
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -215,11 +217,20 @@ public final class DreadMobs {
         }
     }
 
+    private static void drop(LivingDropsEvent event, ItemStack stack) {
+        Entity entity = event.getEntity();
+        event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY(), entity.getZ(), stack));
+    }
+
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
         Entity entity = event.getEntity();
         if (entity.getPersistentData().getBoolean(CHAMPION))
-            event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Dread.key())));
+            drop(event, new ItemStack(Dread.key()));
+        if (entity.getPersistentData().getBoolean(CHAMPION) && entity.level() instanceof ServerLevel level)
+            level.getServer().reloadableRegistries().getLootTable(Dread.loot("champion_drop"))
+                .getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY))
+                .forEach(stack -> drop(event, stack));
     }
 
     @SubscribeEvent

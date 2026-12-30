@@ -218,6 +218,7 @@
     "createevenmorerecipes:hoar_tile_stairs",
     "createevenmorerecipes:colossus_plating_stairs",
     "createevenmorerecipes:court_brick_stairs",
-    "createevenmorerecipes:bunker_shoring_stairs"
+    "createevenmorerecipes:bunker_shoring_stairs",
+    "createevenmorerecipes:sovereign_bricks_stairs"
   ]
 }

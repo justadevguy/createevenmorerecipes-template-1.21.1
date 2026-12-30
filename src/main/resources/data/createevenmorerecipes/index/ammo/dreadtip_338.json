@@ -1,0 +1,7 @@
+{
+  "name": "createevenmorerecipes.ammo.dreadtip_338.name",
+  "display": "createevenmorerecipes:dreadtip_338_display",
+  "stack_size": 30,
+  "tooltip": "createevenmorerecipes.ammo.round.dreadtip.desc",
+  "sort": 580
+}

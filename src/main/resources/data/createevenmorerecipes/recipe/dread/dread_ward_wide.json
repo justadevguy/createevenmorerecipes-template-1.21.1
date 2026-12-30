@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:dread_ward"
+    },
+    {
+      "item": "createevenmorerecipes:dread_ward"
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    {
+      "item": "createevenmorerecipes:dreadite_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_ward_wide"
+  }
+}
