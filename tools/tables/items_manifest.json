@@ -1303,7 +1303,7 @@
   ]
  },
  "tide_key_shard": {
-  "hash": "53c753cd4b8c",
+  "hash": "18efb105596a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/tide_key_shard.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_key_shard.json"
@@ -1315,7 +1315,7 @@
   ]
  },
  "tide_key": {
-  "hash": "0bf630279a2c",
+  "hash": "64edde66532e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/tide_key.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/tide_key.json",
@@ -1328,7 +1328,7 @@
   ]
  },
  "harbourmaster_core": {
-  "hash": "66cc2c880845",
+  "hash": "905fc26e7cac",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/harbourmaster_core.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/harbourmaster_core.json"

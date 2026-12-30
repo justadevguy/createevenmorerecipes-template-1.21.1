@@ -894,27 +894,8 @@
    "createevenmorerecipes.info.item.warband_hound_spawn_egg"
   ]
  },
- "warband_captain": {
-  "hash": "20d072f26052",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_captain.png",
-   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_captain.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/warband_captain_spawn_egg.json"
-  ],
-  "tags": [
-   [
-    "minecraft:entity_type/illager_friends",
-    "createevenmorerecipes:warband_captain"
-   ]
-  ],
-  "lang": [
-   "entity.createevenmorerecipes.warband_captain",
-   "item.createevenmorerecipes.warband_captain_spawn_egg",
-   "createevenmorerecipes.info.item.warband_captain_spawn_egg"
-  ]
- },
  "brine_husk": {
-  "hash": "dfc9a6a76438",
+  "hash": "61bf3181b2fa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/brine_husk.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/brine_husk.json",
@@ -933,7 +914,7 @@
   ]
  },
  "sluice_sentry": {
-  "hash": "b33beeef29ec",
+  "hash": "f7048c645f14",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/sluice_sentry_shield.png",
@@ -953,7 +934,7 @@
   ]
  },
  "kelp_weaver": {
-  "hash": "3a8bb9a3e584",
+  "hash": "3c8ab79364b5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/kelp_weaver.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/kelp_weaver.json",
@@ -972,7 +953,7 @@
   ]
  },
  "riptide_breeze": {
-  "hash": "5c7d4d376f34",
+  "hash": "df7be03565ba",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/riptide_breeze.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/riptide_breeze.json",
@@ -999,7 +980,7 @@
   ]
  },
  "drowned_harbourmaster": {
-  "hash": "0e6a43d8167d",
+  "hash": "205f0111b7bf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/drowned_harbourmaster.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/drowned_harbourmaster.json",
@@ -1019,6 +1000,25 @@
    "createevenmorerecipes.phase.drowned_harbourmaster.1",
    "createevenmorerecipes.body.drowned_harbourmaster.0",
    "createevenmorerecipes.body.drowned_harbourmaster.1"
+  ]
+ },
+ "warband_captain": {
+  "hash": "20d072f26052",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_captain.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_captain.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_captain_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_captain"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_captain",
+   "item.createevenmorerecipes.warband_captain_spawn_egg",
+   "createevenmorerecipes.info.item.warband_captain_spawn_egg"
   ]
  }
 }
