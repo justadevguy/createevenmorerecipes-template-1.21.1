@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "C": {
+      "item": "createevenmorerecipes:brine_pearl"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tidewrought_leggings"
+  }
+}

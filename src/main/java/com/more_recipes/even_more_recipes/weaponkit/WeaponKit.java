@@ -72,6 +72,7 @@ public final class WeaponKit {
         return switch (piece) {
             case "sword" -> sword(spec, tier, props.attributes(SwordItem.createAttributes(tier, 3, -2.4F)));
             case "cleaver" -> sword(spec, tier, props.attributes(SwordItem.createAttributes(tier, 5, -3.0F)));
+            case "flail" -> sword(spec, tier, props.attributes(SwordItem.createAttributes(tier, 6, -3.2F)));
             case "dagger" -> sword(spec, tier, props.attributes(SwordItem.createAttributes(tier, 1, -1.6F)));
             case "pickaxe" -> new PickaxeItem(tier, props.attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F))) {
                 @Override

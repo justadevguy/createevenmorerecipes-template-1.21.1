@@ -1450,5 +1450,38 @@
       "item.createevenmorerecipes.ember_dumpling",
       "item.createevenmorerecipes.ember_dumpling.tooltip.summary"
     ]
+  },
+  "kelp_wrap": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/kelp_wrap.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/kelp_wrap.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/kelp_wrap.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.kelp_wrap",
+      "item.createevenmorerecipes.kelp_wrap.tooltip.summary"
+    ]
+  },
+  "diver_pasty": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/diver_pasty.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/diver_pasty.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/diver_pasty.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.diver_pasty",
+      "item.createevenmorerecipes.diver_pasty.tooltip.summary"
+    ]
+  },
+  "sea_salt_taffy": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/sea_salt_taffy.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sea_salt_taffy.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/sea_salt_taffy.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.sea_salt_taffy",
+      "item.createevenmorerecipes.sea_salt_taffy.tooltip.summary"
+    ]
   }
 }
