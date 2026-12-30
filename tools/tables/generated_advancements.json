@@ -1396,6 +1396,61 @@
    "advancements.createevenmorerecipes.war_ruins.diggers.description"
   ]
  },
+ "war_ruins_command_map": {
+  "hash": "89415588d7f5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/command_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.command_map.title",
+   "advancements.createevenmorerecipes.war_ruins.command_map.description"
+  ]
+ },
+ "war_ruins_deep_charge": {
+  "hash": "69dd5d1a1bcf",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deep_charge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deep_charge.title",
+   "advancements.createevenmorerecipes.war_ruins.deep_charge.description"
+  ]
+ },
+ "war_ruins_borer": {
+  "hash": "df84b347d804",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/borer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.borer.title",
+   "advancements.createevenmorerecipes.war_ruins.borer.description"
+  ]
+ },
+ "war_ruins_borer_drill": {
+  "hash": "ed21e0ffda5e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/borer_drill.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.borer_drill.title",
+   "advancements.createevenmorerecipes.war_ruins.borer_drill.description"
+  ]
+ },
+ "war_ruins_deepguard": {
+  "hash": "a40fbdaa043e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/deepguard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.deepguard.title",
+   "advancements.createevenmorerecipes.war_ruins.deepguard.description"
+  ]
+ },
  "dread_omen3": {
   "hash": "282dd9b76ca3",
   "files": [
@@ -1680,6 +1735,50 @@
   "lang": [
    "advancements.createevenmorerecipes.dread.wings.title",
    "advancements.createevenmorerecipes.dread.wings.description"
+  ]
+ },
+ "dread_champion_loot": {
+  "hash": "5ccf96fd64ce",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/champion_loot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.champion_loot.title",
+   "advancements.createevenmorerecipes.dread.champion_loot.description"
+  ]
+ },
+ "dread_wards": {
+  "hash": "885274de7b02",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/wards.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.wards.title",
+   "advancements.createevenmorerecipes.dread.wards.description"
+  ]
+ },
+ "dread_crown": {
+  "hash": "9d143a82dd70",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/crown.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.crown.title",
+   "advancements.createevenmorerecipes.dread.crown.description"
+  ]
+ },
+ "dread_hall": {
+  "hash": "a38a9c7ba9c6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/hall.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.hall.title",
+   "advancements.createevenmorerecipes.dread.hall.description"
   ]
  }
 }

@@ -289,6 +289,56 @@
    "contract.createevenmorerecipes.harbour_water"
   ]
  },
+ "bounty_champions": {
+  "hash": "f8461e9d8127",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_champions.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_champions"
+  ]
+ },
+ "bounty_guardian": {
+  "hash": "93f60ba15f93",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_guardian.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_guardian"
+  ]
+ },
+ "bounty_warden": {
+  "hash": "3bed48772071",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_warden.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_warden"
+  ]
+ },
+ "bounty_sovereign": {
+  "hash": "73f0fbf32e17",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_sovereign.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_sovereign"
+  ]
+ },
+ "bounty_ascended": {
+  "hash": "ab470879e002",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_ascended.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.bounty_ascended"
+  ]
+ },
  "diner_lunch": {
   "hash": "32fa2cd1a6b6",
   "files": [

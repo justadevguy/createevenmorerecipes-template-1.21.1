@@ -64,6 +64,7 @@ public class BoxModel<T extends Mob> extends HierarchicalModel<T> {
                     box.xRot = headPitch * Mth.DEG_TO_RAD;
                 }
                 case "spin" -> box.yRot = age * 1.2F;
+                case "roll" -> box.zRot = age * 0.8F;
                 case "bob" -> box.y += Mth.sin(age * 0.15F);
                 default -> {
                 }

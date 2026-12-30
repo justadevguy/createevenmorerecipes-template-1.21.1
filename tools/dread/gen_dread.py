@@ -86,6 +86,38 @@ for tool in ("sword", "pickaxe", "axe", "shovel", "hoe"):
     g.tag("minecraft:item/%ss" % tool, ["dreadite_" + tool])
 g.save_texture("item/dread_ward", g.recolour(g.minecraft_texture("item/echo_shard"), PURPLE))
 g.flat_item("dread_ward", "%s:item/dread_ward" % M)
+
+# The stronger wards: what each does, its art (a recoloured vanilla item) and what it is made of
+WARDS = {
+    "greater": ("Greater Dread Ward", "nether_star", "Right-click a Dread mob to strip every modifier from it.",
+                ["%s:dread_ward" % M, "%s:champion_sigil" % M, "%s:dreadite_shard" % M, "%s:dreadite_shard" % M]),
+    "wide": ("Wide Dread Ward", "heart_of_the_sea", "Right-click a Dread mob: it and every Dread mob within 8 blocks of it lose one modifier.",
+             ["%s:dread_ward" % M, "%s:dread_ward" % M, "minecraft:popped_chorus_fruit", "%s:dreadite_shard" % M]),
+    "binding": ("Binding Dread Ward", "amethyst_shard", "Right-click a Dread mob to strip one modifier and hold it fast for 6 seconds.",
+                ["%s:dread_ward" % M, "minecraft:chain", "minecraft:chain", "%s:dreadite_shard" % M]),
+}
+for kind, (_, art, _, needs) in WARDS.items():
+    ward = "dread_ward_%s" % kind
+    g.save_texture("item/" + ward, g.recolour(g.minecraft_texture("item/" + art), PURPLE))
+    g.flat_item(ward, "%s:item/%s" % (M, ward))
+    g.shapeless("dread/" + ward, needs, "%s:%s" % (M, ward))
+
+# The Dread Codex: a vanilla written book whose pages are our text
+CODEX = [
+    "Dread begins with a Bottle of Dread, brewed from the spoils of an ominous trial. Carry the Omen into a trial chamber: spawners and vaults turn purple.",
+    "Champions lead each wave. They drop Dread Keys, and now and then a gun attachment. A Dread Ward strips a modifier.",
+    "Omen II and III make harder waves. A Dread Altar takes pacts: a curse on you, a better vault if you hold it through 6 Dread kills.",
+    "The Dread Chart leads to the Sanctum: the Guardian, the endless Gauntlet, and a Monitor that keeps score.",
+    "Shrines give Spire Charts. Climb the Spire past the Chain Warden. The Sovereign waits at the top, for a Dread Key.",
+    "Rift Charts lead below, to the Ascended Guardian. A Rift Heart makes relics, a sentry, a wisp and Dreadite Wings.",
+    "Sigils fit Dreadite gear at a Sigil Anvil. Trophies sit on a Dread Plinth, and the Freight Office pays bounties for them.",
+]
+g.write_json(g.RECIPES / "dread/dread_codex.json", {
+    "type": "minecraft:crafting_shapeless", "category": "misc",
+    "ingredients": [{"item": "minecraft:book"}, {"item": "%s:dread_ward" % M}],
+    "result": {"count": 1, "id": "minecraft:written_book", "components": {"minecraft:written_book_content": {
+        "title": "Dread Codex", "author": "The Wardens", "resolved": True,
+        "pages": [json.dumps({"translate": "%s.dread.codex.%d" % (M, i + 1)}) for i in range(len(CODEX))]}}}})
 g.shapeless("crafting/dread_chart", ["minecraft:ominous_trial_key", "minecraft:map"], "dread_chart")
 
 # ---- Loot ------------------------------------------------------------------------------------------------------------
@@ -127,7 +159,7 @@ table("vault", "minecraft:vault", ({"type": "minecraft:uniform", "min": 3, "max"
     item("minecraft:enchanted_golden_apple", 1), item("minecraft:heavy_core", 1)]),
     # Dreadite for the tools, armor and guns, and rounds for the guns
     (1, [item("dreadite_shard", 1, (2, 4))]),
-    (1, [rounds("dread_30_06", 1, (8, 16)), rounds("dread_12g", 1, (8, 16)), item("dread_ward", 1, (1, 3)),
+    (1, [rounds("dread_30_06", 1, (8, 16)), rounds("dread_12g", 1, (8, 16)), rounds("dread_45acp", 1, (12, 24)), item("dread_ward", 1, (1, 3)),
          {"type": "minecraft:empty", "weight": 2}]),
     (1, [item("minecraft:totem_of_undying", 1), {"type": "minecraft:empty", "weight": 4}]),
     # Machine parts and upgrades found only here (fittings_table.py, upgrades_table.py), and the trophies
@@ -147,6 +179,13 @@ table("sanctum_chest", "minecraft:chest", ({"type": "minecraft:uniform", "min": 
     item("minecraft:emerald", 4, (2, 6)), item("minecraft:golden_apple", 2, (1, 2)), item("minecraft:ominous_bottle", 2),
     item("minecraft:ominous_trial_key", 1), item("minecraft:arrow", 3, (6, 16)), item("minecraft:golden_carrot", 3, (3, 7)),
     item("minecraft:book", 2, functions=[enchanted(30)]), item("minecraft:amethyst_shard", 3, (2, 6))]))
+
+
+# What a Dread champion can drop besides its key: one of the champion attachments (tools/tables/gun_mods_table.py)
+table("champion_drop", "minecraft:empty", (1, [
+    item("tacz:attachment", 1, functions=[{"function": "minecraft:set_components",
+                                          "components": {"minecraft:custom_data": {"AttachmentId": "%s:%s" % (M, a)}}}])
+    for a in ("reaver_bayonet", "hexer_laser", "gaolers_muzzle")] + [{"type": "minecraft:empty", "weight": 9}]))
 
 
 # Harder Omens eject richer spawner rewards, and pacts and Omen levels pay extra rolls at the vault
@@ -202,6 +241,11 @@ text = {
 }
 text.update({"item.%s.dreadite_%s" % (M, t): "Dreadite " + t.title() for t in ("sword", "pickaxe", "axe", "shovel", "hoe")})
 text["item.%s.dread_ward" % M] = "Dread Ward"
+for kind, (name, _, about, _) in WARDS.items():
+    text["item.%s.dread_ward_%s" % (M, kind)] = name
+    text.update(g.info("dread_ward_%s" % kind, about + " One Ward is used up."))
+for i, page in enumerate(CODEX):
+    text["%s.dread.codex.%d" % (M, i + 1)] = page
 text.update({"item.%s.bottle_of_dread_2" % M: "Bottle of Dread II", "item.%s.bottle_of_dread_3" % M: "Bottle of Dread III",
              "%s.dread.champion.reaver" % M: "Reaver %s", "%s.dread.champion.hexer" % M: "Hexer %s",
              "%s.dread.champion.gaoler" % M: "Gaoler %s",

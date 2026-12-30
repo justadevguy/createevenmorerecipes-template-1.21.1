@@ -62,7 +62,7 @@ two modifiers, boss bar within 40 blocks, drops a Dread Key.
   once per player (`dread_gauntlet_record` attachment, kept on death). Its mobs drop no items or experience.
 - **Dread Monitor** (`dread_monitor`, craftable): round, the nearest player's best score and pacts; on use, or as a Display
   Link source. It looks for a Gauntlet within 16 blocks only when asked.
-- Art, recipe, milestone loot and text: `tools/dread/gen_spire.py`. No Ponder scene for the Monitor or Gauntlet.
+- Art, recipe, milestone loot and text: `tools/dread/gen_spire.py`. Ponder scenes: `scenes_table.py`.
 
 ## Dread Rift, echoes, relics and allies (Dread Trials II chat 3)
 
@@ -78,6 +78,17 @@ two modifiers, boss bar within 40 blocks, drops a Dread Key.
   Dreadite Wings.
 - **Weapons**: Dread Scythe (new `"scythe"` piece of `weapons_table.py`) and Dread Shield.
 - Not done: no Ponder scene (none of these are machines); no spawn egg is needed beyond the generated ones.
+
+## Dread TaCZ, wards, bounties and Codex (Dread Trials II chat 4)
+
+- **Third gun:** Dread Repeater (ump45) with `dread_45acp` (`gen_dread_guns.py`, also in the vault loot and `DreadGunEvents`).
+- **Dreadtip rounds** for every caliber (`special_ammo_table.py`): wither 4 s, +10% armour ignore; needs a Dreadite nugget.
+- **Champion attachments** (loot only, `dread/champion_drop`, 1 in 4 champions): Reaver's Bayonet, Hexer's Eye, Gaoler's Muzzle.
+- **Stronger wards** (`DreadWardItem.Kind`): Greater (all modifiers), Wide (one from each Dread mob within 8), Binding (one, plus a 6 s hold).
+- **Trophies:** Warden Shackle, Sovereign Crown, Ascended Halo (boss loot). **Bounties:** five `bounty_*` contracts.
+- **Decor:** Sovereign Bricks set, Gilded Dreadstone, Sovereign Pillar, Lamp and Railing (`gen_decor.py`).
+- **Dread Codex:** a vanilla written book (book + Dread Ward), pages `dread.codex.N`, recipe and text from `gen_dread.py`.
+- Ponder for the Gauntlet and Monitor is in `scenes_table.py`. The Codex has no advancement (written books share one id).
 
 ## Dread Sanctum
 

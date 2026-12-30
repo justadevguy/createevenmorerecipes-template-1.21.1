@@ -356,6 +356,22 @@ public final class GeneratedDecor {
             new double[] {4, 0, 4, 12, 1, 12},
             new double[] {7, 11, 7, 9, 16, 9});
         add("dread_grate", IronBarsBlock::new, Blocks.ANDESITE);
+        add("sovereign_bricks", Block::new, Blocks.ANDESITE);
+        add("sovereign_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("sovereign_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("sovereign_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("gilded_dreadstone", Block::new, Blocks.ANDESITE);
+        add("sovereign_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("sovereign_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("sovereign_railing", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 14, 2, 16, 16},
+            new double[] {14, 0, 14, 16, 16, 16},
+            new double[] {2, 14, 14, 14, 16, 16},
+            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
         add("scorched_brick", Block::new, Blocks.ANDESITE);
         add("scorched_brick_slab", SlabBlock::new, Blocks.ANDESITE);
         add("scorched_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
@@ -388,6 +404,31 @@ public final class GeneratedDecor {
             new double[] {14, 0, 14, 16, 16, 16},
             new double[] {2, 14, 14, 14, 16, 16},
             new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        shaped("tunnel_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("deepforge_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("command_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("borer_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("deep_charge_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
         shaped("watchtower_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
             new double[] {2, 0, 2, 14, 3, 14},
             new double[] {5, 3, 6, 11, 8, 10},

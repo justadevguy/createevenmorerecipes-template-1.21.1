@@ -62,6 +62,8 @@ OWN_NATURAL_SOURCES = {
     MOD + ":relic_seal",  # Evoker's Court: a war relic, loot only
     *(MOD + ":relic_" + n for n in ("medal", "seal", "standard", "charm")),  # Court relics: loot only, from the ruins and trial rooms
     MOD + ":rime_key_shard",  # Frozen Vaults: loot only
+    MOD + ":tide_key_shard", MOD + ":harbourmaster_core",  # Drowned Vaults: loot only
+    MOD + ":borer_scale", MOD + ":borer_heart", MOD + ":command_map_scrap",  # War Underground: the Borer and the tunnel War Chests
     MOD + ":tide_key_shard", MOD + ":harbourmaster_core", MOD + ":brine_pearl",  # Drowned Vaults: loot only
     MOD + ":rimewarden_core",  # Frozen Vaults: dropped by the Rimewarden
     MOD + ":hoarfrost_heart",  # Frozen Vaults: dropped by the Hoarfrost Engine
@@ -69,6 +71,7 @@ OWN_NATURAL_SOURCES = {
     # Dread trials: loot only, from Dread vaults and the Dread Guardian (tools/dread/gen_dread.py)
     MOD + ":dreadite_shard",
     MOD + ":rift_heart",  # Dread Trials II chat 3: loot only (the Rift and the Dread bosses)
+    MOD + ":champion_sigil",  # Dread Trials: loot only (the Dread vault and the Sovereign)
     MOD + ":dread_key",  # champions drop it (dread/DreadMobs)
     # Worldgen / mining / oilworks
     MOD + ":tar_sand",

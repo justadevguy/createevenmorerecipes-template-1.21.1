@@ -1,6 +1,6 @@
 {
  "tunnel_sentry": {
-  "hash": "ccb3b125c4b7",
+  "hash": "4efcdf5c1d0d",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/tunnel_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/tunnel_sentry.png",
@@ -16,7 +16,7 @@
   ]
  },
  "village_guard": {
-  "hash": "b0a4ab4c293c",
+  "hash": "3b53ae58864c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/village_guard.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/village_guard.png",
@@ -32,7 +32,7 @@
   ]
  },
  "watch_ballista": {
-  "hash": "cd58f759e727",
+  "hash": "11b969e9ca8f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/watch_ballista.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/watch_ballista.png",
@@ -48,7 +48,7 @@
   ]
  },
  "dread_sentry": {
-  "hash": "d0e5feb4b4bf",
+  "hash": "06337fd4a7f4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/dread_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_sentry.png",
@@ -64,7 +64,7 @@
   ]
  },
  "soul_wisp": {
-  "hash": "beff8c153b3e",
+  "hash": "bb85092d9b0b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/soul_wisp.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/soul_wisp.png",

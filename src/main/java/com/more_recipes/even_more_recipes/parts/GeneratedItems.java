@@ -87,6 +87,9 @@ public final class GeneratedItems {
         add("dread_key", new Item.Properties());
         add("guardian_skull", new Item.Properties().stacksTo(16));
         add("champion_sigil", new Item.Properties());
+        add("warden_shackle", new Item.Properties());
+        add("sovereign_crown", new Item.Properties().stacksTo(16));
+        add("ascended_halo", new Item.Properties().stacksTo(16));
         add("sanctum_idol", new Item.Properties());
         add("war_chest_key", new Item.Properties());
         add("dreadite_shard", new Item.Properties());
@@ -153,6 +156,12 @@ public final class GeneratedItems {
         add("sigil_swiftness", new Item.Properties().stacksTo(16));
         add("sigil_delving", new Item.Properties().stacksTo(16));
         add("warband_pennant", new Item.Properties().stacksTo(16));
+        add("command_map_scrap", new Item.Properties().stacksTo(16));
+        add("command_map", new Item.Properties().stacksTo(1));
+        add("borer_scale", new Item.Properties());
+        add("borer_heart", new Item.Properties().stacksTo(16));
+        add("borer_drill_bit", new Item.Properties());
+        add("deepguard_core", new Item.Properties());
         add("rift_heart", new Item.Properties().stacksTo(16).fireResistant());
     }
 

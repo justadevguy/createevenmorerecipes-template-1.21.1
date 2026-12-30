@@ -53,4 +53,8 @@ ROUNDS = [
     {"id": "hexbreaker", "name": "Hexbreaker", "color": (150, 250, 120), "extra": [("createevenmorerecipes:court_shard", 1)],
      "damage": 0.85, "bane": 2.0, "effects": [("weakness", 4, 1)],
      "desc": "Ward-splinter tips: double damage to casters, the Court and vexes, and Weakness for 4 seconds. 15% less damage."},
+    # Dread Trials II chat 4: a Dread round for every caliber
+    {"id": "dreadtip", "name": "Dreadtip", "color": (150, 90, 220), "extra": [("#createevenmorerecipes:gated/nuggets/dreadite", 1)],
+     "damage": 1.0, "armor": 0.1, "effects": [("wither", 4, 1)],
+     "desc": "Dreadite tips: the target withers for 4 seconds, and 10% more armour is ignored."},
 ]
