@@ -22,6 +22,9 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:hexbane", 7.0))),
         new WeaponSpec("arc", "createevenmorerecipes:arc_coil", 1400, 6.0F, 3.0F, 16, "diamond", false,
             List.of("sword", "dagger", "hammer"),
+            List.of()),
+        new WeaponSpec("pneumatic", "createevenmorerecipes:war_drill", 1500, 11.0F, 3.0F, 14, "netherite", false,
+            List.of("pickaxe"),
             List.of()));
 
     private GeneratedWeapons() {

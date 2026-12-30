@@ -133,6 +133,12 @@ public final class GeneratedItems {
         add("court_ledger", new Item.Properties().stacksTo(1));
         add("court_key", new Item.Properties().stacksTo(16));
         add("arc_coil", new Item.Properties());
+        add("salvaged_drill_bit", new Item.Properties());
+        add("salvaged_lamp", new Item.Properties());
+        add("salvaged_canister", new Item.Properties());
+        add("war_drill", new Item.Properties());
+        add("war_lens", new Item.Properties());
+        add("war_filter", new Item.Properties());
     }
 
     private GeneratedItems() {}

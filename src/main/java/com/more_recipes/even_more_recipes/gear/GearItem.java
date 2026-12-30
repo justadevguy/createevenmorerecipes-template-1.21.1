@@ -20,6 +20,8 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import com.more_recipes.even_more_recipes.court.BoundVex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -260,7 +262,8 @@ public class GearItem extends Item {
     void apply(ServerLevel level, @Nullable LivingEntity user, Vec3 from, AABB box, Set<BlockPos> cells) {
         for (Entity entity : level.getEntities(user, box))
             if (entity instanceof LivingEntity target && target.isAlive()
-                && !(target instanceof Player other && user instanceof Player player && !player.canHarmPlayer(other)))
+                && !(target instanceof Player other && user instanceof Player player && !player.canHarmPlayer(other))
+                && (!spec.hostile || target instanceof Enemy && !BoundVex.isBound(target)))
                 spec.actions.forEach(action -> action.entity(level, user, target, from));
         if (spec.self && user != null && box.intersects(user.getBoundingBox()) && user.isAlive())
             spec.actions.forEach(action -> action.entity(level, user, user, from));

@@ -52,6 +52,7 @@ OWN_NATURAL_SOURCES = {
     *(MOD + ":intel_" + n for n in ("flight_log", "manifest", "firing_orders", "timetable", "dispatch")),  # War Ruins II vaults
     # War Ruins III: salvage, dropped by war machines and sieges only
     MOD + ":salvaged_gearbox", MOD + ":salvaged_gun_tube", MOD + ":salvaged_optic",
+    MOD + ":salvaged_drill_bit", MOD + ":salvaged_lamp", MOD + ":salvaged_canister",  # War Ruins IV: from Legion diggers
     MOD + ":warforged_plate", MOD + ":legion_insignia", MOD + ":warlord_sigil",  # War Ruins: loot only, from ruin chests, vaults, arenas and the Iron Marshal
     MOD + ":everfrost_shard",  # Frozen Vaults: loot only
     MOD + ":overseer_key_fragment",  # Trial Chambers: loot only, from the new rooms (structures_table.py)

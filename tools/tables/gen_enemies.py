@@ -366,6 +366,10 @@ def write_enemy(owned, e):
         path = "minecraft:entity_type/" + tag
         g.tag(path, [uid])
         owned.tag(path, uid)
+    if e["base"] in ("walker", "turret", "drone"):
+        path = "%s:entity_type/war_machines" % M
+        g.tag(path, [uid])
+        owned.tag(path, uid)
     owned.lang({"entity.%s.%s" % (M, uid): e["name"], "item.%s.%s_spawn_egg" % (M, uid): e["name"] + " Spawn Egg",
                 **g.info(uid + "_spawn_egg", e["about"])})
 

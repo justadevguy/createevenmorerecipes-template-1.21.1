@@ -38,7 +38,11 @@ final class GeneratedTriggers {
         new TriggerSpec("allay_latch", TriggerSpec.When.USE, "", 0.0, 8.0, 0, 20, true, 0, 0, false, 0,
             List.of(), List.of(Act.a("sound", "minecraft:block.iron_door.open", 1.0D, 1.0D), Act.a("blocks", "minecraft:iron_bars", "minecraft:air", 2), Act.a("say", "createevenmorerecipes.trigger.allay_latch.say0"), Act.a("summon", "minecraft:allay", 1), Act.a("advancement", "court/liberator")), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{5, 0, 5, 11, 2, 11}, {7, 2, 7, 9, 9, 9}},
-            "player", "solid", 0.0D, false, 0));
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("placed_breaching_charge", TriggerSpec.When.NEAR, "", 3.0, 3.0, 10, 20, true, 0, 0, false, 0,
+            List.of(Act.a("sound", "minecraft:block.tripwire.click_on", 1.0D, 1.4D)), List.of(Act.a("near", 4.0D, List.of(Act.a("damage", 16.0D, "explosion"), Act.a("effect", "minecraft:slowness", 5, 4), Act.a("effect", "minecraft:weakness", 6, 1))), Act.a("particles", "minecraft:explosion", 8), Act.a("sound", "minecraft:entity.generic.explode", 1.2D, 1.2D), Act.a("blocks", "createevenmorerecipes:placed_breaching_charge", "minecraft:air", 0)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 1.0F, 2.0F, true, new double[][] {{4, 0, 4, 12, 4, 12}, {6, 4, 6, 10, 6, 10}},
+            "enemy", "none", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }

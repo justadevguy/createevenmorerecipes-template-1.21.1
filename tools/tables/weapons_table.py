@@ -46,4 +46,9 @@ SETS = [
      "bonus": 3.0, "enchant": 16, "colours": ((34, 80, 130), (170, 236, 255)), "on_hit": [],
      "hooks": {"hit": [("chance", 0.35, [("arc", 6, 5, 3), ("sound", "minecraft:block.respawn_anchor.deplete", 0.6, 1.8)])]},
      "about": "Now and then a blow arcs on to three more hostile mobs nearby."},
+    # War Ruins IV chat 1
+    {"set": "pneumatic", "name": "Pneumatic", "material": "war_drill", "pieces": ["pickaxe"], "durability": 1500, "speed": 11.0, "bonus": 3.0,
+     "enchant": 14, "stick": "combustion_mechanism", "mines": "netherite", "colours": ((70, 76, 90), (196, 204, 220)), "on_hit": [],
+     "hooks": {"hit": [("damage", 5, "magic"), ("sound", "minecraft:block.piston.extend", 0.6, 1.6)]},
+     "about": "A driven pick: each blow punches through armour and knocks shields down."},
 ]

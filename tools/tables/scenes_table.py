@@ -286,4 +286,8 @@ SCENES = [
      "build": {(1, 1, 2): "flame_war_sentry", (3, 1, 2): "arc_war_sentry"},
      "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "Feed a sentry TaCZ rounds. The Flame head sets targets alight.", "input"),
                ("show", (3, 1, 2)), ("text", (3, 1, 2), "The Arc head lets each shot jump to two more mobs.", "blue")]},
+    {"id": "war_tunnel_hold", "title": "Holding a tunnel", "for": ["tunnel_sentry", "placed_breaching_charge"],
+     "build": {(1, 1, 2): "placed_breaching_charge", (3, 1, 2): "tunnel_barricade", (3, 1, 3): "shoring_beam"},
+     "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "A placed charge goes off when a hostile mob comes close. Players are safe.", "red"),
+               ("show", (3, 1, 2)), ("show", (3, 1, 3)), ("text", (3, 1, 2), "A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.", "green")]},
 ]

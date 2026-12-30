@@ -240,4 +240,11 @@ ITEMS = [
     ("court_key", "minecraft:item/trial_key@#8a4fc0", [], {"name": "Court Key", "tip": "Wakes the lever of a _Summoning Circle_. Found where the Court digs.", "stack": 16}),
     # War Ruins III chat 3
     ("arc_coil", ("coil", (90, 160, 210), (200, 240, 255)), [], {"tip": "A live coil for _Arc_ weapons and sentries. Made on a _War Salvage Bench_."}),
+    # ---- War Ruins IV chat 1: tunnel salvage (from underground fights only) and the parts built from it ----
+    ("salvaged_drill_bit", ("bolt", (150, 140, 128), (90, 82, 74)), [], {"tip": "Pulled from Legion diggers. Worked on a _Salvage Bench_."}),
+    ("salvaged_lamp", ("ring", (120, 104, 60), (250, 220, 120)), [], {"tip": "Pulled from Legion diggers. Worked on a _Salvage Bench_."}),
+    ("salvaged_canister", ("can", (100, 110, 80), (190, 180, 70)), [], {"tip": "Pulled from Legion diggers. Worked on a _Salvage Bench_."}),
+    ("war_drill", ("gear", (170, 174, 182), (90, 96, 108)), [], {"tip": "A rebuilt drill head for your own tunnel gear."}),
+    ("war_lens", ("ring", (200, 170, 80), (255, 240, 170)), [], {"tip": "A rebuilt lamp lens for your own tunnel gear."}),
+    ("war_filter", ("can", (90, 96, 100), (120, 200, 190)), [], {"name": "Gas Filter Cartridge", "tip": "Packed charcoal that keeps gas out. For your own tunnel gear."}),
 ]

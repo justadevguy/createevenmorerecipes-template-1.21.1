@@ -65,7 +65,7 @@ def travel_entry(e, kind, args, owned):
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown", "self", "hooks"})
+    check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown", "self", "hostile", "hooks"})
     kind, *arg = e["kind"] if isinstance(e["kind"], tuple) else (e["kind"],)
     if kind not in ("tool", "drink", "cast", "charm", "spray", "throw", "wear", "tank") or len(arg) != (kind not in ("tool", "drink", "cast", "charm")) or kind in ("wear", "tank") and arg[0] not in SLOTS:
         sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear" or "tank", "%s")' % (uid, '" | "'.join(SLOTS)))
@@ -77,6 +77,8 @@ def check(e):
         sys.exit("%s: a thrown item is used up, and a drink only runs on a fluid (a flask)" % uid)
     if "self" in e and kind != "throw":
         sys.exit("%s: \"self\" is for thrown items" % uid)
+    if "hostile" in e and kind != "throw":
+        sys.exit("%s: \"hostile\" is for thrown items" % uid)
     does = check_actions(uid, e.get("does", ()))
     runs = e.get("runs")
     if runs and (runs[0], len(runs)) not in (("uses", 2), ("fluid", 4)):
@@ -114,6 +116,8 @@ def spec(e, kind, arg, does, runs):
         code += ".cooldown(%d)" % e["cooldown"]
     if e.get("self"):
         code += ".self()"
+    if e.get("hostile"):
+        code += ".hostile()"
     code += action_code(does)
     for old, new in e.get("changes", ()):
         code += '\n                .changes("%s", "%s")' % (fluid_id(old), fluid_id(new))

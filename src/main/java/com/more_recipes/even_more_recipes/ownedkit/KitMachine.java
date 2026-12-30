@@ -98,6 +98,8 @@ public class KitMachine extends OwnedMachine {
         OwnedSpec spec = spec();
         if (spec.kind().equals("hover"))
             hover(server, spec);
+        else if (isNoGravity()) // hung from a ceiling: stays put
+            setDeltaMovement(Vec3.ZERO);
         if (spec.every() > 0 && tickCount % spec.every() == 0)
             act(server, spec);
     }
