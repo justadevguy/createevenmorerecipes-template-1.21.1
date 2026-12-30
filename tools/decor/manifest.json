@@ -2577,6 +2577,57 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ruin_railing.json"
     ]
   },
+  "tunnel_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tunnel_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tunnel_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tunnel_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tunnel_trophy.json"
+    ]
+  },
+  "deepforge_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/deepforge_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/deepforge_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/deepforge_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/deepforge_trophy.json"
+    ]
+  },
+  "command_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/command_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/command_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/command_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/command_trophy.json"
+    ]
+  },
+  "borer_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/borer_trophy.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/borer_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/borer_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/borer_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/borer_trophy.json"
+    ]
+  },
+  "deep_charge_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/deep_charge_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/deep_charge_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/deep_charge_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/deep_charge_trophy.json"
+    ]
+  },
   "watchtower_trophy": {
     "shape": "statue",
     "tool": "pickaxe",

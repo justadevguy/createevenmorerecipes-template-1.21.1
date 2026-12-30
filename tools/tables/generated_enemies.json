@@ -1018,7 +1018,7 @@
   ]
  },
  "drill_crawler": {
-  "hash": "452b30087ee7",
+  "hash": "8553a1e9940b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/drill_crawler.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/drill_crawler.json",
@@ -1186,6 +1186,36 @@
    "entity.createevenmorerecipes.warband_captain",
    "item.createevenmorerecipes.warband_captain_spawn_egg",
    "createevenmorerecipes.info.item.warband_captain_spawn_egg"
+  ]
+ },
+ "borer": {
+  "hash": "94e962792e8e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/borer.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/borer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/borer_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:borer"
+   ],
+   [
+    "createevenmorerecipes:entity_type/war_machines",
+    "createevenmorerecipes:borer"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.borer",
+   "item.createevenmorerecipes.borer_spawn_egg",
+   "createevenmorerecipes.info.item.borer_spawn_egg",
+   "createevenmorerecipes.phase.borer.0",
+   "createevenmorerecipes.phase.borer.1",
+   "createevenmorerecipes.body.borer.0",
+   "createevenmorerecipes.body.borer.1",
+   "createevenmorerecipes.body.borer.2",
+   "createevenmorerecipes.body.borer.3",
+   "createevenmorerecipes.body.borer.4"
   ]
  },
  "dread_warlord": {

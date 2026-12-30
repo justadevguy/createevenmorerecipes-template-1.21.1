@@ -762,5 +762,72 @@
    "item.createevenmorerecipes.town_watch_boots.tooltip.behaviour1",
    "createevenmorerecipes.info.item.town_watch_boots"
   ]
+ },
+ "deepguard": {
+  "hash": "046b5bbfe2b3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/deepguard_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/deepguard_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/deepguard_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/deepguard_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/deepguard_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/deepguard_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/deepguard_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/deepguard_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/deepguard_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/deepguard_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/deepguard_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/deepguard_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/deepguard_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/deepguard_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:deepguard_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:deepguard_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:deepguard_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:deepguard_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.deepguard_helmet",
+   "item.createevenmorerecipes.deepguard_helmet.tooltip.summary",
+   "item.createevenmorerecipes.deepguard_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.deepguard_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.deepguard_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.deepguard_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.deepguard_helmet",
+   "item.createevenmorerecipes.deepguard_chestplate",
+   "item.createevenmorerecipes.deepguard_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.deepguard_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.deepguard_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.deepguard_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.deepguard_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.deepguard_chestplate",
+   "item.createevenmorerecipes.deepguard_leggings",
+   "item.createevenmorerecipes.deepguard_leggings.tooltip.summary",
+   "item.createevenmorerecipes.deepguard_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.deepguard_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.deepguard_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.deepguard_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.deepguard_leggings",
+   "item.createevenmorerecipes.deepguard_boots",
+   "item.createevenmorerecipes.deepguard_boots.tooltip.summary",
+   "item.createevenmorerecipes.deepguard_boots.tooltip.condition1",
+   "item.createevenmorerecipes.deepguard_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.deepguard_boots.tooltip.condition2",
+   "item.createevenmorerecipes.deepguard_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.deepguard_boots"
+  ]
  }
 }

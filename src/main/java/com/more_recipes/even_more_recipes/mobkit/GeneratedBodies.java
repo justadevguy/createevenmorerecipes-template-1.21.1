@@ -36,9 +36,9 @@ public final class GeneratedBodies {
                 new BoxSpec.Cube("tread", "", 40, 0, 6.0F, 0.0F, -8.0F, 4, 5, 16),
                 new BoxSpec.Cube("hull", "", 80, 0, -6.0F, 3.0F, -7.0F, 12, 8, 12),
                 new BoxSpec.Cube("eye", "", 128, 0, -4.0F, 8.0F, 5.0F, 8, 2, 1),
-                new BoxSpec.Cube("drill", "spin", 146, 0, -4.0F, 3.0F, 5.0F, 8, 5, 3),
-                new BoxSpec.Cube("drill", "spin", 168, 0, -3.0F, 3.0F, 8.0F, 6, 4, 3),
-                new BoxSpec.Cube("drill", "spin", 186, 0, -1.0F, 4.0F, 11.0F, 2, 2, 4),
+                new BoxSpec.Cube("drill", "roll", 146, 0, -4.0F, 3.0F, 5.0F, 8, 5, 3),
+                new BoxSpec.Cube("drill", "roll", 168, 0, -3.0F, 3.0F, 8.0F, 6, 4, 3),
+                new BoxSpec.Cube("drill", "roll", 186, 0, -1.0F, 4.0F, 11.0F, 2, 2, 4),
                 new BoxSpec.Cube("engine", "", 198, 0, -4.0F, 11.0F, -6.0F, 8, 4, 6),
                 new BoxSpec.Cube("engine", "", 226, 0, -2.0F, 15.0F, -4.0F, 3, 3, 3))),
             List.of(new BodySpec.Part(0.0D, 0.35D, 0.7D, 0.6F, 0.5F, 16.0F, "attack", List.of("drill"), List.of("createevenmorerecipes:salvaged_drill_bit"), "createevenmorerecipes.body.drill_crawler.0"),
@@ -66,6 +66,27 @@ public final class GeneratedBodies {
                 new BoxSpec.Cube("barb_r", "arm_r", 126, 52, -21.0F, 4.0F, 1.0F, 3, 6, 4))),
             List.of(new BodySpec.Part(0.9D, 1.0D, 0.1D, 0.6F, 0.7F, 60.0F, "summon", List.of("lantern", "lantern_cage"), List.of(), "createevenmorerecipes.body.drowned_harbourmaster.0"),
                 new BodySpec.Part(-1.0D, 0.2D, 0.2D, 0.9F, 0.9F, 90.0F, "hook", List.of("shaft", "flukes", "barb_l", "barb_r"), List.of(), "createevenmorerecipes.body.drowned_harbourmaster.1"))));
+        map.put("borer", new BodySpec(2.8F, 2.2F, 0.0D, 1.8F, 0.35F,
+            new BoxSpec(256, 256, List.of(
+                new BoxSpec.Cube("tread_l", "", 0, 0, 14.0F, 0.0F, -20.0F, 8, 12, 40),
+                new BoxSpec.Cube("tread_r", "", 96, 0, -22.0F, 0.0F, -20.0F, 8, 12, 40),
+                new BoxSpec.Cube("hull", "", 0, 52, -15.0F, 8.0F, -18.0F, 30, 20, 34),
+                new BoxSpec.Cube("cab", "", 128, 52, -8.0F, 28.0F, -16.0F, 16, 8, 12),
+                new BoxSpec.Cube("eye", "", 184, 52, -6.0F, 31.0F, -4.0F, 12, 2, 1),
+                new BoxSpec.Cube("drill", "roll", 0, 106, -11.0F, 6.0F, 16.0F, 22, 22, 6),
+                new BoxSpec.Cube("drill", "roll", 56, 106, -8.0F, 9.0F, 22.0F, 16, 16, 6),
+                new BoxSpec.Cube("drill", "roll", 100, 106, -5.0F, 12.0F, 28.0F, 10, 10, 6),
+                new BoxSpec.Cube("drill", "roll", 132, 106, -2.0F, 15.0F, 34.0F, 4, 4, 6),
+                new BoxSpec.Cube("plate_l", "", 152, 106, 15.0F, 10.0F, -14.0F, 4, 18, 28),
+                new BoxSpec.Cube("plate_r", "", 0, 152, -19.0F, 10.0F, -14.0F, 4, 18, 28),
+                new BoxSpec.Cube("plate_back", "", 64, 152, -13.0F, 12.0F, -22.0F, 26, 14, 4),
+                new BoxSpec.Cube("engine", "", 124, 152, -7.0F, 28.0F, -2.0F, 14, 8, 14),
+                new BoxSpec.Cube("engine", "", 180, 152, -2.0F, 36.0F, 2.0F, 4, 6, 4))),
+            List.of(new BodySpec.Part(0.0D, 0.4D, 1.8D, 1.3F, 1.3F, 80.0F, "burrow", List.of("drill"), List.of("createevenmorerecipes:salvaged_drill_bit"), "createevenmorerecipes.body.borer.0"),
+                new BodySpec.Part(1.3D, 0.7D, 0.0D, 0.6F, 1.1F, 55.0F, "", List.of("plate_l"), List.of(), "createevenmorerecipes.body.borer.1"),
+                new BodySpec.Part(-1.3D, 0.7D, 0.0D, 0.6F, 1.1F, 55.0F, "", List.of("plate_r"), List.of(), "createevenmorerecipes.body.borer.2"),
+                new BodySpec.Part(0.0D, 0.8D, -1.4D, 1.5F, 0.9F, 55.0F, "", List.of("plate_back"), List.of(), "createevenmorerecipes.body.borer.3"),
+                new BodySpec.Part(0.0D, 1.8D, 0.3D, 0.9F, 0.7F, 60.0F, "summon", List.of("engine"), List.of("createevenmorerecipes:salvaged_gearbox"), "createevenmorerecipes.body.borer.4"))));
     }
 
     private GeneratedBodies() {
