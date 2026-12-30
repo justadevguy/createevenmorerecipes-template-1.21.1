@@ -1,17 +1,29 @@
 # Action templates
-Trigger blocks, composed mob attacks, item hooks, room shapes and the probe: table entries only, no Java. Built 2026-12-29.
+Trigger blocks, composed mob attacks, item hooks and abilities, room shapes, text-map layouts, boss bodies, player machines and the probe: table entries only, no Java. Built 2026-12-29 and 2026-12-30.
 
 ## Action lists
 `tools/tables/acts.py` (docstring: every action) is the one vocabulary of trigger blocks, enemy `"attack"`s and item `"hooks"`; `acts/Acts.java` runs it. A new action is one line in `SIGS` there and one `case` in `Acts`. Ids are full, effect levels count from 0.
 
 ## Trigger blocks
-`tools/tables/triggers_table.py` + `gen_triggers.py` (docstring: all keys): bells, braziers, levers, order puzzles, mortars, traps, thin ice. `triggerkit/`: one `TriggerBlock` per line with states `on` and `order` (1-4). In a layout: `b.trigger(x, y, z, id, order=, mobs=)`, or `"triggers"` in `Room.contents`. Thin ice is `("step",)` + `delay` + `("blocks", own id, "minecraft:water", 0)`. The older hand-written ruin blocks stay as they are. A layout lock that compares states (the Bulb Lock) still needs Java.
+`tools/tables/triggers_table.py` + `gen_triggers.py` (docstring: all keys): bells, braziers, levers, order puzzles, mortars, traps, thin ice. `triggerkit/`: one `TriggerBlock` per line with states `on`, `order` (1-4) and `facing`. In a layout: `b.trigger(x, y, z, id, order=, mobs=)`, or `"triggers"` in `Room.contents`. Thin ice is `("step",)` + `delay` + `("blocks", own id, "minecraft:water", 0)`. Own models: `art` (own textures, `tools/tables/blockart.py`), `cross` (wire), `facing`, `collide` (`none`, `tall`). Mines, wire, tank traps and charges to defend: `when ("touch",)`, `who` (`player`, `enemy`, `any`), `slow`, and `wears` with `delay` (hostile mobs within 3 blocks wreck it, then `wrong` runs). The older hand-written ruin blocks stay as they are. A layout lock that compares states (the Bulb Lock) still needs Java.
 
 ## Composed attacks and phases
 In `enemies_table.py`: `("attack", {shape, size, warn, every, hit, ...})` and `"phases": [(share, "line", [powers])]` (docstring there). `mobkit/MobCombos` marks the shape, waits, then runs `hit` on the survival players inside. A mob warns one attack at a time.
 
 ## Item hooks
 `"hooks": {"hit" | "kill" | "held" | "worn" | "hurt" | "eat": [actions]}` in the gear, weapon, gun attachment and food tables (`tools/tables/item_hooks.py`: which table takes which). Each of those generators rewrites `acts/GeneratedItemHooks.java`; `gen_gun_mods.py` needs `run/tacz`, so without it run `item_hooks.py`. `acts/ItemHooks` listens; an action's own damage has no attacker, so hooks cannot set each other off. A hook adds no tooltip: say it in `info` / `about` / `tip`.
+
+## Abilities
+Actions for items: `guard` (bound allies of any mob type with goals: follow, fight, drop nothing, at most 3 at a time; `court/BoundVex`), `fangs`, `ward`, `dash`, `blink`, `near` (a list on the hostile mobs around), `aim` (on the one looked at), and `("damage", n, "owner")` which counts as the wielder's kill. Hook events `use` (right-click; put `("cooldown", s)` first) and `death` (held or worn: uses one up, leaves 1 health, then the actions), in the gear and weapon tables.
+
+## Boss bodies
+`enemies_table.py` entry with `"base": "body"` and `"body": {...}` (docstring there): own box model with animations (`tools/tables/boxmodel.py`), hitbox, `fly` height, and weak points that break off, hide their boxes, stop a power and drop items. `mobkit/BodyEntity`, `GeneratedBodies.java`, `client/BoxModel`. The older Colossus stays hand-written.
+
+## Player machines and hand guns
+`tools/tables/owned_table.py` + `gen_owned.py` (docstring: all keys): `walker`, `hover`, `turret` (folding kits, own box model, icon drawn from it, actions on what they see) and `gun` (a block loaded by hand, flat or lobbed, per-round actions). `ownedkit/`. Rounds are any item (usually an `items_table.py` line). No Ponder scene. The `arsenal/` cannon, mortar and companions stay as they are.
+
+## Text-map layouts
+`b.draw(legend, layer0, (layer1, 3), ..., at=, mirror="x"|"z"|"xz")` draws blocks as text; `rooms.textmap(...)` is the same as a whole `"layout"`, `room.draw(...)` the inside of a room. A legend value is a block or a Builder call such as `("chest", "south", table)` or `("spawner", loadout)`.
 
 ## Room shapes
 `tools/tables/rooms.py` (docstring): in a room `scatter`, `path`, `channel`, `pool`, `row`, `ring`, `contents(...)`; in the open `b.wall_run`, `b.fort`, `b.tent`, `b.hull`, `b.bridge`, `b.stairway`, `b.moat`, `b.decay`.

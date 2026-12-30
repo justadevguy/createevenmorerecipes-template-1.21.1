@@ -7,6 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import acts
+import blockart
 import genlib as g
 from tables_common import Owned
 from triggers_table import TRIGGERS
@@ -14,8 +15,9 @@ from triggers_table import TRIGGERS
 M = g.MOD
 JAVA = g.JAVA / "triggerkit/GeneratedTriggers.java"
 KEYS = {"id", "name", "about", "boxes", "on_boxes", "when", "reach", "do", "delay", "warn", "cooldown", "once", "resets", "group",
-        "done", "sequence", "wrong", "call", "shell", "consume", "light", "sound", "strength", "breakable", "craft"}
-WHEN = {"near": "n", "use": "?s", "redstone": "", "break": "", "step": "", "shot": ""}
+        "done", "sequence", "wrong", "call", "shell", "consume", "light", "sound", "strength", "breakable", "craft",
+        "art", "cross", "who", "collide", "slow", "facing", "wears"}
+WHEN = {"near": "n", "use": "?s", "redstone": "", "break": "", "step": "", "shot": "", "touch": ""}
 SOUNDS = {"stone": "STONE", "wood": "WOOD", "metal": "METAL", "copper": "COPPER", "glass": "GLASS", "anvil": "ANVIL"}
 
 
@@ -25,6 +27,8 @@ def ticks(seconds):
 
 def check(e):
     where = "triggers_table.py: %s" % e.get("id")
+    if "cross" in e:
+        e = {"boxes": [((0, 0, 0), (16, 12, 16), e["cross"])], **e}
     for key in ("id", "name", "about", "boxes", "when"):
         if key not in e:
             acts.fail(where, "needs %r" % key)
@@ -38,24 +42,19 @@ def check(e):
         acts.fail(where, "sequence needs group (the reach of the set)")
     if "shell" in e and not e.get("delay"):
         acts.fail(where, "shell needs a delay, the warning")
+    if e.get("who", "player") not in ("player", "enemy", "any") or e.get("collide", "solid") not in ("none", "solid", "tall"):
+        acts.fail(where, "who is player, enemy or any; collide is none, solid or tall")
+    if "wears" in e and not e.get("delay"):
+        acts.fail(where, "wears needs a delay, the time to hold out")
     for boxes in (e["boxes"], e.get("on_boxes", e["boxes"])):
         for low, high, texture in boxes:
-            if ":" not in texture or not all(-16 <= a < b <= 32 for a, b in zip(low, high)):
+            if ":" not in texture or texture.startswith("art:") and texture[4:] not in e.get("art", {}) or not all(-16 <= a < b <= 32 for a, b in zip(low, high)):
                 acts.fail(where, "box %r %r %r" % (low, high, texture))
 
 
-def model(boxes):
-    textures, elements = {}, []
-    for low, high, texture in boxes:
-        key = next((k for k, v in textures.items() if v == texture), None) or str(len(textures))
-        textures[key] = texture
-        elements.append({"from": list(low), "to": list(high), "faces": {
-            side: {"texture": "#" + key} for side in ("down", "up", "north", "south", "west", "east")}})
-    textures["particle"] = boxes[0][2]
-    return {"parent": "minecraft:block/block", "textures": textures, "elements": elements}
-
-
 def write(owned, e):
+    if "cross" in e:
+        e = {"boxes": [((0, 0, 0), (16, 12, 16), e["cross"])], **e}
     check(e)
     uid, key = e["id"], "block.%s.%s" % (M, e["id"])
     owned.new(uid, e, key)
@@ -64,13 +63,24 @@ def write(owned, e):
     lists = {name: acts.java("triggers_table.py: " + uid, e.get(name, []), lang, base) for name in ("warn", "do", "done", "wrong")}
     models = g.ASSETS / "models"
     on = e.get("on_boxes")
-    g.write_json(models / ("block/%s.json" % uid), model(e["boxes"]))
+    art = blockart.textures(owned, uid, e.get("art"))
+    if "cross" in e:
+        g.write_json(models / ("block/%s.json" % uid), {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+                                                        "textures": {"cross": art.get(e["cross"], e["cross"])}})
+    else:
+        g.write_json(models / ("block/%s.json" % uid), blockart.model(e["boxes"], art))
     if on:
-        g.write_json(models / ("block/%s_on.json" % uid), model(on))
+        g.write_json(models / ("block/%s_on.json" % uid), blockart.model(on, art))
         owned.file(models / ("block/%s_on.json" % uid))
-    g.write_json(g.ASSETS / ("blockstates/%s.json" % uid), {"variants": {
-        "on=false": {"model": "%s:block/%s" % (M, uid)}, "on=true": {"model": "%s:block/%s%s" % (M, uid, "_on" if on else "")}}})
-    g.write_json(models / ("item/%s.json" % uid), {"parent": "%s:block/%s" % (M, uid)})
+    variants = {}
+    for state, model in (("on=false", uid), ("on=true", uid + "_on" if on else uid)):
+        for turn, look in blockart.turns("%s:block/%s" % (M, model), e.get("facing")).items():
+            variants[state + ("," + turn if turn else "")] = look
+    g.write_json(g.ASSETS / ("blockstates/%s.json" % uid), {"variants": variants})
+    if "cross" in e:
+        g.flat_item(uid, art.get(e["cross"], e["cross"]))
+    else:
+        g.write_json(models / ("item/%s.json" % uid), {"parent": "%s:block/%s" % (M, uid)})
     table = g.DATA / ("loot_table/blocks/%s.json" % uid)
     if e.get("breakable"):
         g.loot(uid)
@@ -94,13 +104,16 @@ def write(owned, e):
     boxes = ", ".join("{%s}" % ", ".join(str(v) for v in (*low, *high)) for low, high, _ in e["boxes"])
     strength = e.get("strength", (50, 1200))
     return ('        new TriggerSpec("%s", TriggerSpec.When.%s, "%s", %s, %s, %d, %d, %s, %d, %d, %s, %d,\n'
-            '            %s, %s, %s, %s,\n            %s, %sD, %sD, %s, SoundType.%s, %sF, %sF, %s, new double[][] {%s})' % (
+            '            %s, %s, %s, %s,\n            %s, %sD, %sD, %s, SoundType.%s, %sF, %sF, %s, new double[][] {%s},\n'
+            '            "%s", "%s", %sD, %s, %d)' % (
                 uid, when[0].upper(), when[1] if when[0] == "use" and len(when) > 1 else "", float(near),
                 float(e.get("reach", near or 6)), ticks(e.get("delay", 0)), ticks(e.get("cooldown", 1)),
                 str(bool(e.get("once"))).lower(), ticks(e.get("resets", 0)), e.get("group", 0),
                 str(bool(e.get("sequence"))).lower(), e.get("light", 0), lists["warn"], lists["do"], lists["done"], lists["wrong"],
                 call_java, float(shell[0]), float(shell[1]), str(bool(e.get("consume"))).lower(), SOUNDS[e.get("sound", "stone")],
-                float(strength[0]), float(strength[1]), str(bool(e.get("breakable"))).lower(), boxes))
+                float(strength[0]), float(strength[1]), str(bool(e.get("breakable"))).lower(), boxes,
+                e.get("who", "player"), e.get("collide", "none" if e["when"][0] == "touch" else "solid"), float(e.get("slow", 0)),
+                str(bool(e.get("facing"))).lower(), e.get("wears", 0)))
 
 
 def main():
