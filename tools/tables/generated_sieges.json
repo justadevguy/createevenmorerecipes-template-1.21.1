@@ -1,6 +1,6 @@
 {
  "warband_horn": {
-  "hash": "209b61be350b",
+  "hash": "84573f96c84f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warband_horn.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warband_horn.json",
@@ -13,6 +13,21 @@
    "createevenmorerecipes.siege.warband_horn",
    "item.createevenmorerecipes.warband_horn.tooltip.summary",
    "createevenmorerecipes.info.item.warband_horn"
+  ]
+ },
+ "warband_war_banner": {
+  "hash": "23bd2705903e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warband_war_banner.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_war_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/siege/warband_war_banner.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warband_war_banner",
+   "createevenmorerecipes.siege.warband_war_banner",
+   "item.createevenmorerecipes.warband_war_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.warband_war_banner"
   ]
  }
 }

@@ -411,4 +411,15 @@ ENEMIES = [
      "egg": (0x4a3020, 0xc07030), "paint": {"body": ((40, 24, 14), (150, 104, 62)), "studs": (200, 160, 60)},
      "does": [("leap", 50)], "loot": [("minecraft:bone", 0, 1)],
      "about": "Fast and leaps. It goes for players, not villagers: keep your back to a wall."},
+    # Village Siege chat 2: the war camps
+    {"id": "warband_captain", "name": "Warband Camp Captain", "base": "vindicator", "health": 170, "armor": 8, "knockback": 0.7,
+     "scale": 1.25, "boss": "red", "xp": 60, "holds": "minecraft:iron_axe", "egg": (0x6a4424, 0xf0c040),
+     "paint": {"body": ((52, 22, 16), (150, 60, 44)), "helmet": (214, 176, 70), "shoulders": (150, 158, 172), "chest": (74, 52, 34),
+               "sash": (236, 220, 180), "studs": (240, 200, 90)},
+     "does": [("buff", 12, "minecraft:speed", 0), ("rally", 0.5), ("summon", "createevenmorerecipes:warband_skirmisher", 1, 400),
+              ("attack", {"shape": "cone", "size": 7, "angle": 80, "warn": 1.4, "every": 6, "particle": "minecraft:crit",
+                          "warn_sound": "minecraft:entity.vindicator.celebrate", "sound": "minecraft:entity.player.attack.sweep",
+                          "hit": [("damage", 10), ("knock", "away", 1.2)]})],
+     "loot": [("createevenmorerecipes:warband_horn", 1, 1), ("minecraft:emerald", 6, 12), ("createevenmorerecipes:rally_flask", 1, 2)],
+     "about": "Leads a war camp. Step out of the marked sweep, and be ready for its last stand. It carries the Warband War Horn."},
 ]
