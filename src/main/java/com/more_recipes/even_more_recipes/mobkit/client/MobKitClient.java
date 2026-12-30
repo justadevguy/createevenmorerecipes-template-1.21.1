@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mobkit.client;
 
+import com.more_recipes.even_more_recipes.mobkit.BodySpec;
+import com.more_recipes.even_more_recipes.mobkit.GeneratedBodies;
 import net.minecraft.client.renderer.entity.IllusionerRenderer;
 import net.minecraft.client.renderer.entity.RavagerRenderer;
 import net.minecraft.world.entity.monster.Illusioner;
@@ -134,6 +136,11 @@ public final class MobKitClient {
                 context -> new MachineModels.Colossus(context, skin));
             case "walker", "turret" -> event.<Mob>registerEntityRenderer(type(spec),
                 context -> new MachineModels.Renderer(context, spec.base().equals("walker"), skin));
+            case "body" -> {
+                BodySpec body = GeneratedBodies.BODIES.get(spec.id());
+                event.<Mob>registerEntityRenderer(type(spec), context -> new BoxModel.Renderer<>(context, body.model(), skin,
+                    body.shadow()));
+            }
             case "drone" -> event.<Mob>registerEntityRenderer(type(spec), context -> new MachineModels.Drone(context, skin));
             default -> event.<SpellcasterIllager>registerEntityRenderer(type(spec),
                 context -> new EvokerRenderer<SpellcasterIllager>(context) {

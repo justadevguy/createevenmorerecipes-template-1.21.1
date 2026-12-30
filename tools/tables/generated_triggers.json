@@ -1,6 +1,6 @@
 {
  "magisters_lectern": {
-  "hash": "9aa1f66d413d",
+  "hash": "e835992bb9c5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/magisters_lectern.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/magisters_lectern.json",
@@ -22,7 +22,7 @@
   ]
  },
  "legion_mine": {
-  "hash": "df326f0878d8",
+  "hash": "0f31283410df",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/legion_mine.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/legion_mine.json",
@@ -42,7 +42,7 @@
   ]
  },
  "rite_altar": {
-  "hash": "562b8d182ea1",
+  "hash": "2a3b672f9a89",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rite_altar.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rite_altar.json",
@@ -62,7 +62,7 @@
   ]
  },
  "hex_rune": {
-  "hash": "f20c711fdde7",
+  "hash": "f8d84a0dca01",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/hex_rune.json",
@@ -85,7 +85,7 @@
   ]
  },
  "vex_latch": {
-  "hash": "12c9947e6878",
+  "hash": "c1e07722ed78",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/vex_latch.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/vex_latch.json",
@@ -105,7 +105,7 @@
   ]
  },
  "bone_pile": {
-  "hash": "01ac5e926234",
+  "hash": "480e1c2fc914",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/bone_pile.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/bone_pile.json",
@@ -125,7 +125,7 @@
   ]
  },
  "captive_latch": {
-  "hash": "e1d7d1e3a9c2",
+  "hash": "d00bb8b785db",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/captive_latch.json",
@@ -147,7 +147,7 @@
   ]
  },
  "allay_latch": {
-  "hash": "ddc4510bb5e2",
+  "hash": "42fe62a15667",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch_on.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/allay_latch.json",

@@ -1,12 +1,22 @@
 """
 Trigger blocks, one entry each: run tools/tables/gen_triggers.py after editing. A block that does something when a player comes
 near, uses it, powers it, breaks it, steps on it or shoots it: alarm bells, braziers, levers, puzzle stones, mortars, traps.
-It writes the registration (GeneratedTriggers.java), box model, blockstate, loot, tags, text and JEI page. No Java.
+It writes the registration (GeneratedTriggers.java), box model, its own textures, blockstate, loot, tags, text
+and JEI page. No Java. Mines, wire, tank traps and charges to defend are entries too.
 
   id, name, about     about: tooltip and JEI page
   boxes               the model: [((x1,y1,z1), (x2,y2,z2), texture)] in sixteenths, texture "minecraft:block/..." or ours.
                       on_boxes: the model while it is on (default: the same)
-  when                ("near", range)  ("use",)  ("use", "item id" | "#item tag")  ("redstone",)  ("break",)  ("step",)  ("shot",)
+  art                 own textures (blockart.py): {name: paint}, used as "art:name"
+  cross               instead of boxes: an X-shaped model like a plant or wire, its texture ("art:name")
+  facing              True: it turns to face whoever places it (boxes are drawn facing north)
+  collide             "solid" (default), "none" (walk through; default of "touch") or "tall" (too high to step or path over)
+  who                 whom near / step / touch notice and "do" lands on: "player" (default), "enemy" (hostile mobs), "any"
+  slow                0 to 1: those "who" inside it move at that share of their speed (wire, tar)
+  wears               with delay (the time to hold out): that many hits of hostile mobs within 3 blocks, one each per second,
+                      wreck it first: it breaks and "wrong" runs. "call" sends its mobs during the wait
+  when                ("near", range)  ("use",)  ("use", "item id" | "#item tag")  ("redstone",)  ("break",)  ("step",)  ("shot",)  ("touch",)
+                      touch: someone "who" is inside it (give "do" a ("near", r, [...]) for a burst)
   reach               how far "do" looks for players (default: the near range, or 6)
   do                  actions (tools/tables/acts.py) on those players, at the block
   delay, warn         seconds (may be a fraction) before "do", and actions that warn at once

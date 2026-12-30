@@ -59,7 +59,7 @@ public final class MobKit {
 
     private static void add(MobSpec spec) {
         DeferredHolder<EntityType<?>, EntityType<?>> type = ENTITIES.register(spec.id(), () -> {
-            EntityType<?> built = builder(spec.base()).clientTrackingRange(8).build(spec.id());
+            EntityType<?> built = builder(spec).clientTrackingRange(8).build(spec.id());
             SPECS.put(built, spec);
             return built;
         });
@@ -73,8 +73,8 @@ public final class MobKit {
         return () -> (EntityType<T>) type.get();
     }
 
-    private static EntityType.Builder<?> builder(String base) {
-        return switch (base) {
+    private static EntityType.Builder<?> builder(MobSpec spec) {
+        return switch (spec.base()) {
             case "zombie" -> of(MobBases.Zombies::new, 0.6F, 1.95F);
             case "husk" -> of(MobBases.Husks::new, 0.6F, 1.95F);
             case "skeleton" -> of(MobBases.Skeletons::new, 0.6F, 1.99F);
@@ -89,10 +89,14 @@ public final class MobKit {
             case "ravager" -> of(MobBases.Ravagers::new, 1.95F, 2.2F);
             case "wolf" -> of(MobBases.Wolves::new, 0.6F, 0.85F);
             case "walker" -> of(MobBases.Walkers::new, 1.8F, 2.6F);
+            case "body" -> {
+                BodySpec body = GeneratedBodies.BODIES.get(spec.id());
+                yield of(BodyEntity::new, body.width(), body.height());
+            }
             case "colossus" -> of(ColossusEntity::new, 2.4F, 5.4F);
             case "turret" -> of(MobBases.Turrets::new, 0.9F, 1.3F);
             case "drone" -> of(MobBases.Drones::new, 0.8F, 0.6F);
-            default -> throw new IllegalArgumentException(base);
+            default -> throw new IllegalArgumentException(spec.base());
         };
     }
 

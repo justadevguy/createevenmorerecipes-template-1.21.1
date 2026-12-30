@@ -9,8 +9,8 @@ import net.minecraft.world.level.block.SoundType;
 public record TriggerSpec(String id, When when, String item, double near, double reach, int delay, int cooldown, boolean once,
                           int resets, int group, boolean sequence, int light, List<Act> warn, List<Act> does, List<Act> done,
                           List<Act> wrong, @Nullable Call call, double shellRadius, double shellDamage, boolean consume,
-                          SoundType sound, float hardness, float resistance, boolean breakable, double[][] boxes) {
-    public enum When { NEAR, USE, REDSTONE, BREAK, STEP, SHOT }
+                          SoundType sound, float hardness, float resistance, boolean breakable, double[][] boxes, String who, String collide, double slow, boolean facing, int wears) {
+    public enum When { NEAR, USE, REDSTONE, BREAK, STEP, SHOT, TOUCH }
 
     /** Mobs the block calls: {@code budget} in all, then quiet for {@code refill} ticks. */
     public record Call(List<String> mobs, int each, int alive, int budget, int refill) {
