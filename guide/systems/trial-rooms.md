@@ -146,7 +146,32 @@ they fit, so keep a branch's room no wider than the gate's side (21) or the bran
 - Frequency in 300 test-generated chambers: Frost Gate 71, whole wing 28, Rimewarden's Hall 46, Deep Vault 44, the other new
   rooms 24 to 44.
 
+## Drowned Vaults (chat 1): the wing and its rules
+
+The flooded wing (plan: `guide/plans/trial-chambers-3-plan.md`). The **Sluice Gate** (`sluice_gate`, hallway, weight 70) leads into
+our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (west). Theme `drowned` in `rooms.py`.
+
+| Room | What is in it |
+|---|---|
+| `flooded_galleries` | three dry compartments on a deck; tunnels under it are the only way between them; vents, clams, a depth charge, a jet |
+| `tide_chamber` | a dry basin: flood it to cross, dive for the Sluice Latch that opens the grate to the way on; a drain lever |
+| `sunken_strongroom` | a flooded pit; the Strongroom Lever drops the Sluice Seals and drains it to reach the vaults |
+| `drowned_alcove` | a branch that does not fit |
+| `leaking_passage`, `grate_bridge` | hallway subrooms, weight 6 |
+
+- **Water never reaches a door:** flooded rooms have `deck=` doors above the water. `gen_structures.py` (`check_sealed`) fails on
+  water with air or a tide mark beside or below it.
+- **Tides** (`("blocks", ...)` action, `acts/Acts.java`): from `minecraft:water` to `minecraft:light` drains everything connected
+  (waterlogged blocks too, up to 4096) and leaves marks; from light to water fills them again. Keep the lever's reach small: it
+  only has to touch the basin, and a wider one can reach a neighbouring room's water.
+- **Breath:** a Capped Vent (decor) turns into soul sand, and so into a bubble column, when a Vent Lever is pulled.
+- Trigger blocks are waterloggable (`b.trigger(..., wet=True)` in a layout). Traps: `ruin_current_jet` (area device),
+  `snapping_clam`, `depth_charge` (triggers table). Sluice Seals are a trigger block for its toughness.
+- Boot tests `theDrownedVaultsGenerateBehindTheirGate` (first run: 45 chambers, 11 with the gate, 5 with all three branches) and
+  `theTideDrainsAndFillsABasin`. Water Breathing skips no lever, seal or grate.
+- Loot here is plain supplies; chat 3 writes the drowned tables.
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
 brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
-Hoarfrost Engine fight and the cannon were not tried by hand.
+Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand.
