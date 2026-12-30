@@ -556,6 +556,20 @@ public final class GeneratedDecor {
             new double[] {4, 0, 4, 12, 1, 12},
             new double[] {7, 11, 7, 9, 16, 9});
         add("frosted_grate", IronBarsBlock::new, Blocks.ANDESITE);
+        add("brine_bricks", Block::new, Blocks.ANDESITE);
+        add("brine_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("brine_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("brine_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("riveted_prismarine", Block::new, Blocks.ANDESITE);
+        add("riveted_prismarine_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("riveted_prismarine_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("riveted_prismarine_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("porthole_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        add("sluice_grate", IronBarsBlock::new, Blocks.ANDESITE);
         add("ominous_masonry", Block::new, Blocks.ANDESITE);
         add("ominous_masonry_slab", SlabBlock::new, Blocks.ANDESITE);
         add("ominous_masonry_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);

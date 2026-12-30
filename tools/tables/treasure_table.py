@@ -68,6 +68,10 @@ TREASURE = [
     {"id": "frostbound_tablet", "name": "Frostbound Tablet", "rarity": "epic", "look": ("tablet", (120, 160, 190), (220, 244, 255)),
      "found": [("chest", "ancient_city_ice_box", 0.1, 1)], "trades": [("librarian", 4, "buys", 1, 20)],
      "info": "The log of the wardens who sealed the vaults. It is found best in a Frozen Vaults ominous vault."},
+    # Drowned Vaults chat 3
+    {"id": "brine_pearl", "name": "Brine Pearl", "rarity": "uncommon", "look": ("coin", (90, 170, 170), (214, 244, 236)),
+     "found": [("chest", "shipwreck_treasure", 0.25, 2), ("chest", "underwater_ruin_big", 0.15, 1)],
+     "info": "A pearl grown in the Drowned Vaults' brine, found in their chests and vaults. The Anchor Flail, Tidewrought armour and diving kit use it."},
 ]
 
 SPARES = [

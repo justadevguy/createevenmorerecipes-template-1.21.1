@@ -1,6 +1,6 @@
 {
  "flocculant": {
-  "hash": "af30af69b944",
+  "hash": "525904be1e21",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/flocculant_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/flocculant_bucket.json",
@@ -19,7 +19,7 @@
   ]
  },
  "blended_crude": {
-  "hash": "e5ebf4ccfe03",
+  "hash": "5a9864775d41",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/blended_crude_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/blended_crude_bucket.json"
@@ -45,7 +45,7 @@
   ]
  },
  "heavy_marine_diesel": {
-  "hash": "c2350a7a0b8a",
+  "hash": "693ce246a2d7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/heavy_marine_diesel_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/heavy_marine_diesel_bucket.json",
@@ -88,7 +88,7 @@
   ]
  },
  "high_pressure_water": {
-  "hash": "88b25010a205",
+  "hash": "339fb567d948",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/high_pressure_water_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/high_pressure_water_bucket.json"
@@ -106,7 +106,7 @@
   ]
  },
  "abrasive_slurry": {
-  "hash": "9db78328b79b",
+  "hash": "b3ccda3074e0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/abrasive_slurry_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/abrasive_slurry_bucket.json",
@@ -133,7 +133,7 @@
   ]
  },
  "quench_polymer": {
-  "hash": "d381cb5add62",
+  "hash": "2ebcc5b24daf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/quench_polymer_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/quench_polymer_bucket.json",
@@ -152,7 +152,7 @@
   ]
  },
  "omen_extract": {
-  "hash": "de678cfdf830",
+  "hash": "7d49863e5ad2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/omen_extract_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/omen_extract_bucket.json"
@@ -178,7 +178,7 @@
   ]
  },
  "dark_omen_extract": {
-  "hash": "db54f31cc235",
+  "hash": "d7620f9cb369",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/dark_omen_extract_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dark_omen_extract_bucket.json"
@@ -204,7 +204,7 @@
   ]
  },
  "deep_omen_extract": {
-  "hash": "3a3ef54a866e",
+  "hash": "d846b2096d2a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/deep_omen_extract_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/deep_omen_extract_bucket.json"
@@ -230,7 +230,7 @@
   ]
  },
  "grim_omen_extract": {
-  "hash": "6815fb899d3c",
+  "hash": "f6f227841c17",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/grim_omen_extract_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/grim_omen_extract_bucket.json"
@@ -256,7 +256,7 @@
   ]
  },
  "dire_omen_extract": {
-  "hash": "f0e759ba3a9b",
+  "hash": "5360efa2d8af",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/dire_omen_extract_bucket.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dire_omen_extract_bucket.json"
