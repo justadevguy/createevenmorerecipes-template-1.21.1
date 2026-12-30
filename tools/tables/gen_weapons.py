@@ -12,6 +12,8 @@ import genlib as g
 import item_hooks
 from tables_common import Owned
 from weapons_table import SETS
+from icons_table import SHAPES
+import icons
 
 M = g.MOD
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/weaponkit/GeneratedWeapons.java"
@@ -68,8 +70,9 @@ def check(s):
     name = s.get("set")
     if set(s) - KEYS:
         sys.exit("%s: unknown keys %s" % (name, sorted(set(s) - KEYS)))
-    if not s["pieces"] or set(s["pieces"]) - set(PIECES):
-        sys.exit("%s: pieces are %s" % (name, sorted(PIECES)))
+    if not s["pieces"] or any(p.split(":")[-1] not in PIECES or ":" in p and (p.split(":")[0] not in SHAPES or p.endswith(":shield"))
+                              for p in s["pieces"]):
+        sys.exit('%s: pieces are %s, or "shape:piece" with a shape of icons_table.py' % (name, sorted(PIECES)))
     for hit in s.get("on_hit", []):
         types = HITS.get(hit[0])
         if types is None or len(hit) - 1 != len(types) or not all(
@@ -115,19 +118,20 @@ def write_shield(owned, s, uid):
 def write_set(owned, s):
     check(s)
     material = s["material"] if s["material"].startswith("#") else g.ref(s["material"])
-    for piece in s["pieces"]:
+    for spec in s["pieces"]:
+        piece, like = spec.split(":")[0], spec.split(":")[-1]
         uid = "%s_%s" % (s["set"], piece)
-        owned.new(uid, (s, piece), "item.%s.%s" % (M, uid))
+        owned.new(uid, (s, spec), "item.%s.%s" % (M, uid))
         if piece == "shield":
             write_shield(owned, s, uid)
         else:
-            g.save_texture("item/" + uid, art(piece, *s["colours"]))
+            g.save_texture("item/" + uid, icons.shape(piece, *s["colours"]) if ":" in spec else art(piece, *s["colours"]))
         owned.file(g.ASSETS / ("textures/item/%s.png" % uid))
         model = g.ASSETS / ("models/item/%s.json" % uid)
         if piece != "shield":
             g.write_json(model, {"parent": "minecraft:item/handheld", "textures": {"layer0": "%s:item/%s" % (M, uid)}})
             owned.file(model)
-        pattern, tags = PIECES[piece]
+        pattern, tags = PIECES[like]
         if s.get("craft", True):
             path = "crafting/weapons/" + uid
             g.shaped(path, pattern, {"M": material, "S": s.get("stick", "minecraft:stick")}, "%s:%s" % (M, uid),

@@ -15,6 +15,8 @@ Argument: the idea in a few words (e.g. `pneumatic logistics`). No argument: ask
 
 ## 2. Brainstorm
 
+Read the "Start here" table of `guide/systems/action-templates.md`. In the plan, name the table each feature is built with (events, `PREFABS`, shapes, triggers, ...); mark the ones that need Java and why, and prefer the table version where the player would not notice the difference. A build chat uses those tables and writes a layout function or event Java only for what the plan marked.
+
 CLAUDE.md: the user loves extra content, so favour 15 features over 5 even at more work. For each core feature propose extras: tiers (Bronze/Steel/Titanium...), a Compressed or Supercompressed twin, a Parallel/Routed variant, a monitor or display source, an upgrade item, JEI info page, advancement, Ponder scene, decor set. Check each against the gates (which mechanism gates it?), the no-infinite-metal cap and Sable (block position vs entity checks go through `SableCompat`). Optimise for performance: no per-tick scans of big areas, cache like the neighbouring machines.
 
 If a design choice is genuinely the user's (headline feature, single vs multiplayer, replaces vs side option), ask with AskUserQuestion, options first-marked (Recommended), up to 4 per call. Do not ask what a convention already answers.

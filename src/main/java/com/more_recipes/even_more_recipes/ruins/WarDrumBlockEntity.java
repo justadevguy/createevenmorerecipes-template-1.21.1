@@ -61,7 +61,8 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
     protected final List<UUID> alive = new ArrayList<>();
     protected String reward = "";
     private int wave, delay, absent, size, tide; // tide: layers of the pit that fill as the waves go on
-    private boolean perPlayer, paid;
+    protected boolean perPlayer;
+    private boolean paid;
     protected String key = ""; // an item the drum takes before it starts (the boss wing)
     protected long readyAt;
     private final ServerBossEvent bar =
@@ -178,7 +179,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     private void startWave(ServerLevel server, int number) {
         wave = number;
-        delay = PAUSE;
+        delay = pause();
         if (tide > 0 && number > 1)
             tide(server, Math.min(number - 1, tide), true);
         alive.clear();
@@ -233,6 +234,16 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     // What the War Horn (SiegeHornBlockEntity) and the Demolition Charge do differently.
     /** Whether the waves start over until something else ends the fight. */
+    /** Ticks between two waves. */
+    protected int pause() {
+        return PAUSE;
+    }
+
+    /** Ticks the drum rests after a win. */
+    protected long cooldown() {
+        return COOLDOWN;
+    }
+
     protected boolean cycles() {
         return false;
     }
@@ -280,7 +291,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
             tide(server, tide, false);
         wave = 0;
         paid = false;
-        readyAt = server.getGameTime() + COOLDOWN;
+        readyAt = server.getGameTime() + cooldown();
         bar.removeAllPlayers();
         server.playSound(null, worldPosition, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.0F, 1.0F);
         LootTable table = server.getServer().reloadableRegistries()

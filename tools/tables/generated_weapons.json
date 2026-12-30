@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "80777a4cb2cf",
+  "hash": "44efd4369e15",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "b11cac040691",
+  "hash": "9040eea78613",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "93b6318e33be",
+  "hash": "24951b66a15b",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -54,7 +54,7 @@
   ]
  },
  "pavise_shield": {
-  "hash": "6725f4564dbb",
+  "hash": "0e9ed8339ccb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield.json",
@@ -70,7 +70,7 @@
   ]
  },
  "rimebreaker_hammer": {
-  "hash": "06d58ab67bc2",
+  "hash": "c7709a6ad7f8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
@@ -89,7 +89,7 @@
   ]
  },
  "hexbane_sword": {
-  "hash": "145f4a2fec52",
+  "hash": "d9b4b1d2263e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/hexbane_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/hexbane_sword.json",
@@ -108,7 +108,7 @@
   ]
  },
  "anchor_flail": {
-  "hash": "5bec49fc3e7b",
+  "hash": "297e4d4bd29c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/anchor_flail.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/anchor_flail.json",
@@ -127,7 +127,7 @@
   ]
  },
  "arc_sword": {
-  "hash": "8d4a5d4a65c4",
+  "hash": "a6b9ec3e3d03",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
@@ -146,7 +146,7 @@
   ]
  },
  "arc_dagger": {
-  "hash": "0e43167715cd",
+  "hash": "a3f755832478",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
@@ -165,7 +165,7 @@
   ]
  },
  "arc_hammer": {
-  "hash": "b895d1ae7dce",
+  "hash": "3baa1fede90a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",
@@ -184,7 +184,7 @@
   ]
  },
  "pneumatic_pickaxe": {
-  "hash": "88f27b2c0934",
+  "hash": "f0beb0f1fcfa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/pneumatic_pickaxe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pneumatic_pickaxe.json",
@@ -203,7 +203,7 @@
   ]
  },
  "borer_pickaxe": {
-  "hash": "58b50c194d4a",
+  "hash": "ad861d0f5f13",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/borer_pickaxe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/borer_pickaxe.json",
@@ -222,7 +222,7 @@
   ]
  },
  "dread_scythe": {
-  "hash": "765c1e9f630b",
+  "hash": "1faa7a012dff",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_scythe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_scythe.json",
@@ -241,7 +241,7 @@
   ]
  },
  "dread_shield": {
-  "hash": "f77fb6b2a78d",
+  "hash": "b5a641dc923f",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_shield.json",
@@ -257,7 +257,7 @@
   ]
  },
  "warchief_hammer": {
-  "hash": "75b89cd2646e",
+  "hash": "06795274aa20",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warchief_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warchief_hammer.json"

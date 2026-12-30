@@ -737,6 +737,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.ownedkit.OwnedKit.register(modEventBus); // tools/tables/owned_table.py
         com.more_recipes.even_more_recipes.weaponkit.WeaponKit.register(modEventBus); // the weapon table
         com.more_recipes.even_more_recipes.triggerkit.TriggerKit.init(); // tools/tables/gen_triggers.py
+        com.more_recipes.even_more_recipes.eventkit.EventKit.init(); // tools/tables/events_table.py
         com.more_recipes.even_more_recipes.court.CourtRaids.register(); // the Court in village raids
         com.more_recipes.even_more_recipes.court.BoundVex.register();
         com.more_recipes.even_more_recipes.siege.Sieges.register(modEventBus); // tools/tables/sieges_table.py

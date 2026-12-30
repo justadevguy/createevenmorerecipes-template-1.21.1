@@ -162,9 +162,18 @@ def food_art_file(file):
     return food_art_owns(Path(file).resolve().relative_to(TEXTURES.resolve()).with_suffix("").as_posix())
 
 
+def icon_table_owns(path):
+    """Whether textures/<path>.png is drawn by tools/tables/gen_icons.py (icons_table.py), which then is its one writer."""
+    tables = str(Path(__file__).resolve().parent.parent / "tables")
+    if tables not in sys.path:
+        sys.path.append(tables)
+    from icons_table import ICONS
+    return path in ICONS
+
+
 def save_texture(path, img):
     """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing"). A food texture that the food art kit
     draws is left alone: tools/culinary/gen_food_art.py is its one writer."""
-    if food_art_owns(path):
+    if food_art_owns(path) or icon_table_owns(path):
         return
     save_png(TEXTURES / (path + ".png"), img)

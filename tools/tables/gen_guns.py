@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "tacz")]
 from guns_table import AMMO, ATTACHMENTS, GUNS  # noqa: E402
 from tables_common import Owned, check_keys, g, write_text  # noqa: E402
+import skins  # noqa: E402
 import gen_frontline as F  # noqa: E402
 
 A, M, PACK = F.A, g.MOD, F.PACK
@@ -45,7 +46,7 @@ def retexture(disp, kind, key, name, color, strength):
 def gun(owned, e, sort):
     check_keys(e, {"id", "name", "base", "tier", "color", "desc"},
                {"extra", "cast", "flavour", "damage", "rpm", "mag", "ammo", "pierce", "armor", "fire_mode", "charge",
-                "freeze", "arc", "effects", "info"})
+                "freeze", "arc", "effects", "info", "materials"})
     gid, base = e["id"], e["base"]
     owned.new(gid, e, "%s.gun.%s.name" % (M, gid))
     idx = F.jload(PACK / ("data/tacz/index/guns/%s.json" % base))
@@ -72,15 +73,19 @@ def gun(owned, e, sort):
     g.write_json(data_file, data)
     lang = {}
     F.write_gun_index(gid, e["name"], "%s (%s tier.)" % (e["desc"], F.D.TIERS[e["tier"]]["name"]), idx["type"], 300 + sort, lang)
-    disp = F.write_gun_assets(gid, base, PAL[e["color"]][0], 0.6)
+    disp = F.write_gun_assets(gid, base, skins.tint(e["color"], PAL), 0.6)
     textures = []
     for kind in ("uv", "hud", "slot"):
         path = g.ASSETS / ("textures/gun/%s/%s.png" % (kind, gid))
         if path.exists():
             textures.append(path)
+    skins.overlay(textures, e["color"])
     F.write_allow(gid, base)
     allow = g.DATA / ("tacz_tags/attachments/allow_attachments/%s.json" % gid)
-    materials = F.gun_materials(e["tier"], idx["type"], {k: e[k] for k in ("cast", "flavour") if k in e}) + mats(e.get("extra", []))
+    if "materials" in e:  # its own recipe in place of the tier's
+        materials = mats(e["materials"])
+    else:
+        materials = F.gun_materials(e["tier"], idx["type"], {k: e[k] for k in ("cast", "flavour") if k in e}) + mats(e.get("extra", []))
     recipe = g.RECIPES / ("gunsmith/%s.json" % gid)
     smith(recipe, materials, {"type": "gun", "group": idx["type"], "id": "%s:%s" % (M, gid)})
     if "info" in e:
@@ -96,7 +101,9 @@ def ammo(owned, e, sort):
     owned.new(aid, e, "%s.ammo.%s.name" % (M, aid))
     idx = F.jload(PACK / ("data/tacz/index/ammo/%s.json" % e["base"]))
     disp = F.jload(PACK / ("assets/tacz/display/ammo/%s_display.json" % e["base"]))
-    textures = retexture(disp, "ammo/uv", "texture", aid, e["color"], 0.7) + retexture(disp, "ammo/slot", "slot", aid, e["color"], 0.7)
+    colour = e["color"]
+    textures = retexture(disp, "ammo/uv", "texture", aid, skins.tint(colour, PAL), 0.7) + retexture(disp, "ammo/slot", "slot", aid, skins.tint(colour, PAL), 0.7)
+    skins.overlay(textures, colour)
     index = g.DATA / ("index/ammo/%s.json" % aid)
     g.write_json(index, {"name": "%s.ammo.%s.name" % (M, aid), "display": "%s:%s_display" % (M, aid),
                          "stack_size": idx.get("stack_size", 60), "tooltip": "%s.ammo.%s.desc" % (M, aid), "sort": 150 + sort})
@@ -120,8 +127,9 @@ def attachment(owned, entry, sort, tags):
     data = g.DATA / ("data/attachments/%s_data.json" % aid)
     g.write_json(data, F.jload(PACK / ("data/tacz/data/attachments/%s.json" % idx["data"].split(":", 1)[1])))
     disp = F.jload(PACK / ("assets/tacz/display/attachments/%s.json" % idx["display"].split(":", 1)[1]))
-    textures = retexture(disp, "attachment/uv", "texture", aid, PAL[color][0], 0.55)
-    textures += retexture(disp, "attachment/slot", "slot", aid, PAL[color][0], 0.45)
+    textures = retexture(disp, "attachment/uv", "texture", aid, skins.tint(color, PAL), 0.55)
+    textures += retexture(disp, "attachment/slot", "slot", aid, skins.tint(color, PAL), 0.45)
+    skins.overlay(textures, color)
     display = g.ASSETS / ("display/attachments/%s_display.json" % aid)
     g.write_json(display, disp)
     recipes = []

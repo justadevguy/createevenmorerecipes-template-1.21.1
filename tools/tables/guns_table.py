@@ -4,8 +4,9 @@
 GUNS: every gun is a recolour of a default-pack gun (same model, data copied and then changed).
   id, name, base      base = TaCZ gun id
   tier                0 Andesite, 1 Bronze, 2 Steel, 3 Tool Steel, 4 Masterwork: stats multipliers and recipe
-  color, desc         palette name (gen_tacz_arsenal / frontline_data) and tooltip
+  color, desc         palette name (gen_tacz_arsenal / frontline_data), (r, g, b) or a patterned skin (skins.py), and tooltip
   extra               [(ingredient, count)] added to the tier's recipe: "ns:item" or "#tag"
+  materials           [(ingredient, count)] as its whole recipe, in place of the tier's
   cast, flavour       recipe options of gen_frontline.gun_materials
   damage, rpm, mag    extra multipliers (mag also scales the extended magazines)
   ammo                own ammo id of AMMO (default: the base gun's caliber)
