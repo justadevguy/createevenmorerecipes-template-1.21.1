@@ -1,6 +1,6 @@
 {
  "tunnel_sentry": {
-  "hash": "b20ef7038e48",
+  "hash": "7e933cbab5bf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/tunnel_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/tunnel_sentry.png",
@@ -16,7 +16,7 @@
   ]
  },
  "village_guard": {
-  "hash": "3ae86729f48f",
+  "hash": "9219420027a8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/village_guard.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/village_guard.png",
@@ -32,7 +32,7 @@
   ]
  },
  "watch_ballista": {
-  "hash": "11a41d396271",
+  "hash": "fa82dae1da44",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/watch_ballista.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/watch_ballista.png",
