@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:warband_pennant"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.held.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.held.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:warband_pennant"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

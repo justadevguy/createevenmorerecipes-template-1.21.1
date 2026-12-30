@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.acts;
 
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import com.more_recipes.even_more_recipes.siege.Sieges;
 import net.minecraft.world.entity.OwnableEntity;
 import com.more_recipes.even_more_recipes.court.BoundVex;
 import com.more_recipes.even_more_recipes.court.CourtMagic;
@@ -150,6 +151,7 @@ public final class Acts {
                 if (seen != null)
                     run(new Ctx(level, seen.position(), seen.blockPosition(), self, List.of(seen)), act.acts(1));
             }
+            case "siege_warning" -> siegeWarning(ctx);
             case "cooldown" -> {
             } // read by ItemHooks
             case "allies" -> {
@@ -178,6 +180,24 @@ public final class Acts {
                     run(ctx, act.acts(1));
             }
             default -> CreateEvenMoreRecipes.LOGGER.warn("unknown action {}", act.kind());
+        }
+    }
+
+    private static void siegeWarning(Ctx ctx) {
+        ServerLevel level = ctx.level();
+        Sieges.Siege siege = Sieges.at(level, ctx.block(), 64);
+        if (siege == null)
+            return;
+        Component text = Sieges.warning(level, siege);
+        ctx.targets().forEach(t -> {
+            if (t instanceof Player player)
+                player.displayClientMessage(text, true);
+        });
+        level.playSound(null, ctx.block(), sound("minecraft:block.bell.use"), SoundSource.BLOCKS, 3.0F, 1.0F);
+        Vec3 way = Sieges.toward(siege.bearing());
+        for (double out = 1; out <= 8; out += 0.5) {
+            Vec3 at = ctx.at().add(way.scale(out));
+            level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.8, at.z, 1, 0.02, 0.02, 0.02, 0);
         }
     }
 

@@ -144,12 +144,13 @@ public final class MobBases {
             super(type, level);
         }
 
-        /** With anything but a crossbow in hand it lobs instead of shooting. */
+        /** With anything but a crossbow in hand it lobs instead of shooting; with a trident it keeps its distance. */
         @Override
         protected void registerGoals() {
             super.registerGoals();
             MobSpec spec = MobKit.spec(getType());
-            if (spec != null && (spec.power("mortar") != null || spec.power("beam") != null)) {
+            if (spec != null && (spec.power("mortar") != null || spec.power("beam") != null
+                || spec.holds().equals("minecraft:trident"))) {
                 goalSelector.removeAllGoals(goal -> goal instanceof RangedCrossbowAttackGoal);
                 goalSelector.addGoal(3, new KeepRange(this));
             } else if (spec != null && spec.power("lob") != null && !spec.holds().equals("minecraft:crossbow")) {

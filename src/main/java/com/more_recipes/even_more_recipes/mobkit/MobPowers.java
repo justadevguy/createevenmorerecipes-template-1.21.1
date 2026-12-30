@@ -417,8 +417,9 @@ public final class MobPowers {
                     vex.setBoundOrigin(by.blockPosition());
                     vex.setLimitedLife(20 * 45 + by.getRandom().nextInt(100));
                 }
-                if (by.getPersistentData().contains("cemr_siege"))
-                    helper.getPersistentData().putLong("cemr_siege", by.getPersistentData().getLong("cemr_siege"));
+                for (String siege : new String[] { "cemr_siege", "cemr_village_siege" })
+                    if (by.getPersistentData().contains(siege))
+                        helper.getPersistentData().putLong(siege, by.getPersistentData().getLong(siege));
                 level.sendParticles(ParticleTypes.POOF, helper.getX(), helper.getY() + 1, helper.getZ(), 8, 0.3, 0.5, 0.3, 0);
             }
         }

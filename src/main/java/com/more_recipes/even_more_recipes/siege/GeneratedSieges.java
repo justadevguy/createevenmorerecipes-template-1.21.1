@@ -1,0 +1,17 @@
+package com.more_recipes.even_more_recipes.siege;
+
+import java.util.List;
+import net.minecraft.world.BossEvent;
+
+/** Written by tools/tables/gen_sieges.py from sieges_table.py; do not edit. */
+public final class GeneratedSieges {
+    public static final List<SiegeSpec> SIEGES = List.of(
+        new SiegeSpec("warband_horn", BossEvent.BossBarColor.YELLOW, 400, 72000, List.of(
+            List.of(new SiegeSpec.Squad("minecraft:pillager", 3), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)),
+            List.of(new SiegeSpec.Squad("minecraft:vindicator", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new SiegeSpec.Squad("minecraft:pillager", 2)),
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:warband_houndmaster", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_hound", 4), new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 2)),
+            List.of(new SiegeSpec.Squad("createevenmorerecipes:war_drummer", 1), new SiegeSpec.Squad("createevenmorerecipes:warband_shield_bearer", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_brute", 2), new SiegeSpec.Squad("createevenmorerecipes:warband_skirmisher", 3), new SiegeSpec.Squad("minecraft:vindicator", 2)))));
+
+    private GeneratedSieges() {
+    }
+}

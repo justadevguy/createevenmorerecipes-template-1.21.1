@@ -204,4 +204,13 @@ ADVANCEMENTS = [
      {"place": "warding_lantern", "frame": "goal"}),
     ("court/vex", "bound_vex_jar", "court/sweep", "Turncoat", "Seal a vex in a jar", {"get": ["createevenmorerecipes:bound_vex_jar"]}),
     ("court/trophy", "arch_trophy", "court/arch", "Mantelpiece", "Set up the Arch-Evoker's Trophy", {"place": "arch_trophy"}),
+    # Village Siege chat 1
+    ("village_siege/root", "warband_horn", None, "Village Siege", "Lay hands on a Warband War Horn",
+     {"background": "minecraft:textures/block/spruce_planks.png"}),
+    ("village_siege/bell", "village_alarm_bell", "village_siege/root", "Ring the Alarm", "Set up a Village Alarm Bell",
+     {"place": "village_alarm_bell"}),
+    ("village_siege/held", "warband_pennant", "village_siege/root", "Not This Village", "Hold a village through a warband siege",
+     {"frame": "challenge", "xp": 100}),
+    ("village_siege/sweep", "minecraft:bell", "village_siege/root", "Broken Warband", "Kill every kind of the warband",
+     {"kill": ["createevenmorerecipes:warband_skirmisher", "createevenmorerecipes:warband_shield_bearer", "createevenmorerecipes:warband_brute", "createevenmorerecipes:war_drummer", "createevenmorerecipes:warband_houndmaster", "createevenmorerecipes:warband_hound"], "frame": "goal"}),
 ]
