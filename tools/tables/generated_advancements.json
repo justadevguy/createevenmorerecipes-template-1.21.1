@@ -1286,6 +1286,28 @@
    "advancements.createevenmorerecipes.war_ruins.tunnel_sentry.description"
   ]
  },
+ "war_ruins_foreman": {
+  "hash": "64411ad8a9cc",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/foreman.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.foreman.title",
+   "advancements.createevenmorerecipes.war_ruins.foreman.description"
+  ]
+ },
+ "war_ruins_diggers": {
+  "hash": "8e345a3e7ed4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/diggers.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.diggers.title",
+   "advancements.createevenmorerecipes.war_ruins.diggers.description"
+  ]
+ },
  "dread_omen3": {
   "hash": "65889a851c43",
   "files": [

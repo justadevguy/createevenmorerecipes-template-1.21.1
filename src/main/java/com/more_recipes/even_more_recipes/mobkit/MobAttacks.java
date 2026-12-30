@@ -153,6 +153,44 @@ public final class MobAttacks {
         }
     }
 
+    /**
+     * cooldown: digs in like the burrow, but comes up beside its target (never under it) and strikes no blow of its own; the
+     * spot is marked while it is down.
+     */
+    static void tunnel(ServerLevel level, Mob mob, MobSpec.Power power) {
+        CompoundTag data = mob.getPersistentData();
+        LivingEntity target = mob.getTarget();
+        if (data.getInt(KEY + "dug") > 0) {
+            int left = down(data, "dug");
+            Vec3 spot = new Vec3(data.getDouble(KEY + "digX"), data.getDouble(KEY + "digY"), data.getDouble(KEY + "digZ"));
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COARSE_DIRT.defaultBlockState()),
+                spot.x, spot.y + 0.1, spot.z, 4, 0.4, 0.05, 0.4, 0.05);
+            mob.setDeltaMovement(Vec3.ZERO);
+            if (left == 0) {
+                mob.randomTeleport(spot.x, spot.y, spot.z, false);
+                mob.setInvisible(false);
+                mob.setInvulnerable(false);
+                mob.setNoAi(false);
+                mob.playSound(SoundEvents.ROOTED_DIRT_BREAK, 2.0F, 0.9F);
+            }
+        } else if (down(data, "tunnel") <= 0 && mob.onGround() && within(mob, target, 5, 24)) {
+            double side = level.getRandom().nextBoolean() ? 1 : -1;
+            Vec3 look = Vec3.directionFromRotation(0, target.getYRot());
+            Vec3 spot = target.position().add(-look.z * side * 2.5, 0, look.x * side * 2.5);
+            if (!level.noCollision(mob, mob.getDimensions(mob.getPose()).makeBoundingBox(spot.add(0, 0.05, 0))))
+                spot = target.position();
+            data.putInt(KEY + "tunnel", power.i(0));
+            data.putInt(KEY + "dug", 30);
+            data.putDouble(KEY + "digX", spot.x);
+            data.putDouble(KEY + "digY", spot.y);
+            data.putDouble(KEY + "digZ", spot.z);
+            mob.setInvisible(true);
+            mob.setInvulnerable(true);
+            mob.setNoAi(true);
+            mob.playSound(SoundEvents.ROOTED_DIRT_BREAK, 2.0F, 0.6F);
+        }
+    }
+
     /** range, cooldown: leaves a Legion Mine behind it while its target is near. Needs mob griefing. */
     static void mines(ServerLevel level, Mob mob, MobSpec.Power power) {
         LivingEntity target = mob.getTarget();

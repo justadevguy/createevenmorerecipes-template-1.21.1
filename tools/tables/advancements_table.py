@@ -223,6 +223,12 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:pneumatic_pickaxe"]}),
     ("war_ruins/tunnel_sentry", "tunnel_sentry", "war_ruins/tunnel_salvage", "Hold the Line Below", "Build a Tunnel Sentry",
      {"get": ["createevenmorerecipes:tunnel_sentry"], "frame": "goal"}),
+    # War Ruins IV chat 2
+    ("war_ruins/foreman", "legion_foreman_spawn_egg", "war_ruins/tunnel_salvage", "Shift's Over", "Bring down the Legion Foreman",
+     {"kill": "createevenmorerecipes:legion_foreman", "frame": "goal", "xp": 100}),
+    ("war_ruins/diggers", "drill_crawler_spawn_egg", "war_ruins/tunnel_salvage", "Pest Control", "Kill one of every Legion digger and sapper",
+     {"kill": ["createevenmorerecipes:" + n for n in ("legion_tunneler", "legion_gas_trooper", "legion_powder_sapper", "legion_lurker", "drill_crawler")],
+      "frame": "goal"}),
     # Dread Trials II chat 1
     ('dread/omen3', 'bottle_of_dread_3', 'dread/key', 'Third Omen', 'Brew a Bottle of Dread III', {'frame': 'goal'}),
     ('dread/sigil', 'sigil_embers', 'dread/key', 'Marked Steel', 'Find a sigil', {'get': ['createevenmorerecipes:sigil_%s' % n for n in ('embers', 'frost', 'leech', 'storm', 'bulwark', 'vigor', 'swiftness', 'delving')]}),
