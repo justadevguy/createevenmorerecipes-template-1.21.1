@@ -10,19 +10,29 @@ public final class GeneratedBodies {
 
     static {
         Map<String, BodySpec> map = BODIES;
-        map.put("drill_crawler", new BodySpec(1.1F, 0.9F, 0.0D, 0.6F, 0.6F,
-            new BoxSpec(256, 32, List.of(
-                new BoxSpec.Cube("tread", "", 0, 0, -10.0F, 0.0F, -8.0F, 4, 5, 16),
-                new BoxSpec.Cube("tread", "", 40, 0, 6.0F, 0.0F, -8.0F, 4, 5, 16),
-                new BoxSpec.Cube("hull", "", 80, 0, -6.0F, 3.0F, -7.0F, 12, 8, 12),
-                new BoxSpec.Cube("eye", "", 128, 0, -4.0F, 8.0F, 5.0F, 8, 2, 1),
-                new BoxSpec.Cube("drill", "spin", 146, 0, -4.0F, 3.0F, 5.0F, 8, 5, 3),
-                new BoxSpec.Cube("drill", "spin", 168, 0, -3.0F, 3.0F, 8.0F, 6, 4, 3),
-                new BoxSpec.Cube("drill", "spin", 186, 0, -1.0F, 4.0F, 11.0F, 2, 2, 4),
-                new BoxSpec.Cube("engine", "", 198, 0, -4.0F, 11.0F, -6.0F, 8, 4, 6),
-                new BoxSpec.Cube("engine", "", 226, 0, -2.0F, 15.0F, -4.0F, 3, 3, 3))),
-            List.of(new BodySpec.Part(0.0D, 0.35D, 0.7D, 0.6F, 0.5F, 16.0F, "attack", List.of("drill"), List.of("createevenmorerecipes:salvaged_drill_bit"), "createevenmorerecipes.body.drill_crawler.0"),
-                new BodySpec.Part(0.0D, 0.85D, -0.2D, 0.6F, 0.45F, 14.0F, "", List.of("engine"), List.of("createevenmorerecipes:salvaged_gearbox"), "createevenmorerecipes.body.drill_crawler.1"))));
+        map.put("drowned_harbourmaster", new BodySpec(1.4F, 3.0F, 0.0D, 1.0F, 0.3F,
+            new BoxSpec(256, 128, List.of(
+                new BoxSpec.Cube("leg_l", "leg_l", 0, 0, 2.0F, 0.0F, -3.0F, 6, 18, 6),
+                new BoxSpec.Cube("leg_r", "leg_r", 24, 0, -8.0F, 0.0F, -3.0F, 6, 18, 6),
+                new BoxSpec.Cube("coat", "", 48, 0, -10.0F, 16.0F, -5.0F, 20, 20, 10),
+                new BoxSpec.Cube("belt", "", 108, 0, -11.0F, 22.0F, -6.0F, 22, 3, 12),
+                new BoxSpec.Cube("collar", "", 176, 0, -8.0F, 36.0F, -5.0F, 16, 3, 10),
+                new BoxSpec.Cube("head", "head", 0, 30, -6.0F, 39.0F, -6.0F, 12, 10, 12),
+                new BoxSpec.Cube("eye_l", "head", 48, 30, 2.0F, 44.0F, 6.0F, 2, 2, 1),
+                new BoxSpec.Cube("eye_r", "head", 54, 30, -4.0F, 44.0F, 6.0F, 2, 2, 1),
+                new BoxSpec.Cube("brim", "head", 60, 30, -9.0F, 48.0F, -8.0F, 18, 2, 16),
+                new BoxSpec.Cube("cap", "head", 128, 30, -6.0F, 50.0F, -6.0F, 12, 5, 12),
+                new BoxSpec.Cube("badge", "head", 176, 30, -2.0F, 51.0F, 6.0F, 4, 3, 1),
+                new BoxSpec.Cube("arm_l", "arm_l", 186, 30, 10.0F, 20.0F, -3.0F, 6, 16, 6),
+                new BoxSpec.Cube("arm_r", "arm_r", 210, 30, -16.0F, 20.0F, -3.0F, 6, 16, 6),
+                new BoxSpec.Cube("lantern", "arm_l", 0, 52, 11.0F, 12.0F, -1.0F, 6, 8, 6),
+                new BoxSpec.Cube("lantern_cage", "arm_l", 24, 52, 10.0F, 19.0F, -2.0F, 8, 2, 8),
+                new BoxSpec.Cube("shaft", "arm_r", 56, 52, -15.0F, 2.0F, 1.0F, 4, 30, 4),
+                new BoxSpec.Cube("flukes", "arm_r", 72, 52, -21.0F, 2.0F, 1.0F, 16, 4, 4),
+                new BoxSpec.Cube("barb_l", "arm_r", 112, 52, -6.0F, 4.0F, 1.0F, 3, 6, 4),
+                new BoxSpec.Cube("barb_r", "arm_r", 126, 52, -21.0F, 4.0F, 1.0F, 3, 6, 4))),
+            List.of(new BodySpec.Part(0.9D, 1.0D, 0.1D, 0.6F, 0.7F, 60.0F, "summon", List.of("lantern", "lantern_cage"), List.of(), "createevenmorerecipes.body.drowned_harbourmaster.0"),
+                new BodySpec.Part(-1.0D, 0.2D, 0.2D, 0.9F, 0.9F, 90.0F, "hook", List.of("shaft", "flukes", "barb_l", "barb_r"), List.of(), "createevenmorerecipes.body.drowned_harbourmaster.1"))));
     }
 
     private GeneratedBodies() {

@@ -196,6 +196,11 @@ ITEMS = [
      {"tip": "Wakes _the Hoarfrost Engine_ in the Deep Vault.", "stack": 16}),
     ("hoarfrost_heart", ("gear", (190, 236, 252), (255, 255, 255)), [],
      {"tip": "Torn from _the Hoarfrost Engine_. The Hoarfrost Cannon is built around it.", "fireproof": True}),
+    # Drowned Vaults chat 2
+    ("tide_key_shard", ("chip", (64, 170, 160), (190, 240, 230)), [], {"tip": "A shard of the _Harbourmaster's_ key. Found in the Drowned Vaults."}),
+    ("tide_key", "minecraft:item/trial_key@#4fc4b4", ("shaped", ["FF", "FF"], {"F": "tide_key_shard"}, 1),
+     {"tip": "Wakes _the Drowned Harbourmaster_ at the lever of their hall.", "stack": 16}),
+    ("harbourmaster_core", ("gear", (64, 170, 160), (232, 200, 110)), [], {"tip": "Taken from _the Drowned Harbourmaster_. It still ticks.", "fireproof": True}),
     # Bad Omen chat 1
     ("gloom_pulp", ("lump", (108, 72, 124)), ("create:milling", ["gloomroot"], 2, {"also": ["25% gloom_pulp"]}),
      {"tip": "Milled _Gloomroot_. Mixed into _Omen Extract_."}),
