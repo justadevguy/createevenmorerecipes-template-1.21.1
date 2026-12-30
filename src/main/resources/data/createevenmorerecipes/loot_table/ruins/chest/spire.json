@@ -103,6 +103,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:rift_chart",
+          "weight": 2
         }
       ]
     }

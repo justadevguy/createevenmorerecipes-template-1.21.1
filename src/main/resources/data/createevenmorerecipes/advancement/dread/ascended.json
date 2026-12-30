@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:guardian_skull"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.ascended.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.ascended.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/rift_heart",
+  "criteria": {
+    "ascended_guardian": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:ascended_guardian"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ascended_guardian"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -46,5 +46,37 @@
    "createevenmorerecipes.info.item.watch_ballista",
    "entity.createevenmorerecipes.watch_ballista"
   ]
+ },
+ "dread_sentry": {
+  "hash": "481f9e031df5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/dread_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_sentry.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/dread_sentry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_sentry",
+   "item.createevenmorerecipes.dread_sentry.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_sentry",
+   "entity.createevenmorerecipes.dread_sentry"
+  ]
+ },
+ "soul_wisp": {
+  "hash": "d5afeeb1fc3d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/soul_wisp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/soul_wisp.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/soul_wisp.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/soul_wisp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.soul_wisp",
+   "item.createevenmorerecipes.soul_wisp.tooltip.summary",
+   "createevenmorerecipes.info.item.soul_wisp",
+   "entity.createevenmorerecipes.soul_wisp"
+  ]
  }
 }

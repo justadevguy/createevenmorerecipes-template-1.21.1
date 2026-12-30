@@ -1560,5 +1560,93 @@
    "advancements.createevenmorerecipes.village_siege.watch.title",
    "advancements.createevenmorerecipes.village_siege.watch.description"
   ]
+ },
+ "dread_rift_chart": {
+  "hash": "da230f9b89af",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/rift_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.rift_chart.title",
+   "advancements.createevenmorerecipes.dread.rift_chart.description"
+  ]
+ },
+ "dread_rift_heart": {
+  "hash": "8d3d352c8e76",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/rift_heart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.rift_heart.title",
+   "advancements.createevenmorerecipes.dread.rift_heart.description"
+  ]
+ },
+ "dread_ascended": {
+  "hash": "19a7fae8238f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/ascended.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.ascended.title",
+   "advancements.createevenmorerecipes.dread.ascended.description"
+  ]
+ },
+ "dread_echo": {
+  "hash": "bf34cc22c39f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/echo.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.echo.title",
+   "advancements.createevenmorerecipes.dread.echo.description"
+  ]
+ },
+ "dread_relic": {
+  "hash": "3461b5a3bf1b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.relic.title",
+   "advancements.createevenmorerecipes.dread.relic.description"
+  ]
+ },
+ "dread_arsenal": {
+  "hash": "4ddda47ee55b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/arsenal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.arsenal.title",
+   "advancements.createevenmorerecipes.dread.arsenal.description"
+  ]
+ },
+ "dread_company": {
+  "hash": "ba931d61def5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/company.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.company.title",
+   "advancements.createevenmorerecipes.dread.company.description"
+  ]
+ },
+ "dread_wings": {
+  "hash": "dcf9573432b5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/wings.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.wings.title",
+   "advancements.createevenmorerecipes.dread.wings.description"
+  ]
  }
 }

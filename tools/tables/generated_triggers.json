@@ -525,5 +525,111 @@
    "block.createevenmorerecipes.caltrop_strip.tooltip.summary",
    "createevenmorerecipes.info.item.caltrop_strip"
   ]
+ },
+ "warlord_echo": {
+  "hash": "9748778c22bb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/warlord_echo.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warlord_echo.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/warlord_echo.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warlord_echo.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/warlord_echo.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:warlord_echo"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.warlord_echo",
+   "createevenmorerecipes.trigger.warlord_echo.say0",
+   "block.createevenmorerecipes.warlord_echo.tooltip.summary",
+   "createevenmorerecipes.info.item.warlord_echo"
+  ]
+ },
+ "rimewarden_echo": {
+  "hash": "28e82606661c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/rimewarden_echo.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rimewarden_echo.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rimewarden_echo.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rimewarden_echo.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/rimewarden_echo.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rimewarden_echo"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rimewarden_echo",
+   "createevenmorerecipes.trigger.rimewarden_echo.say0",
+   "block.createevenmorerecipes.rimewarden_echo.tooltip.summary",
+   "createevenmorerecipes.info.item.rimewarden_echo"
+  ]
+ },
+ "arch_echo": {
+  "hash": "b5c5be5743fd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/arch_echo.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arch_echo.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/arch_echo.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/arch_echo.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/arch_echo.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:arch_echo"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.arch_echo",
+   "createevenmorerecipes.trigger.arch_echo.say0",
+   "block.createevenmorerecipes.arch_echo.tooltip.summary",
+   "createevenmorerecipes.info.item.arch_echo"
+  ]
+ },
+ "rift_vent": {
+  "hash": "ec9c68dfe493",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/rift_vent.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rift_vent.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rift_vent.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rift_vent.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rift_vent"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rift_vent",
+   "block.createevenmorerecipes.rift_vent.tooltip.summary",
+   "createevenmorerecipes.info.item.rift_vent"
+  ]
+ },
+ "rift_crust": {
+  "hash": "42c0a925239b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/rift_crust.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rift_crust.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rift_crust.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rift_crust.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rift_crust"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rift_crust",
+   "block.createevenmorerecipes.rift_crust.tooltip.summary",
+   "createevenmorerecipes.info.item.rift_crust"
+  ]
  }
 }

@@ -135,5 +135,14 @@ public final class GeneratedGear {
                 .does(GearAction.effect("minecraft:glowing", 20, 0)));
         GearKit.gear("rally_horn", GearSpec.cast().uses(40).cooldown(900)
                 .does(GearAction.effect("minecraft:absorption", 20, 0)));
+        GearKit.gear("rift_step_relic", GearSpec.cast().uses(150).cooldown(100)
+                .does(GearAction.effect("minecraft:slow_falling", 4, 0)));
+        GearKit.gear("warding_relic", GearSpec.cast().uses(80).cooldown(400)
+                .does(GearAction.ward(7)));
+        GearKit.gear("soul_relic", GearSpec.cast().uses(60).cooldown(900)
+                .does(GearAction.guards(3, 40)));
+        GearKit.gear("dread_blade", GearSpec.cast().uses(300).cooldown(30)
+                .does(GearAction.effect("minecraft:speed", 3, 0)));
+        TravelKit.glider("dreadite_wings", 2400, 1.0, 2.6, "createevenmorerecipes:dreadite_shard");
     }
 }
