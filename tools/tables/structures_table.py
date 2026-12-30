@@ -2810,3 +2810,118 @@ TRIAL_ROOMS.extend([
     {"id": "valve_puzzle", "size": (17, 8, 19), "weight": 1, "pool": _DROWNED_POOL + "puzzle", "build": valve_puzzle},
     {"id": "harbourmaster_hall", "size": (21, 12, 21), "weight": 60, "build": harbourmaster_hall},
 ])
+
+
+# ---- Dread Trials II chat 2: the Dread Spire and the shrines that lead to it ------------------------------------------
+_DREAD = "createevenmorerecipes:"
+_SPIRE_THEME = {"floor": _DREAD + "dreadstone", "wall": _DREAD + "dread_bricks", "trim": _DREAD + "chiseled_dreadstone",
+                "roof": _DREAD + "dread_bricks", "pillar": _DREAD + "dread_pillar[axis=y]", "light": _DREAD + "dread_lantern"}
+_GRATE = _DREAD + "dread_grate[east=true,north=true,south=true,waterlogged=false,west=true]"
+_SIGILS = [(_DREAD + "sigil_" + n, 1, 1, 1) for n in ("embers", "frost", "leech", "storm", "bulwark", "vigor", "swiftness", "delving")]
+
+LOADOUTS.update({
+    "shrine_guard": {"normal": [("skeleton", 2), ("zombie", 3)], "ominous": [("skeleton", 2), ("husk", 3)], "total": 4, "at_once": 2},
+    "spire_gate": {"reward": "dread", "normal": [("zombie", 3), ("skeleton", 2), ("husk", 2), ("dread_stalker", 1)],
+                   "ominous": [("zombie", 3), ("skeleton", 2), ("dread_stalker", 1)], "total": 9, "at_once": 3},
+    "spire_traps": {"reward": "dread", "normal": [("stray", 2), ("bogged", 2), ("dread_arbalist", 2)],
+                    "ominous": [("stray", 2), ("dread_arbalist", 2)], "total": 8, "at_once": 2},
+    "spire_high": {"reward": "dread", "normal": [("dread_brute", 2), ("dread_stalker", 2), ("dread_arbalist", 2), ("wither_skeleton", 1)],
+                   "ominous": [("dread_brute", 2), ("dread_stalker", 2), ("breeze", 1)], "total": 10, "at_once": 3},
+})
+CHESTS.update({
+    "spire": (6, [("minecraft:emerald", 4, 10, 6), ("minecraft:experience_bottle", 4, 8, 4), ("minecraft:golden_carrot", 3, 6, 4),
+                  ("minecraft:diamond", 1, 2, 2), ("book+enchant", 1, 1, 3), (_DREAD + "dreadite_shard", 1, 2, 1),
+                  (_DREAD + "dread_ward", 1, 2, 2)]),
+    "spire_shrine": (3, [("minecraft:emerald", 2, 6, 5), ("minecraft:experience_bottle", 2, 5, 3), ("minecraft:candle", 2, 4, 3),
+                         ("minecraft:golden_apple", 1, 1, 1)], _DREAD + "spire_chart"),
+})
+ARENAS["chain_warden"] = {"block": "dread_seal", "waves": [[("chain_warden", 1)]], "per_player": True,
+                          "reward": (4, [("minecraft:diamond", 2, 4, 4), ("minecraft:experience_bottle", 6, 12, 3),
+                                         (_DREAD + "dreadite_shard", 2, 4, 3), ("book+enchant", 1, 1, 3)] + _SIGILS)}
+ARENAS["dread_sovereign"] = {"block": "dread_seal", "waves": [[("dread_sovereign", 1)]], "per_player": True,
+                             "key": _DREAD + "dread_key",
+                             "reward": (7, [("minecraft:diamond", 3, 6, 4), ("minecraft:echo_shard", 1, 2, 2),
+                                            (_DREAD + "dreadite_shard", 3, 6, 4), ("minecraft:enchanted_golden_apple", 1, 1, 1),
+                                            ("book+enchant", 1, 2, 4)] + _SIGILS)}
+
+
+def spire(b):
+    """Six floors, each 7 high: the gate, traps, the rune puzzle, the Chain Warden, the high hall and the Sovereign."""
+    W = b.size[0]
+    cx = cz = W // 2
+    floors = []
+    for i in range(6):
+        r = b.room(2, 2, W - 4, W - 4, h=12 if i == 5 else 7, theme=_SPIRE_THEME, y=i * 7, doors="s" if i == 0 else "")
+        r.pillars(inset=5).lights()
+        floors.append(r)
+    # a ladder through every ceiling, on the west wall, then the east, and so on
+    for i, r in enumerate(floors[:5]):
+        x, facing = (r.x1 + 1, "east") if i % 2 == 0 else (r.x2 - 1, "west")
+        b.ladder(x, cz, r.feet, r.feet + 6, facing)
+    gate, traps, puzzle, warden, high, top = floors
+
+    gate.spawner("spire_gate", -5, -3).spawner("spire_gate", 5, -3).chest("spire", "nw")
+
+    y = traps.y
+    for dx in (-6, -3, 0, 3, 6):
+        b.trap(cx + dx, y + 1, cz, "ruin_spike_plate")
+        b.trap(cx + dx // 2, y + 1, cz + 4, "ruin_spike_plate")
+    for z in (cz - 6, cz + 6):
+        b.trap(traps.x1, traps.feet, z, "ruin_flame_vent", "east")
+        b.trap(traps.x2, traps.feet, z, "ruin_dart_slot", "west")
+    traps.spawner("spire_traps", 0, -5).chest("spire", "sw")
+
+    # the runes: the lanterns beside each count its place; grates shut the ladder until all four are awake
+    y = puzzle.feet
+    for order, dx, dz in ((3, -5, -5), (1, 5, -5), (4, 5, 5), (2, -5, 5)):
+        b.trigger(cx + dx, y, cz + dz, "dread_rune", order=order)
+        for n in range(order):
+            b.put(cx + dx - 1 + n if dx < 0 else cx + dx + 1 - n, y, cz + dz + (-1 if dz < 0 else 1), _DREAD + "dread_lantern")
+    ladder_x = puzzle.x1 + 1
+    for x, z in ((ladder_x + 1, cz), (ladder_x, cz - 1), (ladder_x, cz + 1), (ladder_x + 1, cz - 1), (ladder_x + 1, cz + 1)):
+        b.column(x, z, y, y + 3, _GRATE)
+    puzzle.chest("spire", "ne")
+
+    b.drum(cx, warden.feet, cz, "chain_warden")
+    for dx in (-6, 6):
+        for dz in (-6, 6):
+            b.column(cx + dx, cz + dz, warden.feet + 2, warden.feet + 3, "chain[axis=y]")
+
+    high.spawner("spire_high", -5, 0).spawner("spire_high", 5, 0).chest("spire", "sw")
+    b.put(cx, high.feet, high.z1 + 1, _DREAD + "dread_vault[facing=south,ominous=true,vault_state=inactive]")
+
+    b.drum(cx, top.feet, cz, "dread_sovereign")
+    b.chest(top.x1 + 1, top.feet, top.z1 + 1, "south", "spire")
+    # a crown round the roof
+    edge = top.y + top.h - 1
+    for x in range(2, W - 2, 3):
+        for z in (2, W - 3):
+            b.column(x, z, edge, edge + 1, _DREAD + "dread_bricks")
+            b.column(z, x, edge, edge + 1, _DREAD + "dread_bricks")
+
+
+def spire_shrine(b):
+    W = b.size[0]
+    c = W // 2
+    b.fill((0, 0, 0), (W - 1, 0, W - 1), _DREAD + "dreadstone")
+    b.fill((0, 1, 0), (W - 1, b.size[1] - 1, W - 1), "air")
+    for x, z in ((1, 1), (1, W - 2), (W - 2, 1), (W - 2, W - 2)):
+        b.column(x, z, 1, 4, _DREAD + "dread_pillar[axis=y]")
+        b.put(x, 5, z, _DREAD + "dread_lantern")
+    b.fill((c - 1, 1, c - 1), (c + 1, 1, c + 1), _DREAD + "chiseled_dreadstone")
+    b.put(c, 2, c, "crying_obsidian")
+    b.put(c, 3, c, "amethyst_cluster[facing=up,waterlogged=false]")
+    b.chest(c, 1, c - 2, "north", "spire_shrine")
+    b.spawner(c, 1, c + 3, "shrine_guard")
+
+
+STRUCTURES += [
+    {"id": "dread_spire", "name": "Dread Spire", "about": "Find the Dread Spire", "icon": "amethyst_block",
+     "where": "surface", "depth": 1, "size": (27, 48, 27), "spacing": 72, "separation": 30, "salt": 731904186,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": spire, "tree": "dread",
+     "group": "dread", "own_map": True},
+    {"id": "dread_shrine", "name": "Dread Shrine", "about": "Find a shrine that points to the Spire", "icon": "crying_obsidian",
+     "where": "surface", "depth": 1, "size": (9, 7, 9), "spacing": 30, "separation": 12, "salt": 1184720563,
+     "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": spire_shrine, "tree": "dread",
+     "group": "dread", "own_map": True},
+]
