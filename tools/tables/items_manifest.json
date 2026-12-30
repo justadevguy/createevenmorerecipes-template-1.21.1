@@ -1861,7 +1861,7 @@
   ]
  },
  "rift_heart": {
-  "hash": "0ffeb873f71e",
+  "hash": "52cd9445d2ab",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/rift_heart.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rift_heart.json"

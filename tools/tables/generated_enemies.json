@@ -1189,7 +1189,7 @@
   ]
  },
  "dread_warlord": {
-  "hash": "91d1226e472b",
+  "hash": "e7cbccb5d1c5",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_warlord.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_warlord.json",
@@ -1208,7 +1208,7 @@
   ]
  },
  "dread_rimewarden": {
-  "hash": "584c862a732c",
+  "hash": "de99ca107903",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_rimewarden.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_rimewarden.json",
@@ -1227,7 +1227,7 @@
   ]
  },
  "dread_archevoker": {
-  "hash": "f163e0fda256",
+  "hash": "3fdb23173241",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_archevoker.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_archevoker.json",
@@ -1246,7 +1246,7 @@
   ]
  },
  "ascended_guardian": {
-  "hash": "f7b964b77771",
+  "hash": "a49fafb24778",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/ascended_guardian.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/ascended_guardian.json",

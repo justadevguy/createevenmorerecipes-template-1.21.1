@@ -527,7 +527,7 @@
   ]
  },
  "warlord_echo": {
-  "hash": "9748778c22bb",
+  "hash": "d4d823c7d3ce",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/warlord_echo.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_echo.json",
@@ -549,7 +549,7 @@
   ]
  },
  "rimewarden_echo": {
-  "hash": "28e82606661c",
+  "hash": "891cfc234765",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rimewarden_echo.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimewarden_echo.json",
@@ -571,7 +571,7 @@
   ]
  },
  "arch_echo": {
-  "hash": "b5c5be5743fd",
+  "hash": "84d5c70a7aaf",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/arch_echo.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/arch_echo.json",
@@ -593,7 +593,7 @@
   ]
  },
  "rift_vent": {
-  "hash": "ec9c68dfe493",
+  "hash": "cf6fa061fcec",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rift_vent.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rift_vent.json",
@@ -613,7 +613,7 @@
   ]
  },
  "rift_crust": {
-  "hash": "42c0a925239b",
+  "hash": "baafac8868dc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/rift_crust.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/rift_crust.json",
