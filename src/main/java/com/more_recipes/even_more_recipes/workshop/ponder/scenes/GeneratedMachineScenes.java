@@ -373,6 +373,8 @@ public final class GeneratedMachineScenes {
         "flame_war_sentry",
         "arc_war_sentry",
         "war_sentry",
+        "tunnel_sentry",
+        "placed_breaching_charge",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -717,6 +719,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("war_charge", GeneratedMachineScenes::warCharge, tag);
         helper.forComponents(id("flame_war_sentry"), id("arc_war_sentry"), id("war_sentry"))
             .addStoryBoard("war_sentry_heads", GeneratedMachineScenes::warSentryHeads, tag);
+        helper.forComponents(id("tunnel_sentry"), id("placed_breaching_charge"))
+            .addStoryBoard("war_tunnel_hold", GeneratedMachineScenes::warTunnelHold, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -8823,6 +8827,35 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
             .text("The Arc head lets each shot jump to two more mobs.");
         scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void warTunnelHold(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_tunnel_hold", "Holding a tunnel");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(79)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A placed charge goes off when a hostile mob comes close. Players are safe.");
+        scene.idle(89);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(73)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.");
+        scene.idle(83);
         scene.markAsFinished();
     }
 

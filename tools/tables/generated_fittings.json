@@ -1,6 +1,6 @@
 {
  "dread_rotor": {
-  "hash": "5dac7515c5d5",
+  "hash": "4600c7f72f14",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fittings/dread_rotor.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_rotor.json"
@@ -18,7 +18,7 @@
   ]
  },
  "dread_catalyst": {
-  "hash": "6d3c72339b3d",
+  "hash": "8c30f6043f27",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/fittings/dread_catalyst.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/dread_catalyst.json"

@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "befce7466968",
+  "hash": "b1b5008f44b3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "dcac285d595a",
+  "hash": "d04f203692a6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "a14e0a1c21eb",
+  "hash": "d4ce3d1b32fd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -54,7 +54,7 @@
   ]
  },
  "rimebreaker_hammer": {
-  "hash": "6a333be00738",
+  "hash": "5f52ad821d5a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
@@ -73,7 +73,7 @@
   ]
  },
  "hexbane_sword": {
-  "hash": "4370e083b301",
+  "hash": "0fcf8262e9e1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/hexbane_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/hexbane_sword.json",
@@ -92,7 +92,7 @@
   ]
  },
  "arc_sword": {
-  "hash": "cbe08c61edf5",
+  "hash": "a047be1f02b7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
@@ -111,7 +111,7 @@
   ]
  },
  "arc_dagger": {
-  "hash": "cbe325516cac",
+  "hash": "961b8039ea41",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
@@ -130,7 +130,7 @@
   ]
  },
  "arc_hammer": {
-  "hash": "c3f3a5e3d239",
+  "hash": "5a3599e6b262",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",
@@ -146,6 +146,25 @@
    "item.createevenmorerecipes.arc_hammer",
    "item.createevenmorerecipes.arc_hammer.tooltip.summary",
    "createevenmorerecipes.info.item.arc_hammer"
+  ]
+ },
+ "pneumatic_pickaxe": {
+  "hash": "335a8778e611",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/pneumatic_pickaxe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pneumatic_pickaxe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/pneumatic_pickaxe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/pickaxes",
+    "createevenmorerecipes:pneumatic_pickaxe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.pneumatic_pickaxe",
+   "item.createevenmorerecipes.pneumatic_pickaxe.tooltip.summary",
+   "createevenmorerecipes.info.item.pneumatic_pickaxe"
   ]
  }
 }

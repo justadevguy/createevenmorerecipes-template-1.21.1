@@ -3398,6 +3398,114 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/assault_trophy.json"
     ]
   },
+  "bunker_shoring": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/bunker_shoring.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/bunker_shoring.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/bunker_shoring.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bunker_shoring.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/bunker_shoring.json"
+    ]
+  },
+  "bunker_shoring_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/bunker_shoring_slab.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/bunker_shoring_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/bunker_shoring_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bunker_shoring_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/bunker_shoring_slab.json"
+    ]
+  },
+  "bunker_shoring_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/bunker_shoring_stairs.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/bunker_shoring_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/bunker_shoring_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bunker_shoring_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/bunker_shoring_stairs.json"
+    ]
+  },
+  "bunker_shoring_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/bunker_shoring_wall.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/bunker_shoring_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/bunker_shoring_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/bunker_shoring_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/bunker_shoring_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/bunker_shoring_wall.json"
+    ]
+  },
+  "shoring_beam": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shoring_beam_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shoring_beam_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoring_beam.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoring_beam_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shoring_beam.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shoring_beam.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shoring_beam.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shoring_beam.json"
+    ]
+  },
+  "shoring_brace": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shoring_brace.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shoring_brace_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoring_brace.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shoring_brace.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shoring_brace.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shoring_brace.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shoring_brace.json"
+    ]
+  },
+  "tunnel_barricade": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tunnel_barricade.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tunnel_barricade_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tunnel_barricade.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tunnel_barricade.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tunnel_barricade.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tunnel_barricade.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tunnel_barricade.json"
+    ]
+  },
+  "tunnel_lamp": {
+    "shape": "wall_lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tunnel_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tunnel_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tunnel_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tunnel_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tunnel_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tunnel_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tunnel_lamp.json"
+    ]
+  },
   "capped_vent": {
     "shape": "cube",
     "tool": "pickaxe",

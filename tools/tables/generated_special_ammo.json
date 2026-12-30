@@ -1,6 +1,6 @@
 {
  "hollow_point": {
-  "hash": "0f4e176c7956",
+  "hash": "3b0c67ececde",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/hollow_point_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hollow_point_9mm.png",
@@ -130,7 +130,7 @@
   ]
  },
  "armor_piercing": {
-  "hash": "a4716ad1f6a1",
+  "hash": "d2f9588630b7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/armor_piercing_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/armor_piercing_9mm.png",
@@ -255,7 +255,7 @@
   ]
  },
  "incendiary": {
-  "hash": "ad09d2357bf8",
+  "hash": "cbd4bc68b591",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/incendiary_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/incendiary_9mm.png",
@@ -380,7 +380,7 @@
   ]
  },
  "dragons_breath": {
-  "hash": "18ce42115c8f",
+  "hash": "e1a55000c6eb",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/dragons_breath_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dragons_breath_12g.png",
@@ -395,7 +395,7 @@
   ]
  },
  "cryo": {
-  "hash": "c524503129d2",
+  "hash": "85f092aa5346",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/cryo_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/cryo_9mm.png",
@@ -525,7 +525,7 @@
   ]
  },
  "shock": {
-  "hash": "685b547ccc90",
+  "hash": "ff30d509bc5d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/shock_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/shock_9mm.png",
@@ -655,7 +655,7 @@
   ]
  },
  "tracer": {
-  "hash": "39686440b3b2",
+  "hash": "1ebd86330b52",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/tracer_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/tracer_9mm.png",
@@ -785,7 +785,7 @@
   ]
  },
  "rubber": {
-  "hash": "3c85c0ef14a8",
+  "hash": "7a2c5358f0b6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/rubber_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/rubber_9mm.png",
@@ -915,7 +915,7 @@
   ]
  },
  "hexbreaker": {
-  "hash": "ad769f31cc4d",
+  "hash": "79fa4af5eecd",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_9mm.png",
@@ -1045,7 +1045,7 @@
   ]
  },
  "advancements": {
-  "hash": "525c3af73fbb",
+  "hash": "58841c341eff",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/first_round.json",
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/every_round.json"
