@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 
 /** The random modifiers of Dread mobs. A mob's set is a bit mask in its persistent data. */
 public enum DreadModifier {
-    SHIELDED, EXPLOSIVE, SWIFT, VAMPIRIC, SPLITTING;
+    SHIELDED, EXPLOSIVE, SWIFT, VAMPIRIC, SPLITTING, FROST, BLINKING, SUMMONER, THORNED, CHAINING;
 
     public int bit() {
         return 1 << ordinal();

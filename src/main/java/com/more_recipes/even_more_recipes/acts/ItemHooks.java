@@ -15,6 +15,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import com.more_recipes.even_more_recipes.dread.DreadSigils;
 
 /** Runs the "hooks" of the item tables (tools/tables/item_hooks.py): hit, kill, held, worn, hurt, eat. */
 public final class ItemHooks {
@@ -39,9 +40,12 @@ public final class ItemHooks {
         List<Act> own = GeneratedItemHooks.HOOKS.getOrDefault(
             BuiltInRegistries.ITEM.getKey(stack.getItem()) + "|" + event, List.of());
         List<String> attachments = Gadgets.attachments(stack);
-        if (attachments.isEmpty())
+        String sigil = stack.get(DreadSigils.SIGIL.get());
+        if (attachments.isEmpty() && sigil == null)
             return own;
         List<Act> all = new ArrayList<>(own);
+        if (sigil != null)
+            all.addAll(GeneratedItemHooks.HOOKS.getOrDefault("createevenmorerecipes:sigil:" + sigil + "|" + event, List.of()));
         for (String id : attachments)
             all.addAll(GeneratedItemHooks.HOOKS.getOrDefault("createevenmorerecipes:attachment:" + id + "|" + event, List.of()));
         return all;

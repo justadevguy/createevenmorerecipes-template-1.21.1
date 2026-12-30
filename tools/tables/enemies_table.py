@@ -358,6 +358,21 @@ ENEMIES = [
               ("minecraft:emerald", 20, 32), ("minecraft:experience_bottle", 10, 16)],
      "about": "The master of the Court, waiting at the end of the hall in its manor. It hexes, cuts lines of fangs and, "
               "when hurt, calls guards and rings of fire. Near death the hall rains hexes: keep moving."},
+    # Dread Trials II chat 1: the painted elites of a Dread wave
+    {"id": "dread_stalker", "name": "Dread Stalker", "base": "husk", "health": 30, "egg": (0x1a0a2a, 0x9040d0),
+     "paint": {"body": ((30, 10, 46), (124, 70, 168)), "eyes": (240, 160, 255), "sash": (190, 90, 230)},
+     "does": [("blink", 140), ("on_hit", "minecraft:wither", 3, 0)], "loot": [("minecraft:amethyst_shard", 0, 2)],
+     "about": "Steps behind you and its blows wither. Keep your back to a wall."},
+    {"id": "dread_arbalist", "name": "Dread Arbalist", "base": "pillager", "health": 26, "egg": (0x1a0a2a, 0x40c0d0),
+     "paint": {"body": ((24, 14, 44), (90, 74, 150)), "helmet": (60, 36, 90), "eyes": (130, 240, 255)},
+     "does": [("arrows", "minecraft:slowness"), ("lob", "cloud:minecraft:weakness", 2.5, 140)], "holds": "minecraft:crossbow",
+     "loot": [("minecraft:arrow", 1, 5)], "about": "Its bolts slow and it lobs weakness. Rush it between shots."},
+    {"id": "dread_brute", "name": "Dread Brute", "base": "vindicator", "health": 56, "armor": 8, "knockback": 0.6, "scale": 1.2,
+     "egg": (0x1a0a2a, 0xd04080), "holds": "minecraft:iron_axe",
+     "paint": {"body": ((40, 8, 34), (140, 50, 110)), "helmet": (84, 70, 100), "shoulders": (110, 92, 130)},
+     "does": [("front_armor", 0.4, 1.3), ("attack", {"shape": "circle", "size": 3.5, "warn": 1.2, "every": 7, "particle": "minecraft:witch",
+                          "sound": "minecraft:entity.generic.explode", "hit": [("damage", 7, "magic"), ("knock", "up", 0.7)]})],
+     "loot": [("minecraft:emerald", 0, 2)], "about": "Armoured in front. It slams the ground around it: step out, then strike its back."},
     # Village Siege chat 1: the warband (sieges_table.py sends them; spawn eggs until chat 2's camps)
     {"id": "warband_skirmisher", "name": "Warband Skirmisher", "base": "pillager", "health": 24, "holds": "minecraft:trident",
      "egg": (0x6a4424, 0xd8b060), "paint": {"body": ((52, 30, 18), (150, 104, 62)), "sash": (200, 160, 60), "eyes": (60, 120, 60)},

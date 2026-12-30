@@ -687,6 +687,67 @@
    "createevenmorerecipes.phase.arch_evoker.1"
   ]
  },
+ "dread_stalker": {
+  "hash": "e3282ec4e6d4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_stalker.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_stalker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_stalker_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:dread_stalker"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_stalker",
+   "item.createevenmorerecipes.dread_stalker_spawn_egg",
+   "createevenmorerecipes.info.item.dread_stalker_spawn_egg"
+  ]
+ },
+ "dread_arbalist": {
+  "hash": "5555c56196ff",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_arbalist.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_arbalist.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_arbalist_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_arbalist"
+   ],
+   [
+    "minecraft:entity_type/raiders",
+    "createevenmorerecipes:dread_arbalist"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_arbalist",
+   "item.createevenmorerecipes.dread_arbalist_spawn_egg",
+   "createevenmorerecipes.info.item.dread_arbalist_spawn_egg"
+  ]
+ },
+ "dread_brute": {
+  "hash": "f9b4623a1e37",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_brute.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_brute.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_brute_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:dread_brute"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.dread_brute",
+   "item.createevenmorerecipes.dread_brute_spawn_egg",
+   "createevenmorerecipes.info.item.dread_brute_spawn_egg"
+  ]
+ },
  "warband_skirmisher": {
   "hash": "2ec2ccf2ef13",
   "files": [
