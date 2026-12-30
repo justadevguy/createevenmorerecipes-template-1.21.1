@@ -79,6 +79,11 @@ ARMOR_SETS = [
      "resists": [("#minecraft:is_fall", 0.9), ("#minecraft:is_projectile", 0.4)],
      "does": [("effect", "minecraft:speed", 15, 0), ("effect", "minecraft:jump_boost", 15, 1), ("effect", "minecraft:haste", 15, 0)],
      "info": "A powered frame driven by a combustion heart: faster, stronger of leg, and falls barely hurt."},
+    # Drowned Vaults chat 3
+    {"id": "tidewrought", "points": (3, 7, 5, 3), "durability": 28, "look": ("0C2A2C", "1C5A5A", "3E9C90", "C8F0DC"),
+     "tough": 1.0, "enchant": 14, "repair": "brine_pearl", "craft": {"P": "minecraft:prismarine_shard", "C": "brine_pearl"},
+     "does": [("effect", "minecraft:conduit_power", 15, 1)],
+     "info": "Scales and pearls from the Drowned Vaults: the full set breathes under water and mines as fast there as on land."},
     # Village Siege chat 3
     {"id": "town_watch", "name": "Town Watch", "points": (2, 6, 5, 2), "durability": 26, "look": ("141C2E", "2C4470", "5C7CB0", "D8BC78"),
      "tough": 1.0, "knockback": 0.05, "repair": "#createevenmorerecipes:gated/plates/bronze",

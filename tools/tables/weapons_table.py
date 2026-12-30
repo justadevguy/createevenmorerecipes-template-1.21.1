@@ -47,6 +47,12 @@ SETS = [
      "enchant": 16, "stick": "fire_mechanism", "colours": ((70, 40, 110), (170, 250, 150)),
      "on_hit": [("bonus", "#createevenmorerecipes:hexbane", 7.0)], "about": "A blade cut from Court wards. It bites casters and vexes hard."},
 
+    # Drowned Vaults chat 3
+    {"set": "anchor", "name": "Anchor", "material": "brine_pearl", "pieces": ["flail"], "durability": 900, "speed": 6.0, "bonus": 3.0,
+     "enchant": 14, "colours": ((48, 62, 72), (150, 182, 186)), "on_hit": [("effect", "minecraft:slowness", 4, 2)],
+     "hooks": {"hit": [("knock", "toward", 1.0), ("sound", "minecraft:block.chain.hit", 1.0, 0.7)]},
+     "about": "A swung anchor. What it hits is dragged toward you and slowed."},
+
     # War Ruins III chat 3
     {"set": "arc", "name": "Arc", "material": "arc_coil", "pieces": ["sword", "dagger", "hammer"], "durability": 1400, "speed": 6.0,
      "bonus": 3.0, "enchant": 16, "colours": ((34, 80, 130), (170, 236, 255)), "on_hit": [],

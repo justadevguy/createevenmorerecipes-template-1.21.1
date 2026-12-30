@@ -1,6 +1,6 @@
 {
  "dread_altar": {
-  "hash": "40e99309dcbf",
+  "hash": "c2009e600e4c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/devices/dread_altar_base.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/devices/dread_altar_stem.png",
@@ -27,7 +27,7 @@
   ]
  },
  "sigil_anvil": {
-  "hash": "d81fed3f7081",
+  "hash": "283646fc806a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/devices/sigil_anvil_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/devices/sigil_anvil_drum.png",

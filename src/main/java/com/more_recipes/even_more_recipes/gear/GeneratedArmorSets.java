@@ -46,6 +46,8 @@ public final class GeneratedArmorSets {
                 .does(GearAction.effect("minecraft:speed", 15, -1))
                 .does(GearAction.effect("minecraft:jump_boost", 15, 0))
                 .does(GearAction.effect("minecraft:haste", 15, -1)));
+        ArmorSetKit.set("tidewrought", ArmorSetSpec.of(3, 7, 5, 3, 28, "createevenmorerecipes:brine_pearl").tough(1.0f, 0f).enchant(14)
+                .does(GearAction.effect("minecraft:conduit_power", 15, 0)));
         ArmorSetKit.set("town_watch", ArmorSetSpec.of(2, 6, 5, 2, 26, "#createevenmorerecipes:gated/plates/bronze").tough(1.0f, 0.05f)
             .resists("#minecraft:is_projectile", 0.4f));
         ArmorSetKit.set("deepguard", ArmorSetSpec.of(3, 8, 6, 3, 38, "createevenmorerecipes:borer_scale").tough(2.5f, 0.1f)

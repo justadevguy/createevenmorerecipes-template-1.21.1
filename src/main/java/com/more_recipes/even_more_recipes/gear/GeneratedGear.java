@@ -77,6 +77,18 @@ public final class GeneratedGear {
                 .does(GearAction.warm())
                 .does(GearAction.heal(4f))
                 .does(GearAction.effect("minecraft:fire_resistance", 20, 0)));
+        GearKit.gear("ballast_boots", GearSpec.worn(EquipmentSlot.FEET).uses(3600)
+                .does(GearAction.cure("minecraft:levitation")));
+        GearKit.gear("air_flask", GearSpec.cast().uses(16).cooldown(100)
+                .does(GearAction.air()));
+        GearKit.gear("depth_bomb", GearSpec.thrown(4)
+                .does(GearAction.damage(9f))
+                .does(GearAction.push(1.0))
+                .does(GearAction.effect("minecraft:slowness", 4, 2)));
+        GearKit.gear("breath_tonic", GearSpec.thrown(3).self()
+                .does(GearAction.air())
+                .does(GearAction.heal(2f))
+                .does(GearAction.effect("minecraft:water_breathing", 45, 0)));
         GearKit.gear("hoarfrost_cannon", GearSpec.spray(10).uses(500).cooldown(30)
                 .does(GearAction.damage(6f))
                 .does(GearAction.chill(6))

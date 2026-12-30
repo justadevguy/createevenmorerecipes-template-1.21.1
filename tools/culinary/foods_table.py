@@ -233,6 +233,18 @@ FOODS = [
      ("baking", ["create:dough", "minecraft:cooked_beef", "minecraft:blaze_powder"], 2, {"time": 200, "heat": "heated"}), {"tip": "Warming: eating it takes the frost off you and keeps it off for half a minute."}),
     ("ember_dumpling", (6, 0.8), ("blob", (226, 150, 80), (250, 196, 120), (230, 80, 30)),
      ("shapeless", ["create:dough", "minecraft:carrot", "minecraft:magma_cream"], 2), {"tip": "Warming: eating it takes the frost off you and keeps it off for half a minute."}),
+    # Drowned Vaults chat 3: sea foods
+    ("kelp_wrap", (7, 0.6), ("swirl", (64, 110, 60), (232, 214, 170), (230, 130, 90)),
+     ("shapeless", ["minecraft:dried_kelp", "minecraft:dried_kelp", "minecraft:cooked_cod"], 2),
+     {"tip": "A sea food. Lets you breathe under water for a short while.",
+      "hooks": {"eat": [("effect", "minecraft:water_breathing", 20, 0)]}}),
+    ("diver_pasty", (9, 0.8), ("swirl", (190, 130, 70), (234, 190, 120), (80, 160, 160)),
+     ("baking", ["create:dough", "minecraft:cooked_salmon", "minecraft:dried_kelp"], 2, {"time": 200, "heat": "heated"}),
+     {"tip": "A sea food. Lets you breathe under water for a while and eat your fill.",
+      "hooks": {"eat": [("effect", "minecraft:water_breathing", 40, 0)]}}),
+    ("sea_salt_taffy", (3, 0.3), ("blob", (90, 180, 180), (190, 236, 226), (250, 250, 240)),
+     ("shapeless", ["minecraft:sugar", "minecraft:sugar", "minecraft:kelp"], 3),
+     {"tip": "A sea sweet. A burst of speed under water.", "hooks": {"eat": [("effect", "minecraft:dolphins_grace", 15, 0)]}}),
 ]
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]
