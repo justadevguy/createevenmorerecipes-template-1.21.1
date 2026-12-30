@@ -198,4 +198,18 @@ TRIGGERS = [
      "when": ("touch",), "who": "enemy", "reach": 1, "slow": 0.5, "cooldown": 1, "strength": (0.8, 1.0), "breakable": True, "sound": "metal",
      "do": [("damage", 2, "owner"), ("effect", "minecraft:slowness", 2, 1)],
      "craft": (["N N", " F ", "N N"], {"N": "minecraft:iron_ingot", "F": "fire_mechanism"}, 12)},
+    # Village Siege chat 4
+    {"id": "warlord_gong", "name": "Warlord's Gong", "about": "Stands in a warband stronghold. Strike it and the Warlord answers. Once only.",
+     "boxes": [((1, 0, 6), (4, 16, 10), "minecraft:block/dark_oak_log"), ((12, 0, 6), (15, 16, 10), "minecraft:block/dark_oak_log"),
+               ((4, 3, 7), (12, 13, 9), "minecraft:block/gold_block")],
+     "when": ("use",), "once": True, "reach": 24, "delay": 3, "sound": "metal",
+     "warn": [("say", "The Warlord is coming!"), ("sound", "minecraft:block.bell.use", 4.0, 0.5),
+              ("sound", "minecraft:item.goat_horn.sound.0", 4.0, 0.6)],
+     "do": [("summon", "createevenmorerecipes:warband_warlord", 1)]},
+    {"id": "village_ward_banner", "name": "Banner of Protection",
+     "about": "A village's thanks. Set it down: players, villagers and the town watch nearby take less harm.",
+     "boxes": [((6, 0, 6), (10, 2, 10), "minecraft:block/spruce_planks"), ((7, 2, 7), (9, 16, 9), "minecraft:block/stripped_spruce_log"),
+               ((3, 7, 7), (13, 15, 9), "minecraft:block/blue_wool")],
+     "when": ("near", 10), "cooldown": 4, "resets": 3, "reach": 12, "strength": (1.0, 3.0), "breakable": True, "sound": "wood",
+     "do": [("allies", "#createevenmorerecipes:town_folk", "minecraft:resistance", 6, 0, 12)]},
 ]

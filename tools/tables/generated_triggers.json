@@ -460,5 +460,46 @@
    "block.createevenmorerecipes.caltrop_strip.tooltip.summary",
    "createevenmorerecipes.info.item.caltrop_strip"
   ]
+ },
+ "warlord_gong": {
+  "hash": "0057f460df26",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/warlord_gong.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warlord_gong.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/warlord_gong.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/warlord_gong.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:warlord_gong"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.warlord_gong",
+   "createevenmorerecipes.trigger.warlord_gong.say0",
+   "block.createevenmorerecipes.warlord_gong.tooltip.summary",
+   "createevenmorerecipes.info.item.warlord_gong"
+  ]
+ },
+ "village_ward_banner": {
+  "hash": "ea4dd78b08f2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/village_ward_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/village_ward_banner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/village_ward_banner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/village_ward_banner.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:village_ward_banner"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.village_ward_banner",
+   "block.createevenmorerecipes.village_ward_banner.tooltip.summary",
+   "createevenmorerecipes.info.item.village_ward_banner"
+  ]
  }
 }

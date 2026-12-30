@@ -24,7 +24,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `action-templates.md`: Action templates: trigger blocks, mob attacks, item hooks and abilities, boss bodies, player machines, room shapes and text maps, the probe (`acts/`, `triggerkit/`, `ownedkit/`).
 - `war-ruins.md`: War Ruins: the six ruin enemies, and the ruins (structure table, trial spawners, War Chests, field maps).
 - `evokers-court.md`: Evoker's Court: the Court's mages, guard and beast, the Court Magister and the Magister's Lectern.
-- `village-siege.md`: Village Siege: war horns that besiege a village (`sieges_table.py`, `siege/`), the illager warband, the Village Alarm Bell (chat 1 of 4 built).
+- `village-siege.md`: Village Siege: war horns that besiege a village (`sieges_table.py`, `siege/`), the illager warband, the Village Alarm Bell, war camps, village defences and the Warlord.
 - `supply-chain.md`: Supply Chain: fluids as network stock (Fluid Stock Link, Fluid Marker, Dispensing Tap, Tank Farm Board, Factory Gauge fluid mode), package tracking (Tracking Tablet, Scan Post, Lost Package Office, order priorities, queue viewer) (`supply/`).
 - `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
 - `sifting.md`: Sifting Industry (all 10 chats built; plan in `plans/archive/`): the ladder and side-grade sifter meshes and their generator profiles

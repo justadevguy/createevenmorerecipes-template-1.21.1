@@ -1,5 +1,5 @@
 # Village Siege
-The illager warband besieges a village the player calls it to. Plan: `guide/plans/village-siege-plan.md` (4 chats, chats 1-3 built).
+The illager warband besieges a village the player calls it to. Plan: `guide/plans/village-siege-plan.md` (4 chats, all built).
 
 ## Sieges
 `tools/tables/sieges_table.py` + `gen_sieges.py` (docstring: all keys): one line is a war horn item, its waves, its reward chest and its text. `siege/Sieges.java` runs the event, no mixin, not a vanilla `Raid`.
@@ -50,6 +50,26 @@ All table lines, "Village Siege chat 3" in each table. Every crafted one needs a
 
 The `guard` kind is Java in `ownedkit/KitMachine` (post saved on the entity as `post`/`placed`).
 
+## The Warlord (chat 4)
+All table lines, "Village Siege chat 4" in each table; no Java.
+
+| Id | Table | What it does |
+|---|---|---|
+| `siege_ram` | enemies (`body`) | Charges a marked lane; hard front, resists arrows. Break the head to end the charge, the crew to end its calls |
+| `field_catapult` | enemies (`body`) | Creeps forward, lobs stones on marked circles (not within 5 blocks). The arm breaks off |
+| `warband_great_horn` | sieges | Great Siege: six waves with rams, catapults and the Camp Captain. Crafted from two War Banners, 2 brass plates twice over, a Fire Mechanism; rest 90 min |
+| `warband_stronghold` | structures (`warcamp`) | Finale camp: hall with vault (`warcamp_stronghold`, always a Banner of Protection), arena with cover |
+| `warlord_gong` | triggers | In the stronghold, once: calls `warband_warlord` |
+| `warband_warlord` | enemies (`body`, boss) | War beast and rider, three phases. Banner part stops summons, tusks stop leaps. Drops `warchief_hammer`, `warband_warlord_trophy` |
+| `warchief_hammer` | weapons | Use: ward (throws mobs back), 12 s cooldown |
+| `warlord_compensator` | gun_mods | Loot only (stronghold vault): hits slow and mark |
+| `village_ward_banner` | triggers | Resistance to `#town_folk` within 12 |
+| `village_deed` | treasure | Great Siege reward; cartographers and masons buy it |
+| `warband_siege_trophy` | decor | In the Great Siege chest |
+
+`warband_war_banner` is listed as naturally obtainable in `tools/check_progression.py` (vault only, and the Great War Horn uses it).
+
 ## Not tried by a player
 Guards holding a post in a real siege, whether besiegers attack them, the new devices' balance, the gate's look.
 Wave difficulty, mobs' path into a real village, how often villagers die, the captain's fight, camp layouts on uneven ground, the horn, banner and bell art.
+The engines in a real siege (path to the centre, catapult reaching it), the Warlord's fight and whether the beast fits between obstacles, the Great Siege's difficulty, the stronghold on uneven ground.

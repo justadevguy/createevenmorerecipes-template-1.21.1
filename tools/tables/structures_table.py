@@ -2396,6 +2396,60 @@ STRUCTURES += [
     dict(_CAMP, id="siege_yard", name="Siege Yard", about="Find where the warband builds its engines", icon="smithing_table",
          size=(41, 13, 33), spacing=56, separation=22, salt=927150683, build=siege_yard),
 ]
+# Village Siege chat 4: the Warlord's Stronghold
+CHESTS["warcamp_hall"] = (6, [("bread", 3, 8, 6), ("cooked_beef", 3, 8, 5), ("arrow", 12, 32, 6), ("emerald", 4, 10, 4),
+                              ("golden_apple", 1, 2, 2), (_DRESSING, 2, 4, 3), (_RALLYING, 1, 2, 2), (_CHARGE, 2, 4, 2)])
+VAULTS["warcamp_stronghold"] = (6, [("emerald", 10, 20, 6), ("experience_bottle", 8, 14, 5), ("golden_apple", 2, 3, 3),
+                                    ("book+enchant", 1, 1, 4), ("diamond", 2, 3, 2),
+                                    ("tacz:attachment@createevenmorerecipes:warlord_compensator", 1, 1, 2)],
+                                "createevenmorerecipes:village_ward_banner")
+
+
+def warband_stronghold(b):
+    W, _, D = b.size
+    _camp_ground(b)
+    _palisade(b, 3, 3, W - 4, D - 4, gate=7)
+    # corner watch platforms
+    for x in (5, W - 8):
+        for z in (5, D - 8):
+            for dx, dz in ((0, 0), (2, 0), (0, 2), (2, 2)):
+                b.column(x + dx, z + dz, 2, 6, _POST)
+            b.fill((x, 7, z), (x + 2, 7, z + 2), "spruce_planks")
+            b.put(x + 1, 8, z + 1, "soul_lantern[hanging=false]")
+    # the Warlord's hall, open to the south, across the back
+    mid = W // 2
+    for x in (mid - 7, mid + 7):
+        for z in (6, 10, 14):
+            b.column(x, z, 2, 8, "stripped_dark_oak_log[axis=y]")
+    b.fill((mid - 7, 9, 6), (mid + 7, 9, 10), "dark_oak_slab[type=bottom]|dark_oak_slab[type=bottom]|red_wool")
+    b.fill((mid - 3, 2, 6), (mid + 3, 2, 8), "polished_blackstone")
+    b.chest(mid - 2, 3, 7, "south", "warcamp_hall")
+    b.chest(mid + 2, 3, 7, "south", "warcamp_hall")
+    b.vault(mid, 3, 6, "south", "warcamp_stronghold")
+    for x in (mid - 5, mid + 5):
+        b.column(x, 7, 2, 5, "red_wool")
+    # the arena in front of the hall stays clear; the gong stands at its head
+    b.trigger(mid, 2, 17, "warlord_gong")
+    # low cover in the arena, against the catapult-like rain of the last phase
+    for x, z in ((14, 21), (15, 21), (14, 22), (31, 21), (32, 21), (32, 22), (18, 29), (19, 29), (27, 29), (28, 29), (22, 34), (24, 34)):
+        b.column(x, z, 2, 2 + int(b.chance(x, 6, z) * 2), "createevenmorerecipes:war_crate|createevenmorerecipes:sandbags|hay_block[axis=y]")
+    for x in (7, W - 13):
+        b.tent(x, 15, 6, 7, cloth="gray_wool|brown_wool|red_wool")
+        b.barrel(x + 2, 2, 17, "warcamp_stores")
+    _cage(b, 6, 29)
+    _cage(b, W - 11, 29)
+    _fire(b, 12, 36)
+    _fire(b, W - 13, 36)
+    b.spawner(9, 2, 26, "warcamp_guard")
+    b.spawner(W - 10, 2, 26, "warcamp_guard")
+    b.spawner(mid - 8, 2, 37, "warcamp_workers")
+    b.spawner(mid + 8, 2, 37, "warcamp_pickets")
+
+
+STRUCTURES.append(dict(_CAMP, id="warband_stronghold", name="Warlord's Stronghold", about="Find the Warlord's stronghold",
+                       icon="netherite_axe", size=(47, 13, 47), spacing=72, separation=28, salt=518273649, build=warband_stronghold))
+
+
 # ---- the Drowned Vaults (Trial Chambers III chat 1): the Sluice Gate (a hallway room) and the flooded wing behind it ----
 # Water never reaches a door: flooded rooms have their doors on a deck above it (gen_structures.py checks that it cannot run).
 

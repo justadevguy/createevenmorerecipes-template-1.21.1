@@ -182,5 +182,23 @@
    "item.createevenmorerecipes.pneumatic_pickaxe.tooltip.summary",
    "createevenmorerecipes.info.item.pneumatic_pickaxe"
   ]
+ },
+ "warchief_hammer": {
+  "hash": "cce3789b0390",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/warchief_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warchief_hammer.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:warchief_hammer"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.warchief_hammer",
+   "item.createevenmorerecipes.warchief_hammer.tooltip.summary",
+   "createevenmorerecipes.info.item.warchief_hammer"
+  ]
  }
 }

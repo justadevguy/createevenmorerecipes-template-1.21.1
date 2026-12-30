@@ -56,4 +56,9 @@ SETS = [
      "enchant": 14, "stick": "combustion_mechanism", "mines": "netherite", "colours": ((70, 76, 90), (196, 204, 220)), "on_hit": [],
      "hooks": {"hit": [("damage", 5, "magic"), ("sound", "minecraft:block.piston.extend", 0.6, 1.6)]},
      "about": "A driven pick: each blow punches through armour and knocks shields down."},
+    # Village Siege chat 4
+    {"set": "warchief", "name": "Warchief", "material": "createevenmorerecipes:warband_pennant", "pieces": ["hammer"], "craft": False,
+     "durability": 1200, "speed": 7.0, "bonus": 3.0, "enchant": 16, "colours": ((60, 14, 14), (224, 184, 80)),
+     "on_hit": [("knockback", 1.0)], "hooks": {"use": [("cooldown", 12), ("ward", 6), ("sound", "minecraft:entity.ravager.roar", 1.5, 1.2)]},
+     "about": "The Warlord's maul. Use it to throw back everything around you and brace yourself."},
 ]

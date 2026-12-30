@@ -323,6 +323,29 @@
    ]
   ]
  },
+ "village_deed": {
+  "hash": "47e7ed4b70f0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/village_deed.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/village_deed.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/village_deed_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.village_deed",
+   "item.createevenmorerecipes.village_deed.tooltip.summary",
+   "item.createevenmorerecipes.village_deed.tooltip.condition1",
+   "item.createevenmorerecipes.village_deed.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.village_deed"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/village_deed_0"
+   ]
+  ]
+ },
  "create_shaft": {
   "hash": "e5f5355f70e0",
   "files": [

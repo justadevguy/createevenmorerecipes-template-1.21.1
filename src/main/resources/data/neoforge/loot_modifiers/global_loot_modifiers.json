@@ -53,6 +53,7 @@
     "createevenmorerecipes:find/frostbound_tablet_0",
     "createevenmorerecipes:ruin_map/camp_outpost",
     "createevenmorerecipes:ruin_map/camp_cartographer",
-    "createevenmorerecipes:ruin_map/outpost_spoils"
+    "createevenmorerecipes:ruin_map/outpost_spoils",
+    "createevenmorerecipes:find/village_deed_0"
   ]
 }

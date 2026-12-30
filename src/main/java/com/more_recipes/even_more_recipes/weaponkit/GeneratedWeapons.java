@@ -28,7 +28,10 @@ final class GeneratedWeapons {
             List.of()),
         new WeaponSpec("pneumatic", "createevenmorerecipes:war_drill", 1500, 11.0F, 3.0F, 14, "netherite", false,
             List.of("pickaxe"),
-            List.of()));
+            List.of()),
+        new WeaponSpec("warchief", "createevenmorerecipes:warband_pennant", 1200, 7.0F, 3.0F, 16, "diamond", false,
+            List.of("hammer"),
+            List.of(WeaponSpec.h("knockback", 1.0))));
 
     private GeneratedWeapons() {
     }

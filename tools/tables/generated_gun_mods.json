@@ -881,6 +881,21 @@
    "createevenmorerecipes.attachment.overseers_stock.desc"
   ]
  },
+ "warlord_compensator": {
+  "hash": "66b751cfdd12",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/warlord_compensator.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/warlord_compensator_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/warlord_compensator_display.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/warlord_compensator.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/warlord_compensator.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.warlord_compensator.name",
+   "createevenmorerecipes.attachment.warlord_compensator.desc"
+  ]
+ },
  "pages": {
   "hash": "40cf4dd407f8",
   "files": [],

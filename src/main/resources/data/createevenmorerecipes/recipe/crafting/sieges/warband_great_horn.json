@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "HFH",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "F": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "H": {
+      "item": "createevenmorerecipes:warband_war_banner"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:warband_great_horn"
+  }
+}

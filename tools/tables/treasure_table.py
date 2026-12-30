@@ -68,6 +68,11 @@ TREASURE = [
     {"id": "frostbound_tablet", "name": "Frostbound Tablet", "rarity": "epic", "look": ("tablet", (120, 160, 190), (220, 244, 255)),
      "found": [("chest", "ancient_city_ice_box", 0.1, 1)], "trades": [("librarian", 4, "buys", 1, 20)],
      "info": "The log of the wardens who sealed the vaults. It is found best in a Frozen Vaults ominous vault."},
+    # Village Siege chat 4
+    {"id": "village_deed", "rarity": "uncommon", "look": ("tablet", (206, 188, 140), (120, 40, 36)),
+     "found": [("chest", "village/village_weaponsmith", 0.05)],
+     "trades": [("cartographer", 2, "buys", 1, 8), ("mason", 3, "buys", 1, 8)],
+     "info": "A village's written thanks for holding it. Cartographers and masons pay well for one."},
 ]
 
 SPARES = [

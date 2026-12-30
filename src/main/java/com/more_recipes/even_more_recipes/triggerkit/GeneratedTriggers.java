@@ -94,7 +94,15 @@ final class GeneratedTriggers {
         new TriggerSpec("caltrop_strip", TriggerSpec.When.TOUCH, "", 0.0, 1.0, 0, 20, false, 0, 0, false, 0,
             List.of(), List.of(Act.a("damage", 2.0D, "owner"), Act.a("effect", "minecraft:slowness", 2, 1)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.8F, 1.0F, true, new double[][] {{2, 0, 2, 4, 1, 4}, {11, 0, 4, 13, 1, 6}, {6, 0, 9, 8, 1, 11}, {12, 0, 12, 14, 1, 14}, {2, 0, 12, 4, 1, 14}, {2, 1, 2, 3, 4, 3}, {12, 1, 5, 13, 4, 6}, {7, 1, 9, 8, 4, 10}, {12, 1, 13, 13, 4, 14}, {3, 1, 12, 4, 4, 13}},
-            "enemy", "none", 0.5D, false, 0));
+            "enemy", "none", 0.5D, false, 0),
+        new TriggerSpec("warlord_gong", TriggerSpec.When.USE, "", 0.0, 24.0, 60, 20, true, 0, 0, false, 0,
+            List.of(Act.a("say", "createevenmorerecipes.trigger.warlord_gong.say0"), Act.a("sound", "minecraft:block.bell.use", 4.0D, 0.5D), Act.a("sound", "minecraft:item.goat_horn.sound.0", 4.0D, 0.6D)), List.of(Act.a("summon", "createevenmorerecipes:warband_warlord", 1)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.METAL, 50.0F, 1200.0F, false, new double[][] {{1, 0, 6, 4, 16, 10}, {12, 0, 6, 15, 16, 10}, {4, 3, 7, 12, 13, 9}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("village_ward_banner", TriggerSpec.When.NEAR, "", 10.0, 12.0, 0, 80, false, 60, 0, false, 0,
+            List.of(), List.of(Act.a("allies", "#createevenmorerecipes:town_folk", "minecraft:resistance", 6, 0, 12)), List.of(), List.of(),
+            null, 0.0D, 0.0D, false, SoundType.WOOD, 1.0F, 3.0F, true, new double[][] {{6, 0, 6, 10, 2, 10}, {7, 2, 7, 9, 16, 9}, {3, 7, 7, 13, 15, 9}},
+            "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {
     }
