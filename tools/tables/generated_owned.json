@@ -48,7 +48,7 @@
   ]
  },
  "dread_sentry": {
-  "hash": "481f9e031df5",
+  "hash": "8b6c063027af",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/dread_sentry.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/dread_sentry.png",
@@ -64,7 +64,7 @@
   ]
  },
  "soul_wisp": {
-  "hash": "d5afeeb1fc3d",
+  "hash": "09665b837819",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/soul_wisp.png",
    "src/main/resources/assets/createevenmorerecipes/textures/item/soul_wisp.png",
