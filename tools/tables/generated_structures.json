@@ -100,7 +100,18 @@
    "src/main/resources/data/createevenmorerecipes/advancement/court/raid_won.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid.json",
    "src/main/resources/data/createevenmorerecipes/advancement/court/dread_raid_won.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/court/liberator.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/warcamp.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/warcamp_stores.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/chest/warcamp_outpost.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/warcamp_depot.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/vault/warcamp_yard.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/structure/war_camps.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/ruins/camp_map.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/camp_outpost.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/camp_cartographer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/ruin_map/outpost_spoils.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/liberator.json"
   ],
   "tags": [],
   "lang": [
@@ -142,7 +153,10 @@
    "createevenmorerecipes.ruins.chamber_chart",
    "createevenmorerecipes.ruins.frost_chart",
    "createevenmorerecipes.ruins.frost_chart.lore",
-   "createevenmorerecipes.info.item.war_chest_key"
+   "createevenmorerecipes.info.item.war_chest_key",
+   "advancements.createevenmorerecipes.village_siege.liberator.title",
+   "advancements.createevenmorerecipes.village_siege.liberator.description",
+   "createevenmorerecipes.ruins.camp_map"
   ],
   "json": [
    [
@@ -184,6 +198,21 @@
     "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
     "entries",
     "createevenmorerecipes:chamber_attachments"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ruin_map/camp_outpost"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ruin_map/camp_cartographer"
+   ],
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:ruin_map/outpost_spoils"
    ]
   ]
  },
@@ -489,6 +518,54 @@
   "lang": [
    "advancements.createevenmorerecipes.court.arch_manor.title",
    "advancements.createevenmorerecipes.court.arch_manor.description"
+  ]
+ },
+ "forward_camp": {
+  "hash": "62615020e516",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/forward_camp/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/forward_camp/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/forward_camp.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/forward_camp.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/forward_camp.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/forward_camp.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.forward_camp.title",
+   "advancements.createevenmorerecipes.village_siege.forward_camp.description"
+  ]
+ },
+ "supply_depot": {
+  "hash": "d60da63422b9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/supply_depot/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/supply_depot/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/supply_depot.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/supply_depot.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/supply_depot.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/supply_depot.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.supply_depot.title",
+   "advancements.createevenmorerecipes.village_siege.supply_depot.description"
+  ]
+ },
+ "siege_yard": {
+  "hash": "6d2cdf0ef46b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/structure/siege_yard/main.nbt",
+   "src/main/resources/data/createevenmorerecipes/worldgen/template_pool/siege_yard/start.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure/siege_yard.json",
+   "src/main/resources/data/createevenmorerecipes/worldgen/structure_set/siege_yard.json",
+   "src/main/resources/data/createevenmorerecipes/tags/worldgen/biome/has_structure/siege_yard.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/village_siege/siege_yard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.village_siege.siege_yard.title",
+   "advancements.createevenmorerecipes.village_siege.siege_yard.description"
   ]
  },
  "trial_frost_gate": {

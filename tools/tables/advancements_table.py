@@ -231,4 +231,12 @@ ADVANCEMENTS = [
      {"frame": "challenge", "xp": 100}),
     ("village_siege/sweep", "minecraft:bell", "village_siege/root", "Broken Warband", "Kill every kind of the warband",
      {"kill": ["createevenmorerecipes:warband_skirmisher", "createevenmorerecipes:warband_shield_bearer", "createevenmorerecipes:warband_brute", "createevenmorerecipes:war_drummer", "createevenmorerecipes:warband_houndmaster", "createevenmorerecipes:warband_hound"], "frame": "goal"}),
+    # Village Siege chat 2
+    ("village_siege/captain", "warband_horn", "village_siege/root", "Cut Off the Head", "Defeat a Warband Camp Captain",
+     {"kill": "createevenmorerecipes:warband_captain", "frame": "goal"}),
+    ("village_siege/banner", "warband_war_banner", "village_siege/root", "Their Colours", "Take the War Banner from a Supply Depot",
+     {"get": ["createevenmorerecipes:warband_war_banner"]}),
+    ("village_siege/camps", "war_table", "village_siege/root", "Scouted", "Find all three kinds of war camp",
+     {"enter": ["createevenmorerecipes:forward_camp", "createevenmorerecipes:supply_depot", "createevenmorerecipes:siege_yard"],
+      "frame": "challenge"}),
 ]

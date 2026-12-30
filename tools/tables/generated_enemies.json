@@ -894,6 +894,25 @@
    "createevenmorerecipes.info.item.warband_hound_spawn_egg"
   ]
  },
+ "warband_captain": {
+  "hash": "20d072f26052",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/warband_captain.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/warband_captain.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warband_captain_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:warband_captain"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.warband_captain",
+   "item.createevenmorerecipes.warband_captain_spawn_egg",
+   "createevenmorerecipes.info.item.warband_captain_spawn_egg"
+  ]
+ },
  "legion_tunneler": {
   "hash": "1f3fecdb66f1",
   "files": [
