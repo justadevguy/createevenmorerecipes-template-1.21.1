@@ -12,6 +12,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 import net.minecraft.world.entity.EquipmentSlot;
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import net.minecraft.nbt.CompoundTag;
 
 /** How much harder a Dread fight is than the ominous one it replaces. */
 public final class DreadWaves {
@@ -27,16 +29,26 @@ public final class DreadWaves {
     }
 
     /** Half again as many mobs plus two, one more at a time, better geared, purple hazards and the Dread reward. */
-    public static TrialSpawnerConfig harden(TrialSpawnerConfig base) {
+    /** The three painted Dread mobs that join a wave. */
+    private static final String[] ELITES = {"dread_stalker", "dread_arbalist", "dread_brute"};
+
+    public static TrialSpawnerConfig harden(TrialSpawnerConfig base, int omen) {
         SimpleWeightedRandomList.Builder<SpawnData> mobs = SimpleWeightedRandomList.builder();
         for (WeightedEntry.Wrapper<SpawnData> entry : base.spawnPotentialsDefinition().unwrap()) {
             SpawnData data = entry.data();
             mobs.add(new SpawnData(data.getEntityToSpawn().copy(), data.getCustomSpawnRules(), Optional.of(gear(data))),
-                entry.getWeight().asInt());
+                entry.getWeight().asInt() * 8);
         }
-        return new TrialSpawnerConfig(base.spawnRange(), base.totalMobs() * 1.5F + 2, base.simultaneousMobs() + 1,
+        int sum = base.spawnPotentialsDefinition().unwrap().stream().mapToInt(entry -> entry.getWeight().asInt()).sum();
+        if (sum > 0)
+            for (String elite : ELITES) {
+                CompoundTag entity = new CompoundTag();
+                entity.putString("id", CreateEvenMoreRecipes.MODID + ":" + elite);
+                mobs.add(new SpawnData(entity, Optional.empty(), Optional.empty()), sum * (omen + 1) / 2 + 1);
+            }
+        return new TrialSpawnerConfig(base.spawnRange(), base.totalMobs() * (1.5F + 0.25F * omen) + 2 + 2 * omen, base.simultaneousMobs() + 1 + omen,
             base.totalMobsAddedPerPlayer() + 1, base.simultaneousMobsAddedPerPlayer(), base.ticksBetweenSpawn(), mobs.build(),
-            SimpleWeightedRandomList.<ResourceKey<LootTable>>builder().add(Dread.loot("spawner_reward")).build(),
+            SimpleWeightedRandomList.<ResourceKey<LootTable>>builder().add(Dread.loot(omen == 0 ? "spawner_reward" : "spawner_reward_" + (omen + 1))).build(),
             Dread.loot("hazards"));
     }
 }

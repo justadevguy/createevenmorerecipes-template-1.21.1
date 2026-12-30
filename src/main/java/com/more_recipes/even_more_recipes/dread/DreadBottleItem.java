@@ -17,14 +17,17 @@ import net.minecraft.world.level.Level;
 /** Drinking it gives the Dread Omen and leaves an empty bottle. */
 public class DreadBottleItem extends Item {
 
-    public DreadBottleItem(Properties properties) {
+    private final int amplifier;
+
+    public DreadBottleItem(Properties properties, int amplifier) {
         super(properties);
+        this.amplifier = amplifier;
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide) {
-            entity.addEffect(new MobEffectInstance(Dread.OMEN, Dread.OMEN_TICKS, 0, false, true, true));
+            entity.addEffect(new MobEffectInstance(Dread.OMEN, Dread.OMEN_TICKS, amplifier, false, true, true));
             level.playSound(null, entity.blockPosition(), SoundEvents.OMINOUS_BOTTLE_DISPOSE, SoundSource.PLAYERS, 1.0F, 0.8F);
         }
         if (entity instanceof Player player)

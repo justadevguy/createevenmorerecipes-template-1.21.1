@@ -1186,5 +1186,27 @@
    "advancements.createevenmorerecipes.court.trophy.title",
    "advancements.createevenmorerecipes.court.trophy.description"
   ]
+ },
+ "dread_omen3": {
+  "hash": "94c5cc70f3d9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/omen3.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.omen3.title",
+   "advancements.createevenmorerecipes.dread.omen3.description"
+  ]
+ },
+ "dread_sigil": {
+  "hash": "6e6b45be9d32",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/sigil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.sigil.title",
+   "advancements.createevenmorerecipes.dread.sigil.description"
+  ]
  }
 }

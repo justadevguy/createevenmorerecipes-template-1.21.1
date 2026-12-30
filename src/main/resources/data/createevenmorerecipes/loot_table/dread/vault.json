@@ -251,6 +251,55 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_embers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_frost",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_leech",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_storm",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_bulwark",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_vigor",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_swiftness",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_delving",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "createevenmorerecipes:champion_sigil",
           "weight": 2
         },

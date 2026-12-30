@@ -29,7 +29,7 @@ import genlib as g
 from tables_common import Owned
 
 JAVA = g.JAVA / "acts/GeneratedItemHooks.java"
-EVENTS = {"gear": "hit kill held worn hurt use death", "weapons": "hit kill held hurt use death", "gun_mods": "hit kill held", "foods": "eat held"}
+EVENTS = {"gear": "hit kill held worn hurt use death", "weapons": "hit kill held hurt use death", "gun_mods": "hit kill held", "sigils": "hit kill held worn hurt", "foods": "eat held"}
 
 
 def entries():
@@ -47,6 +47,10 @@ def entries():
     for e in MODS:
         if "hooks" in e:
             yield "gun_mods", e["id"], ["attachment:" + e["id"]], e["hooks"]
+    sys.path.insert(0, str(HERE.parent / "dread"))
+    from sigils import SIGILS
+    for name, hooks in SIGILS.items():
+        yield "sigils", "sigil_" + name, ["sigil:" + name], hooks
     for line in FOODS:
         if len(line) > 4 and "hooks" in line[4]:
             yield "foods", line[0], [line[0]], line[4]["hooks"]

@@ -204,4 +204,7 @@ ADVANCEMENTS = [
      {"place": "warding_lantern", "frame": "goal"}),
     ("court/vex", "bound_vex_jar", "court/sweep", "Turncoat", "Seal a vex in a jar", {"get": ["createevenmorerecipes:bound_vex_jar"]}),
     ("court/trophy", "arch_trophy", "court/arch", "Mantelpiece", "Set up the Arch-Evoker's Trophy", {"place": "arch_trophy"}),
+    # Dread Trials II chat 1
+    ('dread/omen3', 'bottle_of_dread_3', 'dread/key', 'Third Omen', 'Brew a Bottle of Dread III', {'frame': 'goal'}),
+    ('dread/sigil', 'sigil_embers', 'dread/key', 'Marked Steel', 'Find a sigil', {'get': ['createevenmorerecipes:sigil_%s' % n for n in ('embers', 'frost', 'leech', 'storm', 'bulwark', 'vigor', 'swiftness', 'delving')]}),
 ]

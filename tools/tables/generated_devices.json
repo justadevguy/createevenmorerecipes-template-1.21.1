@@ -1,0 +1,58 @@
+{
+ "dread_altar": {
+  "hash": "48419a226cba",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/devices/dread_altar_base.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/devices/dread_altar_stem.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/devices/dread_altar_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_altar/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_altar.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_altar.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_altar.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/devices/dread_altar.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/altar.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_altar"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_altar",
+   "createevenmorerecipes.info.item.dread_altar",
+   "block.createevenmorerecipes.dread_altar.tooltip.summary",
+   "advancements.createevenmorerecipes.dread.altar.title",
+   "advancements.createevenmorerecipes.dread.altar.description"
+  ]
+ },
+ "sigil_anvil": {
+  "hash": "799d27796d92",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/devices/sigil_anvil_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/devices/sigil_anvil_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/sigil_anvil/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/sigil_anvil.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sigil_anvil.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sigil_anvil.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/devices/sigil_anvil.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/anvil.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:sigil_anvil"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.sigil_anvil",
+   "createevenmorerecipes.info.item.sigil_anvil",
+   "block.createevenmorerecipes.sigil_anvil.tooltip.summary",
+   "createevenmorerecipes.device.part.gear",
+   "createevenmorerecipes.device.part.sigil",
+   "createevenmorerecipes.device.part.result",
+   "advancements.createevenmorerecipes.dread.anvil.title",
+   "advancements.createevenmorerecipes.dread.anvil.description"
+  ]
+ }
+}

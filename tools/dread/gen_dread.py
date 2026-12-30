@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import genlib as g
+from dread.sigils import SIGILS
 from workshop.workshop_common import CLIENT_JAR
 
 M = g.MOD
@@ -63,6 +64,14 @@ g.save_texture("item/bottle_of_dread", g.recolour(g.minecraft_texture("item/omin
                "assets/minecraft/textures/item/ominous_bottle_amplifier_0.png" in JAR.namelist()
                else g.minecraft_texture("item/ominous_bottle"), PURPLE))
 g.flat_item("bottle_of_dread", "%s:item/bottle_of_dread" % M)
+# Omen II and III: the same bottle, hotter
+for level, ramp in ((2, [(0.0, (40, 4, 46)), (0.4, (132, 24, 122)), (0.75, (220, 72, 190)), (1.0, (255, 200, 240))]),
+                    (3, [(0.0, (48, 4, 14)), (0.4, (150, 20, 50)), (0.75, (236, 76, 100)), (1.0, (255, 214, 214))])):
+    g.save_texture("item/bottle_of_dread_%d" % level, g.recolour(g.minecraft_texture("item/ominous_bottle"), ramp))
+    g.flat_item("bottle_of_dread_%d" % level, "%s:item/bottle_of_dread_%d" % (M, level))
+g.shapeless("crafting/bottle_of_dread_2", ["%s:bottle_of_dread" % M, "%s:dread_key" % M, "%s:dread_key" % M], "bottle_of_dread_2")
+g.shapeless("crafting/bottle_of_dread_3", ["%s:bottle_of_dread_2" % M, "%s:dreadite_shard" % M, "%s:dreadite_shard" % M,
+                                          "minecraft:echo_shard"], "bottle_of_dread_3")
 g.save_texture("mob_effect/dread_omen", g.recolour(g.minecraft_texture("mob_effect/trial_omen"), PURPLE))
 
 
@@ -124,6 +133,7 @@ table("vault", "minecraft:vault", ({"type": "minecraft:uniform", "min": 3, "max"
     # Machine parts and upgrades found only here (fittings_table.py, upgrades_table.py), and the trophies
     (1, [item(part, 2) for part in ("dread_rotor", "dread_catalyst", "dread_gearset", "dread_lens")]
      + [{"type": "minecraft:empty", "weight": 4}]),
+    (1, [item("sigil_" + name) for name in SIGILS] + [{"type": "minecraft:empty", "weight": 8}]),
     (1, [item("champion_sigil", 2), item("sanctum_idol", 1), {"type": "minecraft:empty", "weight": 9}]))
 
 table("guardian", "minecraft:entity", (1, [item("guardian_skull")]), (1, [item("dread_key", count=(2, 3))]),
@@ -137,6 +147,22 @@ table("sanctum_chest", "minecraft:chest", ({"type": "minecraft:uniform", "min": 
     item("minecraft:emerald", 4, (2, 6)), item("minecraft:golden_apple", 2, (1, 2)), item("minecraft:ominous_bottle", 2),
     item("minecraft:ominous_trial_key", 1), item("minecraft:arrow", 3, (6, 16)), item("minecraft:golden_carrot", 3, (3, 7)),
     item("minecraft:book", 2, functions=[enchanted(30)]), item("minecraft:amethyst_shard", 3, (2, 6))]))
+
+
+# Harder Omens eject richer spawner rewards, and pacts and Omen levels pay extra rolls at the vault
+def spawner_rolls(name, rolls, extra):
+    data = json.loads((g.DATA / "loot_table/dread/spawner_reward.json").read_text())
+    data["pools"][0]["rolls"] = rolls
+    data["pools"].append({"rolls": 1, "entries": extra})
+    g.write_json(g.DATA / ("loot_table/dread/%s.json" % name), data)
+
+
+SIGILS_LOOT = [item("sigil_" + name) for name in SIGILS]
+spawner_rolls("spawner_reward_2", 2, [item("dreadite_shard"), {"type": "minecraft:empty", "weight": 3}])
+spawner_rolls("spawner_reward_3", 3, SIGILS_LOOT + [item("dreadite_shard", 4, (1, 2)), {"type": "minecraft:empty", "weight": 24}])
+table("pact_bonus", "minecraft:chest", (1, [
+    item("minecraft:diamond", 5, (2, 4)), item("dreadite_shard", 4, (1, 3)), item("minecraft:golden_apple", 3, (1, 2)),
+    item("minecraft:book", 3, functions=[enchanted(30)]), item("champion_sigil", 1)] + SIGILS_LOOT))
 
 
 def potion(effect, ticks, amplifier=0):
@@ -176,11 +202,24 @@ text = {
 }
 text.update({"item.%s.dreadite_%s" % (M, t): "Dreadite " + t.title() for t in ("sword", "pickaxe", "axe", "shovel", "hoe")})
 text["item.%s.dread_ward" % M] = "Dread Ward"
+text.update({"item.%s.bottle_of_dread_2" % M: "Bottle of Dread II", "item.%s.bottle_of_dread_3" % M: "Bottle of Dread III",
+             "%s.dread.champion.reaver" % M: "Reaver %s", "%s.dread.champion.hexer" % M: "Hexer %s",
+             "%s.dread.champion.gaoler" % M: "Gaoler %s",
+             "%s.dread.pact.frailty" % M: "Frailty", "%s.dread.pact.wrath" % M: "Wrath", "%s.dread.pact.famine" % M: "Famine",
+             "%s.dread.pact.lead" % M: "Lead", "%s.dread.pact.none" % M: "No pacts held",
+             "%s.dread.pact.held" % M: "Pacts held: %s",
+             "%s.dread.event.darkness" % M: "The dark closes over you", "%s.dread.event.spikes" % M: "Spikes rise from the floor",
+             "%s.dread.event.walls" % M: "The walls close in: stay inside the ring"})
+for level, what in ((2, "Dread Omen II: a bigger wave, two modifiers on every mob, more elites and two spawner rewards."),
+                    (3, "Dread Omen III: bigger still, three modifiers on the champion, two events a wave and three spawner rewards, "
+                        "sometimes a sigil.")):
+    text.update(g.info("bottle_of_dread_%d" % level, what + " After 6 Dread mobs of that Omen fall, your next Dread Vault pays "
+                       "extra rolls."))
 text.update(g.info("dread_ward", "Right-click a Dread mob to strip one of its modifiers. One Ward is used up."))
 text.update(g.info("dreadite_sword", "A Dreadite blade: its hits wither for 3 seconds."))
 for tool in ("pickaxe", "axe", "shovel", "hoe"):
     text.update(g.info("dreadite_" + tool, "Mines anything netherite can, faster, with 2400 uses. Repaired with Dreadite Ingots."))
-for name in ("shielded", "explosive", "swift", "vampiric", "splitting"):
+for name in ("shielded", "explosive", "swift", "vampiric", "splitting", "frost", "blinking", "summoner", "thorned", "chaining"):
     text["%s.dread.modifier.%s" % (M, name)] = name.title()
 text.update(g.info("bottle_of_dread", "Drink it for the Dread Omen (30 minutes). A trial spawner within 14 blocks of you turns purple: "
                    "a Dread trial, with half again as many mobs plus two, better gear, a random modifier on every mob, "
@@ -189,7 +228,7 @@ text.update(g.info("bottle_of_dread", "Drink it for the Dread Omen (30 minutes).
 text.update(g.info("dread_key", "Each Dread champion drops one, and the Dread spawner's reward can be one. Hold it near an ominous vault "
                    "to turn it into a Dread Vault. Each player opens a Dread Vault once."))
 text.update(g.info("dread_trial_spawner", "A trial spawner under the Dread Omen. Its mobs can be Shielded (blocks 3 hits), Explosive, "
-                   "Swift, Vampiric (heals from its hits) or Splitting. The champion has two of these, four times the health "
+                   "Swift, Vampiric (heals from its hits), Splitting, Frost (freezes), Blinking, Summoner, Thorned or Chaining (drags you in). The champion is a Reaver, Hexer or Gaoler with an attack of its own, marked before it lands. It has two of these, four times the health "
                    "and a guaranteed Dread Key."))
 text.update(g.info("dread_vault", "An ominous vault turns into a Dread Vault while a player holding a Dread Key is within 8 blocks. "
                    "Each player can open it once."))

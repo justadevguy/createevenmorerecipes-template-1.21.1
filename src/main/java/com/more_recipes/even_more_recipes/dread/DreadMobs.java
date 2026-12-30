@@ -54,9 +54,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = CreateEvenMoreRecipes.MODID)
 public final class DreadMobs {
 
-    private static final String MODS = "cemr_dread_mods";
+    static final String MODS = "cemr_dread_mods";
     private static final String CHAMPION = "cemr_dread_champion";
     private static final String SHIELD = "cemr_dread_shield";
+    private static final String OMEN_LEVEL = "cemr_dread_omen";
     private static final int SHIELD_HITS = 3;
     private static final double BAR_RANGE = 40;
 
@@ -76,14 +77,23 @@ public final class DreadMobs {
         int number = counter.getInt("dread_spawned") + 1;
         counter.putInt("dread_spawned", number);
         spawner.setData(Dread.ORIGINAL, counter);
-        boolean champion = number == championNumber(spawner.getTrialSpawner().getOminousConfig().totalMobs());
+        int omen = counter.getInt("dread_level");
+        mob.getPersistentData().putInt(OMEN_LEVEL, omen);
+        float total = spawner.getTrialSpawner().getOminousConfig().totalMobs();
+        boolean champion = number == championNumber(total);
+        // one event halfway through the wave, and a second one near its end at Omen III
+        if (number == (int) total / 2 || omen >= 2 && number == (int) total - 1)
+            DreadEvents.start((ServerLevel) event.getLevel().getLevel(), spawner.getBlockPos(), mob.getRandom().nextInt(3));
 
         List<DreadModifier> pool = new ArrayList<>(List.of(DreadModifier.values()));
         if (champion)
             pool.remove(DreadModifier.SPLITTING);
         int mask = 0;
-        for (int i = 0; i < (champion ? 2 : 1); i++)
+        int count = champion ? (omen >= 2 ? 3 : 2) : (omen >= 1 ? 2 : 1);
+        for (int i = 0; i < count; i++)
             mask |= pool.remove(mob.getRandom().nextInt(pool.size())).bit();
+        if (champion)
+            mob.getPersistentData().putInt(DreadFight.TYPE, 1 + mob.getRandom().nextInt(DreadFight.TYPES.length));
         empower(mob, mask, champion);
     }
 
@@ -135,7 +145,11 @@ public final class DreadMobs {
             if (has(mob, modifier))
                 name.append(modifier.label()).append(" ");
         if (mob.getPersistentData().getBoolean(CHAMPION))
-            name.append(Component.translatable("createevenmorerecipes.dread.champion", mob.getType().getDescription()));
+            {
+            int type = mob.getPersistentData().getInt(DreadFight.TYPE);
+            name.append(Component.translatable("createevenmorerecipes.dread.champion"
+                + (type > 0 ? "." + DreadFight.TYPES[type - 1] : ""), mob.getType().getDescription()));
+        }
         else
             name.append(mob.getType().getDescription());
         mob.setCustomName(name.withStyle(ChatFormatting.DARK_PURPLE));
@@ -149,7 +163,7 @@ public final class DreadMobs {
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
-    private static boolean has(Entity entity, DreadModifier modifier) {
+    static boolean has(Entity entity, DreadModifier modifier) {
         return (entity.getPersistentData().getInt(MODS) & modifier.bit()) != 0;
     }
 
@@ -179,6 +193,8 @@ public final class DreadMobs {
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level))
             return;
+        if (mob.getPersistentData().contains(MODS))
+            DreadPacts.onDreadKill(level, mob.position(), mob.getPersistentData().getInt(OMEN_LEVEL));
         if (has(mob, DreadModifier.EXPLOSIVE))
             level.explode(mob, mob.getX(), mob.getY(0.5), mob.getZ(), 2.0F, Level.ExplosionInteraction.NONE);
         if (has(mob, DreadModifier.SPLITTING))
@@ -239,8 +255,10 @@ public final class DreadMobs {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 10 == 0)
+        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 10 == 0) {
             DreadSwap.around(player);
+            DreadPacts.apply(player);
+        }
     }
 
     @SubscribeEvent

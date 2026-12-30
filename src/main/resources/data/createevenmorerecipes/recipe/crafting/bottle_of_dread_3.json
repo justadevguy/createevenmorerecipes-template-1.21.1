@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:bottle_of_dread_2"
+    },
+    {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:bottle_of_dread_3"
+  }
+}

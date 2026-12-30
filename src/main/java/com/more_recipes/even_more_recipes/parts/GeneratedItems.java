@@ -133,6 +133,14 @@ public final class GeneratedItems {
         add("court_ledger", new Item.Properties().stacksTo(1));
         add("court_key", new Item.Properties().stacksTo(16));
         add("arc_coil", new Item.Properties());
+        add("sigil_embers", new Item.Properties().stacksTo(16));
+        add("sigil_frost", new Item.Properties().stacksTo(16));
+        add("sigil_leech", new Item.Properties().stacksTo(16));
+        add("sigil_storm", new Item.Properties().stacksTo(16));
+        add("sigil_bulwark", new Item.Properties().stacksTo(16));
+        add("sigil_vigor", new Item.Properties().stacksTo(16));
+        add("sigil_swiftness", new Item.Properties().stacksTo(16));
+        add("sigil_delving", new Item.Properties().stacksTo(16));
     }
 
     private GeneratedItems() {}
