@@ -1,0 +1,23 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "item": "createevenmorerecipes:pistol_cartridge_pack"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/nuggets/dreadite"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "ammo",
+    "group": "pd_cartridges",
+    "id": "createevenmorerecipes:dreadtip_45acp",
+    "count": 30
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "createevenmorerecipes:dread_ward"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:written_book",
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "Dread Codex",
+        "author": "The Wardens",
+        "resolved": true,
+        "pages": [
+          "{\"translate\": \"createevenmorerecipes.dread.codex.1\"}",
+          "{\"translate\": \"createevenmorerecipes.dread.codex.2\"}",
+          "{\"translate\": \"createevenmorerecipes.dread.codex.3\"}",
+          "{\"translate\": \"createevenmorerecipes.dread.codex.4\"}",
+          "{\"translate\": \"createevenmorerecipes.dread.codex.5\"}",
+          "{\"translate\": \"createevenmorerecipes.dread.codex.6\"}",
+          "{\"translate\": \"createevenmorerecipes.dread.codex.7\"}"
+        ]
+      }
+    }
+  }
+}

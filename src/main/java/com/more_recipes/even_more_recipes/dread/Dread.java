@@ -29,6 +29,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Stream;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -100,7 +102,12 @@ public final class Dread {
         () -> new DeferredSpawnEggItem(GUARDIAN, 0x1a0a2a, 0x9040d0, new Item.Properties()));
 
     public static final DeferredItem<DreadWardItem> WARD = CreateEvenMoreRecipes.ITEMS.register("dread_ward",
-        () -> new DreadWardItem(new Item.Properties().stacksTo(16)));
+        () -> new DreadWardItem(DreadWardItem.Kind.PLAIN, new Item.Properties().stacksTo(16)));
+    public static final List<DeferredItem<DreadWardItem>> STRONG_WARDS = Stream.of(DreadWardItem.Kind.GREATER,
+            DreadWardItem.Kind.WIDE, DreadWardItem.Kind.BINDING)
+        .map(kind -> CreateEvenMoreRecipes.ITEMS.register("dread_ward_" + kind.name().toLowerCase(Locale.ROOT),
+            () -> new DreadWardItem(kind, new Item.Properties().stacksTo(16))))
+        .toList();
 
     /** Netherite-level, faster and longer lasting; repaired with Dreadite. */
     public static final Tier DREADITE = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2400, 10.0F, 4.5F, 18,
@@ -143,7 +150,8 @@ public final class Dread {
     }
 
     public static List<Item> tabItems() {
-        return List.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), DreadSpire.CHART.get(), DreadSpire.RIFT_CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get());
+        return Stream.concat(Stream.of(SWORD.get(), PICKAXE.get(), AXE.get(), SHOVEL.get(), HOE.get(), WARD.get(), BOTTLE.get(), BOTTLE_2.get(), BOTTLE_3.get(), ALTAR_ITEM.get(), CHART.get(), DreadSpire.CHART.get(), DreadSpire.RIFT_CHART.get(), SPAWNER_ITEM.get(), VAULT_ITEM.get(), GUARDIAN_EGG.get()),
+            STRONG_WARDS.stream().map(DeferredItem::get)).map(Item.class::cast).toList();
     }
 
     public static ResourceKey<LootTable> loot(String name) {

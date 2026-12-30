@@ -1053,6 +1053,57 @@
    "item.createevenmorerecipes.champion_sigil.tooltip.summary"
   ]
  },
+ "warden_shackle": {
+  "hash": "d579d0ebc5df",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warden_shackle.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warden_shackle.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:warden_shackle"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.warden_shackle",
+   "item.createevenmorerecipes.warden_shackle.tooltip.summary"
+  ]
+ },
+ "sovereign_crown": {
+  "hash": "674bb2f07a95",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sovereign_crown.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_crown.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:sovereign_crown"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.sovereign_crown",
+   "item.createevenmorerecipes.sovereign_crown.tooltip.summary"
+  ]
+ },
+ "ascended_halo": {
+  "hash": "657fb027e536",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ascended_halo.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ascended_halo.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/dread_trophies",
+    "createevenmorerecipes:ascended_halo"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.ascended_halo",
+   "item.createevenmorerecipes.ascended_halo.tooltip.summary"
+  ]
+ },
  "sanctum_idol": {
   "hash": "71cd827142ed",
   "files": [

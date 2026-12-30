@@ -31,6 +31,7 @@ public final class GeneratedRounds {
         add("tracer", new Round(1.0f, 0.0f, 0.0f, 0, 0, true, 1.0f, 0, 0.0f, 0, 0, List.of(new Effect("glowing", 200, 0))));
         add("rubber", new Round(0.2f, 0.0f, 0.0f, 0, 0, false, 2.0f, 0, 0.0f, 0, 0, List.of(new Effect("slowness", 60, 3), new Effect("weakness", 100, 1), new Effect("nausea", 100, 0))));
         add("hexbreaker", new Round(0.85f, 0.0f, 0.0f, 0, 0, false, 1.0f, 0, 0.0f, 0, 0, List.of(new Effect("weakness", 80, 0))));
+        add("dreadtip", new Round(1.0f, 0.0f, 0.1f, 0, 0, false, 1.0f, 0, 0.0f, 0, 0, List.of(new Effect("wither", 80, 0))));
     }
 
     private static void add(String id, Round round) {

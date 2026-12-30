@@ -23,17 +23,20 @@ public final class GeneratedGunMods {
         Map.entry("dot_sights", List.of("bronze_dot_sight", "steel_holo_sight", "red_alloy_quick_sight", "titanium_micro_dot")),
         Map.entry("scopes", List.of("bronze_2x_scope", "titanium_2x_scope", "steel_4x_scope", "blazesteel_4x_scope", "hardened_steel_8x_scope", "cryosteel_8x_scope")),
         Map.entry("lasers", List.of("bronze_green_laser", "red_alloy_red_laser", "steel_blue_laser", "titanium_violet_laser")),
-        Map.entry("finds", List.of("legion_marksman_scope", "warlord_reflex_sight", "sentinel_laser", "dreadnought_compensator", "overseers_stock")));
+        Map.entry("finds", List.of("legion_marksman_scope", "warlord_reflex_sight", "sentinel_laser", "dreadnought_compensator", "overseers_stock")),
+        Map.entry("champions", List.of("reaver_bayonet", "hexer_laser", "gaolers_muzzle")));
     /** Behaviour of a held gun's attachment, by attachment id. */
     public static final Map<String, String> GADGETS = Map.ofEntries(
         Map.entry("bronze_rangefinder", "rangefinder"),
         Map.entry("red_alloy_target_designator", "designator"),
         Map.entry("red_alloy_magnet_grip", "magnet"),
-        Map.entry("bronze_brass_catcher", "brass"));
+        Map.entry("bronze_brass_catcher", "brass"),
+        Map.entry("hexer_laser", "designator"));
     /** What a hit of a gun with this muzzle does beyond its damage. */
     public static final Map<String, GeneratedRounds.Round> ON_HIT = Map.ofEntries(
         Map.entry("cryosteel_frost_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 140, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 60, 1)))),
-        Map.entry("red_alloy_shock_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 2.0f, 4, 2, List.of(new GeneratedRounds.Effect("slowness", 20, 2)))));
+        Map.entry("red_alloy_shock_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 2.0f, 4, 2, List.of(new GeneratedRounds.Effect("slowness", 20, 2)))),
+        Map.entry("gaolers_muzzle", new GeneratedRounds.Round(1f, 0f, 0f, 0, 0, false, 1f, 0, 0.0f, 0, 0, List.of(new GeneratedRounds.Effect("slowness", 40, 2)))));
     /** The casing a round came from, by ammo id: cartridge class and how many rounds one casing makes. */
     public static final Map<String, Casing> CASINGS = Map.ofEntries(
         Map.entry("createevenmorerecipes:ap_556x45", new Casing("RIFLE", 15)),
@@ -83,6 +86,29 @@ public final class GeneratedGunMods {
         Map.entry("createevenmorerecipes:cryo_792x57", new Casing("RIFLE", 16)),
         Map.entry("createevenmorerecipes:cryo_9mm", new Casing("PISTOL", 25)),
         Map.entry("createevenmorerecipes:dragons_breath_12g", new Casing("SHOTGUN", 3)),
+        Map.entry("createevenmorerecipes:dreadtip_12g", new Casing("SHOTGUN", 3)),
+        Map.entry("createevenmorerecipes:dreadtip_22wmr", new Casing("PISTOL", 25)),
+        Map.entry("createevenmorerecipes:dreadtip_300blk", new Casing("RIFLE", 15)),
+        Map.entry("createevenmorerecipes:dreadtip_308", new Casing("RIFLE", 15)),
+        Map.entry("createevenmorerecipes:dreadtip_30_06", new Casing("MAGNUM", 8)),
+        Map.entry("createevenmorerecipes:dreadtip_338", new Casing("MAGNUM", 9)),
+        Map.entry("createevenmorerecipes:dreadtip_357mag", new Casing("MAGNUM", 8)),
+        Map.entry("createevenmorerecipes:dreadtip_45_70", new Casing("MAGNUM", 9)),
+        Map.entry("createevenmorerecipes:dreadtip_45acp", new Casing("PISTOL", 30)),
+        Map.entry("createevenmorerecipes:dreadtip_46x30", new Casing("PISTOL", 24)),
+        Map.entry("createevenmorerecipes:dreadtip_500mag", new Casing("MAGNUM", 8)),
+        Map.entry("createevenmorerecipes:dreadtip_50ae", new Casing("MAGNUM", 9)),
+        Map.entry("createevenmorerecipes:dreadtip_50bmg", new Casing("MAGNUM", 8)),
+        Map.entry("createevenmorerecipes:dreadtip_545x39", new Casing("RIFLE", 15)),
+        Map.entry("createevenmorerecipes:dreadtip_556x45", new Casing("RIFLE", 15)),
+        Map.entry("createevenmorerecipes:dreadtip_57x28", new Casing("PISTOL", 24)),
+        Map.entry("createevenmorerecipes:dreadtip_58x42", new Casing("RIFLE", 13)),
+        Map.entry("createevenmorerecipes:dreadtip_68x51fury", new Casing("RIFLE", 13)),
+        Map.entry("createevenmorerecipes:dreadtip_762x25", new Casing("PISTOL", 22)),
+        Map.entry("createevenmorerecipes:dreadtip_762x39", new Casing("RIFLE", 17)),
+        Map.entry("createevenmorerecipes:dreadtip_762x54", new Casing("RIFLE", 15)),
+        Map.entry("createevenmorerecipes:dreadtip_792x57", new Casing("RIFLE", 16)),
+        Map.entry("createevenmorerecipes:dreadtip_9mm", new Casing("PISTOL", 25)),
         Map.entry("createevenmorerecipes:hexbreaker_12g", new Casing("SHOTGUN", 3)),
         Map.entry("createevenmorerecipes:hexbreaker_22wmr", new Casing("PISTOL", 25)),
         Map.entry("createevenmorerecipes:hexbreaker_300blk", new Casing("RIFLE", 15)),

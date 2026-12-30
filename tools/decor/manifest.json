@@ -2268,6 +2268,110 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dread_grate.json"
     ]
   },
+  "sovereign_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_bricks.json"
+    ]
+  },
+  "sovereign_bricks_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_bricks_slab.json"
+    ]
+  },
+  "sovereign_bricks_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_bricks_stairs.json"
+    ]
+  },
+  "sovereign_bricks_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_bricks_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_bricks_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_bricks_wall.json"
+    ]
+  },
+  "gilded_dreadstone": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/gilded_dreadstone.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gilded_dreadstone.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gilded_dreadstone.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gilded_dreadstone.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gilded_dreadstone.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gilded_dreadstone.json"
+    ]
+  },
+  "sovereign_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_pillar.json"
+    ]
+  },
+  "sovereign_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_lamp.json"
+    ]
+  },
+  "sovereign_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_railing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sovereign_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sovereign_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sovereign_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sovereign_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sovereign_railing.json"
+    ]
+  },
   "scorched_brick": {
     "shape": "cube",
     "tool": "pickaxe",

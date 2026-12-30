@@ -53,6 +53,12 @@ CONTRACTS = [
     {"id": "fuel_blend", "title": "Fuel Blend", "level": 4, "fluids": [("createevenmorerecipes:ethanol", 16000), ("createevenmorerecipes:biodiesel", 8000)], "vouchers": 32, "reputation": 60},
     {"id": "refinery_bulk", "title": "Bulk Lubricant", "level": 5, "fluids": [("createevenmorerecipes:synthetic_lubricant", 24000)], "vouchers": 50, "reputation": 100},
     {"id": "harbour_water", "title": "Harbour Water", "level": 3, "fluids": [("minecraft:water", 64000)], "vouchers": 20, "reputation": 36},
+    # Dread bounties (Dread Trials II chat 4): trophies and sigils for vouchers.
+    {"id": "bounty_champions", "title": "Bounty: Champions", "level": 3, "items": ["2x champion_sigil"], "vouchers": 24, "reputation": 40},
+    {"id": "bounty_guardian", "title": "Bounty: The Guardian", "level": 3, "items": ["guardian_skull"], "vouchers": 30, "reputation": 50},
+    {"id": "bounty_warden", "title": "Bounty: The Chain Warden", "level": 4, "items": ["warden_shackle"], "vouchers": 36, "reputation": 60},
+    {"id": "bounty_sovereign", "title": "Bounty: The Sovereign", "level": 5, "items": ["sovereign_crown"], "vouchers": 64, "reputation": 120},
+    {"id": "bounty_ascended", "title": "Bounty: The Ascended", "level": 5, "items": ["ascended_halo"], "vouchers": 64, "reputation": 120},
     # Diner orders (Culinary III): dishes for vouchers.
     {'id': 'diner_lunch', 'title': 'Diner Lunch Order', 'level': 1, 'items': ['4x schnitzel', '4x yakitori', '4x salsa'], 'vouchers': 14, 'reputation': 20},
     {'id': 'diner_brunch', 'title': 'Sunday Brunch', 'level': 2, 'items': ['8x onsen_egg', '4x french_onion_soup'], 'vouchers': 18, 'reputation': 26},

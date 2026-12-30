@@ -881,8 +881,53 @@
    "createevenmorerecipes.attachment.overseers_stock.desc"
   ]
  },
+ "reaver_bayonet": {
+  "hash": "5520fc84ea5a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/reaver_bayonet.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/reaver_bayonet_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/reaver_bayonet_display.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/reaver_bayonet.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/reaver_bayonet.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.reaver_bayonet.name",
+   "createevenmorerecipes.attachment.reaver_bayonet.desc"
+  ]
+ },
+ "hexer_laser": {
+  "hash": "4aa0e0917dc1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/hexer_laser.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/hexer_laser_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/hexer_laser_display.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/hexer_laser.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/hexer_laser.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.hexer_laser.name",
+   "createevenmorerecipes.attachment.hexer_laser.desc"
+  ]
+ },
+ "gaolers_muzzle": {
+  "hash": "931e40a40e60",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/gaolers_muzzle.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/gaolers_muzzle_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/gaolers_muzzle_display.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/gaolers_muzzle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/gaolers_muzzle.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.gaolers_muzzle.name",
+   "createevenmorerecipes.attachment.gaolers_muzzle.desc"
+  ]
+ },
  "pages": {
-  "hash": "5818a4ba79da",
+  "hash": "ac2742b4ee21",
   "files": [],
   "tags": [],
   "lang": [
@@ -900,7 +945,8 @@
    "createevenmorerecipes.info.gun.mods.dot_sights",
    "createevenmorerecipes.info.gun.mods.scopes",
    "createevenmorerecipes.info.gun.mods.lasers",
-   "createevenmorerecipes.info.gun.mods.finds"
+   "createevenmorerecipes.info.gun.mods.finds",
+   "createevenmorerecipes.info.gun.mods.champions"
   ]
  }
 }
