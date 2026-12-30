@@ -10,6 +10,8 @@ final class GeneratedItemHooks {
 
     static {
         Map<String, List<Act>> map = HOOKS;
+        map.put("createevenmorerecipes:rally_horn|use", List.of(Act.a("allies", "#createevenmorerecipes:town_watch", "minecraft:strength", 20, 0, 24), Act.a("sound", "minecraft:item.goat_horn.sound.1", 4.0D, 1.0D)));
+        map.put("createevenmorerecipes:pavise_shield|held", List.of(Act.a("self_effect", "minecraft:resistance", 2, 0), Act.a("self_effect", "minecraft:slowness", 2, 0)));
         map.put("createevenmorerecipes:arc_sword|hit", List.of(Act.a("chance", 0.35D, List.of(Act.a("arc", 6.0D, 5.0D, 3), Act.a("sound", "minecraft:block.respawn_anchor.deplete", 0.6D, 1.8D)))));
         map.put("createevenmorerecipes:arc_dagger|hit", List.of(Act.a("chance", 0.35D, List.of(Act.a("arc", 6.0D, 5.0D, 3), Act.a("sound", "minecraft:block.respawn_anchor.deplete", 0.6D, 1.8D)))));
         map.put("createevenmorerecipes:arc_hammer|hit", List.of(Act.a("chance", 0.35D, List.of(Act.a("arc", 6.0D, 5.0D, 3), Act.a("sound", "minecraft:block.respawn_anchor.deplete", 0.6D, 1.8D)))));

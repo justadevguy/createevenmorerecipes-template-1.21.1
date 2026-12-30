@@ -90,8 +90,8 @@ def write(owned, e):
     owned.tag("minecraft:block/mineable/pickaxe", uid)
     owned.file(models / ("block/%s.json" % uid), models / ("item/%s.json" % uid), g.ASSETS / ("blockstates/%s.json" % uid), table)
     if "craft" in e:
-        pattern, keys = e["craft"]
-        g.shaped("crafting/triggers/" + uid, pattern, keys, uid)
+        pattern, keys, *count = e["craft"]
+        g.shaped("crafting/triggers/" + uid, pattern, keys, uid, *count)
         owned.file(g.RECIPES / ("crafting/triggers/%s.json" % uid))
     owned.lang({key: e["name"], **lang, **g.tooltip(key, e["about"]), **g.info(uid, e["about"])})
 
