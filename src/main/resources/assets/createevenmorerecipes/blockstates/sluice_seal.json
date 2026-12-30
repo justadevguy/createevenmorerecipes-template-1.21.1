@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/sluice_seal"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/sluice_seal"
+    }
+  }
+}
