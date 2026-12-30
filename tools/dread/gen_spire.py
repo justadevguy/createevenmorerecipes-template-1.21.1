@@ -48,6 +48,10 @@ g.tag("minecraft:block/mineable/pickaxe", ["dread_monitor", "dread_seal", "dread
 
 g.save_texture("item/spire_chart", g.recolour(g.minecraft_texture("item/filled_map"), PURPLE))
 g.flat_item("spire_chart", "%s:item/spire_chart" % M)
+g.save_texture("item/rift_chart", g.recolour(g.minecraft_texture("item/filled_map"),
+                                              [(0.0, (8, 30, 34)), (0.5, (40, 120, 130)), (1.0, (200, 250, 250))]))
+g.flat_item("rift_chart", "%s:item/rift_chart" % M)
+g.write_json(g.DATA / "tags/worldgen/structure/dread_rift.json", {"values": [M + ":dread_rift"]})
 g.write_json(g.DATA / "tags/worldgen/structure/dread_spire.json", {"values": [M + ":dread_spire"]})
 
 g.shaped("crafting/dread_monitor", [" S ", "IGI", " L "],
@@ -78,6 +82,9 @@ text = {
     "block.%s.dread_gauntlet" % M: "Dread Gauntlet",
     "block.%s.dread_monitor" % M: "Dread Monitor",
     "block.%s.dread_monitor.tooltip.summary" % M: "Reads the nearest _Dread Gauntlet_, your best score and your pacts.",
+    "item.%s.rift_chart" % M: "Rift Chart",
+    K + "dread.rift_chart.none": "The chart finds no Rift near here",
+    K + "dread.rift_chart.map": "Rift Map",
     "item.%s.spire_chart" % M: "Spire Chart",
     K + "dread.spire_chart.none": "The chart finds no Spire near here",
     K + "dread.spire_chart.map": "Spire Map",
@@ -100,4 +107,6 @@ text.update(g.info("dread_seal", "A boss of the Dread Spire waits under it: use 
                    "Dread Key, handed back if you leave."))
 text.update(g.info("spire_chart", "Found in Dread Shrines. Use it for a map to the nearest Dread Spire, a tower of six floors "
                    "with the Chain Warden halfway and the Dread Sovereign at the top."))
+text.update(g.info("rift_chart", "Found in the Dread Spire and its shrines. Use it for a map to the nearest Dread Rift, a "
+                   "chasm deep underground with the Ascended Guardian at its end."))
 g.lang(text)

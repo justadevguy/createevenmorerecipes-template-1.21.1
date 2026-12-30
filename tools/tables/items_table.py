@@ -263,4 +263,6 @@ ITEMS = [
     ("sigil_delving", ("disc", (132, 72, 196), (200, 150, 90)), [], {"name": "Sigil of Delving", "tip": "Pickaxes, axes, shovels, hoes: haste while held. Fit it with a _Sigil Anvil_.", "stack": 16}),
     # Village Siege chat 1
     ("warband_pennant", ("sheet", (170, 48, 36)), [], {"tip": "Cut from the warband's standard. A village you held gives it to you.", "stack": 16}),
+    # Dread Trials II chat 3
+    ("rift_heart", ("crystal", (130, 30, 90), (255, 130, 200)), [], {"tip": "Beats slowly. The Rift and the Dread bosses give them up.", "stack": 16, "fireproof": True}),
 ]

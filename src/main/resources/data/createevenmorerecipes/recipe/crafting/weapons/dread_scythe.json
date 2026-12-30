@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    " SM",
+    "S  "
+  ],
+  "key": {
+    "M": {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_scythe"
+  }
+}

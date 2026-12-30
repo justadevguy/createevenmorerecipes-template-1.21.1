@@ -42,6 +42,23 @@ public final class GeneratedOwned {
                 new BoxSpec.Cube("bow", "head", 118, 0, -11.0F, 11.0F, 5.0F, 22, 2, 2),
                 new BoxSpec.Cube("cord", "head", 166, 0, -10.0F, 12.0F, -1.0F, 20, 1, 1),
                 new BoxSpec.Cube("bolt", "head", 208, 0, -1.0F, 13.0F, -2.0F, 2, 1, 12))),
+            false, 40, Map.ofEntries(), new double[][] {}),
+        new OwnedSpec("dread_sentry", "turret", 0.8F, 1.2F, 50.0D, 10.0D, 0.0D, 0.0D, 18.0D, 30, false, "minecraft:witch", "createevenmorerecipes:dreadite_shard", 2.6D,
+            List.of(Act.a("damage", 7.0D, "owner"), Act.a("effect", "minecraft:wither", 3, 0), Act.a("sound", "minecraft:entity.shulker.shoot", 0.6D, 1.2D)),
+            new BoxSpec(256, 32, List.of(
+                new BoxSpec.Cube("base", "", 0, 0, -6.0F, 0.0F, -6.0F, 12, 3, 12),
+                new BoxSpec.Cube("post", "", 48, 0, -2.0F, 3.0F, -2.0F, 4, 8, 4),
+                new BoxSpec.Cube("head", "head", 64, 0, -5.0F, 11.0F, -5.0F, 10, 7, 10),
+                new BoxSpec.Cube("eye", "head", 104, 0, -2.0F, 13.0F, 5.0F, 4, 2, 1),
+                new BoxSpec.Cube("spike", "head", 114, 0, -1.0F, 18.0F, -1.0F, 2, 4, 2))),
+            false, 40, Map.ofEntries(), new double[][] {}),
+        new OwnedSpec("soul_wisp", "hover", 0.6F, 0.6F, 24.0D, 2.0D, 0.0D, 0.0D, 12.0D, 40, false, "minecraft:soul_fire_flame", "createevenmorerecipes:dreadite_shard", 2.2D,
+            List.of(Act.a("damage", 3.0D, "owner"), Act.a("fire", 2), Act.a("sound", "minecraft:entity.allay.hurt", 0.4D, 1.6D)),
+            new BoxSpec(256, 16, List.of(
+                new BoxSpec.Cube("core", "", 0, 0, -3.0F, 1.0F, -3.0F, 6, 6, 6),
+                new BoxSpec.Cube("cap", "", 24, 0, -4.0F, 7.0F, -4.0F, 8, 2, 8),
+                new BoxSpec.Cube("foot", "", 56, 0, -4.0F, -1.0F, -4.0F, 8, 2, 8),
+                new BoxSpec.Cube("eye", "", 88, 0, -2.0F, 4.0F, 3.0F, 4, 2, 1))),
             false, 40, Map.ofEntries(), new double[][] {}));
 
     private GeneratedOwned() {

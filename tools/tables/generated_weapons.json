@@ -1,6 +1,6 @@
 {
  "warlord_hammer": {
-  "hash": "b1b5008f44b3",
+  "hash": "3a7dc2be2634",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warlord_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warlord_hammer.json",
@@ -19,7 +19,7 @@
   ]
  },
  "gale_hammer": {
-  "hash": "d04f203692a6",
+  "hash": "36bf21725236",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/gale_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/gale_hammer.json",
@@ -38,7 +38,7 @@
   ]
  },
  "copper_shield": {
-  "hash": "d4ce3d1b32fd",
+  "hash": "d19b1834f4de",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/copper_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/copper_shield.json",
@@ -54,7 +54,7 @@
   ]
  },
  "pavise_shield": {
-  "hash": "527edaef992a",
+  "hash": "1af570aefc64",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield.json",
@@ -70,7 +70,7 @@
   ]
  },
  "rimebreaker_hammer": {
-  "hash": "5f52ad821d5a",
+  "hash": "6eea445eda41",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/rimebreaker_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/rimebreaker_hammer.json",
@@ -89,7 +89,7 @@
   ]
  },
  "hexbane_sword": {
-  "hash": "0fcf8262e9e1",
+  "hash": "f48b66a4beb0",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/hexbane_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/hexbane_sword.json",
@@ -108,7 +108,7 @@
   ]
  },
  "arc_sword": {
-  "hash": "a047be1f02b7",
+  "hash": "d30d383f19cc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_sword.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_sword.json",
@@ -127,7 +127,7 @@
   ]
  },
  "arc_dagger": {
-  "hash": "961b8039ea41",
+  "hash": "30097ea43d01",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_dagger.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_dagger.json",
@@ -146,7 +146,7 @@
   ]
  },
  "arc_hammer": {
-  "hash": "5a3599e6b262",
+  "hash": "bd78438ab156",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/arc_hammer.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/arc_hammer.json",
@@ -165,7 +165,7 @@
   ]
  },
  "pneumatic_pickaxe": {
-  "hash": "335a8778e611",
+  "hash": "a56c8b6c34cc",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/pneumatic_pickaxe.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/pneumatic_pickaxe.json",
@@ -181,6 +181,41 @@
    "item.createevenmorerecipes.pneumatic_pickaxe",
    "item.createevenmorerecipes.pneumatic_pickaxe.tooltip.summary",
    "createevenmorerecipes.info.item.pneumatic_pickaxe"
+  ]
+ },
+ "dread_scythe": {
+  "hash": "bb47346e1ed3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_scythe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_scythe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/dread_scythe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:dread_scythe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.dread_scythe",
+   "item.createevenmorerecipes.dread_scythe.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_scythe"
+  ]
+ },
+ "dread_shield": {
+  "hash": "6d9335b4094d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_shield.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_shield.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_shield_blocking.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_shield.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/dread_shield.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_shield",
+   "item.createevenmorerecipes.dread_shield.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_shield"
   ]
  }
 }

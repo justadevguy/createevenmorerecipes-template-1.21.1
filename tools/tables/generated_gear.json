@@ -605,5 +605,94 @@
    "item.createevenmorerecipes.rally_horn.tooltip.behaviour2",
    "createevenmorerecipes.info.item.rally_horn"
   ]
+ },
+ "rift_step_relic": {
+  "hash": "25de42764c9e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/rift_step_relic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rift_step_relic.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/rift_step_relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rift_step_relic",
+   "item.createevenmorerecipes.rift_step_relic.tooltip.summary",
+   "item.createevenmorerecipes.rift_step_relic.tooltip.condition1",
+   "item.createevenmorerecipes.rift_step_relic.tooltip.behaviour1",
+   "item.createevenmorerecipes.rift_step_relic.tooltip.condition2",
+   "item.createevenmorerecipes.rift_step_relic.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rift_step_relic"
+  ]
+ },
+ "warding_relic": {
+  "hash": "7eac28617cd3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/warding_relic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/warding_relic.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/warding_relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.warding_relic",
+   "item.createevenmorerecipes.warding_relic.tooltip.summary",
+   "item.createevenmorerecipes.warding_relic.tooltip.condition1",
+   "item.createevenmorerecipes.warding_relic.tooltip.behaviour1",
+   "item.createevenmorerecipes.warding_relic.tooltip.condition2",
+   "item.createevenmorerecipes.warding_relic.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.warding_relic"
+  ]
+ },
+ "soul_relic": {
+  "hash": "a975d21c5a7c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/soul_relic.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/soul_relic.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/soul_relic.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.soul_relic",
+   "item.createevenmorerecipes.soul_relic.tooltip.summary",
+   "item.createevenmorerecipes.soul_relic.tooltip.condition1",
+   "item.createevenmorerecipes.soul_relic.tooltip.behaviour1",
+   "item.createevenmorerecipes.soul_relic.tooltip.condition2",
+   "item.createevenmorerecipes.soul_relic.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.soul_relic"
+  ]
+ },
+ "dread_blade": {
+  "hash": "b1ba31429cef",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/dread_blade.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_blade.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/dread_blade.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_blade",
+   "item.createevenmorerecipes.dread_blade.tooltip.summary",
+   "item.createevenmorerecipes.dread_blade.tooltip.condition1",
+   "item.createevenmorerecipes.dread_blade.tooltip.behaviour1",
+   "item.createevenmorerecipes.dread_blade.tooltip.condition2",
+   "item.createevenmorerecipes.dread_blade.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.dread_blade"
+  ]
+ },
+ "dreadite_wings": {
+  "hash": "8844d539d2ee",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dreadite_wings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dreadite_wings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/dreadite_wings.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/dreadite_wings.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dreadite_wings",
+   "item.createevenmorerecipes.dreadite_wings.tooltip.summary",
+   "item.createevenmorerecipes.dreadite_wings.tooltip.condition1",
+   "item.createevenmorerecipes.dreadite_wings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dreadite_wings"
+  ]
  }
 }
