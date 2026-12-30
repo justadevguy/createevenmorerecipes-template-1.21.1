@@ -1,5 +1,5 @@
 # Village Siege
-The illager warband besieges a village the player calls it to. Plan: `guide/plans/village-siege-plan.md` (4 chats, all built).
+The illager warband besieges a village the player calls it to. Plan: `guide/plans/archive/village-siege-plan.md` (4 chats, all built).
 
 ## Sieges
 `tools/tables/sieges_table.py` + `gen_sieges.py` (docstring: all keys): one line is a war horn item, its waves, its reward chest and its text. `siege/Sieges.java` runs the event, no mixin, not a vanilla `Raid`.
