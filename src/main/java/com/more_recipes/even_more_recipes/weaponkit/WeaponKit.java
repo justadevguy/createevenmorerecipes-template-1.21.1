@@ -37,8 +37,10 @@ public final class WeaponKit {
     static {
         for (WeaponSpec spec : GeneratedWeapons.SETS) {
             Tier tier = tier(spec);
-            for (String piece : spec.pieces())
-                ALL.add(ITEMS.register(spec.set() + "_" + piece, () -> make(spec, tier, piece)));
+            for (String piece : spec.pieces()) {
+                String[] p = piece.split(":"); // "glaive:sword": a shape of the table that fights like a sword
+                ALL.add(ITEMS.register(spec.set() + "_" + p[0], () -> make(spec, tier, p[p.length - 1])));
+            }
         }
     }
 

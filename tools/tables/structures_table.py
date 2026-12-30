@@ -16,6 +16,7 @@ STRUCTURES: one dict per ruin:
   group    "battle" for War Ruins II (its own "every one" advancement); "own_map": True keeps it off Field Maps
   build    function(b): draws the layout with the Builder below. Cells it never touches keep the world's own block,
            so say "air" where the inside has to be empty. Ready-made rooms, corridors, arenas and towers: rooms.py.
+PREFABS (bottom of this file): whole structures from one line, no layout code (prefabs.py). Use them before drawing by hand.
 TRIAL_ROOMS: rooms added to the vanilla trial chambers (new chambers only), one dict each:
   id, size, build (as above; b.entrance(room) on the room at z 0, b.way_on(room) if the chamber goes on behind it),
   weight   against the vanilla pieces of the pool (hallway: a chamber is 150, a plain hallway piece 1 to 10)
@@ -3317,3 +3318,11 @@ STRUCTURES.append(
      "heights": (-50, -20), "size": (45, 24, 21), "spacing": 56, "separation": 24, "salt": 918273645,
      "biomes": _SURFACE + ["#minecraft:is_badlands", "minecraft:desert"], "build": dread_rift, "tree": "dread",
      "group": "dread", "own_map": True})
+
+
+# Ready-made structures (tools/tables/prefabs.py): one line each, no layout code. Keep this block last.
+PREFABS = [
+]
+from prefabs import expand  # noqa: E402
+
+expand(PREFABS, globals())

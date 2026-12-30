@@ -11,6 +11,7 @@ import item_hooks  # noqa: E402
 from gun_mods_table import MODS, PAGES  # noqa: E402
 from guns_table import GUNS  # noqa: E402
 from tables_common import Owned, check_keys, g, write_text  # noqa: E402
+import skins  # noqa: E402
 from gen_guns import F, M, PACK, PAL, mats, retexture, smith  # noqa: E402
 
 JAVA = g.JAVA / "tacz/guns/GeneratedGunMods.java"
@@ -42,8 +43,9 @@ def attachment(owned, e, sort, tags):
     data = g.DATA / ("data/attachments/%s_data.json" % aid)
     g.write_json(data, stats)
     disp = F.jload(PACK / ("assets/tacz/display/attachments/%s.json" % idx["display"].split(":", 1)[1]))
-    textures = retexture(disp, "attachment/uv", "texture", aid, PAL[e["color"]][0], 0.55)
-    textures += retexture(disp, "attachment/slot", "slot", aid, PAL[e["color"]][0], 0.45)
+    textures = retexture(disp, "attachment/uv", "texture", aid, skins.tint(e["color"], PAL), 0.55)
+    textures += retexture(disp, "attachment/slot", "slot", aid, skins.tint(e["color"], PAL), 0.45)
+    skins.overlay(textures, e["color"])
     assert textures, "%s: %s has no texture to recolour" % (aid, base)
     disp.update(e.get("display", {}))
     if "vision" in e:

@@ -1,5 +1,24 @@
 # Action templates
-Trigger blocks, composed mob attacks, item hooks and abilities, room shapes, text-map layouts, boss bodies, player machines and the probe: table entries only, no Java. Built 2026-12-29 and 2026-12-30.
+Events, ready-made structures, item art, trigger blocks, composed mob attacks, item hooks and abilities, room shapes, text-map layouts, boss bodies, player machines and the probe: table entries only, no Java. Built 2026-12-29 and 2026-12-30.
+
+**Start here when planning or building** (use these before writing Java or a layout function):
+
+| Want | Use |
+|---|---|
+| wave fight, siege at a block, defend, hold out, endless gauntlet, pacts, champions | `events_table.py` ("Events") |
+| a camp, tower, tunnel, arena or trial-chamber room with loot and spawners | `PREFABS` in `structures_table.py` ("Ready-made structures") |
+| a new weapon or item shape, a different icon, a gun skin | "Art and shapes" |
+
+## Events
+`tools/tables/events_table.py` + `gen_events.py` (docstring: all keys): one block per line, right-click to start. `goal`: beat the waves, `("hold", seconds)`, `("defend", health)` or `"endless"` with `milestones`; `champion`, `affixes`, `pacts` (items used on it first), `key`, `per_player`, and `start` / `wave` / `win` / `lose` action lists. `eventkit/EventBlockEntity` is a data-driven war drum. No `"craft"`: unbreakable, placed by a structure. New goals (escort, protect a mob) or new mob movement still need Java.
+
+## Ready-made structures
+`PREFABS` at the bottom of `structures_table.py` (`tools/tables/prefabs.py` docstring): pieces `camp`, `tower`, `tunnel`, `arena`, `hall`. One line writes layout, loadouts, chest, vault and boss loot, worldgen and advancement; `boss` or `event` sits in the middle. Off the Field Maps unless `own_map: False`. A new piece is one function in `prefabs.py`.
+
+## Art and shapes
+- Weapon or tool shape: `"pieces": ["spear:dagger"]` in `weapons_table.py` (drawn as `spear`, crafts and fights like `dagger`). Shapes: `SHAPES` in `icons_table.py`.
+- Any item icon: a line in `ICONS` of `icons_table.py` (a shape in two colours, or 16 text rows), then `gen_icons.py`. It takes the icon over from the item's generator.
+- Gun, ammo, attachment skins: `"color"` takes a palette name, `(r, g, b)` or `{"color", "pattern", "second"}` (`skins.py`); a gun's `"materials"` replaces its tier recipe.
 
 ## Action lists
 `tools/tables/acts.py` (docstring: every action) is the one vocabulary of trigger blocks, enemy `"attack"`s and item `"hooks"`; `acts/Acts.java` runs it. A new action is one line in `SIGS` there and one `case` in `Acts`. Ids are full, effect levels count from 0.

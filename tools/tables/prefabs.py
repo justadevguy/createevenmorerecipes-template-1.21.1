@@ -1,0 +1,163 @@
+"""
+Ready-made structures: one dict each in PREFABS of structures_table.py, then run gen_structures.py. Layout, spawner
+loadouts, chest / vault / arena loot, worldgen and the advancement are all written from the one line. Rooms drawn by hand
+(rooms.py) are only needed for what no piece covers.
+
+  id, name   the structure (and the name of its loadout, chest, vault and arena)
+  piece      "camp"   a palisade ring with four tents, a watchtower and a fire (29 x 29, open air)
+             "tower"  three floors with a ladder, vault at the top (15 x 15)
+             "tunnel" a buried gallery with two side chambers and an end hall (45 x 21, underground)
+             "arena"  a walled round floor with pillars (27 x 27)
+             "hall"   a room added to the vanilla trial chambers (17 x 17)
+  mobs       [(mob, weight)]: the spawners (bare id: vanilla, or an enemies_table.py id). elites: added when ominous
+  loot       [(item, min, max, weight)]: chests, vault and boss all draw from it
+  prize      item the vault always gives (the trophy)
+  boss       a mob id, or waves [[(mob, count)], ...]: a war drum in the middle fights it ("hall": not used)
+  event      instead of boss: the id of an events_table.py block
+  theme      a rooms.THEMES name (default "stone"; "hall" is always "trial")
+  optional   total 6 / at_once 2 (spawner waves), about, icon, biomes, spacing 40, separation, weight ("hall", 20),
+             heights (tunnel, (-30, 20)), own_map (default True: off the Field Maps), group, tree
+Example:
+  {"id": "ash_camp", "name": "Ash Camp", "piece": "camp", "theme": "blackstone", "boss": "husk",
+   "mobs": [("zombie", 3), ("husk", 2), ("skeleton", 2)], "prize": "createevenmorerecipes:war_crate",
+   "loot": [("minecraft:emerald", 2, 8, 5), ("minecraft:golden_apple", 1, 1, 1)]},
+"""
+import zlib
+
+from rooms import theme_of
+
+SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
+           "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
+M = "createevenmorerecipes:"
+ICONS = {"camp": "campfire", "tower": "stone_bricks", "tunnel": "lantern", "arena": "iron_sword"}
+SIZES = {"camp": (29, 14, 29), "tower": (15, 26, 15), "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
+KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
+        "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree"}
+
+
+def heart(b, p, x, y, z):
+    """The boss drum or the event block of a piece."""
+    if p.get("event"):
+        b.put(x, y, z, M + p["event"])
+    elif p.get("boss"):
+        b.drum(x, y, z, p["id"])
+
+
+def camp(b, p, t):
+    n = p["id"]
+    b.yard(0, 0, 29, 29, air=12)
+    for a, z in (((1, 1), (27, 1)), ((1, 1), (1, 27)), ((27, 1), (27, 27)), ((1, 27), (11, 27)), ((17, 27), (27, 27))):
+        b.wall_run(a, z, 3, t)
+    for x, z in ((3, 3), (21, 3), (3, 19), (21, 19)):
+        b.tent(x, z)
+        b.chest(x + 2, 2, z + 1, "south", n)
+    b.tower(11, 3, 7, 6, t)
+    b.put(14, 2, 15, "campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]")
+    b.spawner(7, 2, 14, n)
+    b.spawner(21, 2, 14, n)
+    b.spawner(14, 2, 5, n)
+    b.vault(14, 7, 5, "south", n)  # on the watchtower roof
+    heart(b, p, 14, 2, 20)
+
+
+def tower(b, p, t):
+    n = p["id"]
+    floors = []
+    for i in range(3):
+        r = b.room(1, 1, 13, 13, h=7, theme=t, y=i * 7, doors="s" if i == 0 else "")
+        r.lights()
+        floors.append(r)
+    for i, r in enumerate(floors[:2]):
+        x, facing = (r.x1 + 1, "east") if i % 2 == 0 else (r.x2 - 1, "west")
+        b.ladder(x, r.cz, r.feet, r.feet + 6, facing)
+    floors[0].spawner(n, -3, -3).chest(n, "ne")
+    floors[1].pillars(3).spawner(n, 3, -3).spawner(n, -3, 3).chest(n, "sw")
+    floors[2].vault(n, "n").chest(n, "se")
+    heart(b, p, floors[2].cx, floors[2].feet, floors[2].cz)
+    for x in range(1, 14, 2):
+        for z in (1, 13):
+            b.put(x, 21, z, t["wall"])
+            b.put(z, 21, x, t["wall"])
+
+
+def tunnel(b, p, t):
+    n = p["id"]
+    b.fill((0, 0, 0), (44, 9, 20), "stone|cobblestone|andesite")
+    b.corridor(0, 8, 35, theme=t)
+    for x, z, door, corner in ((8, 0, "s", "nw"), (20, 12, "n", "sw")):
+        r = b.room(x, z, 9, 9, theme=t, doors=door)
+        r.lights().spawner(n).chest(n, corner)
+    end = b.room(32, 4, 13, 13, h=8, theme=t, doors="w")
+    end.pillars(3).lights().vault(n, "e").chest(n, "ne")
+    if not (p.get("boss") or p.get("event")):
+        end.spawner(n)
+    heart(b, p, end.cx, end.feet, end.cz)
+
+
+def arena(b, p, t):
+    n = p["id"]
+    b.arena(13, 13, 12, theme=t, h=7)
+    for y in range(2, 5):
+        for x in (12, 13, 14):
+            b.put(x, y, 25, "air")
+    for x, z in ((7, 7), (19, 7), (7, 19), (19, 19)):
+        b.column(x, z, 2, 6, t["pillar"])
+        b.put(x, 7, z, "lantern[hanging=false]")
+    b.spawner(6, 2, 13, n)
+    b.spawner(20, 2, 13, n)
+    b.chest(13, 2, 2, "south", n)
+    b.vault(13, 2, 3, "south", n)
+    heart(b, p, 13, 2, 13)
+
+
+def hall(b, p, t):
+    n = p["id"]
+    r = b.room(0, 0, 17, 17, h=8, theme="trial")
+    b.entrance(r)
+    r.pillars(4).lights().spawner(n, -4, 2).spawner(n, 4, 2).vault(n, "s").chest(n, "sw")
+    heart(b, p, r.cx, r.feet, r.cz)
+
+
+PIECES = {"camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena, "hall": hall}
+
+
+def expand(prefabs, tables):
+    """Adds each prefab to the tables of structures_table.py (its globals)."""
+    for p in prefabs:
+        uid, piece = p.get("id"), p.get("piece")
+        if set(p) - KEYS or piece not in PIECES or any(k not in p for k in ("id", "name", "mobs", "loot")) \
+                or (p.get("boss") and p.get("event")):
+            raise SystemExit("PREFABS %s: piece is %s; needs id, name, mobs, loot; boss or event, not both; takes %s"
+                             % (uid, "/".join(PIECES), ", ".join(sorted(KEYS))))
+        if any(uid in tables[t] for t in ("LOADOUTS", "CHESTS", "VAULTS", "ARENAS")):
+            raise SystemExit("PREFABS %s: the id is taken by a loadout, chest, vault or arena" % uid)
+        mobs, loot = list(p["mobs"]), list(p["loot"])
+        tables["LOADOUTS"][uid] = {"normal": mobs, "ominous": mobs + list(p.get("elites", [])),
+                                   "total": p.get("total", 6), "at_once": p.get("at_once", 2)}
+        tables["CHESTS"][uid] = (4, loot)
+        tables["VAULTS"][uid] = (5, loot, p["prize"]) if p.get("prize") else (5, loot)
+        boss = p.get("boss")
+        if boss:
+            tables["ARENAS"][uid] = {"waves": [[(boss, 1)]] if isinstance(boss, str) else boss, "reward": (6, loot), "per_player": True}
+        t = theme_of(p.get("theme", "stone"))
+
+        def build(b, p=p, t=t, piece=piece):
+            PIECES[piece](b, p, t)
+
+        if piece == "hall":
+            tables["TRIAL_ROOMS"].append({"id": uid, "size": SIZES[piece], "weight": p.get("weight", 20), "build": build, "prefab": p})
+            continue
+        under = piece == "tunnel"
+        spacing = p.get("spacing", 40)
+        entry = {"id": uid, "name": p["name"], "about": p.get("about", "Find the " + p["name"]), "icon": p.get("icon", ICONS[piece]),
+                 "where": "underground" if under else "surface", "size": SIZES[piece], "spacing": spacing,
+                 "separation": p.get("separation", spacing // 2), "salt": zlib.crc32(uid.encode()) % 2000000000,
+                 "biomes": p.get("biomes", SURFACE), "build": build, "own_map": p.get("own_map", True), "prefab": p}
+        if under:
+            entry["heights"] = p.get("heights", (-30, 20))
+        else:
+            entry["depth"] = 1
+        for key in ("group", "tree"):
+            if key in p:
+                entry[key] = p[key]
+        tables["STRUCTURES"].append(entry)

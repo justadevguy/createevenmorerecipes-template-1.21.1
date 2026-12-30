@@ -5,7 +5,9 @@ Melee weapons and tool sets, one entry each: run tools/tables/gen_weapons.py aft
   set       id stem: the items are <set>_<piece>
   name      "Ember" -> "Ember Sword"
   material  item id (a bare one is ours) or "#tag": the head of every recipe, and what repairs it
-  pieces    any of "sword", "cleaver" (slow, heavy), "hammer" (slowest, hardest), "shield" (blocks), "dagger" (fast), "pickaxe", "axe", "shovel", "hoe"
+  pieces    any of "sword", "cleaver" (slow, heavy), "hammer" (slowest, hardest), "shield" (blocks), "dagger" (fast), "pickaxe", "axe", "shovel", "hoe";
+            or "shape:piece" ("spear:dagger"): a new item <set>_<shape> drawn as that shape of icons_table.py that
+            fights and crafts like the piece (named "<name> <Shape>")
   durability, speed (mining), bonus (added attack damage), enchant (enchantability)
   colours   (dark, light) of the head, (r, g, b)
   names     {piece: shown name} where "<name> <Piece>" reads wrong

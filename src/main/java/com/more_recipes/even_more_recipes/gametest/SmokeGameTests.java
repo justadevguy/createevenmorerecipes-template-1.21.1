@@ -978,7 +978,7 @@ public class SmokeGameTests {
                         }
                     } else if (be instanceof RandomizableContainerBlockEntity chest && chest.getLootTable() != null) {
                         checkLootTable(p, level, id.toString(), chest.getLootTable().location());
-                    } else if (be instanceof WarDrumBlockEntity drum) {
+                    } else if (be instanceof WarDrumBlockEntity drum && !(be instanceof com.more_recipes.even_more_recipes.eventkit.EventBlockEntity)) { // a table event has its waves in its spec
                         if (drum.waveCount() == 0) {
                             p.add(id + " drum", "no waves");
                         }
