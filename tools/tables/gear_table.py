@@ -29,6 +29,8 @@ Optional:
   name      shown name (default: the id in words)
   cooldown  ticks between two uses (default 10)
   self      True: a thrown item also hits its thrower when in reach
+  hostile   True: a thrown item only hits hostile mobs, never players or pets
+  (more "does": ("sense", 24) pings moving hostile mobs, ("lamp", 12) outlines those in the dark, ("crush", 8) war machines only)
 
 Travel gear (travel/TravelKit) has "colour": (r, g, b) instead of "look" (it looks like its sibling, repainted), no
 "does"/"runs", and these kinds:
@@ -163,4 +165,34 @@ GEAR = [
               ("effect", "minecraft:resistance", 30, 1)],
      "look": ("can", (90, 70, 140), (240, 200, 90)), "info": "Washes off a hex and steels you for the next one.",
      "craft": ([" C ", "GHG", " M "], {"C": "court_shard", "H": "minecraft:honey_bottle", "G": "minecraft:glowstone_dust", "M": "fire_mechanism"}, 8)},
+    # War Ruins IV chat 1: the tunnel war kit
+    {"id": "seismic_listener", "kind": "cast", "does": [("sense", 32)], "runs": ("uses", 200), "cooldown": 80,
+     "look": ("handle", (96, 100, 110), (230, 190, 80)),
+     "craft": ([" L ", "PCP", " D "], {"L": "war_lens", "P": "#c:plates/copper", "C": "combustion_mechanism", "D": "war_drill"}),
+     "info": "Listens to the rock. Right-click to hear who is moving nearby."},
+    {"id": "tunnel_helmet", "kind": ("wear", "head"),
+     "does": [("cure", "minecraft:poison"), ("cure", "minecraft:nausea"), ("cure", "minecraft:blindness"), ("lamp", 14)],
+     "look": ("mask", (112, 104, 62), (250, 225, 130)),
+     "craft": ([" L ", "PCP", " F "], {"L": "war_lens", "P": "#gated/plates/steel", "C": "combustion_mechanism", "F": "war_filter"}),
+     "info": "A miner's helmet with a lamp and a gas filter. Gas cannot choke you in it."},
+    {"id": "breaching_charge", "kind": ("throw", 4), "hostile": True,
+     "does": [("damage", 8), ("crush", 14), ("effect", "minecraft:slowness", 5, 5), ("effect", "minecraft:weakness", 6, 2)],
+     "look": ("bomb", (84, 76, 66), (220, 90, 40)),
+     "craft": ([" T ", "TCT", " S "], {"T": "minecraft:tnt", "C": "combustion_mechanism", "S": "#gated/plates/steel"}, 8),
+     "info": "Stuns enemies and wrecks war machines. It never breaks blocks."},
+    {"id": "gas_canister", "kind": ("throw", 4), "hostile": True,
+     "does": [("damage", 3), ("effect", "minecraft:poison", 8, 2), ("effect", "minecraft:wither", 5, 1), ("effect", "minecraft:weakness", 8, 1)],
+     "look": ("bomb", (108, 122, 70), (190, 200, 80)),
+     "craft": ([" P ", "SCS", " P "], {"P": "#gated/plates/steel", "S": "minecraft:fermented_spider_eye", "C": "combustion_mechanism"}, 8),
+     "info": "Bursts into choking gas. It harms no player or pet."},
+    {"id": "cave_flare", "kind": ("throw", 10), "hostile": True, "does": [("effect", "minecraft:glowing", 20, 1)],
+     "look": ("handle", (190, 44, 36), (255, 190, 90)),
+     "craft": ([" G ", " C ", " P "], {"G": "minecraft:glowstone_dust", "C": "combustion_mechanism", "P": "minecraft:paper"}, 16),
+     "info": "A thrown flare: every enemy near it shows through the dark and the rock."},
+    # Village Siege chat 3
+    {"id": "rally_horn", "kind": "cast", "does": [("effect", "minecraft:absorption", 20, 1)], "runs": ("uses", 40), "cooldown": 900,
+     "look": ("nozzle", (60, 90, 150), (216, 190, 120)), "info": "Sound it to steel yourself and the town watch: guards, golems and ballistas near hit harder.",
+     "hooks": {"use": [("allies", "#createevenmorerecipes:town_watch", "minecraft:strength", 20, 0, 24),
+                       ("sound", "minecraft:item.goat_horn.sound.1", 4.0, 1.0)]},
+     "craft": ([" BB", " FB", "L  "], {"B": "#c:plates/brass", "F": "fire_mechanism", "L": "minecraft:leather"}, 1)},
 ]

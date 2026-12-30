@@ -23,7 +23,7 @@ BODY = [((0, 0, 4), (16, 16, 16), "#side"), ((2, 2, 1), (14, 14, 4), "#front"), 
 def check(e):
     uid = e["id"]
     check_keys(e, {"id", "area", "does", "look", "info"},
-               {"craft", "ruin", "when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots", "only"})
+               {"craft", "ruin", "when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder", "spots", "only", "only_says"})
     if (e["area"][0], len(e["area"])) not in (("beam", 3), ("around", 2)) or e["area"][1] < 1:
         sys.exit('%s: area is ("beam", reach, width) or ("around", radius)' % uid)
     if e["area"][1] * (2 if e.get("compressed") else 1) > 32:
@@ -81,7 +81,8 @@ def words(e, does, factor, known):
     where = "%d blocks out from its front" % (e["area"][1] * factor) if e["area"][0] == "beam" else "within %d blocks" % (e["area"][1] * factor)
     said_ = "%s, %s." % (acts[0].upper() + acts[1:], where)
     if "only" in e:
-        said_ += " It only touches the Court, casters and vexes." if e["only"].endswith(":hexbane") else " It only touches %s." % e["only"]
+        who = "the Court, casters and vexes" if e["only"].endswith(":hexbane") else e.get("only_says", e["only"])
+        said_ += " It only touches %s." % who
     if "spares" in e:
         said_ += " It leaves %s alone." % e["spares"]
     when = WHEN[e.get("when", "always")]

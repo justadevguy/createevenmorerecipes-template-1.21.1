@@ -1,6 +1,6 @@
 {
  "armour_steel": {
-  "hash": "6575d874897d",
+  "hash": "e330663189d9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_2.png",
@@ -59,7 +59,7 @@
   ]
  },
  "welder": {
-  "hash": "622012aefc84",
+  "hash": "9a276e5e0b86",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_2.png",
@@ -126,7 +126,7 @@
   ]
  },
  "rigger": {
-  "hash": "b92b3defd2f6",
+  "hash": "e3c327cac841",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_2.png",
@@ -193,7 +193,7 @@
   ]
  },
  "carbon_composite": {
-  "hash": "862f60ce374e",
+  "hash": "f6538b9a9600",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_2.png",
@@ -252,7 +252,7 @@
   ]
  },
  "dreadite": {
-  "hash": "b4f658b58f87",
+  "hash": "362d2d5bbeed",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_2.png",
@@ -319,7 +319,7 @@
   ]
  },
  "warforged": {
-  "hash": "306ea9fc6721",
+  "hash": "0446b740f2af",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_2.png",
@@ -386,7 +386,7 @@
   ]
  },
  "legion_officer": {
-  "hash": "9d434a55e7a8",
+  "hash": "7c660d0c5d76",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_2.png",
@@ -453,7 +453,7 @@
   ]
  },
  "rime": {
-  "hash": "8651588626de",
+  "hash": "48988d7f8421",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_2.png",
@@ -520,7 +520,7 @@
   ]
  },
  "court": {
-  "hash": "d1958c59f939",
+  "hash": "0428a23dc796",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_2.png",
@@ -579,7 +579,7 @@
   ]
  },
  "exosuit": {
-  "hash": "64357f089e49",
+  "hash": "31e91ea62a20",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_2.png",
@@ -643,6 +643,65 @@
    "item.createevenmorerecipes.exosuit_boots.tooltip.condition2",
    "item.createevenmorerecipes.exosuit_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.exosuit_boots"
+  ]
+ },
+ "town_watch": {
+  "hash": "af0ef6404d31",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/town_watch_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/town_watch_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:town_watch_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:town_watch_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:town_watch_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:town_watch_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.town_watch_helmet",
+   "item.createevenmorerecipes.town_watch_helmet.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_helmet",
+   "item.createevenmorerecipes.town_watch_chestplate",
+   "item.createevenmorerecipes.town_watch_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_chestplate",
+   "item.createevenmorerecipes.town_watch_leggings",
+   "item.createevenmorerecipes.town_watch_leggings.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_leggings",
+   "item.createevenmorerecipes.town_watch_boots",
+   "item.createevenmorerecipes.town_watch_boots.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_boots.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_boots"
   ]
  }
 }

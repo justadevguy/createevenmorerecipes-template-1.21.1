@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "createevenmorerecipes:block/captain_standard"
+    },
+    "on=true": {
+      "model": "createevenmorerecipes:block/captain_standard_on"
+    }
+  }
+}

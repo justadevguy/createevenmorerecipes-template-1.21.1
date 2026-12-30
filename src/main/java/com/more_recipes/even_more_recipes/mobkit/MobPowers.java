@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mobkit;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.monster.Vex;
 import java.util.HashMap;
 import java.util.List;
@@ -488,6 +490,10 @@ public final class MobPowers {
         }
     }
 
+    /** Weapons besides axes that knock a shield down. */
+    private static final TagKey<Item> SHIELD_BREAKERS = ItemTags.create(
+        ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "shield_breakers"));
+
     /** Stops what comes from the front; an axe knocks the shield down for 5 seconds. */
     private static void block(MobBases.Vindicators mob, DamageSource source, LivingIncomingDamageEvent event) {
         Vec3 from = source.getSourcePosition();
@@ -496,7 +502,7 @@ public final class MobPowers {
         Vec3 toSource = from.subtract(mob.position()).multiply(1, 0, 1).normalize();
         if (Vec3.directionFromRotation(0, mob.yBodyRot).dot(toSource) <= 0.25)
             return;
-        if (source.getDirectEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().is(ItemTags.AXES)) {
+        if (source.getDirectEntity() instanceof LivingEntity attacker && (attacker.getMainHandItem().is(ItemTags.AXES) || attacker.getMainHandItem().is(SHIELD_BREAKERS))) {
             mob.shieldDown(true);
             wait(mob, "shield", 100);
             mob.playSound(SoundEvents.SHIELD_BREAK, 1.0F, 1.0F);

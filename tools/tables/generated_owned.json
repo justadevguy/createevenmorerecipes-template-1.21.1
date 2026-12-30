@@ -1,0 +1,50 @@
+{
+ "tunnel_sentry": {
+  "hash": "b20ef7038e48",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/tunnel_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/tunnel_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tunnel_sentry.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/tunnel_sentry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.tunnel_sentry",
+   "item.createevenmorerecipes.tunnel_sentry.tooltip.summary",
+   "createevenmorerecipes.info.item.tunnel_sentry",
+   "entity.createevenmorerecipes.tunnel_sentry"
+  ]
+ },
+ "village_guard": {
+  "hash": "3ae86729f48f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/village_guard.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/village_guard.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/village_guard.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/village_guard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.village_guard",
+   "item.createevenmorerecipes.village_guard.tooltip.summary",
+   "createevenmorerecipes.info.item.village_guard",
+   "entity.createevenmorerecipes.village_guard"
+  ]
+ },
+ "watch_ballista": {
+  "hash": "11a41d396271",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/watch_ballista.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/watch_ballista.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/watch_ballista.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/watch_ballista.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.watch_ballista",
+   "item.createevenmorerecipes.watch_ballista.tooltip.summary",
+   "createevenmorerecipes.info.item.watch_ballista",
+   "entity.createevenmorerecipes.watch_ballista"
+  ]
+ }
+}

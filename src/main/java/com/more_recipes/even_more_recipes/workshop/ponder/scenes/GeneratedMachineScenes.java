@@ -373,6 +373,8 @@ public final class GeneratedMachineScenes {
         "flame_war_sentry",
         "arc_war_sentry",
         "war_sentry",
+        "tunnel_sentry",
+        "placed_breaching_charge",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -394,6 +396,10 @@ public final class GeneratedMachineScenes {
         "compressed_omen_censer",
         "warding_lantern",
         "compressed_warding_lantern",
+        "tar_spout",
+        "compressed_tar_spout",
+        "field_kitchen",
+        "compressed_field_kitchen",
         "museum_case",
         "museum_plinth",
         "offcut_bin",
@@ -717,6 +723,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("war_charge", GeneratedMachineScenes::warCharge, tag);
         helper.forComponents(id("flame_war_sentry"), id("arc_war_sentry"), id("war_sentry"))
             .addStoryBoard("war_sentry_heads", GeneratedMachineScenes::warSentryHeads, tag);
+        helper.forComponents(id("tunnel_sentry"), id("placed_breaching_charge"))
+            .addStoryBoard("war_tunnel_hold", GeneratedMachineScenes::warTunnelHold, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -751,6 +759,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("omen_censer", GeneratedMachineScenes::omenCenser, tag);
         helper.forComponents(id("warding_lantern"), id("compressed_warding_lantern"))
             .addStoryBoard("warding_lantern", GeneratedMachineScenes::wardingLantern, tag);
+        helper.forComponents(id("tar_spout"), id("compressed_tar_spout"))
+            .addStoryBoard("tar_spout", GeneratedMachineScenes::tarSpout, tag);
+        helper.forComponents(id("field_kitchen"), id("compressed_field_kitchen"))
+            .addStoryBoard("field_kitchen", GeneratedMachineScenes::fieldKitchen, tag);
         helper.forComponents(id("museum_case"))
             .addStoryBoard("museum_case", GeneratedMachineScenes::museumCase, tag);
         helper.forComponents(id("museum_plinth"))
@@ -8826,6 +8838,35 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void warTunnelHold(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("war_tunnel_hold", "Holding a tunnel");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(79)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A placed charge goes off when a hostile mob comes close. Players are safe.");
+        scene.idle(89);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(73)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.");
+        scene.idle(83);
+        scene.markAsFinished();
+    }
+
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -9433,6 +9474,120 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("The Compressed Warding Lantern reaches twice as far.");
         scene.idle(71);
+        scene.markAsFinished();
+    }
+
+    public static void tarSpout(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tar_spout", "Working an area with the Tar Spout");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Pours sticky crude in front of it to mire attackers. Players are spared.");
+        scene.idle(87);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 1, 2, 4, 1, 2), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("It needs a shaft at its back.");
+        scene.idle(70);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(3, 1, 4), fluid("createevenmorerecipes:crude_oil", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 4)))
+            .text("Pipe its fluid in.");
+        scene.idle(70);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(0, 1, 1, 2, 1, 3), 60);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 1)))
+            .text("It works on what is up to 6 blocks in front of it.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("It works as soon as a target is in reach.");
+        scene.idle(70);
+        scene.world().setBlock(util.grid().at(3, 1, 2), block("createevenmorerecipes:compressed_tar_spout").defaultBlockState(), true);
+        WorkshopSceneKit.set(scene, util.grid().at(3, 1, 2), "facing", "west");
+        scene.idle(5);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("The Compressed Tar Spout reaches twice as far.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void fieldKitchen(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("field_kitchen", "Working an area with the Field Kitchen");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Ladles out hot broth that mends the defenders round it.");
+        scene.idle(74);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 3, 1, 2), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("It needs a shaft at its back.");
+        scene.idle(70);
+        scene.world().showSection(util.select().fromTo(2, 1, 3, 2, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(2, 1, 4), fluid("minecraft:water", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 4)))
+            .text("Pipe its fluid in.");
+        scene.idle(70);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(0, 1, 0, 4, 1, 4), 60);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 0)))
+            .text("It works on everything within 8 blocks of it.");
+        scene.idle(70);
+        scene.world().setBlock(util.grid().at(2, 1, 2), block("createevenmorerecipes:compressed_field_kitchen").defaultBlockState(), true);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "facing", "west");
+        scene.idle(5);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Compressed Field Kitchen reaches twice as far.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

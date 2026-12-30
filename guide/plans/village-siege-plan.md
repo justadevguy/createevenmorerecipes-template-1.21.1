@@ -19,8 +19,8 @@ camps, take their horns, hold the village through the siege, then march on the W
 
 ## Features and chats
 1. Chat 1 (Sonnet medium; the siege and the warband, 8) DONE 2026-12-30: (1) siege event with a wave table (`tools/tables/sieges_table.py` + generator: waves, rewards, boss bar; one active siege per village, saved in a `Ledger`); (2) War Horn, starts a siege; (3) Warband Skirmisher, throws javelins along a warned line; (4) Shield Bearer, covers allies; (5) Battering Brute, a warned charge that scatters defenders; (6) War Drummer, buffs the line; (7) Houndmaster with war hounds; (8) Alarm Bell, shows which side the next wave comes from.
-2. Chat 2 (Sonnet medium; the war camps, 8): (9) Forward Camp, a surface structure; (10) Supply Depot, a camp with a vault; (11) Siege Yard, where engines are built; (12) Prisoner Cages, free villagers who then trade with a discount; (13) War Table, gives a map to the next camp; (14) war banners, taken from a camp to call its siege; (15) Camp Captain, mini boss that drops the War Horn; (16) camp loot and finds in vanilla outpost chests.
-3. Chat 3 (Sonnet medium; holding the village, 8): (17) Village Guard, a hired defender that holds a post; (18) Watch Ballista, a player-owned defence weapon; (19) Caltrop Strip, slows and cuts attackers; (20) Tar Spout, a shaft-driven area device; (21) Field Kitchen, heals villagers and guards nearby; (22) palisade, barricade and gate decor set; (23) Pavise Shield and Rally Horn; (24) Town Watch armour set.
+2. Chat 2 (Sonnet medium; the war camps, 8) DONE 2026-12-30: (9) Forward Camp, a surface structure; (10) Supply Depot, a camp with a vault; (11) Siege Yard, where engines are built; (12) Prisoner Cages, free villagers who then trade with a discount; (13) War Table, gives a map to the next camp; (14) war banners, taken from a camp to call its siege; (15) Camp Captain, mini boss that drops the War Horn; (16) camp loot and finds in vanilla outpost chests.
+3. Chat 3 (Sonnet medium; holding the village, 8) DONE 2026-12-30: (17) Village Guard, a hired defender that holds a post; (18) Watch Ballista, a player-owned defence weapon; (19) Caltrop Strip, slows and cuts attackers; (20) Tar Spout, a shaft-driven area device; (21) Field Kitchen, heals villagers and guards nearby; (22) palisade, barricade and gate decor set; (23) Pavise Shield and Rally Horn; (24) Town Watch armour set.
 4. Chat 4 (Sonnet medium; the Warlord, 8): (25) Siege Ram engine, a new body with its own health; (26) Field Catapult, lobs warned shots; (27) Great Siege, the hardest wave list with engines; (28) Warlord's Stronghold, finale structure; (29) the Warlord, three-phase boss on a war beast; (30) Warlord's weapon and a TaCZ round or attachment; (31) village thanks: chest, trades, banner of protection; (32) trophies, final advancements and guide pass.
 
 ## Gates and rules
@@ -43,6 +43,14 @@ camps, take their horns, hold the village through the siege, then march on the W
 - Horns are lines of `sieges_table.py`; chat 2's Camp Captain drops `warband_horn` (it is also craftable now), chat 4's Great Siege is a new line.
 - Siege besiegers carry the tag `cemr_village_siege`; guards and defences of chat 3 can look for it.
 - Sieges on Sable sub-levels are not handled.
+
+## Chat 2 facts
+- War camps are `group` "warcamp" structures with `tree` "village_siege"; their mobs are loadouts `warcamp_*`.
+- The War Banner (`warband_war_banner`) is a siege line; chat 4's Great Siege is another.
+
+## Chat 3 facts
+- Defences and guards are table lines ("Village Siege chat 3"); the only new Java is the `guard` kind in `ownedkit/KitMachine`. Gate shape added to `gen_decor.py`.
+- `#town_watch` (guards, ballistas, golems) and `#town_folk` (those, players, villagers) are entity tags; chat 4 can use them.
 
 ## Extras to fold in per chat
 Lang, JEI info pages, advancements, spawn eggs, boot test coverage, pictures of new mobs and structures, `guide/systems/village-siege.md`, Sable check.

@@ -192,7 +192,8 @@
       "^exhaust_recuperator$",
       "^catalytic_converter$", "^(titanium_)?jetpack$",
       "^(field_cannon|field_mortar|walker_companion|scout_drone)$",
-      "^(colossus_beacon|assault_charge|flame_war_sentry|arc_war_sentry|arc_coil|arc_(sword|dagger|hammer)|exosuit_(helmet|chestplate|leggings|boots))$"
+      "^(colossus_beacon|assault_charge|flame_war_sentry|arc_war_sentry|arc_coil|arc_(sword|dagger|hammer)|exosuit_(helmet|chestplate|leggings|boots))$",
+      "^(seismic_listener|tunnel_helmet|breaching_charge|placed_breaching_charge|gas_canister|cave_flare|pneumatic_pickaxe|tunnel_sentry)$"
     ]
   }
 }

@@ -31,6 +31,11 @@ SETS = [
     {"set": "copper", "name": "Copper", "material": "#c:ingots/copper", "pieces": ["shield"], "durability": 500, "speed": 1.0, "bonus": 0.0,
      "enchant": 14, "colours": ((138, 74, 50), (222, 132, 88)), "on_hit": [],
      "about": "A shield of hammered copper. Lasts longer than an iron-bound one."},
+    # Village Siege chat 3
+    {"set": "pavise", "name": "Pavise", "material": "#createevenmorerecipes:gated/plates/bronze", "pieces": ["shield"], "durability": 900,
+     "speed": 1.0, "bonus": 0.0, "enchant": 10, "colours": ((40, 62, 104), (188, 150, 90)), "stick": "minecraft:spruce_log",
+     "hooks": {"held": [("self_effect", "minecraft:resistance", 2, 0), ("self_effect", "minecraft:slowness", 2, 0)]},
+     "about": "A tall siege shield in the town's colours. Behind it you take less harm, but walk slower."},
     # Frozen Vaults chat 3
     {"set": "rimebreaker", "name": "Rimebreaker", "material": "everfrost_shard", "pieces": ["hammer"], "durability": 1100, "speed": 6.0,
      "bonus": 3.5, "enchant": 14, "colours": ((74, 120, 168), (208, 240, 255)),
@@ -46,4 +51,9 @@ SETS = [
      "bonus": 3.0, "enchant": 16, "colours": ((34, 80, 130), (170, 236, 255)), "on_hit": [],
      "hooks": {"hit": [("chance", 0.35, [("arc", 6, 5, 3), ("sound", "minecraft:block.respawn_anchor.deplete", 0.6, 1.8)])]},
      "about": "Now and then a blow arcs on to three more hostile mobs nearby."},
+    # War Ruins IV chat 1
+    {"set": "pneumatic", "name": "Pneumatic", "material": "war_drill", "pieces": ["pickaxe"], "durability": 1500, "speed": 11.0, "bonus": 3.0,
+     "enchant": 14, "stick": "combustion_mechanism", "mines": "netherite", "colours": ((70, 76, 90), (196, 204, 220)), "on_hit": [],
+     "hooks": {"hit": [("damage", 5, "magic"), ("sound", "minecraft:block.piston.extend", 0.6, 1.6)]},
+     "about": "A driven pick: each blow punches through armour and knocks shields down."},
 ]

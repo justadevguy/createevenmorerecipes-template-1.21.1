@@ -14,6 +14,9 @@ final class GeneratedWeapons {
         new WeaponSpec("copper", "#c:ingots/copper", 500, 1.0F, 0.0F, 14, "diamond", false,
             List.of("shield"),
             List.of()),
+        new WeaponSpec("pavise", "#createevenmorerecipes:gated/plates/bronze", 900, 1.0F, 0.0F, 10, "diamond", false,
+            List.of("shield"),
+            List.of()),
         new WeaponSpec("rimebreaker", "createevenmorerecipes:everfrost_shard", 1100, 6.0F, 3.5F, 14, "diamond", false,
             List.of("hammer"),
             List.of(WeaponSpec.h("chill", 5), WeaponSpec.h("bonus", "#minecraft:freeze_hurts_extra_types", 5.0))),
@@ -22,6 +25,9 @@ final class GeneratedWeapons {
             List.of(WeaponSpec.h("bonus", "#createevenmorerecipes:hexbane", 7.0))),
         new WeaponSpec("arc", "createevenmorerecipes:arc_coil", 1400, 6.0F, 3.0F, 16, "diamond", false,
             List.of("sword", "dagger", "hammer"),
+            List.of()),
+        new WeaponSpec("pneumatic", "createevenmorerecipes:war_drill", 1500, 11.0F, 3.0F, 14, "netherite", false,
+            List.of("pickaxe"),
             List.of()));
 
     private GeneratedWeapons() {

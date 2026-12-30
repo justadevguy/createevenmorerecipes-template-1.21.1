@@ -102,5 +102,26 @@ public final class GeneratedGear {
                 .does(GearAction.cure("minecraft:blindness"))
                 .does(GearAction.cure("minecraft:nausea"))
                 .does(GearAction.effect("minecraft:resistance", 30, 0)));
+        GearKit.gear("seismic_listener", GearSpec.cast().uses(200).cooldown(80)
+                .does(GearAction.sense(32)));
+        GearKit.gear("tunnel_helmet", GearSpec.worn(EquipmentSlot.HEAD)
+                .does(GearAction.cure("minecraft:poison"))
+                .does(GearAction.cure("minecraft:nausea"))
+                .does(GearAction.cure("minecraft:blindness"))
+                .does(GearAction.lamp(14)));
+        GearKit.gear("breaching_charge", GearSpec.thrown(4).hostile()
+                .does(GearAction.damage(8f))
+                .does(GearAction.crush(14f))
+                .does(GearAction.effect("minecraft:slowness", 5, 4))
+                .does(GearAction.effect("minecraft:weakness", 6, 1)));
+        GearKit.gear("gas_canister", GearSpec.thrown(4).hostile()
+                .does(GearAction.damage(3f))
+                .does(GearAction.effect("minecraft:poison", 8, 1))
+                .does(GearAction.effect("minecraft:wither", 5, 0))
+                .does(GearAction.effect("minecraft:weakness", 8, 0)));
+        GearKit.gear("cave_flare", GearSpec.thrown(10).hostile()
+                .does(GearAction.effect("minecraft:glowing", 20, 0)));
+        GearKit.gear("rally_horn", GearSpec.cast().uses(40).cooldown(900)
+                .does(GearAction.effect("minecraft:absorption", 20, 0)));
     }
 }
