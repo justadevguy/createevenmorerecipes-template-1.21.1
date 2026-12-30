@@ -1,6 +1,6 @@
 {
  "cassava": {
-  "hash": "ad7eb32fd5eb",
+  "hash": "5811a9e135f2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/crops/cassava_plant_stage0.png",
    "src/main/resources/assets/createevenmorerecipes/models/block/crops/cassava_plant_stage0.json",
@@ -57,7 +57,7 @@
   ]
  },
  "taro": {
-  "hash": "0d42f86e4e16",
+  "hash": "4be0f6a707c4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/crops/taro_plant_stage0.png",
    "src/main/resources/assets/createevenmorerecipes/models/block/crops/taro_plant_stage0.json",
@@ -105,7 +105,7 @@
   ]
  },
  "gloomroot": {
-  "hash": "2ad5a58c0677",
+  "hash": "d58146b920e3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/crops/gloomroot_plant_stage0.png",
    "src/main/resources/assets/createevenmorerecipes/models/block/crops/gloomroot_plant_stage0.json",

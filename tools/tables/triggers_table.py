@@ -103,6 +103,17 @@ TRIGGERS = [
      "when": ("use",), "once": True, "reach": 8, "sound": "metal",
      "do": [("sound", "minecraft:block.iron_door.open", 1.0, 1.0), ("blocks", "minecraft:iron_bars", "minecraft:air", 2),
             ("say", "The bars swing open"), ("summon", "minecraft:allay", 1), ("advancement", "court/liberator")]},
+    # War Ruins IV chat 1
+    {"id": "placed_breaching_charge", "name": "Placed Breaching Charge",
+     "about": "A charge set on the floor. It goes off when a hostile mob comes close, stunning them, and hurts no player.",
+     "boxes": [((4, 0, 4), (12, 4, 12), "minecraft:block/blackstone"), ((6, 4, 6), (10, 6, 10), "minecraft:block/redstone_block")],
+     "collide": "none", "who": "enemy", "when": ("near", 3), "delay": 0.5, "once": True,
+     "warn": [("sound", "minecraft:block.tripwire.click_on", 1.0, 1.4)],
+     "do": [("near", 4, [("damage", 16, "explosion"), ("effect", "minecraft:slowness", 5, 4), ("effect", "minecraft:weakness", 6, 1)]),
+            ("particles", "minecraft:explosion", 8), ("sound", "minecraft:entity.generic.explode", 1.2, 1.2),
+            ("blocks", "createevenmorerecipes:placed_breaching_charge", "minecraft:air", 0)],
+     "breakable": True, "strength": (1, 2), "sound": "metal",
+     "craft": ([" B ", " R "], {"B": "breaching_charge", "R": "minecraft:redstone"})},
     # Village Siege chat 1
     {"id": "village_alarm_bell", "name": "Village Alarm Bell",
      "about": "Stand by it during a village siege and it rings out which side the next wave comes from.",

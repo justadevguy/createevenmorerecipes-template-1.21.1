@@ -607,6 +607,28 @@ public final class GeneratedDecor {
             new double[] {5, 3, 6, 11, 8, 10},
             new double[] {4, 8, 5.5, 12, 13, 10.5},
             new double[] {6, 13, 6, 10, 16, 10});
+        add("bunker_shoring", Block::new, Blocks.ANDESITE);
+        add("bunker_shoring_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("bunker_shoring_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("bunker_shoring_wall", WallBlock::new, Blocks.ANDESITE);
+        add("shoring_beam", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("shoring_brace", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 0, 5, 5, 14, 11},
+            new double[] {11, 0, 5, 15, 14, 11},
+            new double[] {0, 14, 4, 16, 16, 12},
+            new double[] {0, 0, 4, 6, 1, 12},
+            new double[] {10, 0, 4, 16, 1, 12});
+        shaped("tunnel_barricade", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 3, 6, 16, 13, 10},
+            new double[] {1, 0, 3, 4, 3, 13},
+            new double[] {12, 0, 3, 15, 3, 13},
+            new double[] {2, 13, 7, 4, 16, 9},
+            new double[] {12, 13, 7, 14, 16, 9});
+        shaped("tunnel_lamp", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 14, false,
+            new double[] {5, 3, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {7, 9, 12, 9, 11, 14},
+            new double[] {6, 4, 14, 10, 13, 16});
         add("capped_vent", Block::new, Blocks.ANDESITE);
     }
 

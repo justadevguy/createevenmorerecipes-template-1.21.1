@@ -43,6 +43,7 @@ public final class GearSpec {
     int perUse;
     int cooldown = 10;
     boolean self;
+    boolean hostile;
 
     private GearSpec(Use use, double range, @Nullable EquipmentSlot slot) {
         this.use = use;
@@ -78,6 +79,12 @@ public final class GearSpec {
 
     public static GearSpec drink() {
         return new GearSpec(Use.DRINK, 0, null);
+    }
+
+    /** Thrown: only hostile mobs are hit, never players or pets. */
+    public GearSpec hostile() {
+        hostile = true;
+        return this;
     }
 
     /** Thrown: the thrower is hit too when in reach. */

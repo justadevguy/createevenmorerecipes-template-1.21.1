@@ -1,0 +1,18 @@
+{
+ "tunnel_sentry": {
+  "hash": "76a46b7a757b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/tunnel_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/tunnel_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/tunnel_sentry.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/tunnel_sentry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.tunnel_sentry",
+   "item.createevenmorerecipes.tunnel_sentry.tooltip.summary",
+   "createevenmorerecipes.info.item.tunnel_sentry",
+   "entity.createevenmorerecipes.tunnel_sentry"
+  ]
+ }
+}

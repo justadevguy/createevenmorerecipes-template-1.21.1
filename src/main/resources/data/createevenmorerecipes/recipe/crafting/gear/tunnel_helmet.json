@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "PCP",
+    " F "
+  ],
+  "key": {
+    "L": {
+      "item": "createevenmorerecipes:war_lens"
+    },
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/steel"
+    },
+    "C": {
+      "item": "createevenmorerecipes:combustion_mechanism"
+    },
+    "F": {
+      "item": "createevenmorerecipes:war_filter"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:tunnel_helmet"
+  }
+}
