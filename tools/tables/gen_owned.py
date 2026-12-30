@@ -26,8 +26,8 @@ def check(e):
     for key in ("id", "name", "about", "kind"):
         if key not in e:
             acts.fail(where, "needs %r" % key)
-    if e["kind"] not in ("walker", "hover", "turret", "gun"):
-        acts.fail(where, "kind is walker, hover, turret or gun")
+    if e["kind"] not in ("walker", "guard", "hover", "turret", "gun"):
+        acts.fail(where, "kind is walker, guard, hover, turret or gun")
     gun = e["kind"] == "gun"
     bad = set(e) - KEYS - (GUN if gun else MOBILE)
     if bad:
@@ -83,7 +83,7 @@ def write(owned, e):
     return ('        new OwnedSpec("%s", "%s", %sF, %sF, %sD, %sD, %sD, %sD, %sD, %d, %s, "%s", "%s", %sD,\n            %s,\n'
             '            %s,\n            %s, %d, Map.ofEntries(%s), new double[][] {%s})' % (
                 uid, e["kind"], float(size[0]), float(size[1]), float(e.get("health", 1)), float(e.get("armor", 0)),
-                float(e.get("damage", 0)), float(e.get("speed", 0.3 if e["kind"] == "walker" else 0)), float(e.get("range", 16)),
+                float(e.get("damage", 0)), float(e.get("speed", 0.3 if e["kind"] in ("walker", "guard") else 0)), float(e.get("range", 16)),
                 ticks(e.get("every", 0)), str(bool(e.get("all"))).lower(), e.get("beam", ""),
                 g.ref(e.get("repair", "minecraft:iron_ingot")), float(e.get("fly", 2.6)), does, model_java,
                 str(bool(e.get("lobbed"))).lower(), ticks(e.get("reload", 2)), ", ".join(ammo), boxes))

@@ -79,4 +79,10 @@ ARMOR_SETS = [
      "resists": [("#minecraft:is_fall", 0.9), ("#minecraft:is_projectile", 0.4)],
      "does": [("effect", "minecraft:speed", 15, 0), ("effect", "minecraft:jump_boost", 15, 1), ("effect", "minecraft:haste", 15, 0)],
      "info": "A powered frame driven by a combustion heart: faster, stronger of leg, and falls barely hurt."},
+    # Village Siege chat 3
+    {"id": "town_watch", "name": "Town Watch", "points": (2, 6, 5, 2), "durability": 26, "look": ("141C2E", "2C4470", "5C7CB0", "D8BC78"),
+     "tough": 1.0, "knockback": 0.05, "repair": "#createevenmorerecipes:gated/plates/bronze",
+     "craft": {"P": "#createevenmorerecipes:gated/plates/bronze", "C": "fire_mechanism"},
+     "resists": [("#minecraft:is_projectile", 0.4)],
+     "info": "The watch's blue and brass: arrows and javelins do far less."},
 ]

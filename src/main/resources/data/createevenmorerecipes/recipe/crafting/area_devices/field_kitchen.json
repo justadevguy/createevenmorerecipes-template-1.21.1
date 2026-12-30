@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "PMP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "createevenmorerecipes:gated/plates/bronze"
+    },
+    "L": {
+      "item": "minecraft:smoker"
+    },
+    "M": {
+      "item": "createevenmorerecipes:fire_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:field_kitchen"
+  }
+}

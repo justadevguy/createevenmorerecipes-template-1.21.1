@@ -198,4 +198,12 @@ TRIGGERS = [
      "when": ("near", 3), "delay": 1.5, "cooldown": 10, "shell": (2.5, 8), "sound": "wood", "strength": (2, 3),
      "warn": [("sound", "minecraft:block.gravel.break", 2.0, 0.5), ("particles", "minecraft:dust_plume", 40)],
      "do": [("sound", "minecraft:block.gravel.fall", 2.0, 0.6)]},
+
+    # Village Siege chat 3
+    {"id": "caltrop_strip", "name": "Caltrop Strip", "about": "Iron spikes on the ground. Hostile mobs that walk in are slowed and cut; players pass.",
+     "boxes": [((x, 0, z), (x + 2, 1, z + 2), "minecraft:block/iron_block") for x, z in ((2, 2), (11, 4), (6, 9), (12, 12), (2, 12))]
+              + [((x, 1, z), (x + 1, 4, z + 1), "minecraft:block/netherite_block") for x, z in ((2, 2), (12, 5), (7, 9), (12, 13), (3, 12))],
+     "when": ("touch",), "who": "enemy", "reach": 1, "slow": 0.5, "cooldown": 1, "strength": (0.8, 1.0), "breakable": True, "sound": "metal",
+     "do": [("damage", 2, "owner"), ("effect", "minecraft:slowness", 2, 1)],
+     "craft": (["N N", " F ", "N N"], {"N": "minecraft:iron_ingot", "F": "fire_mechanism"}, 12)},
 ]

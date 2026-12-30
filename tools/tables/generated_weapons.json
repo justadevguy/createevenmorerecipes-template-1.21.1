@@ -53,6 +53,22 @@
    "createevenmorerecipes.info.item.copper_shield"
   ]
  },
+ "pavise_shield": {
+  "hash": "527edaef992a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pavise_shield_blocking.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/pavise_shield.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/pavise_shield.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pavise_shield",
+   "item.createevenmorerecipes.pavise_shield.tooltip.summary",
+   "createevenmorerecipes.info.item.pavise_shield"
+  ]
+ },
  "rimebreaker_hammer": {
   "hash": "5f52ad821d5a",
   "files": [

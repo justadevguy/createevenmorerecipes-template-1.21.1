@@ -644,5 +644,64 @@
    "item.createevenmorerecipes.exosuit_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.exosuit_boots"
   ]
+ },
+ "town_watch": {
+  "hash": "af0ef6404d31",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/town_watch_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/town_watch_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/town_watch_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/town_watch_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/town_watch_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:town_watch_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:town_watch_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:town_watch_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:town_watch_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.town_watch_helmet",
+   "item.createevenmorerecipes.town_watch_helmet.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_helmet",
+   "item.createevenmorerecipes.town_watch_chestplate",
+   "item.createevenmorerecipes.town_watch_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_chestplate",
+   "item.createevenmorerecipes.town_watch_leggings",
+   "item.createevenmorerecipes.town_watch_leggings.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_leggings",
+   "item.createevenmorerecipes.town_watch_boots",
+   "item.createevenmorerecipes.town_watch_boots.tooltip.summary",
+   "item.createevenmorerecipes.town_watch_boots.tooltip.condition1",
+   "item.createevenmorerecipes.town_watch_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.town_watch_boots"
+  ]
  }
 }

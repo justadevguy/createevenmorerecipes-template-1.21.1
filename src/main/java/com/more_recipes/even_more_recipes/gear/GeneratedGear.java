@@ -121,5 +121,7 @@ public final class GeneratedGear {
                 .does(GearAction.effect("minecraft:weakness", 8, 0)));
         GearKit.gear("cave_flare", GearSpec.thrown(10).hostile()
                 .does(GearAction.effect("minecraft:glowing", 20, 0)));
+        GearKit.gear("rally_horn", GearSpec.cast().uses(40).cooldown(900)
+                .does(GearAction.effect("minecraft:absorption", 20, 0)));
     }
 }
