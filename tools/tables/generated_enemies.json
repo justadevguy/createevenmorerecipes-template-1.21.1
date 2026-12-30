@@ -895,7 +895,7 @@
   ]
  },
  "chain_warden": {
-  "hash": "f30c90057189",
+  "hash": "0be7f83ce9de",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/chain_warden.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/chain_warden.json",
@@ -915,7 +915,7 @@
   ]
  },
  "dread_sovereign": {
-  "hash": "73c1e0dab9c0",
+  "hash": "d795b80de308",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/dread_sovereign.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/dread_sovereign.json",
@@ -1246,7 +1246,7 @@
   ]
  },
  "ascended_guardian": {
-  "hash": "677600e527da",
+  "hash": "416dacd7fa68",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/ascended_guardian.png",
    "src/main/resources/data/createevenmorerecipes/loot_table/entities/ascended_guardian.json",

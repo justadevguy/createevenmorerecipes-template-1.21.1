@@ -1045,7 +1045,7 @@
   ]
  },
  "dreadtip": {
-  "hash": "0ff0db145b9e",
+  "hash": "38c500d67988",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_9mm.png",
@@ -1175,7 +1175,7 @@
   ]
  },
  "advancements": {
-  "hash": "e6d336559ce9",
+  "hash": "5c422ca21f5f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/first_round.json",
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/every_round.json"

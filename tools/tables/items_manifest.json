@@ -1054,7 +1054,7 @@
   ]
  },
  "warden_shackle": {
-  "hash": "8854fffe023d",
+  "hash": "d579d0ebc5df",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/warden_shackle.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warden_shackle.json"
@@ -1071,7 +1071,7 @@
   ]
  },
  "sovereign_crown": {
-  "hash": "242e28e0827a",
+  "hash": "674bb2f07a95",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/sovereign_crown.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/sovereign_crown.json"
@@ -1088,7 +1088,7 @@
   ]
  },
  "ascended_halo": {
-  "hash": "9dd543725a51",
+  "hash": "657fb027e536",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ascended_halo.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/ascended_halo.json"

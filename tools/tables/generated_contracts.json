@@ -290,7 +290,7 @@
   ]
  },
  "bounty_champions": {
-  "hash": "22ac5019360e",
+  "hash": "f8461e9d8127",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_champions.json"
   ],
@@ -300,7 +300,7 @@
   ]
  },
  "bounty_guardian": {
-  "hash": "6a79f8bf2cf0",
+  "hash": "93f60ba15f93",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_guardian.json"
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "bounty_warden": {
-  "hash": "610543a0dfa8",
+  "hash": "3bed48772071",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_warden.json"
   ],
@@ -320,7 +320,7 @@
   ]
  },
  "bounty_sovereign": {
-  "hash": "11f59c989f82",
+  "hash": "73f0fbf32e17",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_sovereign.json"
   ],
@@ -330,7 +330,7 @@
   ]
  },
  "bounty_ascended": {
-  "hash": "13cb10083288",
+  "hash": "ab470879e002",
   "files": [
    "src/main/resources/data/createevenmorerecipes/freight_contract/bounty_ascended.json"
   ],

@@ -882,7 +882,7 @@
   ]
  },
  "reaver_bayonet": {
-  "hash": "efdb1d14733e",
+  "hash": "5520fc84ea5a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/reaver_bayonet.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/reaver_bayonet_data.json",
@@ -897,7 +897,7 @@
   ]
  },
  "hexer_laser": {
-  "hash": "a4b39b48b46e",
+  "hash": "4aa0e0917dc1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/hexer_laser.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/hexer_laser_data.json",
@@ -912,7 +912,7 @@
   ]
  },
  "gaolers_muzzle": {
-  "hash": "2c1cffd3f0c2",
+  "hash": "931e40a40e60",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/gaolers_muzzle.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/gaolers_muzzle_data.json",
@@ -927,7 +927,7 @@
   ]
  },
  "pages": {
-  "hash": "c2120aa0e5e9",
+  "hash": "ac2742b4ee21",
   "files": [],
   "tags": [],
   "lang": [

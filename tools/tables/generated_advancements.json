@@ -1650,7 +1650,7 @@
   ]
  },
  "dread_champion_loot": {
-  "hash": "248c827d0098",
+  "hash": "5ccf96fd64ce",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/champion_loot.json"
   ],
@@ -1661,7 +1661,7 @@
   ]
  },
  "dread_wards": {
-  "hash": "306a11552e87",
+  "hash": "885274de7b02",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/wards.json"
   ],
@@ -1672,7 +1672,7 @@
   ]
  },
  "dread_crown": {
-  "hash": "fa389f39c5a7",
+  "hash": "9d143a82dd70",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/crown.json"
   ],
@@ -1683,7 +1683,7 @@
   ]
  },
  "dread_hall": {
-  "hash": "7ba037532b36",
+  "hash": "a38a9c7ba9c6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/dread/hall.json"
   ],
