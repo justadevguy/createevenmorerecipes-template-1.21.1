@@ -1,6 +1,6 @@
 {
  "water_monitor": {
-  "hash": "5bc27147da3b",
+  "hash": "ed274cff97d6",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/water_monitor.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_water_monitor.json",
@@ -43,7 +43,7 @@
   ]
  },
  "ruin_flame_vent": {
-  "hash": "62449589dd90",
+  "hash": "607dc69ea168",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_flame_vent_drum.png",
@@ -68,7 +68,7 @@
   ]
  },
  "ruin_dart_slot": {
-  "hash": "541cd1ef7905",
+  "hash": "e81dd478c0be",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_dart_slot_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_dart_slot_drum.png",
@@ -93,7 +93,7 @@
   ]
  },
  "ruin_spike_plate": {
-  "hash": "eb2523a51c1f",
+  "hash": "9c3b3e790757",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_spike_plate_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_spike_plate_drum.png",
@@ -118,7 +118,7 @@
   ]
  },
  "ruin_gas_vent": {
-  "hash": "143a6ac17bf2",
+  "hash": "6bb6db42c513",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_gas_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_gas_vent_drum.png",
@@ -143,7 +143,7 @@
   ]
  },
  "ruin_press": {
-  "hash": "7725738e3af7",
+  "hash": "2f192c2724e8",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_press_drum.png",
@@ -168,7 +168,7 @@
   ]
  },
  "ruin_updraft": {
-  "hash": "cd16f11f14b3",
+  "hash": "de9b9bf1ef39",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_updraft_drum.png",
@@ -193,7 +193,7 @@
   ]
  },
  "ruin_rime_vent": {
-  "hash": "6f065f9e943d",
+  "hash": "6845c9c75c34",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_rime_vent_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_rime_vent_drum.png",
@@ -218,7 +218,7 @@
   ]
  },
  "ruin_icicle_drop": {
-  "hash": "4df30308c26a",
+  "hash": "e7c4035cdaf2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_icicle_drop_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_icicle_drop_drum.png",
@@ -243,7 +243,7 @@
   ]
  },
  "ruin_frost_plate": {
-  "hash": "b900ca2df74d",
+  "hash": "e1a66e9d7c77",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_frost_plate_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/ruin_frost_plate_drum.png",
@@ -268,7 +268,7 @@
   ]
  },
  "omen_censer": {
-  "hash": "12f11a5ad634",
+  "hash": "4ff6fe84bb29",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/omen_censer.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_omen_censer.json",
@@ -311,7 +311,7 @@
   ]
  },
  "warding_lantern": {
-  "hash": "34a64ebec26e",
+  "hash": "3d5f65b0b459",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/warding_lantern.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_warding_lantern.json",
