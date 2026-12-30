@@ -1252,5 +1252,49 @@
    "advancements.createevenmorerecipes.village_siege.sweep.title",
    "advancements.createevenmorerecipes.village_siege.sweep.description"
   ]
+ },
+ "dread_spire_chart": {
+  "hash": "1df36966de53",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/spire_chart.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.spire_chart.title",
+   "advancements.createevenmorerecipes.dread.spire_chart.description"
+  ]
+ },
+ "dread_warden": {
+  "hash": "98b856358b67",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/warden.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.warden.title",
+   "advancements.createevenmorerecipes.dread.warden.description"
+  ]
+ },
+ "dread_sovereign": {
+  "hash": "4de7847a74ce",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/sovereign.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.sovereign.title",
+   "advancements.createevenmorerecipes.dread.sovereign.description"
+  ]
+ },
+ "dread_gauntlet": {
+  "hash": "980c625ad8de",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/gauntlet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.gauntlet.title",
+   "advancements.createevenmorerecipes.dread.gauntlet.description"
+  ]
  }
 }

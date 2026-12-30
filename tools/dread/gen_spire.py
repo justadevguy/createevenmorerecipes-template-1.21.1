@@ -1,0 +1,102 @@
+"""Dread Trials II chat 2: art, models, loot, recipe and text of the Dread Seal, the Dread Gauntlet, the Dread Monitor and the
+Spire Chart. Run after editing: python3 tools/dread/gen_spire.py. Java: src/.../dread/DreadSpire.java. The Spire and its
+shrines are entries of tools/tables/structures_table.py; the Gauntlet's hall is in gen_sanctum.py."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import genlib as g
+
+M = g.MOD
+PURPLE = [(0.0, (24, 6, 40)), (0.4, (84, 26, 128)), (0.75, (156, 72, 216)), (1.0, (232, 190, 255))]
+
+
+def tint(name, source, ramp=PURPLE):
+    g.save_texture("block/dread/" + name, g.recolour(g.minecraft_texture("block/" + source), ramp))
+    return "%s:block/dread/%s" % (M, name)
+
+
+def box(a, b, texture):
+    return {"from": list(a), "to": list(b), "faces": {d: {"texture": "#" + texture} for d in
+                                                     ("down", "up", "north", "south", "west", "east")}}
+
+
+def block(name, textures, elements, loot=False):
+    g.write_json(g.ASSETS / ("models/block/%s.json" % name), {"parent": "minecraft:block/block",
+                 "textures": dict(textures, particle=textures[next(iter(textures))]), "elements": elements})
+    g.write_json(g.ASSETS / ("blockstates/%s.json" % name), {"variants": {"": {"model": "%s:block/%s" % (M, name)}}})
+    g.block_item(name, "%s:block/%s" % (M, name))
+    if loot:
+        g.loot(name)
+    else:  # like the war drum: it cannot be broken off its spot and drops nothing
+        g.write_json(g.DATA / ("loot_table/blocks/%s.json" % name), {"type": "minecraft:block", "pools": []})
+
+
+stone = tint("seal_stone", "polished_blackstone")
+rune = tint("seal_rune", "crying_obsidian")
+metal = tint("seal_metal", "iron_block")
+screen = tint("monitor_screen", "sculk")
+
+block("dread_seal", {"stone": stone, "rune": rune}, [box((1, 0, 1), (15, 3, 15), "stone"), box((3, 3, 3), (13, 5, 13), "rune"),
+                                                     box((6, 5, 6), (10, 9, 10), "rune")])
+block("dread_gauntlet", {"stone": stone, "metal": metal, "rune": rune}, [
+    box((2, 0, 2), (14, 4, 14), "stone"), box((7, 4, 7), (9, 14, 9), "metal"), box((5, 12, 6), (11, 16, 10), "rune")])
+block("dread_monitor", {"metal": metal, "screen": screen, "stone": stone}, [
+    box((3, 0, 3), (13, 2, 13), "stone"), box((7, 2, 7), (9, 6, 9), "metal"), box((1, 6, 6), (15, 15, 10), "metal"),
+    box((2, 7, 5), (14, 14, 6), "screen"), box((2, 7, 10), (14, 14, 11), "screen")], loot=True)
+g.tag("minecraft:block/mineable/pickaxe", ["dread_monitor"])
+
+g.save_texture("item/spire_chart", g.recolour(g.minecraft_texture("item/filled_map"), PURPLE))
+g.flat_item("spire_chart", "%s:item/spire_chart" % M)
+g.write_json(g.DATA / "tags/worldgen/structure/dread_spire.json", {"values": [M + ":dread_spire"]})
+
+g.shaped("crafting/dread_monitor", [" S ", "IGI", " L "],
+         {"S": "dreadite_shard", "I": "minecraft:iron_ingot", "G": "minecraft:glass_pane", "L": "dread_lantern"}, "dread_monitor")
+
+
+def item(name, weight, count=(1, 1), functions=()):
+    entry = {"type": "minecraft:item", "name": name if ":" in name else M + ":" + name, "weight": weight}
+    fns = list(functions)
+    if count != (1, 1):
+        fns.append({"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": count[0], "max": count[1]}})
+    if fns:
+        entry["functions"] = fns
+    return entry
+
+
+# paid once per player at rounds 5, 10, 15 and 20
+g.write_json(g.DATA / "loot_table/dread/gauntlet_milestone.json", {"type": "minecraft:chest", "pools": [
+    {"rolls": 3, "entries": [item("minecraft:diamond", 4, (1, 3)), item("minecraft:golden_apple", 3, (1, 2)),
+                             item("minecraft:experience_bottle", 4, (6, 12)), item("dreadite_shard", 2, (1, 2)),
+                             item("dread_ward", 2, (1, 2))]},
+    {"rolls": 1, "entries": [item("sigil_" + n, 1) for n in
+                             ("embers", "frost", "leech", "storm", "bulwark", "vigor", "swiftness", "delving")]}]})
+
+K = "%s." % M
+text = {
+    "block.%s.dread_seal" % M: "Dread Seal",
+    "block.%s.dread_gauntlet" % M: "Dread Gauntlet",
+    "block.%s.dread_monitor" % M: "Dread Monitor",
+    "item.%s.spire_chart" % M: "Spire Chart",
+    K + "dread.spire_chart.none": "The chart finds no Spire near here",
+    K + "dread.spire_chart.map": "Spire Map",
+    K + "dread.gauntlet.round": "Dread Gauntlet: round %s",
+    K + "dread.gauntlet.milestone": "Round %s cleared: the Gauntlet pays you",
+    K + "dread.gauntlet.over": "The Gauntlet ends: %s rounds cleared",
+    K + "dread.monitor.none": "No Gauntlet near",
+    K + "dread.monitor.round": "Round %s, %s foes left",
+    K + "dread.monitor.resting": "Gauntlet resting (last: %s rounds)",
+    K + "dread.monitor.best": "%s's best: %s rounds",
+    K + "display_source.dread_monitor": "Dread Monitor",
+    K + "display_source.dread_monitor.mode": "Shows",
+    K + "display_source.dread_monitor.mode.status": "Gauntlet and pacts",
+}
+text.update(g.info("dread_gauntlet", "An endless arena in the new wing of the Dread Sanctum. Use it to start: rounds grow "
+                   "harder, more so under a Dread Omen. Every fifth round up to the twentieth pays you once. Its foes drop nothing."))
+text.update(g.info("dread_monitor", "Use it near a Dread Gauntlet to read the round, your best score and your pacts, or read "
+                   "it with a Display Link."))
+text.update(g.info("dread_seal", "A boss of the Dread Spire waits under it: use it to call them. The Sovereign's takes a "
+                   "Dread Key, handed back if you leave."))
+text.update(g.info("spire_chart", "Found in Dread Shrines. Use it for a map to the nearest Dread Spire, a tower of six floors "
+                   "with the Chain Warden halfway and the Dread Sovereign at the top."))
+g.lang(text)

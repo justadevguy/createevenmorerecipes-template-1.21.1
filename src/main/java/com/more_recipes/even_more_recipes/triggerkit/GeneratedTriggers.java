@@ -74,6 +74,10 @@ final class GeneratedTriggers {
         new TriggerSpec("depth_charge", TriggerSpec.When.NEAR, "", 3.0, 4.0, 30, 20, true, 0, 0, false, 0,
             List.of(Act.a("sound", "minecraft:block.note_block.pling", 2.0D, 2.0D)), List.of(Act.a("explode", 2.0D), Act.a("blocks", "createevenmorerecipes:depth_charge", "minecraft:water", 0)), List.of(), List.of(),
             null, 0.0D, 0.0D, false, SoundType.METAL, 0.5F, 0.5F, false, new double[][] {{4, 4, 4, 12, 12, 12}, {7, 12, 7, 9, 15, 9}, {7, 0, 7, 9, 4, 9}},
+            "player", "solid", 0.0D, false, 0),
+        new TriggerSpec("dread_rune", TriggerSpec.When.USE, "", 0.0, 16.0, 0, 20, false, 0, 16, true, 7,
+            List.of(), List.of(Act.a("sound", "minecraft:block.enchantment_table.use", 1.0D, 0.7D)), List.of(Act.a("say", "createevenmorerecipes.trigger.dread_rune.say0"), Act.a("sound", "minecraft:block.iron_door.open", 2.0D, 0.6D), Act.a("blocks", "createevenmorerecipes:dread_grate", "minecraft:air", 16)), List.of(Act.a("say", "createevenmorerecipes.trigger.dread_rune.say1"), Act.a("sound", "minecraft:entity.evoker.prepare_attack"), Act.a("summon", "createevenmorerecipes:dread_stalker", 2)),
+            null, 0.0D, 0.0D, false, SoundType.STONE, 50.0F, 1200.0F, false, new double[][] {{3, 0, 3, 13, 4, 13}, {5, 4, 5, 11, 12, 11}},
             "player", "solid", 0.0D, false, 0));
 
     private GeneratedTriggers() {

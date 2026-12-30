@@ -216,4 +216,9 @@ ADVANCEMENTS = [
      {"frame": "challenge", "xp": 100}),
     ("village_siege/sweep", "minecraft:bell", "village_siege/root", "Broken Warband", "Kill every kind of the warband",
      {"kill": ["createevenmorerecipes:warband_skirmisher", "createevenmorerecipes:warband_shield_bearer", "createevenmorerecipes:warband_brute", "createevenmorerecipes:war_drummer", "createevenmorerecipes:warband_houndmaster", "createevenmorerecipes:warband_hound"], "frame": "goal"}),
+    # Dread Trials II chat 2
+    ('dread/spire_chart', 'spire_chart', 'dread/dread_shrine', 'Higher Ground', 'Get a Spire Chart from a shrine'),
+    ('dread/warden', 'minecraft:chain', 'dread/dread_spire', 'Unchained', 'Beat the Chain Warden', {'kill': 'createevenmorerecipes:chain_warden'}),
+    ('dread/sovereign', 'champion_sigil', 'dread/warden', 'Long Live Nobody', 'Beat the Dread Sovereign', {'kill': 'createevenmorerecipes:dread_sovereign', 'frame': 'challenge', 'xp': 300}),
+    ('dread/gauntlet', 'dread_gauntlet', 'dread/chart', 'Endless', 'Set foot in a Dread Sanctum, where the Gauntlet waits', {'enter': 'createevenmorerecipes:dread_sanctum'}),
 ]

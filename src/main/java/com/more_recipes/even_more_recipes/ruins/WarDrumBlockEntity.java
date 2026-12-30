@@ -158,7 +158,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         setChanged();
     }
 
-    private List<ServerPlayer> nearby(ServerLevel server) {
+    protected List<ServerPlayer> nearby(ServerLevel server) {
         Vec3 centre = SableCompat.toGlobal(server, worldPosition, Vec3.atCenterOf(worldPosition));
         return server.getPlayers(p -> p.isAlive() && !p.isSpectator() && SableCompat.distanceSqr(server, p.position(), centre) <= reach() * reach());
     }
@@ -193,6 +193,7 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
         size = alive.size();
         bar.setName(Component.translatable("createevenmorerecipes.war_drum.wave", number, waves.size()));
         bar.setProgress(1);
+        began(server, number);
         setChanged();
     }
 
@@ -236,6 +237,10 @@ public class WarDrumBlockEntity extends SmartBlockEntity {
 
     protected boolean ready(ServerLevel server) {
         return server.areEntitiesLoaded(ChunkPos.asLong(worldPosition));
+    }
+
+    /** A wave has just been called (its mobs are out). */
+    protected void began(ServerLevel server, int number) {
     }
 
     protected void joined(ServerLevel server, Mob mob) {}

@@ -25,11 +25,15 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 /** Used once: turns into an explorer map that marks the nearest Dread Sanctum. Kept when there is none to find. */
 public class DreadChartItem extends Item {
 
-    private static final TagKey<Structure> SANCTUMS = TagKey.create(Registries.STRUCTURE,
-        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "dread_sanctum"));
 
-    public DreadChartItem(Properties properties) {
+    private final TagKey<Structure> goal;
+    private final String text;
+
+    /** A map to the nearest structure of the tag of this name; the messages are under "createevenmorerecipes.dread.<text>". */
+    public DreadChartItem(Properties properties, String structure, String text) {
         super(properties);
+        this.goal = TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, structure));
+        this.text = "createevenmorerecipes.dread." + text;
     }
 
     @Override
@@ -37,15 +41,15 @@ public class DreadChartItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel server))
             return InteractionResultHolder.success(stack);
-        BlockPos found = server.findNearestMapStructure(SANCTUMS, player.blockPosition(), 100, false);
+        BlockPos found = server.findNearestMapStructure(goal, player.blockPosition(), 100, false);
         if (found == null) {
-            player.displayClientMessage(Component.translatable("createevenmorerecipes.dread.chart.none"), true);
+            player.displayClientMessage(Component.translatable(text + ".none"), true);
             return InteractionResultHolder.fail(stack);
         }
         ItemStack map = MapItem.create(server, found.getX(), found.getZ(), (byte) 2, true, true);
         MapItem.renderBiomePreviewMap(server, map);
         MapItemSavedData.addTargetDecoration(map, found, "+", MapDecorationTypes.RED_X);
-        map.set(DataComponents.ITEM_NAME, Component.translatable("createevenmorerecipes.dread.chart.map"));
+        map.set(DataComponents.ITEM_NAME, Component.translatable(text + ".map"));
         level.playSound(null, player.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 1.0F, 1.0F);
         return InteractionResultHolder.consume(ItemUtils.createFilledResult(stack, player, map));
     }

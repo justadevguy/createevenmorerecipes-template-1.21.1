@@ -156,4 +156,14 @@ TRIGGERS = [
      "when": ("near", 3), "reach": 4, "delay": 1.5, "strength": (0.5, 0.5), "sound": "metal", "once": True,
      "warn": [("sound", "minecraft:block.note_block.pling", 2.0, 2.0)],
      "do": [("explode", 2.0), ("blocks", "createevenmorerecipes:depth_charge", "minecraft:water", 0)]},
+    # Dread Trials II chat 2: the Spire's puzzle floor
+    {"id": "dread_rune", "name": "Dread Rune", "about": "Wake the four runes in order: the lanterns beside each count it. A wrong one wakes what sleeps.",
+     "boxes": [((3, 0, 3), (13, 4, 13), "minecraft:block/polished_blackstone"), ((5, 4, 5), (11, 12, 11), "minecraft:block/amethyst_block")],
+     "on_boxes": [((3, 0, 3), (13, 4, 13), "minecraft:block/polished_blackstone"), ((5, 4, 5), (11, 12, 11), "minecraft:block/crying_obsidian")],
+     "when": ("use",), "group": 16, "sequence": True, "reach": 16, "light": 7,
+     "wrong": [("say", "The runes reject you"), ("sound", "minecraft:entity.evoker.prepare_attack"),
+               ("summon", "createevenmorerecipes:dread_stalker", 2)],
+     "do": [("sound", "minecraft:block.enchantment_table.use", 1.0, 0.7)],
+     "done": [("say", "The stair is open"), ("sound", "minecraft:block.iron_door.open", 2.0, 0.6),
+              ("blocks", "createevenmorerecipes:dread_grate", "minecraft:air", 16)]},
 ]
