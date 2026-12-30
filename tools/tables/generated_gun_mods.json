@@ -927,7 +927,7 @@
   ]
  },
  "warlord_compensator": {
-  "hash": "66b751cfdd12",
+  "hash": "15cb61eadb5b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/attachments/warlord_compensator.json",
    "src/main/resources/data/createevenmorerecipes/data/attachments/warlord_compensator_data.json",

@@ -353,7 +353,7 @@
   ]
  },
  "village_deed": {
-  "hash": "47e7ed4b70f0",
+  "hash": "0112579dd9d9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/village_deed.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/village_deed.json",
