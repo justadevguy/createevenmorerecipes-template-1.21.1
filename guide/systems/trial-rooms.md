@@ -169,7 +169,7 @@ our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (
   `snapping_clam`, `depth_charge` (triggers table). Sluice Seals are a trigger block for its toughness.
 - Boot tests `theDrownedVaultsGenerateBehindTheirGate` (first run: 45 chambers, 11 with the gate, 5 with all three branches) and
   `theTideDrainsAndFillsABasin`. Water Breathing skips no lever, seal or grate.
-- Loot here is plain supplies; chat 3 writes the drowned tables.
+- Chat 3 added the gear to the drowned tables.
 
 ## Drowned Vaults (chat 2): inhabitants and the Harbourmaster
 
@@ -189,6 +189,21 @@ our pools `drowned_vaults/galleries` (south), `/tide` (east) and `/strongroom` (
 - Key: four `tide_key_shard` (drowned chests and vaults, the gauntlet) craft a `tide_key`. `harbourmaster_core` drops from the
   boss; chat 4 makes the second key from it. Advancements `trial_rooms/tide_*`, `drowned_folk`, `sluice_champion`,
   `harbourmaster`.
+
+## Drowned Vaults (chat 3): gear and rewards
+
+| What | Where it is | Notes |
+|---|---|---|
+| `brine_pearl` | treasure table (shipwreck, underwater ruin) and drowned chests, barrels, vaults | material of the gear; loot only |
+| `anchor_flail` | `weapons_table.py` (piece `flail`, new in `gen_weapons.py`) | drags the target toward the wielder and slows |
+| Tidewrought armour | `armor_sets_table.py` | full set: Conduit Power, and `ruins/DiveGear` lifts the underwater mining penalty |
+| `ballast_boots`, `air_flask`, `depth_bomb`, `breath_tonic` | `gear_table.py` | `air` is a new gear "does" (fills the air bar) |
+| `kelp_wrap`, `diver_pasty`, `sea_salt_taffy` | `foods_table.py` | eat hooks: water breathing, dolphin's grace |
+| `brine_bricks` and `riveted_prismarine` sets, `porthole_lamp`, `sluice_grate` | `decor/gen_decor.py` | the `drowned` theme of `rooms.py` uses them |
+| `trial_drowned_barrel` | `structures_table.py` | the barrels of the wing |
+
+- Ballast Boots (tag `ballast_boots`): in water the wearer sinks, walks at speed, cannot be pushed by jets (knockback
+  resistance) or flowing water (`PlayerBallastMixin`). Jumping still climbs slowly; bubble columns still lift.
 
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the

@@ -1,90 +1,114 @@
 {
  "rally_horn": {
-  "hash": "db18f2380df9",
+  "hash": "99c117d225f1",
   "files": [],
   "tags": [],
   "lang": []
  },
  "rift_step_relic": {
-  "hash": "ba9437a4dc16",
+  "hash": "b6e3d92e3f93",
   "files": [],
   "tags": [],
   "lang": []
  },
  "dread_blade": {
-  "hash": "31a00abd24a2",
+  "hash": "c7f86ea3db12",
   "files": [],
   "tags": [],
   "lang": []
  },
  "pavise": {
-  "hash": "0537e1b2bb1b",
+  "hash": "fc81151e023b",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "anchor": {
+  "hash": "61bd6bed4601",
   "files": [],
   "tags": [],
   "lang": []
  },
  "arc": {
-  "hash": "77964aafc9d2",
+  "hash": "b5d6489fcc01",
   "files": [],
   "tags": [],
   "lang": []
  },
  "pneumatic": {
-  "hash": "c0e9cf263402",
+  "hash": "f8176490a257",
   "files": [],
   "tags": [],
   "lang": []
  },
  "warchief": {
-  "hash": "c13316a0e23e",
+  "hash": "b2d483745a84",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_embers": {
-  "hash": "1928ef77f187",
+  "hash": "6e21c1071914",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_frost": {
-  "hash": "f13906ad4b3e",
+  "hash": "5c205438bf60",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_leech": {
-  "hash": "a465e710035c",
+  "hash": "eb9c50c48beb",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_storm": {
-  "hash": "ef74ab4a7ddb",
+  "hash": "b2310792f5ca",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_bulwark": {
-  "hash": "fbc56e9e113a",
+  "hash": "7f5801970d3a",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_vigor": {
-  "hash": "b5ef2df26634",
+  "hash": "747f7223f29d",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_swiftness": {
-  "hash": "51e09e1ecfd4",
+  "hash": "cbe3ce9b90e5",
   "files": [],
   "tags": [],
   "lang": []
  },
  "sigil_delving": {
-  "hash": "d1d99a3dd2cf",
+  "hash": "31ae64c6c896",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "kelp_wrap": {
+  "hash": "323447c71944",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "diver_pasty": {
+  "hash": "22f9de559163",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "sea_salt_taffy": {
+  "hash": "196fc0cd312c",
   "files": [],
   "tags": [],
   "lang": []

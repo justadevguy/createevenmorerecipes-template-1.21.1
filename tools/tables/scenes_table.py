@@ -290,4 +290,12 @@ SCENES = [
      "build": {(1, 1, 2): "placed_breaching_charge", (3, 1, 2): "tunnel_barricade", (3, 1, 3): "shoring_beam"},
      "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "A placed charge goes off when a hostile mob comes close. Players are safe.", "red"),
                ("show", (3, 1, 2)), ("show", (3, 1, 3)), ("text", (3, 1, 2), "A Tunnel Sentry stands on a floor, or hangs when used on a ceiling.", "green")]},
+    # Dread Trials II chat 4
+    {"id": "dread_gauntlet_use", "title": "The Dread Gauntlet", "for": ["dread_gauntlet"], "build": {(2, 1, 2): "dread_gauntlet"},
+     "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "Use it to start endless rounds of six Dread waves.", "input"),
+               ("text", (2, 1, 2), "Modifiers grow as the rounds go on. A champion leads every fifth round.", "red"),
+               ("text", (2, 1, 2), "Rounds 5, 10, 15 and 20 pay a reward, once for each player.", "green")]},
+    {"id": "dread_monitor_use", "title": "Keeping score", "for": ["dread_monitor"], "build": {(2, 1, 2): "dread_monitor"},
+     "steps": [("show", (2, 1, 2)), ("text", (2, 1, 2), "Use it to read the round, your best score and your pacts.", "input"),
+               ("text", (2, 1, 2), "A Display Link can show the same. It looks for a Gauntlet within 16 blocks.", "blue")]},
 ]

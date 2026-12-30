@@ -218,6 +218,14 @@ BLOCKS = [
     ("dread_lantern", "lamp", "createevenmorerecipes:dreadstone", "minecraft:block/shroomlight@#c890ff|minecraft:block/tuff_bricks@#6a4a8c", "Dread Lantern",
      {"light": 14}),
     ("dread_grate", "bars", "createevenmorerecipes:dreadstone", "minecraft:block/iron_bars@#8a62b8", "Dread Grate"),
+    # Dread Trials II chat 4: the Sovereign's gilded stonework
+    ("sovereign_bricks", "set", "createevenmorerecipes:dreadstone", "minecraft:block/deepslate_tiles@#4a2866+bands:#dcb45a", "Sovereign Bricks"),
+    ("gilded_dreadstone", "cube", "createevenmorerecipes:dreadstone", "minecraft:block/polished_tuff@#4a2866+frame:#dcb45a", "Gilded Dreadstone"),
+    ("sovereign_pillar", "pillar", "createevenmorerecipes:dreadstone",
+     "minecraft:block/quartz_pillar@#4a2866+bands:#dcb45a|minecraft:block/quartz_pillar_top@#4a2866+frame:#dcb45a", "Sovereign Pillar"),
+    ("sovereign_lamp", "lamp", "createevenmorerecipes:dreadstone", "minecraft:block/shroomlight@#f0a0ff|minecraft:block/gold_block@#dcb45a", "Sovereign Lamp",
+     {"light": 15}),
+    ("sovereign_railing", "railing", "createevenmorerecipes:dreadstone", "minecraft:block/gold_block@#dcb45a|minecraft:block/polished_tuff@#4a2866", "Sovereign Railing"),
     # War Ruins chat 3: ruin decor, and one trophy per ruin (found, never crafted)
     ("scorched_brick", "set", "minecraft:stone_bricks", "minecraft:block/bricks@#3e342e", "Scorched Brick"),
     ("rusted_plating", "set", "minecraft:smooth_stone", "minecraft:block/iron_block@#8c4e2c+rivets:#5a3020", "Rusted Plating"),
@@ -271,6 +279,12 @@ BLOCKS = [
     ("carved_hoarstone", "cube", "minecraft:tuff", "minecraft:block/chiseled_tuff@#a9c6d8", "Carved Hoarstone"),
     ("icicle_lamp", "lamp", "minecraft:packed_ice", "minecraft:block/sea_lantern@#bfe8ff|minecraft:block/blue_ice", "Icicle Lamp", {"light": 14}),
     ("frosted_grate", "bars", "minecraft:iron_block", "minecraft:block/iron_bars@#bcd8ee", "Frosted Grate"),
+    # Drowned Vaults chat 3
+    ("brine_bricks", "set", "minecraft:prismarine_bricks", "minecraft:block/prismarine_bricks@#5a9c94", "Brine Brick"),
+    ("riveted_prismarine", "set", "minecraft:dark_prismarine", "minecraft:block/dark_prismarine+rivets:#8ad8c8", "Riveted Prismarine"),
+    ("porthole_lamp", "lamp", "minecraft:copper_block", "minecraft:block/sea_lantern@#a8ecec|minecraft:block/copper_block+rivets:#e0b080",
+     "Porthole Lamp", {"light": 15}),
+    ("sluice_grate", "bars", "minecraft:copper_block", "minecraft:block/iron_bars@#8ab8a8", "Sluice Grate"),
     ("ominous_masonry", "set", None, "minecraft:block/deepslate_bricks@#4a6a66", "Ominous Masonry",
      {"craft": (["DDD", "DGD", "DDD"], {"D": "minecraft:deepslate_bricks", "G": "createevenmorerecipes:gloom_pulp"}, 8)}),
     ("ominous_tile", "set", "createevenmorerecipes:ominous_masonry", "minecraft:block/deepslate_tiles@#55486e", "Ominous Tile"),

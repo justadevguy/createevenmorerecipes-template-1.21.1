@@ -2591,6 +2591,7 @@ STRUCTURES.append(dict(_CAMP, id="warband_stronghold", name="Warlord's Stronghol
 _DROWNED_POOL = "createevenmorerecipes:drowned_vaults/"
 _DRY = "light[level=0]"  # a cell a Tide Flood Lever fills
 _TIDE = "createevenmorerecipes:tide_key_shard"
+_PEARL, _DEPTH, _BREATH, _FLASK = ("createevenmorerecipes:" + n for n in ("brine_pearl", "depth_bomb", "breath_tonic", "air_flask"))
 _VENT = "createevenmorerecipes:capped_vent"
 _SLUICE = "createevenmorerecipes:sluice_seal[on=false,order=1,waterlogged=false]"
 
@@ -2622,14 +2623,19 @@ ARENAS.update({
 })
 CHESTS.update({
     "trial_drowned": (4, [("cooked_cod", 2, 5, 6), ("arrow", 6, 14, 4), ("emerald", 2, 5, 4), ("prismarine_shard", 2, 6, 3),
-                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_TIDE, 1, 2, 3)]),
+                          ("nautilus_shell", 1, 1, 1), ("experience_bottle", 1, 3, 2), (_TONIC, 1, 2, 2), (_TIDE, 1, 2, 3),
+                          (_PEARL, 1, 2, 3), (_DEPTH, 1, 3, 2), (_BREATH, 1, 2, 2), (_FLASK, 1, 1, 1),
+                          ("createevenmorerecipes:kelp_wrap", 2, 4, 3)]),
+    # barrels hold the stores: food, glass and the odd pearl
+    "trial_drowned_barrel": (4, [("cooked_salmon", 2, 5, 5), ("createevenmorerecipes:diver_pasty", 1, 3, 4), ("createevenmorerecipes:sea_salt_taffy", 2, 4, 3),
+                                 ("dried_kelp", 3, 8, 4), ("glass_bottle", 1, 4, 2), (_DEPTH, 1, 2, 2), (_PEARL, 1, 1, 1)]),
 })
 VAULTS.update({
     "trial_drowned": (3, [("emerald", 4, 12, 6), ("experience_bottle", 3, 6, 4), ("golden_apple", 1, 2, 3), ("book+enchant", 1, 1, 4),
-                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3), (_TIDE, 1, 2, 4)]),
+                          ("nautilus_shell", 1, 2, 2), ("prismarine_crystals", 3, 8, 3), (_TIDE, 1, 2, 4), (_PEARL, 1, 3, 5), (_BREATH, 1, 3, 3)]),
     "trial_drowned_ominous": (4, [("emerald", 8, 18, 5), ("experience_bottle", 6, 12, 4), ("diamond", 1, 3, 3),
                                   ("enchanted_golden_apple", 1, 1, 1), ("book+enchant", 1, 2, 5), ("heart_of_the_sea", 1, 1, 1),
-                                  ("trident", 1, 1, 1)]),
+                                  ("trident", 1, 1, 1), (_PEARL, 3, 5, 6), (_FLASK, 1, 1, 2)]),
 })
 
 
@@ -2748,7 +2754,7 @@ def drowned_alcove(b):
     r = b.room(0, 0, 7, 5, theme="drowned")
     b.entrance(r)
     b.fill((1, r.y + 1, 2), (2, r.y + 1, 2), "water")
-    b.barrel(5, r.feet, 3, "trial_drowned")
+    b.barrel(5, r.feet, 3, "trial_drowned_barrel")
     b.put(3, r.y + r.h - 1, 2, "sea_lantern")
 
 
@@ -2785,6 +2791,7 @@ def grate_bridge(b):
     b.trigger(5, y + 2, 13, "depth_charge", wet=True)
     r.lights()
     b.chest(8, r.feet, 19, "north", "trial_drowned")
+    b.barrel(7, r.feet, 19, "trial_drowned_barrel")
     b.spawner(5, r.feet, 18, "trial_sluice_gate")
 
 
@@ -2808,6 +2815,7 @@ def flooding_gauntlet(b):
     r.lights()
     b.drum(10, y + 2, 10, "drowned_gauntlet")
     b.chest(17, r.feet, 18, "north", "trial_drowned")
+    b.barrel(16, r.feet, 18, "trial_drowned_barrel")
 
 
 def valve_puzzle(b):

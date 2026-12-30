@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:dread_ward_greater"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.wards.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.wards.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/ward",
+  "criteria": {
+    "dread_ward_greater": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dread_ward_greater"
+            ]
+          }
+        ]
+      }
+    },
+    "dread_ward_wide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dread_ward_wide"
+            ]
+          }
+        ]
+      }
+    },
+    "dread_ward_binding": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:dread_ward_binding"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dread_ward_greater"
+    ],
+    [
+      "dread_ward_wide"
+    ],
+    [
+      "dread_ward_binding"
+    ]
+  ]
+}

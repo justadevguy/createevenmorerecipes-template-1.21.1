@@ -14,6 +14,7 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:rift_step_relic|use", List.of(Act.a("blink", 10), Act.a("sound", "minecraft:entity.enderman.teleport", 1.0D, 1.2D)));
         map.put("createevenmorerecipes:dread_blade|use", List.of(Act.a("aim", 20.0D, List.of(Act.a("damage", 10.0D, "owner"), Act.a("effect", "minecraft:wither", 3, 0), Act.a("particles", "minecraft:witch", 24))), Act.a("sound", "minecraft:item.trident.throw", 1.0D, 1.5D)));
         map.put("createevenmorerecipes:pavise_shield|held", List.of(Act.a("self_effect", "minecraft:resistance", 2, 0), Act.a("self_effect", "minecraft:slowness", 2, 0)));
+        map.put("createevenmorerecipes:anchor_flail|hit", List.of(Act.a("knock", "toward", 1.0D), Act.a("sound", "minecraft:block.chain.hit", 1.0D, 0.7D)));
         map.put("createevenmorerecipes:arc_sword|hit", List.of(Act.a("chance", 0.35D, List.of(Act.a("arc", 6.0D, 5.0D, 3), Act.a("sound", "minecraft:block.respawn_anchor.deplete", 0.6D, 1.8D)))));
         map.put("createevenmorerecipes:arc_dagger|hit", List.of(Act.a("chance", 0.35D, List.of(Act.a("arc", 6.0D, 5.0D, 3), Act.a("sound", "minecraft:block.respawn_anchor.deplete", 0.6D, 1.8D)))));
         map.put("createevenmorerecipes:arc_hammer|hit", List.of(Act.a("chance", 0.35D, List.of(Act.a("arc", 6.0D, 5.0D, 3), Act.a("sound", "minecraft:block.respawn_anchor.deplete", 0.6D, 1.8D)))));
@@ -27,6 +28,9 @@ final class GeneratedItemHooks {
         map.put("sigil:vigor|worn", List.of(Act.a("self_effect", "minecraft:regeneration", 3, 0)));
         map.put("sigil:swiftness|worn", List.of(Act.a("self_effect", "minecraft:speed", 3, 0)));
         map.put("sigil:delving|held", List.of(Act.a("self_effect", "minecraft:haste", 3, 1)));
+        map.put("createevenmorerecipes:kelp_wrap|eat", List.of(Act.a("effect", "minecraft:water_breathing", 20, 0)));
+        map.put("createevenmorerecipes:diver_pasty|eat", List.of(Act.a("effect", "minecraft:water_breathing", 40, 0)));
+        map.put("createevenmorerecipes:sea_salt_taffy|eat", List.of(Act.a("effect", "minecraft:dolphins_grace", 15, 0)));
     }
 
     private GeneratedItemHooks() {

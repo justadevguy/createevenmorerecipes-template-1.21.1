@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:tidewrought_chestplate"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.tidewrought.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.trial_rooms.tidewrought.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:trial_rooms/pearl",
+  "criteria": {
+    "tidewrought_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tidewrought_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "tidewrought_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tidewrought_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "tidewrought_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tidewrought_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "tidewrought_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:tidewrought_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tidewrought_helmet"
+    ],
+    [
+      "tidewrought_chestplate"
+    ],
+    [
+      "tidewrought_leggings"
+    ],
+    [
+      "tidewrought_boots"
+    ]
+  ]
+}

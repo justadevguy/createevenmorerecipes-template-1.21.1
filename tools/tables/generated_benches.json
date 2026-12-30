@@ -1,6 +1,6 @@
 {
  "war_salvage_bench": {
-  "hash": "248836e841ff",
+  "hash": "b152cbb88490",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/war_salvage_bench/block.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/war_salvage_bench.json",

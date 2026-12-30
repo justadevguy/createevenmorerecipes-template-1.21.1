@@ -1,7 +1,10 @@
 {
   "values": [
+    "createevenmorerecipes:ascended_halo",
     "createevenmorerecipes:champion_sigil",
     "createevenmorerecipes:guardian_skull",
-    "createevenmorerecipes:sanctum_idol"
+    "createevenmorerecipes:sanctum_idol",
+    "createevenmorerecipes:sovereign_crown",
+    "createevenmorerecipes:warden_shackle"
   ]
 }

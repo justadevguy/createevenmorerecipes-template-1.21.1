@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/riveted_prismarine_slab",
+    "side": "createevenmorerecipes:block/decor/riveted_prismarine_slab",
+    "top": "createevenmorerecipes:block/decor/riveted_prismarine_slab"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.gaolers_muzzle.name",
+  "display": "createevenmorerecipes:gaolers_muzzle_display",
+  "data": "createevenmorerecipes:gaolers_muzzle_data",
+  "tooltip": "createevenmorerecipes.attachment.gaolers_muzzle.desc",
+  "type": "muzzle",
+  "sort": 258
+}

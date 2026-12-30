@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createevenmorerecipes:sovereign_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:sovereign_bricks_wall"
+  }
+}

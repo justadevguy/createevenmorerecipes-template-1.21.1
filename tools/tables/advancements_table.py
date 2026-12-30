@@ -122,6 +122,13 @@ ADVANCEMENTS = [
     ("trial_rooms/sluice_champion", "sluice_champion_trophy", "trial_rooms/tide_shard", "Above the Waterline", "Win the Flooding Gauntlet", {"frame": "goal"}),
     ("trial_rooms/harbourmaster", "harbourmaster_core", "trial_rooms/tide_key", "Dock Closed", "Defeat the Drowned Harbourmaster",
      {"kill": "createevenmorerecipes:drowned_harbourmaster", "frame": "challenge", "xp": 100}),
+    # Drowned Vaults chat 3
+    ("trial_rooms/pearl", "brine_pearl", "trial_rooms/tide_shard", "Brine Pearl", "Find a Brine Pearl"),
+    ("trial_rooms/anchor", "anchor_flail", "trial_rooms/pearl", "Anchors Aweigh", "Forge an Anchor Flail", {"frame": "goal"}),
+    ("trial_rooms/tidewrought", "tidewrought_chestplate", "trial_rooms/pearl", "Scales of the Deep", "Wear the whole Tidewrought set",
+     {"get": ["createevenmorerecipes:tidewrought_%s" % p for p in ("helmet", "chestplate", "leggings", "boots")], "every": True, "frame": "goal"}),
+    ("trial_rooms/ballast", "ballast_boots", "trial_rooms/pearl", "Walking the Floor", "Make Ballast Boots"),
+    ("trial_rooms/breath", "air_flask", "trial_rooms/pearl", "Deep Breath", "Make an Air Flask"),
     # Trial Chambers expansion chat 3
     ("trial_rooms/archivist", "archivist_trophy", "trial_rooms/root", "Overdue", "Recover the Archivist Trophy from an Archive"),
     ("trial_rooms/broodkeeper", "broodkeeper_trophy", "trial_rooms/root", "Mind the Pens", "Recover the Broodkeeper Trophy from a Menagerie"),
@@ -281,6 +288,15 @@ ADVANCEMENTS = [
      {"get": ["createevenmorerecipes:dread_sentry", "createevenmorerecipes:soul_wisp"]}),
     ("dread/wings", "dreadite_wings", "dread/rift_heart", "Purple Skies", "Make Dreadite Wings",
      {"get": ["createevenmorerecipes:dreadite_wings"]}),
+    # Dread Trials II chat 4
+    ("dread/champion_loot", "tacz:attachment@createevenmorerecipes:reaver_bayonet", "dread/key", "Spoils", "Take an attachment from a Dread champion",
+     {"get": ["tacz:attachment@createevenmorerecipes:%s" % a for a in ("reaver_bayonet", "hexer_laser", "gaolers_muzzle")]}),
+    ("dread/wards", "dread_ward_greater", "dread/ward", "Warden's Kit", "Own all three stronger wards",
+     {"get": ["createevenmorerecipes:dread_ward_%s" % k for k in ("greater", "wide", "binding")], "every": True, "frame": "goal"}),
+    ("dread/crown", "sovereign_crown", "dread/sovereign", "Heavy Is the Head", "Take the Sovereign's crown", {"frame": "goal"}),
+    ("dread/hall", "ascended_halo", "dread/crown", "Hall of Trophies", "Own all six Dread trophies",
+     {"get": ["createevenmorerecipes:%s" % t for t in ("guardian_skull", "champion_sigil", "sanctum_idol", "warden_shackle",
+                                                      "sovereign_crown", "ascended_halo")], "every": True, "frame": "challenge", "xp": 300}),
     # Village Siege chat 4
     ("village_siege/engines", "warband_siege_trophy", "village_siege/held", "Engine Breaker", "Wreck a Siege Ram and a Field Catapult",
      {"kill": ["createevenmorerecipes:siege_ram", "createevenmorerecipes:field_catapult"], "frame": "goal"}),

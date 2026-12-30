@@ -1,6 +1,6 @@
 {
  "hollow_point": {
-  "hash": "3b0c67ececde",
+  "hash": "26c6af5989ab",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/hollow_point_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hollow_point_9mm.png",
@@ -130,7 +130,7 @@
   ]
  },
  "armor_piercing": {
-  "hash": "d2f9588630b7",
+  "hash": "b7ec31890727",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/armor_piercing_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/armor_piercing_9mm.png",
@@ -255,7 +255,7 @@
   ]
  },
  "incendiary": {
-  "hash": "cbd4bc68b591",
+  "hash": "6ba8c7d93d64",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/incendiary_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/incendiary_9mm.png",
@@ -380,7 +380,7 @@
   ]
  },
  "dragons_breath": {
-  "hash": "e1a55000c6eb",
+  "hash": "ac3e234643c0",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/dragons_breath_12g.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dragons_breath_12g.png",
@@ -395,7 +395,7 @@
   ]
  },
  "cryo": {
-  "hash": "85f092aa5346",
+  "hash": "90343edf453f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/cryo_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/cryo_9mm.png",
@@ -525,7 +525,7 @@
   ]
  },
  "shock": {
-  "hash": "ff30d509bc5d",
+  "hash": "15a66c7a8b5b",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/shock_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/shock_9mm.png",
@@ -655,7 +655,7 @@
   ]
  },
  "tracer": {
-  "hash": "1ebd86330b52",
+  "hash": "e8210652e7be",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/tracer_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/tracer_9mm.png",
@@ -785,7 +785,7 @@
   ]
  },
  "rubber": {
-  "hash": "7a2c5358f0b6",
+  "hash": "cefa8e273a74",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/rubber_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/rubber_9mm.png",
@@ -915,7 +915,7 @@
   ]
  },
  "hexbreaker": {
-  "hash": "79fa4af5eecd",
+  "hash": "e8b99f7b3ac8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/index/ammo/hexbreaker_9mm.json",
    "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/hexbreaker_9mm.png",
@@ -1044,8 +1044,138 @@
    "createevenmorerecipes.ammo.hexbreaker_rivet.name"
   ]
  },
+ "dreadtip": {
+  "hash": "38c500d67988",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_9mm.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_9mm.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_9mm_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_9mm.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_45acp.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_45acp.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_45acp_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_45acp.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_46x30.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_46x30.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_46x30_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_46x30.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_57x28.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_57x28.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_57x28_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_57x28.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_357mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_357mag.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_357mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_357mag.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_50ae.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_50ae.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_50ae_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_50ae.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_500mag.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_500mag.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_500mag_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_500mag.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_22wmr.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_22wmr.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_22wmr_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_22wmr.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_762x25.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_762x25.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_762x25_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_762x25.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_545x39.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_545x39.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_545x39_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_545x39.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_556x45.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_556x45.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_556x45_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_556x45.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_58x42.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_58x42.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_58x42_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_58x42.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_300blk.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_300blk.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_300blk_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_300blk.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_762x39.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_762x39.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_762x39_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_762x39.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_68x51fury.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_68x51fury.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_68x51fury_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_68x51fury.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_308.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_308.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_308_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_308.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_30_06.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_30_06.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_30_06_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_30_06.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_762x54.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_762x54.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_762x54_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_762x54.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_792x57.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_792x57.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_792x57_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_792x57.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_45_70.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_45_70.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_45_70_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_45_70.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_338.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_338.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_338_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_338.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_50bmg.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_50bmg.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_50bmg_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_50bmg.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_12g.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_12g.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_12g_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_12g.json",
+   "src/main/resources/data/createevenmorerecipes/index/ammo/dreadtip_rivet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/ammo/slot/dreadtip_rivet.png",
+   "src/main/resources/assets/createevenmorerecipes/display/ammo/dreadtip_rivet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/special/dreadtip_rivet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.ammo.round.dreadtip.desc",
+   "createevenmorerecipes.info.ammo.dreadtip",
+   "createevenmorerecipes.ammo.dreadtip_9mm.name",
+   "createevenmorerecipes.ammo.dreadtip_45acp.name",
+   "createevenmorerecipes.ammo.dreadtip_46x30.name",
+   "createevenmorerecipes.ammo.dreadtip_57x28.name",
+   "createevenmorerecipes.ammo.dreadtip_357mag.name",
+   "createevenmorerecipes.ammo.dreadtip_50ae.name",
+   "createevenmorerecipes.ammo.dreadtip_500mag.name",
+   "createevenmorerecipes.ammo.dreadtip_22wmr.name",
+   "createevenmorerecipes.ammo.dreadtip_762x25.name",
+   "createevenmorerecipes.ammo.dreadtip_545x39.name",
+   "createevenmorerecipes.ammo.dreadtip_556x45.name",
+   "createevenmorerecipes.ammo.dreadtip_58x42.name",
+   "createevenmorerecipes.ammo.dreadtip_300blk.name",
+   "createevenmorerecipes.ammo.dreadtip_762x39.name",
+   "createevenmorerecipes.ammo.dreadtip_68x51fury.name",
+   "createevenmorerecipes.ammo.dreadtip_308.name",
+   "createevenmorerecipes.ammo.dreadtip_30_06.name",
+   "createevenmorerecipes.ammo.dreadtip_762x54.name",
+   "createevenmorerecipes.ammo.dreadtip_792x57.name",
+   "createevenmorerecipes.ammo.dreadtip_45_70.name",
+   "createevenmorerecipes.ammo.dreadtip_338.name",
+   "createevenmorerecipes.ammo.dreadtip_50bmg.name",
+   "createevenmorerecipes.ammo.dreadtip_12g.name",
+   "createevenmorerecipes.ammo.dreadtip_rivet.name"
+  ]
+ },
  "advancements": {
-  "hash": "58841c341eff",
+  "hash": "5c422ca21f5f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/first_round.json",
    "src/main/resources/data/createevenmorerecipes/advancement/special_ammo/every_round.json"

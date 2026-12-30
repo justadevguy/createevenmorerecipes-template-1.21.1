@@ -220,6 +220,9 @@
     "createevenmorerecipes:hoar_tile_slab",
     "createevenmorerecipes:colossus_plating_slab",
     "createevenmorerecipes:court_brick_slab",
-    "createevenmorerecipes:bunker_shoring_slab"
+    "createevenmorerecipes:bunker_shoring_slab",
+    "createevenmorerecipes:brine_bricks_slab",
+    "createevenmorerecipes:riveted_prismarine_slab",
+    "createevenmorerecipes:sovereign_bricks_slab"
   ]
 }

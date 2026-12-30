@@ -1,6 +1,6 @@
 {
  "warband_horn": {
-  "hash": "84573f96c84f",
+  "hash": "15380f7d7add",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warband_horn.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warband_horn.json",
@@ -16,7 +16,7 @@
   ]
  },
  "warband_war_banner": {
-  "hash": "23bd2705903e",
+  "hash": "24a6b1bcdcfb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warband_war_banner.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warband_war_banner.json",
@@ -31,7 +31,7 @@
   ]
  },
  "warband_great_horn": {
-  "hash": "41aff19ec81c",
+  "hash": "28f0796aaa1e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/warband_great_horn.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/warband_great_horn.json",

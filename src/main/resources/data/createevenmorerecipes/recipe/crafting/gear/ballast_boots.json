@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "NPN"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "tag": "c:ingots/copper"
+    },
+    "P": {
+      "item": "createevenmorerecipes:brine_pearl"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:ballast_boots"
+  }
+}
