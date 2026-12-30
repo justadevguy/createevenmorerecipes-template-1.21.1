@@ -440,6 +440,26 @@
    "createevenmorerecipes.info.item.depth_charge"
   ]
  },
+ "cracked_prop": {
+  "hash": "fb3a2d53d385",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cracked_prop.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/cracked_prop.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_prop.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:cracked_prop"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.cracked_prop",
+   "block.createevenmorerecipes.cracked_prop.tooltip.summary",
+   "createevenmorerecipes.info.item.cracked_prop"
+  ]
+ },
  "caltrop_strip": {
   "hash": "05c9c131ec6a",
   "files": [
@@ -459,26 +479,6 @@
    "block.createevenmorerecipes.caltrop_strip",
    "block.createevenmorerecipes.caltrop_strip.tooltip.summary",
    "createevenmorerecipes.info.item.caltrop_strip"
-  ]
- },
- "cracked_prop": {
-  "hash": "b5d3bded7a85",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/models/block/cracked_prop.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/cracked_prop.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/cracked_prop.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cracked_prop.json"
-  ],
-  "tags": [
-   [
-    "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:cracked_prop"
-   ]
-  ],
-  "lang": [
-   "block.createevenmorerecipes.cracked_prop",
-   "block.createevenmorerecipes.cracked_prop.tooltip.summary",
-   "createevenmorerecipes.info.item.cracked_prop"
   ]
  }
 }
