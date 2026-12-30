@@ -19,11 +19,14 @@ A room has x1 x2 z1 z2 (the walls), y (floor), h, cx, cz, feet (= y+2) and, each
   .furnish(kind)                  "barracks", "armory", "storage", "library", "forge" or "cell"
   .at(dx, dz, block)  .scatter(block, count, sunk=False)  .path("n", "s", block, width)  .channel(block, along, offset, width)
   .pool(block, radius)  .row(block, side, every)  .ring(block, radius, every)
+  .draw(legend, layer, ...)       the inside drawn as text (b.draw / textmap: a whole layout as text)
   .contents(spawners=[...], vault=..., chest=..., barrel=..., traps=..., furnish=..., pillars=..., scatter=[...],
             triggers=[...])       the whole inside in one call (see its docstring)
   b.wall_run(a, b, height) b.fort(x, z, w, d, height, tower, gate="s") b.tent(x, z, w, d) b.hull(x, z, length, beam, keep=0.9)
   b.bridge(x, z, length, along) b.stairway(x, z, height, facing) b.moat(x, z, w, d) b.decay(a, b, keep=0.85, rubble=None)
 """
+import re
+
 THEMES = {
     "stone": {"floor": "cobblestone|mossy_cobblestone|andesite", "wall": "stone_bricks|stone_bricks|mossy_stone_bricks|cracked_stone_bricks",
               "trim": "chiseled_stone_bricks", "roof": "stone_bricks|cobblestone", "pillar": "polished_andesite",
@@ -45,6 +48,39 @@ THEMES = {
               "pillar": "createevenmorerecipes:frost_quartz_pillar", "light": "soul_lantern[hanging=true]"},
 }
 OPPOSITE = {"n": "south", "s": "north", "e": "west", "w": "east"}
+_FLIP = {"x": {"east": "west", "west": "east", "left": "right", "right": "left"},
+         "z": {"north": "south", "south": "north", "left": "right", "right": "left"}}
+
+
+def _flipped(thing, axis):
+    """A legend value as its mirror image: facings and door hinges turn over."""
+    swap = _FLIP[axis]
+    if isinstance(thing, str):
+        return re.sub(r"(facing|hinge|shape)=([a-z_]+)", lambda m: "%s=%s" % (m[1], "_".join(swap.get(w, w) for w in m[2].split("_"))), thing)
+    return tuple(swap.get(v, v) if isinstance(v, str) else v for v in thing)
+
+
+def _mirror(layers, legend, axis):
+    """Layers and legend with the mirror image appended: the last column / row of what is drawn is the middle and is not doubled."""
+    legend = dict(legend)
+    other = {}
+    for ch, thing in list(legend.items()):
+        twin = _flipped(thing, axis)
+        if twin != thing:
+            other[ch] = chr(0x100 + len(other))
+            legend[other[ch]] = twin
+    out = []
+    for rows in layers:
+        if axis == "x":
+            out.append([row + "".join(other.get(c, c) for c in row[-2::-1]) for row in rows])
+        else:
+            out.append(rows + ["".join(other.get(c, c) for c in row) for row in rows[-2::-1]])
+    return out, legend
+
+
+def textmap(legend, *layers, at=(0, 0, 0), mirror=""):
+    """A whole layout as text, for "layout" in structures_table.py: textmap(LEGEND, layer0, (layer1, 3), layer2). See b.draw."""
+    return lambda b: b.draw(legend, *layers, at=at, mirror=mirror)
 
 
 def theme_of(theme):
@@ -56,6 +92,11 @@ class Room:
         self.b, self.t, self.y, self.h = b, theme, y, h
         self.x1, self.x2, self.z1, self.z2 = x, x + w - 1, z, z + d - 1
         self.cx, self.cz, self.feet = x + w // 2, z + d // 2, y + 2 + deck
+
+    def draw(self, legend, *layers, dy=0, mirror=""):
+        """The room's inside as text (RoomKit.draw): from the north-west floor spot, the first layer where you stand."""
+        self.b.draw(legend, *layers, at=(self.x1 + 1, self.feet + dy, self.z1 + 1), mirror=mirror)
+        return self
 
     def door(self, side):
         for off in (-1, 0, 1):
@@ -242,6 +283,38 @@ class Room:
 
 class RoomKit:
     """Mixed into the Builder of gen_structures.py."""
+
+    def draw(self, legend, *layers, at=(0, 0, 0), mirror=""):
+        """Blocks drawn as text. A layer is a picture of one height, bottom first: its lines run north to south (z), the
+        characters west to east (x). `(layer, n)` repeats it n high. Indentation and blank lines around it are dropped, so a
+        line cannot begin or end with a space: " " inside a line, or a character missing from a short line, leaves the cell alone.
+          legend  {char: what}; "." is air unless given. what: a block ("oak_log[axis=y]", "a|b" mixes), or a Builder call
+                  as a tuple without the position: ("chest", "south", table), ("barrel", table), ("vault", "north", table),
+                  ("spawner", loadout), ("trigger", id), ("trap", kind), ("drum", arena), ("bell", mobs), ("mortar",), ("dump",)
+          at      (x, y, z) of the first character of the first layer
+          mirror  "x", "z" or "xz": draw the west and/or north half up to and with the middle line; facings turn over"""
+        sheets = []
+        for layer in layers:
+            text, high = layer if isinstance(layer, tuple) else (layer, 1)
+            rows = [row.strip() for row in text.strip().splitlines()]
+            sheets += [rows] * high
+        legend = {".": "air", **legend}
+        for axis in mirror:
+            sheets, legend = _mirror(sheets, legend, axis)
+        x0, y0, z0 = at
+        for dy, rows in enumerate(sheets):
+            for dz, row in enumerate(rows):
+                for dx, ch in enumerate(row):
+                    if ch == " ":
+                        continue
+                    if ch not in legend:
+                        raise SystemExit("textmap: %r is not in the legend (layer %d, line %d)" % (ch, dy, dz))
+                    what = legend[ch]
+                    if isinstance(what, str):
+                        self.put(x0 + dx, y0 + dy, z0 + dz, what)
+                    else:
+                        getattr(self, what[0])(x0 + dx, y0 + dy, z0 + dz, *what[1:])
+        return self
 
     def room(self, x, z, w, d, h=7, theme="stone", y=0, doors="", roof=True, deck=0):
         t = theme_of(theme)

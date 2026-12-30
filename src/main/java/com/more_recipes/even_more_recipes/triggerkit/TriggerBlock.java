@@ -1,5 +1,15 @@
 package com.more_recipes.even_more_recipes.triggerkit;
 
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.core.Direction;
+import com.more_recipes.even_more_recipes.court.BoundVex;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,27 +41,85 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class TriggerBlock extends Block implements IBE<TriggerBlockEntity> {
     public static final BooleanProperty ON = BooleanProperty.create("on");
     public static final IntegerProperty ORDER = IntegerProperty.create("order", 1, 4);
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public final TriggerSpec spec;
-    private final VoxelShape shape;
+    private final VoxelShape[] shapes = new VoxelShape[4];
 
     public TriggerBlock(Properties properties, TriggerSpec spec) {
         super(properties);
         this.spec = spec;
-        VoxelShape all = Shapes.empty();
-        for (double[] b : spec.boxes())
-            all = Shapes.or(all, Block.box(b[0], Math.max(b[1], 0), b[2], b[3], b[4], b[5]));
-        shape = all;
-        registerDefaultState(stateDefinition.any().setValue(ON, false).setValue(ORDER, 1));
+        for (int turn = 0; turn < 4; turn++) {
+            VoxelShape all = Shapes.empty();
+            for (double[] box : spec.boxes()) {
+                double[] at = { box[0], box[2], box[3], box[5] }; // x1 z1 x2 z2, turned a quarter at a time
+                for (int i = 0; i < turn; i++)
+                    at = new double[] { 16 - at[3], at[0], 16 - at[1], at[2] };
+                all = Shapes.or(all, Block.box(at[0], Math.max(box[1], 0), at[1], at[2], box[4], at[3]));
+            }
+            shapes[turn] = all;
+        }
+        registerDefaultState(stateDefinition.any().setValue(ON, false).setValue(ORDER, 1).setValue(FACING, Direction.NORTH));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ON, ORDER);
+        builder.add(ON, ORDER, FACING);
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shape;
+        return shapes[(state.getValue(FACING).get2DDataValue() + 2) % 4];
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, spec.facing() ? context.getHorizontalDirection().getOpposite() : Direction.NORTH);
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (spec.collide().equals("none"))
+            return Shapes.empty();
+        VoxelShape shape = getShape(state, level, pos, context);
+        return spec.collide().equals("tall") ? Shapes.or(shape, shape.move(0, 0.5, 0)) : shape;
+    }
+
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+        return !spec.collide().equals("tall") && super.isPathfindable(state, type);
+    }
+
+    /** Whether "near", "step", "touch" and "slow" notice this one. */
+    boolean notices(Entity entity) {
+        if (!(entity instanceof LivingEntity living) || !living.isAlive() || entity.isSpectator())
+            return false;
+        boolean player = entity instanceof Player;
+        boolean enemy = entity instanceof Enemy && !BoundVex.isBound(entity);
+        return switch (spec.who()) {
+            case "enemy" -> enemy;
+            case "any" -> player || enemy;
+            default -> player;
+        };
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (spec.slow() <= 0 && spec.when() != TriggerSpec.When.TOUCH || !notices(entity))
+            return;
+        if (spec.slow() > 0)
+            entity.makeStuckInBlock(state, new Vec3(spec.slow(), spec.slow(), spec.slow()));
+        if (!level.isClientSide && spec.when() == TriggerSpec.When.TOUCH)
+            withBlockEntityDo(level, pos, be -> be.touched((LivingEntity) entity));
     }
 
     private void setOff(Level level, BlockPos pos, Player player) {
@@ -91,9 +159,8 @@ public class TriggerBlock extends Block implements IBE<TriggerBlockEntity> {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (spec.when() == TriggerSpec.When.STEP && entity instanceof Player player && !player.isSteppingCarefully()
-            && !player.isSpectator())
-            setOff(level, pos, player);
+        if (!level.isClientSide && spec.when() == TriggerSpec.When.STEP && notices(entity) && !entity.isSteppingCarefully())
+            withBlockEntityDo(level, pos, be -> be.touched((LivingEntity) entity));
     }
 
     @Override
