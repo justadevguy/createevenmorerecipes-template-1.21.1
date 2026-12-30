@@ -1,43 +1,42 @@
 ---
 name: war-ruins-4-plan
-description: "War Ruins IV, War in the Air: air defence you build, the Legion's air corps, sky fortresses and a flying flagship; 24 features, 3 chats"
+description: "War Ruins IV, War Underground: tunnelling gear you build, the Legion's sappers and diggers, buried bunkers and a digging-machine boss; 24 features, 3 chats"
 type: project
-chat_topic: WarInTheAir
+chat_topic: WarUnderground
 ---
 
-Drafted 2026-12-30; theme not yet confirmed. Names can change. War Ruins I-III are built (`guide/systems/war-ruins.md`).
+Approved 2026-12-30. Names can change. War Ruins I-III are built (`guide/systems/war-ruins.md`).
 
 ## User decisions
-- Plan of the next version (III to IV). Theme to confirm: War in the Air (recommended).
+- Plan of the next version (III to IV). Theme: War Underground (chosen over air, territory and sea).
 - Content first. Existing worlds must not break.
 
 ## Story
-The Iron Legion kept an air corps in reserve. With the war machines beaten on the ground, its airships come out: they raid,
-drop troops and retreat to fortresses in the sky, led by one flagship.
+Losing on the surface, the Iron Legion went down. It tunnels under the old battlefields, breaks into caves and keeps
+building, led from a buried command complex around one giant digging machine.
 
 ## Features and chats
-1. Chat 1 (Sonnet medium; air defence you build, 8): (1) aero parts, salvage from flying enemies (plus Scout and Aegis drones), worked on the existing War Salvage Bench; (2) Flak Gun, aimed and fired by hand, shells burst in the air; (3) Auto Flak, a turret fed ammo that only targets flyers; (4) Harpoon Cannon that drags a flyer to the ground; (5) Searchlight that marks and reveals flyers at night; (6) Barrage Net, an area device that stops dives and bombs over a base; (7) airburst and flare TaCZ special rounds; (8) Air Raid Siren that calls a player-chosen air assault on a base, three difficulties (as the War Horns).
-2. Chat 2 (Sonnet medium; the Legion air corps and ground sites, 8): (9) Kite Trooper that glides in and lands fighting; (10) Bomber Drone that bombs a marked ring; (11) Stinger, a fast diving attacker; (12) Paratrooper drop, troops arriving by parachute in raids and sieges; (13) Signal Officer whose flare calls a drop until they die; (14) Gunship, a mid-boss with side guns; (15) Legion Airship Hangar structure; (16) Signal Tower structure with flak emplacements.
-3. Chat 3 (Sonnet medium; sky fortresses and the flagship, 8): (17) Sky Platform, a small floating structure; (18) Sky Fortress, a large floating structure with decks; (19) Updraft Beacon, the way up and back down (a lift of air, besides glider and jetpack); (20) campaign: flight charts from the ground sites make a map to the flagship; (21) the Flagship boss, engines and gun pods that break off, weak core; (22) Aviator armour set (no fall damage from the set bonus, air-combat bonus); (23) Sky Lance weapon that hits flyers harder; (24) decor, trophies, advancements, field manual pages and Ponder scenes.
+1. Chat 1 (Sonnet medium; the player's tunnel war kit, 8): (1) tunnel salvage from underground enemies, worked on the existing War Salvage Bench; (2) Seismic Listener, pings and points at enemies moving through rock nearby; (3) Miner's Helmet with a lamp that shows enemies in the dark, and a gas filter; (4) Pneumatic Pick, a weapon and tool that breaks shields and armour; (5) Breaching Charges, thrown or placed, that stun and collapse enemy machines without breaking blocks; (6) Gas Canisters and a flare for caves (two throwables); (7) Tunnel Sentry, a low ceiling- or floor-mounted turret; (8) Blast Door / barricade and support-beam decor set for holding a tunnel.
+2. Chat 2 (Sonnet medium; Legion sappers and diggers, 8): (9) Tunneler, digs up beside its target; (10) Gas Trooper, leaves a choking cloud; (11) Powder Sapper, lays timed charges behind the player; (12) Lurker, hides in the dark and pounces, revealed by light; (13) Drill Crawler, a small fast digging machine; (14) Foreman, a mid-boss that shores up and reinforces its squad; (15) Sapper Tunnels structure; (16) Collapsed Mine structure with rockfall traps.
+3. Chat 3 (Sonnet medium; the deep and the boss, 7 + polish): (17) Buried Bunker Complex, large, several wings; (18) Deep Foundry, where the digger is built, near lava; (19) campaign: tunnel maps pieced from finds give the map to the command complex; (20) Tunnel Assault: a charge planted in the deep that the player defends from waves; (21) the Borer, a huge digging-machine boss with a drill head and armour plates that break off; (22) Deepguard armour set (explosion and gas resistance bonus); (23) Borer Drill weapon from the boss; (24) trophies, decor, advancements, field manual pages and Ponder scenes.
 
 ## Gates and rules
-- Craftable war machines and flyer gear are Combustion gated (`tools/gates.json`). Salvage comes from fights only; nothing gives ore or metal and nothing turns back into metal.
-- No block damage from bombs, shells or the flagship. Player-owned guns and nets do not hurt players or pets by default.
-- Air raids start only when the player uses the siren; nothing raids on its own.
-- No per-tick area scans; distance and line-of-sight checks go through `SableCompat`; run with `-Pwith_sable=true`.
+- Craftable war gear is Combustion gated (`tools/gates.json`). Salvage comes from fights only; nothing gives ore or metal and nothing turns back into metal.
+- Digging enemies, charges, gas and cave-ins never break or place player-visible blocks: they are movement, particles and damage.
+- Player-owned turrets, charges and gas do not hurt players or pets by default.
+- No per-tick area scans (the Listener pings on an interval over entities only); distance checks go through `SableCompat`; run with `-Pwith_sable=true`.
 - Check every new id with `tools/reg_find.py`; inputs with `tools/check_recipe_conflicts.py`.
 
 ## Build notes (VERIFY before building)
 - Order matters: chat 2's enemies exist before any structure, because spawners are saved when a structure generates.
-- Sky placement: `gen_structures.py` has surface, buried, sea, underground and nether. A floating structure needs a `sky` case (fixed height range, no terrain adaptation, like the nether branch); VERIFY spawners, vaults and field maps work there.
-- Flying enemies: `MobBases.Drones` is the only flying base in `enemies_table`; VERIFY what it carries before adding the Kite Trooper, Stinger and Gunship.
-- Already built, reuse and don't redo: parachute (`oilworks`), jetpacks and gliders (`travel/flight`), grapnel launcher, War Sentry and War Horns (`war_horn` waves), Scout/Aegis drones and the Colossus (War Ruins III), Crashed Airfield and Crashed Dreadnought structures.
-- Use the templates, including the five built after War Ruins III (player-owned machines, own-model blocks, boss bodies, item ability actions, text-map layouts): read `guide/systems/` for their table names before building. Also `enemies_table`, `structures_table` + `rooms.py`, `gear_table`, `armor_sets_table`, `weapons_table`, `special_ammo`, `area_devices`, `advancements_table`, `gen_decor`.
-- Likely Java: the air-raid drops, the Harpoon pull, the sky placement. Paratrooper and siege waves are Java lists (no wave table yet).
+- Already built, reuse and don't redo: Burrower (surfaces under its target, III), Sapper (I), Trench Bunker and Ruined Foundry (I), Rail Depot (II), Munitions Factory (III), dynamite (`pyro`), frontier headlamp, War Horn waves. New content must play differently from these.
+- Use the templates, including the five built after War Ruins III (player-owned machines, own-model blocks, boss bodies, item ability actions, text-map layouts): read `guide/systems/` for their table names first. Also `enemies_table`, `structures_table` + `rooms.py`, `gear_table`, `armor_sets_table`, `weapons_table`, `triggers_table`, `area_devices`, `advancements_table`, `gen_decor`.
+- Underground structures use `"where": "underground"` with `heights`; at most 48 per side, so a larger complex needs two structures or a jigsaw pool.
+- Likely Java: the Seismic Listener, the dig-in movement for new enemies, the defend-the-charge waves (III's factory assault is the model; no wave table yet).
 - Other update plans (Evoker's Court II, Trial Chambers III, Dread Trials II) edit the same tables: add entries at the end of each list, and on conflicts rerun the generators.
 
 ## Extras to fold in per chat
 Lang, JEI info pages, Ponder for placeable machines, advancements, spawn eggs, boot test coverage, `check_client --mobs/--structures` pictures, `guide/systems/war-ruins.md`, Sable check.
 
 ## Why
-Three updates fought on the ground; the sky is new, reuses the salvage and siege systems, and gives the glider, jetpack and parachute something to fight with.
+Three updates fought on the surface; going down changes how fights play (dark, tight, ambushes) with the same salvage and campaign systems.
