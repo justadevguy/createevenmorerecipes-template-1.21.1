@@ -26,6 +26,25 @@ Open `tools/decor/gen_decor.py`. Add this line just above the `]` that closes `B
 
 The fields are: id, shape, stonecutter input, texture (`@#rrggbb` recolours it), name. The file's top comment lists every shape.
 
+### A family: `"partial"` or `"full"`
+
+The second field picks how much you get.
+
+`"partial"` (the same as `"set"` above): the block, slab, stairs and wall. Texture: any block texture.
+
+`"full"`: 19 blocks, like Create's Scorchia. The id and name are the material, and the texture is a Create stone type with an optional colour:
+
+```python
+    ("cocoa", "full", "minecraft:andesite", "scorchia@#7a5c48", "Cocoa"),
+```
+
+- One block each: Cocoa, Layered Cocoa, Cocoa Pillar.
+- Block, slab, stairs and wall each: Polished Cut Cocoa, Cut Cocoa, Cut Cocoa Bricks, Small Cocoa Bricks.
+- Stone types (the pattern of the stone): `asurine crimsite limestone ochrum scorchia scoria veridium andesite calcite deepslate diorite dripstone granite tuff`. Leave off `@#...` to keep the stone's own colour. Just `"#7a5c48"` means scorchia.
+- As with Create's, the plain block has no slab, stairs or wall.
+- Stonecutter: andesite makes Cocoa, Cocoa makes the other blocks, and each of those makes its slab, stairs and wall.
+- Changing a line from `"partial"` to `"full"` removes the plain block's slab, stairs and wall, also from worlds where you placed them.
+
 ## 3. Generate, check, test
 
 ```bash
