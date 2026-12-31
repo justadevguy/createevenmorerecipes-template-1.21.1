@@ -65,7 +65,7 @@
   ]
  },
  "overheat_boiler": {
-  "hash": "a1eeae254b2e",
+  "hash": "4a5f316b1cc1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/models/block/overheat_boiler.json",
    "src/main/resources/assets/createevenmorerecipes/blockstates/overheat_boiler.json",
