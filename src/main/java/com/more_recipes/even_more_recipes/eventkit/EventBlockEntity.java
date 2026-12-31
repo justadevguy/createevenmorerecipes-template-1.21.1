@@ -497,6 +497,8 @@ public class EventBlockEntity extends WarDrumBlockEntity {
     protected void end(ServerLevel server) {
         if (wave() > 0) {
             run(server, spec().lose());
+            if (spec().endless() && round > spec().waves().size())
+                readyAt = server.getGameTime() + cooldown(); // a full round was held: it rests like a won fight
             if (spec().endless())
                 for (ServerPlayer player : server.players())
                     if (SableCompat.distanceSqr(server, player.position(), centre(server)) < 64 * 64)

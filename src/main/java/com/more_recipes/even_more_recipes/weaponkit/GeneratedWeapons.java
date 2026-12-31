@@ -44,6 +44,9 @@ final class GeneratedWeapons {
         new WeaponSpec("slag", "createevenmorerecipes:forge_ember", 1100, 6.0F, 3.5F, 14, "diamond", true,
             List.of("hammer"),
             List.of(WeaponSpec.h("fire", 5))),
+        new WeaponSpec("militia", "#createevenmorerecipes:gated/plates/steel", 1100, 5.0F, 2.5F, 12, "diamond", false,
+            List.of("halberd:cleaver", "flail"),
+            List.of(WeaponSpec.h("knockback", 0.8))),
         new WeaponSpec("gloam", "#createevenmorerecipes:gated/ingots/dreadite", 2000, 7.0F, 4.0F, 18, "diamond", true,
             List.of("glaive:sword", "flail"),
             List.of(WeaponSpec.h("effect", "minecraft:slowness", 3, 1))));

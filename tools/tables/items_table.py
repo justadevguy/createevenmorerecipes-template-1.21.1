@@ -309,4 +309,7 @@ ITEMS = [
      {"tip": "Bursts in the air. For the _Flak Cannon_."}),
     ("net_round", ("can", (120, 108, 80), (220, 220, 200)), ("shapeless", ["war_canvas", "minecraft:string", "minecraft:string", "minecraft:gunpowder"], 4),
      {"tip": "Wraps flyers and drags them down. For the _Flak Cannon_."}),
+    # Village Siege II chat 3
+    ("swivel_shot", ("can", (70, 74, 82), (196, 140, 70)), ("shapeless", ["#c:nuggets/iron", "#c:nuggets/iron", "#c:nuggets/iron", "minecraft:gunpowder", "minecraft:paper"], 4),
+     {"tip": "Grape for the _Swivel Gun_."}),
 ]

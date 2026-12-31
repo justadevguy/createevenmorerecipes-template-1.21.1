@@ -164,6 +164,8 @@ public final class GeneratedGear {
                 .does(GearAction.effect("minecraft:haste", 60, 1))
                 .does(GearAction.effect("minecraft:speed", 30, 0)));
         GearKit.gear("harpoon_winch", GearSpec.cast().uses(100).cooldown(100));
+        GearKit.gear("signal_brazier", GearSpec.cast().uses(12).cooldown(2400)
+                .does(GearAction.effect("minecraft:resistance", 15, 0)));
         GearKit.gear("dread_throwing_knife", GearSpec.thrown(1.5).cooldown(8).hostile()
                 .does(GearAction.damage(9f))
                 .does(GearAction.effect("minecraft:wither", 3, 0)));

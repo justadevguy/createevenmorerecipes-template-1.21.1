@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:militia_pikeman"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.militia.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.militia.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/guard",
+  "criteria": {
+    "militia_pikeman": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:militia_pikeman"
+            ]
+          }
+        ]
+      }
+    },
+    "militia_crossbowman": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:militia_crossbowman"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "militia_pikeman",
+      "militia_crossbowman"
+    ]
+  ]
+}
