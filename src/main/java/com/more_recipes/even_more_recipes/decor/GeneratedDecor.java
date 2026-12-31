@@ -742,12 +742,20 @@ public final class GeneratedDecor {
             new double[] {3, 0, 3, 13, 2, 13},
             new double[] {3, 10, 3, 13, 12, 13},
             new double[] {4, 12, 4, 12, 15, 12});
-        shaped("camouflage_netting", BoxDecorBlock::new, Blocks.OAK_LEAVES, 0, false,
-            new double[] {0, 14, 0, 16, 16, 16});
-        add("gun_pit_boards", Block::new, Blocks.OAK_PLANKS);
-        add("gun_pit_boards_slab", SlabBlock::new, Blocks.OAK_PLANKS);
-        add("gun_pit_boards_stairs", p -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), p), Blocks.OAK_PLANKS);
-        add("gun_pit_boards_wall", WallBlock::new, Blocks.OAK_PLANKS);
+        add("ember_brick", Block::new, Blocks.ANDESITE);
+        add("ember_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("ember_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("ember_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("foundry_plating", Block::new, Blocks.ANDESITE);
+        add("foundry_plating_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("foundry_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("foundry_plating_wall", WallBlock::new, Blocks.ANDESITE);
+        add("foundry_grate", IronBarsBlock::new, Blocks.ANDESITE);
+        shaped("furnace_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
     }
 
     private GeneratedDecor() {}

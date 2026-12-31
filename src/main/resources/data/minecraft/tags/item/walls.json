@@ -80,6 +80,8 @@
     "createevenmorerecipes:brine_bricks_wall",
     "createevenmorerecipes:riveted_prismarine_wall",
     "createevenmorerecipes:sovereign_bricks_wall",
+    "createevenmorerecipes:ember_brick_wall",
+    "createevenmorerecipes:foundry_plating_wall",
     "createevenmorerecipes:gun_pit_boards_wall"
   ]
 }

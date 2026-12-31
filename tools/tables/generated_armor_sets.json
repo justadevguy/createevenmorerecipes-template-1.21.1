@@ -829,5 +829,64 @@
    "item.createevenmorerecipes.deepguard_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.deepguard_boots"
   ]
+ },
+ "foundry": {
+  "hash": "6790af58c51f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/foundry_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/foundry_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/foundry_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/foundry_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/foundry_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/foundry_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/foundry_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/foundry_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/foundry_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/foundry_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/foundry_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/foundry_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/foundry_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/foundry_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:foundry_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:foundry_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:foundry_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:foundry_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.foundry_helmet",
+   "item.createevenmorerecipes.foundry_helmet.tooltip.summary",
+   "item.createevenmorerecipes.foundry_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.foundry_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.foundry_helmet",
+   "item.createevenmorerecipes.foundry_chestplate",
+   "item.createevenmorerecipes.foundry_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.foundry_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.foundry_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.foundry_chestplate",
+   "item.createevenmorerecipes.foundry_leggings",
+   "item.createevenmorerecipes.foundry_leggings.tooltip.summary",
+   "item.createevenmorerecipes.foundry_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.foundry_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.foundry_leggings",
+   "item.createevenmorerecipes.foundry_boots",
+   "item.createevenmorerecipes.foundry_boots.tooltip.summary",
+   "item.createevenmorerecipes.foundry_boots.tooltip.condition1",
+   "item.createevenmorerecipes.foundry_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.foundry_boots"
+  ]
  }
 }

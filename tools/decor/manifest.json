@@ -3948,6 +3948,140 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/watch_brazier.json"
     ]
   },
+  "ember_brick": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/ember_brick.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ember_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ember_brick.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ember_brick.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ember_brick.json"
+    ]
+  },
+  "ember_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ember_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ember_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ember_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ember_brick_slab.json"
+    ]
+  },
+  "ember_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ember_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ember_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ember_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ember_brick_stairs.json"
+    ]
+  },
+  "ember_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ember_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ember_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ember_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ember_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ember_brick_wall.json"
+    ]
+  },
+  "foundry_plating": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/foundry_plating.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/foundry_plating.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_plating.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/foundry_plating.json"
+    ]
+  },
+  "foundry_plating_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/foundry_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/foundry_plating_slab.json"
+    ]
+  },
+  "foundry_plating_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/foundry_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/foundry_plating_stairs.json"
+    ]
+  },
+  "foundry_plating_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_plating_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_plating_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/foundry_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/foundry_plating_wall.json"
+    ]
+  },
+  "foundry_grate": {
+    "shape": "bars",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/foundry_grate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_grate_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_grate_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_grate_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_grate_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_grate_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/foundry_grate_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/foundry_grate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/foundry_grate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/foundry_grate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/foundry_grate.json"
+    ]
+  },
+  "furnace_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/furnace_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/furnace_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/furnace_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/furnace_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/furnace_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/furnace_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/furnace_lamp.json"
+    ]
+  },
   "camouflage_netting": {
     "shape": "boxes",
     "tool": "hoe",

@@ -51,9 +51,9 @@ THEMES = {
                 "trim": "waxed_oxidized_cut_copper", "roof": "dark_prismarine|tuff_bricks",
                 "pillar": "waxed_weathered_copper", "light": "createevenmorerecipes:porthole_lamp"},
     "ember": {"floor": "blackstone|polished_blackstone_bricks|basalt[axis=y]", "surface": "polished_blackstone_bricks",
-              "wall": "polished_blackstone_bricks|polished_blackstone_bricks|cracked_polished_blackstone_bricks|deepslate_tiles|tuff_bricks",
+              "wall": "polished_blackstone_bricks|polished_blackstone_bricks|cracked_polished_blackstone_bricks|createevenmorerecipes:ember_brick|createevenmorerecipes:foundry_plating",
               "trim": "chiseled_polished_blackstone", "roof": "deepslate_tiles|blackstone",
-              "pillar": "polished_basalt[axis=y]", "light": "shroomlight"},
+              "pillar": "polished_basalt[axis=y]", "light": "createevenmorerecipes:furnace_lamp"},
 }
 OPPOSITE = {"n": "south", "s": "north", "e": "west", "w": "east"}
 _FLIP = {"x": {"east": "west", "west": "east", "left": "right", "right": "left"},

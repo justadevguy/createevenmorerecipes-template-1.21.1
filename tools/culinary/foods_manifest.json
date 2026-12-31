@@ -1483,5 +1483,38 @@
       "item.createevenmorerecipes.sea_salt_taffy",
       "item.createevenmorerecipes.sea_salt_taffy.tooltip.summary"
     ]
+  },
+  "forge_flatbread": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/forge_flatbread.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/forge_flatbread.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/forge_flatbread.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.forge_flatbread",
+      "item.createevenmorerecipes.forge_flatbread.tooltip.summary"
+    ]
+  },
+  "cinder_skewer": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/cinder_skewer.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cinder_skewer.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/cinder_skewer.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.cinder_skewer",
+      "item.createevenmorerecipes.cinder_skewer.tooltip.summary"
+    ]
+  },
+  "furnace_toffee": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/furnace_toffee.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/furnace_toffee.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/furnace_toffee.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.furnace_toffee",
+      "item.createevenmorerecipes.furnace_toffee.tooltip.summary"
+    ]
   }
 }

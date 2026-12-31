@@ -65,6 +65,12 @@
   "tags": [],
   "lang": []
  },
+ "slag": {
+  "hash": "9a7633ed79a5",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
  "sigil_embers": {
   "hash": "7c983a4e8433",
   "files": [],
@@ -127,6 +133,24 @@
  },
  "sea_salt_taffy": {
   "hash": "4d6e1b7779b1",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "forge_flatbread": {
+  "hash": "591c08017f3e",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "cinder_skewer": {
+  "hash": "6f73e5ad6a8c",
+  "files": [],
+  "tags": [],
+  "lang": []
+ },
+ "furnace_toffee": {
+  "hash": "e88f20ed28d4",
   "files": [],
   "tags": [],
   "lang": []

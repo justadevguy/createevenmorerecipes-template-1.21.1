@@ -245,6 +245,18 @@ FOODS = [
     ("sea_salt_taffy", (3, 0.3), ("blob", (90, 180, 180), (190, 236, 226), (250, 250, 240)),
      ("shapeless", ["minecraft:sugar", "minecraft:sugar", "minecraft:kelp"], 3),
      {"tip": "A sea sweet. A burst of speed under water.", "hooks": {"eat": [("effect", "minecraft:dolphins_grace", 15, 0)]}}),
+    # Trial Chambers IV chat 3: foundry foods
+    ("forge_flatbread", (6, 0.7), ("swirl", (176, 116, 64), (232, 186, 116), (80, 60, 50)),
+     ("baking", ["create:dough", "minecraft:charcoal", "minecraft:baked_potato"], 2, {"time": 200, "heat": "heated"}),
+     {"tip": "A foundry food. It takes the heat off you for a short while.",
+      "hooks": {"eat": [("effect", "minecraft:fire_resistance", 20, 0)]}}),
+    ("cinder_skewer", (9, 0.8), ("blob", (150, 70, 40), (220, 130, 60), (255, 190, 80)),
+     ("shapeless", ["minecraft:stick", "minecraft:cooked_porkchop", "minecraft:blaze_powder"], 1),
+     {"tip": "A foundry food. Hot and filling: a short spell of strength.",
+      "hooks": {"eat": [("effect", "minecraft:strength", 20, 0)]}}),
+    ("furnace_toffee", (3, 0.3), ("blob", (160, 90, 30), (230, 160, 60), (255, 220, 140)),
+     ("shapeless", ["minecraft:sugar", "minecraft:sugar", "minecraft:magma_cream"], 3),
+     {"tip": "A foundry sweet. A burst of haste.", "hooks": {"eat": [("effect", "minecraft:haste", 20, 0)]}}),
 ]
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]

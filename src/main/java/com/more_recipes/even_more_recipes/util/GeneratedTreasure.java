@@ -54,6 +54,7 @@ public final class GeneratedTreasure {
         TradeKit.buys("minecraft:cartographer", 3, "createevenmorerecipes:howler_horn", 1, 6);
         find("hollow_idol", Rarity.EPIC, 64);
         TradeKit.buys("minecraft:librarian", 4, "createevenmorerecipes:hollow_idol", 1, 16);
+        find("forge_ember", Rarity.UNCOMMON, 64);
         find("salvaged_rotor", Rarity.COMMON, 64);
         find("salvaged_wingcloth", Rarity.COMMON, 64);
         find("salvaged_altimeter", Rarity.UNCOMMON, 64);

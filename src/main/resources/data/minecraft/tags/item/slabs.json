@@ -224,6 +224,8 @@
     "createevenmorerecipes:brine_bricks_slab",
     "createevenmorerecipes:riveted_prismarine_slab",
     "createevenmorerecipes:sovereign_bricks_slab",
+    "createevenmorerecipes:ember_brick_slab",
+    "createevenmorerecipes:foundry_plating_slab",
     "createevenmorerecipes:gun_pit_boards_slab"
   ]
 }

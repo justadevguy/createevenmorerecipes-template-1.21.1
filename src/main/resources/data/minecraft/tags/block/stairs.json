@@ -279,6 +279,8 @@
     "createevenmorerecipes:brine_bricks_stairs",
     "createevenmorerecipes:riveted_prismarine_stairs",
     "createevenmorerecipes:sovereign_bricks_stairs",
+    "createevenmorerecipes:ember_brick_stairs",
+    "createevenmorerecipes:foundry_plating_stairs",
     "createevenmorerecipes:gun_pit_boards_stairs"
   ]
 }

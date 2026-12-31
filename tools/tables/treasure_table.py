@@ -100,6 +100,10 @@ TREASURE = [
     {"id": "hollow_idol", "rarity": "epic", "name": "Hollow Idol", "look": ("vase", (60, 30, 80), (200, 120, 240)),
      "found": [("chest", "pillager_outpost", 0.03, 1)], "trades": [("librarian", 4, "buys", 1, 16)],
      "info": "A crowned figure the Dread's priests carry. Found in the vaults of their camps and watch towers."},
+    # Trial Chambers IV chat 3
+    {"id": "forge_ember", "name": "Forge Ember", "rarity": "uncommon", "look": ("lump", (170, 60, 24), (255, 190, 80)),
+     "found": [("chest", "nether_bridge", 0.25, 2), ("chest", "bastion_other", 0.2, 2), ("chest", "ruined_portal", 0.15, 1)],
+     "info": "A coal that never burns out, from the Ember Foundry and the Nether's old halls. The Slag Maul, Foundry armour and Forge Tongs use it."},
   # War Ruins V chat 1: air salvage (from flyers), worked on the War Salvage Bench
   {"id": "salvaged_rotor", "rarity": "common", "look": ("gear", (122, 128, 140), (176, 132, 60)),
    "found": [("mob", "phantom", 0.3, 2), ("mob", "blaze", 0.1)], "info": "A bent rotor torn from something that flew. Work it on a War Salvage Bench."},
