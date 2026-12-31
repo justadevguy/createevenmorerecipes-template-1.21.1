@@ -1004,7 +1004,6 @@ ENEMIES = [
      "phases": [(0.5, "The Beast Master loosens the pack!", [("summon", "createevenmorerecipes:warband_hound", 3, 400), ("leap", 90)])],
      "loot": [("createevenmorerecipes:beast_seal", 1, 1), ("minecraft:emerald", 8, 16), ("minecraft:lead", 1, 2)],
      "about": "Hides in the smugglers' tunnel with a pack. While a hound is near, they take half damage: kill the hounds first."},
-<<<<<<< HEAD
     # Village Siege II chat 4: the road to the keep and its master
     {"id": "war_wagon", "name": "War Wagon", "base": "body", "health": 320, "armor": 12, "damage": 10, "speed": 0.2,
      "knockback": 1, "boss": "yellow", "xp": 120, "egg": (0x4a3420, 0xc0402c),
@@ -1074,7 +1073,6 @@ ENEMIES = [
               ("minecraft:enchanted_golden_apple", 1, 1)],
      "about": "The one who took the Warlord's seat. A sweeping blade first; then the warband is called in and charges are cut "
               "across the court; last, fire and rings. Break the standard to stop the calls and the blade to stop the slams."},
-=======
     # Trial Chambers IV chat 4: the deep works' boss
     {"id": "crucible_engine", "name": "The Crucible Engine", "base": "body", "health": 520, "armor": 14, "damage": 12,
      "speed": 0.19, "knockback": 1.0, "boss": "yellow", "xp": 120, "machine": True, "egg": (0x35282a, 0xffb040),
@@ -1107,5 +1105,4 @@ ENEMIES = [
      "loot": [("createevenmorerecipes:crucible_heart", 1, 1), ("minecraft:emerald", 16, 32), ("minecraft:diamond", 1, 3),
               ("minecraft:totem_of_undying", 1, 1, 0.35)],
      "about": "The heart of the Ember Foundry, woken with a Crucible Key. Break its furnace to stop the help and its spout to stop the pours."},
->>>>>>> origin/main
 ]
