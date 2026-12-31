@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PTP"
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    },
+    "P": {
+      "item": "minecraft:polished_blackstone"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:dread_mine"
+  }
+}

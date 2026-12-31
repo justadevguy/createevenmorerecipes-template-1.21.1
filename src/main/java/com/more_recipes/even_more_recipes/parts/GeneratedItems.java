@@ -155,6 +155,9 @@ public final class GeneratedItems {
         add("sigil_vigor", new Item.Properties().stacksTo(16));
         add("sigil_swiftness", new Item.Properties().stacksTo(16));
         add("sigil_delving", new Item.Properties().stacksTo(16));
+        add("sigil_ruin", new Item.Properties().stacksTo(16));
+        add("sigil_thorns", new Item.Properties().stacksTo(16));
+        add("sigil_lantern", new Item.Properties().stacksTo(16));
         add("warband_pennant", new Item.Properties().stacksTo(16));
         add("command_map_scrap", new Item.Properties().stacksTo(16));
         add("command_map", new Item.Properties().stacksTo(1));

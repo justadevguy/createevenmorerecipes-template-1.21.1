@@ -93,4 +93,10 @@ SETS = [
      "names": {"flail": "Militia War Flail"}, "durability": 1100, "speed": 5.0, "bonus": 2.5, "enchant": 12, "stick": "minecraft:spruce_log",
      "colours": ((70, 78, 90), (200, 206, 214)), "on_hit": [("knockback", 0.8)],
      "about": "The militia's long arms. Each blow drives the foe back."},
+    # Dread Trials III chat 2
+    {"set": "gloam", "name": "Gloam", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["glaive:sword", "flail"],
+     "durability": 2000, "speed": 7.0, "bonus": 4.0, "enchant": 18, "fireproof": True, "stick": "minecraft:breeze_rod", "colours": ((28, 22, 66), (150, 190, 255)),
+     "on_hit": [("effect", "minecraft:slowness", 3, 1)],
+     "hooks": {"hit": [("chance", 0.3, [("arc", 4, 4, 2), ("sound", "minecraft:block.amethyst_block.hit", 1.0, 0.5)])]},
+     "about": "Twilight steel. What it hits is slowed, and now and then the dusk leaps to two foes nearby."},
 ]

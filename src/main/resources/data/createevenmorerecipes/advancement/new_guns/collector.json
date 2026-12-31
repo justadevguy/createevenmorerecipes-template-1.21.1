@@ -225,6 +225,36 @@
           }
         ]
       }
+    },
+    "gloam_line_rifle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:gloam_line_rifle\"}"
+            }
+          }
+        ]
+      }
+    },
+    "banisher_carbine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz:modern_kinetic_gun"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{GunId:\"createevenmorerecipes:banisher_carbine\"}"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -269,6 +299,12 @@
     ],
     [
       "rivet_driver"
+    ],
+    [
+      "gloam_line_rifle"
+    ],
+    [
+      "banisher_carbine"
     ]
   ]
 }

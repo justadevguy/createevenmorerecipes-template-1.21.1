@@ -165,7 +165,7 @@ table("vault", "minecraft:vault", ({"type": "minecraft:uniform", "min": 3, "max"
     # Machine parts and upgrades found only here (fittings_table.py, upgrades_table.py), and the trophies
     (1, [item(part, 2) for part in ("dread_rotor", "dread_catalyst", "dread_gearset", "dread_lens")]
      + [{"type": "minecraft:empty", "weight": 4}]),
-    (1, [item("sigil_" + name) for name in SIGILS] + [{"type": "minecraft:empty", "weight": 8}]),
+    (1, [item("sigil_" + name) for name in SIGILS] + [{"type": "minecraft:empty", "weight": len(SIGILS)}]),
     (1, [item("champion_sigil", 2), item("sanctum_idol", 1), {"type": "minecraft:empty", "weight": 9}]))
 
 table("guardian", "minecraft:entity", (1, [item("guardian_skull")]), (1, [item("dread_key", count=(2, 3))]),
@@ -196,12 +196,14 @@ def spawner_rolls(name, rolls, extra):
     g.write_json(g.DATA / ("loot_table/dread/%s.json" % name), data)
 
 
-SIGILS_LOOT = [item("sigil_" + name) for name in SIGILS]
+# New sigils do not raise the chance of getting one: together they weigh 8 parts, everything beside them counts len(SIGILS)-fold
+SIGILS_LOOT = [item("sigil_" + name, 8) for name in SIGILS]
+N = len(SIGILS)
 spawner_rolls("spawner_reward_2", 2, [item("dreadite_shard"), {"type": "minecraft:empty", "weight": 3}])
-spawner_rolls("spawner_reward_3", 3, SIGILS_LOOT + [item("dreadite_shard", 4, (1, 2)), {"type": "minecraft:empty", "weight": 24}])
+spawner_rolls("spawner_reward_3", 3, SIGILS_LOOT + [item("dreadite_shard", 4 * N, (1, 2)), {"type": "minecraft:empty", "weight": 24 * N}])
 table("pact_bonus", "minecraft:chest", (1, [
-    item("minecraft:diamond", 5, (2, 4)), item("dreadite_shard", 4, (1, 3)), item("minecraft:golden_apple", 3, (1, 2)),
-    item("minecraft:book", 3, functions=[enchanted(30)]), item("champion_sigil", 1)] + SIGILS_LOOT))
+    item("minecraft:diamond", 5 * N, (2, 4)), item("dreadite_shard", 4 * N, (1, 3)), item("minecraft:golden_apple", 3 * N, (1, 2)),
+    item("minecraft:book", 3 * N, functions=[enchanted(30)]), item("champion_sigil", N)] + SIGILS_LOOT))
 
 
 def potion(effect, ticks, amplifier=0):
