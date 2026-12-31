@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:find",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "createevenmorerecipes:entities/warband_sergeant"
+    },
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.5
+    }
+  ],
+  "item": "createevenmorerecipes:toll_coin",
+  "max": 3,
+  "replace": false
+}

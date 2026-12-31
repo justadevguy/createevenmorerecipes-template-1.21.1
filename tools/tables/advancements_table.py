@@ -341,6 +341,13 @@ ADVANCEMENTS = [
     ("trial_rooms/overheat", "overheat_trophy", "trial_rooms/ember_shard", "Under Pressure", "Hold out at the Overheating Boiler", {"frame": "goal"}),
     ("trial_rooms/forgemaster", "forgemaster_core", "trial_rooms/ember_key", "Clocking Off", "Defeat the Forgemaster",
      {"kill": "createevenmorerecipes:forgemaster", "frame": "challenge", "xp": 100}),
+    # Village Siege II chat 2
+    ("village_siege/quartermaster", "toll_seal", "village_siege/hamlet_freed", "No More Tolls", "Defeat the Iron Quartermaster",
+     {"kill": "createevenmorerecipes:warband_quartermaster", "frame": "goal"}),
+    ("village_siege/beastmaster", "beast_seal", "village_siege/hamlet_freed", "Off the Leash", "Defeat the Beast Master",
+     {"kill": "createevenmorerecipes:warband_beastmaster", "frame": "goal"}),
+    ("village_siege/pit_cleared", "pit_seal", "village_siege/hamlet_freed", "Nobody's Sport", "Win the prisoners free in the Gladiator Pit", {"frame": "goal"}),
+    ("village_siege/writ", "usurpers_writ", "village_siege/hamlet_freed", "Three Seals", "Bind the captains' seals into the Usurper's Writ", {"frame": "challenge"}),
     # War Ruins V chat 1: anti-air
     ("war_ruins/air_salvage", "salvaged_wingcloth", "war_ruins/borer", "Fallen From Above", "Take salvage from something that flew",
      {"get": ["salvaged_rotor", "salvaged_wingcloth", "salvaged_altimeter"]}),

@@ -39,6 +39,15 @@ public final class GeneratedTreasure {
         find("village_deed", Rarity.UNCOMMON, 64);
         TradeKit.buys("minecraft:cartographer", 2, "createevenmorerecipes:village_deed", 1, 8);
         TradeKit.buys("minecraft:mason", 3, "createevenmorerecipes:village_deed", 1, 8);
+        find("toll_coin", Rarity.COMMON, 64);
+        TradeKit.buys("minecraft:toolsmith", 2, "createevenmorerecipes:toll_coin", 4, 3);
+        TradeKit.buys("minecraft:cartographer", 2, "createevenmorerecipes:toll_coin", 3, 3);
+        find("smugglers_ledger", Rarity.UNCOMMON, 64);
+        TradeKit.buys("minecraft:cartographer", 3, "createevenmorerecipes:smugglers_ledger", 1, 6);
+        TradeKit.buys("minecraft:librarian", 3, "createevenmorerecipes:smugglers_ledger", 1, 6);
+        find("pit_token", Rarity.UNCOMMON, 64);
+        TradeKit.buys("minecraft:weaponsmith", 2, "createevenmorerecipes:pit_token", 1, 3);
+        TradeKit.buys("minecraft:butcher", 2, "createevenmorerecipes:pit_token", 2, 3);
         find("dread_splinter", Rarity.UNCOMMON, 64);
         TradeKit.buys("minecraft:cleric", 2, "createevenmorerecipes:dread_splinter", 2, 3);
         find("howler_horn", Rarity.RARE, 64);
@@ -61,6 +70,8 @@ public final class GeneratedTreasure {
         TradeKit.sells("minecraft:toolsmith", 3, "create:propeller", 1, 3);
         TradeKit.sells("minecraft:butcher", 3, "create:whisk", 1, 3);
         TradeKit.sells("minecraft:toolsmith", 4, "create:brass_hand", 1, 6);
+        TradeKit.sells("minecraft:cleric", 4, "createevenmorerecipes:rally_flask", 1, 8);
+        TradeKit.sells("minecraft:leatherworker", 3, "createevenmorerecipes:field_dressing", 2, 6);
         // </table>
     }
 

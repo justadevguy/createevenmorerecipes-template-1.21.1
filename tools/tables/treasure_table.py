@@ -77,6 +77,19 @@ TREASURE = [
      "found": [("chest", "village/village_weaponsmith", 0.05)],
      "trades": [("cartographer", 2, "buys", 1, 8), ("mason", 3, "buys", 1, 8)],
      "info": "A village's written thanks for holding it. Cartographers and masons pay well for one."},
+    # Village Siege II chat 2: the captains' hoards
+    {"id": "toll_coin", "rarity": "common", "look": ("coin", (184, 150, 80), (110, 84, 40)),
+     "found": [("mob", "createevenmorerecipes:warband_skirmisher", 0.12, 2), ("mob", "createevenmorerecipes:warband_sergeant", 0.5, 3)],
+     "trades": [("toolsmith", 2, "buys", 4, 3), ("cartographer", 2, "buys", 3, 3)],
+     "info": "Money the Iron Quartermaster squeezed from travellers. Villagers are glad to have it back."},
+    {"id": "smugglers_ledger", "rarity": "uncommon", "look": ("tablet", (120, 92, 64), (220, 204, 168)),
+     "found": [("mob", "createevenmorerecipes:warband_beastmaster", 1.0, 2), ("mob", "createevenmorerecipes:warband_hound", 0.05)],
+     "trades": [("cartographer", 3, "buys", 1, 6), ("librarian", 3, "buys", 1, 6)],
+     "info": "Who was paid, and for what. A cartographer or librarian will buy it."},
+    {"id": "pit_token", "rarity": "uncommon", "look": ("coin", (150, 160, 170), (176, 72, 56)),
+     "found": [("mob", "createevenmorerecipes:warband_shield_bearer", 0.2, 2)],
+     "trades": [("weaponsmith", 2, "buys", 1, 3), ("butcher", 2, "buys", 2, 3)],
+     "info": "A fighter's tally from the pit. Smiths and butchers pay for them."},
     # Dread Trials III chat 1: what the incursion leaves behind
     {"id": "dread_splinter", "name": "Dread Splinter", "rarity": "uncommon", "look": ("crystal", (120, 50, 170), (230, 180, 255)),
      "found": [("chest", "pillager_outpost", 0.15, 2)], "trades": [("cleric", 2, "buys", 2, 3)],
@@ -128,4 +141,8 @@ SPARES = [
     {"item": "create:brass_hand", "info": "Brass sheets and Andesite Alloy make it; the Stamping Press and the Extruder make more for the metal.",
      "found": [("chest", "stronghold_crossing", 0.15, 1), ("chest", "woodland_mansion", 0.15, 1)],
      "trades": [("toolsmith", 4, "sells", 1, 6)]},
+    {"item": "createevenmorerecipes:rally_flask", "info": "Liberators drink to it: freed villagers sell it.", "found": [],
+     "trades": [("cleric", 4, "sells", 1, 8)]},
+    {"item": "createevenmorerecipes:field_dressing", "info": "Freed villagers sell dressings.", "found": [],
+     "trades": [("leatherworker", 3, "sells", 2, 6)]},
 ]

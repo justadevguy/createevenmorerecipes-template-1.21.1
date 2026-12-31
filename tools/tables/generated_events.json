@@ -135,5 +135,26 @@
    "block.createevenmorerecipes.overheat_boiler.tooltip.summary",
    "createevenmorerecipes.info.item.overheat_boiler"
   ]
+ },
+ "pit_gate": {
+  "hash": "e4319fbd81fa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/pit_gate.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/pit_gate.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pit_gate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pit_gate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/pit_gate.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:pit_gate"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.pit_gate",
+   "block.createevenmorerecipes.pit_gate.tooltip.summary",
+   "createevenmorerecipes.info.item.pit_gate"
+  ]
  }
 }

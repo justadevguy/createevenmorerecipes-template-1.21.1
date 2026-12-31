@@ -347,6 +347,25 @@ TRIGGERS = [
                ("blocks", "minecraft:lava", "minecraft:light", 20)],
      "done": [("say", "Every mould is cast: the seals fall"), ("sound", "minecraft:block.iron_door.open", 2.0, 0.5),
               ("blocks", "createevenmorerecipes:cinder_seal", "minecraft:air", 14)]},
+    # Village Siege II chat 2: the captains' traps
+    {"id": "alarm_gong", "name": "Warband Alarm Gong", "about": "Rings out soldiers while you are near. Break it to silence it.",
+     "boxes": [((2, 0, 7), (4, 15, 9), "minecraft:block/dark_oak_log"), ((12, 0, 7), (14, 15, 9), "minecraft:block/dark_oak_log"),
+               ((2, 15, 7), (14, 16, 9), "minecraft:block/dark_oak_planks"), ((5, 4, 7), (11, 12, 9), "minecraft:block/copper_block")],
+     "when": ("near", 6), "cooldown": 40, "strength": (1.5, 3.0), "sound": "metal",
+     "do": [("sound", "minecraft:block.bell.use", 3.0, 0.5), ("say", "The alarm gong sounds!")],
+     "call": {"mobs": ["createevenmorerecipes:warband_skirmisher"], "each": 2, "alive": 3, "budget": 6, "refill": 1800}},
+    {"id": "trip_wire_snare", "name": "Snare Wire", "about": "A wire at ankle height. Jump it or break it.",
+     "boxes": [((0, 2, 7), (16, 3, 9), "minecraft:block/white_wool"), ((7, 2, 0), (9, 3, 16), "minecraft:block/white_wool"),
+               ((7, 0, 7), (9, 3, 9), "minecraft:block/stripped_spruce_log")],
+     "collide": "none", "when": ("touch",), "cooldown": 8, "reach": 2, "strength": (0.3, 0.5),
+     "do": [("sound", "minecraft:block.tripwire.click_on", 1.5, 0.8), ("damage", 4), ("effect", "minecraft:slowness", 4, 3)]},
+    {"id": "barred_gate", "name": "Warband Barred Gate", "about": "Right-click to force it open. Something may be waiting.",
+     "boxes": [((x, 0, z), (x + 2, 16, z + 2), "minecraft:block/netherite_block") for x, z in ((1, 1), (13, 1), (7, 7), (1, 13), (13, 13))]
+              + [((0, y, 7), (16, y + 1, 9), "minecraft:block/iron_block") for y in (3, 12)]
+              + [((7, y, 0), (9, y + 1, 16), "minecraft:block/iron_block") for y in (3, 12)],
+     "when": ("use",), "once": True, "reach": 8, "sound": "metal",
+     "do": [("sound", "minecraft:block.iron_door.open", 1.5, 0.7), ("blocks", "createevenmorerecipes:barred_gate", "minecraft:air", 4),
+            ("summon", "createevenmorerecipes:warband_hound", 1)]},
     # War Ruins V chat 1
     {"id": "barrage_balloon", "name": "Barrage Balloon", "about": "A tethered balloon: flyers that come within 10 blocks snag its cable, slow down and are thrown off their dive.",
      "art": {"cloth": (128, 132, 100), "cable": (60, 62, 68)},

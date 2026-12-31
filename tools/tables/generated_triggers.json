@@ -884,6 +884,67 @@
    "createevenmorerecipes.info.item.casting_ladle"
   ]
  },
+ "alarm_gong": {
+  "hash": "303934d6a55c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/alarm_gong.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/alarm_gong.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/alarm_gong.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/alarm_gong.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:alarm_gong"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.alarm_gong",
+   "createevenmorerecipes.trigger.alarm_gong.say0",
+   "block.createevenmorerecipes.alarm_gong.tooltip.summary",
+   "createevenmorerecipes.info.item.alarm_gong"
+  ]
+ },
+ "trip_wire_snare": {
+  "hash": "02864586b8bd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/trip_wire_snare.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/trip_wire_snare.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/trip_wire_snare.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/trip_wire_snare.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:trip_wire_snare"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.trip_wire_snare",
+   "block.createevenmorerecipes.trip_wire_snare.tooltip.summary",
+   "createevenmorerecipes.info.item.trip_wire_snare"
+  ]
+ },
+ "barred_gate": {
+  "hash": "041bfce6767b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/barred_gate.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/barred_gate.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/barred_gate.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/barred_gate.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:barred_gate"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.barred_gate",
+   "block.createevenmorerecipes.barred_gate.tooltip.summary",
+   "createevenmorerecipes.info.item.barred_gate"
+  ]
+ },
  "barrage_balloon": {
   "hash": "1cfba6956916",
   "files": [
