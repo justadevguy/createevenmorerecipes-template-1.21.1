@@ -117,6 +117,9 @@ public final class MobPowers {
         EquipmentSlot slot = held.getItem() instanceof BannerItem ? EquipmentSlot.HEAD : EquipmentSlot.MAINHAND;
         mob.setItemSlot(slot, held);
         mob.setDropChance(slot, 0.0F);
+        MobSpec.Power drop = spec.power("paradrop");
+        if (drop != null)
+            MobAttacks.paradrop(mob, drop.i(0));
         mob.setHealth(mob.getMaxHealth());
     }
 
@@ -316,6 +319,11 @@ public final class MobPowers {
                         thread(level, mob.getEyePosition(), ally.getEyePosition());
             }
             case "beam" -> MobAttacks.beam(level, mob, power);
+            case "bombs" -> MobAttacks.bombs(level, mob, power);
+            case "strafe" -> MobAttacks.strafe(level, mob, power);
+            case "spot" -> MobAttacks.spot(level, mob, power);
+            case "jet" -> MobAttacks.jet(level, mob, power);
+            case "paradrop" -> MobAttacks.falling(level, mob);
             case "hook" -> MobAttacks.hook(level, mob, power);
             case "turret" -> MobAttacks.turret(level, mob, power);
             case "below" -> { // health share, then another power: it only runs once the mob is that hurt

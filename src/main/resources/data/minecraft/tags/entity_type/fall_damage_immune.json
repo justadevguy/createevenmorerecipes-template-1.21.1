@@ -1,6 +1,8 @@
 {
   "values": [
     "createevenmorerecipes:aegis_drone",
+    "createevenmorerecipes:air_marshal",
+    "createevenmorerecipes:balloon_spotter",
     "createevenmorerecipes:borer",
     "createevenmorerecipes:clockwork_leviathan",
     "createevenmorerecipes:colossus",
@@ -11,10 +13,13 @@
     "createevenmorerecipes:field_catapult",
     "createevenmorerecipes:flame_strider",
     "createevenmorerecipes:forgemaster",
+    "createevenmorerecipes:gunship_drone",
     "createevenmorerecipes:hoarfrost_engine",
+    "createevenmorerecipes:legion_bomber",
     "createevenmorerecipes:mine_layer",
     "createevenmorerecipes:repair_drone",
     "createevenmorerecipes:riptide_breeze",
+    "createevenmorerecipes:scout_kite",
     "createevenmorerecipes:sentry_turret",
     "createevenmorerecipes:siege_ram",
     "createevenmorerecipes:siege_walker",
