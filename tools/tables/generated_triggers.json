@@ -695,6 +695,68 @@
    "createevenmorerecipes.info.item.village_ward_banner"
   ]
  },
+ "dread_snare": {
+  "hash": "f2cfa5b5934c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/dread_snare_barbs.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_snare.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_snare.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_snare.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_snare.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_snare"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_snare",
+   "block.createevenmorerecipes.dread_snare.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_snare"
+  ]
+ },
+ "dread_pyre": {
+  "hash": "87266948c3f2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/dread_pyre.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_pyre.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dread_pyre.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dread_pyre.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dread_pyre"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dread_pyre",
+   "block.createevenmorerecipes.dread_pyre.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_pyre"
+  ]
+ },
+ "ward_brazier": {
+  "hash": "db89b2ac936e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/ward_brazier.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ward_brazier.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ward_brazier.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ward_brazier.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/triggers/ward_brazier.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ward_brazier"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ward_brazier",
+   "block.createevenmorerecipes.ward_brazier.tooltip.summary",
+   "createevenmorerecipes.info.item.ward_brazier"
+  ]
+ },
  "damper_lever": {
   "hash": "b72cf13581fd",
   "files": [

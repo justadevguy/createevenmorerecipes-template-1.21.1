@@ -121,3 +121,15 @@ with its own round (`dread_30_06`, `dread_12g`, also in the vault loot), and the
 ## Limits
 
 Spawners and vaults on Sable sub-levels are not found by the chunk lookup.
+
+## Incursion: waygate, tears, beacon (Dread Trials III chat 1)
+
+- **Gatehouse** (`PREFABS` piece `gatehouse`): the `dread_waygate` in its arch (`DreadWaygateBlock`/`Entity`, the only new
+  Java) takes you to the nearest Dread Sanctum. On first use it loads the Sanctum's chunks, sets a return gate on a free
+  floor spot of the structure piece (not the start's grown box) far from the spawners, and both gates remember each other.
+- **Rift Tear** (hold 90 s, in the `crater` piece) and **Dread Beacon** (crafted, defend; four waves) are lines of
+  `events_table.py`. Neither pays Dreadite, sigils or relics.
+- **Camp** (Rift Marshal) and **Watch Tower** (Tear Caller) are `PREFABS`; the new `"traps"` key puts trigger blocks on the
+  floor. Sapper, Howler, Priest, Hound and three champions are `enemies_table.py` lines.
+- **Dread Snare**, **Dread Pyre** and **Ward Brazier** are `triggers_table.py` lines. **Dread Splinter**, **Howler Horn**
+  and **Hollow Idol** are `treasure_table.py` salvage (loot only).

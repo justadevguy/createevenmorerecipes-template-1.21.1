@@ -9,6 +9,7 @@ A line is (id, icon, parent, title, description[, options]):
            {"get": [...], "every": True}  to own all of them
            {"place": "block id"}          to place it
            {"effect": "minecraft:..."}    to have the effect
+           {"code": True}                 awarded by code: an event's ("advancement", ...) action or Ruins.award
            {"enter": "structure id" | "#tag" | [ids]}   to set foot in it (a list: in every one)
            {"kill": "entity id" | "#tag" | [ids]}       to kill one (a list: one of each)
            {"frame": "goal" | "challenge"}, {"xp": 100} experience, {"hidden": True}
@@ -320,6 +321,13 @@ ADVANCEMENTS = [
      {"kill": "createevenmorerecipes:warband_warlord", "frame": "challenge", "xp": 200}),
     ("village_siege/protection", "village_ward_banner", "village_siege/great", "Under Our Banner", "Raise a Banner of Protection",
      {"place": "village_ward_banner"}),
+    # Dread Trials III chat 1
+    ('dread/waygate', 'dread_waygate', 'dread/key', 'Back Door', 'Use a Dread Waygate to reach a Sanctum', {'code': True}),
+    ('dread/tear', 'dread_splinter', 'dread/key', 'Tear It Shut', 'Hold out at a Rift Tear until it closes', {'code': True, 'frame': 'goal'}),
+    ('dread/beacon', 'dread_beacon', 'dread/key', 'Lit at Home', 'Defend a Dread Beacon through every wave', {'code': True, 'frame': 'challenge', 'xp': 200}),
+    ('dread/marshal', 'howler_horn', 'dread/key', 'Field Marshal Down', 'Kill a Dread Rift Marshal', {'kill': 'createevenmorerecipes:dread_rift_marshal'}),
+    ('dread/tear_caller', 'hollow_idol', 'dread/key', 'No More Calls', 'Kill a Dread Tear Caller', {'kill': 'createevenmorerecipes:dread_tear_caller'}),
+    ('dread/siege_brute', 'dread_splinter', 'dread/beacon', 'Gate Breaker Broken', 'Kill a Dread Siege Brute', {'kill': 'createevenmorerecipes:dread_siege_brute'}),
     # Village Siege II chat 1
     ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
     ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),

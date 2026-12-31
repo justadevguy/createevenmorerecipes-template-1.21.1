@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:hollow_idol"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.tear_caller.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.tear_caller.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/key",
+  "criteria": {
+    "dread_tear_caller": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "createevenmorerecipes:dread_tear_caller"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dread_tear_caller"
+    ]
+  ]
+}

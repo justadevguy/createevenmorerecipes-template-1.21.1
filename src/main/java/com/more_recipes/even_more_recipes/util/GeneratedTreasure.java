@@ -39,6 +39,12 @@ public final class GeneratedTreasure {
         find("village_deed", Rarity.UNCOMMON, 64);
         TradeKit.buys("minecraft:cartographer", 2, "createevenmorerecipes:village_deed", 1, 8);
         TradeKit.buys("minecraft:mason", 3, "createevenmorerecipes:village_deed", 1, 8);
+        find("dread_splinter", Rarity.UNCOMMON, 64);
+        TradeKit.buys("minecraft:cleric", 2, "createevenmorerecipes:dread_splinter", 2, 3);
+        find("howler_horn", Rarity.RARE, 64);
+        TradeKit.buys("minecraft:cartographer", 3, "createevenmorerecipes:howler_horn", 1, 6);
+        find("hollow_idol", Rarity.EPIC, 64);
+        TradeKit.buys("minecraft:librarian", 4, "createevenmorerecipes:hollow_idol", 1, 16);
         find("salvaged_rotor", Rarity.COMMON, 64);
         find("salvaged_wingcloth", Rarity.COMMON, 64);
         find("salvaged_altimeter", Rarity.UNCOMMON, 64);
