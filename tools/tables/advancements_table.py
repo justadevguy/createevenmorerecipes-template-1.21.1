@@ -328,6 +328,10 @@ ADVANCEMENTS = [
     ('dread/marshal', 'howler_horn', 'dread/key', 'Field Marshal Down', 'Kill a Dread Rift Marshal', {'kill': 'createevenmorerecipes:dread_rift_marshal'}),
     ('dread/tear_caller', 'hollow_idol', 'dread/key', 'No More Calls', 'Kill a Dread Tear Caller', {'kill': 'createevenmorerecipes:dread_tear_caller'}),
     ('dread/siege_brute', 'dread_splinter', 'dread/beacon', 'Gate Breaker Broken', 'Kill a Dread Siege Brute', {'kill': 'createevenmorerecipes:dread_siege_brute'}),
+    # Dread Trials III chat 2
+    ('dread/garrison', 'sworn_revenant', 'dread/key', 'Garrison', 'Post a Sworn Revenant, a Dread Arbalest and a Dread Pylon', {'every': True, 'get': ['createevenmorerecipes:sworn_revenant', 'createevenmorerecipes:dread_arbalest', 'createevenmorerecipes:dread_pylon']}),
+    ('dread/duskforge', 'gloam_glaive', 'dread/key', 'Dusk and Iron', 'Forge a Gloam Glaive and a Gloam Flail', {'every': True, 'get': ['createevenmorerecipes:gloam_glaive', 'createevenmorerecipes:gloam_flail'], 'frame': 'goal'}),
+    ('dread/nightveil', 'nightveil_helmet', 'dread/key', 'Unseen', 'Wear a full set of Nightveil armor', {'every': True, 'get': ['createevenmorerecipes:nightveil_%s' % p for p in ('helmet', 'chestplate', 'leggings', 'boots')], 'frame': 'goal'}),
     # Village Siege II chat 1
     ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
     ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),

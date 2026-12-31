@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:nightveil_helmet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.dread.nightveil.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.dread.nightveil.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:dread/key",
+  "criteria": {
+    "nightveil_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:nightveil_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "nightveil_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:nightveil_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "nightveil_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:nightveil_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "nightveil_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:nightveil_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nightveil_helmet"
+    ],
+    [
+      "nightveil_chestplate"
+    ],
+    [
+      "nightveil_leggings"
+    ],
+    [
+      "nightveil_boots"
+    ]
+  ]
+}

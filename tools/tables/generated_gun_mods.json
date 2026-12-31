@@ -957,11 +957,60 @@
    "createevenmorerecipes.attachment.usurper_brake.desc"
   ]
  },
+ "dreadnight_sight": {
+  "hash": "99a766a6e376",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/dreadnight_sight.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/dreadnight_sight_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/dreadnight_sight_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/dreadnight_sight.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/dreadnight_sight.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/dreadnight_sight.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.dreadnight_sight.name",
+   "createevenmorerecipes.attachment.dreadnight_sight.desc"
+  ]
+ },
+ "banishers_brake": {
+  "hash": "0e6241955b5b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/banishers_brake.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/banishers_brake_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/banishers_brake_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/banishers_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/banishers_brake.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/banishers_brake.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.banishers_brake.name",
+   "createevenmorerecipes.attachment.banishers_brake.desc"
+  ]
+ },
+ "gloam_bayonet": {
+  "hash": "3276cfbff447",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/index/attachments/gloam_bayonet.json",
+   "src/main/resources/data/createevenmorerecipes/data/attachments/gloam_bayonet_data.json",
+   "src/main/resources/assets/createevenmorerecipes/display/attachments/gloam_bayonet_display.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/gunsmith/gloam_bayonet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/uv/gloam_bayonet.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/attachment/slot/gloam_bayonet.png"
+  ],
+  "tags": [],
+  "lang": [
+   "createevenmorerecipes.attachment.gloam_bayonet.name",
+   "createevenmorerecipes.attachment.gloam_bayonet.desc"
+  ]
+ },
  "pages": {
-  "hash": "5018ac9aaa62",
+  "hash": "f905d9499e1b",
   "files": [],
   "tags": [],
   "lang": [
+   "createevenmorerecipes.info.gun.mods.dread",
    "createevenmorerecipes.info.gun.mods.kits",
    "createevenmorerecipes.info.gun.mods.bayonets",
    "createevenmorerecipes.info.gun.mods.suppressors",

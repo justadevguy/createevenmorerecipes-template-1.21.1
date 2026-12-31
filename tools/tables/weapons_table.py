@@ -100,4 +100,10 @@ SETS = [
      "hooks": {"use": [("cooldown", 10), ("dash", 1.4), ("sound", "minecraft:entity.player.attack.sweep", 1.0, 0.7)],
                "kill": [("effect", "minecraft:strength", 5, 0)]},
      "about": "The blade of a stolen crown. Use it to dash forward; every kill makes you stronger for a moment."},
+    # Dread Trials III chat 2
+    {"set": "gloam", "name": "Gloam", "material": "#createevenmorerecipes:gated/ingots/dreadite", "pieces": ["glaive:sword", "flail"],
+     "durability": 2000, "speed": 7.0, "bonus": 4.0, "enchant": 18, "fireproof": True, "stick": "minecraft:breeze_rod", "colours": ((28, 22, 66), (150, 190, 255)),
+     "on_hit": [("effect", "minecraft:slowness", 3, 1)],
+     "hooks": {"hit": [("chance", 0.3, [("arc", 4, 4, 2), ("sound", "minecraft:block.amethyst_block.hit", 1.0, 0.5)])]},
+     "about": "Twilight steel. What it hits is slowed, and now and then the dusk leaps to two foes nearby."},
 ]

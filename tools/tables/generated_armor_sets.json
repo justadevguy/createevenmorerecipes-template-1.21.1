@@ -955,5 +955,72 @@
    "item.createevenmorerecipes.liberator_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.liberator_boots"
   ]
+ },
+ "nightveil": {
+  "hash": "28996e82d504",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/nightveil_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/nightveil_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/nightveil_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/nightveil_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/nightveil_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/nightveil_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/nightveil_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/nightveil_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/nightveil_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/nightveil_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/nightveil_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/nightveil_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/nightveil_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/nightveil_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:nightveil_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:nightveil_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:nightveil_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:nightveil_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.nightveil_helmet",
+   "item.createevenmorerecipes.nightveil_helmet.tooltip.summary",
+   "item.createevenmorerecipes.nightveil_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.nightveil_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.nightveil_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.nightveil_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.nightveil_helmet",
+   "item.createevenmorerecipes.nightveil_chestplate",
+   "item.createevenmorerecipes.nightveil_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.nightveil_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.nightveil_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.nightveil_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.nightveil_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.nightveil_chestplate",
+   "item.createevenmorerecipes.nightveil_leggings",
+   "item.createevenmorerecipes.nightveil_leggings.tooltip.summary",
+   "item.createevenmorerecipes.nightveil_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.nightveil_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.nightveil_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.nightveil_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.nightveil_leggings",
+   "item.createevenmorerecipes.nightveil_boots",
+   "item.createevenmorerecipes.nightveil_boots.tooltip.summary",
+   "item.createevenmorerecipes.nightveil_boots.tooltip.condition1",
+   "item.createevenmorerecipes.nightveil_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.nightveil_boots.tooltip.condition2",
+   "item.createevenmorerecipes.nightveil_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.nightveil_boots"
+  ]
  }
 }

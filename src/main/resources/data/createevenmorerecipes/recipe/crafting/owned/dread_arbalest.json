@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "ISI",
+    " K "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:crossbow"
+    },
+    "I": {
+      "tag": "createevenmorerecipes:gated/ingots/dreadite"
+    },
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    },
+    "K": {
+      "item": "createevenmorerecipes:dread_key"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:dread_arbalest"
+  }
+}

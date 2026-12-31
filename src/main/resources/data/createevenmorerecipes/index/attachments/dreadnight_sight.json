@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.dreadnight_sight.name",
+  "display": "createevenmorerecipes:dreadnight_sight_display",
+  "data": "createevenmorerecipes:dreadnight_sight_data",
+  "tooltip": "createevenmorerecipes.attachment.dreadnight_sight.desc",
+  "type": "scope",
+  "sort": 261
+}

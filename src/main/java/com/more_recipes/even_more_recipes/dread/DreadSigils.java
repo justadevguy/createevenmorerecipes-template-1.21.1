@@ -25,9 +25,9 @@ public final class DreadSigils {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> SIGIL = COMPONENTS.register("sigil",
         () -> DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
 
-    private static final Set<String> WEAPON = Set.of("embers", "frost", "leech", "storm");
-    private static final Set<String> ARMOR = Set.of("bulwark", "vigor", "swiftness");
-    private static final Set<String> TOOL = Set.of("delving");
+    private static final Set<String> WEAPON = Set.of("embers", "frost", "leech", "storm", "ruin");
+    private static final Set<String> ARMOR = Set.of("bulwark", "vigor", "swiftness", "thorns");
+    private static final Set<String> TOOL = Set.of("delving", "lantern");
 
     private DreadSigils() {
     }

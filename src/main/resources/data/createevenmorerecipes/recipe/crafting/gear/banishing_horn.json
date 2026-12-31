@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " SS",
+    " HS",
+    "L  "
+  ],
+  "key": {
+    "S": {
+      "item": "createevenmorerecipes:dreadite_shard"
+    },
+    "H": {
+      "item": "minecraft:goat_horn"
+    },
+    "L": {
+      "item": "createevenmorerecipes:dread_splinter"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:banishing_horn"
+  }
+}
