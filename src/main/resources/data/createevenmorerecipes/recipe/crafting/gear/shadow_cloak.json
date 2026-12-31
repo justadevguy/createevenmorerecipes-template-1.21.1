@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M M",
+    "MSM",
+    "MHM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    },
+    "H": {
+      "item": "createevenmorerecipes:rift_heart"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:shadow_cloak"
+  }
+}

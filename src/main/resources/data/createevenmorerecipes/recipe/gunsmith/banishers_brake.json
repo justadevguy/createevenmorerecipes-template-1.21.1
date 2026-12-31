@@ -1,0 +1,28 @@
+{
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/plates/dreadite"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "createevenmorerecipes:gated/rods/dreadite"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "createevenmorerecipes:dread_splinter"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "group": "muzzle",
+    "id": "createevenmorerecipes:banishers_brake"
+  }
+}

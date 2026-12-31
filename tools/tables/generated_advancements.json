@@ -1891,6 +1891,39 @@
    "advancements.createevenmorerecipes.dread.siege_brute.description"
   ]
  },
+ "dread_garrison": {
+  "hash": "90ff90311db1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/garrison.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.garrison.title",
+   "advancements.createevenmorerecipes.dread.garrison.description"
+  ]
+ },
+ "dread_duskforge": {
+  "hash": "77c06e01199e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/duskforge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.duskforge.title",
+   "advancements.createevenmorerecipes.dread.duskforge.description"
+  ]
+ },
+ "dread_nightveil": {
+  "hash": "218fb1a9c5de",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/dread/nightveil.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.dread.nightveil.title",
+   "advancements.createevenmorerecipes.dread.nightveil.description"
+  ]
+ },
  "village_siege_hamlet_freed": {
   "hash": "72290a09d216",
   "files": [

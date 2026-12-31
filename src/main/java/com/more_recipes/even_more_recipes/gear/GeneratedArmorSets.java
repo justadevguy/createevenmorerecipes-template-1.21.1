@@ -61,6 +61,12 @@ public final class GeneratedArmorSets {
         ArmorSetKit.set("liberator", ArmorSetSpec.of(2, 6, 5, 2, 28, "create:brass_sheet").tough(1.0f, 0f)
             .resists("#minecraft:is_projectile", 0.35f)
                 .does(GearAction.effect("minecraft:hero_of_the_village", 15, 0)));
+        ArmorSetKit.set("nightveil", ArmorSetSpec.of(3, 6, 5, 3, 34, "createevenmorerecipes:dreadite_shard").tough(1.5f, 0f).enchant(18)
+            .resists("#minecraft:is_fall", 0.7f)
+            .resists("#minecraft:is_projectile", 0.3f)
+            .blocks("minecraft:slowness")
+                .does(GearAction.effect("minecraft:speed", 15, 0))
+                .does(GearAction.effect("minecraft:night_vision", 16, 0)));
         // </table>
     }
 }

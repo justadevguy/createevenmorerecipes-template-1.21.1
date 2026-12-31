@@ -109,7 +109,40 @@ public final class GeneratedOwned {
         new OwnedSpec("swivel_gun", "gun", 1.0F, 1.0F, 1.0D, 0.0D, 0.0D, 0.0D, 16.0D, 0, false, "", "minecraft:iron_ingot", 2.6D,
             List.of(),
             null,
-            false, 60, Map.ofEntries(Map.entry("createevenmorerecipes:swivel_shot", new OwnedSpec.Ammo(3.0D, "minecraft:explosion", List.of(Act.a("damage", 14.0D, "owner"), Act.a("knock", "away", 1.0D))))), new double[][] {{3, 0, 3, 13, 2, 13}, {6, 2, 6, 10, 9, 10}, {5, 9, 0, 11, 15, 12}, {4, 10, 11, 12, 14, 14}}, ""));
+            false, 60, Map.ofEntries(Map.entry("createevenmorerecipes:swivel_shot", new OwnedSpec.Ammo(3.0D, "minecraft:explosion", List.of(Act.a("damage", 14.0D, "owner"), Act.a("knock", "away", 1.0D))))), new double[][] {{3, 0, 3, 13, 2, 13}, {6, 2, 6, 10, 9, 10}, {5, 9, 0, 11, 15, 12}, {4, 10, 11, 12, 14, 14}}, ""),
+        new OwnedSpec("dread_arbalest", "turret", 0.9F, 1.1F, 44.0D, 8.0D, 0.0D, 0.0D, 28.0D, 60, false, "minecraft:witch", "createevenmorerecipes:dreadite_shard", 2.6D,
+            List.of(Act.a("damage", 16.0D, "owner"), Act.a("effect", "minecraft:slowness", 3, 1), Act.a("sound", "minecraft:item.crossbow.shoot", 1.0D, 0.5D)),
+            new BoxSpec(256, 32, List.of(
+                new BoxSpec.Cube("foot", "", 0, 0, -7.0F, 0.0F, -1.0F, 14, 2, 2),
+                new BoxSpec.Cube("foot2", "", 32, 0, -1.0F, 0.0F, -7.0F, 2, 2, 14),
+                new BoxSpec.Cube("post", "", 64, 0, -2.0F, 2.0F, -2.0F, 4, 8, 4),
+                new BoxSpec.Cube("stock", "head", 80, 0, -2.0F, 10.0F, -7.0F, 4, 3, 15),
+                new BoxSpec.Cube("bow", "head", 118, 0, -12.0F, 11.0F, 5.0F, 24, 2, 2),
+                new BoxSpec.Cube("cord", "head", 170, 0, -11.0F, 12.0F, -1.0F, 22, 1, 1),
+                new BoxSpec.Cube("bolt", "head", 216, 0, -1.0F, 13.0F, -2.0F, 2, 1, 13))),
+            false, 40, Map.ofEntries(), new double[][] {}, ""),
+        new OwnedSpec("dread_pylon", "turret", 0.7F, 1.5F, 40.0D, 8.0D, 0.0D, 0.0D, 9.0D, 50, true, "minecraft:soul_fire_flame", "createevenmorerecipes:dreadite_shard", 2.6D,
+            List.of(Act.a("damage", 3.0D, "owner"), Act.a("effect", "minecraft:weakness", 3, 0), Act.a("sound", "minecraft:block.amethyst_block.chime", 0.6D, 0.6D)),
+            new BoxSpec(256, 32, List.of(
+                new BoxSpec.Cube("base", "", 0, 0, -6.0F, 0.0F, -6.0F, 12, 2, 12),
+                new BoxSpec.Cube("shaft", "", 48, 0, -3.0F, 2.0F, -3.0F, 6, 14, 6),
+                new BoxSpec.Cube("ring", "", 72, 0, -4.0F, 16.0F, -4.0F, 8, 2, 8),
+                new BoxSpec.Cube("shard", "head", 104, 0, -2.0F, 19.0F, -2.0F, 4, 6, 4))),
+            false, 40, Map.ofEntries(), new double[][] {}, ""),
+        new OwnedSpec("sworn_revenant", "guard", 0.6F, 1.95F, 60.0D, 12.0D, 9.0D, 0.3D, 18.0D, 0, false, "", "createevenmorerecipes:dreadite_shard", 2.6D,
+            List.of(),
+            new BoxSpec(256, 16, List.of(
+                new BoxSpec.Cube("leg_l", "leg_l", 0, 0, 0.0F, 0.0F, -2.0F, 4, 12, 4),
+                new BoxSpec.Cube("leg_r", "leg_r", 16, 0, -4.0F, 0.0F, -2.0F, 4, 12, 4),
+                new BoxSpec.Cube("body", "", 32, 0, -4.0F, 12.0F, -2.0F, 8, 12, 4),
+                new BoxSpec.Cube("breast", "", 56, 0, -3.0F, 16.0F, 2.0F, 6, 6, 1),
+                new BoxSpec.Cube("arm_l", "arm_l", 70, 0, 4.0F, 12.0F, -2.0F, 3, 12, 4),
+                new BoxSpec.Cube("arm_r", "arm_r", 84, 0, -7.0F, 12.0F, -2.0F, 3, 12, 4),
+                new BoxSpec.Cube("head", "head", 98, 0, -4.0F, 24.0F, -4.0F, 8, 8, 8),
+                new BoxSpec.Cube("crest", "head", 130, 0, -1.0F, 32.0F, -4.0F, 2, 3, 8),
+                new BoxSpec.Cube("eye", "head", 150, 0, -3.0F, 28.0F, 4.0F, 2, 1, 1),
+                new BoxSpec.Cube("eye", "head", 156, 0, 1.0F, 28.0F, 4.0F, 2, 1, 1))),
+            false, 40, Map.ofEntries(), new double[][] {}, ""));
 
     private GeneratedOwned() {
     }

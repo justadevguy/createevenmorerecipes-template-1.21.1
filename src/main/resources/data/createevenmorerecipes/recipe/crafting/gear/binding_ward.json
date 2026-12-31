@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ASA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "createevenmorerecipes:dread_splinter"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "createevenmorerecipes:binding_ward"
+  }
+}

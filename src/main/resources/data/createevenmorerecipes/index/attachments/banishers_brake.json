@@ -1,0 +1,8 @@
+{
+  "name": "createevenmorerecipes.attachment.banishers_brake.name",
+  "display": "createevenmorerecipes:banishers_brake_display",
+  "data": "createevenmorerecipes:banishers_brake_data",
+  "tooltip": "createevenmorerecipes.attachment.banishers_brake.desc",
+  "type": "muzzle",
+  "sort": 261
+}

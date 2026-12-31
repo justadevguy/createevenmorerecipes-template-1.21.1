@@ -170,5 +170,53 @@
    "block.createevenmorerecipes.swivel_gun.tooltip.summary",
    "createevenmorerecipes.info.item.swivel_gun"
   ]
+ },
+ "dread_arbalest": {
+  "hash": "cb64ced56eee",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/dread_arbalest.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_arbalest.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_arbalest.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/dread_arbalest.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_arbalest",
+   "item.createevenmorerecipes.dread_arbalest.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_arbalest",
+   "entity.createevenmorerecipes.dread_arbalest"
+  ]
+ },
+ "dread_pylon": {
+  "hash": "da110bb5004c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/dread_pylon.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/dread_pylon.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_pylon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/dread_pylon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_pylon",
+   "item.createevenmorerecipes.dread_pylon.tooltip.summary",
+   "createevenmorerecipes.info.item.dread_pylon",
+   "entity.createevenmorerecipes.dread_pylon"
+  ]
+ },
+ "sworn_revenant": {
+  "hash": "fff899f37503",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/owned/sworn_revenant.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/sworn_revenant.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sworn_revenant.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/owned/sworn_revenant.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.sworn_revenant",
+   "item.createevenmorerecipes.sworn_revenant.tooltip.summary",
+   "createevenmorerecipes.info.item.sworn_revenant",
+   "entity.createevenmorerecipes.sworn_revenant"
+  ]
  }
 }

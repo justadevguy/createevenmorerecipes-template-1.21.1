@@ -106,4 +106,10 @@ ARMOR_SETS = [
      "repair": "create:brass_sheet", "craft": {"P": "create:brass_sheet", "C": "fire_mechanism"},
      "resists": [("#minecraft:is_projectile", 0.35)], "does": [("effect", "minecraft:hero_of_the_village", 15, 1)],
      "info": "The colours of the freed hamlets: arrows count for less and villagers trade kindly."},
+    # Dread Trials III chat 2
+    {"id": "nightveil", "name": "Nightveil", "points": (3, 6, 5, 3), "durability": 34, "look": ("0C0A1E", "1E2458", "3E5CA8", "A8C8FF"),
+     "tough": 1.5, "enchant": 18, "repair": "dreadite_shard", "craft": {"P": "dreadite_shard", "C": "minecraft:phantom_membrane"},
+     "resists": [("#minecraft:is_fall", 0.7), ("#minecraft:is_projectile", 0.3)], "blocks": ["minecraft:slowness"],
+     "does": [("effect", "minecraft:speed", 15, 1), ("effect", "minecraft:night_vision", 16, 1)],
+     "info": "Stalker's weave of the Dread: fleet, quiet-footed, and it sees in the dark."},
 ]

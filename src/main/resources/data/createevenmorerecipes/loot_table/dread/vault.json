@@ -294,6 +294,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_ruin",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
           "name": "createevenmorerecipes:sigil_bulwark",
           "weight": 1
         },
@@ -309,12 +314,22 @@
         },
         {
           "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_thorns",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
           "name": "createevenmorerecipes:sigil_delving",
           "weight": 1
         },
         {
+          "type": "minecraft:item",
+          "name": "createevenmorerecipes:sigil_lantern",
+          "weight": 1
+        },
+        {
           "type": "minecraft:empty",
-          "weight": 8
+          "weight": 11
         }
       ]
     },
