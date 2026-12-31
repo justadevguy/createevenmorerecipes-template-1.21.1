@@ -77,6 +77,16 @@ TREASURE = [
      "found": [("chest", "village/village_weaponsmith", 0.05)],
      "trades": [("cartographer", 2, "buys", 1, 8), ("mason", 3, "buys", 1, 8)],
      "info": "A village's written thanks for holding it. Cartographers and masons pay well for one."},
+    # Dread Trials III chat 1: what the incursion leaves behind
+    {"id": "dread_splinter", "name": "Dread Splinter", "rarity": "uncommon", "look": ("crystal", (120, 50, 170), (230, 180, 255)),
+     "found": [("chest", "pillager_outpost", 0.15, 2)], "trades": [("cleric", 2, "buys", 2, 3)],
+     "info": "A sliver of the tear the Dread came through. Incursion mobs, camps and Rift Tears leave them; a Dread Beacon and a Ward Brazier are made of them."},
+    {"id": "howler_horn", "name": "Howler Horn", "rarity": "rare", "look": ("bone", (190, 150, 205), (110, 60, 130)),
+     "found": [("chest", "pillager_outpost", 0.08, 1)], "trades": [("cartographer", 3, "buys", 1, 6)],
+     "info": "Taken from Dread Howlers and Rift Marshals. Cartographers pay for proof of where they were."},
+    {"id": "hollow_idol", "rarity": "epic", "name": "Hollow Idol", "look": ("vase", (60, 30, 80), (200, 120, 240)),
+     "found": [("chest", "pillager_outpost", 0.03, 1)], "trades": [("librarian", 4, "buys", 1, 16)],
+     "info": "A crowned figure the Dread's priests carry. Found in the vaults of their camps and watch towers."},
 ]
 
 SPARES = [

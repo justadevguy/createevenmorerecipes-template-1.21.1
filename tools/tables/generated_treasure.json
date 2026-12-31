@@ -375,6 +375,75 @@
    ]
   ]
  },
+ "dread_splinter": {
+  "hash": "7144c0b1776b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/dread_splinter.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dread_splinter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/dread_splinter_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.dread_splinter",
+   "item.createevenmorerecipes.dread_splinter.tooltip.summary",
+   "item.createevenmorerecipes.dread_splinter.tooltip.condition1",
+   "item.createevenmorerecipes.dread_splinter.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dread_splinter"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/dread_splinter_0"
+   ]
+  ]
+ },
+ "howler_horn": {
+  "hash": "21612d33c916",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/howler_horn.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/howler_horn.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/howler_horn_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.howler_horn",
+   "item.createevenmorerecipes.howler_horn.tooltip.summary",
+   "item.createevenmorerecipes.howler_horn.tooltip.condition1",
+   "item.createevenmorerecipes.howler_horn.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.howler_horn"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/howler_horn_0"
+   ]
+  ]
+ },
+ "hollow_idol": {
+  "hash": "d26b37e6b645",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/treasure/hollow_idol.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hollow_idol.json",
+   "src/main/resources/data/createevenmorerecipes/loot_modifiers/find/hollow_idol_0.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.hollow_idol",
+   "item.createevenmorerecipes.hollow_idol.tooltip.summary",
+   "item.createevenmorerecipes.hollow_idol.tooltip.condition1",
+   "item.createevenmorerecipes.hollow_idol.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.hollow_idol"
+  ],
+  "json": [
+   [
+    "src/main/resources/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+    "entries",
+    "createevenmorerecipes:find/hollow_idol_0"
+   ]
+  ]
+ },
  "create_shaft": {
   "hash": "2249d77e6083",
   "files": [
