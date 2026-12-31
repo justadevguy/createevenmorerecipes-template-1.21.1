@@ -3343,6 +3343,12 @@ PREFABS = [
      "loot": [("createevenmorerecipes:dread_splinter", 1, 3, 6), ("minecraft:experience_bottle", 2, 6, 4), ("minecraft:ominous_bottle", 1, 1, 1),
               ("minecraft:diamond", 1, 2, 2)],
      "prize": "createevenmorerecipes:hollow_idol", "tree": "dread", "group": "dread", "spacing": 56, "about": "Find a Dread Watch Tower"},
+    # Village Siege II chat 1
+    {"id": "occupied_hamlet", "name": "Occupied Hamlet", "piece": "hamlet", "theme": "mud", "event": "hamlet_banner", "tree": "village_siege",
+     "about": "Find a hamlet the warband holds", "mobs": [("pillager", 3), ("warband_skirmisher", 2), ("warband_hound", 1)],
+     "elites": [("warband_sergeant", 1), ("warband_torchbearer", 2)], "spacing": 48,
+     "loot": [("minecraft:emerald", 2, 8, 5), ("minecraft:bread", 3, 8, 6), ("minecraft:arrow", 8, 24, 4),
+              ("minecraft:golden_apple", 1, 1, 1)]},
 ]
 from prefabs import expand  # noqa: E402
 

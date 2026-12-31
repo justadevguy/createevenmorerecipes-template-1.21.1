@@ -328,4 +328,7 @@ ADVANCEMENTS = [
     ('dread/marshal', 'howler_horn', 'dread/key', 'Field Marshal Down', 'Kill a Dread Rift Marshal', {'kill': 'createevenmorerecipes:dread_rift_marshal'}),
     ('dread/tear_caller', 'hollow_idol', 'dread/key', 'No More Calls', 'Kill a Dread Tear Caller', {'kill': 'createevenmorerecipes:dread_tear_caller'}),
     ('dread/siege_brute', 'dread_splinter', 'dread/beacon', 'Gate Breaker Broken', 'Kill a Dread Siege Brute', {'kill': 'createevenmorerecipes:dread_siege_brute'}),
+    # Village Siege II chat 1
+    ("village_siege/hamlet_freed", "hamlet_banner", "village_siege/root", "Free at Last", "Free an occupied hamlet", {"frame": "goal"}),
+    ("village_siege/safe_passage", "minecraft:wandering_trader_spawn_egg", "village_siege/hamlet_freed", "Safe Passage", "Get a supply caravan through"),
 ]

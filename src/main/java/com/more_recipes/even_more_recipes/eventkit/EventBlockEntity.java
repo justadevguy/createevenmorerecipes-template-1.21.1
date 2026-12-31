@@ -1,9 +1,18 @@
 package com.more_recipes.even_more_recipes.eventkit;
 
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.entity.npc.WanderingTrader;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.Direction;
 import com.more_recipes.even_more_recipes.acts.Act;
 import com.more_recipes.even_more_recipes.acts.Acts;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.ruins.WarDrumBlockEntity;
+import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -40,6 +49,11 @@ import net.minecraft.world.phys.Vec3;
 public class EventBlockEntity extends WarDrumBlockEntity {
     private int round, held, health, pacts; // pacts: a bit for each one sworn
     private boolean champion;
+    private final List<UUID> wards = new ArrayList<>();
+    private Direction heading = Direction.NORTH;
+    private BlockPos leadAt = BlockPos.ZERO; // where the first ward was last seen
+    private double best; // the least distance to the goal so far
+    private int stuck;
 
     public EventBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -84,6 +98,11 @@ public class EventBlockEntity extends WarDrumBlockEntity {
             perPlayer = spec.perPlayer();
             round = held = 0;
             health = spec.defend();
+            heading = player.getDirection();
+            wards.clear();
+            leadAt = worldPosition;
+            best = spec.wards().escort();
+            stuck = 0;
         }
         boolean idle = wave() == 0;
         super.strike(player);
@@ -117,7 +136,7 @@ public class EventBlockEntity extends WarDrumBlockEntity {
 
     @Override
     protected boolean cycles() {
-        return spec().endless() || spec().hold() > 0;
+        return spec().endless() || spec().hold() > 0 || spec().wards().escort() > 0;
     }
 
     @Override
@@ -129,6 +148,8 @@ public class EventBlockEntity extends WarDrumBlockEntity {
     protected void began(ServerLevel server, int number) {
         EventSpec spec = spec();
         round++;
+        if (round == 1)
+            gather(server);
         champion = spec.champion().every() > 0 && round % spec.champion().every() == 0;
         // extra players, and every full turn of an endless event, add to the wave
         double more = spec.scale() * Math.max(0, nearby(server).size() - 1)
@@ -201,6 +222,8 @@ public class EventBlockEntity extends WarDrumBlockEntity {
     @Override
     protected boolean holdOut(ServerLevel server, List<ServerPlayer> near) {
         EventSpec spec = spec();
+        if (spec.wards().count() > 0 && guardWards(server, near))
+            return true;
         Vec3 centre = centre(server);
         if (spec.defend() > 0) {
             int hits = 0;
@@ -242,7 +265,8 @@ public class EventBlockEntity extends WarDrumBlockEntity {
 
     @Override
     protected void watch(ServerLevel server, Entity entity, List<ServerPlayer> near) {
-        Vec3 centre = centre(server);
+        Entity lead = lead(server);
+        Vec3 centre = lead != null && spec().wards().escort() > 0 ? lead.position() : centre(server);
         if (SableCompat.distanceSqr(server, entity.position(), centre) > 40 * 40) {
             BlockPos back = spot(server, entity.getType());
             entity.teleportTo(back.getX() + 0.5, back.getY(), back.getZ() + 0.5);
@@ -250,6 +274,16 @@ public class EventBlockEntity extends WarDrumBlockEntity {
         if (!(entity instanceof Mob mob))
             return;
         boolean defend = spec().defend() > 0;
+        // half of each wave goes for the wards, the rest for the players
+        if (lead instanceof LivingEntity && (mob.getId() & 1) == 0) {
+            List<Entity> all = wards.stream().map(server::getEntity).filter(e -> e != null && e.isAlive()).toList();
+            if (!all.isEmpty() && all.get(Math.floorMod(mob.getId() / 2, all.size())) instanceof LivingEntity ward) {
+                mob.setTarget(ward);
+                if (mob.distanceToSqr(ward) > 8 * 8 && mob.getNavigation().isDone())
+                    mob.getNavigation().moveTo(ward, 1.0);
+                return;
+            }
+        }
         if (mob.getTarget() == null || !mob.getTarget().isAlive()
             || defend && SableCompat.distanceSqr(server, mob.getTarget().position(), mob.position()) > 6 * 6) {
             mob.setTarget(null);
@@ -264,7 +298,8 @@ public class EventBlockEntity extends WarDrumBlockEntity {
     protected BlockPos spot(ServerLevel server, EntityType<?> type) {
         EventSpec spec = spec();
         RandomSource random = server.getRandom();
-        BlockPos middle = BlockPos.containing(centre(server));
+        // an escort's waves close on the walkers, not on the block
+        BlockPos middle = spec.wards().escort() > 0 && lead(server) != null ? leadAt : BlockPos.containing(centre(server));
         for (int attempt = 0; attempt < 60; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2;
             double out = attempt < 40 ? spec.spawnMin() + random.nextDouble() * (spec.spawnMax() - spec.spawnMin())
@@ -295,6 +330,149 @@ public class EventBlockEntity extends WarDrumBlockEntity {
             .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(table)));
         return loot.getRandomItems(new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN,
             Vec3.atCenterOf(worldPosition)).create(LootContextParamSets.CHEST));
+    }
+
+    private Entity lead(ServerLevel server) {
+        for (UUID id : wards) {
+            Entity ward = server.getEntity(id);
+            if (ward != null && ward.isAlive())
+                return ward;
+        }
+        return null;
+    }
+
+    private void gather(ServerLevel server) {
+        EventSpec.Wards spec = spec().wards();
+        EntityType<?> type = spec.count() > 0 ? EntityType.byString(spec.entity()).orElse(null) : null;
+        for (int i = 0; type != null && i < spec.count(); i++) {
+            if (!(type.spawn(server, super.spot(server, type), net.minecraft.world.entity.MobSpawnType.EVENT) instanceof Mob ward))
+                continue;
+            ward.setPersistenceRequired();
+            ward.setGlowingTag(true);
+            boost(ward, Attributes.MAX_HEALTH, "event_ward", spec.health() - 1);
+            boost(ward, Attributes.FOLLOW_RANGE, "event_ward", 3);
+            ward.setHealth(ward.getMaxHealth());
+            if (spec.escort() == 0)
+                ward.setNoAi(true); // they stand and wait to be freed
+            if (ward instanceof WanderingTrader trader) {
+                trader.getOffers().clear(); // no shop to farm
+                trader.setDespawnDelay(48000);
+            }
+            wards.add(ward.getUUID());
+        }
+    }
+
+    /** True when the fight ended here: every ward died, or the escort arrived. */
+    private boolean guardWards(ServerLevel server, List<ServerPlayer> near) {
+        EventSpec.Wards spec = spec().wards();
+        for (UUID id : List.copyOf(wards)) {
+            Entity ward = server.getEntity(id);
+            // missing only counts as dead where the entities are loaded
+            if (ward != null ? !ward.isAlive() : server.areEntitiesLoaded(ChunkPos.asLong(leadAt)))
+                wards.remove(id);
+        }
+        if (wards.isEmpty()) {
+            for (ServerPlayer player : near)
+                player.displayClientMessage(Component.translatable("createevenmorerecipes.event.wards_lost"), false);
+            end(server);
+            return true;
+        }
+        setChanged();
+        if (spec.escort() == 0) {
+            say(near, Component.translatable("createevenmorerecipes.event.wards", wards.size(), spec.count()));
+            return false;
+        }
+        Entity lead = lead(server);
+        if (lead == null)
+            return false;
+        leadAt = lead.blockPosition();
+        Vec3 goal = centre(server).relative(heading, spec.escort());
+        double left = flat(lead.position(), goal);
+        // the walkers halt with a raider at their side, so the fight cannot be run past
+        boolean threatened = alive.stream().map(server::getEntity).anyMatch(m -> m != null && m.distanceToSqr(lead) < 6 * 6);
+        boolean together = true;
+        for (UUID id : wards)
+            if (server.getEntity(id) instanceof Mob ward)
+                together &= walk(server, ward, goal, near, threatened);
+        if (together) {
+            for (UUID id : alive) {
+                Entity mob = server.getEntity(id);
+                if (mob != null)
+                    mob.discard();
+            }
+            alive.clear();
+            win(server, near);
+            setChanged();
+            return true;
+        }
+        bar(Component.translatable("createevenmorerecipes.event.escort", (int) left), (float) Math.max(0, 1 - left / spec.escort()));
+        boolean escorted = near.stream().anyMatch(p -> p.distanceToSqr(lead) < 12 * 12);
+        if (!escorted)
+            say(near, Component.translatable("createevenmorerecipes.event.escort_wait"));
+        if (!escorted || threatened || left < best - 1) {
+            best = Math.min(best, left);
+            stuck = 0;
+        } else if ((stuck += 10) >= 200) { // caught on something: carry everyone a few steps on
+            stuck = 0;
+            Vec3 on = step(server, lead.position(), goal, 4);
+            for (UUID id : wards) {
+                Entity ward = server.getEntity(id);
+                if (ward != null)
+                    ward.teleportTo(on.x, on.y, on.z);
+            }
+        }
+        return false;
+    }
+
+    /** Moves one ward on while a player is close; true when it has arrived. */
+    private boolean walk(ServerLevel server, Mob ward, Vec3 goal, List<ServerPlayer> near, boolean halt) {
+        ward.goalSelector.removeAllGoals(g -> true); // nothing else may steer it
+        ward.targetSelector.removeAllGoals(g -> true);
+        if (flat(ward.position(), goal) <= 3) {
+            ward.getNavigation().stop();
+            return true;
+        }
+        if (!halt && near.stream().anyMatch(p -> p.distanceToSqr(ward) < 12 * 12)) {
+            Vec3 next = step(server, ward.position(), goal, 8);
+            ward.getNavigation().moveTo(next.x, next.y, next.z, 0.3);
+        } else {
+            ward.getNavigation().stop();
+        }
+        return false;
+    }
+
+    private static Vec3 step(ServerLevel server, Vec3 from, Vec3 goal, double length) {
+        Vec3 way = new Vec3(goal.x - from.x, 0, goal.z - from.z);
+        Vec3 to = way.length() <= length ? goal : from.add(way.normalize().scale(length));
+        BlockPos at = BlockPos.containing(to.x, from.y, to.z);
+        return new Vec3(to.x, server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), to.z);
+    }
+
+    private static double flat(Vec3 a, Vec3 b) {
+        return Math.hypot(a.x - b.x, a.z - b.z);
+    }
+
+    private static void say(List<ServerPlayer> near, Component text) {
+        for (ServerPlayer player : near)
+            player.displayClientMessage(text, true);
+    }
+
+    @Override
+    protected List<ServerPlayer> nearby(ServerLevel server) {
+        Entity lead = spec().wards().escort() > 0 ? lead(server) : null;
+        if (lead == null)
+            return super.nearby(server);
+        return server.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(lead) <= reach() * reach());
+    }
+
+    @Override
+    protected void over(ServerLevel server) {
+        for (UUID id : wards) {
+            Entity ward = server.getEntity(id);
+            if (ward != null)
+                ward.discard();
+        }
+        wards.clear();
     }
 
     @Override
@@ -335,6 +513,12 @@ public class EventBlockEntity extends WarDrumBlockEntity {
         tag.putInt("held", held);
         tag.putInt("health", health);
         tag.putInt("pacts", pacts);
+        ListTag list = new ListTag();
+        wards.forEach(id -> list.add(NbtUtils.createUUID(id)));
+        tag.put("wards", list);
+        tag.putInt("heading", heading.get2DDataValue());
+        tag.putLong("leadAt", leadAt.asLong());
+        tag.putDouble("best", best);
     }
 
     @Override
@@ -344,5 +528,10 @@ public class EventBlockEntity extends WarDrumBlockEntity {
         held = tag.getInt("held");
         health = tag.getInt("health");
         pacts = tag.getInt("pacts");
+        wards.clear();
+        tag.getList("wards", Tag.TAG_INT_ARRAY).forEach(id -> wards.add(NbtUtils.loadUUID(id)));
+        heading = Direction.from2DDataValue(tag.getInt("heading"));
+        leadAt = BlockPos.of(tag.getLong("leadAt"));
+        best = tag.getDouble("best");
     }
 }
