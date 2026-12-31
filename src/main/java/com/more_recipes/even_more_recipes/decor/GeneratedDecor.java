@@ -804,6 +804,31 @@ public final class GeneratedDecor {
             new double[] {12, 0, 7, 15, 14, 10},
             new double[] {0, 3, 5, 16, 6, 7},
             new double[] {0, 9, 5, 16, 12, 7});
+        shaped("flagship_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {2, 0, 2, 14, 3, 14},
+            new double[] {5, 3, 6, 11, 8, 10},
+            new double[] {4, 8, 5.5, 12, 13, 10.5},
+            new double[] {6, 13, 6, 10, 16, 10});
+        shaped("legion_air_banner", BoxDecorBlock.Facing::new, Blocks.WHITE_WOOL, 0, false,
+            new double[] {2, 14, 7, 14, 16, 9},
+            new double[] {3, 2, 7.5, 13, 14, 8.5},
+            new double[] {6, 7, 7, 10, 11, 9},
+            new double[] {0, 8, 7.5, 3, 10, 8.5},
+            new double[] {13, 8, 7.5, 16, 10, 8.5});
+        add("hangar_sheeting", Block::new, Blocks.ANDESITE);
+        add("hangar_sheeting_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("hangar_sheeting_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("hangar_sheeting_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("runway_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("windsock", BoxDecorBlock.Facing::new, Blocks.OAK_PLANKS, 0, false,
+            new double[] {7, 0, 7, 9, 14, 9},
+            new double[] {6, 11, 9, 10, 15, 12},
+            new double[] {6.5, 11.5, 12, 9.5, 14.5, 14},
+            new double[] {7, 12, 14, 9, 14, 16});
         shaped("war_wagon_trophy", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
             new double[] {2, 0, 2, 14, 3, 14},
             new double[] {5, 3, 6, 11, 8, 10},

@@ -115,4 +115,11 @@ SETS = [
      "pieces": ["axe:cleaver"], "durability": 1400, "speed": 6.0, "bonus": 3.5, "enchant": 12, "colours": ((74, 76, 82), (208, 160, 96)),
      "on_hit": [("bonus", "#createevenmorerecipes:war_machines", 6)],
      "about": "A heavy boarding axe that splits war machines open."},
+    # War Ruins V chat 4
+    {"set": "flagship", "name": "Flagship", "material": "flagship_plating", "pieces": ["cannon:hammer"], "craft": False,
+     "names": {"cannon": "Leviathan Cannon"}, "durability": 1500, "speed": 4.0, "bonus": 2.0, "enchant": 16,
+     "colours": ((60, 66, 80), (232, 188, 90)), "on_hit": [],
+     "hooks": {"use": [("cooldown", 4), ("aim", 48, [("burst", 4, [("damage", 14, "owner"), ("ground", 4), ("particles", "minecraft:explosion", 2)])]),
+                       ("sound", "minecraft:entity.generic.explode", 1.0, 0.8)]},
+     "about": "The flagship's deck gun, cut down to carry. Use it on a mob you look at: a shell bursts round it and drags flyers down."},
 ]

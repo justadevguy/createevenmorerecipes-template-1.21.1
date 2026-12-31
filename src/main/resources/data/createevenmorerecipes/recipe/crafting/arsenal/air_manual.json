@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "createevenmorerecipes:salvaged_wingcloth"
+    }
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "War in the Air",
+        "author": "A Legion Aviator",
+        "pages": [
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.air_manual.1\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.air_manual.2\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.air_manual.3\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.air_manual.4\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.air_manual.5\"}"
+          },
+          {
+            "raw": "{\"translate\": \"createevenmorerecipes.air_manual.6\"}"
+          }
+        ]
+      }
+    }
+  }
+}

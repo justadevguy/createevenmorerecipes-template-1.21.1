@@ -95,14 +95,14 @@ public class BodyEntity extends MobBases.Walkers {
     public void aiStep() {
         super.aiStep();
         if (body.fly() > 0 && isAlive()) {
-            boolean grounded = hasEffect(SkyWar.GROUNDED);
+            boolean grounded = hasEffect(SkyWar.GROUNDED) && MobKit.spec(getType()).power("descend") == null;
             setNoGravity(!grounded);
             if (!level().isClientSide && !grounded && !body.flight().isEmpty()) {
                 fly();
             } else if (!level().isClientSide && !grounded) {
                 Vec3 want = Vec3.ZERO;
                 if (getTarget() != null) {
-                    Vec3 to = getTarget().position().add(0, body.fly(), 0).subtract(position());
+                    Vec3 to = getTarget().position().add(0, flyHeight(), 0).subtract(position());
                     want = to.lengthSqr() > 1 ? to.normalize().scale(getSpeed() > 0 ? getSpeed() : 0.15) : to.scale(0.1);
                 }
                 setDeltaMovement(want.add(0, Math.sin(tickCount * 0.1) * 0.01, 0));
@@ -119,6 +119,22 @@ public class BodyEntity extends MobBases.Walkers {
             part.zo = part.zOld = part.getZ();
             part.setPos(pos);
         }
+    }
+
+    /** The height it keeps: a body that can "descend" sinks with each engine (a part that stops it) lost, or when harpooned. */
+    private double flyHeight() {
+        MobSpec.Power descend = MobKit.spec(getType()).power("descend");
+        if (descend == null)
+            return body.fly();
+        int engines = 0, running = 0;
+        for (int i = 0; i < parts.length; i++)
+            if (body.parts().get(i).stops().equals("descend")) {
+                engines++;
+                if (intact(i))
+                    running++;
+            }
+        double low = descend.d(0);
+        return engines == 0 || hasEffect(SkyWar.GROUNDED) ? low : low + (body.fly() - low) * running / engines;
     }
 
     /** Passes over the target or circles it, at its height above them; climbs over what it runs into. */
@@ -143,7 +159,7 @@ public class BodyEntity extends MobBases.Walkers {
                 heading = from.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : from.normalize().scale(-1);
             goal = heading.scale(body.reach() + 3);
         }
-        Vec3 to = target.position().add(goal).add(0, body.fly(), 0).subtract(position());
+        Vec3 to = target.position().add(goal).add(0, flyHeight(), 0).subtract(position());
         double speed = getAttributeValue(Attributes.MOVEMENT_SPEED);
         Vec3 want = to.lengthSqr() > 1 ? to.normalize().scale(speed) : to.scale(speed);
         if (horizontalCollision)

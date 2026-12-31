@@ -64,6 +64,24 @@ g.write_json(g.DATA / "recipe/crafting/arsenal/deep_manual.json", {
     "result": {"id": "minecraft:written_book", "count": 1, "components": {"minecraft:written_book_content": {
         "title": "War Underground", "author": "A Legion Sapper", "pages": keys}}}})
 
+# War Ruins V chat 4: the third manual, on the war in the air
+air = ["The Legion took to the sky. Build flak, nets and searchlights before you go looking for it.",
+       "Flak Turrets and the Flak Cannon reach flyers. Net Rounds and the Harpoon Winch drag them down.",
+       "Flight Map Scraps lie in airfields, flak towers, mooring masts and fallen airships. Four make a Flight Map to the flagship.",
+       "The Leviathan's three engines hold it up. Each one you shoot out brings it lower. Break them all and your sword reaches it.",
+       "Its port gondola strafes, its starboard gun shells, its bay bombs. Break them to quiet them. Step off marked rings.",
+       "Its plating builds the Skyguard Turret and the Escort Drone. Its deck gun is yours to carry."]
+pages = []
+for n, body in enumerate(air):
+    key = "%s.air_manual.%d" % (M, n + 1)
+    text[key] = body
+    pages.append({"raw": json.dumps({"translate": key})})
+g.write_json(g.DATA / "recipe/crafting/arsenal/air_manual.json", {
+    "type": "minecraft:crafting_shapeless", "category": "misc",
+    "ingredients": [{"item": "minecraft:book"}, {"item": M + ":salvaged_wingcloth"}],
+    "result": {"id": "minecraft:written_book", "count": 1, "components": {"minecraft:written_book_content": {
+        "title": "War in the Air", "author": "A Legion Aviator", "pages": pages}}}})
+
 text["block.%s.deep_charge" % M] = "Deep Charge"
 text.update(g.info("deep_charge", "Plant it below sea level or lower (y 32 and under) and use it: the Legion's diggers attack in waves "
                    "for 150 seconds, the Foreman among them. Half go for the charge and wear it down. If it lasts, it blows "

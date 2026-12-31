@@ -34,10 +34,10 @@ ENTITY_TAGS = {"pillager": ["illager_friends", "raiders"], "vindicator": ["illag
 POWERS = {"slam": "nni", "pull": "ni", "lob": "sni", "arrows": "s", "on_hit": "sii", "lifesteal": "n", "buff": "nsi",
           "heal": "nni", "rally": "n", "enrage": "n", "summon": "sii", "blink": "i", "leap": "i", "shield": "",
           "mortar": "nni", "beam": "nni", "hook": "ni", "turret": "nni", "front_armor": "nn", "resist": "sn", "thorns": "n", "death_blast": "n", "death_spawn": "si", "custom": "s",
-          "warded": "snn", "bombs": "nni", "strafe": "nni", "spot": "ni", "jet": "i", "paradrop": "i", "burrow": "nni", "mines": "ni", "aegis": "nn", "bodyguard": "n", "tunnel": "i", "lurk": "i", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
+          "warded": "snn", "bombs": "nni", "strafe": "nni", "spot": "ni", "jet": "i", "paradrop": "i", "descend": "n", "burrow": "nni", "mines": "ni", "aegis": "nn", "bodyguard": "n", "tunnel": "i", "lurk": "i", "chill": "i", "web": "ni", "nova": "nni", "attack": "d"}
 # the powers that run every tick, so that "below" and "phases" can gate them
 TICKING = {"slam", "pull", "lob", "buff", "heal", "rally", "enrage", "summon", "blink", "leap", "web", "nova", "mortar", "beam",
-           "hook", "turret", "custom", "attack", "burrow", "mines", "tunnel", "lurk", "bombs", "strafe", "spot", "jet"}
+           "hook", "turret", "custom", "attack", "burrow", "mines", "tunnel", "lurk", "bombs", "strafe", "spot", "jet", "descend"}
 SHAPES = {"circle", "ring", "cone", "line", "target", "rain", "behind"}
 ATTACK_KEYS = {"shape", "size", "inner", "width", "angle", "count", "spread", "warn", "every", "range", "min", "hold",
                "warn_sound", "sound", "particle", "hit"}

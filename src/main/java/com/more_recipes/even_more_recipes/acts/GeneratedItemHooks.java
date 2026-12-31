@@ -31,6 +31,7 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:usurper_sword|kill", List.of(Act.a("effect", "minecraft:strength", 5, 0)));
         map.put("gloam_glaive:sword|hit", List.of(Act.a("chance", 0.3D, List.of(Act.a("arc", 4.0D, 4.0D, 2), Act.a("sound", "minecraft:block.amethyst_block.hit", 1.0D, 0.5D)))));
         map.put("createevenmorerecipes:gloam_flail|hit", List.of(Act.a("chance", 0.3D, List.of(Act.a("arc", 4.0D, 4.0D, 2), Act.a("sound", "minecraft:block.amethyst_block.hit", 1.0D, 0.5D)))));
+        map.put("flagship_cannon:hammer|use", List.of(Act.a("cooldown", 4.0D), Act.a("aim", 48.0D, List.of(Act.a("burst", 4.0D, List.of(Act.a("damage", 14.0D, "owner"), Act.a("ground", 4), Act.a("particles", "minecraft:explosion", 2))))), Act.a("sound", "minecraft:entity.generic.explode", 1.0D, 0.8D)));
         map.put("createevenmorerecipes:aviator_helmet|worn", List.of(Act.a("flyers", 48.0D, List.of(Act.a("effect", "minecraft:glowing", 3, 0)))));
         map.put("sigil:embers|hit", List.of(Act.a("fire", 4)));
         map.put("sigil:frost|hit", List.of(Act.a("effect", "minecraft:slowness", 3, 1), Act.a("chance", 0.2D, List.of(Act.a("chill", 3)))));

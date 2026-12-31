@@ -2430,6 +2430,50 @@
    "advancements.createevenmorerecipes.war_ruins.flight_map.description"
   ]
  },
+ "war_ruins_leviathan": {
+  "hash": "0730aaffa7ac",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/leviathan.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.leviathan.title",
+   "advancements.createevenmorerecipes.war_ruins.leviathan.description"
+  ]
+ },
+ "war_ruins_leviathan_cannon": {
+  "hash": "e3d45ff893b0",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/leviathan_cannon.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.leviathan_cannon.title",
+   "advancements.createevenmorerecipes.war_ruins.leviathan_cannon.description"
+  ]
+ },
+ "war_ruins_skyguard": {
+  "hash": "562035e42226",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/skyguard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.skyguard.title",
+   "advancements.createevenmorerecipes.war_ruins.skyguard.description"
+  ]
+ },
+ "war_ruins_escort": {
+  "hash": "c6c24a6dbdfa",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/war_ruins/escort.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.war_ruins.escort.title",
+   "advancements.createevenmorerecipes.war_ruins.escort.description"
+  ]
+ },
  "war_ruins_aviator": {
   "hash": "bb37b3b029fe",
   "files": [

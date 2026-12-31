@@ -162,6 +162,29 @@ public final class GeneratedOwned {
                 new BoxSpec.Cube("ear", "head", 218, 0, 2.0F, 16.0F, 7.0F, 2, 3, 1),
                 new BoxSpec.Cube("eye", "head", 224, 0, -3.0F, 13.0F, 12.0F, 2, 1, 1),
                 new BoxSpec.Cube("eye", "head", 230, 0, 1.0F, 13.0F, 12.0F, 2, 1, 1))),
+            false, 40, Map.ofEntries(), new double[][] {}, ""),
+        new OwnedSpec("skyguard_turret", "turret", 1.0F, 1.4F, 70.0D, 14.0D, 0.0D, 0.0D, 40.0D, 30, false, "minecraft:electric_spark", "minecraft:iron_ingot", 2.6D,
+            List.of(Act.a("burst", 5.0D, List.of(Act.a("damage", 12.0D, "owner"), Act.a("ground", 3), Act.a("particles", "minecraft:explosion", 2))), Act.a("sound", "minecraft:entity.firework_rocket.large_blast", 1.4D, 0.7D)),
+            new BoxSpec(256, 64, List.of(
+                new BoxSpec.Cube("foot", "", 0, 0, -9.0F, 0.0F, -9.0F, 18, 3, 18),
+                new BoxSpec.Cube("post", "", 72, 0, -3.0F, 3.0F, -3.0F, 6, 7, 6),
+                new BoxSpec.Cube("cradle", "head", 96, 0, -6.0F, 10.0F, -6.0F, 12, 6, 11),
+                new BoxSpec.Cube("barrel_a", "head", 142, 0, -5.0F, 11.0F, 5.0F, 2, 2, 13),
+                new BoxSpec.Cube("barrel_b", "head", 172, 0, -1.0F, 13.0F, 5.0F, 2, 2, 13),
+                new BoxSpec.Cube("barrel_c", "head", 202, 0, 3.0F, 11.0F, 5.0F, 2, 2, 13),
+                new BoxSpec.Cube("drum", "head", 232, 0, -8.0F, 10.0F, -8.0F, 3, 7, 7),
+                new BoxSpec.Cube("drum2", "head", 0, 21, 5.0F, 10.0F, -8.0F, 3, 7, 7),
+                new BoxSpec.Cube("sight", "head", 20, 21, -1.0F, 16.0F, -2.0F, 2, 4, 2))),
+            false, 40, Map.ofEntries(), new double[][] {}, "createevenmorerecipes:flyers"),
+        new OwnedSpec("escort_drone", "hover", 0.7F, 0.6F, 36.0D, 8.0D, 0.0D, 0.0D, 20.0D, 20, false, "minecraft:crit", "minecraft:iron_ingot", 2.8D,
+            List.of(Act.a("damage", 5.0D, "owner"), Act.a("sound", "minecraft:entity.blaze.shoot", 0.3D, 1.9D)),
+            new BoxSpec(256, 16, List.of(
+                new BoxSpec.Cube("hull", "", 0, 0, -5.0F, 1.0F, -5.0F, 10, 6, 10),
+                new BoxSpec.Cube("eye", "", 40, 0, -3.0F, 3.0F, 5.0F, 6, 2, 1),
+                new BoxSpec.Cube("gun_l", "", 54, 0, 5.0F, 1.0F, -1.0F, 2, 2, 8),
+                new BoxSpec.Cube("gun_r", "", 74, 0, -7.0F, 1.0F, -1.0F, 2, 2, 8),
+                new BoxSpec.Cube("mast", "", 94, 0, -1.0F, 7.0F, -1.0F, 2, 2, 2),
+                new BoxSpec.Cube("rotor", "spin", 102, 0, -9.0F, 9.0F, -1.0F, 18, 1, 2))),
             false, 40, Map.ofEntries(), new double[][] {}, ""));
 
     private GeneratedOwned() {

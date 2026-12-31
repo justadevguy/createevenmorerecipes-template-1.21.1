@@ -310,7 +310,7 @@ def shared(owned):
     write(owned, g.DATA / "tags/worldgen/structure/command_complex.json", {"values": ["%s:buried_command" % M]})
     write(owned, loot / "command_map.json", map_table("%s:command_complex" % M, "command_complex_map", 100))
     # the pieced Flight Map draws the way to the flagship's airfield
-    write(owned, g.DATA / "tags/worldgen/structure/flagship_airfield.json", {"values": ["%s:legion_airfield" % M]})
+    write(owned, g.DATA / "tags/worldgen/structure/flagship_airfield.json", {"values": ["%s:leviathan_airfield" % M]})
     write(owned, loot / "flight_map.json", map_table("%s:flagship_airfield" % M, "flight_map", 100))
     # the War Table draws the way to a war camp not yet visited
     write(owned, g.DATA / "tags/worldgen/structure/war_camps.json",
