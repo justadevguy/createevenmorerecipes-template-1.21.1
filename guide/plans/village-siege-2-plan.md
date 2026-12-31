@@ -15,6 +15,8 @@ Drafted 2026-12-30. Names can change. Follows `archive/village-siege-plan.md`; r
   needs Java gets the nearest table version instead.
 - No mob or engine breaks player or village blocks. Every fight is opt-in (banner, horn, event block or entering a structure).
 
+**Status:** chat 1 built (escort and protect goals are in the events table). Chats 2-4 left.
+
 ## Features and chats
 Built with: (E) events_table, (P) PREFABS, (M) enemies_table, (G) gear/weapons/armor_sets, (O) owned_table, (T) triggers_table,
 (J) Java.

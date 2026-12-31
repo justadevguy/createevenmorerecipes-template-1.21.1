@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:wandering_trader_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.village_siege.safe_passage.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.village_siege.safe_passage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:village_siege/hamlet_freed",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:wandering_trader_spawn_egg"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

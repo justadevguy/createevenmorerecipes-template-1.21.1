@@ -69,7 +69,23 @@ All table lines, "Village Siege chat 4" in each table; no Java.
 
 `warband_war_banner` is listed as naturally obtainable in `tools/check_progression.py` (vault only, and the Great War Horn uses it).
 
+## Occupied hamlets (Village Siege II chat 1)
+| id | table | what |
+|---|---|---|
+| `hamlet_banner` | events | `("protect", villager, 3, 3)`: three still villagers, keep one alive through three waves; `liberators_standard` 35% |
+| `supply_caravan` | events (craftable) | `("escort", wandering_trader, 1, 48, 4)`: walks the way you face |
+| `baggage_train` | events (craftable) | Ambush: two waves, loot |
+| `occupied_hamlet` | structures (`PREFABS`, piece `hamlet`) | Hamlet with the banner in its square |
+| `warband_sergeant`, `warband_torchbearer` | enemies | Volley lane; fire circle on the player |
+| `liberators_standard` | gear | Strength, Hero of the Village, regeneration for `#town_folk` |
+
+Escort and protect are goals of any `events_table.py` line (`eventkit/EventBlockEntity`). Wards glow, are removed when the fight ends
+(no trade farm: trader offers are cleared), and half of each wave goes for them. Escort walkers move only with a player within 12,
+halt with a raider within 6, and are carried 4 blocks on after 10 s without progress; arriving wins. Watch one with
+`python3 tools/probe.py "event <block> <seconds> <kill raiders every N s>"`.
+
 ## Not tried by a player
 Guards holding a post in a real siege, whether besiegers attack them, the new devices' balance, the gate's look.
 Wave difficulty, mobs' path into a real village, how often villagers die, the captain's fight, camp layouts on uneven ground, the horn, banner and bell art.
 The engines in a real siege (path to the centre, catapult reaching it), the Warlord's fight and whether the beast fits between obstacles, the Great Siege's difficulty, the stronghold on uneven ground.
+The hamlet fight and caravan with a real player, ward toughness, the escort over rough ground, water and cliffs.

@@ -7,6 +7,7 @@ loadouts, chest / vault / arena loot, worldgen and the advancement are all writt
   piece      "camp"   a palisade ring with four tents, a watchtower and a fire (29 x 29, open air)
              "tower"  three floors with a ladder, vault at the top (15 x 15)
              "tunnel" a buried gallery with two side chambers and an end hall (45 x 21, underground)
+             "hamlet" three cottages, a well and a banner round a square for an "event" (29 x 29)
              "arena"  a walled round floor with pillars (27 x 27)
              "hall"   a room added to the vanilla trial chambers (17 x 17)
   mobs       [(mob, weight)]: the spawners (bare id: vanilla, or an enemies_table.py id). elites: added when ominous
@@ -29,8 +30,8 @@ from rooms import theme_of
 SURFACE = ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_savanna", "#minecraft:is_hill", "minecraft:plains",
            "minecraft:meadow", "minecraft:snowy_plains", "#minecraft:is_badlands", "minecraft:desert"]
 M = "createevenmorerecipes:"
-ICONS = {"camp": "campfire", "tower": "stone_bricks", "tunnel": "lantern", "arena": "iron_sword"}
-SIZES = {"camp": (29, 14, 29), "tower": (15, 26, 15), "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
+ICONS = {"hamlet": "hay_block", "camp": "campfire", "tower": "stone_bricks", "tunnel": "lantern", "arena": "iron_sword"}
+SIZES = {"hamlet": (29, 14, 29), "camp": (29, 14, 29), "tower": (15, 26, 15), "tunnel": (45, 10, 21), "arena": (27, 10, 27), "hall": (17, 8, 17)}
 KEYS = {"id", "name", "piece", "mobs", "elites", "loot", "prize", "boss", "event", "theme", "total", "at_once", "about", "icon",
         "biomes", "spacing", "separation", "weight", "heights", "own_map", "group", "tree"}
 
@@ -118,7 +119,37 @@ def hall(b, p, t):
     heart(b, p, r.cx, r.feet, r.cz)
 
 
-PIECES = {"camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena, "hall": hall}
+def house(b, x, z, t):
+    r = b.room(x, z, 7, 7, theme=t, doors="s")  # tall: waves must not land on the roofs
+    r.lights()
+    return r
+
+
+def hamlet(b, p, t):
+    """Three cottages round a well, a banner and the event in the square."""
+    n = p["id"]
+    b.yard(0, 0, 29, 29, air=10, ground="grass_block")
+    b.fill((12, 1, 6), (16, 1, 28), "dirt_path")
+    b.fill((6, 1, 13), (22, 1, 16), "dirt_path")
+    west, east, north = house(b, 3, 6, t), house(b, 19, 6, t), house(b, 11, 2, t)
+    west.chest(n, "nw")
+    east.chest(n, "ne")
+    north.vault(n, "n")
+    b.fill((5, 1, 19), (9, 1, 23), t["wall"])
+    b.fill((6, 1, 20), (8, 1, 22), "water")
+    for x, z in ((5, 19), (9, 19), (5, 23), (9, 23)):
+        b.column(x, z, 2, 4, "oak_fence")
+    b.fill((5, 5, 19), (9, 5, 23), "spruce_slab")
+    for x, z in ((20, 20), (21, 20), (22, 21)):
+        b.put(x, 2, z, "hay_block[axis=y]")
+    b.put(14, 2, 12, "red_banner[rotation=0]")
+    b.tent(18, 19)
+    b.spawner(4, 2, 16, n)
+    b.spawner(24, 2, 16, n)
+    heart(b, p, 14, 2, 18)
+
+
+PIECES = {"hamlet": hamlet, "camp": camp, "tower": tower, "tunnel": tunnel, "arena": arena, "hall": hall}
 
 
 def expand(prefabs, tables):
