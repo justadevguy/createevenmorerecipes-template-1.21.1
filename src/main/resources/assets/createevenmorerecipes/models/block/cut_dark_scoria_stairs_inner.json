@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/cut_dark_scoria",
+    "side": "createevenmorerecipes:block/decor/cut_dark_scoria",
+    "top": "createevenmorerecipes:block/decor/cut_dark_scoria"
+  }
+}

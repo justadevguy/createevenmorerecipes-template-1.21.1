@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "createevenmorerecipes:block/decor/light_scoria_pillar_end",
+    "side": "createevenmorerecipes:block/decor/light_scoria_pillar_side"
+  }
+}

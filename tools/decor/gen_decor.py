@@ -401,6 +401,9 @@ BLOCKS = [
     ("dark_scorchia", "full", "create:scorchia", "scorchia@#111111", "Dark Scorchia"),
     ("gray_scorchia", "full", "create:scorchia", "scorchia@#444444", "Gray Scorchia"),
     ("light_scorchia", "full", "create:scorchia", "scorchia@#aaaaaa", "Light Scorchia"),
+    ("dark_scoria", "full", "create:scoria", "scoria@#111111", "Dark Scoria"),
+    ("gray_scoria", "full", "create:scoria", "scoria@#444444", "Gray Scoria"),
+    ("light_scoria", "full", "create:scoria", "scoria@#aaaaaa", "Light Scoria"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

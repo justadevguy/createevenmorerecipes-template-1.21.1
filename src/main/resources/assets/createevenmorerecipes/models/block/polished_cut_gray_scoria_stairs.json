@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/polished_cut_gray_scoria",
+    "side": "createevenmorerecipes:block/decor/polished_cut_gray_scoria",
+    "top": "createevenmorerecipes:block/decor/polished_cut_gray_scoria"
+  }
+}

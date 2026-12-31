@@ -5126,5 +5126,749 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/light_scorchia_pillar.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/light_scorchia_pillar.json"
     ]
+  },
+  "dark_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scoria.json"
+    ]
+  },
+  "polished_cut_dark_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_dark_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scoria.json"
+    ]
+  },
+  "polished_cut_dark_scoria_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_dark_scoria_slab_side.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scoria_slab.json"
+    ]
+  },
+  "polished_cut_dark_scoria_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scoria_stairs.json"
+    ]
+  },
+  "polished_cut_dark_scoria_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_dark_scoria_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_dark_scoria_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_dark_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_dark_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_dark_scoria_wall.json"
+    ]
+  },
+  "cut_dark_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_dark_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria.json"
+    ]
+  },
+  "cut_dark_scoria_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_slab.json"
+    ]
+  },
+  "cut_dark_scoria_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_stairs.json"
+    ]
+  },
+  "cut_dark_scoria_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_wall.json"
+    ]
+  },
+  "cut_dark_scoria_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_dark_scoria_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_bricks.json"
+    ]
+  },
+  "cut_dark_scoria_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_brick_slab.json"
+    ]
+  },
+  "cut_dark_scoria_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_brick_stairs.json"
+    ]
+  },
+  "cut_dark_scoria_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_dark_scoria_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_dark_scoria_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_dark_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_dark_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_dark_scoria_brick_wall.json"
+    ]
+  },
+  "small_dark_scoria_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/small_dark_scoria_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scoria_bricks.json"
+    ]
+  },
+  "small_dark_scoria_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scoria_brick_slab.json"
+    ]
+  },
+  "small_dark_scoria_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scoria_brick_stairs.json"
+    ]
+  },
+  "small_dark_scoria_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_dark_scoria_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_dark_scoria_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_dark_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_dark_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_dark_scoria_brick_wall.json"
+    ]
+  },
+  "layered_dark_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_dark_scoria_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_dark_scoria_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/layered_dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/layered_dark_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/layered_dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/layered_dark_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/layered_dark_scoria.json"
+    ]
+  },
+  "dark_scoria_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_scoria_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_scoria_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scoria_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_scoria_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_scoria_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_scoria_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_scoria_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_scoria_pillar.json"
+    ]
+  },
+  "gray_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/gray_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gray_scoria.json"
+    ]
+  },
+  "polished_cut_gray_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_gray_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_gray_scoria.json"
+    ]
+  },
+  "polished_cut_gray_scoria_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_gray_scoria_slab_side.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_gray_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_gray_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_gray_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_gray_scoria_slab.json"
+    ]
+  },
+  "polished_cut_gray_scoria_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_gray_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_gray_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_gray_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_gray_scoria_stairs.json"
+    ]
+  },
+  "polished_cut_gray_scoria_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_gray_scoria_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_gray_scoria_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_gray_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_gray_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_gray_scoria_wall.json"
+    ]
+  },
+  "cut_gray_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_gray_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria.json"
+    ]
+  },
+  "cut_gray_scoria_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_slab.json"
+    ]
+  },
+  "cut_gray_scoria_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_stairs.json"
+    ]
+  },
+  "cut_gray_scoria_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_wall.json"
+    ]
+  },
+  "cut_gray_scoria_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_gray_scoria_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_bricks.json"
+    ]
+  },
+  "cut_gray_scoria_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_brick_slab.json"
+    ]
+  },
+  "cut_gray_scoria_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_brick_stairs.json"
+    ]
+  },
+  "cut_gray_scoria_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_gray_scoria_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_gray_scoria_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_gray_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_gray_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_gray_scoria_brick_wall.json"
+    ]
+  },
+  "small_gray_scoria_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/small_gray_scoria_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_gray_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_gray_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_gray_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_gray_scoria_bricks.json"
+    ]
+  },
+  "small_gray_scoria_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_gray_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_gray_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_gray_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_gray_scoria_brick_slab.json"
+    ]
+  },
+  "small_gray_scoria_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_gray_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_gray_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_gray_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_gray_scoria_brick_stairs.json"
+    ]
+  },
+  "small_gray_scoria_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_gray_scoria_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_gray_scoria_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_gray_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_gray_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_gray_scoria_brick_wall.json"
+    ]
+  },
+  "layered_gray_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_gray_scoria_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_gray_scoria_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/layered_gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/layered_gray_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/layered_gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/layered_gray_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/layered_gray_scoria.json"
+    ]
+  },
+  "gray_scoria_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/gray_scoria_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/gray_scoria_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gray_scoria_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/gray_scoria_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/gray_scoria_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/gray_scoria_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/gray_scoria_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/gray_scoria_pillar.json"
+    ]
+  },
+  "light_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/light_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/light_scoria.json"
+    ]
+  },
+  "polished_cut_light_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_light_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_light_scoria.json"
+    ]
+  },
+  "polished_cut_light_scoria_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/polished_cut_light_scoria_slab_side.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_light_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_light_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_light_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_light_scoria_slab.json"
+    ]
+  },
+  "polished_cut_light_scoria_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_light_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_light_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_light_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_light_scoria_stairs.json"
+    ]
+  },
+  "polished_cut_light_scoria_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/polished_cut_light_scoria_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/polished_cut_light_scoria_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/polished_cut_light_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/polished_cut_light_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/polished_cut_light_scoria_wall.json"
+    ]
+  },
+  "cut_light_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_light_scoria.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria.json"
+    ]
+  },
+  "cut_light_scoria_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_slab.json"
+    ]
+  },
+  "cut_light_scoria_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_stairs.json"
+    ]
+  },
+  "cut_light_scoria_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_wall.json"
+    ]
+  },
+  "cut_light_scoria_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/cut_light_scoria_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_bricks.json"
+    ]
+  },
+  "cut_light_scoria_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_brick_slab.json"
+    ]
+  },
+  "cut_light_scoria_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_brick_stairs.json"
+    ]
+  },
+  "cut_light_scoria_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cut_light_scoria_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cut_light_scoria_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cut_light_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cut_light_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cut_light_scoria_brick_wall.json"
+    ]
+  },
+  "small_light_scoria_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/small_light_scoria_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_light_scoria_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_light_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_light_scoria_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_light_scoria_bricks.json"
+    ]
+  },
+  "small_light_scoria_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_light_scoria_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_light_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_light_scoria_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_light_scoria_brick_slab.json"
+    ]
+  },
+  "small_light_scoria_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_light_scoria_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_light_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_light_scoria_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_light_scoria_brick_stairs.json"
+    ]
+  },
+  "small_light_scoria_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/small_light_scoria_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/small_light_scoria_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/small_light_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/small_light_scoria_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/small_light_scoria_brick_wall.json"
+    ]
+  },
+  "layered_light_scoria": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_light_scoria_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/layered_light_scoria_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/layered_light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/layered_light_scoria.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/layered_light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/layered_light_scoria.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/layered_light_scoria.json"
+    ]
+  },
+  "light_scoria_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/light_scoria_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/light_scoria_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/light_scoria_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/light_scoria_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/light_scoria_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/light_scoria_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/light_scoria_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/light_scoria_pillar.json"
+    ]
   }
 }

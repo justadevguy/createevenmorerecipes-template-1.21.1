@@ -295,6 +295,18 @@
     "createevenmorerecipes:polished_cut_light_scorchia_stairs",
     "createevenmorerecipes:cut_light_scorchia_stairs",
     "createevenmorerecipes:cut_light_scorchia_brick_stairs",
-    "createevenmorerecipes:small_light_scorchia_brick_stairs"
+    "createevenmorerecipes:small_light_scorchia_brick_stairs",
+    "createevenmorerecipes:polished_cut_dark_scoria_stairs",
+    "createevenmorerecipes:cut_dark_scoria_stairs",
+    "createevenmorerecipes:cut_dark_scoria_brick_stairs",
+    "createevenmorerecipes:small_dark_scoria_brick_stairs",
+    "createevenmorerecipes:polished_cut_gray_scoria_stairs",
+    "createevenmorerecipes:cut_gray_scoria_stairs",
+    "createevenmorerecipes:cut_gray_scoria_brick_stairs",
+    "createevenmorerecipes:small_gray_scoria_brick_stairs",
+    "createevenmorerecipes:polished_cut_light_scoria_stairs",
+    "createevenmorerecipes:cut_light_scoria_stairs",
+    "createevenmorerecipes:cut_light_scoria_brick_stairs",
+    "createevenmorerecipes:small_light_scoria_brick_stairs"
   ]
 }

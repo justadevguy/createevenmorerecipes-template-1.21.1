@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/small_gray_scoria_bricks",
+    "side": "createevenmorerecipes:block/decor/small_gray_scoria_bricks",
+    "top": "createevenmorerecipes:block/decor/small_gray_scoria_bricks"
+  }
+}
