@@ -29,6 +29,7 @@ def main(argv):
         i = argv.index("--")
         argv, extra = argv[:i], argv[i + 1:]
     tasks = [a for a in argv if not a.startswith("-")] or ["compileJava"]
+    print("Building...", flush=True)
     start = time.time()
     proc = subprocess.run(["./gradlew", *tasks, "--console=plain", *extra], cwd=ROOT, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
