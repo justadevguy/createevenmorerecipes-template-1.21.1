@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/foundry_plating",
+    "side": "createevenmorerecipes:block/decor/foundry_plating",
+    "top": "createevenmorerecipes:block/decor/foundry_plating"
+  }
+}

@@ -82,4 +82,10 @@ SETS = [
      "durability": 1200, "speed": 7.0, "bonus": 3.0, "enchant": 16, "colours": ((60, 14, 14), (224, 184, 80)),
      "on_hit": [("knockback", 1.0)], "hooks": {"use": [("cooldown", 12), ("ward", 6), ("sound", "minecraft:entity.ravager.roar", 1.5, 1.2)]},
      "about": "The Warlord's maul. Use it to throw back everything around you and brace yourself."},
+    # Trial Chambers IV chat 3
+    {"set": "slag", "name": "Slag", "names": {"hammer": "Slag Maul"}, "material": "forge_ember", "pieces": ["hammer"], "durability": 1100,
+     "speed": 6.0, "bonus": 3.5, "enchant": 14, "fireproof": True, "colours": ((92, 40, 28), (255, 150, 50)), "on_hit": [("fire", 5)],
+     "hooks": {"hit": [("chance", 0.3, [("near", 3, [("knock", "up", 0.6), ("damage", 4, "owner"), ("fire", 3)]),
+                                        ("particles", "minecraft:lava", 12), ("sound", "minecraft:block.anvil.land", 0.5, 0.7)])]},
+     "about": "Sets what it hits alight. Now and then a blow slams the floor and throws up every hostile mob close by."},
 ]

@@ -1967,5 +1967,60 @@
    "advancements.createevenmorerecipes.trial_rooms.forgemaster.title",
    "advancements.createevenmorerecipes.trial_rooms.forgemaster.description"
   ]
+ },
+ "trial_rooms_forge_ember": {
+  "hash": "7aa83cfcd9e6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forge_ember.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forge_ember.title",
+   "advancements.createevenmorerecipes.trial_rooms.forge_ember.description"
+  ]
+ },
+ "trial_rooms_slag_maul": {
+  "hash": "c1a9b0e3c155",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/slag_maul.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.slag_maul.title",
+   "advancements.createevenmorerecipes.trial_rooms.slag_maul.description"
+  ]
+ },
+ "trial_rooms_foundry_armor": {
+  "hash": "f63df2380f94",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/foundry_armor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.foundry_armor.title",
+   "advancements.createevenmorerecipes.trial_rooms.foundry_armor.description"
+  ]
+ },
+ "trial_rooms_forge_tongs": {
+  "hash": "8f572239439b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forge_tongs.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forge_tongs.title",
+   "advancements.createevenmorerecipes.trial_rooms.forge_tongs.description"
+  ]
+ },
+ "trial_rooms_quench": {
+  "hash": "2a3f5851a442",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/quench.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.quench.title",
+   "advancements.createevenmorerecipes.trial_rooms.quench.description"
+  ]
  }
 }

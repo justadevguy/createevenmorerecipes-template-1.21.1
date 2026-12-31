@@ -259,7 +259,18 @@ our pools `ember_foundry/galleries` (south), `/dampers` (east) and `/store` (wes
 - Key: four `furnace_key_shard` (ember chests and vaults, the boiler) craft a `furnace_key`. `forgemaster_core` drops from the
   boss; chat 4 makes the second key from it. Advancements `trial_rooms/ember_*`, `overheat`, `forgemaster`.
 
+## Ember Foundry (chat 3): gear and rewards
+
+| What | Where it is | Notes |
+|---|---|---|
+| `forge_ember` | treasure table (nether fortress, bastion, ruined portal), ember chests and vaults | material of the gear; loot only |
+| Slag Maul (`slag_hammer`) | `weapons_table.py` | sets alight; a hit now and then slams (knock up, damage, fire) |
+| Foundry armour | `armor_sets_table.py` | 80% less fire and lava damage with all four; not `magic` heat bursts |
+| `ember_tongs`, `quench_flask`, `quench_bomb`, `coal_tonic` | `gear_table.py` | tongs pull and burn in a line; the flask holds water (4 drinks) |
+| `forge_flatbread`, `cinder_skewer`, `furnace_toffee` | `foods_table.py` | eat hooks: fire resistance, strength, haste |
+| `ember_brick` and `foundry_plating` sets, `foundry_grate`, `furnace_lamp` | `decor/gen_decor.py` | the `ember` theme of `rooms.py` uses the bricks, plating and lamp |
+
 ## Not tried in a game
 The fights, the fan lift, the jumps, the puzzle by hand, and finding the rooms in a fresh world. The new rooms were only seen in top-down pictures. Frozen Vaults: walking the thin ice, the stepping stones, the
 brazier and seals, the traps' feel, the Rimewarden fight and the Thaw Puzzle were not tried by hand. Chat 3: walking on ice with cleats, drinking the flask, eating a warming food and the new vault loot were not tried by hand. Chat 4: the engine levers, the
-Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand. Drowned Vaults chat 2: the rising pit in a real fight, the valves by hand and the Harbourmaster fight were not tried by hand. Drowned Vaults chat 4: the cranks by hand, the Leviathan fight and the harpoon were not tried by hand (the drain was checked with a temporary test).
+Hoarfrost Engine fight and the cannon were not tried by hand. Drowned Vaults chat 1: the levers, swimming the tunnels, the vents and the traps were not tried by hand. Drowned Vaults chat 2: the rising pit in a real fight, the valves by hand and the Harbourmaster fight were not tried by hand. Drowned Vaults chat 4: the cranks by hand, the Leviathan fight and the harpoon were not tried by hand (the drain was checked with a temporary test). Ember Foundry chat 3: the maul's slam, the armour, the tongs, flask and bombs and the new loot were not tried by hand.

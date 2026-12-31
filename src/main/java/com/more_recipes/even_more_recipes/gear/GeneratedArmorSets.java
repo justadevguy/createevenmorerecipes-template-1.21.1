@@ -56,6 +56,8 @@ public final class GeneratedArmorSets {
             .blocks("minecraft:poison")
             .blocks("minecraft:nausea")
             .blocks("minecraft:wither"));
+        ArmorSetKit.set("foundry", ArmorSetSpec.of(3, 8, 5, 3, 30, "createevenmorerecipes:forge_ember").tough(1.0f, 0.05f).enchant(10)
+            .resists("#minecraft:is_fire", 0.8f));
         // </table>
     }
 }

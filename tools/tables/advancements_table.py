@@ -341,4 +341,11 @@ ADVANCEMENTS = [
     ("trial_rooms/overheat", "overheat_trophy", "trial_rooms/ember_shard", "Under Pressure", "Hold out at the Overheating Boiler", {"frame": "goal"}),
     ("trial_rooms/forgemaster", "forgemaster_core", "trial_rooms/ember_key", "Clocking Off", "Defeat the Forgemaster",
      {"kill": "createevenmorerecipes:forgemaster", "frame": "challenge", "xp": 100}),
+    # Trial Chambers IV chat 3
+    ("trial_rooms/forge_ember", "forge_ember", "trial_rooms/ember_shard", "Still Burning", "Find a Forge Ember"),
+    ("trial_rooms/slag_maul", "slag_hammer", "trial_rooms/forge_ember", "Hammer Time", "Forge a Slag Maul", {"frame": "goal"}),
+    ("trial_rooms/foundry_armor", "foundry_chestplate", "trial_rooms/forge_ember", "Dressed for the Shift", "Wear the whole Foundry set",
+     {"get": ["createevenmorerecipes:foundry_%s" % p for p in ("helmet", "chestplate", "leggings", "boots")], "every": True, "frame": "goal"}),
+    ("trial_rooms/forge_tongs", "ember_tongs", "trial_rooms/forge_ember", "Come Here", "Make a pair of Forge Tongs"),
+    ("trial_rooms/quench", "quench_flask", "trial_rooms/forge_ember", "Cool Off", "Make a Quench Flask"),
 ]

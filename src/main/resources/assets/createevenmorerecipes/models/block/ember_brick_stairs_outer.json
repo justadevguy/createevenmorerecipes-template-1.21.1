@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "createevenmorerecipes:block/decor/ember_brick",
+    "side": "createevenmorerecipes:block/decor/ember_brick",
+    "top": "createevenmorerecipes:block/decor/ember_brick"
+  }
+}

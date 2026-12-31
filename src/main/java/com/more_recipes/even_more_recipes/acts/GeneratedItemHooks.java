@@ -23,6 +23,7 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:borer_pickaxe|hit", List.of(Act.a("damage", 6.0D, "magic"), Act.a("sound", "minecraft:block.grindstone.use", 0.8D, 1.4D)));
         map.put("createevenmorerecipes:borer_pickaxe|use", List.of(Act.a("cooldown", 6.0D), Act.a("dash", 1.6D), Act.a("sound", "minecraft:block.piston.extend", 0.8D, 0.7D)));
         map.put("createevenmorerecipes:warchief_hammer|use", List.of(Act.a("cooldown", 12.0D), Act.a("ward", 6), Act.a("sound", "minecraft:entity.ravager.roar", 1.5D, 1.2D)));
+        map.put("createevenmorerecipes:slag_hammer|hit", List.of(Act.a("chance", 0.3D, List.of(Act.a("near", 3.0D, List.of(Act.a("knock", "up", 0.6D), Act.a("damage", 4.0D, "owner"), Act.a("fire", 3))), Act.a("particles", "minecraft:lava", 12), Act.a("sound", "minecraft:block.anvil.land", 0.5D, 0.7D)))));
         map.put("sigil:embers|hit", List.of(Act.a("fire", 4)));
         map.put("sigil:frost|hit", List.of(Act.a("effect", "minecraft:slowness", 3, 1), Act.a("chance", 0.2D, List.of(Act.a("chill", 3)))));
         map.put("sigil:leech|kill", List.of(Act.a("heal", 4.0D)));
@@ -34,6 +35,9 @@ final class GeneratedItemHooks {
         map.put("createevenmorerecipes:kelp_wrap|eat", List.of(Act.a("effect", "minecraft:water_breathing", 20, 0)));
         map.put("createevenmorerecipes:diver_pasty|eat", List.of(Act.a("effect", "minecraft:water_breathing", 40, 0)));
         map.put("createevenmorerecipes:sea_salt_taffy|eat", List.of(Act.a("effect", "minecraft:dolphins_grace", 15, 0)));
+        map.put("createevenmorerecipes:forge_flatbread|eat", List.of(Act.a("effect", "minecraft:fire_resistance", 20, 0)));
+        map.put("createevenmorerecipes:cinder_skewer|eat", List.of(Act.a("effect", "minecraft:strength", 20, 0)));
+        map.put("createevenmorerecipes:furnace_toffee|eat", List.of(Act.a("effect", "minecraft:haste", 20, 0)));
     }
 
     private GeneratedItemHooks() {

@@ -87,6 +87,10 @@ TREASURE = [
     {"id": "hollow_idol", "rarity": "epic", "name": "Hollow Idol", "look": ("vase", (60, 30, 80), (200, 120, 240)),
      "found": [("chest", "pillager_outpost", 0.03, 1)], "trades": [("librarian", 4, "buys", 1, 16)],
      "info": "A crowned figure the Dread's priests carry. Found in the vaults of their camps and watch towers."},
+    # Trial Chambers IV chat 3
+    {"id": "forge_ember", "name": "Forge Ember", "rarity": "uncommon", "look": ("lump", (170, 60, 24), (255, 190, 80)),
+     "found": [("chest", "nether_bridge", 0.25, 2), ("chest", "bastion_other", 0.2, 2), ("chest", "ruined_portal", 0.15, 1)],
+     "info": "A coal that never burns out, from the Ember Foundry and the Nether's old halls. The Slag Maul, Foundry armour and Forge Tongs use it."},
 ]
 
 SPARES = [
