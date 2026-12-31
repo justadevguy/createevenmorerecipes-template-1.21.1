@@ -90,6 +90,16 @@ TREASURE = [
      "found": [("mob", "createevenmorerecipes:warband_shield_bearer", 0.2, 2)],
      "trades": [("weaponsmith", 2, "buys", 1, 3), ("butcher", 2, "buys", 2, 3)],
      "info": "A fighter's tally from the pit. Smiths and butchers pay for them."},
+    # Dread Trials III chat 1: what the incursion leaves behind
+    {"id": "dread_splinter", "name": "Dread Splinter", "rarity": "uncommon", "look": ("crystal", (120, 50, 170), (230, 180, 255)),
+     "found": [("chest", "pillager_outpost", 0.15, 2)], "trades": [("cleric", 2, "buys", 2, 3)],
+     "info": "A sliver of the tear the Dread came through. Incursion mobs, camps and Rift Tears leave them; a Dread Beacon and a Ward Brazier are made of them."},
+    {"id": "howler_horn", "name": "Howler Horn", "rarity": "rare", "look": ("bone", (190, 150, 205), (110, 60, 130)),
+     "found": [("chest", "pillager_outpost", 0.08, 1)], "trades": [("cartographer", 3, "buys", 1, 6)],
+     "info": "Taken from Dread Howlers and Rift Marshals. Cartographers pay for proof of where they were."},
+    {"id": "hollow_idol", "rarity": "epic", "name": "Hollow Idol", "look": ("vase", (60, 30, 80), (200, 120, 240)),
+     "found": [("chest", "pillager_outpost", 0.03, 1)], "trades": [("librarian", 4, "buys", 1, 16)],
+     "info": "A crowned figure the Dread's priests carry. Found in the vaults of their camps and watch towers."},
 ]
 
 SPARES = [

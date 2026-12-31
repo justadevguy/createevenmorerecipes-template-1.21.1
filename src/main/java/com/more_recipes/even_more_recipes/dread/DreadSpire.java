@@ -38,6 +38,12 @@ public final class DreadSpire {
                 .sound(SoundType.METAL))
         .entity(DreadMonitorBlockEntity::new).display(DISPLAY).tab();
 
+    /** Dread Trials III chat 1: the gatehouse's way into the Sanctum, and back. */
+    public static final BlockKit<DreadWaygateBlock, DreadWaygateBlockEntity> WAYGATE = BlockKit.block("dread_waygate",
+            DreadWaygateBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(50.0F, 1200.0F)
+                .sound(SoundType.DEEPSLATE).noOcclusion().noLootTable().lightLevel(state -> 10))
+        .entity(DreadWaygateBlockEntity::new).tab();
+
     public static final DeferredItem<DreadChartItem> CHART = CreateEvenMoreRecipes.ITEMS.register("spire_chart",
         () -> new DreadChartItem(new Item.Properties().stacksTo(16), "dread_spire", "spire_chart"));
 
