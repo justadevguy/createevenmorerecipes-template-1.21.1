@@ -44,7 +44,8 @@ public final class GeneratedTrialRooms {
         new TrialRooms.Room("abyssal_lock", "minecraft:trial_chambers/hallway", 60),
         new TrialRooms.Room("furnace_gate", "minecraft:trial_chambers/hallway", 70),
         new TrialRooms.Room("overflow_passage", "minecraft:trial_chambers/hallway", 6),
-        new TrialRooms.Room("chain_bridge", "minecraft:trial_chambers/hallway", 6));
+        new TrialRooms.Room("chain_bridge", "minecraft:trial_chambers/hallway", 6),
+        new TrialRooms.Room("forgemaster_hall", "minecraft:trial_chambers/hallway", 60));
 
     private GeneratedTrialRooms() {
     }

@@ -1913,6 +1913,61 @@
    "advancements.createevenmorerecipes.village_siege.safe_passage.description"
   ]
  },
+ "trial_rooms_ember_shard": {
+  "hash": "c88c18cda685",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_shard.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_shard.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_shard.description"
+  ]
+ },
+ "trial_rooms_ember_key": {
+  "hash": "40e577483223",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_key.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_key.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_key.description"
+  ]
+ },
+ "trial_rooms_ember_folk": {
+  "hash": "b51abcac528f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/ember_folk.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.ember_folk.title",
+   "advancements.createevenmorerecipes.trial_rooms.ember_folk.description"
+  ]
+ },
+ "trial_rooms_overheat": {
+  "hash": "1e5db41d1b34",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/overheat.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.overheat.title",
+   "advancements.createevenmorerecipes.trial_rooms.overheat.description"
+  ]
+ },
+ "trial_rooms_forgemaster": {
+  "hash": "cae13c8cca15",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/trial_rooms/forgemaster.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.trial_rooms.forgemaster.title",
+   "advancements.createevenmorerecipes.trial_rooms.forgemaster.description"
+  ]
+ },
  "village_siege_quartermaster": {
   "hash": "7f5cb3dd5119",
   "files": [

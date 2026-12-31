@@ -337,6 +337,16 @@ TRIGGERS = [
      "when": ("step",), "once": True, "delay": 0.7, "sound": "stone", "strength": (1.5, 6.0),
      "warn": [("sound", "minecraft:block.basalt.break", 1.0, 0.5), ("particles", "minecraft:smoke", 10)],
      "do": [("blocks", "createevenmorerecipes:cracking_crust", "minecraft:air", 0)]},
+    # Trial Chambers IV chat 2: the Mould Floor
+    {"id": "casting_ladle", "name": "Casting Ladle", "about": "Pours its mould. Fill the moulds from the smallest to the largest.",
+     "boxes": [((6, 0, 6), (10, 8, 10), "minecraft:block/polished_blackstone"), ((3, 8, 3), (13, 13, 13), "minecraft:block/cauldron_side"),
+               ((4, 12, 4), (12, 14, 12), "minecraft:block/magma")],
+     "when": ("use",), "group": 20, "sequence": True, "cooldown": 1, "sound": "metal",
+     "do": [("sound", "minecraft:item.bucket.empty_lava", 1.0, 0.8), ("blocks", "minecraft:light", "minecraft:lava", 3)],
+     "wrong": [("say", "The pour cracks and the moulds run empty"), ("sound", "minecraft:block.anvil.land", 1.0, 0.6),
+               ("blocks", "minecraft:lava", "minecraft:light", 20)],
+     "done": [("say", "Every mould is cast: the seals fall"), ("sound", "minecraft:block.iron_door.open", 2.0, 0.5),
+              ("blocks", "createevenmorerecipes:cinder_seal", "minecraft:air", 14)]},
     # Village Siege II chat 2: the captains' traps
     {"id": "alarm_gong", "name": "Warband Alarm Gong", "about": "Rings out soldiers while you are near. Break it to silence it.",
      "boxes": [((2, 0, 7), (4, 15, 9), "minecraft:block/dark_oak_log"), ((12, 0, 7), (14, 15, 9), "minecraft:block/dark_oak_log"),

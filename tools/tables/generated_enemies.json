@@ -1562,6 +1562,114 @@
    "createevenmorerecipes.info.item.warband_torchbearer_spawn_egg"
   ]
  },
+ "cinder_husk": {
+  "hash": "c832854a7f0b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/cinder_husk.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/cinder_husk.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cinder_husk_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/zombies",
+    "createevenmorerecipes:cinder_husk"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.cinder_husk",
+   "item.createevenmorerecipes.cinder_husk_spawn_egg",
+   "createevenmorerecipes.info.item.cinder_husk_spawn_egg"
+  ]
+ },
+ "forge_sentry": {
+  "hash": "6c34f4b5892e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/forge_sentry.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/forge_sentry_shield.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/forge_sentry.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/forge_sentry_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/illager_friends",
+    "createevenmorerecipes:forge_sentry"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.forge_sentry",
+   "item.createevenmorerecipes.forge_sentry_spawn_egg",
+   "createevenmorerecipes.info.item.forge_sentry_spawn_egg"
+  ]
+ },
+ "soot_weaver": {
+  "hash": "113f605702be",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/soot_weaver.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/soot_weaver.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/soot_weaver_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/arthropod",
+    "createevenmorerecipes:soot_weaver"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.soot_weaver",
+   "item.createevenmorerecipes.soot_weaver_spawn_egg",
+   "createevenmorerecipes.info.item.soot_weaver_spawn_egg"
+  ]
+ },
+ "ember_breeze": {
+  "hash": "fa412ecaa00d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/ember_breeze.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/ember_breeze.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ember_breeze_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/deflects_projectiles",
+    "createevenmorerecipes:ember_breeze"
+   ],
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:ember_breeze"
+   ],
+   [
+    "minecraft:entity_type/no_anger_from_wind_charge",
+    "createevenmorerecipes:ember_breeze"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.ember_breeze",
+   "item.createevenmorerecipes.ember_breeze_spawn_egg",
+   "createevenmorerecipes.info.item.ember_breeze_spawn_egg"
+  ]
+ },
+ "forgemaster": {
+  "hash": "3cc252377db0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/mobs/forgemaster.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/entities/forgemaster.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/forgemaster_spawn_egg.json"
+  ],
+  "tags": [
+   [
+    "minecraft:entity_type/fall_damage_immune",
+    "createevenmorerecipes:forgemaster"
+   ]
+  ],
+  "lang": [
+   "entity.createevenmorerecipes.forgemaster",
+   "item.createevenmorerecipes.forgemaster_spawn_egg",
+   "createevenmorerecipes.info.item.forgemaster_spawn_egg",
+   "createevenmorerecipes.phase.forgemaster.0",
+   "createevenmorerecipes.phase.forgemaster.1",
+   "createevenmorerecipes.body.forgemaster.0",
+   "createevenmorerecipes.body.forgemaster.1"
+  ]
+ },
  "warband_quartermaster": {
   "hash": "dd05cfb9b0bc",
   "files": [
