@@ -67,6 +67,9 @@ public final class GeneratedArmorSets {
             .blocks("minecraft:slowness")
                 .does(GearAction.effect("minecraft:speed", 15, 0))
                 .does(GearAction.effect("minecraft:night_vision", 16, 0)));
+        ArmorSetKit.set("aviator", ArmorSetSpec.of(2, 6, 5, 3, 28, "createevenmorerecipes:salvaged_wingcloth").tough(1.0f, 0f).enchant(14)
+            .resists("#minecraft:is_fall", 0.8f)
+            .resists("#minecraft:is_explosion", 0.6f));
         // </table>
     }
 }

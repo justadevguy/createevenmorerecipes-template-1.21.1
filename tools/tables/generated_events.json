@@ -224,5 +224,52 @@
    "block.createevenmorerecipes.bastion_siege.tooltip.summary",
    "createevenmorerecipes.info.item.bastion_siege"
   ]
+ },
+ "air_raid_post": {
+  "hash": "d86a5f50dd14",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/air_raid_post.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/air_raid_post.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/air_raid_post.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/events/air_raid_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/air_raid_post.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/air_raid_post.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:air_raid_post"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.air_raid_post",
+   "createevenmorerecipes.event.air_raid_post.start.say0",
+   "block.createevenmorerecipes.air_raid_post.tooltip.summary",
+   "createevenmorerecipes.info.item.air_raid_post"
+  ]
+ },
+ "radio_mast": {
+  "hash": "2c60e7b6eab5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/models/block/radio_mast.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/radio_mast.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/radio_mast.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/radio_mast.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/event/radio_mast.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:radio_mast"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.radio_mast",
+   "createevenmorerecipes.event.radio_mast.pact0.say0",
+   "createevenmorerecipes.event.radio_mast.pact1.say0",
+   "createevenmorerecipes.event.radio_mast.start.say0",
+   "block.createevenmorerecipes.radio_mast.tooltip.summary",
+   "createevenmorerecipes.info.item.radio_mast"
+  ]
  }
 }

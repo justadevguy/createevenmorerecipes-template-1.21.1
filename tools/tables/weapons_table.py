@@ -106,4 +106,13 @@ SETS = [
      "on_hit": [("effect", "minecraft:slowness", 3, 1)],
      "hooks": {"hit": [("chance", 0.3, [("arc", 4, 4, 2), ("sound", "minecraft:block.amethyst_block.hit", 1.0, 0.5)])]},
      "about": "Twilight steel. What it hits is slowed, and now and then the dusk leaps to two foes nearby."},
+    # War Ruins V chat 3
+    {"set": "sky", "name": "Sky", "material": "#createevenmorerecipes:gated/plates/bronze", "stick": "combustion_mechanism",
+     "pieces": ["lance:sword"], "durability": 1200, "speed": 5.0, "bonus": 3.0, "enchant": 14, "colours": ((60, 80, 110), (180, 214, 236)),
+     "on_hit": [("bonus", "#createevenmorerecipes:flyers", 8), ("knockback", 0.6)],
+     "about": "A long pike for what flies too low. Flyers take far more from it."},
+    {"set": "boarding", "name": "Boarding", "material": "#createevenmorerecipes:gated/plates/steel", "stick": "combustion_mechanism",
+     "pieces": ["axe:cleaver"], "durability": 1400, "speed": 6.0, "bonus": 3.5, "enchant": 12, "colours": ((74, 76, 82), (208, 160, 96)),
+     "on_hit": [("bonus", "#createevenmorerecipes:war_machines", 6)],
+     "about": "A heavy boarding axe that splits war machines open."},
 ]

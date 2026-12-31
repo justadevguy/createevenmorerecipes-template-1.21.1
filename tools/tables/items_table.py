@@ -322,4 +322,8 @@ ITEMS = [
     ("hollow_key", "minecraft:item/trial_key@#6a5aa0", ("shapeless", ["steward_seal", "executioner_edge", "dread_key"], 1),
      {"tip": "Wakes the _Hollow King_ at the throne of a _Dread Bastion_.", "stack": 16}),
     ("hollow_crown", ("gear", (70, 60, 100), (184, 160, 96)), [], {"tip": "A trophy of the _Hollow King_.", "stack": 16, "tags": ["createevenmorerecipes:dread_trophies"]}),
+    # War Ruins V chat 3
+    ("flight_map_scrap", ("sheet", (132, 160, 176)), [], {"name": "Flight Map Scrap", "tip": "Torn from a Legion flight plan. Four make a _Flight Map_.", "stack": 16}),
+    ("flight_map", ("sheet", (168, 196, 208)), ("shapeless", ["flight_map_scrap"] * 4, 1),
+     {"tip": "_Right-click_ to mark the flagship's airfield.", "stack": 1}),
 ]

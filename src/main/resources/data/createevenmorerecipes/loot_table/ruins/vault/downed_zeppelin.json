@@ -81,6 +81,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "createevenmorerecipes:flight_map_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:golden_apple",
           "weight": 1
         }

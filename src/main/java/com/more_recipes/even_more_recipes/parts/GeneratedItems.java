@@ -185,6 +185,8 @@ public final class GeneratedItems {
         add("executioner_edge", new Item.Properties().stacksTo(16));
         add("hollow_key", new Item.Properties().stacksTo(16));
         add("hollow_crown", new Item.Properties().stacksTo(16));
+        add("flight_map_scrap", new Item.Properties().stacksTo(16));
+        add("flight_map", new Item.Properties().stacksTo(1));
     }
 
     private GeneratedItems() {}

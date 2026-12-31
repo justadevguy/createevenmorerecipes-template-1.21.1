@@ -21,7 +21,7 @@ PIECES = {"helmet": (["PPP", "P P"], ["PPP", "PCP"], "head"), "chestplate": (["P
 def check(e):
     uid = e["id"]
     check_keys(e, {"id", "points", "durability", "look", "repair", "craft", "info"},
-               {"tough", "knockback", "enchant", "resists", "blocks", "does", "name"})
+               {"tough", "knockback", "enchant", "resists", "blocks", "does", "name", "names", "hooks"})
     if len(e["points"]) != 4 or not all(0 <= p <= 12 for p in e["points"]):
         sys.exit("%s: points are four numbers: helmet, chestplate, leggings, boots" % uid)
     if set(e["craft"]) not in ({"P"}, {"P", "C"}):
@@ -82,7 +82,7 @@ def main():
             owned.file(g.ASSETS / ("textures/%s%s.png" % (TEX, item)), g.ASSETS / ("models/item/%s.json" % item),
                        g.RECIPES / ("crafting/armor/%s.json" % item))
             owned.tag("minecraft:item/%s_armor" % slot, item)
-            lang.update({key: "%s %s" % (name, title(piece)), **g.tooltip(key, e["info"], *bonus),
+            lang.update({key: e.get("names", {}).get(piece) or "%s %s" % (name, title(piece)), **g.tooltip(key, e["info"], *bonus),
                          **g.info(item, " ".join([e["info"], *("%s: %s" % b for b in bonus)]))})
         owned.lang(lang)
     fill_marks(JAVA, rows)

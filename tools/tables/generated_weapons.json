@@ -386,5 +386,43 @@
    "item.createevenmorerecipes.gloam_flail.tooltip.summary",
    "createevenmorerecipes.info.item.gloam_flail"
   ]
+ },
+ "sky_lance": {
+  "hash": "f6bad048dc6a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/sky_lance.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sky_lance.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/sky_lance.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:sky_lance"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.sky_lance",
+   "item.createevenmorerecipes.sky_lance.tooltip.summary",
+   "createevenmorerecipes.info.item.sky_lance"
+  ]
+ },
+ "boarding_axe": {
+  "hash": "48cf2391f234",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/boarding_axe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boarding_axe.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/weapons/boarding_axe.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/swords",
+    "createevenmorerecipes:boarding_axe"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.boarding_axe",
+   "item.createevenmorerecipes.boarding_axe.tooltip.summary",
+   "createevenmorerecipes.info.item.boarding_axe"
+  ]
  }
 }

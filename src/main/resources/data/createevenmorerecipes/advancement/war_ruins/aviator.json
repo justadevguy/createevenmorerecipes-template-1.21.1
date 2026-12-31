@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:aviator_helmet"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.aviator.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.war_ruins.aviator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:war_ruins/air_salvage",
+  "criteria": {
+    "aviator_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:aviator_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "aviator_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:aviator_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "aviator_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:aviator_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "aviator_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:aviator_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aviator_helmet"
+    ],
+    [
+      "aviator_chestplate"
+    ],
+    [
+      "aviator_leggings"
+    ],
+    [
+      "aviator_boots"
+    ]
+  ]
+}

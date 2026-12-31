@@ -2298,5 +2298,30 @@
    "item.createevenmorerecipes.hollow_crown",
    "item.createevenmorerecipes.hollow_crown.tooltip.summary"
   ]
+ },
+ "flight_map_scrap": {
+  "hash": "7748c19b3224",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/flight_map_scrap.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flight_map_scrap.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flight_map_scrap",
+   "item.createevenmorerecipes.flight_map_scrap.tooltip.summary"
+  ]
+ },
+ "flight_map": {
+  "hash": "941f42ab1c18",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/flight_map.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flight_map.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/flight_map.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.flight_map",
+   "item.createevenmorerecipes.flight_map.tooltip.summary"
+  ]
  }
 }

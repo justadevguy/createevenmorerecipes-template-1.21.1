@@ -11,7 +11,7 @@
   eat    finished eating or drinking it (foods); on the eater
   use    right-clicked in the air; on the holder ("fangs", "guard", "dash", "near", "aim" ...; ("cooldown", s) first)
   death  held or worn when they would die: one item is used up, 1 health left, then the actions; on the killer
-Tables: "gear" (hit kill held worn hurt use death), "weapons" (the whole set: hit kill held hurt use death), "gun_mods" (hit kill held, with the
+Tables: "gear" (hit kill held worn hurt use death), "weapons" (the whole set: hit kill held hurt use death), "armor_sets" (worn hurt, on the helmet), "gun_mods" (hit kill held, with the
 attachment on the gun in hand), foods_table.py options (eat held). Gear "does", weapon "on_hit" and gun "hit" stay as they are;
 say what a hook does in the entry's "info" / "about" / "tip".
 
@@ -29,7 +29,8 @@ import genlib as g
 from tables_common import Owned
 
 JAVA = g.JAVA / "acts/GeneratedItemHooks.java"
-EVENTS = {"gear": "hit kill held worn hurt use death", "weapons": "hit kill held hurt use death", "gun_mods": "hit kill held", "sigils": "hit kill held worn hurt", "foods": "eat held"}
+EVENTS = {"gear": "hit kill held worn hurt use death", "weapons": "hit kill held hurt use death", "gun_mods": "hit kill held", "sigils": "hit kill held worn hurt", "armor_sets": "worn hurt",
+          "foods": "eat held"}
 
 
 def entries():
@@ -47,6 +48,10 @@ def entries():
     for e in MODS:
         if "hooks" in e:
             yield "gun_mods", e["id"], ["attachment:" + e["id"]], e["hooks"]
+    from armor_sets_table import ARMOR_SETS
+    for e in ARMOR_SETS:
+        if "hooks" in e:  # the helmet carries them
+            yield "armor_sets", e["id"], ["%s_helmet" % e["id"]], e["hooks"]
     sys.path.insert(0, str(HERE.parent / "dread"))
     from sigils import SIGILS
     for name, hooks in SIGILS.items():

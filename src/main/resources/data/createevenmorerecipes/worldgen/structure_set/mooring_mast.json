@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "createevenmorerecipes:mooring_mast",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 52,
+    "separation": 26,
+    "salt": 550237136,
+    "exclusion_zone": {
+      "other_set": "minecraft:trial_chambers",
+      "chunk_count": 6
+    }
+  }
+}

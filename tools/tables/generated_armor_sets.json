@@ -1,6 +1,6 @@
 {
  "armour_steel": {
-  "hash": "01d1ae7729b0",
+  "hash": "60ef53717eef",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_2.png",
@@ -59,7 +59,7 @@
   ]
  },
  "welder": {
-  "hash": "1f01c01e1639",
+  "hash": "6fa64a0ec1bd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_2.png",
@@ -126,7 +126,7 @@
   ]
  },
  "rigger": {
-  "hash": "624da9aab484",
+  "hash": "7b9d72df5599",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_2.png",
@@ -193,7 +193,7 @@
   ]
  },
  "carbon_composite": {
-  "hash": "a7b31c1d05b6",
+  "hash": "7a94754c0e1e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_2.png",
@@ -252,7 +252,7 @@
   ]
  },
  "dreadite": {
-  "hash": "84878466a7ce",
+  "hash": "3aca780791d6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/dreadite_layer_2.png",
@@ -319,7 +319,7 @@
   ]
  },
  "warforged": {
-  "hash": "f19164360ad9",
+  "hash": "661b0be78657",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/warforged_layer_2.png",
@@ -386,7 +386,7 @@
   ]
  },
  "legion_officer": {
-  "hash": "e8f8dd18d663",
+  "hash": "2f9c08435e23",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/legion_officer_layer_2.png",
@@ -453,7 +453,7 @@
   ]
  },
  "rime": {
-  "hash": "36f0699f2c2f",
+  "hash": "80fa5fa04d6e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rime_layer_2.png",
@@ -520,7 +520,7 @@
   ]
  },
  "court": {
-  "hash": "40dae2970a4b",
+  "hash": "513e91040962",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/court_layer_2.png",
@@ -579,7 +579,7 @@
   ]
  },
  "exosuit": {
-  "hash": "683788bf0d37",
+  "hash": "c2647d83b7d1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/exosuit_layer_2.png",
@@ -646,7 +646,7 @@
   ]
  },
  "tidewrought": {
-  "hash": "398ccdb87d0b",
+  "hash": "e02b46b118c6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/tidewrought_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/tidewrought_layer_2.png",
@@ -705,7 +705,7 @@
   ]
  },
  "town_watch": {
-  "hash": "b11ca3582130",
+  "hash": "bc11cfbbfccd",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/town_watch_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/town_watch_layer_2.png",
@@ -764,7 +764,7 @@
   ]
  },
  "deepguard": {
-  "hash": "046b5bbfe2b3",
+  "hash": "97d17c010b73",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/deepguard_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/deepguard_layer_2.png",
@@ -831,7 +831,7 @@
   ]
  },
  "foundry": {
-  "hash": "6790af58c51f",
+  "hash": "6cfffb7b68eb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/foundry_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/foundry_layer_2.png",
@@ -890,7 +890,7 @@
   ]
  },
  "liberator": {
-  "hash": "105e98407ded",
+  "hash": "351dfb79a807",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/liberator_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/liberator_layer_2.png",
@@ -957,7 +957,7 @@
   ]
  },
  "nightveil": {
-  "hash": "28996e82d504",
+  "hash": "4935f1463dbb",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/nightveil_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/nightveil_layer_2.png",
@@ -1021,6 +1021,65 @@
    "item.createevenmorerecipes.nightveil_boots.tooltip.condition2",
    "item.createevenmorerecipes.nightveil_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.nightveil_boots"
+  ]
+ },
+ "aviator": {
+  "hash": "12704a07d409",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/aviator_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/aviator_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/aviator_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/aviator_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/aviator_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/aviator_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/aviator_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/aviator_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/aviator_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/aviator_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/aviator_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/aviator_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/aviator_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/aviator_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:aviator_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:aviator_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:aviator_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:aviator_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.aviator_helmet",
+   "item.createevenmorerecipes.aviator_helmet.tooltip.summary",
+   "item.createevenmorerecipes.aviator_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.aviator_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.aviator_helmet",
+   "item.createevenmorerecipes.aviator_chestplate",
+   "item.createevenmorerecipes.aviator_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.aviator_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.aviator_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.aviator_chestplate",
+   "item.createevenmorerecipes.aviator_leggings",
+   "item.createevenmorerecipes.aviator_leggings.tooltip.summary",
+   "item.createevenmorerecipes.aviator_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.aviator_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.aviator_leggings",
+   "item.createevenmorerecipes.aviator_boots",
+   "item.createevenmorerecipes.aviator_boots.tooltip.summary",
+   "item.createevenmorerecipes.aviator_boots.tooltip.condition1",
+   "item.createevenmorerecipes.aviator_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.aviator_boots"
   ]
  }
 }
